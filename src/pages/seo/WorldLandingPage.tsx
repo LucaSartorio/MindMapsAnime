@@ -11,6 +11,7 @@ import { categoryPath, entityPath, mapPath, timelinePath } from '@/seo/paths';
 import { worldMapImage } from '@/seo/images';
 import { FactList, LinkCards, MapCta, PageShell, Section, SeeAll, SourceNote } from './parts';
 import { OtherWorldMaps } from '@/components/seo/OtherWorldMaps';
+import { countWorldScenes } from '@/features/explorer3d/launcher/manifests';
 
 const TOP = 12;
 
@@ -94,6 +95,9 @@ export function WorldLandingPage({ resolved, dataset }: { resolved: ResolvedPage
           { label: t('nav.journeys'), value: dataset.routes.length || undefined },
           { label: abilityTerm, value: dataset.jutsu?.length || undefined },
           { label: t('nav.timeline'), value: dataset.events.length ? t('modals.eventCount', { count: dataset.events.length }) : undefined },
+          // Last, so the two-column grid puts it right under the power system term. Shown for every world, 0 included:
+          // grows as 3D scenes are published (launcher manifests, build-time data).
+          { label: t('seoPages.renders3d'), value: countWorldScenes(dataset.world.id) },
         ]}
       />
 

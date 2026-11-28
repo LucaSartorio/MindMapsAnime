@@ -1,4 +1,4 @@
-import { BufferAttribute, BufferGeometry, CanvasTexture, Color, Group, LineSegments, Mesh, MeshBasicMaterial, PlaneGeometry, SRGBColorSpace, Vector3, type Object3D } from 'three';
+import { BufferAttribute, BufferGeometry, CanvasTexture, CircleGeometry, Color, Group, LineSegments, Mesh, MeshBasicMaterial, PlaneGeometry, SRGBColorSpace, Vector3, type Object3D } from 'three';
 import { GeometryBatch, SOURCE_COLORS, batchToMesh, type ColorSpec } from '../../../engine/batch';
 import type { FloorRect, WallBox } from '../../../engine/collision';
 import type { BuildContext, ColliderSet, SceneBuild, SceneModule, ZoneBuild } from '../../../engine/sceneModule';
@@ -130,7 +130,8 @@ const C = {
 /** Round, slightly egg-shaped hull (wider at mid-length); in the anime only a coral band shows above the water. */
 const HULL: HullProfile = {
   xStern: -26,
-  xBow: 17.5,
+  // The blunt bow ends inside the head collar: nothing of the hull shows inside the lounge.
+  xBow: 15.4,
   halfWidth: (t) => 13 * Math.pow(Math.sin(Math.PI * (0.03 + 0.94 * t)), 0.5),
   deckY: () => DECK_Y,
   keelY: (t) => -3.6 + 0.9 * t * t * t,
@@ -143,7 +144,17 @@ const hullW = (x: number) => HULL.halfWidth(Math.min(1, Math.max(0, (x - HULL.xS
 /** Fish head (anime): an elongated white dome riding low, lips at the water line, a red planked collar behind it. */
 const HEAD = { ...PLAN.head, ry: 4.3, rz: 5.0, cy: DECK_Y - 0.7 };
 const headR = (t: number) => (t < 0.12 ? 0.94 + 0.06 * (t / 0.12) : Math.pow(Math.max(0, 1 - ((t - 0.12) / 0.88) ** 2.2), 1 / 2.2));
-const MOUTH = { x: PLAN.head.x1 - 0.7, y: HEAD.cy - 1.25 };
+/** Open mouth: the head shell stops at `xFront`; the rolled lips frame the opening (a window on the sea from inside). */
+const MOUTH = { x: PLAN.lounge.xFront, y: HEAD.cy };
+const LIPS = { radius: 1.6, tube: 0.45, sz: 1.25, sy: 1.1 };
+/** Head section radii at world x (outer shell). */
+const headRadii = (x: number): [number, number] => {
+  const k = headR((x - HEAD.x0) / (HEAD.x1 - HEAD.x0));
+  return [HEAD.ry * k, HEAD.rz * k];
+};
+/** Lounge inside the head: floor, doorway in the collar, ramp from the bow porch. */
+const LOUNGE = { ...PLAN.lounge, x0: HEAD.x0 + 1.0, inner: 0.95, door: 0.7, rampX0: HEAD.x0 - 0.9, rampX1: HEAD.x0 + 1.9 };
+const COLLAR = { x0: HEAD.x0 - 0.35, x1: HEAD.x0 + 0.9, top: HEAD.cy + HEAD.ry + 0.25, bottom: 0.2, hz: 5.4, doorTop: LOUNGE.floorY + 3.0 };
 
 /** Deployed fin deck: between the hull side and this ellipse, cut at `xMax` (the head collar). */
 const FIN = { ...PLAN.fins, x0: PLAN.fins.cx - PLAN.fins.rx };
@@ -170,6 +181,20 @@ const rectPlan = (r: { minX: number; maxX: number; minZ: number; maxZ: number })
   [r.maxX, r.maxZ],
   [r.minX, r.maxZ],
 ];
+
+type Rect = { minX: number; maxX: number; minZ: number; maxZ: number };
+/** `r` minus the axis-aligned rectangle `h` (0–4 rectangles). */
+function subtractRect(r: Rect, h: Rect): Rect[] {
+  if (r.maxX <= h.minX || r.minX >= h.maxX || r.maxZ <= h.minZ || r.minZ >= h.maxZ) return [r];
+  const out: Rect[] = [];
+  if (r.minX < h.minX) out.push({ ...r, maxX: h.minX });
+  if (r.maxX > h.maxX) out.push({ ...r, minX: h.maxX });
+  const x0 = Math.max(r.minX, h.minX);
+  const x1 = Math.min(r.maxX, h.maxX);
+  if (r.minZ < h.minZ) out.push({ minX: x0, maxX: x1, minZ: r.minZ, maxZ: h.minZ });
+  if (r.maxZ > h.maxZ) out.push({ minX: x0, maxX: x1, minZ: h.maxZ, maxZ: r.maxZ });
+  return out;
+}
 
 /**
  * Two-tone walls in one call: faces whose normal points away from the building centre get the outside colours,
@@ -342,8 +367,11 @@ function buildHull(ctx: BuildContext, pb: PartBuilder, smooth: GeometryBatch, so
     }
   }
 
-  // Head collar is not walkable; deck floors.
-  walls.push({ minX: HEAD.x0 - 0.3, maxX: HEAD.x0 + 2, minY: DECK_Y - 1, maxY: DECK_Y + 6, minZ: -7, maxZ: 7 });
+  // Head collar: solid except the doorway to the lounge; a ramp leads down from the bow porch into the head.
+  for (const [z0, z1] of [[-7, -LOUNGE.door], [LOUNGE.door, 7]]) walls.push({ minX: COLLAR.x0, maxX: HEAD.x0 + 1.1, minY: DECK_Y - 1.6, maxY: DECK_Y + 6, minZ: z0, maxZ: z1 });
+  walls.push({ minX: COLLAR.x0, maxX: HEAD.x0 + 1.1, minY: COLLAR.doorTop, maxY: DECK_Y + 6, minZ: -LOUNGE.door, maxZ: LOUNGE.door });
+  floors.push({ minX: LOUNGE.rampX0, maxX: LOUNGE.rampX1, minZ: -LOUNGE.door + 0.05, maxZ: LOUNGE.door - 0.05, y: DECK_Y, ramp: { axis: 'x', y1: LOUNGE.floorY } });
+  for (const z of [-LOUNGE.door, LOUNGE.door]) walls.push({ minX: LOUNGE.rampX0, maxX: HEAD.x0 - 0.35, minY: DECK_Y - 0.6, maxY: DECK_Y + 1, minZ: z - 0.05, maxZ: z + 0.05 });
   floors.push(...deckFloorSlices(HULL, DECK_Y, { inset: 0.45, slices: 40, xMax: HEAD.x0 - 0.35 }));
   return { floors, walls };
 }
@@ -355,28 +383,49 @@ const planks = (a: string, b: string, w: number): ColorSpec => {
   return (p) => (Math.floor((p.x + p.z + 100) / w) % 2 === 0 ? ca : cb);
 };
 
-function buildHead(ctx: BuildContext, pb: PartBuilder, smooth: GeometryBatch, solid: GeometryBatch): void {
+function buildHead(ctx: BuildContext, pb: PartBuilder, smooth: GeometryBatch, solid: GeometryBatch, cabin: GeometryBatch): FloorRect[] {
   const low = ctx.level === 'low';
-  const rings = ellipsoidRings(HEAD.x0, HEAD.x1, low ? 22 : 40, low ? 20 : 36, (t) => HEAD.ry * headR(t), (t) => HEAD.rz * headR(t), () => HEAD.cy);
-  pb.custom(smooth, loftGeometry(ctx.tracker, rings, { closed: true, capStart: true, capEnd: true, flip: true }), [0, 0, 0], headColor);
+  // Outer shell up to the mouth plane, open at the front: nothing crosses the mouth, so from inside it is a window.
+  const span = MOUTH.x - HEAD.x0;
+  const outer = ellipsoidRings(HEAD.x0, MOUTH.x, low ? 20 : 36, low ? 20 : 36, (t) => headRadii(HEAD.x0 + t * span)[0], (t) => headRadii(HEAD.x0 + t * span)[1], () => HEAD.cy);
+  pb.custom(smooth, loftGeometry(ctx.tracker, outer, { closed: true, capStart: true, capEnd: false, flip: true }), [0, 0, 0], headColor);
+  // Inner shell (normals inwards, no shadows): the lounge walls, always present so the head never looks hollow.
+  const iSpan = MOUTH.x - 0.12 - (COLLAR.x1 + 0.02);
+  const inner = ellipsoidRings(COLLAR.x1 + 0.02, MOUTH.x - 0.12, low ? 14 : 28, low ? 18 : 32, (t) => headRadii(COLLAR.x1 + 0.02 + t * iSpan)[0] * LOUNGE.inner, (t) => headRadii(COLLAR.x1 + 0.02 + t * iSpan)[1] * LOUNGE.inner, () => HEAD.cy);
+  const cream = linear('#f4e8cf');
+  const panel = linear('#e9d6b2');
+  pb.custom(cabin, loftGeometry(ctx.tracker, inner, { closed: true, capStart: false, capEnd: false, flip: false }), [0, 0, 0], (p) => (p.y < LOUNGE.floorY + 1.0 ? panel : cream));
 
-  // Red planked collar block where the detachable head meets the hull, framed in yellow (anime aerials).
-  const collarTop = DECK_Y + 3.0;
-  const collarBottom = 0.2;
-  pb.boxMinMax(solid, [HEAD.x0 - 0.35, collarBottom, -5.4], [HEAD.x0 + 0.9, collarTop, 5.4], planks(C.cockpit, '#b9443a', 0.45));
-  pb.boxMinMax(solid, [HEAD.x0 + 0.88, collarBottom, -5.55], [HEAD.x0 + 1.05, collarTop + 0.12, 5.55], C.frame);
-  pb.boxMinMax(solid, [HEAD.x0 - 0.45, collarTop, -5.55], [HEAD.x0 + 1.05, collarTop + 0.18, 5.55], C.frame);
-
-  // Rolled lips (anime): a thick glossy orange-red ring around a wide, tall, gaping mouth at the water line.
-  pb.sphere(smooth, [MOUTH.x - 0.2, MOUTH.y, 0], [1.2, 1.7, 2.6], C.mouth, 20);
-  pb.torus(smooth, [MOUTH.x + 0.35, MOUTH.y, 0], 1, 0.62, C.lips, { segments: 32, rot: [0, Math.PI / 2, 0], scale: [2.75, 1.85, 1.15] });
-  pb.torus(smooth, [MOUTH.x + 0.85, MOUTH.y, 0], 1, 0.22, C.lipsDark, { segments: 30, rot: [0, Math.PI / 2, 0], scale: [2.5, 1.62, 0.6] });
-  // Grey cannon block with two muzzles inside the mouth.
-  pb.boxMinMax(solid, [MOUTH.x - 1.4, MOUTH.y - 0.75, -1.25], [MOUTH.x - 0.25, MOUTH.y + 0.75, 1.25], '#8e959c');
-  for (const z of [-0.6, 0.6]) {
-    pb.cylinder(solid, [MOUTH.x + 0.1, MOUTH.y, z], 0.34, 1.1, C.iron, { segments: 12, rot: [0, 0, -Math.PI / 2] });
-    if (!low) for (const dx of [-0.2, 0.25]) pb.cylinder(solid, [MOUTH.x + dx, MOUTH.y, z], 0.4, 0.12, '#6a7178', { segments: 12, rot: [0, 0, -Math.PI / 2] });
+  // Red planked collar where the detachable head meets the hull, framed in yellow, with the doorway to the lounge.
+  const red = planks(C.cockpit, '#b9443a', 0.45);
+  const { x0, x1, top, bottom, hz, doorTop } = COLLAR;
+  const d = LOUNGE.door;
+  pb.boxMinMax(solid, [x0, bottom, -hz], [x1, top, -d], red);
+  pb.boxMinMax(solid, [x0, bottom, d], [x1, top, hz], red);
+  pb.boxMinMax(solid, [x0, doorTop, -d], [x1, top, d], red);
+  pb.boxMinMax(solid, [x0, bottom, -d], [x1, LOUNGE.floorY - 0.05, d], red);
+  // Yellow trim: a border on the head side (sides + top), never across the doorway.
+  for (const z of [-hz - 0.15, hz]) pb.boxMinMax(solid, [x0 - 0.1, bottom, z], [x1 + 0.15, top + 0.12, z + 0.15], C.frame);
+  pb.boxMinMax(solid, [x0 - 0.1, top, -hz - 0.15], [x1 + 0.15, top + 0.18, hz + 0.15], C.frame);
+  for (const z of [-d - 0.1, d]) pb.boxMinMax(solid, [x0 - 0.12, DECK_Y - 0.4, z], [x0 + 0.02, doorTop + 0.1, z + 0.1], C.frame);
+  pb.boxMinMax(solid, [x0 - 0.12, doorTop, -d - 0.1], [x0 + 0.02, doorTop + 0.14, d + 0.1], C.frame);
+  // Ramp treads from the porch down into the head.
+  const steps = 5;
+  for (let k = 0; k < steps; k++) {
+    const xa = LOUNGE.rampX0 + ((LOUNGE.rampX1 - LOUNGE.rampX0) * k) / steps;
+    const xb = xa + (LOUNGE.rampX1 - LOUNGE.rampX0) / steps;
+    const yTop = DECK_Y - ((DECK_Y - LOUNGE.floorY) * (k + 0.5)) / steps;
+    pb.boxMinMax(solid, [xa, yTop - 0.3, -d + 0.02], [xb + 0.02, yTop, d - 0.02], C.woodLight);
   }
+
+  // Rolled lips (anime): a thick glossy orange-red ring around the wide, gaping mouth; a one-sided dark disc reads as
+  // the open throat from outside and is culled from inside (the sea shows through).
+  pb.torus(smooth, [MOUTH.x + 0.1, MOUTH.y, 0], LIPS.radius, LIPS.tube, C.lips, { segments: 36, rot: [0, Math.PI / 2, 0], scale: [LIPS.sz, LIPS.sy, 1.15] });
+  pb.torus(smooth, [MOUTH.x + 0.5, MOUTH.y, 0], LIPS.radius - LIPS.tube * 0.6, 0.14, C.lipsDark, { segments: 32, rot: [0, Math.PI / 2, 0], scale: [LIPS.sz, LIPS.sy, 0.6] });
+  const throat = ctx.tracker.track(new CircleGeometry(1, low ? 18 : 32));
+  const innerZ = (LIPS.radius - LIPS.tube * 0.7) * LIPS.sz;
+  const innerY = (LIPS.radius - LIPS.tube * 0.7) * LIPS.sy;
+  pb.custom(solid, throat, [MOUTH.x + 0.06, MOUTH.y, 0], C.mouth, [0, Math.PI / 2, 0], [innerZ, innerY, 1]);
 
   // Round eyes: white disc, black pupil, black outline, set on the upper flanks.
   const ex = HEAD.x0 + (HEAD.x1 - HEAD.x0) * 0.58;
@@ -387,18 +436,19 @@ function buildHead(ctx: BuildContext, pb: PartBuilder, smooth: GeometryBatch, so
   const ez = HEAD.rz * k * Math.sqrt(Math.max(0, 1 - yRel * yRel));
   for (const s of [-1, 1]) {
     const tilt = -s * 0.5;
-    pb.sphere(smooth, [ex, ey, s * (ez - 0.12)], [0.95, 0.95, 0.32], '#ffffff', 16, [tilt, 0, 0]);
-    pb.torus(smooth, [ex, ey, s * (ez - 0.05)], 0.95, 0.09, C.eyeRing, { segments: 22, rot: [tilt, 0, 0] });
-    pb.sphere(smooth, [ex + 0.05, ey + 0.05, s * (ez + 0.08)], [0.44, 0.48, 0.2], C.eye, 12, [tilt, 0, 0]);
+    // Thin discs: they must not poke through the lounge shell inside the head.
+    pb.sphere(smooth, [ex, ey, s * (ez + 0.01)], [0.95, 0.95, 0.09], '#ffffff', 16, [tilt, 0, 0]);
+    pb.torus(smooth, [ex, ey, s * (ez + 0.02)], 0.95, 0.08, C.eyeRing, { segments: 22, rot: [tilt, 0, 0] });
+    pb.sphere(smooth, [ex + 0.05, ey + 0.05, s * (ez + 0.09)], [0.44, 0.48, 0.06], C.eye, 12, [tilt, 0, 0]);
   }
 
   // Cockpit on the crown (episode 25): yellow riveted rim, red planks inside, striped scalloped awning on four poles.
   const cx = HEAD.x0 + (HEAD.x1 - HEAD.x0) * 0.32;
-  const top = HEAD.cy + HEAD.ry * headR((cx - HEAD.x0) / (HEAD.x1 - HEAD.x0));
-  pb.cylinder(solid, [cx, top - 0.25, 0], 1.7, 1.0, planks(C.cockpit, '#b9443a', 0.35), { segments: 18 });
-  pb.torus(smooth, [cx, top + 0.25, 0], 1.75, 0.16, C.frame, { segments: 24, rot: [Math.PI / 2, 0, 0] });
-  const awY = top + 2.4;
-  for (const [dx, dz] of [[-1.5, -1.5], [-1.5, 1.5], [1.3, -1.5], [1.3, 1.5]] as const) pb.cylinder(solid, [cx + dx, top + 1.15, dz], 0.05, 2.5, C.steel, { segments: 5 });
+  const crown = HEAD.cy + HEAD.ry * headR((cx - HEAD.x0) / (HEAD.x1 - HEAD.x0));
+  pb.cylinder(solid, [cx, crown - 0.05, 0], 1.7, 0.6, planks(C.cockpit, '#b9443a', 0.35), { segments: 18 });
+  pb.torus(smooth, [cx, crown + 0.25, 0], 1.75, 0.16, C.frame, { segments: 24, rot: [Math.PI / 2, 0, 0] });
+  const awY = crown + 2.4;
+  for (const [dx, dz] of [[-1.5, -1.5], [-1.5, 1.5], [1.3, -1.5], [1.3, 1.5]] as const) pb.cylinder(solid, [cx + dx, crown + 1.15, dz], 0.05, 2.5, C.steel, { segments: 5 });
   const stripes = 8;
   for (let i = 0; i < stripes; i++) {
     const z0 = -1.9 + (3.8 * i) / stripes;
@@ -406,6 +456,80 @@ function buildHead(ctx: BuildContext, pb: PartBuilder, smooth: GeometryBatch, so
     pb.box(solid, [cx - 0.1, awY, z0 + 3.8 / stripes / 2], [3.3, 0.1, 3.8 / stripes + 0.01], col, [0, 0, -0.12]);
     if (!low) pb.cylinder(solid, [cx + 1.55, awY - 0.38, z0 + 3.8 / stripes / 2], 0.24, 0.05, col, { segments: 10, rot: [0, 0, Math.PI / 2], arc: { start: Math.PI, length: Math.PI } });
   }
+
+  // Lounge floor (wood) inside the shell: the plan is the shell section at floor height.
+  const plan = loungePlan(0);
+  pb.custom(cabin, flatShape(ctx.tracker, plan, [], LOUNGE.floorY, 'up'), [0, 0, 0], C.woodLight);
+  return planFloors(loungePlan(0.55), LOUNGE.floorY, { slices: 16, inset: 0.3 }).map((f) => ({ ...f }));
+}
+
+/** Plan of the lounge floor: the inner shell cut at floor height, pulled in by `inset` (m). */
+function loungePlan(inset: number): Plan {
+  const xs: number[] = [];
+  const x0 = COLLAR.x1 + 0.05;
+  const x1 = MOUTH.x - 0.2;
+  for (let i = 0; i <= 18; i++) xs.push(x0 + ((x1 - x0) * i) / 18);
+  const half = (x: number) => {
+    const [ry, rz] = headRadii(x);
+    const yr = (LOUNGE.floorY - HEAD.cy) / (ry * LOUNGE.inner);
+    return Math.max(0.3, rz * LOUNGE.inner * Math.sqrt(Math.max(0, 1 - yr * yr)) - inset);
+  };
+  return [...xs.map((x): [number, number] => [x, -half(x)]), ...xs.reverse().map((x): [number, number] => [x, half(x)])];
+}
+
+/** Lounge furniture (zone-loaded): curved sofas along the shell, a round low table, rug, lamps, a drinks trolley. */
+function buildLounge(ctx: BuildContext): ZoneBuild {
+  const low = ctx.level === 'low';
+  const pb = new PartBuilder(ctx.tracker, low ? 0.5 : 1);
+  const b: Batches = { solid: new GeometryBatch(), glow: new GeometryBatch() };
+  const walls: WallBox[] = [];
+  const y = LOUNGE.floorY;
+  const tx = 20.2;
+  // Rug + round low table.
+  pb.cylinder(b.solid, [tx, y + 0.015, 0], 2.3, 0.03, '#3fa7a0', { segments: 28, scaleZ: 0.72 });
+  pb.cylinder(b.solid, [tx, y + 0.02, 0], 1.9, 0.03, '#f2d36b', { segments: 28, scaleZ: 0.72 });
+  pb.cylinder(b.solid, [tx, y + 0.42, 0], 0.75, 0.06, C.woodLight, { segments: 20 });
+  pb.cylinder(b.solid, [tx, y + 0.2, 0], 0.12, 0.4, C.wood, { segments: 8 });
+  walls.push({ minX: tx - 0.8, maxX: tx + 0.8, minY: y, maxY: y + 0.5, minZ: -0.8, maxZ: 0.8 });
+  if (!low) {
+    pb.cylinder(b.solid, [tx + 0.2, y + 0.5, 0.15], 0.12, 0.1, C.cloth, { segments: 10, taper: 1.4 });
+    bottle(pb, b.solid, tx - 0.25, y + 0.45, -0.2, '#4fa866');
+  }
+  // Two curved banquettes facing the table (back against the shell), cushions alternating red / teal.
+  for (const s of [-1, 1]) {
+    const n = low ? 5 : 9;
+    for (let i = 0; i < n; i++) {
+      const x = 17.2 + (5.6 * (i + 0.5)) / n;
+      const [ry, rz] = headRadii(x);
+      const yr = (y + 0.45 - HEAD.cy) / (ry * LOUNGE.inner);
+      const zWall = rz * LOUNGE.inner * Math.sqrt(Math.max(0, 1 - yr * yr));
+      const zSeat = zWall - 1.0;
+      const w = 5.6 / n + 0.03;
+      pb.boxMinMax(b.solid, [x - w / 2, y, s < 0 ? -zSeat - 0.35 : zSeat - 0.35], [x + w / 2, y + 0.42, s < 0 ? -zSeat + 0.35 : zSeat + 0.35], C.wood);
+      pb.boxMinMax(b.solid, [x - w / 2 + 0.02, y + 0.42, s < 0 ? -zSeat - 0.33 : zSeat - 0.33], [x + w / 2 - 0.02, y + 0.56, s < 0 ? -zSeat + 0.33 : zSeat + 0.33], i % 2 ? C.cushion : C.chairBack);
+      const zb = s * (zSeat + 0.42);
+      pb.box(b.solid, [x, y + 0.85, zb], [w - 0.04, 0.75, 0.18], i % 2 ? C.cushion : C.chairBack, [s * 0.18, 0, 0]);
+      walls.push({ minX: x - w / 2, maxX: x + w / 2, minY: y, maxY: y + 0.6, minZ: s < 0 ? -zSeat - 0.5 : zSeat - 0.38, maxZ: s < 0 ? -zSeat + 0.38 : zSeat + 0.5 });
+    }
+  }
+  // Floor lamps with warm shades, a hanging lantern over the table.
+  for (const [x, z] of [[17.9, -2.6], [17.9, 2.6], [23.3, -1.6], [23.3, 1.6]] as const) {
+    pb.cylinder(b.solid, [x, y + 0.03, z], 0.18, 0.06, C.brass, { segments: 10 });
+    pb.cylinder(b.solid, [x, y + 0.8, z], 0.025, 1.6, C.brass, { segments: 5 });
+    pb.cylinder(b.solid, [x, y + 1.7, z], 0.28, 0.32, '#f6e2b0', { segments: 12, taper: 0.6 });
+    pb.sphere(b.glow, [x, y + 1.62, z], 0.12, C.bulb, 8);
+    walls.push({ minX: x - 0.22, maxX: x + 0.22, minY: y, maxY: y + 1.9, minZ: z - 0.22, maxZ: z + 0.22 });
+  }
+  pb.cylinder(b.solid, [tx, y + 3.3, 0], 0.015, 1.2, C.iron, { segments: 4 });
+  pb.cylinder(b.solid, [tx, y + 2.6, 0], 0.32, 0.4, C.brass, { segments: 10, taper: 0.7 });
+  pb.sphere(b.glow, [tx, y + 2.5, 0], 0.18, C.glassWarm, 10);
+  // Drinks trolley by the entrance.
+  pb.boxMinMax(b.solid, [16.4, y + 0.15, 1.5], [17.2, y + 0.2, 2.1], C.brass);
+  pb.boxMinMax(b.solid, [16.4, y + 0.75, 1.5], [17.2, y + 0.8, 2.1], C.brass);
+  for (const [x, z] of [[16.45, 1.55], [17.15, 1.55], [16.45, 2.05], [17.15, 2.05]] as const) pb.cylinder(b.solid, [x, y + 0.45, z], 0.02, 0.9, C.brass, { segments: 4 });
+  if (!low) for (let k = 0; k < 4; k++) bottle(pb, b.solid, 16.55 + k * 0.2, y + 0.8, 1.8, ['#b8503a', '#e3b94f', '#4e86c4', '#d8e6e0'][k]);
+  walls.push({ minX: 16.35, maxX: 17.25, minY: y, maxY: y + 1.0, minZ: 1.45, maxZ: 2.15 });
+  return { object: interiorMeshes(ctx, 'lounge', b), colliders: { floors: [], walls } };
 }
 
 function buildTail(ctx: BuildContext, pb: PartBuilder, smooth: GeometryBatch, solid: GeometryBatch): WallBox[] {
@@ -502,6 +626,15 @@ function t1Openings(i: number, len: number): SegmentOpening[] {
   return [{ at: len / 2, width: Math.min(1.5, len - 1), bottom: 1.15, top: 3.75, kind: 'arch' }];
 }
 
+/**
+ * Corner posts: thick walls built segment by segment leave a wedge-shaped slit at every convex corner (wider the
+ * sharper the turn: invisible on the 26-gon, a visible gap on the octagon and the rectangle). One post per vertex
+ * closes it, two-tone like the walls.
+ */
+function cornerPosts(pb: PartBuilder, b: GeometryBatch, plan: Plan, cx: number, cz: number, y0: number, h: number, size: number, color: ColorSpec): void {
+  for (const [x, z] of plan) pb.box(b, [x, y0 + h / 2, z], [size, h, size], color, [0, Math.atan2(x - cx, z - cz), 0]);
+}
+
 /** Anime X lattice: dark boards over the pale gap colour (on low quality a plain dark band). */
 const latticeColors = (low: boolean) => ({ boardColor: low ? C.lattice : C.latticeGap, crossColor: C.lattice, railColor: C.lattice, crosses: !low });
 
@@ -556,6 +689,7 @@ function buildTiers(ctx: BuildContext, pb: PartBuilder, b: Batches, detail: Geom
       porthole(pb, b.solid, [mx + (nx / l) * 0.17, DECK_Y + 2.0, mz + (nz / l) * 0.17], Math.atan2(nx, nz), 0.42);
     }
   }
+  cornerPosts(pb, b.solid, p1, cx, cz, DECK_Y, T1_TOP - DECK_Y - 0.4, 0.34, t1Color);
   // T1 roof = terrace ring (around T2) + ceiling of the hall (with the stairwell).
   pb.custom(b.solid, flatShape(ctx.tracker, p1, [p2], T1_TOP, 'up'), [0, 0, 0], C.deck);
   // Terrace balustrade, open where the outer stairs arrive (−z side, x ≈ −5.8).
@@ -571,7 +705,8 @@ function buildTiers(ctx: BuildContext, pb: PartBuilder, b: Batches, detail: Geom
   const t2Openings: SegmentOpening[][] = p2.map((a, i) => {
     const c = p2[(i + 1) % p2.length];
     const len = Math.hypot(c[0] - a[0], c[1] - a[1]);
-    if (i === 0) return [0.27, 0.73].map((f) => ({ at: len * f, width: 1.1, bottom: 0.9, top: 2.4, kind: 'arch' as const }));
+    // Bow face: two windows and the kitchen door to the terrace (below the name band), its leaf open outwards.
+    if (i === 0) return [...[0.24, 0.76].map((f) => ({ at: len * f, width: 1.1, bottom: 0.9, top: 2.4, kind: 'arch' as const })), { at: len / 2, width: 1.7, bottom: 0, top: 2.2, kind: 'door' as const }];
     if (i === 6) return [{ at: 2, width: 1.1, bottom: 0.9, top: 2.4, kind: 'arch' as const }, { at: len / 2, width: 1.5, bottom: 0, top: 2.7, kind: 'door' as const, arched: true }, { at: len - 2, width: 1.1, bottom: 0.9, top: 2.4, kind: 'arch' as const }];
     if (i === 2) return [0.2, 0.5, 0.8].map((f) => ({ at: len * f, width: 1.1, bottom: 0.9, top: 2.4, kind: 'arch' as const }));
     if (i === 4) return [];
@@ -582,9 +717,11 @@ function buildTiers(ctx: BuildContext, pb: PartBuilder, b: Batches, detail: Geom
     const c = p2[(i + 1) % p2.length];
     const len = Math.hypot(c[0] - a[0], c[1] - a[1]);
     const yaw = Math.atan2(-(c[1] - a[1]), c[0] - a[0]);
-    walls.push(...segmentWall(pb, b, { a, b: c, y0: T1_TOP, height: T2_TOP - T1_TOP, thickness: 0.3, color: t2Color, ...glassFrame, openings: t2Openings[i] }));
+    const leaf = i === 0 ? { doorLeaf: { ...glassFrame.doorLeaf, side: -1 as const } } : {};
+    walls.push(...segmentWall(pb, b, { a, b: c, y0: T1_TOP, height: T2_TOP - T1_TOP, thickness: 0.3, color: t2Color, ...glassFrame, ...leaf, openings: t2Openings[i] }));
     pb.box(b.solid, [(a[0] + c[0]) / 2, T2_TOP - 1.0, (a[1] + c[1]) / 2], [len + 0.12, 0.62, 0.42], C.trim, [0, yaw, 0]);
   }
+  cornerPosts(pb, b.solid, p2, PLAN.t2.cx, PLAN.t2.cz, T1_TOP, T2_TOP - T1_TOP - 0.05, 0.4, t2Color);
   latticeBand(pb, b.solid, { points: p2, closed: true, y: T2_TOP - 0.68, height: 0.62, panel: 0.75, ...latticeColors(low), collide: false, thickness: 0.4 });
   // T2 roof: upper terrace ring around T3; its balustrade opens where the upper stairs arrive (+z face).
   pb.custom(b.solid, flatShape(ctx.tracker, p2, [p3], T2_TOP, 'up'), [0, 0, 0], C.deck);
@@ -605,6 +742,7 @@ function buildTiers(ctx: BuildContext, pb: PartBuilder, b: Batches, detail: Geom
     const c = p3[(i0 + 2) % p3.length];
     walls.push(...segmentWall(pb, b, { a, b: c, y0: T2_TOP, height: T3_TOP - T2_TOP, thickness: 0.28, color: t3Color, ...glassFrame, openings: t3Openings[f] }));
   });
+  cornerPosts(pb, b.solid, [p3[1], p3[3], p3[5], p3[7]], PLAN.t3.cx, PLAN.t3.cz, T2_TOP, T3_TOP - T2_TOP, 0.42, t3Color);
   hipRoof(pb, b.solid, { cx: PLAN.t3.cx, cz: PLAN.t3.cz, hx: PLAN.t3.hx, hz: PLAN.t3.hz, y: T3_TOP, rise: 2.3, topRatio: 0.42, overhang: 0.5, color: C.roof, topColor: C.roofTop });
   pb.box(b.solid, [PLAN.t3.cx + 1.2, T3_TOP + 2.0, -1.4], [0.7, 1.2, 0.7], C.chimney);
   pb.box(b.solid, [PLAN.t3.cx + 1.2, T3_TOP + 2.65, -1.4], [0.85, 0.15, 0.85], C.trim);
@@ -633,6 +771,16 @@ function buildTiers(ctx: BuildContext, pb: PartBuilder, b: Batches, detail: Geom
   walls.push(...s2.walls);
   floors.push(slab(pb, b.solid, { minX: -1, maxX: 0.95, minZ: 5.3, maxZ: 7.6, y: T2_TOP, thickness: 0.3, color: C.deck })!);
   walls.push(...latticeBand(pb, b.solid, { points: [[-1, 7.55], [0.9, 7.55], [0.9, 6.1]], y: T2_TOP, height: 0.9, panel: 0.8, ...latticeColors(low), collide: true }));
+
+  // Stairwell edges between the hall ceiling and the kitchen floor (no see-through slit around the hole).
+  {
+    const h = PLAN.hallStairs;
+    const y0 = T1_TOP - 0.36;
+    pb.boxMinMax(b.solid, [h.minX - 0.04, y0, h.minZ - 0.04], [h.maxX + 0.04, T1_TOP + 0.01, h.minZ], C.stairBlue);
+    pb.boxMinMax(b.solid, [h.minX - 0.04, y0, h.maxZ], [h.maxX + 0.04, T1_TOP + 0.01, h.maxZ + 0.04], C.stairBlue);
+    pb.boxMinMax(b.solid, [h.minX - 0.04, y0, h.minZ], [h.minX, T1_TOP + 0.01, h.maxZ], C.stairBlue);
+    pb.boxMinMax(b.solid, [h.maxX, y0, h.minZ], [h.maxX + 0.04, T1_TOP + 0.01, h.maxZ], C.stairBlue);
+  }
 
   // ---- Walkable floors: T1 roof (terrace + kitchen floor, minus the hall stairwell), T2 roof (+ quarters floor).
   floors.push(...planFloors(p1, T1_TOP, { slices: 34, inset: 0.35, holes: [PLAN.hallStairs] }));
@@ -1077,7 +1225,9 @@ function buildKitchen(ctx: BuildContext): ZoneBuild {
   const p2 = t2Plan();
   const y = T1_TOP;
   const hs = PLAN.hallStairs;
-  // Checker tiles inside the octagon, skipping the stairwell.
+  // Plain floor under the whole octagon (no gap near the walls or the stairwell), checker tiles on top, clipped
+  // around the stairwell.
+  pb.custom(b.solid, flatShape(ctx.tracker, p2, [rectPlan(hs)], y + 0.005, 'up'), [0, 0, 0], C.tile);
   const step = low ? 1.6 : 0.8;
   for (let x = PLAN.t2.cx - PLAN.t2.hx; x < PLAN.t2.cx + PLAN.t2.hx; x += step) {
     for (let z = PLAN.t2.cz - PLAN.t2.hz; z < PLAN.t2.cz + PLAN.t2.hz; z += step) {
@@ -1085,9 +1235,10 @@ function buildKitchen(ctx: BuildContext): ZoneBuild {
       const mz = z + step / 2;
       const span = planHalfZ(p2, mx);
       if (!span || mz < span[0] + 0.2 || mz > span[1] - 0.2) continue;
-      if (mx > hs.minX && mx < hs.maxX && mz > hs.minZ && mz < hs.maxZ) continue;
       const odd = (Math.round(x / step) + Math.round(z / step)) % 2 !== 0;
-      pb.boxMinMax(b.solid, [x, y, z], [x + step, y + 0.03, z + step], odd ? C.tile2 : C.tile);
+      for (const r of subtractRect({ minX: x, maxX: x + step, minZ: z, maxZ: z + step }, hs)) {
+        pb.boxMinMax(b.solid, [r.minX, y, r.minZ], [r.maxX, y + 0.03, r.maxZ], odd ? C.tile2 : C.tile);
+      }
     }
   }
   pb.custom(b.solid, flatShape(ctx.tracker, p2, [], T2_TOP - 0.3, 'down'), [0, 0, 0], C.ceiling);
@@ -1220,28 +1371,19 @@ function buildKitchen(ctx: BuildContext): ZoneBuild {
     pb.cylinder(b.solid, [x, T2_TOP - 1.08, -4.5], 0.24, 0.2, C.terracotta, { segments: 10, taper: 0.35 });
     pb.sphere(b.glow, [x, T2_TOP - 1.2, -4.5], 0.09, C.bulb, 8);
   }
-  // Walk-in cold room door on the +x wall (between the two windows), crates and sacks beside it.
-  const dx = PLAN.t2.cx + PLAN.t2.hx;
-  pb.boxMinMax(b.solid, [dx - 0.3, y, -0.72], [dx - 0.17, y + 2.45, -0.6], C.kitchenLow);
-  pb.boxMinMax(b.solid, [dx - 0.3, y, 0.6], [dx - 0.17, y + 2.45, 0.72], C.kitchenLow);
-  pb.boxMinMax(b.solid, [dx - 0.3, y + 2.33, -0.72], [dx - 0.17, y + 2.45, 0.72], C.kitchenLow);
-  pb.boxMinMax(b.solid, [dx - 0.32, y, -0.6], [dx - 0.2, y + 2.33, 0.6], C.steel);
-  pb.boxMinMax(b.solid, [dx - 0.34, y + 0.2, -0.45], [dx - 0.32, y + 2.1, 0.45], '#c9d3da');
-  pb.boxMinMax(b.solid, [dx - 0.45, y + 1.05, 0.38], [dx - 0.34, y + 1.1, 0.5], C.brass);
-  pb.boxMinMax(b.solid, [dx - 0.45, y + 0.85, 0.44], [dx - 0.4, y + 1.3, 0.5], C.brass);
-  walls.push({ minX: dx - 0.5, maxX: dx, minY: y, maxY: y + 2.5, minZ: -0.75, maxZ: 0.75 });
+  // Crates, sacks and a barrel along the −z wall, clear of the stairwell exit and of the door to the terrace (+x).
   if (!low) {
-    pb.cylinder(b.glow, [dx - 0.345, y + 1.75, -0.2], 0.12, 0.02, C.cold, { segments: 10, rot: [0, 0, Math.PI / 2] });
-    for (const z of [-1.9, 1.9]) {
-      pb.boxMinMax(b.solid, [dx - 0.85, y, z - 0.3], [dx - 0.2, y + 0.55, z + 0.3], C.wood);
-      for (const dyy of [0.12, 0.42]) pb.boxMinMax(b.solid, [dx - 0.87, y + dyy, z - 0.31], [dx - 0.2, y + dyy + 0.07, z + 0.31], C.woodLight);
-      walls.push({ minX: dx - 0.9, maxX: dx - 0.15, minY: y, maxY: y + 0.6, minZ: z - 0.34, maxZ: z + 0.34 });
+    for (const x of [0.4, 1.4]) {
+      const z = -5.1;
+      pb.boxMinMax(b.solid, [x - 0.32, y, z - 0.3], [x + 0.32, y + 0.55, z + 0.3], C.wood);
+      for (const dyy of [0.12, 0.42]) pb.boxMinMax(b.solid, [x - 0.33, y + dyy, z - 0.31], [x + 0.33, y + dyy + 0.07, z + 0.31], C.woodLight);
+      walls.push({ minX: x - 0.36, maxX: x + 0.36, minY: y, maxY: y + 0.6, minZ: z - 0.34, maxZ: z + 0.34 });
     }
-    pb.sphere(b.solid, [dx - 0.55, y + 0.72, 1.9], [0.3, 0.17, 0.26], C.tile, 8);
-    pb.sphere(b.solid, [dx - 0.6, y + 0.68, -1.9], [0.26, 0.15, 0.24], C.woodLight, 8);
-    pb.cylinder(b.solid, [dx - 1.1, y + 0.4, 3.6], 0.3, 0.8, C.wood, { segments: 10, taper: 0.92 });
-    pb.torus(b.solid, [dx - 1.1, y + 0.55, 3.6], 0.31, 0.02, C.iron, { segments: 10, rot: [Math.PI / 2, 0, 0] });
-    walls.push({ minX: dx - 1.45, maxX: dx - 0.75, minY: y, maxY: y + 0.8, minZ: 3.25, maxZ: 3.95 });
+    pb.sphere(b.solid, [0.4, y + 0.72, -5.1], [0.3, 0.17, 0.26], C.tile, 8);
+    pb.sphere(b.solid, [1.4, y + 0.68, -5.1], [0.26, 0.15, 0.24], C.woodLight, 8);
+    pb.cylinder(b.solid, [-0.8, y + 0.4, 5.1], 0.3, 0.8, C.wood, { segments: 10, taper: 0.92 });
+    pb.torus(b.solid, [-0.8, y + 0.55, 5.1], 0.31, 0.02, C.iron, { segments: 10, rot: [Math.PI / 2, 0, 0] });
+    walls.push({ minX: -1.15, maxX: -0.45, minY: y, maxY: y + 0.8, minZ: 4.75, maxZ: 5.45 });
   }
   return { object: interiorMeshes(ctx, 'kitchen', b), colliders: { floors: [], walls } };
 }
@@ -1370,9 +1512,10 @@ function build(ctx: BuildContext): SceneBuild {
   const cloth = new GeometryBatch();
   const glow = new GeometryBatch();
   const detail = new GeometryBatch();
+  const cabin = new GeometryBatch();
 
   const hull = buildHull(ctx, pb, smooth, solid, detail);
-  buildHead(ctx, pb, smooth, solid);
+  const loungeFloors = buildHead(ctx, pb, smooth, solid, cabin);
   const tail = buildTail(ctx, pb, smooth, solid);
   const finFloors = buildFins(ctx, pb, smooth, detail);
   const tiers = buildTiers(ctx, pb, { solid, glow }, detail);
@@ -1385,6 +1528,8 @@ function build(ctx: BuildContext): SceneBuild {
   add(batchToMesh(smooth, ctx.tracker, { name: 'exterior:smooth', material: ctx.materials.toon, castShadow: true, receiveShadow: true, outlineMaterial: outlines ? ctx.materials.outline : undefined }));
   add(batchToMesh(cloth, ctx.tracker, { name: 'exterior:sails', material: ctx.materials.toon, castShadow: !low, receiveShadow: true }));
   add(batchToMesh(glow, ctx.tracker, { name: 'exterior:glow', material: ctx.materials.glow }));
+  // Lounge shell + floor inside the head: never shadowed by the head itself.
+  add(batchToMesh(cabin, ctx.tracker, { name: 'exterior:cabin', material: ctx.materials.toon, castShadow: false, receiveShadow: false }));
   const detailMesh = batchToMesh(detail, ctx.tracker, { name: 'exterior:detail', material: ctx.materials.toon, castShadow: ctx.level === 'high', receiveShadow: true });
   add(detailMesh);
   for (const s of signs(ctx)) root.add(s);
@@ -1402,12 +1547,13 @@ function build(ctx: BuildContext): SceneBuild {
 
   return {
     root,
-    colliders: mergeColliders(hull, tiers, { floors: finFloors, walls: [...tail, ...mastWalls, ...propWalls] }),
+    colliders: mergeColliders(hull, tiers, { floors: [...finFloors, ...loungeFloors], walls: [...tail, ...mastWalls, ...propWalls] }),
     details: detailMesh ? [{ object: detailMesh, center: new Vector3(-4, 8, 0) }] : [],
     interiors: {
       hall: { zones: ['dining-hall', 'hall-stairs'], build: () => buildHall(ctx) },
       kitchen: { zones: ['kitchen'], build: () => buildKitchen(ctx) },
       quarters: { zones: ['quarters'], build: () => buildQuarters(ctx) },
+      lounge: { zones: ['head-lounge'], build: () => buildLounge(ctx) },
     },
     animate: ocean.update ? [ocean.update] : [],
     sunDirection,

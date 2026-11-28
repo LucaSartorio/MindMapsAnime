@@ -438,6 +438,23 @@ async function main() {
         return `reached y=${s.feet.y.toFixed(2)} (${s.zone})`;
       });
     }
+    await check('the kitchen door opens onto the terrace (no dead end at the stair top)', async () => {
+      const sp = BARATIE_PLAN.spiral;
+      await teleport(page, [sp.cx + sp.rOuter + 0.8, T1_TOP, -0.3], -Math.PI / 2); // just off the top landing, facing +x
+      await holdKey(page, 'KeyW', async () => (await stats(page)).zone === 'terrace', 8000);
+      const s = await stats(page);
+      assert(s.zone === 'terrace' && Math.abs(s.feet.y - T1_TOP) < 0.05, `zone ${s.zone} at ${JSON.stringify(s.feet)}`);
+      return `out on the terrace at x=${s.feet.x.toFixed(2)}`;
+    });
+    await check('the ramp in the head collar leads down into the lounge', async () => {
+      await teleportSpawn(page, baratie.defaultSpawn, -Math.PI / 2); // bow porch, facing the head (+x)
+      await holdKey(page, 'KeyW', async () => (await stats(page)).zone === 'head-lounge', 10_000);
+      await holdKey(page, 'KeyW', async () => false, 1500);
+      const s = await stats(page);
+      assert(s.zone === 'head-lounge' && Math.abs(s.feet.y - BARATIE_PLAN.lounge.floorY) < 0.05, `zone ${s.zone} at ${JSON.stringify(s.feet)}`);
+      assert(s.interiors.includes('lounge'), `lounge not built (${s.interiors})`);
+      return `in the lounge at x=${s.feet.x.toFixed(2)}, y=${s.feet.y.toFixed(2)}`;
+    });
     await check('the fin edge cannot be crossed (no fall into the ocean)', async () => {
       await teleportSpawn(page, 'fin-port', 0); // face −z, outwards
       await holdKey(page, 'KeyW', async () => false, 5000);

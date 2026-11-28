@@ -857,6 +857,7 @@ export const ja = {
     unknown: '不明',
   },
   seoPages: {
+    renders3d: '3Dレンダー',
     home: 'ホーム',
     page: '{{n}}ページ',
     breadcrumbAria: 'パンくずリスト',
@@ -978,6 +979,7 @@ export const ja = {
       corridor: '廊下',
       stairs: '階段',
       upperFloor: '上階',
+      lounge: 'ラウンジ',
     },
     help: {
       observe: 'ドラッグで回転、ホイールまたはピンチでズーム、右ボタンまたは2本指で移動。',

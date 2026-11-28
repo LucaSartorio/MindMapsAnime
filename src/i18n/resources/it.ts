@@ -865,6 +865,7 @@ export const it = {
     unknown: 'Sconosciuto',
   },
   seoPages: {
+    renders3d: 'Render 3D',
     home: 'Home',
     page: 'Pagina {{n}}',
     breadcrumbAria: 'Percorso di navigazione',
@@ -986,6 +987,7 @@ export const it = {
       corridor: 'Corridoio',
       stairs: 'Scale',
       upperFloor: 'Piano superiore',
+      lounge: 'Salottino',
     },
     help: {
       observe: 'Trascina per ruotare, rotellina o pizzico per lo zoom, tasto destro o due dita per spostare.',

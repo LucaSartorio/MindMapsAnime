@@ -16,3 +16,12 @@ export const SCENE_MANIFESTS: readonly SceneManifest[] = [
     status: 'available',
   },
 ];
+
+/**
+ * Public 3D scenes of a world (status `available`; `validate:3d` guarantees they have an ungated loader): the
+ * "3D renders" count on the world overview. Lives here, not in `registry.ts`, so the overview page imports only this
+ * data module (importing the registry reshuffled the shared chunks and grew the map page's preloads).
+ */
+export function countWorldScenes(worldId: string): number {
+  return SCENE_MANIFESTS.filter((m) => m.worldId === worldId && m.status === 'available').length;
+}

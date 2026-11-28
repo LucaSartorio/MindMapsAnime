@@ -859,6 +859,7 @@ export const fr = {
     unknown: 'Inconnu',
   },
   seoPages: {
+    renders3d: 'Rendus 3D',
     home: 'Accueil',
     page: 'Page {{n}}',
     breadcrumbAria: 'Fil d’Ariane',
@@ -980,6 +981,7 @@ export const fr = {
       corridor: 'Couloir',
       stairs: 'Escaliers',
       upperFloor: 'Étage supérieur',
+      lounge: 'Salon',
     },
     help: {
       observe: 'Glissez pour pivoter, molette ou pincement pour zoomer, clic droit ou deux doigts pour déplacer.',
