@@ -994,7 +994,8 @@ export const it = {
       lockHint: 'Clicca sulla scena per guardarti intorno con il mouse.',
     },
     errors: {
-      webgl: 'Questo browser o dispositivo non supporta WebGL: la scheda del luogo resta disponibile.',
+      webgl: 'Esplorazione 3D non disponibile: questo dispositivo non offre WebGL 2. Attiva l\'accelerazione hardware nelle impostazioni del browser o aggiorna i driver grafici.',
+      browser: 'Browser troppo vecchio per l\'esplorazione 3D: aggiornalo almeno a {{browsers}}.',
       load: 'Impossibile caricare la scena 3D.',
       contextLost: 'Il contesto grafico è stato perso.',
       retry: 'Riprova',

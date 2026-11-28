@@ -31,7 +31,7 @@ import {
   type ExplorerReport,
 } from './explorer3d-lab';
 
-import { definition as baratie, PLAN as BARATIE_PLAN, FIN_Y, T1_TOP, T2_TOP } from '../src/features/explorer3d/worlds/onepiece/baratie/config';
+import { definition as baratie, PLAN as BARATIE_PLAN, DECK_Y, FIN_Y, T1_TOP, T2_TOP } from '../src/features/explorer3d/worlds/onepiece/baratie/config';
 
 const PORT = Number(process.env.PORT ?? 4193);
 /**
@@ -46,9 +46,17 @@ const spawnOf = (id: string) => {
 const ellipseZ = (x: number) => BARATIE_PLAN.t1.rz * Math.sqrt(Math.max(0, 1 - ((x - BARATIE_PLAN.t1.cx) / BARATIE_PLAN.t1.rx) ** 2));
 const ROUTES = {
   climbs: [
-    { name: 'outer stairs lead to the terrace', spawn: 'outer-stairs-bottom', level: T1_TOP, interior: null as string | null },
-    { name: 'upper stairs lead to the top terrace', spawn: 'upper-stairs-bottom', level: T2_TOP, interior: null },
-    { name: 'hall stairs lead to the kitchen (middle level)', spawn: 'hall-stairs-bottom', level: T1_TOP, interior: 'kitchen' },
+    { name: 'outer stairs lead to the terrace', spawn: 'outer-stairs-bottom', level: T1_TOP, interior: null as string | null, spiral: null as null | { cx: number; cz: number; r: number; exitYaw: number } },
+    { name: 'upper stairs lead to the top terrace', spawn: 'upper-stairs-bottom', level: T2_TOP, interior: null, spiral: null },
+    { name: 'the fin ramp leads back up to the main deck', spawn: 'fin-port', level: DECK_Y, interior: null, spiral: null },
+    {
+      name: 'spiral stair around the brick column leads to the kitchen (middle level)',
+      spawn: 'hall-stairs-bottom',
+      level: T1_TOP,
+      interior: 'kitchen',
+      // Steer along the walkway (counter-clockwise), then step off the top landing towards +x (yaw −π/2).
+      spiral: { cx: BARATIE_PLAN.spiral.cx, cz: BARATIE_PLAN.spiral.cz, r: (BARATIE_PLAN.spiral.rColumn + BARATIE_PLAN.spiral.rOuter) / 2, exitYaw: -Math.PI / 2 },
+    },
   ],
 };
 const BASE = `http://localhost:${PORT}`;
@@ -208,6 +216,32 @@ const teleport = (page: Page, position: [number, number, number], yaw: number) =
     s.walk.teleport({ id: 'test', zone: '', position: p, yaw: y });
   }, [position, yaw] as const);
 
+/**
+ * In-page autopilot for a spiral stair: every frame turns the walker along the counter-clockwise tangent (pulled back
+ * to radius `r`), and once it is at `level` turns it to `exitYaw`. `null` stops it.
+ */
+const steer = (page: Page, o: { cx: number; cz: number; r: number; exitYaw: number; level: number } | null) =>
+  page.evaluate((opt) => {
+    type W = { feet: { x: number; y: number; z: number }; yaw: number };
+    const g = window as unknown as { __explorer3d: { session: { walk: W } }; __steer?: number };
+    if (g.__steer) cancelAnimationFrame(g.__steer);
+    g.__steer = undefined;
+    if (!opt) return;
+    const tick = () => {
+      const w = g.__explorer3d.session.walk;
+      if (w.feet.y > opt.level - 0.1) w.yaw = opt.exitYaw;
+      else {
+        const a = Math.atan2(w.feet.z - opt.cz, w.feet.x - opt.cx);
+        const dr = Math.hypot(w.feet.x - opt.cx, w.feet.z - opt.cz) - opt.r;
+        const dx = -Math.sin(a) - 1.5 * dr * Math.cos(a);
+        const dz = Math.cos(a) - 1.5 * dr * Math.sin(a);
+        w.yaw = Math.atan2(-dx, -dz);
+      }
+      g.__steer = requestAnimationFrame(tick);
+    };
+    tick();
+  }, o);
+
 function median(xs: number[]): number {
   const s = [...xs].sort((a, b) => a - b);
   return s[Math.floor(s.length / 2)];
@@ -319,7 +353,10 @@ async function main() {
     console.log('[test:3d] 2. open');
     await check('button visible on the location scheda, nothing downloaded yet', async () => {
       await page.getByRole('button', { name: /Explore in 3D/ }).waitFor({ timeout: 20_000 });
+      await page.locator('[data-explorer3d-support="ok"]').waitFor({ timeout: 5000 });
+      assert((await page.getByRole('button', { name: /Explore in 3D/ }).getAttribute('aria-disabled')) === null, 'button disabled on a supported browser');
       assert(!requests.some((u) => isExplorerRequest(u, report)), '3D chunk requested before the click');
+      return 'support probe: ok, button enabled';
     });
     const beforeOpen = requests.length;
     await check('viewer opens and renders', async () => {
@@ -388,8 +425,13 @@ async function main() {
     for (const r of ROUTES.climbs) {
       await check(r.name, async () => {
         await teleportSpawn(page, r.spawn);
-        await holdKey(page, 'KeyW', async () => (await stats(page)).feet.y > r.level - 0.1, 25_000);
-        await holdKey(page, 'KeyW', async () => false, 700);
+        if (r.spiral) await steer(page, { ...r.spiral, level: r.level });
+        try {
+          await holdKey(page, 'KeyW', async () => (await stats(page)).feet.y > r.level - 0.1, 25_000);
+          await holdKey(page, 'KeyW', async () => false, r.spiral ? 1200 : 700);
+        } finally {
+          if (r.spiral) await steer(page, null);
+        }
         const s = await stats(page);
         assert(Math.abs(s.feet.y - r.level) < 0.05, `y=${s.feet.y.toFixed(2)} expected ${r.level}`);
         if (r.interior) assert(s.interiors.includes(r.interior), `${r.interior} not built (${s.interiors})`);
@@ -610,14 +652,39 @@ async function main() {
   console.log('[test:3d] 14. no WebGL');
   const plain = await launchBrowser(['--disable-webgl', '--disable-3d-apis']);
   try {
-    await check('without WebGL: message, no 3D download, scheda still open', async () => {
+    await check('without WebGL: button disabled with a tooltip, click explains, no 3D download', async () => {
       const { page: p, requests } = await newPage(plain);
       await p.goto(BASE + MAP, { waitUntil: 'networkidle' });
-      await p.getByRole('button', { name: /Explore in 3D/ }).click();
-      await p.getByText(/does not support WebGL/).waitFor({ timeout: 5000 });
+      const btn = p.getByRole('button', { name: /Explore in 3D/ });
+      await p.locator('[data-explorer3d-support="webgl"]').waitFor({ timeout: 10_000 });
+      assert((await btn.getAttribute('aria-disabled')) === 'true', 'button not aria-disabled');
+      await btn.hover();
+      await p.getByRole('tooltip').filter({ hasText: /does not provide WebGL 2/ }).waitFor({ state: 'visible', timeout: 5000 });
+      await btn.click({ force: true }); // Playwright treats aria-disabled as not actionable; a real tap still fires
+      await p.getByRole('status').filter({ hasText: /does not provide WebGL 2/ }).waitFor({ timeout: 5000 });
       await sleep(500);
       assert(!requests.some((u) => isExplorerRequest(u, report)), '3D chunk downloaded without WebGL');
       assert((await p.locator('[data-explorer3d="viewer"]').count()) === 0, 'viewer opened');
+    });
+    await check('too old a browser: tooltip names the minimum versions, no 3D download', async () => {
+      const { page: p, requests } = await newPage(plain);
+      // Simulate a browser without the WebGL 2 API at all (pre-2017 engines, Safari ≤ 14).
+      await p.addInitScript(() => {
+        delete (window as unknown as Record<string, unknown>).WebGL2RenderingContext;
+      });
+      await p.goto(BASE + MAP, { waitUntil: 'networkidle' });
+      const btn = p.getByRole('button', { name: /Explore in 3D/ });
+      await p.locator('[data-explorer3d-support="browser"]').waitFor({ timeout: 10_000 });
+      await btn.focus();
+      const tip = p.getByRole('tooltip');
+      await tip.waitFor({ state: 'visible', timeout: 5000 });
+      const text = (await tip.textContent()) ?? '';
+      assert(/too old/.test(text) && /Safari 15/.test(text) && /Chrome 87/.test(text), `tooltip: ${text}`);
+      await btn.click({ force: true }); // Playwright treats aria-disabled as not actionable; a real tap still fires
+      await sleep(500);
+      assert(!requests.some((u) => isExplorerRequest(u, report)), '3D chunk downloaded on an old browser');
+      assert((await p.locator('[data-explorer3d="viewer"]').count()) === 0, 'viewer opened');
+      return text;
     });
   } finally {
     await plain.close();

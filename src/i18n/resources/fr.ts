@@ -988,7 +988,8 @@ export const fr = {
       lockHint: 'Cliquez sur la scène pour regarder autour avec la souris.',
     },
     errors: {
-      webgl: 'Ce navigateur ou appareil ne prend pas en charge WebGL : la fiche du lieu reste disponible.',
+      webgl: 'Exploration 3D indisponible : cet appareil ne fournit pas WebGL 2. Activez l\'accélération matérielle dans les paramètres du navigateur ou mettez à jour les pilotes graphiques.',
+      browser: 'Navigateur trop ancien pour l\'exploration 3D : mettez-le à jour vers au moins {{browsers}}.',
       load: 'Impossible de charger la scène 3D.',
       contextLost: 'Le contexte graphique a été perdu.',
       retry: 'Réessayer',
