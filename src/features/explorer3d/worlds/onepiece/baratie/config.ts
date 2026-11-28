@@ -35,6 +35,8 @@ export const PLAN = {
   /** Stairwell through the kitchen floor: the square around the spiral (exit towards +x). */
   hallStairs: { minX: 0.5 - 2.45, maxX: 0.5 + 2.45, minZ: -2.45, maxZ: 2.45 },
   head: { x0: 14.6, x1: 25.6 },
+  /** Lounge inside the fish head: floor height and the plane of the open mouth (the head shell ends there). */
+  lounge: { floorY: 0.95, xFront: 25.0 },
   /** Deployed fin deck: an oval around the hull, open at the bow where the head sticks out. */
   fins: { cx: -4.5, rx: 30, rz: 23, xMax: 13.4 },
 } as const;
@@ -69,6 +71,7 @@ export const definition: SceneDefinition = {
     { id: 'dining-hall', kind: 'diningHall', interior: true, reconstruction: 'canon', footprint: 'ellipse', bounds: { min: [-18, DECK_Y - 0.5, -10.2], max: [12, T1_TOP - 0.4, 10.2] } },
     { id: 'hall-stairs', kind: 'stairs', interior: true, reconstruction: 'canon', bounds: { min: [PLAN.hallStairs.minX, DECK_Y - 0.5, PLAN.hallStairs.minZ], max: [PLAN.hallStairs.maxX, T1_TOP - 0.1, PLAN.hallStairs.maxZ] } },
     { id: 'kitchen', kind: 'kitchen', interior: true, reconstruction: 'canon', bounds: { min: [-10.5, T1_TOP - 0.3, -6], max: [4.5, T2_TOP - 0.3, 6] } },
+    { id: 'head-lounge', kind: 'lounge', interior: true, reconstruction: 'interpretive', bounds: { min: [15.3, 0.45, -4.6], max: [25.0, 4.4, 4.6] } },
     { id: 'quarters', kind: 'upperFloor', interior: true, reconstruction: 'interpretive', bounds: { min: [-8.1, T2_TOP - 0.3, -3.4], max: [-0.9, T3_TOP, 3.4] } },
   ],
   spawns: [
@@ -82,6 +85,7 @@ export const definition: SceneDefinition = {
     { id: 'upper-stairs-bottom', zone: 'terrace', position: [-8.6, T1_TOP, 7.0], yaw: -Math.PI / 2 },
     { id: 'fin-port', zone: 'fin-port', position: [-3, FIN_Y, -16.5], yaw: Math.PI },
     { id: 'fin-starboard', zone: 'fin-starboard', position: [-3, FIN_Y, 16.5], yaw: 0 },
+    { id: 'head-lounge', zone: 'head-lounge', position: [17.4, 0.95, 0], yaw: -Math.PI / 2 },
     { id: 'stern', zone: 'stern', position: [-21.5, DECK_Y, 4], yaw: -Math.PI / 2 },
   ],
   defaultSpawn: 'bow-porch',
@@ -126,6 +130,7 @@ export const definition: SceneDefinition = {
       'Canon interiors (anime): dining hall with pink-lilac walls, yellow pilasters, mint curtains, pale blue floor, a ceiling radiating from a brick column, a spiral stair (pale treads, maroon rail) around the column up to the kitchen, a round plank bar at its foot, yellow chairs with teal backs; kitchen with steel hoods, copper pipes and pale blue tiles.',
       'From the official model kit only (supplementary, stylized): the hip-roof shape of the top house, ring terraces.',
       'Interpretive: exact proportions (measured on frames, not on drawings), the column position (offset from the hall centre so the kitchen keeps its layout), the outer stair positions, the ramps from the deck to the fins, furniture layout, the top-house interior (bunks), fins shown deployed.',
+      'Interpretive (owner request): the head is open as a lounge — the mouth is a window on the sea instead of the cannon block of the anime, sofas inside, a ramp from the bow porch through a door in the collar.',
       'Hotspot placement inside the ship is interpretive; each hotspot links an entity the dataset already ties to loc-op-baratie.',
       'The signs show the location name from the dataset and the generic word RESTAURANT in a generic font, not the logo of the work.',
     ],

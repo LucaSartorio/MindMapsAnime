@@ -859,6 +859,7 @@ export const de = {
     unknown: 'Unbekannt',
   },
   seoPages: {
+    renders3d: '3D-Renderings',
     home: 'Startseite',
     page: 'Seite {{n}}',
     breadcrumbAria: 'Brotkrümelnavigation',
@@ -980,6 +981,7 @@ export const de = {
       corridor: 'Flur',
       stairs: 'Treppe',
       upperFloor: 'Obergeschoss',
+      lounge: 'Lounge',
     },
     help: {
       observe: 'Ziehen zum Drehen, Mausrad oder Zwei-Finger-Geste zum Zoomen, rechte Maustaste oder zwei Finger zum Verschieben.',

@@ -860,6 +860,7 @@ export const en = {
     unknown: 'Unknown',
   },
   seoPages: {
+    renders3d: '3D renders',
     home: 'Home',
     page: 'Page {{n}}',
     breadcrumbAria: 'Breadcrumb',
@@ -981,6 +982,7 @@ export const en = {
       corridor: 'Corridor',
       stairs: 'Stairs',
       upperFloor: 'Upper floor',
+      lounge: 'Lounge',
     },
     help: {
       observe: 'Drag to rotate, wheel or pinch to zoom, right button or two fingers to pan.',

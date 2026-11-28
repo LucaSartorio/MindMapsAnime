@@ -26,7 +26,7 @@ explains how it works and why, so a future session can add a scene without re-an
 | `types.ts` | types only | contract: manifest, scene definition (zones, spawns, hotspots, provenance), quality |
 | `launcher/manifests.ts` | ordinary (WorldRoute chunk) | which location has a scene, `prototype` / `available` |
 | `launcher/loaders.ts` | ordinary | the only `import()` of scenes; prototype loaders wrapped in `__EXPLORER_3D_PROTOTYPES__` |
-| `launcher/registry.ts`, `store.ts` | ordinary | lookups, browser-support probe (after hydration, cached; `EXPLORER_MIN_BROWSERS`), viewer session state (zustand) |
+| `launcher/registry.ts`, `store.ts` (+ `manifests.ts` → `countWorldScenes`, the "3D renders" fact on the world overview: import it from `manifests.ts`, never from `registry.ts`, or the map page's preloads grow) | ordinary | lookups, browser-support probe (after hydration, cached; `EXPLORER_MIN_BROWSERS`), viewer session state (zustand) |
 | `launcher/Explorer3DButton.tsx` | ordinary | "Explore in 3D" in `LocationDetailsModal` footer (renders nothing without a scene) |
 | `launcher/Explorer3DHost.tsx` | ordinary | mounted in `ModalRoot`; lazy viewer + Suspense + error boundary; closes on route change |
 | `viewer/` | lazy 3D chunk | full-screen dialog UI, hotspot list, quality select, joystick |
