@@ -988,7 +988,8 @@ export const es = {
       lockHint: 'Haz clic en la escena para mirar alrededor con el ratón.',
     },
     errors: {
-      webgl: 'Este navegador o dispositivo no admite WebGL: la ficha del lugar sigue disponible.',
+      webgl: 'Exploración 3D no disponible: este dispositivo no ofrece WebGL 2. Activa la aceleración por hardware en los ajustes del navegador o actualiza los controladores gráficos.',
+      browser: 'Navegador demasiado antiguo para la exploración 3D: actualízalo al menos a {{browsers}}.',
       load: 'No se pudo cargar la escena 3D.',
       contextLost: 'Se perdió el contexto gráfico.',
       retry: 'Reintentar',

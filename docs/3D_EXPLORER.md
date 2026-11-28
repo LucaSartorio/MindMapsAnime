@@ -26,7 +26,7 @@ explains how it works and why, so a future session can add a scene without re-an
 | `types.ts` | types only | contract: manifest, scene definition (zones, spawns, hotspots, provenance), quality |
 | `launcher/manifests.ts` | ordinary (WorldRoute chunk) | which location has a scene, `prototype` / `available` |
 | `launcher/loaders.ts` | ordinary | the only `import()` of scenes; prototype loaders wrapped in `__EXPLORER_3D_PROTOTYPES__` |
-| `launcher/registry.ts`, `store.ts` | ordinary | lookups, WebGL probe (on click), viewer session state (zustand) |
+| `launcher/registry.ts`, `store.ts` | ordinary | lookups, browser-support probe (after hydration, cached; `EXPLORER_MIN_BROWSERS`), viewer session state (zustand) |
 | `launcher/Explorer3DButton.tsx` | ordinary | "Explore in 3D" in `LocationDetailsModal` footer (renders nothing without a scene) |
 | `launcher/Explorer3DHost.tsx` | ordinary | mounted in `ModalRoot`; lazy viewer + Suspense + error boundary; closes on route change |
 | `viewer/` | lazy 3D chunk | full-screen dialog UI, hotspot list, quality select, joystick |
@@ -41,8 +41,8 @@ Build tooling: `scripts/vite/explorer3dGuard.ts` (Rollup plugin), `scripts/valid
 ## 3. Loading path and isolation
 
 ```
-LocationDetailsModal ─ Explorer3DButton (click) ─▶ canUseWebGL()? ─no─▶ inline message, nothing downloaded
-                                     │ yes
+LocationDetailsModal ─ Explorer3DButton ─ effect: probeExplorerSupport() ─browser|webgl─▶ aria-disabled + tooltip, nothing downloaded
+                                     │ ok, then click
                                      ▼
 Explorer3DHost ── import('viewer/Explorer3DViewer') ──▶ [viewer chunk] + [three chunk]
                                      │
@@ -75,7 +75,10 @@ never executes the viewer (three stays an external of `dist-server/` and is neve
 
 ## 4. Scene lifecycle
 
-1. Click → `performance.mark('explorer3d:open')`, WebGL probe, viewer chunk download, location scheda closes.
+1. After hydration the button probes support once (WebGL 2 context + ResizeObserver + Pointer Events, cached): an
+   unsupported browser/device gets an `aria-disabled` button with a tooltip naming the minimum versions (`browser`)
+   or hardware acceleration (`webgl`), and nothing is ever downloaded.
+   Click → `performance.mark('explorer3d:open')`, viewer chunk download, location scheda closes.
 2. Viewer mounts → scene chunk download → `new ExplorerSession(host, module, opts)`:
    `SceneRenderer` (one `WebGLRenderer`, canvas, ResizeObserver, visibility, context-loss listeners) →
    initial quality (`initialAutoLevel`) → `module.build(ctx)` with a fresh `ResourceTracker` and material kit →

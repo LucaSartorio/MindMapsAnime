@@ -989,7 +989,8 @@ export const en = {
       lockHint: 'Click the scene to look around with the mouse.',
     },
     errors: {
-      webgl: 'This browser or device does not support WebGL: the place entry is still available.',
+      webgl: '3D exploration unavailable: this device does not provide WebGL 2. Turn on hardware acceleration in the browser settings or update the graphics drivers.',
+      browser: 'Browser too old for the 3D exploration: update it to at least {{browsers}}.',
       load: 'Could not load the 3D scene.',
       contextLost: 'The graphics context was lost.',
       retry: 'Retry',

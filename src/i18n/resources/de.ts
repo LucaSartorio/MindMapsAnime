@@ -988,7 +988,8 @@ export const de = {
       lockHint: 'Klicke in die Szene, um dich mit der Maus umzusehen.',
     },
     errors: {
-      webgl: 'Dieser Browser oder dieses Gerät unterstützt kein WebGL: der Eintrag des Ortes bleibt verfügbar.',
+      webgl: '3D-Erkundung nicht verfügbar: Dieses Gerät bietet kein WebGL 2. Aktiviere die Hardwarebeschleunigung in den Browsereinstellungen oder aktualisiere die Grafiktreiber.',
+      browser: 'Browser zu alt für die 3D-Erkundung: Aktualisiere ihn mindestens auf {{browsers}}.',
       load: 'Die 3D-Szene konnte nicht geladen werden.',
       contextLost: 'Der Grafikkontext ging verloren.',
       retry: 'Erneut versuchen',
