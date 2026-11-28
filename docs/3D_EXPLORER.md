@@ -188,7 +188,8 @@ new scenes):
   vertex colour (`SOURCE_COLORS`): two-tone walls (outside/inside from the normal), stripes, gradients for free.
 - `segmentWall` (any plan segment; rectangular/arched windows with cross or leaded-diamond glazing, doors with
   fanlights and optional open leaves that keep the doorway walkable, frames → colliders), `wall`
-  (axis-aligned, portholes), `slab`, `stairs` (treads + ramp floor + side walls), `railing`, `latticeBand`
+  (axis-aligned, portholes), `slab`, `stairs` (treads + ramp floor + side walls), `spiralStairs` (helix of wedge
+  treads around a core, one flat floor per tread, posts closer than a player's diameter), `railing`, `latticeBand`
   (balustrades/friezes with X panels), `gableRoof`, `hipRoof`, plans (`ellipsePlan`, `chamferedPlan`, `openLoop`),
   `planFloors` (walkable slices of a convex plan, with stairwell holes), `segmentColliders`
   (`primitives/architecture.ts`).

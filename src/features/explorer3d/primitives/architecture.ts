@@ -151,6 +151,85 @@ export interface StairsSpec {
   tag?: string;
 }
 
+export interface SpiralStairsSpec {
+  cx: number;
+  cz: number;
+  /** Walkway between the core radius and the outer radius (the outer edge carries the balustrade). */
+  rInner: number;
+  rOuter: number;
+  yBottom: number;
+  yTop: number;
+  steps: number;
+  /** Angle (radians, x → z) where the first step starts; the stair climbs counter-clockwise seen from above. */
+  startAngle: number;
+  /** Fraction of a full turn covered by the flight (1 = one turn). */
+  turns: number;
+  color: ColorSpec;
+  railColor: ColorSpec;
+  /** Steps (from the top) left without a balustrade, to step off the flight. */
+  openTop?: number;
+  tag?: string;
+}
+
+/**
+ * Spiral stair around a core (column, newel): wedge treads stacked into a helix for the eye, one flat floor per tread
+ * for the feet (axis-aligned box of the wedge, one step high each, so the walk controller climbs it like any
+ * stair), two posts per tread on the outer edge as colliders (closer than a player's diameter) and a helical handrail.
+ */
+export function spiralStairs(pb: PartBuilder, b: GeometryBatch, s: SpiralStairsSpec): { floors: FloorRect[]; walls: WallBox[] } {
+  const floors: FloorRect[] = [];
+  const walls: WallBox[] = [];
+  const rise = (s.yTop - s.yBottom) / s.steps;
+  const da = (s.turns * Math.PI * 2) / s.steps;
+  const rMid = (s.rInner + s.rOuter) / 2;
+  const depth = s.rOuter - s.rInner;
+  const chord = 2 * s.rOuter * Math.sin(da / 2) + 0.05;
+  const rail: XYZ[] = [];
+  const at = (r: number, a: number, y: number): XYZ => [s.cx + r * Math.cos(a), y, s.cz + r * Math.sin(a)];
+  for (let k = 0; k < s.steps; k++) {
+    const a0 = s.startAngle + k * da;
+    const a1 = a0 + da;
+    const am = (a0 + a1) / 2;
+    const top = s.yBottom + (k + 1) * rise;
+    // Tread + the block under it down to the previous tread: a closed, stepped helix underside.
+    const h = Math.min(rise + 0.22, top - s.yBottom);
+    pb.box(b, at(rMid, am, top - h / 2), [depth, h, chord], s.color, [0, -am, 0]);
+    let minX = Infinity;
+    let maxX = -Infinity;
+    let minZ = Infinity;
+    let maxZ = -Infinity;
+    for (const r of [s.rInner, s.rOuter]) {
+      for (const a of [a0, am, a1]) {
+        const [x, , z] = at(r, a, 0);
+        minX = Math.min(minX, x);
+        maxX = Math.max(maxX, x);
+        minZ = Math.min(minZ, z);
+        maxZ = Math.max(maxZ, z);
+      }
+    }
+    floors.push({ minX, maxX, minZ, maxZ, y: top, tag: s.tag });
+    if (k >= s.steps - (s.openTop ?? 0)) continue;
+    for (const a of [a0, am]) {
+      const [x, , z] = at(s.rOuter - 0.05, a, 0);
+      pb.cylinder(b, [x, top + 0.47, z], 0.035, 0.94, s.railColor, { segments: 5 });
+      walls.push({ minX: x - 0.07, maxX: x + 0.07, minY: top, maxY: top + 1.0, minZ: z - 0.07, maxZ: z + 0.07, tag: s.tag });
+      rail.push(at(s.rOuter - 0.05, a, top + 0.95 - (a === a0 ? rise * 0.5 : 0)));
+    }
+  }
+  for (let i = 1; i < rail.length; i++) {
+    const A = rail[i - 1];
+    const B = rail[i];
+    const dx = B[0] - A[0];
+    const dy = B[1] - A[1];
+    const dz = B[2] - A[2];
+    const len = Math.hypot(dx, dy, dz);
+    const yaw = Math.atan2(-dz, dx);
+    const pitch = Math.asin(dy / len);
+    pb.box(b, [(A[0] + B[0]) / 2, (A[1] + B[1]) / 2, (A[2] + B[2]) / 2], [len + 0.04, 0.09, 0.09], s.railColor, [0, yaw, pitch]);
+  }
+  return { floors, walls };
+}
+
 /** Straight stair flight: treads for the eye, one ramp floor for the feet (smooth climbing, no snagging). */
 export function stairs(pb: PartBuilder, b: GeometryBatch, s: StairsSpec): { floor: FloorRect; walls: WallBox[] } {
   const dir = Math.sign(s.uTop - s.uBottom) || 1;

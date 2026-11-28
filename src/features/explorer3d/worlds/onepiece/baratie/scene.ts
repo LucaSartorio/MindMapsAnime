@@ -12,6 +12,7 @@ import {
   railing,
   segmentWall,
   slab,
+  spiralStairs,
   stairs,
   type Batches,
   type Plan,
@@ -41,54 +42,55 @@ import { definition, DECK_Y, FIN_Y, PLAN, T1_TOP, T2_TOP, T3_TOP } from './confi
  * sails; wooden battle fins deployed on both sides.
  */
 const C = {
-  hull: '#e4592b',
-  hullPlank: '#cc4a22',
-  hullTrim: '#f3ede0',
-  hullWater: '#a43a1c',
+  hull: '#e8706a',
+  hullPlank: '#de6660',
+  hullTrim: '#f6f2ea',
+  hullWater: '#b9484a',
   head: '#f7f4ee',
   headShade: '#dcd6cc',
-  lips: '#f7a11f',
-  lipsDark: '#e2770f',
-  mouth: '#2a1515',
+  lips: '#f26a36',
+  lipsDark: '#d4502a',
+  mouth: '#1e1416',
   iron: '#34383e',
   gold: '#e9b83b',
   eye: '#141414',
-  eyeRing: '#f4c534',
+  eyeRing: '#1a1a1a',
   wall: '#a3dcc6',
   wallLow: '#86c9b1',
-  wallIn: '#f3ead2',
-  wainscot: '#8d5631',
+  wallIn: '#efc6df',
+  wainscot: '#e0b0d2',
   kitchenIn: '#eef1ec',
-  kitchenLow: '#6f8f98',
-  quartersIn: '#d8b07c',
+  kitchenLow: '#cfa04a',
+  quartersIn: '#f6d98e',
   trim: '#f4efe2',
-  lattice: '#6a2c22',
+  lattice: '#6e5266',
+  latticeGap: '#d6ece2',
   frame: '#f0c44a',
   glass: '#5b96cc',
   glassWarm: '#ffd88a',
   deck: '#ecdcb8',
   seam: '#c9b48a',
   stairTread: '#f2ead8',
-  door: '#d4553a',
-  signBlue: '#4f9fd6',
-  fin: '#dcc796',
-  finRim: '#a98c5a',
-  roof: '#ef6b2b',
+  door: '#dd6158',
+  signBlue: '#3f8fb2',
+  fin: '#e6d2a2',
+  finRim: '#d9706a',
+  roof: '#cf4a42',
   roofTop: '#f2efe6',
   chimney: '#d24a2a',
-  mast: '#5aae8b',
-  mastBand: '#f2ecd9',
-  ratline: '#2e3035',
-  sailY: '#f7b42c',
+  mast: '#6cc095',
+  mastBand: '#a8e0c2',
+  ratline: '#3a3236',
+  sailY: '#ee9f45',
   sailW: '#fbf5e6',
-  flag: '#fbf7ee',
-  flagStripe: '#d9452b',
-  tail: '#e4592b',
-  tailTrim: '#f2c94c',
+  flag: '#d9452b',
+  flagStripe: '#fbf7ee',
+  tail: '#d9564c',
+  tailTrim: '#f0c44a',
   tailPanel: '#f4f0e6',
-  floorHall: '#a86a3c',
-  floorSeam: '#8a5129',
-  ceiling: '#f6efdc',
+  floorHall: '#d3e5ef',
+  floorSeam: '#b4cedd',
+  ceiling: '#fff8dc',
   cloth: '#fbf7ef',
   cushion: '#b8423a',
   wood: '#7a4a2a',
@@ -96,8 +98,8 @@ const C = {
   flame: '#ff8a2a',
   steel: '#b8c0c8',
   brass: '#c9a14a',
-  tile: '#e8e4da',
-  tile2: '#cfc9bc',
+  tile: '#dfeaf0',
+  tile2: '#c2d5df',
   plant: '#3f9b55',
   plantDark: '#2d7a45',
   terracotta: '#b86b3c',
@@ -109,28 +111,42 @@ const C = {
   cold: '#9fdcf0',
   mirror: '#cfe6ee',
   bulb: '#fff0c4',
+  brick: '#dc8c50',
+  brickDark: '#c4733f',
+  mortar: '#f1d9b4',
+  stairBlue: '#cddbe8',
+  stairRail: '#6b3a4c',
+  pilaster: '#f0c859',
+  curtain: '#a9e2c6',
+  chairFrame: '#e9c25a',
+  chairBack: '#3fa7a0',
+  barTop: '#a9a35a',
+  copper: '#c77d45',
+  cockpit: '#c9503f',
+  awningR: '#e0475a',
+  awningY: '#f3cf55',
 };
 
-/** Round, slightly egg-shaped hull (wider at mid-length), very full sections: the "bowl" of the reference. */
+/** Round, slightly egg-shaped hull (wider at mid-length); in the anime only a coral band shows above the water. */
 const HULL: HullProfile = {
   xStern: -26,
   xBow: 17.5,
   halfWidth: (t) => 13 * Math.pow(Math.sin(Math.PI * (0.03 + 0.94 * t)), 0.5),
   deckY: () => DECK_Y,
-  keelY: (t) => -3.2 + 0.9 * t * t * t,
-  fullness: 0.8,
+  keelY: (t) => -3.6 + 0.9 * t * t * t,
+  fullness: 0.62,
   stations: 52,
   sectionPoints: 24,
 };
 const hullW = (x: number) => HULL.halfWidth(Math.min(1, Math.max(0, (x - HULL.xStern) / (HULL.xBow - HULL.xStern))));
 
-/** Fish head: a white ball (short neck at the hull, full round front), not an elongated snout. */
-const HEAD = { ...PLAN.head, ry: 5.5, rz: 6.0, cy: DECK_Y - 0.5 };
-const headR = (t: number) => (t < 0.22 ? 0.9 + 0.1 * (t / 0.22) : Math.pow(Math.max(0, 1 - ((t - 0.22) / 0.78) ** 2.4), 1 / 2.4));
-const MOUTH = { x: PLAN.head.x1 - 0.55, y: DECK_Y - 1.35 };
+/** Fish head (anime): an elongated white dome riding low, lips at the water line, a red planked collar behind it. */
+const HEAD = { ...PLAN.head, ry: 4.3, rz: 5.0, cy: DECK_Y - 0.7 };
+const headR = (t: number) => (t < 0.12 ? 0.94 + 0.06 * (t / 0.12) : Math.pow(Math.max(0, 1 - ((t - 0.12) / 0.88) ** 2.2), 1 / 2.2));
+const MOUTH = { x: PLAN.head.x1 - 0.7, y: HEAD.cy - 1.25 };
 
-/** Fins (battle platforms): crescent between the hull side and this ellipse. */
-const FIN = { cx: -3.5, rx: 18.5, rz: 20.5, x0: -16, x1: 9.5 };
+/** Deployed fin deck: between the hull side and this ellipse, cut at `xMax` (the head collar). */
+const FIN = { ...PLAN.fins, x0: PLAN.fins.cx - PLAN.fins.rx };
 const finOuterZ = (x: number) => FIN.rz * Math.sqrt(Math.max(0, 1 - ((x - FIN.cx) / FIN.rx) ** 2));
 
 const tmp = new Color();
@@ -172,9 +188,9 @@ function twoTone(cx: number, cz: number, outside: [string, string, number], insi
 }
 
 function hullColor(p: Vector3): Color {
-  if (p.y > DECK_Y - 0.75) return tmp.set(C.hullTrim);
-  if (p.y < 0.2) return tmp.set(C.hullWater);
-  return tmp.set(Math.floor((p.y + 10) / 0.55) % 2 === 0 ? C.hull : C.hullPlank);
+  if (p.y > DECK_Y - 0.32) return tmp.set(C.hullTrim);
+  if (p.y < 0.15) return tmp.set(C.hullWater);
+  return tmp.set(Math.floor((p.y + 10) / 0.5) % 2 === 0 ? C.hull : C.hullPlank);
 }
 
 function headColor(p: Vector3): Color {
@@ -241,7 +257,7 @@ function hullSeams(ctx: BuildContext): Object3D | null {
   const pos: number[] = [];
   const top = DECK_Y;
   const samples = 56;
-  for (let y = DECK_Y - 1.3; y > 0.4; y -= 0.62) {
+  for (let y = DECK_Y - 0.55; y > 0.3; y -= 0.45) {
     for (const side of [-1, 1]) {
       let prev: [number, number, number] | null = null;
       for (let i = 0; i <= samples; i++) {
@@ -269,6 +285,9 @@ function hullSeams(ctx: BuildContext): Object3D | null {
   return lines;
 }
 
+/** Ramps from the main deck down to the fin deck (one per side), through a gap in the deck balustrade. */
+const FIN_RAMP = { x0: -6, x1: -2, run: 2.4 };
+
 function buildHull(ctx: BuildContext, pb: PartBuilder, smooth: GeometryBatch, solid: GeometryBatch, detail: GeometryBatch): ColliderSet {
   const low = ctx.level === 'low';
   const hull = loftGeometry(
@@ -279,113 +298,190 @@ function buildHull(ctx: BuildContext, pb: PartBuilder, smooth: GeometryBatch, so
   pb.custom(smooth, hull, [0, 0, 0], hullColor);
   pb.custom(solid, flatPolygon(ctx.tracker, deckOutline(HULL, 0.05, 48), DECK_Y), [0, 0, 0], C.deck);
 
-  // Bulwark: lattice balustrade along the deck edge (the iconic dark band with white crosses), open at the fin
-  // roots and where the head joins the hull.
+  // Bulwark: the see-through X lattice of the anime (dark boards on the pale gap colour), open at the two fin ramps
+  // and where the head joins the hull.
   const walls: WallBox[] = [];
+  const floors: FloorRect[] = [];
   const outline = deckOutline(HULL, 0.28, 48);
-  for (const line of splitOutline(outline, (x) => (x > -10 && x < 2) || x > HEAD.x0 - 0.4)) {
-    walls.push(...latticeBand(pb, solid, { points: line, y: DECK_Y, height: 1.0, panel: 0.9, boardColor: C.lattice, crossColor: C.trim, railColor: C.trim, crosses: !low, collide: true }));
+  const lattice = { boardColor: low ? C.lattice : C.latticeGap, crossColor: C.lattice, railColor: C.lattice, crosses: !low };
+  for (const line of splitOutline(outline, (x) => (x > FIN_RAMP.x0 - 0.2 && x < FIN_RAMP.x1 + 0.2) || x > HEAD.x0 - 0.4)) {
+    walls.push(...latticeBand(pb, solid, { points: line, y: DECK_Y, height: 1.0, panel: 0.9, ...lattice, collide: true }));
   }
 
-  // Cannon ports along both sides ("a small array of cannons lined on the sides").
+  // Ramps (three treads each) from the deck edge down to the fin deck.
+  for (const s of [-1, 1]) {
+    const zIn = Math.min(hullW(FIN_RAMP.x0), hullW(FIN_RAMP.x1)) - 0.5;
+    const zOut = zIn + FIN_RAMP.run;
+    const rise = (DECK_Y - FIN_Y) / 3;
+    for (let k = 0; k < 3; k++) {
+      const z0 = zIn + 0.3 + (k * (FIN_RAMP.run - 0.3)) / 3;
+      const z1 = zIn + 0.3 + ((k + 1) * (FIN_RAMP.run - 0.3)) / 3;
+      const top = DECK_Y - (k + 1) * rise;
+      pb.boxMinMax(solid, [FIN_RAMP.x0, top - 0.25, s < 0 ? -z1 : z0], [FIN_RAMP.x1, top, s < 0 ? -z0 : z1], C.deck);
+    }
+    floors.push(
+      s > 0
+        ? { minX: FIN_RAMP.x0, maxX: FIN_RAMP.x1, minZ: zIn, maxZ: zOut, y: DECK_Y, ramp: { axis: 'z', y1: FIN_Y } }
+        : { minX: FIN_RAMP.x0, maxX: FIN_RAMP.x1, minZ: -zOut, maxZ: -zIn, y: FIN_Y, ramp: { axis: 'z', y1: DECK_Y } },
+    );
+    for (const x of [FIN_RAMP.x0 - 0.1, FIN_RAMP.x1 + 0.1]) {
+      pb.box(solid, [x, DECK_Y + 0.1, s * (zIn + FIN_RAMP.run / 2)], [0.12, 0.1, FIN_RAMP.run], C.lattice, [-s * Math.atan2(DECK_Y - FIN_Y, FIN_RAMP.run), 0, 0]);
+      walls.push({ minX: x - 0.06, maxX: x + 0.06, minY: FIN_Y, maxY: DECK_Y + 1, minZ: s < 0 ? -zOut : zIn, maxZ: s < 0 ? -zIn : zOut });
+    }
+  }
+
+  // Cannon ports along both sides ("a small array of cannons lined on the sides"), in the coral band.
   for (let x = -18; x <= 10; x += 4) {
+    if (x > FIN_RAMP.x0 - 1 && x < FIN_RAMP.x1 + 1) continue;
     for (const s of [-1, 1]) {
       const w = hullW(x) * 0.985;
       const slope = (hullW(x + 0.5) - hullW(x - 0.5)) / 1;
       const yaw = s * Math.atan(slope);
-      pb.box(solid, [x, DECK_Y - 1.4, s * w], [0.7, 0.55, 0.3], C.iron, [0, yaw, 0]);
-      if (!low) pb.cylinder(detail, [x, DECK_Y - 1.4, s * (w + 0.35)], 0.13, 0.7, C.iron, { segments: 8, rot: [Math.PI / 2, 0, 0] });
+      pb.box(solid, [x, DECK_Y - 0.75, s * w], [0.62, 0.48, 0.3], C.iron, [0, yaw, 0]);
+      if (!low) pb.cylinder(detail, [x, DECK_Y - 0.75, s * (w + 0.35)], 0.12, 0.7, C.iron, { segments: 8, rot: [Math.PI / 2, 0, 0] });
     }
   }
 
-  // Head back is not walkable; deck floors.
+  // Head collar is not walkable; deck floors.
   walls.push({ minX: HEAD.x0 - 0.3, maxX: HEAD.x0 + 2, minY: DECK_Y - 1, maxY: DECK_Y + 6, minZ: -7, maxZ: 7 });
-  const floors: FloorRect[] = deckFloorSlices(HULL, DECK_Y, { inset: 0.45, slices: 40, xMax: HEAD.x0 - 0.35 });
+  floors.push(...deckFloorSlices(HULL, DECK_Y, { inset: 0.45, slices: 40, xMax: HEAD.x0 - 0.35 }));
   return { floors, walls };
 }
+
+/** Planked colour across a flat face: alternating bands every `w` along x (vertical planks). */
+const planks = (a: string, b: string, w: number): ColorSpec => {
+  const ca = linear(a);
+  const cb = linear(b);
+  return (p) => (Math.floor((p.x + p.z + 100) / w) % 2 === 0 ? ca : cb);
+};
 
 function buildHead(ctx: BuildContext, pb: PartBuilder, smooth: GeometryBatch, solid: GeometryBatch): void {
   const low = ctx.level === 'low';
   const rings = ellipsoidRings(HEAD.x0, HEAD.x1, low ? 22 : 40, low ? 20 : 36, (t) => HEAD.ry * headR(t), (t) => HEAD.rz * headR(t), () => HEAD.cy);
   pb.custom(smooth, loftGeometry(ctx.tracker, rings, { closed: true, capStart: true, capEnd: true, flip: true }), [0, 0, 0], headColor);
-  // Gold collar where the detachable head meets the hull.
-  pb.torus(smooth, [HEAD.x0 + 0.25, HEAD.cy, 0], HEAD.ry * 1.01, 0.32, C.gold, { segments: 36, rot: [0, Math.PI / 2, 0], scale: [HEAD.rz / HEAD.ry, 1, 1] });
-  // Big "duck" lips: an elliptic torus around a dark mouth, three cannon muzzles inside.
-  // Duck lips: wide, flat, protruding forward and slightly up (upper lip overhangs), around a dark mouth.
-  pb.sphere(smooth, [MOUTH.x + 0.1, MOUTH.y, 0], [0.9, 1.0, 2.3], C.mouth, 20);
-  pb.torus(smooth, [MOUTH.x + 0.45, MOUTH.y, 0], 1, 0.6, C.lips, { segments: 30, rot: [0, Math.PI / 2, -0.14], scale: [2.6, 1.3, 2.0] });
-  pb.torus(smooth, [MOUTH.x + 1.15, MOUTH.y + 0.05, 0], 1, 0.28, C.lipsDark, { segments: 30, rot: [0, Math.PI / 2, -0.14], scale: [2.3, 1.02, 1.1] });
-  for (const z of [-0.85, 0, 0.85]) {
-    pb.cylinder(solid, [MOUTH.x + 0.35, MOUTH.y, z], 0.27, 1.3, C.iron, { segments: 12, rot: [0, 0, -Math.PI / 2] });
-    pb.cylinder(solid, [MOUTH.x + 1.0, MOUTH.y, z], 0.34, 0.16, C.iron, { segments: 12, rot: [0, 0, -Math.PI / 2] });
+
+  // Red planked collar block where the detachable head meets the hull, framed in yellow (anime aerials).
+  const collarTop = DECK_Y + 3.0;
+  const collarBottom = 0.2;
+  pb.boxMinMax(solid, [HEAD.x0 - 0.35, collarBottom, -5.4], [HEAD.x0 + 0.9, collarTop, 5.4], planks(C.cockpit, '#b9443a', 0.45));
+  pb.boxMinMax(solid, [HEAD.x0 + 0.88, collarBottom, -5.55], [HEAD.x0 + 1.05, collarTop + 0.12, 5.55], C.frame);
+  pb.boxMinMax(solid, [HEAD.x0 - 0.45, collarTop, -5.55], [HEAD.x0 + 1.05, collarTop + 0.18, 5.55], C.frame);
+
+  // Rolled lips (anime): a thick glossy orange-red ring around a wide, tall, gaping mouth at the water line.
+  pb.sphere(smooth, [MOUTH.x - 0.2, MOUTH.y, 0], [1.2, 1.7, 2.6], C.mouth, 20);
+  pb.torus(smooth, [MOUTH.x + 0.35, MOUTH.y, 0], 1, 0.62, C.lips, { segments: 32, rot: [0, Math.PI / 2, 0], scale: [2.75, 1.85, 1.15] });
+  pb.torus(smooth, [MOUTH.x + 0.85, MOUTH.y, 0], 1, 0.22, C.lipsDark, { segments: 30, rot: [0, Math.PI / 2, 0], scale: [2.5, 1.62, 0.6] });
+  // Grey cannon block with two muzzles inside the mouth.
+  pb.boxMinMax(solid, [MOUTH.x - 1.4, MOUTH.y - 0.75, -1.25], [MOUTH.x - 0.25, MOUTH.y + 0.75, 1.25], '#8e959c');
+  for (const z of [-0.6, 0.6]) {
+    pb.cylinder(solid, [MOUTH.x + 0.1, MOUTH.y, z], 0.34, 1.1, C.iron, { segments: 12, rot: [0, 0, -Math.PI / 2] });
+    if (!low) for (const dx of [-0.2, 0.25]) pb.cylinder(solid, [MOUTH.x + dx, MOUTH.y, z], 0.4, 0.12, '#6a7178', { segments: 12, rot: [0, 0, -Math.PI / 2] });
   }
-  // Small black eyes with a yellow ring, high on the head (reference: friendly, round).
-  const ex = HEAD.x0 + (HEAD.x1 - HEAD.x0) * 0.6;
-  const ey = HEAD.cy + 2.7;
+
+  // Round eyes: white disc, black pupil, black outline, set on the upper flanks.
+  const ex = HEAD.x0 + (HEAD.x1 - HEAD.x0) * 0.58;
+  const ey = HEAD.cy + 1.9;
   const t = (ex - HEAD.x0) / (HEAD.x1 - HEAD.x0);
   const k = headR(t);
   const yRel = (ey - HEAD.cy) / (HEAD.ry * k);
   const ez = HEAD.rz * k * Math.sqrt(Math.max(0, 1 - yRel * yRel));
   for (const s of [-1, 1]) {
-    const tilt = -s * 0.55;
-    pb.sphere(smooth, [ex, ey, s * (ez - 0.05)], [0.62, 0.62, 0.3], C.eye, 14, [tilt, 0, 0]);
-    pb.torus(smooth, [ex, ey, s * (ez - 0.02)], 0.78, 0.13, C.eyeRing, { segments: 20, rot: [tilt, 0, 0] });
-    pb.sphere(smooth, [ex + 0.2, ey + 0.22, s * (ez + 0.18)], 0.13, C.head, 8);
+    const tilt = -s * 0.5;
+    pb.sphere(smooth, [ex, ey, s * (ez - 0.12)], [0.95, 0.95, 0.32], '#ffffff', 16, [tilt, 0, 0]);
+    pb.torus(smooth, [ex, ey, s * (ez - 0.05)], 0.95, 0.09, C.eyeRing, { segments: 22, rot: [tilt, 0, 0] });
+    pb.sphere(smooth, [ex + 0.05, ey + 0.05, s * (ez + 0.08)], [0.44, 0.48, 0.2], C.eye, 12, [tilt, 0, 0]);
+  }
+
+  // Cockpit on the crown (episode 25): yellow riveted rim, red planks inside, striped scalloped awning on four poles.
+  const cx = HEAD.x0 + (HEAD.x1 - HEAD.x0) * 0.32;
+  const top = HEAD.cy + HEAD.ry * headR((cx - HEAD.x0) / (HEAD.x1 - HEAD.x0));
+  pb.cylinder(solid, [cx, top - 0.25, 0], 1.7, 1.0, planks(C.cockpit, '#b9443a', 0.35), { segments: 18 });
+  pb.torus(smooth, [cx, top + 0.25, 0], 1.75, 0.16, C.frame, { segments: 24, rot: [Math.PI / 2, 0, 0] });
+  const awY = top + 2.4;
+  for (const [dx, dz] of [[-1.5, -1.5], [-1.5, 1.5], [1.3, -1.5], [1.3, 1.5]] as const) pb.cylinder(solid, [cx + dx, top + 1.15, dz], 0.05, 2.5, C.steel, { segments: 5 });
+  const stripes = 8;
+  for (let i = 0; i < stripes; i++) {
+    const z0 = -1.9 + (3.8 * i) / stripes;
+    const col = i % 2 === 0 ? C.awningR : C.awningY;
+    pb.box(solid, [cx - 0.1, awY, z0 + 3.8 / stripes / 2], [3.3, 0.1, 3.8 / stripes + 0.01], col, [0, 0, -0.12]);
+    if (!low) pb.cylinder(solid, [cx + 1.55, awY - 0.38, z0 + 3.8 / stripes / 2], 0.24, 0.05, col, { segments: 10, rot: [0, 0, Math.PI / 2], arc: { start: Math.PI, length: Math.PI } });
   }
 }
 
 function buildTail(ctx: BuildContext, pb: PartBuilder, smooth: GeometryBatch, solid: GeometryBatch): WallBox[] {
-  // Tall stern plate (official model kit): orange body, yellow rim, white panel, dark bars.
-  const body: Array<[number, number]> = [[0, 0], [3.4, 0], [4.2, 0.8], [4.2, 7.2], [3.4, 8.2], [0.6, 8.2], [0, 7.4]];
-  const rim: Array<[number, number]> = [[-0.25, -0.2], [3.6, -0.2], [4.5, 0.7], [4.5, 7.4], [3.6, 8.5], [0.5, 8.5], [-0.25, 7.6]];
-  const panel: Array<[number, number]> = [[0.5, 0.9], [2.6, 0.9], [2.6, 6.2], [0.5, 6.2]];
+  // Tall stern plate (anime: red planks, thick yellow frame, two wooden cross bars).
+  const body: Array<[number, number]> = [[0, 0], [3.4, 0], [4.2, 0.8], [4.2, 7.6], [3.4, 8.6], [0.6, 8.6], [0, 7.8]];
+  const rim: Array<[number, number]> = [[-0.3, -0.2], [3.65, -0.2], [4.55, 0.7], [4.55, 7.8], [3.65, 8.95], [0.5, 8.95], [-0.3, 8.0]];
   const x0 = -22.2;
+  const y0 = DECK_Y - 0.6;
   const yaw: XYZ = [0, Math.PI, 0];
-  pb.custom(smooth, extrudedSilhouette(ctx.tracker, rim, 0.55, 0.05, 2), [x0, DECK_Y - 0.4, 0], C.tailTrim, yaw);
-  pb.custom(smooth, extrudedSilhouette(ctx.tracker, body, 0.8, 0.06, 2), [x0, DECK_Y - 0.4, 0], C.tail, yaw);
-  pb.custom(smooth, extrudedSilhouette(ctx.tracker, panel, 0.92, 0.03, 1), [x0, DECK_Y - 0.4, 0], C.tailPanel, yaw);
-  for (const y of [2.2, 4.6]) pb.box(solid, [x0 - 1.6, DECK_Y - 0.4 + y, 0], [1.8, 0.22, 1.02], C.iron);
+  pb.custom(smooth, extrudedSilhouette(ctx.tracker, rim, 0.55, 0.05, 2), [x0, y0, 0], C.tailTrim, yaw);
+  pb.custom(smooth, extrudedSilhouette(ctx.tracker, body, 0.8, 0.06, 2), [x0, y0, 0], planks(C.tail, '#c84a42', 0.6), yaw);
+  for (const y of [2.6, 5.6]) pb.box(solid, [x0 - 2.1, y0 + y, 0], [4.9, 0.42, 1.0], C.woodLight);
   return [{ minX: x0 - 4.6, maxX: x0 + 0.3, minY: DECK_Y - 1, maxY: DECK_Y + 8, minZ: -0.6, maxZ: 0.6 }];
 }
 
+/** x of the hull stern at half-width `z` (numerical: hullW grows monotonically over the stern half). */
+function hullSternX(z: number): number {
+  let lo = HULL.xStern;
+  let hi = -4;
+  if (hullW(hi) < z) return NaN;
+  for (let i = 0; i < 30; i++) {
+    const m = (lo + hi) / 2;
+    if (hullW(m) < z) lo = m;
+    else hi = m;
+  }
+  return (lo + hi) / 2;
+}
+
 function buildFins(ctx: BuildContext, pb: PartBuilder, smooth: GeometryBatch, detail: GeometryBatch): FloorRect[] {
-  const samples = ctx.level === 'low' ? 16 : 30;
+  const low = ctx.level === 'low';
+  const samples = low ? 22 : 44;
+  // Half platform (z ≥ 0): outer ellipse from the collar to the stern axis, then back along the hull side.
   const pts: Array<[number, number]> = [];
   for (let i = 0; i <= samples; i++) {
-    const x = FIN.x0 + ((FIN.x1 - FIN.x0) * i) / samples;
+    const x = FIN.xMax - ((FIN.xMax - FIN.x0) * i) / samples;
     pts.push([x, finOuterZ(x)]);
   }
-  for (let i = samples; i >= 0; i--) {
-    const x = FIN.x0 + ((FIN.x1 - FIN.x0) * i) / samples;
-    pts.push([x, hullW(x) - 0.15]);
+  pts.push([HULL.xStern - 0.2, 0]);
+  for (let i = 0; i <= samples; i++) {
+    const x = HULL.xStern + ((FIN.xMax - HULL.xStern) * i) / samples;
+    pts.push([x, Math.max(0, hullW(x) - 0.3)]);
   }
-  const geo = extrudedSilhouette(ctx.tracker, pts, 0.38, 0.06, 2);
-  const yC = FIN_Y - 0.25;
+  const geo = extrudedSilhouette(ctx.tracker, pts.reverse(), 0.45, 0.06, 2);
+  const yC = FIN_Y - 0.285; // slab centred on yC: 0.45 thick + 0.06 bevel → top face at FIN_Y
   const floors: FloorRect[] = [];
+  const rimColor = linear(C.finRim);
+  const deckColor = linear(C.fin);
+  // Plank colour on the flat faces, coral on the edge faces (episode 25 aerial: a pink rim with visible thickness).
+  const finColor: ColorSpec = (_p, n) => (Math.abs(n.y) > 0.7 ? deckColor : rimColor);
   for (const s of [-1, 1]) {
     // Shape Y → world ±Z (outwards), extrusion → world Y.
-    pb.custom(smooth, geo, [0, yC, 0], C.fin, [(s * Math.PI) / 2, 0, 0]);
-    // Rim plank along the outer edge + radial seams (planks), seams only where they are visible.
+    pb.custom(smooth, geo, [0, yC, 0], finColor, [(s * Math.PI) / 2, 0, 0]);
+    // Coral rim band along the outer edge, on top of the planks.
     for (let i = 0; i < samples; i++) {
-      const [ax, az] = pts[i];
-      const [bx, bz] = pts[i + 1];
+      const [ax, az] = pts[pts.length - 1 - i];
+      const [bx, bz] = pts[pts.length - 2 - i];
       const len = Math.hypot(bx - ax, bz - az);
-      pb.box(smooth, [(ax + bx) / 2, FIN_Y + 0.02, s * ((az + bz) / 2 - 0.25)], [len + 0.05, 0.12, 0.5], C.finRim, [0, Math.atan2(-(s * (bz - az)), bx - ax), 0]);
+      if (len < 0.05 || az < 0.5 || bz < 0.5) continue;
+      pb.box(smooth, [(ax + bx) / 2, FIN_Y + 0.04, s * ((az + bz) / 2 - 0.22)], [len + 0.06, 0.1, 0.44], C.finRim, [0, Math.atan2(-(s * (bz - az)), bx - ax), 0]);
     }
-    if (ctx.level !== 'low') {
-      for (let x = FIN.x0 + 1.2; x < FIN.x1 - 0.6; x += 1.1) {
-        const zi = hullW(x);
-        const zo = finOuterZ(x) - 0.5;
-        if (zo - zi < 0.6) continue;
-        pb.box(detail, [x, FIN_Y + 0.01, s * (zi + zo) / 2], [0.05, 0.02, zo - zi], C.seam);
+    // Planks parallel to the ship (episode 25 aerial): seams along x, interrupted by the hull.
+    if (!low) {
+      for (let z = 1.1; z < FIN.rz - 0.6; z += 1.1) {
+        const xa = FIN.cx - FIN.rx * Math.sqrt(Math.max(0, 1 - (z / FIN.rz) ** 2)) + 0.4;
+        const xOuterMax = Math.min(FIN.xMax - 0.2, FIN.cx + FIN.rx * Math.sqrt(Math.max(0, 1 - (z / FIN.rz) ** 2)) - 0.4);
+        const xs = hullSternX(z);
+        const segs: Array<[number, number]> = Number.isNaN(xs) ? [[xa, xOuterMax]] : [[xa, xs - 0.3]];
+        for (const [x0, x1] of segs) if (x1 - x0 > 0.5) pb.box(detail, [(x0 + x1) / 2, FIN_Y + 0.01, s * z], [x1 - x0, 0.02, 0.05], C.seam);
       }
     }
-    // Walkable slices.
-    const n = 22;
+    // Walkable slices from the hull side (or the stern axis) to the rim.
+    const n = 40;
     for (let i = 0; i < n; i++) {
-      const a = FIN.x0 + ((FIN.x1 - FIN.x0) * i) / n;
-      const b = FIN.x0 + ((FIN.x1 - FIN.x0) * (i + 1)) / n;
-      const zin = Math.max(hullW(a), hullW(b), hullW((a + b) / 2)) - 0.55;
+      const a = FIN.x0 + ((FIN.xMax - FIN.x0) * i) / n;
+      const b = FIN.x0 + ((FIN.xMax - FIN.x0) * (i + 1)) / n;
+      const zin = a < HULL.xStern && b < HULL.xStern ? 0 : Math.max(0, Math.max(hullW(a), hullW(b), hullW((a + b) / 2)) - 0.55);
       const zout = Math.min(finOuterZ(a), finOuterZ(b)) - 0.45;
       if (zout - zin < 0.6) continue;
       floors.push({ minX: a, maxX: b, minZ: s < 0 ? -zout : zin, maxZ: s < 0 ? -zin : zout, y: FIN_Y });
@@ -399,10 +495,20 @@ function buildFins(ctx: BuildContext, pb: PartBuilder, smooth: GeometryBatch, de
 function t1Openings(i: number, len: number): SegmentOpening[] {
   const n = PLAN.t1.segments;
   if (i === n - 1) return [{ at: len / 2, width: 2.1, bottom: 0, top: 3.5, kind: 'door', arched: true }]; // front
+  if (i === 0 || i === n - 2) return []; // portholes beside the main door
   if (i === n / 2 - 1) return [{ at: len / 2, width: 1.6, bottom: 0, top: 3.0, kind: 'door', arched: true }]; // back
   if (i === Math.round(n / 4) - 1) return [{ at: len / 2, width: 1.6, bottom: 0, top: 3.0, kind: 'door', arched: true }]; // starboard
   if (len < 2.2) return [];
   return [{ at: len / 2, width: Math.min(1.5, len - 1), bottom: 1.15, top: 3.75, kind: 'arch' }];
+}
+
+/** Anime X lattice: dark boards over the pale gap colour (on low quality a plain dark band). */
+const latticeColors = (low: boolean) => ({ boardColor: low ? C.lattice : C.latticeGap, crossColor: C.lattice, railColor: C.lattice, crosses: !low });
+
+/** Round porthole with a thick yellow rim on a wall whose outward normal is (sin θ, 0, cos θ). */
+function porthole(pb: PartBuilder, b: GeometryBatch, at: XYZ, theta: number, r: number): void {
+  pb.torus(b, at, r, r * 0.22, C.frame, { segments: 18, rot: [0, theta, 0] });
+  pb.sphere(b, at, [r * 0.95, r * 0.95, 0.05], C.glass, 14, [0, theta, 0]);
 }
 
 function buildTiers(ctx: BuildContext, pb: PartBuilder, b: Batches, detail: GeometryBatch): ColliderSet {
@@ -423,9 +529,32 @@ function buildTiers(ctx: BuildContext, pb: PartBuilder, b: Batches, detail: Geom
     const c = p1[(i + 1) % p1.length];
     const len = Math.hypot(c[0] - a[0], c[1] - a[1]);
     walls.push(...segmentWall(pb, b, { a, b: c, y0: DECK_Y, height: T1_TOP - DECK_Y, thickness: 0.3, color: t1Color, ...glassFrame, openings: t1Openings(i, len) }));
-    // White fascia under the terrace, slightly proud of the wall.
+    // White fascia under the terrace, slightly proud of the wall, carried by white corbels (episode 21).
     const yaw = Math.atan2(-(c[1] - a[1]), c[0] - a[0]);
-    pb.box(b.solid, [(a[0] + c[0]) / 2, T1_TOP - 0.2, (a[1] + c[1]) / 2], [len + 0.1, 0.4, 0.46], C.trim, [0, yaw, 0]);
+    pb.box(b.solid, [(a[0] + c[0]) / 2, T1_TOP - 0.2, (a[1] + c[1]) / 2], [len + 0.1, 0.4, 0.62], C.trim, [0, yaw, 0]);
+    if (!low) {
+      const nx = (a[0] - cx) / PLAN.t1.rx;
+      const nz = (a[1] - cz) / PLAN.t1.rz;
+      const l = Math.hypot(nx, nz);
+      pb.box(b.solid, [a[0] + (nx / l) * 0.3, T1_TOP - 0.75, a[1] + (nz / l) * 0.3], [0.22, 0.7, 0.3], C.trim, [0, Math.atan2(nx, nz), 0]);
+    }
+  }
+  // Main entrance (bow face): thick yellow arch with the name band, a yellow-rimmed porthole each side, a wooden step.
+  {
+    const x = cx + PLAN.t1.rx + 0.22;
+    for (const z of [-1.27, 1.27]) pb.boxMinMax(b.solid, [x - 0.2, DECK_Y, z - 0.2], [x + 0.12, DECK_Y + 2.45, z + 0.2], C.frame);
+    pb.torus(b.solid, [x - 0.04, DECK_Y + 2.45, 0], 1.27, 0.21, C.frame, { segments: 20, arc: Math.PI, rot: [0, Math.PI / 2, 0], scale: [1, 1, 1.6] });
+    pb.boxMinMax(b.solid, [x - 0.1, DECK_Y, -1.4], [x + 0.85, DECK_Y + 0.12, 1.4], C.woodLight);
+    for (const i of [0, PLAN.t1.segments - 2]) {
+      const m0 = p1[i];
+      const m1 = p1[i + 1];
+      const mx = (m0[0] + m1[0]) / 2;
+      const mz = (m0[1] + m1[1]) / 2;
+      const nx = (mx - cx) / PLAN.t1.rx ** 2;
+      const nz = (mz - cz) / PLAN.t1.rz ** 2;
+      const l = Math.hypot(nx, nz);
+      porthole(pb, b.solid, [mx + (nx / l) * 0.17, DECK_Y + 2.0, mz + (nz / l) * 0.17], Math.atan2(nx, nz), 0.42);
+    }
   }
   // T1 roof = terrace ring (around T2) + ceiling of the hall (with the stairwell).
   pb.custom(b.solid, flatShape(ctx.tracker, p1, [p2], T1_TOP, 'up'), [0, 0, 0], C.deck);
@@ -435,7 +564,7 @@ function buildTiers(ctx: BuildContext, pb: PartBuilder, b: Batches, detail: Geom
     const mx = (p[0] + q[0]) / 2;
     return mx > -7.6 && mx < -4.4 && (p[1] + q[1]) / 2 < 0;
   });
-  walls.push(...latticeBand(pb, b.solid, { points: p1, closed: true, gaps: [gapIdx], y: T1_TOP, height: 0.95, panel: 0.9, boardColor: C.lattice, crossColor: C.trim, railColor: C.trim, crosses: !low, collide: true }));
+  walls.push(...latticeBand(pb, b.solid, { points: p1, closed: true, gaps: [gapIdx], y: T1_TOP, height: 0.95, panel: 0.9, ...latticeColors(low), collide: true }));
 
   // ---- T2: octagonal kitchen (canon: middle level), sign band on the bow face.
   const t2Color = twoTone(PLAN.t2.cx, PLAN.t2.cz, [C.wall, C.wallLow, T1_TOP + 0.5], [C.kitchenIn, C.kitchenLow, T1_TOP + 1.0]);
@@ -456,11 +585,11 @@ function buildTiers(ctx: BuildContext, pb: PartBuilder, b: Batches, detail: Geom
     walls.push(...segmentWall(pb, b, { a, b: c, y0: T1_TOP, height: T2_TOP - T1_TOP, thickness: 0.3, color: t2Color, ...glassFrame, openings: t2Openings[i] }));
     pb.box(b.solid, [(a[0] + c[0]) / 2, T2_TOP - 1.0, (a[1] + c[1]) / 2], [len + 0.12, 0.62, 0.42], C.trim, [0, yaw, 0]);
   }
-  latticeBand(pb, b.solid, { points: p2, closed: true, y: T2_TOP - 0.68, height: 0.62, panel: 0.75, boardColor: C.lattice, crossColor: C.trim, railColor: C.lattice, crosses: !low, collide: false, thickness: 0.4 });
+  latticeBand(pb, b.solid, { points: p2, closed: true, y: T2_TOP - 0.68, height: 0.62, panel: 0.75, ...latticeColors(low), collide: false, thickness: 0.4 });
   // T2 roof: upper terrace ring around T3; its balustrade opens where the upper stairs arrive (+z face).
   pb.custom(b.solid, flatShape(ctx.tracker, p2, [p3], T2_TOP, 'up'), [0, 0, 0], C.deck);
   const t2Rail = openLoop(p2, 2, [0.95, PLAN.t2.cz + PLAN.t2.hz], [-1.05, PLAN.t2.cz + PLAN.t2.hz]);
-  walls.push(...latticeBand(pb, b.solid, { points: t2Rail, y: T2_TOP, height: 0.9, panel: 0.8, boardColor: C.lattice, crossColor: C.trim, railColor: C.trim, crosses: !low, collide: true }));
+  walls.push(...latticeBand(pb, b.solid, { points: t2Rail, y: T2_TOP, height: 0.9, panel: 0.8, ...latticeColors(low), collide: true }));
 
   // ---- T3: the cooks' quarters, hip roof with a white lantern top and a small chimney.
   const t3Color = twoTone(PLAN.t3.cx, PLAN.t3.cz, [C.wall, C.wallLow, T2_TOP + 0.4], [C.quartersIn, C.wood, T2_TOP + 0.9]);
@@ -479,10 +608,16 @@ function buildTiers(ctx: BuildContext, pb: PartBuilder, b: Batches, detail: Geom
   hipRoof(pb, b.solid, { cx: PLAN.t3.cx, cz: PLAN.t3.cz, hx: PLAN.t3.hx, hz: PLAN.t3.hz, y: T3_TOP, rise: 2.3, topRatio: 0.42, overhang: 0.5, color: C.roof, topColor: C.roofTop });
   pb.box(b.solid, [PLAN.t3.cx + 1.2, T3_TOP + 2.0, -1.4], [0.7, 1.2, 0.7], C.chimney);
   pb.box(b.solid, [PLAN.t3.cx + 1.2, T3_TOP + 2.65, -1.4], [0.85, 0.15, 0.85], C.trim);
-  // Scalloped yellow trim under the eaves (dots), a detail that reads strongly in the reference.
-  if (!low) {
+  // Scalloped yellow/white trim under the eaves and a red/white striped arch over the top-house door (episodes 25, 30).
+  {
     const { hx, hz } = PLAN.t3;
-    for (let k = -3; k <= 3; k++) pb.sphere(detail, [PLAN.t3.cx + hx + 0.18, T3_TOP - 0.12, (k * hz) / 3.6], 0.16, C.frame, 6);
+    const fx = PLAN.t3.cx + hx + 0.16;
+    if (!low) for (let k = -6; k <= 6; k++) pb.cylinder(detail, [fx + 0.06, T3_TOP - 0.12, (k * hz) / 6.6], 0.27, 0.05, k % 2 ? C.trim : C.frame, { segments: 10, rot: [0, 0, Math.PI / 2], arc: { start: Math.PI, length: Math.PI } });
+    const stripe = (p: Vector3): Color => {
+      const a = Math.atan2(p.y - (T2_TOP + 1.8), p.z - PLAN.t3.cz);
+      return tmp.set(Math.floor((a / Math.PI) * 9) % 2 === 0 ? C.flag : C.trim);
+    };
+    pb.torus(b.solid, [fx, T2_TOP + 1.8, PLAN.t3.cz], 0.84, 0.2, stripe, { segments: 24, arc: Math.PI, rot: [0, Math.PI / 2, 0] });
   }
 
   // ---- Stairs: deck → T1 terrace (outside, −z), T1 → T2 terrace (outside, +z).
@@ -490,14 +625,14 @@ function buildTiers(ctx: BuildContext, pb: PartBuilder, b: Batches, detail: Geom
   floors.push(s1.floor);
   walls.push(...s1.walls);
   floors.push(slab(pb, b.solid, { minX: -6.6, maxX: -5, minZ: -11.6, maxZ: -9.3, y: T1_TOP, thickness: 0.3, color: C.deck })!);
-  walls.push(...latticeBand(pb, b.solid, { points: [[-5, -11.55], [-6.55, -11.55], [-6.55, -10.1]], y: T1_TOP, height: 0.95, panel: 0.8, boardColor: C.lattice, crossColor: C.trim, railColor: C.trim, crosses: !low, collide: true }));
+  walls.push(...latticeBand(pb, b.solid, { points: [[-5, -11.55], [-6.55, -11.55], [-6.55, -10.1]], y: T1_TOP, height: 0.95, panel: 0.8, ...latticeColors(low), collide: true }));
   pb.box(b.solid, [-5.8, (DECK_Y + T1_TOP) / 2, -11.5], [0.3, T1_TOP - DECK_Y, 0.3], C.lattice);
 
   const s2 = stairs(pb, b.solid, { axis: 'x', uBottom: -7, uTop: -1, c0: 6.4, c1: 7.6, yBottom: T1_TOP, yTop: T2_TOP, steps: 13, color: C.stairTread, stringerColor: C.lattice, sides: true });
   floors.push(s2.floor);
   walls.push(...s2.walls);
   floors.push(slab(pb, b.solid, { minX: -1, maxX: 0.95, minZ: 5.3, maxZ: 7.6, y: T2_TOP, thickness: 0.3, color: C.deck })!);
-  walls.push(...latticeBand(pb, b.solid, { points: [[-1, 7.55], [0.9, 7.55], [0.9, 6.1]], y: T2_TOP, height: 0.9, panel: 0.8, boardColor: C.lattice, crossColor: C.trim, railColor: C.trim, crosses: !low, collide: true }));
+  walls.push(...latticeBand(pb, b.solid, { points: [[-1, 7.55], [0.9, 7.55], [0.9, 6.1]], y: T2_TOP, height: 0.9, panel: 0.8, ...latticeColors(low), collide: true }));
 
   // ---- Walkable floors: T1 roof (terrace + kitchen floor, minus the hall stairwell), T2 roof (+ quarters floor).
   floors.push(...planFloors(p1, T1_TOP, { slices: 34, inset: 0.35, holes: [PLAN.hallStairs] }));
@@ -511,31 +646,46 @@ function buildMasts(ctx: BuildContext, pb: PartBuilder, solid: GeometryBatch, cl
   const sailY = linear(C.sailY);
   const sailW = linear(C.sailW);
   const stripes = (u: number): [number, number, number] => {
-    const c = Math.floor(u * 7) % 2 === 0 ? sailY : sailW;
+    const c = Math.floor(u * 9) % 2 === 0 ? sailY : sailW;
     return [c.r, c.g, c.b];
   };
+  // Anime proportions: masts only a few metres above the top house; two yards each with short, wide striped sails.
   const masts = [
-    { x: 7.6, base: T1_TOP, top: T1_TOP + 22, sails: [{ y: T1_TOP + 13.6, w: 14, h: 7.4 }, { y: T1_TOP + 20.4, w: 11, h: 6.2 }] },
-    { x: -14.2, base: T1_TOP, top: T1_TOP + 20, sails: [{ y: T1_TOP + 12.4, w: 13, h: 6.8 }, { y: T1_TOP + 18.6, w: 10, h: 5.6 }] },
+    { x: 7.6, base: T1_TOP, top: T1_TOP + 14, sails: [{ y: T1_TOP + 8.2, w: 12, h: 3.6 }, { y: T1_TOP + 12.0, w: 9.5, h: 2.8 }] },
+    { x: -14.2, base: T1_TOP, top: T1_TOP + 13, sails: [{ y: T1_TOP + 7.6, w: 11, h: 3.4 }, { y: T1_TOP + 11.2, w: 8.5, h: 2.6 }] },
   ];
   for (const m of masts) {
     const h = m.top - m.base;
-    pb.cylinder(solid, [m.x, m.base + h / 2, 0], 0.36, h, C.mast, { segments: 12, taper: 0.62 });
-    for (let y = m.base + 1.2; y < m.top - 1; y += 1.4) pb.cylinder(solid, [m.x, y, 0], 0.41, 0.3, C.mastBand, { segments: 12 });
-    // Mast-head block + white flag with a red band (generic, no emblem).
-    pb.box(solid, [m.x, m.top - 0.4, 0], [0.7, 0.7, 0.7], C.mastBand);
-    pb.box(solid, [m.x - 1.0, m.top + 0.4, 0], [1.6, 1.0, 0.06], C.flag);
-    pb.box(solid, [m.x - 1.0, m.top + 0.4, 0], [1.62, 0.25, 0.08], C.flagStripe);
+    pb.cylinder(solid, [m.x, m.base + h / 2, 0], 0.4, h, C.mast, { segments: 12, taper: 0.7 });
+    for (let y = m.base + 1.0; y < m.top - 1; y += 1.25) pb.cylinder(solid, [m.x, y, 0], 0.44, 0.22, C.mastBand, { segments: 12 });
+    // Mushroom crow's nest (green cap over a red collar) and a red flag on top.
+    const nest = m.top - 1.6;
+    pb.cylinder(solid, [m.x, nest, 0], 1.05, 0.5, C.mast, { segments: 16, taper: 0.55 });
+    pb.cylinder(solid, [m.x, nest - 0.35, 0], 0.62, 0.22, C.flag, { segments: 14 });
+    pb.box(solid, [m.x - 0.9, m.top + 0.35, 0], [1.6, 0.9, 0.06], C.flag);
+    pb.box(solid, [m.x - 0.9, m.top + 0.35, 0], [1.62, 0.18, 0.08], C.flagStripe);
     for (const s of m.sails) {
       // Yard + billowed sail (bulging towards the bow: wind from astern).
       pb.cylinder(solid, [m.x + 0.4, s.y, 0], 0.13, s.w + 0.8, C.wood, { segments: 8, rot: [Math.PI / 2, 0, 0] });
-      const geo = sailGeometry(ctx.tracker, s.w, s.h, s.h * 0.28, low ? 6 : 12, low ? 4 : 8, stripes);
+      const geo = sailGeometry(ctx.tracker, s.w, s.h, s.h * 0.35, low ? 6 : 12, low ? 3 : 6, stripes);
       pb.custom(cloth, geo, [m.x + 0.55, s.y - 0.1, 0], SOURCE_COLORS, [0, Math.PI / 2, 0]);
     }
     // Ratlines from the mast down to the terrace edge (port and starboard).
     const edgeZ = PLAN.t1.rz * Math.sqrt(Math.max(0, 1 - ((m.x - PLAN.t1.cx) / PLAN.t1.rx) ** 2)) - 0.4;
-    for (const s of [-1, 1]) ratlines(pb, low ? solid : detail, [m.x, m.top - 4.5, s * 0.3], [m.x - 0.8, m.base + 0.3, s * edgeZ], 1.6, 0.55, !low);
+    for (const s of [-1, 1]) ratlines(pb, low ? solid : detail, [m.x, m.top - 3, s * 0.3], [m.x - 0.8, m.base + 0.3, s * edgeZ], 1.6, 0.55, !low);
     walls.push({ minX: m.x - 0.45, maxX: m.x + 0.45, minY: m.base, maxY: m.top, minZ: -0.45, maxZ: 0.45 });
+  }
+  // Red/white pennant line from the fore mast down to the head collar (episodes 21, 29).
+  if (!low) {
+    const A: XYZ = [masts[0].x, masts[0].top - 0.4, 0];
+    const B: XYZ = [HEAD.x0 + 0.3, DECK_Y + 3.2, 0];
+    strut(pb, detail, A, B, 0.025, C.ratline, 3);
+    const n = 14;
+    for (let k = 1; k < n; k++) {
+      const t = k / n;
+      const at: XYZ = [A[0] + (B[0] - A[0]) * t, A[1] + (B[1] - A[1]) * t - 0.28, 0];
+      pb.box(detail, at, [0.34, 0.5, 0.03], k % 2 ? C.flag : C.flagStripe, [0, 0, 0.6]);
+    }
   }
   return walls;
 }
@@ -637,37 +787,23 @@ function signs(ctx: BuildContext): Object3D[] {
     Math.PI / 2,
     'sign',
   );
-  const pictogram = canvasQuad(
-    ctx,
-    (g, w, h) => {
-      g.fillStyle = '#72cfb0';
-      g.fillRect(0, 0, w, h);
-      g.strokeStyle = '#f0c44a';
-      g.lineWidth = 12;
-      g.strokeRect(6, 6, w - 12, h - 12);
-      g.fillStyle = '#ffffff';
-      g.translate(w / 2, h / 2);
-      for (const s of [-1, 1]) {
-        g.save();
-        g.rotate(s * 0.6);
-        g.fillRect(-7, -48, 14, 96);
-        if (s < 0) for (const dx of [-14, 0, 14]) g.fillRect(dx - 3, -62, 6, 22);
-        else {
-          g.beginPath();
-          g.ellipse(0, -52, 12, 20, 0, 0, Math.PI * 2);
-          g.fill();
-        }
-        g.restore();
-      }
-    },
-    256,
-    160,
-    [1.6, 1.0],
-    [PLAN.t3.cx + PLAN.t3.hx + 0.16, T3_TOP - 0.62, 0],
-    Math.PI / 2,
-    'sign:pictogram',
-  );
-  return [name, pictogram];
+  // Top-house gable plate (episodes 20-30: a white plate with the generic word, not a logo) and the name band on the
+  // main entrance arch.
+  const plate = (text: string, bg: string, fg: string, edge: string) => (g: CanvasRenderingContext2D, w: number, h: number) => {
+    g.fillStyle = bg;
+    g.fillRect(0, 0, w, h);
+    g.strokeStyle = edge;
+    g.lineWidth = 8;
+    g.strokeRect(4, 4, w - 8, h - 8);
+    g.textAlign = 'center';
+    g.textBaseline = 'middle';
+    g.font = '700 74px Georgia, "Times New Roman", serif';
+    g.fillStyle = fg;
+    g.fillText(text, w / 2, h / 2 + 4, w - 40);
+  };
+  const restaurant = canvasQuad(ctx, plate('RESTAURANT', '#d9f0e4', '#4a6a5e', '#f0c44a'), 512, 112, [2.9, 0.63], [PLAN.t3.cx + PLAN.t3.hx + 0.17, T3_TOP - 0.62, 0], Math.PI / 2, 'sign:restaurant');
+  const doorBand = canvasQuad(ctx, plate(ctx.locationName.toUpperCase(), '#f6efdc', '#55708a', '#f0c44a'), 512, 96, [2.2, 0.41], [PLAN.t1.cx + PLAN.t1.rx + 0.58, DECK_Y + 3.62, 0], Math.PI / 2, 'sign:door');
+  return [name, restaurant, doorBand];
 }
 
 /* ------------------------------------------------------------------------------------------ interiors (zone loaded) */
@@ -756,13 +892,23 @@ function buildHall(ctx: BuildContext): ZoneBuild {
     }
   }
   pb.custom(b.solid, flatShape(ctx.tracker, p1, [rectPlan(PLAN.hallStairs)], T1_TOP - 0.35, 'down'), [0, 0, 0], C.ceiling);
-  for (let x = PLAN.t1.cx - PLAN.t1.rx + 3; x < PLAN.t1.cx + PLAN.t1.rx - 2; x += 3) {
-    const span = planHalfZ(p1, x);
-    if (!span) continue;
-    for (const [z0, z1] of [[span[0] + 0.3, PLAN.hallStairs.minZ - 0.1], [PLAN.hallStairs.maxZ + 0.1, span[1] - 0.3]]) {
-      if (x > PLAN.hallStairs.minX - 0.3 && x < PLAN.hallStairs.maxX + 0.3 && z1 > z0) pb.box(b.solid, [x, T1_TOP - 0.5, (z0 + z1) / 2], [0.28, 0.3, z1 - z0], C.wood);
-    }
-    if (x <= PLAN.hallStairs.minX - 0.3 || x >= PLAN.hallStairs.maxX + 0.3) pb.box(b.solid, [x, T1_TOP - 0.5, (span[0] + span[1]) / 2], [0.28, 0.3, span[1] - span[0] - 0.6], C.wood);
+  // Faceted ceiling radiating from the brick column (episodes 21-23): seams from the stairwell to the oval wall.
+  const sp = PLAN.spiral;
+  for (let k = 0; k < (low ? 8 : 16); k++) {
+    const a = (k / (low ? 8 : 16)) * Math.PI * 2 + 0.2;
+    const dx = Math.cos(a);
+    const dz = Math.sin(a);
+    // Ray from the column centre to the T1 ellipse.
+    const ox = sp.cx - PLAN.t1.cx;
+    const oz = sp.cz - PLAN.t1.cz;
+    const A = (dx / PLAN.t1.rx) ** 2 + (dz / PLAN.t1.rz) ** 2;
+    const B = 2 * ((ox * dx) / PLAN.t1.rx ** 2 + (oz * dz) / PLAN.t1.rz ** 2);
+    const Cq = (ox / PLAN.t1.rx) ** 2 + (oz / PLAN.t1.rz) ** 2 - 1;
+    const tEnd = (-B + Math.sqrt(B * B - 4 * A * Cq)) / (2 * A) - 0.4;
+    const tStart = 3.6;
+    if (tEnd <= tStart) continue;
+    const tm = (tStart + tEnd) / 2;
+    pb.box(b.solid, [sp.cx + dx * tm, T1_TOP - 0.4, sp.cz + dz * tm], [tEnd - tStart, 0.1, 0.14], C.pilaster, [0, -a, 0]);
   }
 
   // Tables in rings around a central aisle (door → bar), avoiding the stairs.
@@ -770,18 +916,14 @@ function buildHall(ctx: BuildContext): ZoneBuild {
   const chairs: Placement[] = [];
   for (const x of [-10.5, -7, -3.5, 0, 3.5, 7.5]) {
     for (const z of [-7, -3.6, 3.6, 7]) {
-      const nearStairs = x > PLAN.hallStairs.minX - 1.4 && x < PLAN.hallStairs.maxX + 1.6 && z > 2;
-      if (nearStairs || !insideEllipse(x, z, 2.2)) continue;
+      const nearColumn = Math.hypot(x - PLAN.spiral.cx, z - PLAN.spiral.cz) < 4.6;
+      if (nearColumn || !insideEllipse(x, z, 2.2)) continue;
       tables.push({ x, y: DECK_Y, z, yaw: 0 });
       chairs.push(...chairsAround(x, DECK_Y, z, 4, 0.95, Math.PI / 4));
       walls.push({ minX: x - 0.62, maxX: x + 0.62, minY: DECK_Y, maxY: DECK_Y + 1, minZ: z - 0.62, maxZ: z + 0.62 });
     }
   }
-  // Bar counter + bottle shelf at the back.
-  pb.boxMinMax(b.solid, [-13.6, DECK_Y, -5.8], [-12.6, DECK_Y + 1.1, -2.2], C.wood);
-  pb.boxMinMax(b.solid, [-13.7, DECK_Y + 1.1, -5.9], [-12.5, DECK_Y + 1.2, -2.1], C.deck);
-  walls.push({ minX: -13.7, maxX: -12.5, minY: DECK_Y, maxY: DECK_Y + 1.2, minZ: -5.9, maxZ: -2.1 });
-  // Back-bar: tall cabinet with a mirror, three lit shelves of bottles, menu slate on top.
+  // Wine cabinet on the back wall: tall cabinet with a mirror, three lit shelves of bottles, menu slate on top.
   pb.boxMinMax(b.solid, [-14.95, DECK_Y, -5.2], [-14.6, DECK_Y + 1.05, -2.8], C.wood);
   pb.boxMinMax(b.solid, [-14.95, DECK_Y + 1.05, -5.2], [-14.82, DECK_Y + 3.0, -2.8], C.wood);
   pb.boxMinMax(b.solid, [-14.82, DECK_Y + 1.2, -5.05], [-14.8, DECK_Y + 2.9, -2.95], C.mirror);
@@ -802,26 +944,8 @@ function buildHall(ctx: BuildContext): ZoneBuild {
     pb.boxMinMax(b.solid, [-14.77, DECK_Y + 3.24, -4.0], [-14.755, DECK_Y + 3.3, -3.2], C.gold);
   }
   walls.push({ minX: -15, maxX: -14.3, minY: DECK_Y, maxY: DECK_Y + 3.1, minZ: -5.3, maxZ: -2.7 });
-  // Counter front: panels, brass foot rail, glasses on top, pendant lamps, stools.
-  if (!low) {
-    for (let k = 0; k < 3; k++) pb.boxMinMax(b.solid, [-12.52, DECK_Y + 0.15, -5.55 + k * 1.15], [-12.48, DECK_Y + 0.95, -4.6 + k * 1.15], C.woodDark);
-    pb.cylinder(b.solid, [-12.35, DECK_Y + 0.25, -4.0], 0.035, 3.4, C.brass, { segments: 6, rot: [Math.PI / 2, 0, 0] });
-    for (let k = 0; k < 5; k++) pb.cylinder(b.solid, [-13.0, DECK_Y + 1.26, -5.4 + k * 0.5], 0.06, 0.14, C.mirror, { segments: 6, taper: 1.3 });
-    for (const z of [-5.0, -4.0, -3.0]) {
-      pb.cylinder(b.solid, [-13.1, T1_TOP - 0.75, z], 0.012, 0.8, C.iron, { segments: 4 });
-      pb.cylinder(b.solid, [-13.1, DECK_Y + 3.15, z], 0.24, 0.2, C.terracotta, { segments: 10, taper: 0.35 });
-      pb.sphere(b.glow, [-13.1, DECK_Y + 3.02, z], 0.09, C.bulb, 8);
-    }
-  }
-  for (let k = 0; k < 4; k++) {
-    const z = -5.2 + k * 0.8;
-    pb.cylinder(b.solid, [-11.95, DECK_Y + 0.74, z], 0.22, 0.09, C.cushion, { segments: 10 });
-    pb.cylinder(b.solid, [-11.95, DECK_Y + 0.36, z], 0.04, 0.7, C.iron, { segments: 5 });
-    pb.cylinder(b.solid, [-11.95, DECK_Y + 0.03, z], 0.2, 0.05, C.iron, { segments: 8 });
-  }
-  walls.push({ minX: -12.28, maxX: -11.62, minY: DECK_Y, maxY: DECK_Y + 0.85, minZ: -5.5, maxZ: -2.5 });
   // Chandeliers (brass rings with warm bulbs).
-  for (const x of [-9, -3, 3, 8.4]) {
+  for (const x of [-10, -5.5, 7.6]) {
     pb.cylinder(b.solid, [x, T1_TOP - 0.85, 0], 0.025, 0.5, C.brass, { segments: 4 });
     pb.torus(b.solid, [x, T1_TOP - 1.1, 0], 0.6, 0.04, C.brass, { segments: 16, rot: [Math.PI / 2, 0, 0] });
     for (let k = 0; k < 6; k++) {
@@ -836,15 +960,6 @@ function buildHall(ctx: BuildContext): ZoneBuild {
     walls.push({ minX: 10.2, maxX: 11, minY: DECK_Y, maxY: DECK_Y + 1.5, minZ: z - 0.4, maxZ: z + 0.4 });
   }
 
-  // Red carpet runner down the aisle (front door → back door), gold edging, welcome mat. Flat: purely visual.
-  pb.boxMinMax(b.solid, [-16.4, DECK_Y + 0.035, -0.9], [11.4, DECK_Y + 0.06, 0.9], C.carpet);
-  pb.boxMinMax(b.solid, [-16.4, DECK_Y + 0.06, -0.9], [11.4, DECK_Y + 0.065, -0.78], C.gold);
-  pb.boxMinMax(b.solid, [-16.4, DECK_Y + 0.06, 0.78], [11.4, DECK_Y + 0.065, 0.9], C.gold);
-  if (!low) {
-    for (let x = -15.5; x < 11; x += 2.2) pb.boxMinMax(b.solid, [x, DECK_Y + 0.06, -0.7], [x + 0.9, DECK_Y + 0.064, 0.7], C.carpetDark);
-    pb.boxMinMax(b.solid, [11.0, DECK_Y + 0.065, -0.8], [11.8, DECK_Y + 0.08, 0.8], C.woodDark);
-  }
-
   // Host lectern near the front door: slanted desk, reservation book, small brass lamp.
   pb.boxMinMax(b.solid, [9.4, DECK_Y, -3.25], [10.0, DECK_Y + 0.95, -2.75], C.wood);
   pb.box(b.solid, [9.7, DECK_Y + 1.04, -3.0], [0.74, 0.05, 0.6], C.woodLight, [0, 0, 0.28]);
@@ -853,6 +968,27 @@ function buildHall(ctx: BuildContext): ZoneBuild {
   pb.cylinder(b.solid, [9.95, DECK_Y + 1.35, -3.15], 0.012, 0.4, C.brass, { segments: 4 });
   pb.sphere(b.glow, [9.95, DECK_Y + 1.6, -3.15], 0.09, C.bulb, 8);
   walls.push({ minX: 9.35, maxX: 10.05, minY: DECK_Y, maxY: DECK_Y + 1.3, minZ: -3.3, maxZ: -2.7 });
+
+  // Yellow pilasters on the piers and mint curtains either side of each window (episodes 21-22, 30).
+  for (let i = 0; i < p1.length; i++) {
+    if (!DOOR_PIERS.has(i)) {
+      const f = t1Pier(p1, i, 0.16);
+      pb.box(b.solid, f.at(0, (DECK_Y + T1_TOP - 0.35) / 2, 0), [0.42, T1_TOP - 0.35 - DECK_Y, 0.08], C.pilaster, [0, f.yaw, 0]);
+    }
+    const q = p1[(i + 1) % p1.length];
+    const len = Math.hypot(q[0] - p1[i][0], q[1] - p1[i][1]);
+    if (t1Openings(i, len).some((o) => o.kind !== 'arch') || t1Openings(i, len).length === 0) continue;
+    const mx = (p1[i][0] + q[0]) / 2;
+    const mz = (p1[i][1] + q[1]) / 2;
+    let nx = -(mx - PLAN.t1.cx) / PLAN.t1.rx ** 2;
+    let nz = -(mz - PLAN.t1.cz) / PLAN.t1.rz ** 2;
+    const l = Math.hypot(nx, nz);
+    nx /= l;
+    nz /= l;
+    const f = wallFrame(mx + nx * 0.2, mz + nz * 0.2, nx, nz);
+    for (const u of [-0.95, 0.95]) pb.box(b.solid, f.at(u, DECK_Y + 2.45, 0.05), [0.36, 3.0, 0.08], C.curtain, [0, f.yaw, 0]);
+    if (!low) pb.box(b.solid, f.at(0, DECK_Y + 3.98, 0.05), [2.3, 0.07, 0.07], C.brass, [0, f.yaw, 0]);
+  }
 
   // Wall sconces + framed pictures on the piers between the windows, a few potted plants at the foot of the bare ones.
   const picColors: Array<[string, string]> = [['#6fb7d9', '#fbe9a0'], ['#f2a54a', '#fff3d6'], ['#8fd1b0', '#f7d36a'], ['#e48b86', '#fff3d6']];
@@ -874,12 +1010,60 @@ function buildHall(ctx: BuildContext): ZoneBuild {
     }
   }
 
-  // Stairs up to the kitchen (canon: the kitchen is the middle level).
-  const s = stairs(pb, b.solid, { axis: 'x', uBottom: PLAN.hallStairs.maxX, uTop: PLAN.hallStairs.minX, c0: PLAN.hallStairs.minZ, c1: PLAN.hallStairs.maxZ, yBottom: DECK_Y, yTop: T1_TOP, steps: 16, color: C.wood, stringerColor: C.brass, sides: true, tag: 'hall' });
-  floors.push(s.floor);
-  walls.push(...s.walls);
+  // Brick column in the middle of the hall with the spiral stair to the kitchen (episodes 20-23).
+  const brickTop = T1_TOP - 0.35;
+  pb.cylinder(b.solid, [sp.cx, (DECK_Y + brickTop) / 2, sp.cz], sp.rColumn - 0.04, brickTop - DECK_Y, low ? C.brick : C.mortar, { segments: 16 });
+  if (!low) {
+    const rowH = 0.34;
+    const per = 11;
+    for (let row = 0; DECK_Y + (row + 1) * rowH <= brickTop + 0.01; row++) {
+      for (let k = 0; k < per; k++) {
+        const a = ((k + (row % 2) * 0.5) / per) * Math.PI * 2;
+        const w = 2 * sp.rColumn * Math.sin(Math.PI / per) - 0.05;
+        pb.box(b.solid, [sp.cx + Math.cos(a) * (sp.rColumn - 0.06), DECK_Y + row * rowH + rowH / 2, sp.cz + Math.sin(a) * (sp.rColumn - 0.06)], [0.14, rowH - 0.045, w], (row + k) % 3 === 0 ? C.brickDark : C.brick, [0, -a, 0]);
+      }
+    }
+  }
+  walls.push({ minX: sp.cx - 0.85, maxX: sp.cx + 0.85, minY: DECK_Y, maxY: T1_TOP, minZ: sp.cz - 0.85, maxZ: sp.cz + 0.85 });
+  const spiral = spiralStairs(pb, b.solid, { cx: sp.cx, cz: sp.cz, rInner: sp.rColumn, rOuter: sp.rOuter, yBottom: DECK_Y, yTop: T1_TOP, steps: sp.steps, startAngle: 0, turns: 1, color: C.stairBlue, railColor: C.stairRail, openTop: 1, tag: 'hall' });
+  floors.push(...spiral.floors);
+  walls.push(...spiral.walls);
+  // Landing at the top: the last tread continues onto the kitchen floor (+x).
+  floors.push({ minX: sp.cx + sp.rColumn, maxX: sp.cx + sp.rOuter + 0.65, minZ: sp.cz - 0.95, maxZ: sp.cz + 0.12, y: T1_TOP, tag: 'hall' });
+  pb.boxMinMax(b.solid, [sp.cx + sp.rColumn, T1_TOP - 0.2, sp.cz - 0.95], [sp.cx + sp.rOuter + 0.1, T1_TOP, sp.cz + 0.12], C.stairBlue);
+  // Slender white pole beside the stair (episodes 22-23).
+  const poleA = 2.3;
+  const [px, pz] = [sp.cx + Math.cos(poleA) * (sp.rOuter + 0.25), sp.cz + Math.sin(poleA) * (sp.rOuter + 0.25)];
+  pb.cylinder(b.solid, [px, (DECK_Y + T1_TOP) / 2, pz], 0.09, T1_TOP - DECK_Y, C.trim, { segments: 8 });
+  walls.push({ minX: px - 0.12, maxX: px + 0.12, minY: DECK_Y, maxY: T1_TOP, minZ: pz - 0.12, maxZ: pz + 0.12 });
 
-  const chairGeo = chairGeometry(pb, ctx.tracker, C.wood, C.cushion);
+  // Round bar: a drum of vertical planks with an olive counter top around the column foot, on the side where the
+  // stair already passes overhead; stools outside, bottles on top.
+  const barR0 = sp.rOuter + 0.45;
+  const barR1 = barR0 + 0.45;
+  const barA0 = 2.7;
+  const barA1 = 4.6;
+  const segs = low ? 8 : 16;
+  for (let k = 0; k < segs; k++) {
+    const a = barA0 + ((barA1 - barA0) * (k + 0.5)) / segs;
+    const w = 2 * barR1 * Math.sin((barA1 - barA0) / segs / 2) + 0.03;
+    const rm = (barR0 + barR1) / 2;
+    const x = sp.cx + Math.cos(a) * rm;
+    const z = sp.cz + Math.sin(a) * rm;
+    pb.box(b.solid, [x, DECK_Y + 0.53, z], [barR1 - barR0, 1.06, w], k % 2 ? C.wood : C.woodLight, [0, -a, 0]);
+    pb.box(b.solid, [sp.cx + Math.cos(a) * (rm + 0.05), DECK_Y + 1.11, sp.cz + Math.sin(a) * (rm + 0.05)], [barR1 - barR0 + 0.25, 0.1, w + 0.02], C.barTop, [0, -a, 0]);
+    walls.push({ minX: x - 0.4, maxX: x + 0.4, minY: DECK_Y, maxY: DECK_Y + 1.15, minZ: z - 0.4, maxZ: z + 0.4 });
+    if (!low && k % 2 === 0) bottle(pb, b.solid, sp.cx + Math.cos(a) * (rm - 0.1), DECK_Y + 1.16, sp.cz + Math.sin(a) * (rm - 0.1), bottleColors[k % bottleColors.length]);
+    if (k % 3 === 1) {
+      const sx = sp.cx + Math.cos(a) * (barR1 + 0.55);
+      const sz = sp.cz + Math.sin(a) * (barR1 + 0.55);
+      pb.cylinder(b.solid, [sx, DECK_Y + 0.74, sz], 0.22, 0.09, C.chairBack, { segments: 10 });
+      pb.cylinder(b.solid, [sx, DECK_Y + 0.36, sz], 0.04, 0.7, C.chairFrame, { segments: 5 });
+      walls.push({ minX: sx - 0.25, maxX: sx + 0.25, minY: DECK_Y, maxY: DECK_Y + 0.8, minZ: sz - 0.25, maxZ: sz + 0.25 });
+    }
+  }
+
+  const chairGeo = chairGeometry(pb, ctx.tracker, C.chairFrame, C.chairBack);
   const tableGeo = roundTableGeometry(pb, ctx.tracker, C.wood, C.cloth, 0.62);
   const group = interiorMeshes(ctx, 'hall', b, [instanced('chairs', chairGeo, ctx.materials.toon, chairs), instanced('tables', tableGeo, ctx.materials.toon, tables)]);
   return { object: group, colliders: { floors, walls } };
@@ -901,7 +1085,7 @@ function buildKitchen(ctx: BuildContext): ZoneBuild {
       const mz = z + step / 2;
       const span = planHalfZ(p2, mx);
       if (!span || mz < span[0] + 0.2 || mz > span[1] - 0.2) continue;
-      if (mx > hs.minX && mx < hs.maxX + 0.5 && mz > hs.minZ && mz < hs.maxZ) continue;
+      if (mx > hs.minX && mx < hs.maxX && mz > hs.minZ && mz < hs.maxZ) continue;
       const odd = (Math.round(x / step) + Math.round(z / step)) % 2 !== 0;
       pb.boxMinMax(b.solid, [x, y, z], [x + step, y + 0.03, z + step], odd ? C.tile2 : C.tile);
     }
@@ -998,17 +1182,34 @@ function buildKitchen(ctx: BuildContext): ZoneBuild {
     pb.sphere(b.solid, [-5.85, y + 1.1, 0.75], 0.07, '#d9452b', 7);
     pb.sphere(b.solid, [-5.98, y + 1.09, 0.65], 0.06, '#d9452b', 7);
     for (let k = 0; k < 3; k++) pb.boxMinMax(b.solid, [-6.94, y + 0.25, -1.0 + k * 0.7], [-6.9, y + 0.8, -0.4 + k * 0.7], C.woodLight);
-    // Pot-rack chains.
-    for (const x of [-6.85, -4.65]) pb.cylinder(b.solid, [x, T2_TOP - 0.65, 0], 0.012, 0.7, C.iron, { segments: 4 });
   }
-  pb.boxMinMax(b.solid, [-6.9, T2_TOP - 1.0, -0.05], [-4.6, T2_TOP - 0.95, 0.05], C.iron);
-  for (let i = 0; i < 6; i++) pb.cylinder(b.solid, [-6.6 + i * 0.4, T2_TOP - 1.35, 0], 0.17, 0.28, i % 2 ? C.steel : '#b86b3c', { segments: 10 });
   for (const [x0, x1] of [[-8.2, -3.8]] as const) {
     for (const yy of [y + 1.5, y + 2.2]) pb.boxMinMax(b.solid, [x0, yy, 5.25], [x1, yy + 0.06, 5.75], C.wood);
     for (let i = 0; i < 8; i++) pb.cylinder(b.solid, [x0 + 0.4 + i * 0.55, y + 1.72, 5.5], 0.15, 0.36, ['#d9c27a', '#b86b3c', C.steel][i % 3], { segments: 8 });
   }
-  // Rails around the stairwell (the stair side walls are the colliders).
-  for (const z of [hs.minZ - 0.05, hs.maxZ + 0.05]) railing(pb, b.solid, { points: [[hs.minX + 0.2, z], [hs.maxX - 0.3, z]], y, height: 1.0, postSpacing: 1.1, color: C.brass });
+  // Balustrade around the stairwell of the spiral stair, open where the top landing arrives (+x, z ≈ −0.95 … 0.12).
+  const exit0 = PLAN.spiral.cz - 0.95;
+  const exit1 = PLAN.spiral.cz + 0.12;
+  const rails: Array<Array<[number, number]>> = [
+    [[hs.maxX, exit1], [hs.maxX, hs.maxZ], [hs.minX, hs.maxZ], [hs.minX, hs.minZ], [hs.maxX, hs.minZ], [hs.maxX, exit0]],
+  ];
+  for (const pts of rails) {
+    railing(pb, b.solid, { points: pts, y, height: 1.0, postSpacing: 0.9, color: C.stairRail });
+    for (let i = 1; i < pts.length; i++) {
+      const [ax, az] = pts[i - 1];
+      const [bx, bz] = pts[i];
+      walls.push({ minX: Math.min(ax, bx) - 0.06, maxX: Math.max(ax, bx) + 0.06, minY: y, maxY: y + 1.0, minZ: Math.min(az, bz) - 0.06, maxZ: Math.max(az, bz) + 0.06 });
+    }
+  }
+  // Copper pipes along the ceiling and steel flues down to the hoods (episodes 21, 25 and the kitchen frames).
+  for (const z of [-4.2, 3.9]) {
+    pb.cylinder(b.solid, [-3.2, T2_TOP - 0.55, z], 0.12, 12.4, C.copper, { segments: 8, rot: [0, 0, Math.PI / 2] });
+    if (!low) for (const x of [-8.6, -4.2, 0.4]) pb.torus(b.solid, [x, T2_TOP - 0.55, z], 0.15, 0.05, C.brass, { segments: 8, rot: [0, Math.PI / 2, 0] });
+  }
+  pb.cylinder(b.solid, [-9.6, T2_TOP - 0.55, 0], 0.12, 7.6, C.copper, { segments: 8, rot: [Math.PI / 2, 0, 0] });
+  // Pyramid steel hood over the island, with its flue to the roof.
+  pb.squareFrustum(b.solid, [-5.75, T2_TOP - 1.45, 0], [1.4, 0.75, 1.5], C.steel, 0.35);
+  pb.cylinder(b.solid, [-5.75, T2_TOP - 0.7, 0], 0.25, 0.9, C.steel, { segments: 10 });
   // Warm light: flat dome lamps on the ceiling + copper pendants over the counter.
   for (const [x, z] of [[-4, -3], [-4, 3], [0.5, -3], [0.5, 2.2], [-8, -3.6], [-8, 3.6]] as const) {
     pb.torus(b.solid, [x, T2_TOP - 0.34, z], 0.3, 0.03, C.brass, { segments: 12, rot: [Math.PI / 2, 0, 0] });
@@ -1038,9 +1239,9 @@ function buildKitchen(ctx: BuildContext): ZoneBuild {
     }
     pb.sphere(b.solid, [dx - 0.55, y + 0.72, 1.9], [0.3, 0.17, 0.26], C.tile, 8);
     pb.sphere(b.solid, [dx - 0.6, y + 0.68, -1.9], [0.26, 0.15, 0.24], C.woodLight, 8);
-    pb.cylinder(b.solid, [dx - 1.1, y + 0.4, 2.7], 0.3, 0.8, C.wood, { segments: 10, taper: 0.92 });
-    pb.torus(b.solid, [dx - 1.1, y + 0.55, 2.7], 0.31, 0.02, C.iron, { segments: 10, rot: [Math.PI / 2, 0, 0] });
-    walls.push({ minX: dx - 1.45, maxX: dx - 0.75, minY: y, maxY: y + 0.8, minZ: 2.35, maxZ: 3.05 });
+    pb.cylinder(b.solid, [dx - 1.1, y + 0.4, 3.6], 0.3, 0.8, C.wood, { segments: 10, taper: 0.92 });
+    pb.torus(b.solid, [dx - 1.1, y + 0.55, 3.6], 0.31, 0.02, C.iron, { segments: 10, rot: [Math.PI / 2, 0, 0] });
+    walls.push({ minX: dx - 1.45, maxX: dx - 0.75, minY: y, maxY: y + 0.8, minZ: 3.25, maxZ: 3.95 });
   }
   return { object: interiorMeshes(ctx, 'kitchen', b), colliders: { floors: [], walls } };
 }
@@ -1194,7 +1395,7 @@ function build(ctx: BuildContext): SceneBuild {
   const lights = createDaylight(ctx, sunDirection, 46);
   root.add(lights.group);
   root.add(createSky(ctx, { top: '#2b84da', horizon: '#c8eeff', sunDirection }));
-  const ocean = createOcean(ctx, { radius: ctx.quality.fogFar * 1.2, deep: '#1c6fb3', shallow: '#4cb8df', foam: '#f4fbff', footprintCenter: [-2, 0], footprintRadii: [31, 14.2] });
+  const ocean = createOcean(ctx, { radius: ctx.quality.fogFar * 1.2, deep: '#1c6fb3', shallow: '#4cb8df', foam: '#f4fbff', footprintCenter: [FIN.cx, 0], footprintRadii: [FIN.rx + 0.6, FIN.rz + 0.6] });
   root.add(ocean.object);
   const clouds = createClouds(ctx, low ? 6 : 12, [140, 300], [45, 95]);
   if (clouds) root.add(clouds);
