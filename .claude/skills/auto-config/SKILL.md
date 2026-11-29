@@ -34,13 +34,17 @@ Report with policy §8. No finding → `STATUS: PASS`, `CHANGES: none`.
 3. Gate: `npm run claude:validate` → `npm run -s claude:bench -- --base <base>` → `git diff --stat <base>`. Any file
    outside the manager allowlist in the diff → stop (BLOCKED). Posture differences → list them for the owner; never
    run `npm run claude:posture:update` yourself unless the owner approves those exact keys.
-4. Review: delegate to `configuration-reviewer` with the base sha, the diff stat, the gate output and the manager
-   report. `block` → one manager fix pass with the findings, then one re-review; still `block` → stop, keep the
+4. Review: record `node scripts/state-fingerprint.mjs` (tracked + untracked content), then delegate to
+   `configuration-reviewer` with the base sha, `git status --short --untracked-files=all`, the diff stat, the gate
+   output and the manager report; the change is still uncommitted, so the reviewer reads the working tree.
+   `block` → one manager fix pass with the findings, then one re-review; still `block` → stop, keep the
    diff uncommitted, report. Never approve on the reviewer's behalf and never edit the reviewed diff yourself: any
    change after the last `approve` goes through the manager and a re-review (within the 2+2 budget), or is reported
    as unreviewed with `STATUS: PARTIAL`.
-5. Deliver: commit on the working branch (one coherent commit, message lists the benefit and the doc sources); open
-   a PR only if the owner asked. Nothing changed → no commit, no PR.
+5. Deliver: re-run `node scripts/state-fingerprint.mjs`; a value other than the one recorded before the last
+   `approve` = unreviewed content → re-review, never commit. Same value → stage exactly the reviewed paths
+   (`git add -A -- <paths>`) and commit on the working branch (one coherent commit, message lists the benefit and
+   the doc sources); open a PR only if the owner asked. Nothing changed → no commit, no PR.
 
 New skills: write `evals/triggers.json` (≥ 5 should-trigger, ≥ 5 should-not incl. near-misses); where the Anthropic
 `skill-creator` skill is available, use it for description tuning and trigger evals (`references/benchmark.md`)

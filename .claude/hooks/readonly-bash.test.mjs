@@ -47,7 +47,7 @@ const allowed = [
   'git -C tools log -1',
   'git fetch -u origin main',
   'git grep -n foo',
-  'FOO=1 npm run validate:data',
+  'LC_ALL=C npm run validate:data', // was `FOO=1 …`: since 2026-11-29 only allowlisted variables (SAFE_ENV) may be set
   'export LANG=C',
   'rg --pre-glob "*.ts" foo src',
   // sed scripts in every option form, read-only only
@@ -210,6 +210,23 @@ blocked.push('node --test --import "data:text/javascript,1" x.test.mjs', 'node -
   'npx tsc --noEmit --incremental --tsBuildInfoFile /tmp/x', 'npx tsc -b --outDir /tmp/x', 'cat .env', 'rg KEY .env.local', 'head -1 ./.env',
   'grep x .env.production', 'cat < .env', 'npm run claude:bench --script-shell=/tmp/x', 'npm --prefix /tmp run claude:bench',
   'npm_config_script_shell=/tmp/x npm run claude:bench', 'npm -w x run claude:bench');
+// ecosystem audit 2026-11-29: command execution verified with scratch fixtures under the former policy
+blocked.push(`awk 'BEGIN{print "touch x" | "sh"}'`, `awk 'BEGIN{printf "id" |& "sh"}'`, 'awk -f prog.md /dev/null',
+  'awk --file=prog.md f', 'awk -E prog f', 'awk -i inc f', 'awk -o out.txt 1 f', `awk '@load "x"'`, `awk -e 'BEGIN{system("id")}'`,
+  `awk -- 'BEGIN{print 1 > "out"}'`, 'BASH_ENV=p.md bash -c "ls"', 'ENV=p.md sh -c ls', 'RIPGREP_CONFIG_PATH=rg.md rg foo .',
+  'export RIPGREP_CONFIG_PATH=x; rg foo', 'set -a; BASH_ENV=p.md; bash -c ls', 'PATH=.claude/skills/x ls', 'LD_PRELOAD=x.so ls',
+  'AWKPATH=. awk 1 f', 'FOO=1 npm run validate:data', 'date -s 2020-01-01',
+  // security-devops review of this change (2026-11-29)
+  `awk 'BEGIN{print "a;b" > "/x/y"}'`, `awk 'BEGIN{print "}" > "f"}'`, `awk 'BEGIN{print "a",\n"b" > "f"}'`,
+  'printf -v BASH_ENV %s p.md; export BASH_ENV; bash -c ls', 'printf -vBASH_ENV x', 'export BASH_ENV', 'set -a',
+  'set -o allexport', 'bash --rcfile p.md -i -c ls', 'bash --init-file p.md -c ls', 'sh -l -c ls',
+  // configuration-reviewer (2026-11-29): awk line continuation
+  `awk 'BEGIN { r = system \\\n("id") }'`, `awk 'BEGIN { system\t\\\n("id") }'`, `awk 'BEGIN { sys\\\ntem("id") }'`,
+  `awk 'BEGIN { f = "system"; print f }'`,
+  'npx tsc -b .claude/skills/x/any.json', 'npx tsc --noEmit --project=x.json', 'LC_ALL=/x sort a', 'TZ=:/etc/x date', 'date --set=2020-01-01', 'file -C -m magic.md');
+allowed.push(`awk '$3 > 100 || $1 == "x" {print $1}' f`, "awk -F: -v n=2 '{print $n}' /etc/passwd", "awk -F, '{print NF}' a.csv",
+  'LC_ALL=C sort a', 'TZ=UTC date', 'date +%F', 'file package.json', 'set -euo pipefail', 'bash -c "git log -1"',
+  'npx tsc -b tsconfig.app.json', 'npx tsc --noEmit -p scripts/tsconfig.json', `printf '%s\\n' a`);
 for (const c of allowed) test(`allows: ${c}`, () => assert.equal(reason(c), null, c));
 for (const c of blocked) test(`blocks: ${c.split('\n').join(' ⏎ ')}`, () => assert.ok(reason(c), c));
 

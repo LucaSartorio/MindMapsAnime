@@ -49,6 +49,8 @@ const blocked = [
   ['feat', 'git push origin main'],
   ['feat', 'git push origin HEAD:main'],
   ['feat', 'git push origin HEAD:refs/heads/main'],
+  ['feat', 'git push origin HEAD:heads/main'], // git DWIM "refs/%s" (ecosystem audit 2026-11-29)
+  ['feat', 'git push origin feat/x:heads/master'],
   ['feat', 'git push origin feat/x:main'],
   ['feat', 'git push origin feat/x:master'],
   ['feat', 'git push -o ci.skip origin main'],

@@ -77,7 +77,9 @@ export function compute(root) {
   const perms = settings.permissions ?? {};
   const hooks = {};
   for (const [event, groups] of Object.entries(settings.hooks ?? {}).sort())
-    hooks[event] = groups.map((g) => ({ matcher: g.matcher ?? '', commands: (g.hooks ?? []).map((h) => `${h.type}:${h.command ?? h.url ?? h.prompt ?? ''}`) }));
+    hooks[event] = groups.map((g) => ({ matcher: g.matcher ?? '', commands: (g.hooks ?? []).map((h) =>
+      // every handler field (args, onFailure, if, async, timeout, shell…): each can weaken a guard
+      `${h.type}:${h.command ?? h.url ?? h.prompt ?? ''}${Object.keys(h).filter((k) => !['type', 'command', 'url', 'prompt'].includes(k)).sort().map((k) => ` ${k}=${JSON.stringify(h[k])}`).join('')}`) }));
   const agents = {};
   const agentDir = p('.claude/agents');
   if (existsSync(agentDir))

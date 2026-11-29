@@ -1,6 +1,6 @@
 ---
 name: 3d-world-engineer
-description: Procedural 3D explorer work (src/features/explorer3d): reference-driven Three.js scenes built from code, visual-fidelity iterations with screenshots, parametric primitives, materials, lighting, collisions, controls, LOD/instancing, GPU resource lifecycle. Not for React Flow maps, site UI or dataset content.
+description: Procedural 3D explorer (src/features/explorer3d): Three.js scenes from code, screenshot-driven fidelity iterations, primitives, materials, collisions, LOD, GPU lifecycle. Not for React Flow maps, site UI or dataset content.
 model: sonnet
 effort: high
 tools: Read, Grep, Glob, Edit, Write, Bash
