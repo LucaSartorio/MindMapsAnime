@@ -1,0 +1,19 @@
+{
+  "$schema": "../../schemas/social-content.schema.json",
+  "template": "characterJourney",
+  "anime": "hunterxhunter",
+  "subject": "gon-freecss",
+  "segment": "part-02",
+  "locale": "en",
+  "hook": "The final stretch of Gon Freecss's journey — Part 2 of 2.",
+  "hookType": "fact",
+  "hookId": "cj-last-fact-1",
+  "cta": "Which location did we miss?",
+  "ctaType": "comment-missed-location",
+  "selection": {
+    "mode": "coldstart",
+    "score": 104.28,
+    "seed": "feed57:h553e3ee5:samples0"
+  },
+  "notes": "growth selector (coldstart): coldstart: novelty +21.5, jitter +4.8; +12 main character; +14 continues a started series (Part 2 promised)"
+}
