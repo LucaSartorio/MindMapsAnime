@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-11-29T06:05:21.411Z",
+  "generatedAt": "2026-11-29T06:13:45.525Z",
   "locales": [
     "en",
     "it"
@@ -2631,7 +2631,9 @@
           "renderedLocales": [
             "en"
           ],
-          "scheduledLocales": [],
+          "scheduledLocales": [
+            "en"
+          ],
           "publishedLocales": [],
           "queuedLocales": [],
           "renderedBefore": true,
@@ -2641,12 +2643,12 @@
               "renderId": "character-journey:hunterxhunter:gon-freecss:part-02@en",
               "locale": "en",
               "variant": null,
-              "status": "notPublished",
+              "status": "scheduled",
               "platforms": {
-                "instagram": "notScheduled",
-                "facebook": "notScheduled",
-                "tiktok": "notScheduled",
-                "youtube": "notScheduled"
+                "instagram": "scheduled",
+                "facebook": "scheduled",
+                "tiktok": "scheduled",
+                "youtube": "scheduled"
               }
             }
           ]
@@ -29594,67 +29596,13 @@
     "summary": {
       "rendered": 63,
       "unavailable": 5,
-      "notPublished": 6,
-      "scheduled": 51,
+      "notPublished": 5,
+      "scheduled": 52,
       "partiallyPublished": 3,
       "published": 3,
       "failed": 0
     },
-    "ready": [
-      {
-        "renderId": "character-journey:hunterxhunter:gon-freecss:part-02@en",
-        "contentId": "character-journey:hunterxhunter:gon-freecss:part-02",
-        "anime": "hunterxhunter",
-        "subject": "gon-freecss",
-        "subjectName": "Gon Freecss",
-        "locale": "en",
-        "variant": null,
-        "segment": "part-02",
-        "partNumber": 2,
-        "partCount": 2,
-        "renderedAt": "2026-11-29T06:05:20.578Z",
-        "durationSeconds": 27,
-        "publicationStatus": "notPublished",
-        "platforms": {
-          "instagram": "notScheduled",
-          "facebook": "notScheduled",
-          "tiktok": "notScheduled",
-          "youtube": "notScheduled"
-        },
-        "artifact": {
-          "name": "animapverse-social-render-46231690933-1",
-          "runId": "46231690933",
-          "runAttempt": "1",
-          "runUrl": "https://github.com/LucaSartorio/MindMapsAnime/actions/runs/46231690933",
-          "video": "videos/hunterxhunter_gon-freecss_character-journey_part-02_en.mp4",
-          "manifest": "manifests/hunterxhunter_gon-freecss_character-journey_part-02_en.manifest.json",
-          "sha256": "79491cd2faee3313f08ed2065c6320fce64828aa2ae4d8ac54c75ef5744f4e6c",
-          "cover": "covers/hunterxhunter_gon-freecss_character-journey_part-02_en.cover.png",
-          "expiresAt": "2026-12-29T06:05:20.578Z"
-        },
-        "contentType": "character-journey",
-        "platformMetadata": {
-          "instagramCaption": "The final stretch of Gon Freecss's journey — Part 2 of 2.\n\nGon Freecss's journey across Hunter x Hunter — Part 2/2: 10 places on the world map.\n\nWhich location did we miss? 👇\n\nSave it for your next rewatch.\n\n#hunterxhunter #hxh #gonfreecss #anime #animemap #AniMapVerse",
-          "tiktokCaption": "The final stretch of Gon Freecss's journey — Part 2 of 2. Which location did we miss? 👇 #hunterxhunter #hxh #gonfreecss #anime #animemap",
-          "youtubeTitle": "Every Place Gon Freecss Visited 🎣 | Hunter x Hunter Journey Part 2 of 2",
-          "youtubeDescription": "The final stretch of Gon Freecss's journey — Part 2 of 2.\n\nGon Freecss's journey across Hunter x Hunter — Part 2/2: 10 places on the world map.\n\nWhich location did we miss? 👇\n\nInteractive map: https://animapverse.com/en/hunter-x-hunter/characters/gon-freecss\n\n#hunterxhunter #hxh #gonfreecss",
-          "facebookCaption": "The final stretch of Gon Freecss's journey — Part 2 of 2.\n\nGon Freecss's journey across Hunter x Hunter — Part 2/2: 10 places on the world map.\n\nWhich location did we miss? 👇\n\nInteractive map: https://animapverse.com/en/hunter-x-hunter/characters/gon-freecss",
-          "hashtags": [
-            "#hunterxhunter",
-            "#hxh",
-            "#gonfreecss",
-            "#anime",
-            "#animemap",
-            "#AniMapVerse"
-          ],
-          "youtube": {
-            "madeForKids": false
-          },
-          "madeForKids": false
-        },
-        "waitFor": {}
-      }
-    ],
+    "ready": [],
     "unavailable": [
       {
         "renderId": "character-journey:naruto:itachi-uchiha@it",

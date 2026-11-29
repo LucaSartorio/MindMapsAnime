@@ -1,0 +1,30 @@
+{
+  "receiptId": "hunterxhunter_gon-freecss_character-journey_part-02_en.facebook.scheduled.dc5678f3d678",
+  "outcome": "applied",
+  "transition": {
+    "from": "notScheduled",
+    "to": "scheduled"
+  },
+  "note": null,
+  "appliedAt": "2026-11-29T06:13:45.497Z",
+  "sourceFile": "20261129T060910Z-hunterxhunter_gon-freecss_character-journey_part-02_en-facebook-scheduled.json",
+  "run": {
+    "runId": "46232507758",
+    "runAttempt": "1",
+    "runUrl": "https://github.com/LucaSartorio/MindMapsAnime/actions/runs/46232507758",
+    "workflow": "Social publication state"
+  },
+  "receipt": {
+    "receiptVersion": 1,
+    "renderId": "character-journey:hunterxhunter:gon-freecss:part-02@en",
+    "platform": "facebook",
+    "provider": "metricool",
+    "status": "scheduled",
+    "scheduledFor": "2026-11-29T18:00:00+01:00",
+    "providerPostId": "446130325",
+    "providerPostUuid": "4633135574718040547",
+    "plannerUrl": "https://app.metricool.com/planner/calendar?blogId=6468337&openWithPostUuid=4633135574718040547",
+    "recordedAt": "2026-11-29T06:09:10Z",
+    "recordedBy": "chatgpt-work-publishing-agent"
+  }
+}

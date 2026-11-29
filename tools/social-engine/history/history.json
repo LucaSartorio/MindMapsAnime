@@ -1217,7 +1217,7 @@
       "segment": "part-02",
       "segmentFingerprint": "82f6be2f",
       "createdAt": "2026-11-29T06:02:48.248Z",
-      "updatedAt": "2026-11-29T06:05:20.578Z",
+      "updatedAt": "2026-11-29T06:13:45.497Z",
       "renderStatus": "rendered",
       "renderedAt": "2026-11-29T06:05:20.578Z",
       "outputFile": "tools/social-engine/output/hunterxhunter_gon-freecss_character-journey_part-02_en.mp4",
@@ -1281,9 +1281,86 @@
           "madeForKids": false
         }
       },
-      "publicationStatus": "notPublished",
+      "publicationStatus": "scheduled",
       "publishedAt": null,
-      "platforms": []
+      "platforms": [
+        {
+          "platform": "instagram",
+          "provider": "metricool",
+          "status": "scheduled",
+          "scheduledFor": "2026-11-29T18:00:00+01:00",
+          "scheduledAt": "2026-11-29T06:09:10Z",
+          "publishedAt": null,
+          "failedAt": null,
+          "providerPostId": "446130296",
+          "providerPostUuid": "584468375898247073",
+          "plannerUrl": "https://app.metricool.com/planner/calendar?blogId=6468337&openWithPostUuid=584468375898247073",
+          "publicUrl": null,
+          "lastError": null,
+          "attempts": 1,
+          "receipts": [
+            "hunterxhunter_gon-freecss_character-journey_part-02_en.instagram.scheduled.181307aaf2e6"
+          ],
+          "updatedAt": "2026-11-29T06:13:45.497Z"
+        },
+        {
+          "platform": "facebook",
+          "provider": "metricool",
+          "status": "scheduled",
+          "scheduledFor": "2026-11-29T18:00:00+01:00",
+          "scheduledAt": "2026-11-29T06:09:10Z",
+          "publishedAt": null,
+          "failedAt": null,
+          "providerPostId": "446130325",
+          "providerPostUuid": "4633135574718040547",
+          "plannerUrl": "https://app.metricool.com/planner/calendar?blogId=6468337&openWithPostUuid=4633135574718040547",
+          "publicUrl": null,
+          "lastError": null,
+          "attempts": 1,
+          "receipts": [
+            "hunterxhunter_gon-freecss_character-journey_part-02_en.facebook.scheduled.dc5678f3d678"
+          ],
+          "updatedAt": "2026-11-29T06:13:45.497Z"
+        },
+        {
+          "platform": "tiktok",
+          "provider": "metricool",
+          "status": "scheduled",
+          "scheduledFor": "2026-11-29T18:00:00+01:00",
+          "scheduledAt": "2026-11-29T06:09:10Z",
+          "publishedAt": null,
+          "failedAt": null,
+          "providerPostId": "446130383",
+          "providerPostUuid": "8843220184122671314",
+          "plannerUrl": "https://app.metricool.com/planner/calendar?blogId=6468337&openWithPostUuid=8843220184122671314",
+          "publicUrl": null,
+          "lastError": null,
+          "attempts": 1,
+          "receipts": [
+            "hunterxhunter_gon-freecss_character-journey_part-02_en.tiktok.scheduled.1e257bd22668"
+          ],
+          "updatedAt": "2026-11-29T06:13:45.497Z"
+        },
+        {
+          "platform": "youtube",
+          "provider": "metricool",
+          "status": "scheduled",
+          "scheduledFor": "2026-11-29T18:00:00+01:00",
+          "scheduledAt": "2026-11-29T06:09:10Z",
+          "publishedAt": null,
+          "failedAt": null,
+          "providerPostId": "446130349",
+          "providerPostUuid": "2279456580307273679",
+          "plannerUrl": "https://app.metricool.com/planner/calendar?blogId=6468337&openWithPostUuid=2279456580307273679",
+          "publicUrl": null,
+          "lastError": null,
+          "attempts": 1,
+          "receipts": [
+            "hunterxhunter_gon-freecss_character-journey_part-02_en.youtube.scheduled.ba25511cfe5f"
+          ],
+          "updatedAt": "2026-11-29T06:13:45.497Z"
+        }
+      ]
     },
     "character-journey:hunterxhunter:gon-freecss@en": {
       "renderId": "character-journey:hunterxhunter:gon-freecss@en",
