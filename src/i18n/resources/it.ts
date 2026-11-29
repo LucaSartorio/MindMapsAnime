@@ -991,6 +991,7 @@ export const it = {
       grounds: 'Terreno',
       road: 'Strada',
       home: 'Casa',
+      counter: 'Bancone',
     },
     help: {
       observe: 'Trascina per ruotare, rotellina o pizzico per lo zoom, tasto destro o due dita per spostare.',

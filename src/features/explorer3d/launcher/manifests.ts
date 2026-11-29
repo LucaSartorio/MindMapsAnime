@@ -22,6 +22,13 @@ export const SCENE_MANIFESTS: readonly SceneManifest[] = [
     // Public since 2026-11-29 by owner decision; rights not verified (provenance.publication in its config.ts).
     status: 'available',
   },
+  {
+    id: 'naruto-ichiraku-ramen',
+    worldId: 'world-naruto',
+    locationId: 'loc-konoha-ichiraku',
+    // Public since 2026-11-29 by owner decision at creation; rights not verified (provenance.publication in its config.ts).
+    status: 'available',
+  },
 ];
 
 /**

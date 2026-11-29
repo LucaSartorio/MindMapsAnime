@@ -983,6 +983,7 @@ export const ja = {
       grounds: '敷地',
       road: '道路',
       home: '家',
+      counter: 'カウンター',
     },
     help: {
       observe: 'ドラッグで回転、ホイールまたはピンチでズーム、右ボタンまたは2本指で移動。',

@@ -44,7 +44,8 @@ export type ZoneKind =
   | 'lounge'
   | 'grounds'
   | 'road'
-  | 'home';
+  | 'home'
+  | 'counter';
 
 /**
  * `canon` = the element is shown in the work (shape may still be stylized);

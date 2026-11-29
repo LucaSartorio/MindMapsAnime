@@ -33,6 +33,7 @@ import {
 
 import { definition as baratie, PLAN as BARATIE_PLAN, DECK_Y, FIN_Y, T1_TOP, T2_TOP } from '../src/features/explorer3d/worlds/onepiece/baratie/config';
 import { definition as kaioPlanet, HOUSE_CENTER as KAIO_HOUSE, PLAN as KAIO_PLAN, R as KAIO_R } from '../src/features/explorer3d/worlds/dragonball/king-kais-planet/config';
+import { definition as ichiraku, PLAN as ICHIRAKU_PLAN } from '../src/features/explorer3d/worlds/naruto/ichiraku-ramen/config';
 
 const PORT = Number(process.env.PORT ?? 4193);
 /**
@@ -685,6 +686,76 @@ async function main() {
         return `zone ${s.zone} at x=${s.feet.x.toFixed(2)}`;
       });
       await check('no page errors in the planet scene', async () => {
+        await closeViewer(p);
+        assert(errs.length === 0, errs.join(' | '));
+      });
+      await c.close();
+    }
+
+    console.log('[test:3d] 8c. street-front shop (third scene: routes from its config)');
+    {
+      const { context: c, page: p, errors: errs } = await newPage(browser);
+      const spawn = (id: string) => {
+        const sp = ichiraku.spawns.find((x) => x.id === id);
+        if (!sp) throw new Error(`spawn ${id} missing in ${ichiraku.id}`);
+        return sp;
+      };
+      const walk = async (at: readonly [number, number, number], yaw: number, ms: number, until: () => Promise<boolean> = async () => false) => {
+        await teleport(p, [at[0], at[1], at[2]], yaw);
+        await holdKey(p, 'KeyW', until, ms);
+        return stats(p);
+      };
+      const { shop, counter, street } = ICHIRAKU_PLAN;
+      await p.goto(`${BASE}/en/naruto/map?location=${ichiraku.locationId}`, { waitUntil: 'networkidle' });
+      await check('the ramen shop scene opens and renders', async () => {
+        await openViewer(p);
+        const s = await stats(p);
+        assert(s.frames > 0 && s.calls > 0 && s.triangles > 0, `nothing rendered: ${JSON.stringify(s)}`);
+        await p.click('[data-explorer3d="mode-explore"]');
+        await p.locator('[data-explorer3d="viewer"][data-mode="explore"]').waitFor();
+        return `${s.calls} draw calls, ${s.triangles} triangles, level ${s.level}`;
+      });
+      await check('every spawn stands on the ground in its zone', async () => {
+        const out: string[] = [];
+        for (const sp of ichiraku.spawns) {
+          await teleport(p, [sp.position[0], sp.position[1], sp.position[2]], sp.yaw);
+          await sleep(150);
+          const s = await stats(p);
+          assert(Math.abs(s.feet.y - sp.position[1]) < 0.05, `${sp.id}: feet y ${s.feet.y.toFixed(2)}`);
+          assert(s.zone === sp.zone, `${sp.id}: zone ${s.zone}, expected ${sp.zone}`);
+          out.push(sp.id);
+        }
+        return out.join(', ');
+      });
+      await check('from the street, the player reaches the counter and is stopped by the stools/counter', async () => {
+        const s = await walk(spawn('street').position, 0, 4000);
+        assert(s.zone === 'counter', `zone ${s.zone} at ${JSON.stringify(s.feet)}`);
+        assert(s.feet.z > counter.zFront, `went through the counter: z ${s.feet.z.toFixed(2)}`);
+        return `stopped at z=${s.feet.z.toFixed(2)} (counter front ${counter.zFront})`;
+      });
+      await check('the staff passage at the end of the counter leads into the kitchen', async () => {
+        const x = (counter.x1 + shop.x1 - shop.wall) / 2;
+        const s = await walk([x, 0, -0.3], 0, 6000, async () => (await stats(p)).zone === 'kitchen');
+        assert(s.zone === 'kitchen', `did not enter: zone ${s.zone} at ${JSON.stringify(s.feet)}`);
+        return `kitchen reached at z=${s.feet.z.toFixed(2)}`;
+      });
+      await check('the kitchen walls keep the player inside', async () => {
+        const k = spawn('kitchen').position;
+        const out: string[] = [];
+        for (const yaw of [Math.PI / 2, -Math.PI / 2]) {
+          const s = await walk(k, yaw, 3000);
+          assert(s.feet.x > shop.x0 + shop.wall && s.feet.x < shop.x1 - shop.wall, `yaw ${yaw.toFixed(2)}: through the side wall at x ${s.feet.x.toFixed(2)}`);
+          assert(s.zone === 'kitchen', `yaw ${yaw.toFixed(2)}: zone ${s.zone}`);
+          out.push(s.feet.x.toFixed(2));
+        }
+        return `stopped at x = ${out.join(' / ')}`;
+      });
+      await check('the far edge of the street cannot be crossed', async () => {
+        const s = await walk(spawn('street').position, Math.PI, 5000);
+        assert(s.feet.z <= street.z1 + 0.01, `left the street: z ${s.feet.z.toFixed(2)}`);
+        return `stopped at z=${s.feet.z.toFixed(2)} (edge ${street.z1})`;
+      });
+      await check('no page errors in the ramen shop scene', async () => {
         await closeViewer(p);
         assert(errs.length === 0, errs.join(' | '));
       });
