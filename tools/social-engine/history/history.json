@@ -1206,6 +1206,85 @@
         }
       ]
     },
+    "character-journey:hunterxhunter:gon-freecss:part-02@en": {
+      "renderId": "character-journey:hunterxhunter:gon-freecss:part-02@en",
+      "contentId": "character-journey:hunterxhunter:gon-freecss:part-02",
+      "template": "characterJourney",
+      "anime": "hunterxhunter",
+      "subject": "gon-freecss",
+      "locale": "en",
+      "variant": null,
+      "segment": "part-02",
+      "segmentFingerprint": "82f6be2f",
+      "createdAt": "2026-11-29T06:02:48.248Z",
+      "updatedAt": "2026-11-29T06:05:20.578Z",
+      "renderStatus": "rendered",
+      "renderedAt": "2026-11-29T06:05:20.578Z",
+      "outputFile": "tools/social-engine/output/hunterxhunter_gon-freecss_character-journey_part-02_en.mp4",
+      "manifestFile": "tools/social-engine/output/hunterxhunter_gon-freecss_character-journey_part-02_en.manifest.json",
+      "sourceFile": "0063-hunterxhunter_gon-freecss_character-journey_part-02_en.json",
+      "durationSeconds": 27,
+      "attempts": 1,
+      "lastError": null,
+      "artifact": {
+        "name": "animapverse-social-render-46231690933-1",
+        "runId": "46231690933",
+        "runAttempt": "1",
+        "runUrl": "https://github.com/LucaSartorio/MindMapsAnime/actions/runs/46231690933",
+        "video": "videos/hunterxhunter_gon-freecss_character-journey_part-02_en.mp4",
+        "manifest": "manifests/hunterxhunter_gon-freecss_character-journey_part-02_en.manifest.json",
+        "sha256": "79491cd2faee3313f08ed2065c6320fce64828aa2ae4d8ac54c75ef5744f4e6c",
+        "cover": "covers/hunterxhunter_gon-freecss_character-journey_part-02_en.cover.png",
+        "expiresAt": "2026-12-29T06:05:20.578Z"
+      },
+      "social": {
+        "contentType": "character-journey",
+        "animes": [
+          "hunterxhunter"
+        ],
+        "characters": [
+          "hunterxhunter:gon-freecss"
+        ],
+        "characterNames": [
+          "Gon Freecss"
+        ],
+        "part": 2,
+        "partCount": 2,
+        "hookType": "fact",
+        "hookId": "cj-last-fact-1",
+        "hook": "The final stretch of Gon Freecss's journey — Part 2 of 2.",
+        "ctaType": "comment-missed-location",
+        "cta": "Which location did we miss?",
+        "durationSeconds": 27,
+        "selection": {
+          "mode": "coldstart",
+          "score": 104.28,
+          "seed": "feed57:h553e3ee5:samples0"
+        },
+        "platformMetadata": {
+          "instagramCaption": "The final stretch of Gon Freecss's journey — Part 2 of 2.\n\nGon Freecss's journey across Hunter x Hunter — Part 2/2: 10 places on the world map.\n\nWhich location did we miss? 👇\n\nSave it for your next rewatch.\n\n#hunterxhunter #hxh #gonfreecss #anime #animemap #AniMapVerse",
+          "tiktokCaption": "The final stretch of Gon Freecss's journey — Part 2 of 2. Which location did we miss? 👇 #hunterxhunter #hxh #gonfreecss #anime #animemap",
+          "youtubeTitle": "Every Place Gon Freecss Visited 🎣 | Hunter x Hunter Journey Part 2 of 2",
+          "youtubeDescription": "The final stretch of Gon Freecss's journey — Part 2 of 2.\n\nGon Freecss's journey across Hunter x Hunter — Part 2/2: 10 places on the world map.\n\nWhich location did we miss? 👇\n\nInteractive map: https://animapverse.com/en/hunter-x-hunter/characters/gon-freecss\n\n#hunterxhunter #hxh #gonfreecss",
+          "facebookCaption": "The final stretch of Gon Freecss's journey — Part 2 of 2.\n\nGon Freecss's journey across Hunter x Hunter — Part 2/2: 10 places on the world map.\n\nWhich location did we miss? 👇\n\nInteractive map: https://animapverse.com/en/hunter-x-hunter/characters/gon-freecss",
+          "hashtags": [
+            "#hunterxhunter",
+            "#hxh",
+            "#gonfreecss",
+            "#anime",
+            "#animemap",
+            "#AniMapVerse"
+          ],
+          "youtube": {
+            "madeForKids": false
+          },
+          "madeForKids": false
+        }
+      },
+      "publicationStatus": "notPublished",
+      "publishedAt": null,
+      "platforms": []
+    },
     "character-journey:hunterxhunter:gon-freecss@en": {
       "renderId": "character-journey:hunterxhunter:gon-freecss@en",
       "contentId": "character-journey:hunterxhunter:gon-freecss",
