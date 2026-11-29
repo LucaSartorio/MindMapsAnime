@@ -7,6 +7,7 @@ import { WalkController } from './controls/WalkController';
 import { HotspotLayer } from './InteractionSystem';
 import { AutoQualityController, QUALITY_PRESETS, initialAutoLevel, resolveQuality, type DeviceHints } from './quality';
 import { createRandom } from './random';
+import { SphereWalker } from './sphereWalk';
 import { ResourceTracker } from './resources';
 import { DEFAULT_FOG_COLOR, SceneRenderer, type RendererStats } from './SceneRenderer';
 import { zoneAt } from './zones';
@@ -175,6 +176,7 @@ export class ExplorerSession {
     this.walk = new WalkController(this.view, this.world, {
       onPointerLockChange: (l) => this.opts.events.onPointerLockChange?.(l),
       onMove: (feet) => this.onWalk(feet),
+      sphere: this.build.sphereGround ? new SphereWalker(this.build.sphereGround) : undefined,
     });
     const removeLod = this.view.addFrameHook((_dt, t) => {
       this.updateDetails();

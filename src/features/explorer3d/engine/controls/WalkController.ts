@@ -1,9 +1,15 @@
-import { Euler } from 'three';
+import { Euler, Matrix4, Vector3 } from 'three';
 import type { CollisionWorld, Feet } from '../collision';
+import type { SphereWalker } from '../sphereWalk';
 import type { SceneRenderer } from '../SceneRenderer';
 import type { SpawnDef } from '../../types';
 
 const euler = new Euler(0, 0, 0, 'YXZ');
+const basis = new Matrix4();
+const vUp = new Vector3();
+const vRight = new Vector3();
+const vLook = new Vector3();
+const vCamUp = new Vector3();
 const MOVE_KEYS: Record<string, [number, number]> = {
   KeyW: [0, 1],
   ArrowUp: [0, 1],
@@ -30,9 +36,14 @@ export interface WalkOptions {
   onPointerLockChange?: (locked: boolean) => void;
   /** Called once per rendered frame while walking (zone tracking); keep it cheap. */
   onMove?: (feet: Readonly<Feet>) => void;
+  /**
+   * Whole-sphere walking (a tiny planet): radial gravity, heading transported along the surface, camera up = the
+   * local normal; obstacles come from the walker, not from the flat `CollisionWorld`. Absent = flat world.
+   */
+  sphere?: SphereWalker;
 }
 
-const DEFAULTS: WalkOptions = { eyeHeight: 1.62, walkSpeed: 3.4, runSpeed: 6.5, lookSpeed: 0.0026 };
+const DEFAULTS: Omit<WalkOptions, 'sphere'> = { eyeHeight: 1.62, walkSpeed: 3.4, runSpeed: 6.5, lookSpeed: 0.0026 };
 
 /**
  * Exploration mode: first-person walking with collisions.
@@ -56,6 +67,10 @@ export class WalkController {
   private readonly opts: WalkOptions;
   private readonly removeHook: () => void;
   private readonly cleanups: Array<() => void> = [];
+  /** Sphere mode: feet position and heading vectors (the truth; `feet`/`yaw` mirror them). */
+  private readonly pos = new Vector3();
+  private readonly fwd = new Vector3(0, 0, -1);
+  private lastYaw = 0;
 
   constructor(
     private readonly view: SceneRenderer,
@@ -131,7 +146,12 @@ export class WalkController {
   }
 
   look(dxPx: number, dyPx: number): void {
-    this.yaw -= dxPx * this.opts.lookSpeed;
+    const sphere = this.opts.sphere;
+    if (sphere) {
+      this.syncHeading();
+      this.fwd.applyAxisAngle(sphere.up(this.pos, vUp), -dxPx * this.opts.lookSpeed).normalize();
+      this.yaw = this.lastYaw = sphere.yawOf(this.pos, this.fwd);
+    } else this.yaw -= dxPx * this.opts.lookSpeed;
     this.pitch = Math.max(-1.35, Math.min(1.35, this.pitch - dyPx * this.opts.lookSpeed));
     this.applyCamera();
     this.view.requestRender();
@@ -154,6 +174,14 @@ export class WalkController {
     this.yaw = spawn.yaw;
     this.pitch = 0;
     this.vx = this.vz = 0;
+    const sphere = this.opts.sphere;
+    if (sphere) {
+      sphere.project(this.pos.set(this.feet.x, this.feet.y, this.feet.z));
+      sphere.resolve(this.pos);
+      sphere.forwardFromYaw(this.pos, spawn.yaw, this.fwd);
+      this.lastYaw = this.yaw;
+      this.copyFeet();
+    }
     this.world.resetMotion();
     this.applyCamera();
     this.opts.onMove?.(this.feet);
@@ -168,8 +196,34 @@ export class WalkController {
     if (this.locked) document.exitPointerLock?.();
   }
 
+  /** Sphere mode: an external change of `yaw` (tests, restore after a rebuild) re-derives the heading vector. */
+  private syncHeading(): void {
+    if (this.opts.sphere && this.yaw !== this.lastYaw) {
+      this.opts.sphere.forwardFromYaw(this.pos, this.yaw, this.fwd);
+      this.lastYaw = this.yaw;
+    }
+  }
+
+  private copyFeet(): void {
+    this.feet.x = this.pos.x;
+    this.feet.y = this.pos.y;
+    this.feet.z = this.pos.z;
+  }
+
   private applyCamera(): void {
     const cam = this.view.camera;
+    const sphere = this.opts.sphere;
+    if (sphere) {
+      // Basis from the local normal and the heading, then pitch around the right axis.
+      const u = sphere.up(this.pos, vUp);
+      vRight.crossVectors(this.fwd, u).normalize();
+      vLook.copy(this.fwd).multiplyScalar(Math.cos(this.pitch)).addScaledVector(u, Math.sin(this.pitch));
+      vCamUp.copy(u).multiplyScalar(Math.cos(this.pitch)).addScaledVector(this.fwd, -Math.sin(this.pitch));
+      cam.position.copy(this.pos).addScaledVector(u, this.opts.eyeHeight);
+      basis.makeBasis(vRight, vCamUp, vLook.negate());
+      cam.quaternion.setFromRotationMatrix(basis);
+      return;
+    }
     cam.position.set(this.feet.x, this.feet.y + this.opts.eyeHeight, this.feet.z);
     euler.set(this.pitch, this.yaw, 0);
     cam.quaternion.setFromEuler(euler);
@@ -189,6 +243,25 @@ export class WalkController {
       iz /= len;
     }
     const speed = this.run ? this.opts.runSpeed : this.opts.walkSpeed;
+    const sphere = this.opts.sphere;
+    if (sphere) {
+      // Velocity in the local (right, forward) frame; the walker turns it into a move on the sphere.
+      this.syncHeading();
+      const k = Math.min(1, dt * 10);
+      this.vx += (ix * speed - this.vx) * k;
+      this.vz += (iz * speed - this.vz) * k;
+      if (Math.abs(this.vx) < 0.01) this.vx = 0;
+      if (Math.abs(this.vz) < 0.01) this.vz = 0;
+      const moving = this.vx !== 0 || this.vz !== 0;
+      if (moving) {
+        sphere.move(this.pos, this.fwd, this.vx * dt, this.vz * dt);
+        this.yaw = this.lastYaw = sphere.yawOf(this.pos, this.fwd);
+        this.copyFeet();
+        this.applyCamera();
+        this.opts.onMove?.(this.feet);
+      }
+      return moving || len > 0;
+    }
     const sin = Math.sin(this.yaw);
     const cos = Math.cos(this.yaw);
     // forward = (−sin, −cos), right = (cos, −sin)

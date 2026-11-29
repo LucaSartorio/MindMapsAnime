@@ -10,10 +10,10 @@
 |---|---|---|---|
 | 1 | sources + scope | done | dataset links checked; fan wikis answer 403 (dropped); anime references from Kanzenshuu frames + public YouTube thumbnails |
 | 2 | exterior + observation | done | 4 visual iterations (below), high + low checked |
-| 3 | exploration | done | walkable top cap (40° from the pole) on a spherical dome floor; house, shed, well, bench, car and tree trunks block. `test:3d` found two bugs, both fixed: the tilted house's ring collider used the footprint at the top of the wall (player walked 0.4 m into the door) → footprint at body height; the road zone box was narrower than the walkable road |
+| 3 | exploration | done (superseded by 7) | walkable top cap (40° from the pole) on a spherical dome floor; house, shed, well, bench, car and tree trunks block. `test:3d` found two bugs, both fixed: the tilted house's ring collider used the footprint at the top of the wall (player walked 0.4 m into the door) → footprint at body height; the road zone box was narrower than the walkable road |
 | 4 | hotspots + integration | done | 6 hotspots on ids tied to `loc-dbz-kaio-planet`; prototype manifest + flag-gated loader |
 | 5 | optimization + budgets | done | see measurements; real-device FPS still to measure |
-| — | interiors | not planned | no reference shows the house interior in enough detail; the door stays closed |
+| 7 | whole planet + house interior + road (owner request 2026-11-29) | done | radial-gravity walking on the whole sphere (`engine/sphereWalk.ts`); house rebuilt as the DBZ brick igloo with an open doorway and an interpretive interior (kitchen, table, bed); road redrawn as a sphere-hugging band with curbs |
 | 6 | publication | done | owner request 2026-11-29 ("mettilo disponibile") after the prototype renders: manifest `available`, loader ungated, `rights: 'owner-approved'` |
 
 ## Publication (2026-11-29)
@@ -68,6 +68,15 @@ animated-character-database.fandom.com, giantbomb.com, tvtropes.org, fandomwire.
 403 to the fetcher). Bing image search ignored the query (irrelevant results). YouTube watch pages did not expose the
 storyboard (hover preview) data to the fetcher; not pursued.
 
+### Round 2 references (2026-11-29: house interior, house exterior, road)
+| Source | Kind | Shows | Used for | Confidence |
+|---|---|---|---|---|
+| YouTube thumbnails + auto frames (`hq1/2/3.jpg`) of `4KjF1XAsv9Y` (DBZ Kai clip) | anime (DBZ) | King Kai in front of the house: the wall is pale yellow brickwork curving like a dome, a rounded doorway with a white shutter, a tree behind | house = brick dome, shutter | high |
+| · `iCYNDx78BTs` (DBZ, Goku catches Bubbles) | anime (DBZ) | far view: green sphere, white-blue road band next to the house, yellow domes, red car, trees | road colour/edge, red car | high |
+| · `OZqwTlWTeXI` (DBZ, King Kai and South Kai) | anime (DBZ) | the house in the background: igloo-like brick dome with an arched doorway hung with a lilac curtain, a smaller dome attached, a white shuttered window, a small antenna on top, a red car parked beside it | house shape, doorway, curtain, antenna, window | high |
+| · `ULMQMZdGEek`, `tteDn8Sn7qA`, `6VTdWcsIEZU` (DBZ meal scenes) | anime (DBZ) | yellow brick wall with a lilac curtain at an opening, meals outside on a white bench | brick colour, curtain | high |
+| Searches for the interior (`king kai house inside / kitchen / bed`, 6 queries, ~36 videos) | — | no frame of the inside of the house among the accessible thumbnails | — | interior = interpretive |
+
 ## Visual iterations
 | # | Captures (scratch dir) | Main differences vs references | Changes | Result |
 |---|---|---|---|---|
@@ -76,20 +85,25 @@ storyboard (hover preview) data to the fetcher; not pursued.
 | 3 | `it3` | stains (refs: none) | the sphere and the road receive no cast shadows; anime-style contact patches (thin spherical caps) under house, shed, well, bench, trees and car; warmer cloud palette | kept; car patch was grass-green on the road |
 | 4 | `it4`, `it4low` | car patch colour | road-toned patch; tree crowns 12/9 segments (outlines double their triangles) | kept; low checked (fog heavier at low, as on every scene) |
 
+| 5 | `v2-it1` | owner: road too plain, whole planet walkable, open house with an interior; refs: the house is a brick igloo, not a drum + dome | sphere walking; road band with curbs and inner lines; brick dome (outer + inner shell, canvas bricks), porch arch with curtains drawn aside, shutter, antenna; interior | kept; grass visible inside at the wall base (ground curves under the dome) |
+| 6 | `v2-it2`, `v2-it3` | gap at the wall base, no porch floor | floor patch to the outer radius, porch floor + step, skirts under both shells (open at the doorway) | kept; low checked |
+
 ## Canon vs interpretive
 | Element | Status | Why |
 |---|---|---|
 | Tiny green sphere with darker grass strokes | canon | DBZ frames |
 | Pale road band around the planet | canon | DBZ/DBS frames, Kanzenshuu text |
-| Domed cream house, round windows, bench outside | canon (stylized) | DBZ frames |
-| House proportions, dome colour, door and window layout | interpretive | frames show it small or partially |
+| House: igloo-like dome of pale yellow bricks, arched doorway with a lilac curtain, white shuttered window, small antenna, bench outside | canon (stylized) | DBZ frames (round 2) |
+| House proportions, the brick porch over the doorway, the open doorway | interpretive | frames show it small or partially; open on owner request |
+| House interior: kitchen (counter, stove, sink, shelf), round table with stools, bed, rug, hanging lamp | interpretive | owner request; no reference frame of the inside found |
+| The small attached dome of the anime | not modelled | the separate small outbuilding was kept unchanged on owner request |
 | Car on the road | canon (it exists) | sources; model and red colour interpretive |
 | Well, small outbuilding | canon (mentioned) | text sources only: shapes interpretive |
 | Round dark-green trees | canon | frames; number and positions interpretive |
 | Pink/lilac sky, golden cloud sea | canon | DBZ/DBS frames |
 | Radius 32 m | interpretive | fan estimate (~63 m diameter) |
-| Road tilt (closest to the pole at 26°) and every position | interpretive | layout choice so that house, road and car share the walkable top |
-| Walkable cap limited to 40° | interpretive (engine limit) | single vertical gravity |
+| Road tilt (closest to the pole at 26°), curbs and inner lines, every position | interpretive | layout choice; anime shows a plain pale band with a thin darker edge |
+| Whole planet walkable, radial gravity | canon behaviour (characters walk all round it) | owner request; engine `sphereWalk.ts` |
 | Contact shadows instead of cast shadows on the sphere | interpretive (rendering choice) | anime look, no grazing stains |
 
 ## Measurements (fingerprint `e43b2b5680b508cfe3b4`, 2026-11-29, Cloud container, Chromium headless + SwiftShader)
@@ -107,7 +121,7 @@ storyboard (hover preview) data to the fetcher; not pursued.
 
 ## Open issues / next step
 - Rights: published by owner decision, not verified (see "Publication").
-- No reference shows the house interior: interiors not built.
+- No reference shows the house interior: the interior is interpretive (owner request). Owner frames of the inside, if any exist, would allow a fidelity round.
 - Real-device FPS (manual).
 - Possible fidelity round with owner-provided frames (episodes DBZ 18-20, DBS 5): car shape/colour, house details,
   road edge pattern, tree layout.

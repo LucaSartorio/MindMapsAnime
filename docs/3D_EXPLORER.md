@@ -205,13 +205,20 @@ new scenes):
   `{ light, shade }` colours), `createDaylight` (optional hemisphere `{ sky, ground }` fill) (`primitives/environment.ts`).
   `SceneBuild.fogColor` sets the fog to match a non-daylight sky (default: the renderer's pale blue).
 - Small spherical worlds (`primitives/planet.ts`): `surfaceFrame` (local frame standing on a sphere along its normal;
-  set it as `PartBuilder.frame` to model a house/tree/car in flat local coordinates), `sphereCapFloor` (the walkable
-  top cap as ONE analytic dome floor, see `FloorRect.dome`), `frameBoxCollider` / `frameRingColliders` (colliders of
-  objects placed in such a frame). Limit: gravity stays vertical, so only the cap up to a chosen polar angle is
-  walkable; the rest of the sphere is seen from orbit.
+  set it as `PartBuilder.frame` to model a house/tree/car in flat local coordinates), `sphereBandGeometry` (a band
+  hugging the sphere along a great circle with a cross-section profile: roads with curbs), and for flat-gravity scenes
+  `sphereCapFloor` (a walkable cap as ONE analytic dome floor, see `FloorRect.dome`) and `frameBoxCollider`.
+- Whole-sphere walking (`engine/sphereWalk.ts`, `SceneBuild.sphereGround`): radial gravity, the heading is
+  parallel-transported (walking straight follows a great circle and comes back), camera up = the local normal.
+  Obstacles are circles / thick segments in an object's `surfaceFrame` (heights ignored). `WalkController` switches to
+  it only when a scene sets `sphereGround`; flat scenes keep `CollisionWorld`. The spawn/teleport `yaw` is the flat
+  heading projected on the tangent plane (exact near the top pole).
+- `domeShellGeometry` (`primitives/architecture.ts`): UV-mapped half-ellipsoid shell with openings cut by a predicate
+  (doorways), outward or inward faces (outer and inner skins of a dome house).
 - Zones (`engine/zones.ts`): interior zones win over the exterior that contains them; `footprint: 'ellipse'` for
   oval rooms.
-- Engine: `CollisionWorld` (AABB walls + flat/ramp/dome floors, step up/snap down, no walking off floors),
+- Engine: `CollisionWorld` (AABB walls + flat/ramp/dome floors, step up/snap down, no walking off floors), `SphereWalker`
+  (whole-sphere walking, see above),
   `OrbitCameraController`, `WalkController` (WASD, pointer lock on explicit click, drag look, joystick),
   `HotspotLayer` (screen-sized markers, shape + colour per entity type).
 

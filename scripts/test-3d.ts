@@ -32,7 +32,7 @@ import {
 } from './explorer3d-lab';
 
 import { definition as baratie, PLAN as BARATIE_PLAN, DECK_Y, FIN_Y, T1_TOP, T2_TOP } from '../src/features/explorer3d/worlds/onepiece/baratie/config';
-import { definition as kaioPlanet, groundY as kaioGroundY, PLAN as KAIO_PLAN, surfacePoint as kaioSurfacePoint, WALK_RADIUS as KAIO_WALK_RADIUS } from '../src/features/explorer3d/worlds/dragonball/king-kais-planet/config';
+import { definition as kaioPlanet, HOUSE_CENTER as KAIO_HOUSE, PLAN as KAIO_PLAN, R as KAIO_R } from '../src/features/explorer3d/worlds/dragonball/king-kais-planet/config';
 
 const PORT = Number(process.env.PORT ?? 4193);
 /**
@@ -620,30 +620,63 @@ async function main() {
         await p.locator('[data-explorer3d="viewer"][data-mode="explore"]').waitFor();
         return `${s.calls} draw calls, ${s.triangles} triangles, level ${s.level}`;
       });
-      await check('every spawn stands on the curved ground', async () => {
+      const dist3 = (a: { x: number; y: number; z: number }, b: readonly number[]) => Math.hypot(a.x - b[0], a.y - b[1], a.z - b[2]);
+      await check('every spawn stands on the sphere (radial gravity, whole planet)', async () => {
         const out: string[] = [];
         for (const sp of kaioPlanet.spawns) {
           await teleport(p, [sp.position[0], sp.position[1], sp.position[2]], sp.yaw);
           await holdKey(p, 'KeyW', async () => false, 300);
           const s = await stats(p);
-          const g = kaioGroundY(s.feet.x, s.feet.z);
-          assert(Math.abs(s.feet.y - g) < 0.05, `${sp.id}: feet y=${s.feet.y.toFixed(2)}, ground ${g.toFixed(2)}`);
+          const r = Math.hypot(s.feet.x, s.feet.y, s.feet.z);
+          assert(Math.abs(r - KAIO_R) < 0.02, `${sp.id}: |feet| = ${r.toFixed(3)}, radius ${KAIO_R}`);
           out.push(sp.id);
         }
         return out.join(', ');
       });
-      await check('the edge of the walkable cap cannot be crossed (and the feet follow the slope)', async () => {
-        const s = await walkFrom(kaioPlanet.defaultSpawn, -Math.PI / 2, 7000); // face +x, away from the house
-        const d = Math.hypot(s.feet.x, s.feet.z);
-        assert(d <= KAIO_WALK_RADIUS + 0.05 && d > KAIO_WALK_RADIUS - 1.5, `stopped at ${d.toFixed(2)} m from the pole (limit ${KAIO_WALK_RADIUS.toFixed(2)})`);
-        assert(Math.abs(s.feet.y - kaioGroundY(s.feet.x, s.feet.z)) < 0.05, `feet off the ground: ${JSON.stringify(s.feet)}`);
-        return `stopped ${d.toFixed(2)} m from the pole (limit ${KAIO_WALK_RADIUS.toFixed(2)}), y=${s.feet.y.toFixed(2)}`;
+      await check('walking straight goes all the way round the planet and back', async () => {
+        // A loop clear of every obstacle (computed from the config): from the well spawn, facing +x.
+        const start = kaioSpawn('well').position;
+        await teleport(p, [start[0], start[1], start[2]], -Math.PI / 2);
+        await p.keyboard.down('ShiftLeft');
+        let minY = Infinity;
+        try {
+          await holdKey(p, 'KeyW', async () => {
+            const s = await stats(p);
+            minY = Math.min(minY, s.feet.y);
+            return s.feet.y < -KAIO_R * 0.8;
+          }, 30_000);
+          await holdKey(p, 'KeyW', async () => dist3((await stats(p)).feet, start) < 4, 40_000);
+        } finally {
+          await p.keyboard.up('ShiftLeft');
+        }
+        const s = await stats(p);
+        const r = Math.hypot(s.feet.x, s.feet.y, s.feet.z);
+        assert(minY < -KAIO_R * 0.8, `never reached the far side (min y ${minY.toFixed(1)})`);
+        assert(dist3(s.feet, start) < 4, `did not come back: ${dist3(s.feet, start).toFixed(1)} m from the start`);
+        assert(Math.abs(r - KAIO_R) < 0.02, `left the surface: |feet| = ${r.toFixed(3)}`);
+        return `far side reached (y=${minY.toFixed(1)}), back ${dist3(s.feet, start).toFixed(2)} m from the start`;
       });
-      await check('the house wall stops the player', async () => {
-        const wallX = kaioSurfacePoint(KAIO_PLAN.house.theta, KAIO_PLAN.house.phi)[0] + KAIO_PLAN.house.radius;
-        const s = await walkFrom('house-door', kaioSpawn('house-door').yaw, 5000); // spawn faces the door (−x)
-        assert(s.feet.x > wallX - 0.05 && s.feet.x < wallX + 1.5, `x=${s.feet.x.toFixed(2)}, wall ≈ ${wallX.toFixed(2)}`);
-        return `stopped at x=${s.feet.x.toFixed(2)} (wall ≈ ${wallX.toFixed(2)})`;
+      await check('the open doorway leads into the house (interior zone-loaded)', async () => {
+        const sp = kaioSpawn('house-door');
+        await teleport(p, [sp.position[0], sp.position[1], sp.position[2]], sp.yaw);
+        await holdKey(p, 'KeyW', async () => (await stats(p)).zone === 'house', 15_000);
+        await holdKey(p, 'KeyW', async () => false, 800);
+        const s = await stats(p);
+        assert(s.zone === 'house', `did not enter: zone ${s.zone} at ${JSON.stringify(s.feet)}`);
+        assert(s.interiors.includes('house'), `interior not built (${s.interiors})`);
+        return `inside (interiors ${s.interiors.join('+')})`;
+      });
+      await check('inside, the dome wall and the furniture keep the player in', async () => {
+        const inner = KAIO_PLAN.house.radius - KAIO_PLAN.house.wall;
+        const out: string[] = [];
+        for (const yaw of [Math.PI / 2, 0, Math.PI, 2.4, -2.4]) {
+          const s = await walkFrom('house', yaw, 3500);
+          const d = dist3(s.feet, KAIO_HOUSE);
+          assert(d < inner - 0.2, `yaw ${yaw.toFixed(2)}: ${d.toFixed(2)} m from the centre (inner wall ${inner})`);
+          assert(s.zone === 'house', `yaw ${yaw.toFixed(2)}: left the house (zone ${s.zone})`);
+          out.push(d.toFixed(2));
+        }
+        return `stopped at ${out.join(' / ')} m from the centre (inner wall ${inner} m)`;
       });
       await check('the road zone is reached by walking', async () => {
         const s = await walkFrom('road', kaioSpawn('road').yaw + Math.PI, 1500); // back away from the car, along the road

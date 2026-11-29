@@ -984,6 +984,7 @@ export const es = {
       lounge: 'Salón',
       grounds: 'Terreno',
       road: 'Carretera',
+      home: 'Casa',
     },
     help: {
       observe: 'Arrastra para girar, rueda o pellizco para el zoom, botón derecho o dos dedos para desplazar.',

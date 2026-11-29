@@ -1,3 +1,4 @@
+import { BufferGeometry, Float32BufferAttribute, Vector3 } from 'three';
 import type { ColorSpec, GeometryBatch } from '../engine/batch';
 import type { FloorRect, WallBox } from '../engine/collision';
 import type { PartBuilder, XYZ } from './parts';
@@ -692,4 +693,55 @@ export function openLoop(plan: Plan, edge: number, gapStart: readonly [number, n
   for (let k = 1; k <= n; k++) out.push(plan[(edge + k) % n]);
   out.push(gapStart);
   return out;
+}
+
+/**
+ * Dome shell (half ellipsoid: `radius` at the base, `height` at the top) as UV-mapped geometry, with openings: faces
+ * whose centroid satisfies `cut(x, y, z)` (local coordinates) are left out — cover their jagged edge with a frame or
+ * porch. `inward` flips the faces for the inside surface. UV: u = azimuth / 2π, v = elevation / (π/2).
+ */
+export function domeShellGeometry(
+  radius: number,
+  height: number,
+  segments: number,
+  rings: number,
+  cut: (x: number, y: number, z: number) => boolean = () => false,
+  inward = false,
+): BufferGeometry {
+  const pos: number[] = [];
+  const nor: number[] = [];
+  const uv: number[] = [];
+  const vert = (i: number, j: number): [number, number, number, number, number, number, number, number] => {
+    const a = (i / rings) * (Math.PI / 2);
+    const phi = (j / segments) * Math.PI * 2;
+    const r = radius * Math.cos(a);
+    const x = r * Math.cos(phi);
+    const y = height * Math.sin(a);
+    const z = r * Math.sin(phi);
+    const n = new Vector3(x / (radius * radius), y / (height * height), z / (radius * radius)).normalize();
+    const sgn = inward ? -1 : 1;
+    return [x, y, z, n.x * sgn, n.y * sgn, n.z * sgn, j / segments, i / rings];
+  };
+  const push = (v: ReturnType<typeof vert>) => {
+    pos.push(v[0], v[1], v[2]);
+    nor.push(v[3], v[4], v[5]);
+    uv.push(v[6], v[7]);
+  };
+  for (let i = 0; i < rings; i++) {
+    for (let j = 0; j < segments; j++) {
+      const a = vert(i, j);
+      const b = vert(i, j + 1);
+      const c = vert(i + 1, j + 1);
+      const d = vert(i + 1, j);
+      if (cut((a[0] + b[0] + c[0] + d[0]) / 4, (a[1] + b[1] + c[1] + d[1]) / 4, (a[2] + b[2] + c[2] + d[2]) / 4)) continue;
+      // Outward winding is (a, d, c), (a, c, b) for this parametrisation.
+      const tris = inward ? [a, c, d, a, b, c] : [a, d, c, a, c, b];
+      for (const v of tris) push(v);
+    }
+  }
+  const g = new BufferGeometry();
+  g.setAttribute('position', new Float32BufferAttribute(pos, 3));
+  g.setAttribute('normal', new Float32BufferAttribute(nor, 3));
+  g.setAttribute('uv', new Float32BufferAttribute(uv, 2));
+  return g;
 }

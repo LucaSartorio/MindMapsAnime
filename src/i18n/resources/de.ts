@@ -984,6 +984,7 @@ export const de = {
       lounge: 'Lounge',
       grounds: 'Gelände',
       road: 'Straße',
+      home: 'Haus',
     },
     help: {
       observe: 'Ziehen zum Drehen, Mausrad oder Zwei-Finger-Geste zum Zoomen, rechte Maustaste oder zwei Finger zum Verschieben.',
