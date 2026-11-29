@@ -167,7 +167,19 @@ export const definition: SceneDefinition = {
       { kind: 'anime', label: 'Dragon Ball Super ep. 5 frames published on the Kanzenshuu episode page: golden clouds under a magenta sky (Other World)' },
       { kind: 'anime', label: 'Public YouTube video thumbnails of DBZ ep. 18-20 and DBS clips, looked at only (list in docs/explorer3d/dragonball-king-kais-planet.md): sphere, road band, trees, house, bench, palette' },
     ],
-    rights: 'pending-owner-review',
+    // Published on the owner's explicit request. This is NOT a verified rights clearance: see `unresolved`.
+    rights: 'owner-approved',
+    publication: {
+      approvedBy: 'owner',
+      date: '2026-11-29',
+      reference: 'Owner request ("mettilo disponibile") after reviewing the prototype renders; docs/explorer3d/dragonball-king-kais-planet.md',
+      unresolved: [
+        'No licence or permission from the rights holders of Dragon Ball has been requested or verified.',
+        "No legal review of whether a recognizable 3D reconstruction of the setting fits the site's fan-reference use.",
+        'The fan wikis could not be read (HTTP 403): elements and the ~63 m size rely on search summaries and a fan estimate.',
+        'Anime references are fan-uploaded video thumbnails and Kanzenshuu frames, looked at only; no official production material was consulted.',
+      ],
+    },
     notes: [
       'Shapes are stylized and built only from code; no official artwork, model or texture was embedded, traced or distributed. Reference images were only looked at.',
       'Canon (anime frames): a tiny green sphere with darker grass strokes, a pale road band circling it, round dark-green trees on short trunks, a domed cream house, a white bench outside, a car, Other World pink/lilac sky and golden clouds.',

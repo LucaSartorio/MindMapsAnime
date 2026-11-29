@@ -1,7 +1,7 @@
 # King Kai's Planet (Dragon Ball) — 3D scene ledger
 
-- scene id: `dragonball-king-kais-planet` · location id: `loc-dbz-kaio-planet` · status: **prototype** ·
-  rights: **pending-owner-review**
+- scene id: `dragonball-king-kais-planet` · location id: `loc-dbz-kaio-planet` · status: **available** (public since
+  2026-11-29) · rights: **owner-approved — not verified**
 - files: `src/features/explorer3d/worlds/dragonball/king-kais-planet/{config,scene}.ts`; new world-agnostic
   primitive `src/features/explorer3d/primitives/planet.ts` (+ dome floors in `engine/collision.ts`)
 
@@ -14,7 +14,20 @@
 | 4 | hotspots + integration | done | 6 hotspots on ids tied to `loc-dbz-kaio-planet`; prototype manifest + flag-gated loader |
 | 5 | optimization + budgets | done | see measurements; real-device FPS still to measure |
 | — | interiors | not planned | no reference shows the house interior in enough detail; the door stays closed |
-| — | publication | waiting | owner review of rights and look (see "Open issues") |
+| 6 | publication | done | owner request 2026-11-29 ("mettilo disponibile") after the prototype renders: manifest `available`, loader ungated, `rights: 'owner-approved'` |
+
+## Publication (2026-11-29)
+The owner asked to make the scene available after reviewing the prototype renders. Recorded as
+`rights: 'owner-approved'` with `provenance.publication` in `config.ts`: a publication decision, **not** a rights
+clearance. Open questions:
+- no licence or permission from the rights holders of Dragon Ball has been requested or verified;
+- no legal review of whether a recognizable 3D reconstruction of the setting fits the site's fan-reference use;
+- the fan wikis could not be read (HTTP 403): elements and the ~63 m size rely on search summaries and a fan estimate;
+- anime references are fan-uploaded video thumbnails and Kanzenshuu frames, looked at only; no official production
+  material was consulted.
+Moving to `rights: 'cleared'` requires these to be resolved by the owner. Rollback: set the manifest back to
+`prototype`, re-gate the loader and `rights: 'pending-owner-review'` without `publication` (one commit; the build drops
+the scene again).
 
 ## Dataset links (hotspots may only use these)
 - location `loc-dbz-kaio-planet`: `characterIds: [char-dbz-goku]`, `arcIds: [arc-dbz-saiyan-saga, arc-dbz-cell-saga]`,
@@ -93,7 +106,7 @@ storyboard (hover preview) data to the fetcher; not pursued.
 `benchmark:3d` (open time, frame times) measures the Baratie only; not run for this scene.
 
 ## Open issues / next step
-- Owner review: look, proportions, house/car colours, and rights (`pending-owner-review`; prototype only).
+- Rights: published by owner decision, not verified (see "Publication").
 - No reference shows the house interior: interiors not built.
 - Real-device FPS (manual).
 - Possible fidelity round with owner-provided frames (episodes DBZ 18-20, DBS 5): car shape/colour, house details,

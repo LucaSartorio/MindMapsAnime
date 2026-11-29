@@ -19,8 +19,8 @@ export const SCENE_MANIFESTS: readonly SceneManifest[] = [
     id: 'dragonball-king-kais-planet',
     worldId: 'world-dragonball',
     locationId: 'loc-dbz-kaio-planet',
-    // Prototype: only in `npm run dev` / VITE_EXPLORER_3D=1 builds until the owner reviews it (rights pending).
-    status: 'prototype',
+    // Public since 2026-11-29 by owner decision; rights not verified (provenance.publication in its config.ts).
+    status: 'available',
   },
 ];
 
