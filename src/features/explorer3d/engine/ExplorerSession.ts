@@ -1,4 +1,4 @@
-import { Group, Vector3 } from 'three';
+import { Group, Vector3, type Fog } from 'three';
 import type { HotspotDef, QualityLevel, QualityPreference, SceneDefinition, SpawnDef, ZoneDef } from '../types';
 import { createMaterialKit } from '../materials/toon';
 import { CollisionWorld, type Feet } from './collision';
@@ -8,7 +8,7 @@ import { HotspotLayer } from './InteractionSystem';
 import { AutoQualityController, QUALITY_PRESETS, initialAutoLevel, resolveQuality, type DeviceHints } from './quality';
 import { createRandom } from './random';
 import { ResourceTracker } from './resources';
-import { SceneRenderer, type RendererStats } from './SceneRenderer';
+import { DEFAULT_FOG_COLOR, SceneRenderer, type RendererStats } from './SceneRenderer';
 import { zoneAt } from './zones';
 
 export { zoneAt };
@@ -165,6 +165,7 @@ export class ExplorerSession {
       locationName: this.opts.locationName,
     });
     this.content.add(this.build.root);
+    (this.view.scene.fog as Fog | null)?.color.set(this.build.fogColor ?? DEFAULT_FOG_COLOR);
     this.world = new CollisionWorld();
     this.world.add(this.build.colliders);
     this.hotspots = new HotspotLayer(this.tracker, this.def.hotspots);

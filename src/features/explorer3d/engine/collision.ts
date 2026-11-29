@@ -2,7 +2,8 @@
  * Simple, predictable collisions for a walking camera (no physics engine): pure math, no three.js, unit-tested in
  * Node (`npm run test:3d:unit`).
  *
- *  - Floors are axis-aligned rectangles at a height, or ramps (stairs) whose height varies linearly along X or Z.
+ *  - Floors are axis-aligned rectangles at a height, ramps (stairs) whose height varies linearly along X or Z, or
+ *    spherical caps (the top of a small planet or a hill) limited to a horizontal radius.
  *    The player stands on the highest floor under its feet that is reachable with one step.
  *  - Walls are axis-aligned boxes; they block the player's circle (radius `radius`) when they overlap its body
  *    between knee height and head height. Thin boxes along each segment approximate railings and curved hulls.
@@ -17,6 +18,11 @@ export interface FloorRect {
   y: number;
   /** Ramp: height goes from `y` at the min of the axis to `y1` at its max. */
   ramp?: { axis: 'x' | 'z'; y1: number };
+  /**
+   * Spherical cap: height = `cy + sqrt(radius² − d²)` where `d` is the horizontal distance from (`cx`, `cz`); walkable
+   * only where `d ≤ limit` (the rectangle should enclose that circle). Takes precedence over `y` and `ramp`.
+   */
+  dome?: { cx: number; cz: number; cy: number; radius: number; limit: number };
   /** Zone loading: floors of an interior zone exist only once that zone is built. */
   tag?: string;
 }
@@ -50,10 +56,24 @@ export interface CollisionOptions {
 const DEFAULTS: CollisionOptions = { radius: 0.3, height: 1.7, stepUp: 0.45, snapDown: 0.55, gravity: 18 };
 
 export function floorHeightAt(f: FloorRect, x: number, z: number): number {
+  if (f.dome) {
+    const dx = x - f.dome.cx;
+    const dz = z - f.dome.cz;
+    return f.dome.cy + Math.sqrt(Math.max(0, f.dome.radius * f.dome.radius - dx * dx - dz * dz));
+  }
   if (!f.ramp) return f.y;
   const t =
     f.ramp.axis === 'x' ? (x - f.minX) / Math.max(1e-6, f.maxX - f.minX) : (z - f.minZ) / Math.max(1e-6, f.maxZ - f.minZ);
   return f.y + (f.ramp.y1 - f.y) * Math.min(1, Math.max(0, t));
+}
+
+/** True when (x, z) is on the floor's walkable area (its rectangle, and the limit circle of a dome). */
+export function floorContains(f: FloorRect, x: number, z: number): boolean {
+  if (x < f.minX || x > f.maxX || z < f.minZ || z > f.maxZ) return false;
+  if (!f.dome) return true;
+  const dx = x - f.dome.cx;
+  const dz = z - f.dome.cz;
+  return dx * dx + dz * dz <= f.dome.limit * f.dome.limit;
 }
 
 export class CollisionWorld {
@@ -76,7 +96,7 @@ export class CollisionWorld {
   groundAt(x: number, z: number, feetY: number): number | null {
     let best: number | null = null;
     for (const f of this.floors) {
-      if (x < f.minX || x > f.maxX || z < f.minZ || z > f.maxZ) continue;
+      if (!floorContains(f, x, z)) continue;
       const h = floorHeightAt(f, x, z);
       if (h <= feetY + this.opts.stepUp && (best === null || h > best)) best = h;
     }

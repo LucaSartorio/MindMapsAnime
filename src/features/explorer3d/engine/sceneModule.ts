@@ -47,6 +47,8 @@ export interface SceneBuild {
   animate: Array<(timeSeconds: number) => void>;
   /** Directional sun: the renderer updates its shadow when the quality preset changes. */
   sunDirection: Vector3;
+  /** Fog colour matching the scene's sky (CSS colour); default: the renderer's pale daylight blue. */
+  fogColor?: string;
 }
 
 export interface SceneModule {

@@ -3,7 +3,9 @@
  * collisions, adaptive quality hysteresis, the build guard's chunk-graph analysis, deterministic PRNG.
  */
 import assert from 'node:assert/strict';
-import { CollisionWorld, floorHeightAt, type Feet } from '../src/features/explorer3d/engine/collision';
+import { Vector3 } from 'three';
+import { CollisionWorld, floorContains, floorHeightAt, type Feet } from '../src/features/explorer3d/engine/collision';
+import { frameBoxCollider, sphereCapFloor, surfaceFrame } from '../src/features/explorer3d/primitives/planet';
 import { AutoQualityController, initialAutoLevel, QUALITY_PRESETS } from '../src/features/explorer3d/engine/quality';
 import { createRandom } from '../src/features/explorer3d/engine/random';
 import { zoneAt } from '../src/features/explorer3d/engine/zones';
@@ -101,6 +103,34 @@ test('walls above the head do not block (doors, beams)', () => {
   const f = { x: 2, y: 0, z: 5 };
   walk(w, f, 1, 0, 2);
   assert.ok(f.x > 6, `blocked by an overhead beam: x=${f.x}`);
+});
+
+test('a spherical cap (small planet) follows the curved ground and stops at its limit circle', () => {
+  const R = 32;
+  const cap = sphereCapFloor([0, 0, 0], R, (40 * Math.PI) / 180);
+  const limit = R * Math.sin((40 * Math.PI) / 180);
+  assert.ok(Math.abs(floorHeightAt(cap, 0, 0) - R) < 1e-9, 'pole height');
+  assert.ok(Math.abs(floorHeightAt(cap, 10, 0) - Math.sqrt(R * R - 100)) < 1e-9, 'height on the slope');
+  assert.equal(floorContains(cap, limit - 0.1, limit - 0.1), false, 'rectangle corner outside the limit circle');
+  const w = new CollisionWorld();
+  w.add({ floors: [cap] });
+  const f = { x: 0, y: R, z: 0 };
+  walk(w, f, 1, 0, 12);
+  assert.ok(f.x <= limit + 1e-6 && f.x > limit - 0.2, `stopped at x=${f.x}, limit ${limit}`);
+  assert.ok(Math.abs(f.y - Math.sqrt(R * R - f.x * f.x)) < 1e-6, `feet on the curved ground: y=${f.y}`);
+  assert.equal(w.falling, false);
+  walk(w, f, -1, 0, 12);
+  assert.ok(f.x < -5 && Math.abs(f.y - Math.sqrt(R * R - f.x * f.x)) < 1e-6, 'walked back over the top');
+});
+
+test('surface frames stand objects along the sphere normal', () => {
+  const m = surfaceFrame([0, 0, 0], 10, Math.PI / 2, Math.PI / 2);
+  const origin = new Vector3().applyMatrix4(m);
+  const up = new Vector3(0, 1, 0).applyMatrix4(m).sub(origin);
+  assert.ok(origin.distanceTo(new Vector3(0, 0, 10)) < 1e-9, `origin on the surface: ${origin.toArray()}`);
+  assert.ok(up.distanceTo(new Vector3(0, 0, 1)) < 1e-9, `local +Y along the normal: ${up.toArray()}`);
+  const box = frameBoxCollider(surfaceFrame([0, 0, 0], 10, 0, 0), [-1, 0, -1], [1, 2, 1]);
+  assert.deepEqual([box.minX, box.minY, box.maxY, box.maxZ].map((v) => Math.round(v * 1e6) / 1e6), [-1, 10, 12, 1]);
 });
 
 console.log('explorer3d · adaptive quality');

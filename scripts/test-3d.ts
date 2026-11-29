@@ -32,6 +32,7 @@ import {
 } from './explorer3d-lab';
 
 import { definition as baratie, PLAN as BARATIE_PLAN, DECK_Y, FIN_Y, T1_TOP, T2_TOP } from '../src/features/explorer3d/worlds/onepiece/baratie/config';
+import { definition as kaioPlanet, groundY as kaioGroundY, PLAN as KAIO_PLAN, surfacePoint as kaioSurfacePoint, WALK_RADIUS as KAIO_WALK_RADIUS } from '../src/features/explorer3d/worlds/dragonball/king-kais-planet/config';
 
 const PORT = Number(process.env.PORT ?? 4193);
 /**
@@ -67,6 +68,10 @@ const RUNS = Number(process.env.RUNS ?? 3);
 const LOG = 'node_modules/.cache/animapverse/test-3d-build.log';
 
 const results: Array<{ name: string; ok: boolean; info?: string }> = [];
+/** The Baratie scene chunk in the guard report (set once the report is read; several scenes emit several chunks). */
+let BARATIE_CHUNK: () => { file: string; kind: string; facade?: string | null } = () => {
+  throw new Error('guard report not read yet');
+};
 const metrics: Record<string, unknown> = {};
 async function check(name: string, fn: () => Promise<string | void>): Promise<void> {
   try {
@@ -308,6 +313,11 @@ async function main() {
   const report = readExplorerReport();
   if (!report?.enabled) throw new Error('dist/ is not a flag-on build with a matching guard report: run without --no-build');
   console.log(`[test:3d] explorer chunks: ${report.chunks.map((c) => `${c.file} (${c.kind})`).join(', ')}`);
+  BARATIE_CHUNK = () => {
+    const c = report.chunks.find((x) => x.kind === 'scene' && x.facade?.includes('/worlds/onepiece/baratie/'));
+    if (!c) throw new Error('Baratie scene chunk missing from the guard report');
+    return c;
+  };
 
   const server = await startStaticServer(PORT);
   const browser = await launchBrowser([...WEBGL_ARGS, '--js-flags=--expose-gc']);
@@ -367,7 +377,9 @@ async function main() {
       metrics.viewerChunks = fetched;
       metrics.openStats = s;
       metrics.timings = await page.evaluate(() => (window as unknown as { __explorer3d: { timings: unknown } }).__explorer3d.timings);
-      assert(fetched.length === report.chunks.length, `expected ${report.chunks.length} explorer chunks, got ${fetched.join(', ')}`);
+      // Every engine/viewer chunk + this scene's own chunk only (other scenes' chunks are never requested).
+      const expected = [...report.chunks.filter((x) => x.kind !== 'scene'), BARATIE_CHUNK()].map((x) => x.file);
+      assert(fetched.length === expected.length && expected.every((f) => fetched.includes(f)), `expected ${expected.join(', ')}, got ${fetched.join(', ')}`);
       return `${s.calls} draw calls, ${s.triangles} triangles, level ${s.level}, chunks ${fetched.join(' + ')}`;
     });
 
@@ -585,6 +597,66 @@ async function main() {
     });
     await context.close();
 
+    console.log('[test:3d] 8b. curved ground (second scene: a tiny planet, routes from its config)');
+    {
+      const { context: c, page: p, errors: errs } = await newPage(browser);
+      const kaioSpawn = (id: string) => {
+        const sp = kaioPlanet.spawns.find((x) => x.id === id);
+        if (!sp) throw new Error(`spawn ${id} missing in ${kaioPlanet.id}`);
+        return sp;
+      };
+      const walkFrom = async (id: string, yaw: number, ms: number) => {
+        const sp = kaioSpawn(id);
+        await teleport(p, [sp.position[0], sp.position[1], sp.position[2]], yaw);
+        await holdKey(p, 'KeyW', async () => false, ms);
+        return stats(p);
+      };
+      await p.goto(`${BASE}/en/dragon-ball/map?location=${kaioPlanet.locationId}`, { waitUntil: 'networkidle' });
+      await check('the planet scene opens and renders', async () => {
+        await openViewer(p);
+        const s = await stats(p);
+        assert(s.frames > 0 && s.calls > 0 && s.triangles > 0, `nothing rendered: ${JSON.stringify(s)}`);
+        await p.click('[data-explorer3d="mode-explore"]');
+        await p.locator('[data-explorer3d="viewer"][data-mode="explore"]').waitFor();
+        return `${s.calls} draw calls, ${s.triangles} triangles, level ${s.level}`;
+      });
+      await check('every spawn stands on the curved ground', async () => {
+        const out: string[] = [];
+        for (const sp of kaioPlanet.spawns) {
+          await teleport(p, [sp.position[0], sp.position[1], sp.position[2]], sp.yaw);
+          await holdKey(p, 'KeyW', async () => false, 300);
+          const s = await stats(p);
+          const g = kaioGroundY(s.feet.x, s.feet.z);
+          assert(Math.abs(s.feet.y - g) < 0.05, `${sp.id}: feet y=${s.feet.y.toFixed(2)}, ground ${g.toFixed(2)}`);
+          out.push(sp.id);
+        }
+        return out.join(', ');
+      });
+      await check('the edge of the walkable cap cannot be crossed (and the feet follow the slope)', async () => {
+        const s = await walkFrom(kaioPlanet.defaultSpawn, -Math.PI / 2, 7000); // face +x, away from the house
+        const d = Math.hypot(s.feet.x, s.feet.z);
+        assert(d <= KAIO_WALK_RADIUS + 0.05 && d > KAIO_WALK_RADIUS - 1.5, `stopped at ${d.toFixed(2)} m from the pole (limit ${KAIO_WALK_RADIUS.toFixed(2)})`);
+        assert(Math.abs(s.feet.y - kaioGroundY(s.feet.x, s.feet.z)) < 0.05, `feet off the ground: ${JSON.stringify(s.feet)}`);
+        return `stopped ${d.toFixed(2)} m from the pole (limit ${KAIO_WALK_RADIUS.toFixed(2)}), y=${s.feet.y.toFixed(2)}`;
+      });
+      await check('the house wall stops the player', async () => {
+        const wallX = kaioSurfacePoint(KAIO_PLAN.house.theta, KAIO_PLAN.house.phi)[0] + KAIO_PLAN.house.radius;
+        const s = await walkFrom('house-door', kaioSpawn('house-door').yaw, 5000); // spawn faces the door (−x)
+        assert(s.feet.x > wallX - 0.05 && s.feet.x < wallX + 1.5, `x=${s.feet.x.toFixed(2)}, wall ≈ ${wallX.toFixed(2)}`);
+        return `stopped at x=${s.feet.x.toFixed(2)} (wall ≈ ${wallX.toFixed(2)})`;
+      });
+      await check('the road zone is reached by walking', async () => {
+        const s = await walkFrom('road', kaioSpawn('road').yaw + Math.PI, 2500); // back away from the car, along the road
+        assert(s.zone === 'road', `zone ${s.zone} at ${JSON.stringify(s.feet)}`);
+        return `zone ${s.zone} at x=${s.feet.x.toFixed(2)}`;
+      });
+      await check('no page errors in the planet scene', async () => {
+        await closeViewer(p);
+        assert(errs.length === 0, errs.join(' | '));
+      });
+      await c.close();
+    }
+
     console.log('[test:3d] 9. languages');
     // URL languages (ja/de are UI-only languages without URLs: their keys are covered by validate:i18n).
     for (const [lang, button, close] of [['fr', /Explorer en 3D/, 'Quitter la 3D'], ['it', /Esplora in 3D/, 'Esci dal 3D'], ['es', /Explorar en 3D/, 'Salir del 3D']] as const) {
@@ -639,7 +711,7 @@ async function main() {
     console.log('[test:3d] 12-13. errors');
     await check('scene chunk failure shows an error, retry recovers', async () => {
       const { context: c, page: p } = await newPage(browser);
-      const scene = report.chunks.find((x) => x.kind === 'scene')!.file;
+      const scene = BARATIE_CHUNK().file;
       let block = true;
       await c.route(`**/assets/${scene}`, (route) => (block ? route.abort() : route.continue()));
       await p.goto(BASE + MAP, { waitUntil: 'networkidle' });

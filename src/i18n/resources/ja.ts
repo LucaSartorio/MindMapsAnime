@@ -980,6 +980,8 @@ export const ja = {
       stairs: '階段',
       upperFloor: '上階',
       lounge: 'ラウンジ',
+      grounds: '敷地',
+      road: '道路',
     },
     help: {
       observe: 'ドラッグで回転、ホイールまたはピンチでズーム、右ボタンまたは2本指で移動。',

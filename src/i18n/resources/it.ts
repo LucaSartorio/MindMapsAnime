@@ -988,6 +988,8 @@ export const it = {
       stairs: 'Scale',
       upperFloor: 'Piano superiore',
       lounge: 'Salottino',
+      grounds: 'Terreno',
+      road: 'Strada',
     },
     help: {
       observe: 'Trascina per ruotare, rotellina o pizzico per lo zoom, tasto destro o due dita per spostare.',
