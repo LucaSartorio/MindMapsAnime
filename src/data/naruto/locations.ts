@@ -957,7 +957,7 @@ export const narutoLocations: Location[] = [
       it: 'Il ristorante di ramen preferito da Naruto.',
       en: "Naruto's favourite ramen restaurant.",
     },
-    characterIds: ['char-naruto'],
+    characterIds: ['char-naruto', 'char-teuchi', 'char-ayame'],
     importance: 'secondary',
     canonStatus: 'canon',
     referenceStatus: 'verified',
