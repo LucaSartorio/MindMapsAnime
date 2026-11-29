@@ -65,8 +65,8 @@ locally (`npm run dev`) or on a preview built with `VITE_EXPLORER_3D=1`. Making 
 `available` + an ungated loader + `provenance.rights` `'cleared'` (rights verified) or `'owner-approved'` (owner
 decision recorded in `provenance.publication` with its open questions) — `validate:3d` enforces all three (§10).
 
-**Public scenes (production):** `onepiece-baratie` since 2026-11-27 and `dragonball-king-kais-planet` since
-2026-11-29 (both owner-approved, rights not verified). Its scene
+**Public scenes (production):** `onepiece-baratie` since 2026-11-27, `dragonball-king-kais-planet` and
+`naruto-ichiraku-ramen` since 2026-11-29 (all owner-approved, rights not verified). Each scene
 chunk, the viewer and three.js are emitted in `dist/` and downloaded only after the click; ordinary pages still
 request none of them (build guard, smoke, `test:3d`).
 
