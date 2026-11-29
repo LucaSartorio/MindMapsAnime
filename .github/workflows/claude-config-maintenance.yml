@@ -5,14 +5,15 @@
 # and the configuration checks. No model, no secrets, no npm install, read-only token, nothing written back.
 # Acting on the report is a human decision (`/auto-config update` in a session).
 #
-# Manual only (Actions → "Claude config maintenance" → Run workflow). To make it weekly, the owner uncomments the
-# `schedule` block; it costs ~1 runner minute per run.
+# Weekly (owner-approved 2026-11-29) and manual (Actions → "Claude config maintenance" → Run workflow): ~1 Linux
+# runner minute for the report + ~2-3 Windows minutes for `claude:validate` (hooks, guards, validator, posture tests
+# on a real Windows filesystem: paths, case-insensitivity, symlinks, spawned hook processes). No site build.
 name: Claude config maintenance
 
 on:
   workflow_dispatch:
-  # schedule:
-  #   - cron: '17 6 * * 1' # Mondays 06:17 UTC
+  schedule:
+    - cron: '17 6 * * 1' # Mondays 06:17 UTC
 
 permissions:
   contents: read
@@ -57,4 +58,28 @@ jobs:
           } | tee -a "$GITHUB_STEP_SUMMARY"
 
       - name: Validate Claude Code configuration
+        run: npm run claude:validate
+
+  windows:
+    name: Claude config checks (Windows)
+    runs-on: windows-latest
+    timeout-minutes: 10
+    steps:
+      # The repo has no eol attribute for .claude/: with the runner default (autocrlf=true) every agent file would be
+      # CRLF and the validator, which reads LF frontmatter only, would fail. Until the owner decides on
+      # `.gitattributes` (`/.claude/** text eol=lf`, `/CLAUDE.md text eol=lf`), check out with LF like Linux.
+      - name: Keep LF line endings
+        run: git config --global core.autocrlf false
+
+      - name: Checkout repository
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+
+      - name: Setup Node.js
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: '22'
+
+      - name: Validate Claude Code configuration (hooks, guards, posture, validator tests)
         run: npm run claude:validate

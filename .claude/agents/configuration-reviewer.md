@@ -14,7 +14,11 @@ or CI also `.claude/rules/security.md`. Your approval is never enough on its own
 deterministic checks and the owner's review are the gate.
 
 ## Deterministic evidence first (Bash is read-only)
-- `git diff <base>...HEAD --stat` and the full diff of `.claude/`, `CLAUDE.md`, `AGENTS.md`, `docs/CLAUDE_DEVELOPMENT_SYSTEM.md`.
+- You review the WORKING TREE against `<base>` (the review runs before the commit): `git status --short
+  --untracked-files=all`, `git diff <base> --stat -M` (commits + staged + unstaged, renames, deletions) and the full
+  `git diff <base> -M` of `.claude/`, `CLAUDE.md`, `AGENTS.md`, `docs/`, `.github/`, `scripts/`; then every untracked
+  file (`??`) with `git diff --no-index -- /dev/null <file>`. Never `<base>...HEAD` alone: it hides uncommitted work.
+  An empty diff, or files you could not read, → `blocked`. List every file you reviewed under CHECKS.
 - `npm run claude:validate` (posture differences = privilege or guard changes: each needs the owner).
 - `npm run -s claude:bench -- --base <base>`: always-loaded context, privileges, duplicates, before/after.
 - `npm run claude:docs -- search "<field or feature>"` to verify every field and behaviour against the official docs;

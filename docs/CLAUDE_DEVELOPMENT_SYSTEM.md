@@ -8,7 +8,7 @@ già da solo (verificato con misure, §8).
 
 | Componente | Quando entra nel contesto | Contenuto |
 |---|---|---|
-| `CLAUDE.md` (~10,6k caratteri dal 2026-11-27, ~44,2k token di un turno banale con Sonnet, §8) | ogni sessione e ogni sub-agent (tranne `lightweight-research`) | progetto, triage T0-T3, delega, escalation, contratto di completamento, mappa del contesto, comandi, invarianti, matrice di validazione, git |
+| `CLAUDE.md` (~10,8k caratteri dal 2026-11-27, ~44,2k token di un turno banale con Sonnet, §8) | ogni sessione e ogni sub-agent (tranne `lightweight-research`) | progetto, triage T0-T3, delega, escalation, contratto di completamento, mappa del contesto, comandi, invarianti, matrice di validazione, git |
 | `.claude/rules/*.md` (11 file, `paths`) | quando si legge/modifica un file corrispondente | solo vincoli, errori da evitare e verifiche dell'area |
 | `docs/ARCHITECTURE.md` | solo se letto (on-demand) | come funziona il codice e perché: descrizioni, decisioni e misure storiche (testo originale di CLAUDE.md, invariato) |
 | Descrizioni di agent e skill | ogni sessione (le skill manuali no) | una riga ciascuna, per il routing |
@@ -339,10 +339,10 @@ esistenti sono estesi, non duplicati):
 | `auto-config/scripts/docs-rag.mjs` (`npm run claude:docs`, `:sync`, `:lock`) | RAG della documentazione ufficiale: cache locale gitignorata (`.claude/cache/`), ricerca BM25 per sezione con limite di caratteri, `status`/`drift`/`fields`/`show` | allowlist host+percorso (anche sui redirect), timeout 20 s, 2 MB, 2 retry, nessun eseguibile; commenti HTML e caratteri invisibili rimossi, righe "istruttive" segnalate, estratti recintati `UNTRUSTED-DOC`; offline → `DEGRADED` |
 | `references/docs-lock.json` | versioni (sha256 per pagina e per sezione) su cui la configurazione è stata verificata | file generato: deny in `settings.json` |
 | `configuration-manager` | analizza, progetta, crea/ottimizza agent e skill | `config-path-guard.mjs`: scrive solo `.claude/agents/**/*.md`, `.claude/skills/**`, `docs/claude-config/**`, questa guida, solo file di testo; mai sé stesso, il reviewer, `security-devops`, la skill `auto-config`; percorsi reali verificati (symlink, `..`, fuori progetto); Bash in sola lettura |
-| `configuration-reviewer` | approva o blocca con evidenze | sola lettura imposta (`READ_ONLY_AGENTS`); non approva permessi: lo fa il proprietario |
+| `configuration-reviewer` | approva o blocca con evidenze sul working tree rispetto alla base (commit, staged, unstaged, rinomine, eliminazioni, non tracciati) | sola lettura imposta (`READ_ONLY_AGENTS`); non approva permessi: lo fa il proprietario; `state-fingerprint` registrato prima della review e ricontrollato prima del commit (diverso → nuova review) |
 | `auto-config/scripts/config-bench.mjs` (`npm run claude:bench`) | benchmark statico base ↔ head: contesto sempre caricato, peso dei componenti, privilegi, protezioni, righe duplicate, flag di accettazione | — |
 | `.claude/hooks/posture.mjs` + `.claude/security-posture.json` | snapshot della postura: permessi, hook, tool/permessi di agent e skill, insiemi read-only/confinati, hash di guardie, validatore, reviewer/manager, skill, CODEOWNERS, Site CI | `claude:validate` (Site CI, ogni PR) fallisce a ogni differenza; si accetta solo con `npm run claude:posture:update` + commit, rivisto dal code owner; deny Edit sullo snapshot, script di scrittura fuori dall'allowlist di sola lettura |
-| `.github/workflows/claude-config-maintenance.yml` | report periodico (drift, campi ufficiali, validazione) | solo `workflow_dispatch` (schedule commentata), `contents: read`, nessun secret, nessun modello |
+| `.github/workflows/claude-config-maintenance.yml` | report periodico (drift, campi ufficiali, validazione) + job Windows con `claude:validate` | settimanale (lunedì 06:17 UTC) e manuale, `contents: read`, nessun secret, nessun modello, nessuna scrittura |
 
 Gli script stanno in `.claude/skills/auto-config/scripts/` (coperti dalla riga `/.claude/` di CODEOWNERS); i test
 (`node --test`, nessun framework) girano in `claude:validate`: scenari A-M in `scenarios.test.mjs`,
@@ -386,12 +386,32 @@ copre anche valori `env`, le altre chiavi di `settings.json`, gli script `claude
 frontmatter privilegiati (anche annidati), il workflow di manutenzione e `.mcp.json`; `cat .env` e simili rifiutati
 dalla policy di sola lettura (preesistente); opzioni `npm` che cambiano shell/prefisso e variabili `npm_config_*`
 rifiutate; ref del benchmark validati; marcatori `UNTRUSTED-DOC` neutralizzati nelle pagine; backtick neutralizzati
-nel riepilogo del workflow. Non corretto: `bash-policy.mjs` importa i moduli delle guardie, quindi un errore di
-sintassi in uno di essi fa uscire l'hook con un codice non bloccante (stesso schema preesistente di `guard-bash.mjs`;
-coperto dai test in CI, file modificabili solo con conferma del proprietario).
+nel riepilogo del workflow. Allora non corretto (risolto il 2026-11-29, sotto): un errore di sintassi in un modulo
+importato da `bash-policy.mjs` faceva uscire l'hook con un codice non bloccante.
+
+**Audit dell'ecosistema (2026-11-29, `docs/claude-config/2026-11-29-ecosystem-audit.md`)**: entrambi gli hook
+`PreToolUse` hanno `"onFailure": "block"` (hooks.md#block-the-action-when-a-hook-fails, v2.1.295+): crash, modulo
+mancante o timeout bloccano invece di lasciar passare; lo snapshot registra `onFailure`. Policy di sola lettura:
+variabili d'ambiente solo da allowlist (`BASH_ENV`, `RIPGREP_CONFIG_PATH`, `PATH`… eseguivano comandi), `awk` con
+opzioni in allowlist e senza pipe/redirezioni/`@`, `date -s` e `file -C` rifiutati; il manager non può scrivere
+`package.json`/`tsconfig*.json` (con `cd` + `npm run` permesso eseguivano comandi) né frontmatter fuori dal
+sottoinsieme YAML del validatore (CRLF, BOM, chiavi tra virgolette); il push guard riconosce `HEAD:heads/main`.
+Il reviewer legge il working tree, non `<base>...HEAD`. Seconda passata dopo la review di `security-devops`: redirezioni `awk` dopo
+`print` anche oltre `;`/`}`/a capo, `printf -v` + `export NOME`, `set -a`, opzioni di shell (`--rcfile`, `-l`: solo
+`sh -c "…"`), progetti `npx tsc` limitati ai `tsconfig` del repo, valori `LC_*`/`TZ` senza `/`, chiavi di frontmatter
+duplicate.
+
+**Se un hook si rompe (fail-closed)**: con `onFailure: block` un errore di `bash-policy.mjs` o
+`config-path-guard.mjs` blocca *tutte* le chiamate Bash o Edit/Write, quindi la sessione non può ripararsi da sola.
+Prevenzione: i moduli sono importati dai test di `claude:validate` (Site CI su ogni PR), quindi un errore di sintassi
+non arriva su `main` senza una CI rossa. Ripristino (proprietario, fuori dalla sessione bloccata): in locale
+`git checkout -- .claude/hooks .claude/settings.json` sul branch, oppure una sessione con
+`claude --settings '{"disableAllHooks": true}'` solo per correggere l'hook (hooks.md#disable-or-remove-hooks); in
+Cloud una nuova sessione parte dal branch di default, quindi un hook rotto su un feature branch blocca solo quel
+branch. Richiede Claude Code ≥ 2.1.295 (`onFailure`).
 
 **Rischi residui** (non coperti tecnicamente): il main session può modificare i file protetti dopo una richiesta di
 conferma (`ask`) e rigenerare lo snapshot: il controllo finale è la review del code owner, che diventa bloccante
 solo con il ruleset di SEC-02; una PR ostile può riscrivere validatore e snapshot insieme (stesso limite della Site
-CI); la rilevazione di prompt injection è euristica (gli estratti restano comunque dati); `≈tokens` del benchmark
+CI); la policy Bash di sola lettura è un'allowlist di programmi e opzioni, non una sandbox (un programma ammesso con un comportamento non previsto resta possibile); senza `eol=lf` in `.gitattributes` un checkout Windows con `core.autocrlf=true` produce CRLF e `claude:validate` fallisce (proposta nel report); la rilevazione di prompt injection è euristica (gli estratti restano comunque dati); `≈tokens` del benchmark
 statico è una stima, i token reali si misurano con `claude -p` (`references/benchmark.md`).

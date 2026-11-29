@@ -149,7 +149,9 @@ export function programIndex(t) {
   return i;
 }
 
-function refName(r) { return r.replace(/^refs\/heads\//, ''); }
+/** Branch named by a push destination. git also resolves `heads/main` to refs/heads/main (DWIM rule "refs/%s",
+ * verified 2026-11-29 with `git push --dry-run origin HEAD:heads/main` → "HEAD -> main"). */
+function refName(r) { return r.replace(/^(?:refs\/)?heads\//, ''); }
 
 /** Check one `git push` invocation; `args` = tokens after `push`. */
 function checkPush(args, dir, git) {

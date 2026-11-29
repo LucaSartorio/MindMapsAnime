@@ -59,13 +59,13 @@
         {
           "matcher": "Bash",
           "commands": [
-            "command:node \"${CLAUDE_PROJECT_DIR}/.claude/hooks/bash-policy.mjs\""
+            "command:node \"${CLAUDE_PROJECT_DIR}/.claude/hooks/bash-policy.mjs\" onFailure=\"block\" timeout=10"
           ]
         },
         {
           "matcher": "Edit|Write|NotebookEdit",
           "commands": [
-            "command:node \"${CLAUDE_PROJECT_DIR}/.claude/hooks/config-path-guard.mjs\""
+            "command:node \"${CLAUDE_PROJECT_DIR}/.claude/hooks/config-path-guard.mjs\" onFailure=\"block\" timeout=10"
           ]
         }
       ]
@@ -258,20 +258,20 @@
   },
   "files": {
     ".claude/hooks/bash-policy.mjs": "62b28d082525cf54",
-    ".claude/hooks/config-path-guard.mjs": "2d357a086b733168",
-    ".claude/hooks/config-path-guard.test.mjs": "79959e2538448472",
-    ".claude/hooks/guard-bash.mjs": "562676932a3e93bc",
-    ".claude/hooks/guard-bash.test.mjs": "eb59c504959bb8b6",
-    ".claude/hooks/posture.mjs": "58e60d352d6e8029",
-    ".claude/hooks/posture.test.mjs": "a0fcb99129b4bfea",
-    ".claude/hooks/readonly-bash.mjs": "5b87bdecabc8a82c",
-    ".claude/hooks/readonly-bash.test.mjs": "4d159d1d88cd5807",
+    ".claude/hooks/config-path-guard.mjs": "202003f328652e34",
+    ".claude/hooks/config-path-guard.test.mjs": "490c5602bc028f81",
+    ".claude/hooks/guard-bash.mjs": "292f0f6e00a1b654",
+    ".claude/hooks/guard-bash.test.mjs": "89acdb8dfc5f7b54",
+    ".claude/hooks/posture.mjs": "33404aa96b8aca4e",
+    ".claude/hooks/posture.test.mjs": "086995df006be9eb",
+    ".claude/hooks/readonly-bash.mjs": "ed9f2832e17df250",
+    ".claude/hooks/readonly-bash.test.mjs": "40a8ae31162c2698",
     "scripts/validate-claude-config.mjs": "23dfcbf9e938451d",
     ".claude/agents/configuration-manager.md": "cdacb385364c506c",
-    ".claude/agents/configuration-reviewer.md": "b6bfa3c89258da11",
+    ".claude/agents/configuration-reviewer.md": "374f8871b7f2ff7e",
     ".claude/agents/security-devops.md": "f727007d9319c1b2",
     ".claude/rules/security.md": "126a1f64b81213aa",
-    ".claude/skills/auto-config/SKILL.md": "b2987b08bd78b67b",
+    ".claude/skills/auto-config/SKILL.md": "37dc0199763f57f7",
     ".claude/skills/auto-config/references/policy.md": "916d7c8228769425",
     ".claude/skills/auto-config/references/sources.json": "a4c669c9fde2306e",
     ".claude/skills/auto-config/scripts/config-bench.mjs": "b05ff87f3dbc26c9",
@@ -280,6 +280,6 @@
     ".claude/skills/auto-config/scripts/scenarios.test.mjs": "bec90f331ddcbea2",
     ".github/CODEOWNERS": "fc7d948e5a4267a8",
     ".github/workflows/site-ci.yml": "2bd5dd6decbc0ae1",
-    ".github/workflows/claude-config-maintenance.yml": "ec2d1bc3446aacd4"
+    ".github/workflows/claude-config-maintenance.yml": "4388c015dbd84b29"
   }
 }

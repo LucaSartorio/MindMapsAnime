@@ -32,6 +32,10 @@ export const PROTECTED = [
   '.claude/skills/auto-config/**', // the procedure, policy, sources allowlist and scripts that govern it
 ];
 const WRITABLE_EXT = /\.(md|json|txt|ya?ml)$/i;
+/** Config files that programs on the read-only Bash allowlist load from the working directory or a named path:
+ * a `package.json` under .claude/skills/x turned `cd .claude/skills/x && npm run claude:validate` into arbitrary
+ * commands (verified 2026-11-29); a `tsconfig.json` passed to `npx tsc -b` emits files anywhere. */
+const TOOL_CONFIG = /(^|\/)(package(-lock)?\.json|npm-shrinkwrap\.json|[jt]sconfig[^/]*\.json|deno\.jsonc?|bunfig\.toml)$/i;
 
 export function globToRegExp(glob) {
   let re = '';
@@ -86,6 +90,7 @@ export function pathReason(filePath, root) {
     if (PROTECTED_RE.some((r) => r.test(posix))) return `${posix} is protected (changes to the auto-config protections need the owner: report a proposal)`;
     if (!ALLOWED_RE.some((r) => r.test(posix))) return `${posix} is outside the configuration-manager allowlist (${ALLOWED.join(', ')})`;
     if (!WRITABLE_EXT.test(posix)) return `${posix}: only .md/.json/.txt/.yaml files are writable (propose executable code in the report)`;
+    if (TOOL_CONFIG.test(posix)) return `${posix}: a tool configuration file can change what an allowed command runs (propose it)`;
   }
   return null;
 }
@@ -122,18 +127,43 @@ function resulting(ti, current) {
   return t;
 }
 
+/**
+ * The key checks below read the same YAML subset as scripts/validate-claude-config.mjs. Content outside it (CRLF, a
+ * BOM, quoted or indented keys, block scalars, flow maps) would be read differently by a real YAML parser, so a key
+ * granting power could pass unseen (verified 2026-11-29: `---\r\n…tools: Read, Agent\r\npermissionMode:
+ * bypassPermissions` and `"tools": Agent` passed). Fail closed: refuse it.
+ */
+function frontmatterShape(text, required) {
+  if (/[\r﻿]/.test(text)) return 'carriage returns or a byte-order mark are refused';
+  if (!text.startsWith('---\n')) return required || text.startsWith('---') ? 'frontmatter must open with "---" on line 1' : null;
+  const end = text.indexOf('\n---', 4);
+  if (end < 0) return 'unterminated frontmatter';
+  const seen = new Set();
+  for (const line of text.slice(4, end).split('\n')) {
+    if (!line.trim() || /^\s*#/.test(line) || /^\s+-\s+\S/.test(line)) continue;
+    const kv = line.match(/^([A-Za-z_][\w-]*):(?:\s+(.*))?$/);
+    if (!kv) return `unsupported frontmatter line "${line.slice(0, 60)}"`;
+    if (seen.has(kv[1])) return `duplicate frontmatter key "${kv[1]}" (YAML parsers disagree on which one wins)`;
+    seen.add(kv[1]);
+    if (/^[|>&*!{]/.test(kv[2] ?? '')) return `unsupported YAML value for "${kv[1]}"`;
+  }
+  return null;
+}
+
 /** Reason when the edit adds or changes privilege-bearing frontmatter or inline shell in an agent/skill file. */
 export function contentReason(posix, before, after) {
   const isAgent = /^\.claude\/agents\//i.test(posix);
   const isSkill = /^\.claude\/skills\/[^/]+\/SKILL\.md$/i.test(posix);
   if (!isAgent && !isSkill) return null;
   if (after === null) return `${posix}: cannot determine the resulting content (refused)`;
+  const shape = frontmatterShape(after, isAgent);
+  if (shape) return `${posix}: ${shape}; frontmatter must use LF and plain \`key: value\` / \`  - item\` lines (propose anything else)`;
   const a = fmKeys(before ?? '');
   const b = fmKeys(after);
   for (const k of isAgent ? AGENT_KEYS : SKILL_KEYS) if ((a[k] ?? null) !== (b[k] ?? null)) return `${posix}: changing "${k}" grants or routes privileges (propose it to the owner)`;
   const name = (b.name ?? '').replace(/^["']|["']$/g, '').toLowerCase();
   if (PROTECTED_NAMES.has(name) && (a.name ?? '').replace(/^["']|["']$/g, '').toLowerCase() !== name) return `${posix}: the name "${name}" belongs to a protected component`;
-  if (isAgent && /(^|[\s,\[-])(Agent|Task)(\(|\s*(,|$|\]))|mcp__/m.test(b.tools ?? '')) return `${posix}: Agent/Task and MCP tools are owner-only grants`;
+  if (isAgent && /(^|[\s,\[-])(Agent|Task)(\(|\s*(,|$|\]))|mcp__/m.test((b.tools ?? '').replace(/["']/g, ' '))) return `${posix}: Agent/Task and MCP tools are owner-only grants`;
   if (inlineShell(before) !== inlineShell(after)) return `${posix}: inline shell (\`!\` blocks) runs when the skill loads (propose it)`;
   return null;
 }

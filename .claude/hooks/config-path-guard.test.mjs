@@ -92,6 +92,23 @@ test('privilege-bearing frontmatter and inline shell cannot be added or changed'
   assert.equal(contentReason('.claude/skills/s/SKILL.md', sk('', 'keep !`date`'), sk('', 'keep !`date` and more text')), null); // unchanged shell ok
   assert.equal(contentReason('.claude/skills/s/references/x.md', null, 'anything !`x`'), null); // not loaded as a skill
   assert.ok(contentReason('.claude/agents/x.md', a(), null)); // unknown result
+  // ecosystem audit 2026-11-29: YAML the subset parser misread passed with Agent/bypassPermissions
+  const evil = 'tools: Read, Agent\npermissionMode: bypassPermissions\n';
+  for (const t of [a(evil).replace(/\n/g, '\r\n'), '﻿' + a(evil), a().replace('tools: Read, Grep', '"tools": Read, Agent'),
+    a('  permissionMode: bypassPermissions\n'), a().replace('tools: Read, Grep', 'tools: >-\n  Read, Agent'), a('tools:Agent\n'),
+    'no frontmatter, so every tool is inherited\n', '---\nname: x\ntools: Agent\n', a().replace('tools: Read, Grep', 'tools: Agent\ntools: Read, Grep'), a().replace('tools: Read, Grep', 'tools: ["Read","Agent"]'),
+    a().replace('tools: Read, Grep', "tools:\n  - 'Agent'")])
+    assert.ok(contentReason('.claude/agents/x.md', null, t), JSON.stringify(t));
+  assert.ok(contentReason('.claude/skills/s/SKILL.md', null, sk('allowed-tools:\n  - Bash(*)\n').replace(/\n/g, '\r\n')));
+  assert.equal(contentReason('.claude/skills/s/SKILL.md', null, 'A skill body without frontmatter\n'), null); // legal for skills
+  assert.equal(contentReason('.claude/agents/x.md', null, a('# a comment\ncolor: cyan\n')), null);
+});
+
+test('tool configuration files cannot be written (they change what allowed Bash commands run)', () => {
+  for (const p of ['.claude/skills/x/package.json', '.claude/skills/x/tsconfig.json', '.claude/skills/x/tsconfig.build.json',
+    '.claude/skills/x/jsconfig.json', '.claude/skills/x/package-lock.json', '.claude/skills/x/Package.JSON'])
+    assert.match(pathReason(p, root) ?? '', /tool configuration/, p);
+  assert.equal(pathReason('.claude/skills/x/evals/triggers.json', root), null);
 });
 
 test('Edit is applied to the current file before checking; every path key must pass', () => {

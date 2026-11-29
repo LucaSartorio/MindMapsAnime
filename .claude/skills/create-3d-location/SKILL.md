@@ -1,6 +1,6 @@
 ---
 name: create-3d-location
-description: Build, extend, make more faithful or optimize a procedural 3D explorable scene for an existing location (Three.js from code, no models), reference-driven, in resumable milestones with screenshot iterations, budgets and gates. Use for "crea il 3D di <luogo>", "esplora in 3D <location>", "rendi il 3D più fedele", "ottimizza la scena 3D", or to resume one.
+description: Build, refine or optimize a procedural 3D scene of an existing location in resumable milestones. Use for "crea il 3D di <luogo>", "esplora in 3D", "rendi il 3D più fedele", "ottimizza la scena 3D", or to resume.
 argument-hint: <world> <location> [exterior|explorable|fidelity|optimize|resume]
 ---
 

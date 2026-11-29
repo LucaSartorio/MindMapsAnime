@@ -65,12 +65,20 @@ function gitReason(args) {
   return null;
 }
 
-/** Variables that make an allowed program run another program (git, pagers, node) or read another git config. */
-const EXEC_ENV = /^(GIT_[A-Z0-9_]*|PAGER|LESSOPEN|LESSCLOSE|NODE_OPTIONS|HOME|XDG_CONFIG_HOME|npm_config_[A-Za-z0-9_]*|NPM_CONFIG_[A-Z0-9_]*)=/;
+/** Variables that may be assigned (prefix, bare, `export`): an ALLOWLIST. Many others make an allowed program run
+ * another one — verified 2026-11-29: `BASH_ENV=f bash -c ls` sources f, `RIPGREP_CONFIG_PATH=f rg` reads `--pre=sh`
+ * from f; also GIT_*, PAGER, NODE_OPTIONS, npm_config_*, PATH, LD_PRELOAD, ENV, AWKPATH… — so only locale, time zone
+ * and colour/terminal variables pass. */
+const SAFE_ENV_NAME = /^(LC_[A-Z]+|LANG|LANGUAGE|TZ|NO_COLOR|FORCE_COLOR|TERM|COLUMNS|LINES)$/;
+/** Values without `/`: `LC_ALL=/dir` or `TZ=:/path` make libc read a caller-chosen file. */
+const SAFE_ENV = /^(LC_[A-Z]+|LANG|LANGUAGE|TZ|NO_COLOR|FORCE_COLOR|TERM|COLUMNS|LINES)=[A-Za-z0-9_.@:+-]*$/;
+const ASSIGN = /^[A-Za-z_]\w*=/;
 /** npm options that change which shell/config/package runs the script. */
 const NPM_EXEC_OPT = /^(--(script-shell|prefix|userconfig|globalconfig|workspaces?|node-options|cache|init-module|call|include-workspace-root)(=|$)|-w$|-C$|-c$)/;
 /** `node --test` options that only select or format tests (anything else, e.g. --import, could run or write). */
 const NODE_TEST_OPT = /^--(test-name-pattern|test-skip-pattern|test-reporter|test-concurrency|test-timeout)(=.+)?$|^--test-only$/;
+/** The tsconfig files the repo tracks (root, scripts/, tools/social-engine/). */
+const TSC_PROJECT = /^(\.\/)?((scripts|tools\/social-engine)\/)?tsconfig(\.[a-z]+)?\.json$|^\.$/;
 /** tsc options that write a file at a caller-chosen path. */
 const TSC_WRITE_OPT = /^--(tsBuildInfoFile|outFile|outDir|declarationDir|incremental|generateTrace|generateCpuProfile|out)(=|$)/i;
 /** A .env file (secrets) named as an operand; only the template is readable. */
@@ -141,19 +149,47 @@ function sedReason(args) {
   return scripts.every(sedScriptIsReadOnly) ? null : SCRIPT;
 }
 
+// awk: options are an allowlist (`-f`/`-E` program files, gawk `-i`/`-l` includes and `-o`/`-p`/`-d` output files are
+// refused) and the program text may not pipe, redirect, call system()/getline or use gawk `@` directives. Verified
+// 2026-11-29: `awk 'BEGIN{print "cmd" | "sh"}'` and `awk -f FILE` ran commands under the former regex.
+// `>` anywhere after a print/printf is refused (superset of the former `print[^|]*>`): strings, `;`, `}` and newlines
+// cannot hide a redirection (security-devops 2026-11-29: `print "a;b" > f`, `print "}" > f`, `print "a",⏎"b" > f`).
+// Backslash-newline is a line continuation in awk (`system \⏎("id")` ran — configuration-reviewer 2026-11-29): it is
+// removed before matching, and the word `system` is refused outright.
+const AWK_PROGRAM_RE = /\bsystem\b|getline|fflush|@|(?<!\|)\|(?!\|)|\bprintf?\b[\s\S]*>/;
+const AWK_PROGRAM = { test: (t) => AWK_PROGRAM_RE.test(String(t).replace(/\\\r?\n/g, '')) };
+function awkReason(args) {
+  for (let k = 0; k < args.length; k++) {
+    const a = args[k];
+    if (a === '--') { if (args[k + 1] !== undefined && AWK_PROGRAM.test(args[k + 1])) return 'awk script that writes or runs commands'; break; }
+    if (a === '-v' || a === '-F') { k++; continue; }
+    if (/^-[vF]./.test(a)) continue;
+    if (a === '-e' || a === '--source') { if (AWK_PROGRAM.test(args[k + 1] ?? '')) return 'awk script that writes or runs commands'; k++; continue; }
+    if (a.startsWith('-') && a !== '-') return `awk option ${a.split('=')[0]} is not known to be read-only`;
+    if (AWK_PROGRAM.test(a)) return 'awk script that writes or runs commands';
+  }
+  return null;
+}
+
 function commandReason(t) {
   const i = programIndex(t);
   if (i > 0 && basename(t[0]) === 'sudo') return 'sudo is not allowed';
   const prog = basename(t[i] ?? '');
   const args = t.slice(i + 1);
-  const assigned = [...t.slice(0, i), ...(prog === 'export' ? args : [])].find((a) => EXEC_ENV.test(a)) ?? (EXEC_ENV.test(prog) ? prog : null);
+  const assigned = [...t.slice(0, i), ...(prog === 'export' ? args : []), ...(ASSIGN.test(prog) ? [prog] : [])]
+    .find((a) => ASSIGN.test(a) && !SAFE_ENV.test(a));
   if (assigned) return `setting ${assigned.split('=')[0]} can make an allowed program run another one`;
   if (!prog) return null;
-  if (/^[A-Za-z_]\w*=/.test(prog)) return null;
+  if (ASSIGN.test(prog)) return null;
   if (['bash', 'sh', 'zsh', 'dash'].includes(prog)) {
-    const c = args.indexOf('-c');
-    return c >= 0 && args[c + 1] ? reason(args[c + 1]) : `${prog} without -c is not allowed`;
+    // only `<shell> -c STRING`: other options load startup files (`--rcfile f -i`, `--init-file`, `-l`) or change them
+    return args[0] === '-c' && args[1] ? reason(args[1]) : `${prog}: only \`${prog} -c "<command>"\` is allowed`;
   }
+  // Builtins that set or export variables behind the SAFE_ENV check: `printf -v BASH_ENV …; export BASH_ENV`,
+  // `set -a` (allexport) — security-devops 2026-11-29.
+  if (prog === 'printf' && args.some((a) => /^-v/.test(a))) return 'printf -v assigns a variable';
+  if (prog === 'export' && args.some((a) => a.startsWith('-') || !SAFE_ENV_NAME.test(a.split('=')[0]))) return `export ${args.find((a) => a.startsWith('-') || !SAFE_ENV_NAME.test(a.split('=')[0]))} is not an allowlisted variable`;
+  if (prog === 'set' && !args.every((a) => /^[-+][euxv]*o?$|^(pipefail|errexit|nounset|xtrace)$/.test(a))) return 'set: only -e/-u/-x/-v and -o pipefail|errexit|nounset|xtrace are allowed';
   if (!PROGRAMS.has(prog)) return `${prog} is not in the read-only allowlist`;
   if (prog === 'find' && args.some((a) => /^-(delete|exec|execdir|ok|okdir|fprint0?|fprintf|fls)$/.test(a))) return 'find with -delete/-exec/-fprint is not read-only';
   if (prog === 'sed' && args.some((a) => a === '--in-place' || a.startsWith('--in-place=') || /^-[a-zA-Z]*i/.test(a))) return 'sed -i edits files';
@@ -164,7 +200,9 @@ function commandReason(t) {
   if (prog === 'tree' && args.some((a) => /^-[a-zA-Z]*o/.test(a))) return 'tree -o writes a file';
   if (prog === 'uniq' && operands(args, ['-f', '-s', '-w']) > 1) return 'uniq with an OUTPUT operand writes a file';
   if (prog === 'xxd' && operands(args, ['-c', '-g', '-l', '-o', '-s', '-n', '-cols', '-groupsize', '-len', '-seek', '-name']) > 1) return 'xxd with an outfile writes a file';
-  if (prog === 'awk' && args.some((a) => /system\s*\(|print[^|]*>|\|\s*getline|fflush/.test(a))) return 'awk script that writes or runs commands';
+  if (prog === 'awk') { const r = awkReason(args); if (r) return r; }
+  if (prog === 'date' && args.some((a) => /^-[a-zA-Z]*s/.test(a) || longOpt(a, '--set'))) return 'date -s sets the system clock';
+  if (prog === 'file' && args.some((a) => /^-[a-zA-Z]*C/.test(a) || longOpt(a, '--compile'))) return 'file -C writes a compiled magic file';
   if (prog === 'git') return gitReason(args);
   if (prog === 'npm') {
     const own = args.includes('--') ? args.slice(0, args.indexOf('--')) : args;
@@ -179,6 +217,10 @@ function commandReason(t) {
   if (prog === 'npx') {
     const a = args.filter((x) => x !== '--no-install' && x !== '--no');
     if (a.some((x) => TSC_WRITE_OPT.test(x))) return `npx ${a.find((x) => TSC_WRITE_OPT.test(x))} writes a file`;
+    // project/config operands: only the repo's tracked tsconfigs (an arbitrary `.json` passed to `-b`/`-p` can set
+    // outDir and emit anywhere — security-devops 2026-11-29)
+    const projects = a.slice(1).filter((x) => !x.startsWith('-')).concat(a.filter((x) => /^--project=/.test(x)).map((x) => x.slice(10)));
+    if (a[0] === 'tsc' && projects.some((x) => !TSC_PROJECT.test(x))) return `npx tsc: project ${projects.find((x) => !TSC_PROJECT.test(x))} is not one of the repo tsconfig files`;
     if (a[0] === 'tsc' && (a.includes('--noEmit') || a.includes('-b') || a.includes('--build'))) return null;
     return `npx ${a[0] ?? ''} is not read-only`;
   }

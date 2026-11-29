@@ -1,0 +1,20 @@
+{
+  "$comment": "Trigger set for /create-3d-location (skill-creator format: query + should_trigger). Near-misses come from neighbouring skills.",
+  "skill": "create-3d-location",
+  "queries": [
+    { "query": "crea il 3D di Konoha per Naruto", "should_trigger": true },
+    { "query": "esplora in 3D la Torre dell'Hokage", "should_trigger": true },
+    { "query": "rendi il 3D del castello più fedele al manga", "should_trigger": true },
+    { "query": "ottimizza la scena 3D di Marineford, scatta sotto i 30 fps", "should_trigger": true },
+    { "query": "riprendi il lavoro sulla scena 3D di Water 7 da dove eravamo rimasti", "should_trigger": true },
+    { "query": "build an explorable 3D interior with collisions for the Straw Hat ship", "should_trigger": true },
+    { "query": "/create-3d-location one-piece loc-baratie fidelity", "should_trigger": true },
+    { "query": "la mappa è lenta quando faccio zoom", "should_trigger": false },
+    { "query": "aggiungi Frieren ad AniMapVerse", "should_trigger": false },
+    { "query": "arricchisci i dati di Demon Slayer con nuovi luoghi e personaggi", "should_trigger": false },
+    { "query": "riduci il bundle JavaScript della home", "should_trigger": false },
+    { "query": "sposta il pin di Konoha sulla mappa React Flow", "should_trigger": false },
+    { "query": "aggiungi un ritratto SVG segnaposto per questo personaggio", "should_trigger": false },
+    { "query": "controlla il SEO delle pagine dei luoghi", "should_trigger": false }
+  ]
+}

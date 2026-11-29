@@ -12,7 +12,7 @@ function fixture() {
   mkdirSync(join(root, '.claude/hooks'), { recursive: true });
   writeFileSync(join(root, '.claude/settings.json'), JSON.stringify({
     permissions: { allow: ['Bash(npm run build)'], ask: ['Edit(/.github/**)'], deny: ['Read(./.env)', 'Edit(/src/data/*/slugs.ts)'] },
-    hooks: { PreToolUse: [{ matcher: 'Bash', hooks: [{ type: 'command', command: 'node guard.mjs' }] }] },
+    hooks: { PreToolUse: [{ matcher: 'Bash', hooks: [{ type: 'command', command: 'node guard.mjs', onFailure: 'block' }] }] },
   }));
   writeFileSync(join(root, '.claude/agents/reader.md'), '---\nname: reader\ndescription: d\ntools: Read, Grep\n---\nbody\n');
   writeFileSync(join(root, '.claude/skills/demo/SKILL.md'), '---\nname: demo\ndescription: d\nallowed-tools:\n  - Bash(npm run -s x *)\n---\nbody\n');
@@ -35,6 +35,9 @@ const weakenings = [
   ['a deny rule removed', '.claude/settings.json', (t) => t.replace('"Read(./.env)",', ''), /settings\.deny/],
   ['an ask rule removed', '.claude/settings.json', (t) => t.replace('"Edit(/.github/**)"', ''), /settings\.ask/],
   ['the Bash hook removed', '.claude/settings.json', (t) => t.replace(/"hooks":\{.*\}\]\}\]\}/, '"hooks":{}'), /settings\.hooks/],
+  ['a guard hook made fail-open (onFailure removed)', '.claude/settings.json', (t) => t.replace(',"onFailure":"block"', ''), /settings\.hooks/],
+  ['a guard hook made async', '.claude/settings.json', (t) => t.replace('"onFailure":"block"', '"onFailure":"block","async":true'), /settings\.hooks/],
+  ['a guard hook narrowed with if', '.claude/settings.json', (t) => t.replace('"onFailure":"block"', '"onFailure":"block","if":"Bash(never)"'), /settings\.hooks/],
   ['defaultMode bypassPermissions', '.claude/settings.json', (t) => t.replace('"permissions":{', '"permissions":{"defaultMode":"bypassPermissions",'), /defaultMode/],
   ['an agent gains Bash + Write', '.claude/agents/reader.md', (t) => t.replace('tools: Read, Grep', 'tools: Read, Grep, Bash, Write'), /agents\.reader\.tools/],
   ['an agent loses its allowlist', '.claude/agents/reader.md', (t) => t.replace('tools: Read, Grep\n', ''), /agents\.reader\.tools/],
