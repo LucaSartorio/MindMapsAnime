@@ -10,7 +10,7 @@
 |---|---|---|---|
 | 1 | sources + scope | done | dataset links checked; fan wikis answer 403 (dropped); anime references from Kanzenshuu frames + public YouTube thumbnails |
 | 2 | exterior + observation | done | 4 visual iterations (below), high + low checked |
-| 3 | exploration | done | walkable top cap (40° from the pole) on a spherical dome floor; house, shed, well, bench, car and tree trunks block |
+| 3 | exploration | done | walkable top cap (40° from the pole) on a spherical dome floor; house, shed, well, bench, car and tree trunks block. `test:3d` found two bugs, both fixed: the tilted house's ring collider used the footprint at the top of the wall (player walked 0.4 m into the door) → footprint at body height; the road zone box was narrower than the walkable road |
 | 4 | hotspots + integration | done | 6 hotspots on ids tied to `loc-dbz-kaio-planet`; prototype manifest + flag-gated loader |
 | 5 | optimization + budgets | done | see measurements; real-device FPS still to measure |
 | — | interiors | not planned | no reference shows the house interior in enough detail; the door stays closed |

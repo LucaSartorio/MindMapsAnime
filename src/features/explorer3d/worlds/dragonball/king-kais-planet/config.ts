@@ -135,7 +135,8 @@ export const definition: SceneDefinition = {
       kind: 'road',
       interior: false,
       reconstruction: 'canon',
-      bounds: { min: [-13.5, roadTop[1] - 3.5, roadTop[2] - 3.2], max: [13.5, roadTop[1] + 3, roadTop[2] + 3.4] },
+      // Spans the whole walkable stretch of the road (the cap limit cuts it near x = ±15 m).
+      bounds: { min: [-WALK_RADIUS, roadTop[1] - 6, roadTop[2] - 3.2], max: [WALK_RADIUS, roadTop[1] + 3, roadTop[2] + 3.4] },
     },
   ],
   spawns: [

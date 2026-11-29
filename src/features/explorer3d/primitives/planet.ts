@@ -59,9 +59,10 @@ export function frameBoxCollider(frame: Matrix4, min: XYZ, max: XYZ, tag?: strin
 
 /**
  * Wall colliders around a round building of `radius` standing in `frame` (polygon of `sides` short AABBs from the
- * local height `y0` to `y1`). Tight enough for small tilts (the frame's normal close to vertical).
+ * local height `y0` to `y1`). The plan polygon is the footprint at local height `bodyY` (where a walking body touches
+ * the wall): with a tilted frame the wall's footprint shifts with height. Tight enough for small tilts.
  */
-export function frameRingColliders(frame: Matrix4, radius: number, sides: number, y0: number, y1: number, half = 0.2, tag?: string): WallBox[] {
+export function frameRingColliders(frame: Matrix4, radius: number, sides: number, y0: number, y1: number, half = 0.2, tag?: string, bodyY = 1): WallBox[] {
   const pts: Array<[number, number]> = [];
   const p = new Vector3();
   let minY = Infinity;
@@ -73,6 +74,7 @@ export function frameRingColliders(frame: Matrix4, radius: number, sides: number
       minY = Math.min(minY, p.y);
       maxY = Math.max(maxY, p.y);
     }
+    p.set(Math.cos(a) * radius, Math.min(y1, Math.max(y0, bodyY)), Math.sin(a) * radius).applyMatrix4(frame);
     pts.push([p.x, p.z]);
   }
   const out: WallBox[] = [];

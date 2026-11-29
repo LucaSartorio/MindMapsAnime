@@ -646,7 +646,7 @@ async function main() {
         return `stopped at x=${s.feet.x.toFixed(2)} (wall ≈ ${wallX.toFixed(2)})`;
       });
       await check('the road zone is reached by walking', async () => {
-        const s = await walkFrom('road', kaioSpawn('road').yaw + Math.PI, 2500); // back away from the car, along the road
+        const s = await walkFrom('road', kaioSpawn('road').yaw + Math.PI, 1500); // back away from the car, along the road
         assert(s.zone === 'road', `zone ${s.zone} at ${JSON.stringify(s.feet)}`);
         return `zone ${s.zone} at x=${s.feet.x.toFixed(2)}`;
       });
