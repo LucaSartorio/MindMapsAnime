@@ -14,6 +14,7 @@
 | 4 | hotspots + integration | done | 6 hotspots on ids tied to `loc-dbz-kaio-planet`; prototype manifest + flag-gated loader |
 | 5 | optimization + budgets | done | see measurements; real-device FPS still to measure |
 | 7 | whole planet + house interior + road (owner request 2026-11-29) | done | radial-gravity walking on the whole sphere (`engine/sphereWalk.ts`); house rebuilt as the DBZ brick igloo with an open doorway and an interpretive interior (kitchen, table, bed); road redrawn as a sphere-hugging band with curbs |
+| 8 | car, road fix, characters (owner request 2026-11-29) | done | car rebuilt as a red 1957 Bel Air convertible; two trees moved off the road (+ unit test: no tree on the band); King Kai, Bubbles and Gregory with halos between the car and the bench |
 | 6 | publication | done | owner request 2026-11-29 ("mettilo disponibile") after the prototype renders: manifest `available`, loader ungated, `rights: 'owner-approved'` |
 
 ## Publication (2026-11-29)
@@ -24,7 +25,9 @@ clearance. Open questions:
 - no legal review of whether a recognizable 3D reconstruction of the setting fits the site's fan-reference use;
 - the fan wikis could not be read (HTTP 403): elements and the ~63 m size rely on search summaries and a fan estimate;
 - anime references are fan-uploaded video thumbnails and Kanzenshuu frames, looked at only; no official production
-  material was consulted.
+  material was consulted;
+- since 2026-11-29 the scene shows stylized figures of King Kai, Bubbles and Gregory (owner request): recognizable
+  characters add their own rights question.
 Moving to `rights: 'cleared'` requires these to be resolved by the owner. Rollback: set the manifest back to
 `prototype`, re-gate the loader and `rights: 'pending-owner-review'` without `publication` (one commit; the build drops
 the scene again).
@@ -77,6 +80,15 @@ storyboard (hover preview) data to the fetcher; not pursued.
 | · `ULMQMZdGEek`, `tteDn8Sn7qA`, `6VTdWcsIEZU` (DBZ meal scenes) | anime (DBZ) | yellow brick wall with a lilac curtain at an opening, meals outside on a white bench | brick colour, curtain | high |
 | Searches for the interior (`king kai house inside / kitchen / bed`, 6 queries, ~36 videos) | — | no frame of the inside of the house among the accessible thumbnails | — | interior = interpretive |
 
+### Round 3 references (2026-11-29: car, characters)
+| Source | Kind | Shows | Used for | Confidence |
+|---|---|---|---|---|
+| Owner image (King Kai, Bubbles, Gregory on the grass) | owner-provided (anime frame) | King Kai: light-blue skin, black skullcap, antennae, round dark glasses, whiskers, black robe with gold edges and red collar; Bubbles: dark-brown gorilla-like monkey, peach face and ears, bigger than King Kai; Gregory: olive cricket, huge black eyes, long antennae, brown collar | the three figures | high |
+| YouTube thumbnail frames of `rx8NrWgMI9o` (DBS ep. 5, the car ride) | anime (DBS) | King Kai driving (red sleeves, white cuffs, beige seats), Gregory with a halo, Bubbles | colours, halos, seat colour | high |
+| · `WzxntuxzzZw` (DBS clip) | anime (DBS) | the car from the rear quarter: red 1950s American car, tail fins with chrome, chrome side spear, chrome bumper, whitewall hubcap; it has a roof | car shape and trim | high (but not a convertible) |
+| WebSearch summaries: fan wiki ("red 1957 Chevrolet Bel Air hardtop", 196 in long); [Jalopnik](https://jalopnik.com/these-are-some-of-akira-toriyamas-best-automotive-creat-1851321944) ("King Kai's beloved Chevy Bel Air convertible") | text | model, length | model, 5 m length, convertible (owner request) | medium |
+| `9asYYff-DSA` (a fan 3D model of the car) | fan model | — | not used (fan work) | — |
+
 ## Visual iterations
 | # | Captures (scratch dir) | Main differences vs references | Changes | Result |
 |---|---|---|---|---|
@@ -87,6 +99,8 @@ storyboard (hover preview) data to the fetcher; not pursued.
 
 | 5 | `v2-it1` | owner: road too plain, whole planet walkable, open house with an interior; refs: the house is a brick igloo, not a drum + dome | sphere walking; road band with curbs and inner lines; brick dome (outer + inner shell, canvas bricks), porch arch with curtains drawn aside, shutter, antenna; interior | kept; grass visible inside at the wall base (ground curves under the dome) |
 | 6 | `v2-it2`, `v2-it3` | gap at the wall base, no porch floor | floor patch to the outer radius, porch floor + step, skirts under both shells (open at the doorway) | kept; low checked |
+
+| 7 | `r3-it1` … `r3-it4`, `r3-full`, `r3-low` | owner: car must be a sports convertible; a tree on the road; add King Kai, Bubbles, Gregory with halos | Bel Air convertible (fins, chrome grille/bumpers, side spear, cove, whitewalls, cream seats, windscreen, folded top); trees [124,214]→[124,234], [146,322]→[146,2]; three figures. Fixes along the way: thin antennae/whiskers moved to the unlit batch (the outline shell turned them into black blades); Bubbles' arms rebuilt as ellipsoids (the cylinders read as a flat panel), face rebuilt from the owner image, Bubbles ×1.3 | kept; the loop test now walks the road's outer lane (the characters stand on the old route) |
 
 ## Canon vs interpretive
 | Element | Status | Why |
@@ -103,6 +117,8 @@ storyboard (hover preview) data to the fetcher; not pursued.
 | Pink/lilac sky, golden cloud sea | canon | DBZ/DBS frames |
 | Radius 32 m | interpretive | fan estimate (~63 m diameter) |
 | Road tilt (closest to the pole at 26°), curbs and inner lines, every position | interpretive | layout choice; anime shows a plain pale band with a thin darker edge |
+| Car: red 1957 Chevrolet Bel Air with the top down | canon model (sources), convertible on owner request | DBS ep. 5 shows it with a roof |
+| King Kai, Bubbles, Gregory with halos between the car and the bench | canon characters, stylized; positions and poses interpretive | owner request |
 | Whole planet walkable, radial gravity | canon behaviour (characters walk all round it) | owner request; engine `sphereWalk.ts` |
 | Contact shadows instead of cast shadows on the sphere | interpretive (rendering choice) | anime look, no grazing stains |
 

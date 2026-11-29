@@ -7,6 +7,7 @@ import { Vector3 } from 'three';
 import { CollisionWorld, floorContains, floorHeightAt, type Feet } from '../src/features/explorer3d/engine/collision';
 import { frameBoxCollider, sphereCapFloor, surfaceFrame } from '../src/features/explorer3d/primitives/planet';
 import { SphereWalker } from '../src/features/explorer3d/engine/sphereWalk';
+import { PLAN as KAIO_PLAN, R as KAIO_R, roadPlaneNormal as kaioRoadNormal, surfaceNormal as kaioNormal } from '../src/features/explorer3d/worlds/dragonball/king-kais-planet/config';
 import { AutoQualityController, initialAutoLevel, QUALITY_PRESETS } from '../src/features/explorer3d/engine/quality';
 import { createRandom } from '../src/features/explorer3d/engine/random';
 import { zoneAt } from '../src/features/explorer3d/engine/zones';
@@ -174,6 +175,16 @@ test('sphere walking: obstacles in a surface frame block and slide; yaw round-tr
     const g = w.forwardFromYaw(q, yaw);
     const back = w.yawOf(q, g);
     assert.ok(Math.abs(Math.atan2(Math.sin(back - yaw), Math.cos(back - yaw))) < 1e-9, `yaw ${yaw} → ${back}`);
+  }
+});
+
+test("King Kai's planet: no tree stands on the road (trunk and crown clear of the band)", () => {
+  const m = kaioRoadNormal();
+  for (const [t, p, sc] of KAIO_PLAN.trees) {
+    const n = kaioNormal((t * Math.PI) / 180, (p * Math.PI) / 180);
+    const d = Math.abs(Math.asin(n[0] * m[0] + n[1] * m[1] + n[2] * m[2])) * KAIO_R;
+    const need = KAIO_PLAN.road.width / 2 + 0.35 + 2.6 * sc; // half road + curb + crown radius
+    assert.ok(d >= need, `tree [${t}, ${p}] is ${d.toFixed(2)} m from the road axis (needs ${need.toFixed(2)})`);
   }
 });
 

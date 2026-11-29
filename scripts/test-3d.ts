@@ -634,9 +634,10 @@ async function main() {
         return out.join(', ');
       });
       await check('walking straight goes all the way round the planet and back', async () => {
-        // A loop clear of every obstacle (computed from the config): from the well spawn, facing +x.
-        const start = kaioSpawn('well').position;
-        await teleport(p, [start[0], start[1], start[2]], -Math.PI / 2);
+        // The road is a great circle kept clear of trees (unit test): from the outer-lane spawn, straight along it.
+        const road = kaioSpawn('road');
+        const start = road.position;
+        await teleport(p, [start[0], start[1], start[2]], road.yaw);
         await p.keyboard.down('ShiftLeft');
         let minY = Infinity;
         try {
