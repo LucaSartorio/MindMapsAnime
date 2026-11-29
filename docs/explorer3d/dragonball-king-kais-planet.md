@@ -133,6 +133,9 @@ storyboard (hover preview) data to the fetcher; not pursued.
 | 3D bytes on ordinary pages | 0 | | `test:3d` §1, `smoke` |
 | FPS on real devices | not measured | | manual step for the owner |
 
+Round 3 (car + characters, fingerprint `7f93fc7c4482edca8bf3`): low 7 / 15.4k, high 14 / 115k (walking views); 18 / 24.2k at
+open on SwiftShader; planet scene chunk 30.3 KB raw / 11.7 KB gzip; `test:3d` 41/41, `smoke` passed.
+
 Round 1 (top-cap walking, drum house): low 12 / 16.8k, high 20 / 123k; scene chunk 6.6 KB gzip (fingerprint
 `e43b2b5680b508cfe3b4`).
 
