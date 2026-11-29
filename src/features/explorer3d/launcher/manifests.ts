@@ -15,6 +15,13 @@ export const SCENE_MANIFESTS: readonly SceneManifest[] = [
     // Public since 2026-11-27 by owner decision; rights not verified (provenance.publication in its config.ts).
     status: 'available',
   },
+  {
+    id: 'dragonball-king-kais-planet',
+    worldId: 'world-dragonball',
+    locationId: 'loc-dbz-kaio-planet',
+    // Public since 2026-11-29 by owner decision; rights not verified (provenance.publication in its config.ts).
+    status: 'available',
+  },
 ];
 
 /**

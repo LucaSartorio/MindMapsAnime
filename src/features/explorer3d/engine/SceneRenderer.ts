@@ -1,5 +1,8 @@
 import { ACESFilmicToneMapping, Fog, PCFSoftShadowMap, PerspectiveCamera, Scene, SRGBColorSpace, WebGLRenderer } from 'three';
 
+/** Fog colour of scenes that do not set `SceneBuild.fogColor` (pale daylight sky). */
+export const DEFAULT_FOG_COLOR = '#bfe1f5';
+
 export interface RendererStats {
   calls: number;
   triangles: number;
@@ -69,7 +72,7 @@ export class SceneRenderer {
     this.canvas.tabIndex = 0;
     this.canvas.dataset.explorer3d = 'canvas';
     host.appendChild(this.canvas);
-    this.scene.fog = new Fog('#bfe1f5', 60, 400);
+    this.scene.fog = new Fog(DEFAULT_FOG_COLOR, 60, 400);
 
     this.resizeObserver = new ResizeObserver(() => this.resize());
     this.resizeObserver.observe(host);

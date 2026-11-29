@@ -169,8 +169,20 @@ export function createSky(ctx: BuildContext, o: SkyOptions): Mesh {
   return mesh;
 }
 
+/** Cloud colours: lit puffs alternate `light` and `shade` (default: white daylight clouds). */
+export interface CloudColors {
+  light: string;
+  shade: string;
+}
+
 /** Puffy toon clouds from merged spheres (one draw call), placed with the scene seed. */
-export function createClouds(ctx: BuildContext, count: number, ring: [number, number], height: [number, number]): Object3D | null {
+export function createClouds(
+  ctx: BuildContext,
+  count: number,
+  ring: [number, number],
+  height: [number, number],
+  colors: CloudColors = { light: '#ffffff', shade: '#f1f4fb' },
+): Object3D | null {
   const pb = new PartBuilder(ctx.tracker, ctx.level === 'low' ? 0.5 : 0.8);
   const b = new GeometryBatch();
   const rnd = ctx.random;
@@ -185,7 +197,7 @@ export function createClouds(ctx: BuildContext, count: number, ring: [number, nu
     for (let k = 0; k < puffs; k++) {
       const ox = (k - puffs / 2) * size * 0.55;
       const s = size * (0.55 + rnd() * 0.5);
-      pb.sphere(b, [cx + ox * Math.cos(a + 1.57), cy + rnd() * size * 0.25, cz + ox * Math.sin(a + 1.57)], [s, s * 0.6, s * 0.8], k % 2 ? '#ffffff' : '#f1f4fb', 10);
+      pb.sphere(b, [cx + ox * Math.cos(a + 1.57), cy + rnd() * size * 0.25, cz + ox * Math.sin(a + 1.57)], [s, s * 0.6, s * 0.8], k % 2 ? colors.light : colors.shade, 10);
     }
   }
   return batchToMesh(b, ctx.tracker, { name: 'clouds', material: ctx.materials.glow });
@@ -196,11 +208,22 @@ export interface LightRig {
   sun: DirectionalLight;
 }
 
+/** Hemisphere fill colours (default: blue sky over a blue sea). */
+export interface FillColors {
+  sky: string;
+  ground: string;
+}
+
 /** Sun + sky/sea hemisphere fill. Shadows only where the preset allows them, with a tight camera on the subject. */
-export function createDaylight(ctx: BuildContext, sunDirection: Vector3, shadowHalfExtent: number): LightRig {
+export function createDaylight(
+  ctx: BuildContext,
+  sunDirection: Vector3,
+  shadowHalfExtent: number,
+  fill: FillColors = { sky: '#cfe8ff', ground: '#3b6e8f' },
+): LightRig {
   const group = new Group();
   group.name = 'lights';
-  const hemi = new HemisphereLight('#cfe8ff', '#3b6e8f', 1.25);
+  const hemi = new HemisphereLight(fill.sky, fill.ground, 1.25);
   const ambient = new AmbientLight('#ffffff', 0.35);
   const sun = ctx.tracker.track(new DirectionalLight('#fff3dd', 2.4)); // dispose() frees its shadow map
   sun.position.copy(sunDirection).multiplyScalar(80);

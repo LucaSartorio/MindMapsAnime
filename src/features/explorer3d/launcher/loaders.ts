@@ -17,4 +17,5 @@ type SceneLoader = () => Promise<SceneModule>;
 export const SCENE_LOADERS: Readonly<Record<string, SceneLoader | undefined>> = {
   // available (public): never gated. New scenes start as `__EXPLORER_3D_PROTOTYPES__ ? () => import(…) : undefined`.
   'onepiece-baratie': () => import('../worlds/onepiece/baratie/scene').then((m) => m.scene),
+  'dragonball-king-kais-planet': () => import('../worlds/dragonball/king-kais-planet/scene').then((m) => m.scene),
 };

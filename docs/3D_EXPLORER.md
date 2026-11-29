@@ -65,7 +65,8 @@ locally (`npm run dev`) or on a preview built with `VITE_EXPLORER_3D=1`. Making 
 `available` + an ungated loader + `provenance.rights` `'cleared'` (rights verified) or `'owner-approved'` (owner
 decision recorded in `provenance.publication` with its open questions) — `validate:3d` enforces all three (§10).
 
-**Public scenes (production):** `onepiece-baratie` since 2026-11-27 (owner-approved, rights not verified). Its scene
+**Public scenes (production):** `onepiece-baratie` since 2026-11-27 and `dragonball-king-kais-planet` since
+2026-11-29 (both owner-approved, rights not verified). Its scene
 chunk, the viewer and three.js are emitted in `dist/` and downloaded only after the click; ordinary pages still
 request none of them (build guard, smoke, `test:3d`).
 
@@ -200,11 +201,17 @@ new scenes):
   down), `ellipsoidRings`, `extrudedSilhouette`, `sailGeometry` (billowed, double-sided, patterned)
   (`primitives/ships.ts`): hulls, decks, ring terraces, ceilings, organic heads, fins, tails, sails.
 - `chairGeometry`, `roundTableGeometry`, `instanced`, `chairsAround` (`primitives/furniture.ts`).
-- `createOcean` (toon bands, foam rings around a footprint, optional waves), `createSky`, `createClouds`,
-  `createDaylight` (`primitives/environment.ts`).
+- `createOcean` (toon bands, foam rings around a footprint, optional waves), `createSky`, `createClouds` (optional
+  `{ light, shade }` colours), `createDaylight` (optional hemisphere `{ sky, ground }` fill) (`primitives/environment.ts`).
+  `SceneBuild.fogColor` sets the fog to match a non-daylight sky (default: the renderer's pale blue).
+- Small spherical worlds (`primitives/planet.ts`): `surfaceFrame` (local frame standing on a sphere along its normal;
+  set it as `PartBuilder.frame` to model a house/tree/car in flat local coordinates), `sphereCapFloor` (the walkable
+  top cap as ONE analytic dome floor, see `FloorRect.dome`), `frameBoxCollider` / `frameRingColliders` (colliders of
+  objects placed in such a frame). Limit: gravity stays vertical, so only the cap up to a chosen polar angle is
+  walkable; the rest of the sphere is seen from orbit.
 - Zones (`engine/zones.ts`): interior zones win over the exterior that contains them; `footprint: 'ellipse'` for
   oval rooms.
-- Engine: `CollisionWorld` (AABB walls + flat/ramp floors, step up/snap down, no walking off floors),
+- Engine: `CollisionWorld` (AABB walls + flat/ramp/dome floors, step up/snap down, no walking off floors),
   `OrbitCameraController`, `WalkController` (WASD, pointer lock on explicit click, drag look, joystick),
   `HotspotLayer` (screen-sized markers, shape + colour per entity type).
 

@@ -67,7 +67,7 @@ export async function startStaticServer(port: number): Promise<ChildProcess> {
 export interface ExplorerReport {
   enabled: boolean;
   entry: string | null;
-  chunks: Array<{ file: string; kind: string; bytes: number }>;
+  chunks: Array<{ file: string; kind: string; bytes: number; facade?: string | null }>;
 }
 export const REPORT_FILE = 'node_modules/.cache/animapverse/explorer3d-report.json';
 

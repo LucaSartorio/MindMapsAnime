@@ -982,6 +982,8 @@ export const fr = {
       stairs: 'Escaliers',
       upperFloor: 'Étage supérieur',
       lounge: 'Salon',
+      grounds: 'Terrain',
+      road: 'Route',
     },
     help: {
       observe: 'Glissez pour pivoter, molette ou pincement pour zoomer, clic droit ou deux doigts pour déplacer.',

@@ -41,7 +41,9 @@ export type ZoneKind =
   | 'corridor'
   | 'stairs'
   | 'upperFloor'
-  | 'lounge';
+  | 'lounge'
+  | 'grounds'
+  | 'road';
 
 /**
  * `canon` = the element is shown in the work (shape may still be stylized);

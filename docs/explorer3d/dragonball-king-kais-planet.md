@@ -1,0 +1,113 @@
+# King Kai's Planet (Dragon Ball) — 3D scene ledger
+
+- scene id: `dragonball-king-kais-planet` · location id: `loc-dbz-kaio-planet` · status: **available** (public since
+  2026-11-29) · rights: **owner-approved — not verified**
+- files: `src/features/explorer3d/worlds/dragonball/king-kais-planet/{config,scene}.ts`; new world-agnostic
+  primitive `src/features/explorer3d/primitives/planet.ts` (+ dome floors in `engine/collision.ts`)
+
+## Milestones
+| # | Milestone | State | Notes |
+|---|---|---|---|
+| 1 | sources + scope | done | dataset links checked; fan wikis answer 403 (dropped); anime references from Kanzenshuu frames + public YouTube thumbnails |
+| 2 | exterior + observation | done | 4 visual iterations (below), high + low checked |
+| 3 | exploration | done | walkable top cap (40° from the pole) on a spherical dome floor; house, shed, well, bench, car and tree trunks block. `test:3d` found two bugs, both fixed: the tilted house's ring collider used the footprint at the top of the wall (player walked 0.4 m into the door) → footprint at body height; the road zone box was narrower than the walkable road |
+| 4 | hotspots + integration | done | 6 hotspots on ids tied to `loc-dbz-kaio-planet`; prototype manifest + flag-gated loader |
+| 5 | optimization + budgets | done | see measurements; real-device FPS still to measure |
+| — | interiors | not planned | no reference shows the house interior in enough detail; the door stays closed |
+| 6 | publication | done | owner request 2026-11-29 ("mettilo disponibile") after the prototype renders: manifest `available`, loader ungated, `rights: 'owner-approved'` |
+
+## Publication (2026-11-29)
+The owner asked to make the scene available after reviewing the prototype renders. Recorded as
+`rights: 'owner-approved'` with `provenance.publication` in `config.ts`: a publication decision, **not** a rights
+clearance. Open questions:
+- no licence or permission from the rights holders of Dragon Ball has been requested or verified;
+- no legal review of whether a recognizable 3D reconstruction of the setting fits the site's fan-reference use;
+- the fan wikis could not be read (HTTP 403): elements and the ~63 m size rely on search summaries and a fan estimate;
+- anime references are fan-uploaded video thumbnails and Kanzenshuu frames, looked at only; no official production
+  material was consulted.
+Moving to `rights: 'cleared'` requires these to be resolved by the owner. Rollback: set the manifest back to
+`prototype`, re-gate the loader and `rights: 'pending-owner-review'` without `publication` (one commit; the build drops
+the scene again).
+
+## Dataset links (hotspots may only use these)
+- location `loc-dbz-kaio-planet`: `characterIds: [char-dbz-goku]`, `arcIds: [arc-dbz-saiyan-saga, arc-dbz-cell-saga]`,
+  `referenceStatus: verified`.
+- events with `locationId: 'loc-dbz-kaio-planet'`: `evt-dbz-king-kai-training` (Saiyan saga), `evt-dbz-goku-sacrifice-cell`
+  (Cell saga), `evt-dbz-beerus-awakens` (Battle of Gods). `char-dbz-king-kai` is linked through those events.
+- Used: arc Saiyan saga, King Kai, Goku, the training, Beerus's visit (by the road/car: the racing game), the Cell
+  self-destruct. Not used: the Cell saga arc (the event covers it).
+
+## Scope & plan
+Tiny grass sphere (R = 32 m) with the road on a tilted great circle; domed house near the pole, door towards an open
+field; bench + table outside; small domed outbuilding; well; car parked on the road; ~24 round trees around the
+sphere; Other World pink/lilac sky, warm fill light, golden cloud sea 58 m under the centre. Walking: the top cap only
+(the explorer has one vertical gravity), as one analytic dome floor. Budgets: draw calls ≤ 100 (low) / ≤ 200 (high),
+triangles ≤ 100k (low) / ≤ 300k (high). New code only where no primitive fitted: dome floors, surface frames,
+`PartBuilder.frame`, optional fog/cloud/fill colours — all world-agnostic and unit-tested where pure.
+
+## References (looked at only — never committed, embedded or traced)
+| Source | Kind | Shows | Used for | Confidence |
+|---|---|---|---|---|
+| Dataset (`loc-dbz-kaio-planet`, the three events above, `char-dbz-king-kai`) | text | 10× gravity, Bubbles/Gregory training, end of Snake Way | hotspots | high |
+| [Kanzenshuu wiki, "North Kaiō's Planet"](https://www.kanzenshuu.com/wiki/Kai%C5%8D%27s_Planet) (text; its images are broken links) | text | grassy fields and roads; the current planet is a leftover fragment whittled into a sphere with a new road | road, grass | high |
+| WebSearch summaries of fan wikis (fandom pages themselves answer 403) | text | grass, "a half dozen or so trees", a road around the planet, the house, the car, a well, "some other small building"; ~63 m diameter (fan estimate from the car length) | list of elements, radius | medium (elements) / low (size) |
+| [Kanzenshuu, Dragon Ball Super episode 5](https://www.kanzenshuu.com/wiki/Dragon_Ball_Super_Episode_5): 12 frames from the errata/correction section (downloaded to the scratchpad only) | anime (DBS) | Goku and Beerus fighting on the planet: golden cloud sea, magenta sky | sky + cloud palette | high for palette; the planet itself is not visible |
+| Public YouTube video thumbnails (`i.ytimg.com/vi/<id>/hqdefault.jpg`), found through YouTube search results, scratchpad only | anime clips uploaded by fans | see below | see below | per row |
+| · `_9UrSyf7d4k` (DBZ, Goku leaves for Earth) | anime (DBZ) | the planet behind Goku: green sphere, white road band with grey edges, domed house with round windows on top, trees on the limb | silhouette, road, house | high |
+| · `EpjhWr7zIzA` (DBZ, Goku catches Bubbles) | anime (DBZ) | close limb: light green with darker grass strokes and soft bands, lilac sky, golden clouds | grass texture, palette | high |
+| · `tteDn8Sn7qA` (DBZ dub comparison, meal scene) | anime (DBZ) | cream wall with arched opening and lavender curtains, white bench, grass | house wall colour, bench | high |
+| · `lbydBtvK7z4`, `Z8xtqQYl0N8` (DBZ / DBS clips) | anime | rolling bright-green turf, round dark-green trees, pink/magenta sky | palette, trees | high |
+| · `0iPoD3lTP9k`, `QsGpV8vNDC0` ("DBS ambient" videos) | anime-derived (uploader edit, frame source unclear) | far view: sphere with a pale tilted band, a fringe of bushy trees, a house at the top, golden cloud sea under a starry sky | silhouette, tree fringe | medium |
+| · `IWQOPWPj7ec` (DBS dub clip, edited thumbnail) | anime-derived | planet with domed buildings and a tree | domed buildings | medium |
+
+Not used: fan art and fan-made thumbnails (`p7nl6aXo9lo`, `8KL8WlwDmcw`), 3D fan models (Sketchfab/CGTrader/3D
+Warehouse listings seen in search results), games.
+
+Blocked or unreadable sources (dropped, never worked around): dragonball.fandom.com, ultradragonball.fandom.com,
+animated-character-database.fandom.com, giantbomb.com, tvtropes.org, fandomwire.com, comicvine.gamespot.com (all HTTP
+403 to the fetcher). Bing image search ignored the query (irrelevant results). YouTube watch pages did not expose the
+storyboard (hover preview) data to the fetcher; not pursued.
+
+## Visual iterations
+| # | Captures (scratch dir) | Main differences vs references | Changes | Result |
+|---|---|---|---|---|
+| 1 | `it1` | trees small, sparse, stick-like (refs: big round crowns on short trunks, a fringe around the limb); grass texture pinched at the walkable pole; cloud sea flat, reads as a desert; door arch drawn as a full disc | — | baseline |
+| 2 | `it2` | trees: big lumpy crowns, short trunks, 24 trees; texture poles moved onto the road axis (strokes run along the road, the top gets mid-latitude resolution), bands fade at the poles; lit lumpy cloud mounds; half-disc arches; house 8 m wide | kept: all visibly closer | grazing-light shadows still smear long dark stains over the far side |
+| 3 | `it3` | stains (refs: none) | the sphere and the road receive no cast shadows; anime-style contact patches (thin spherical caps) under house, shed, well, bench, trees and car; warmer cloud palette | kept; car patch was grass-green on the road |
+| 4 | `it4`, `it4low` | car patch colour | road-toned patch; tree crowns 12/9 segments (outlines double their triangles) | kept; low checked (fog heavier at low, as on every scene) |
+
+## Canon vs interpretive
+| Element | Status | Why |
+|---|---|---|
+| Tiny green sphere with darker grass strokes | canon | DBZ frames |
+| Pale road band around the planet | canon | DBZ/DBS frames, Kanzenshuu text |
+| Domed cream house, round windows, bench outside | canon (stylized) | DBZ frames |
+| House proportions, dome colour, door and window layout | interpretive | frames show it small or partially |
+| Car on the road | canon (it exists) | sources; model and red colour interpretive |
+| Well, small outbuilding | canon (mentioned) | text sources only: shapes interpretive |
+| Round dark-green trees | canon | frames; number and positions interpretive |
+| Pink/lilac sky, golden cloud sea | canon | DBZ/DBS frames |
+| Radius 32 m | interpretive | fan estimate (~63 m diameter) |
+| Road tilt (closest to the pole at 26°) and every position | interpretive | layout choice so that house, road and car share the walkable top |
+| Walkable cap limited to 40° | interpretive (engine limit) | single vertical gravity |
+| Contact shadows instead of cast shadows on the sphere | interpretive (rendering choice) | anime look, no grazing stains |
+
+## Measurements (fingerprint `e43b2b5680b508cfe3b4`, 2026-11-29, Cloud container, Chromium headless + SwiftShader)
+| Metric | low | medium / high | method |
+|---|---|---|---|
+| Draw calls (last captured frame: walking view on the cap, shadow pass included) | 12 | 20 | `capture:3d --views hero,w-field` (dev server) |
+| Triangles | 16.8k | 123k (budget: mobile 50-100k, desktop 100-300k) | same |
+| Draw calls / triangles at open (auto level on SwiftShader = low) | 16 / 16.7k | — | `test:3d` (flag-on production build) |
+| Scene chunk | 15.5 KB raw / 6.6 KB gzip / 5.8 KB brotli | | `benchmark:3d:bundle` |
+| Shared `environment` chunk (Rollup split it once two scenes import the primitives) | 18.4 KB raw / 7.4 KB gzip | | same; viewer 16.7 KB + three 141.3 KB gzip unchanged |
+| 3D bytes on ordinary pages | 0 | | `test:3d` §1 (40/40 passed) |
+| FPS on real devices | not measured | | manual step for the owner |
+
+`benchmark:3d` (open time, frame times) measures the Baratie only; not run for this scene.
+
+## Open issues / next step
+- Rights: published by owner decision, not verified (see "Publication").
+- No reference shows the house interior: interiors not built.
+- Real-device FPS (manual).
+- Possible fidelity round with owner-provided frames (episodes DBZ 18-20, DBS 5): car shape/colour, house details,
+  road edge pattern, tree layout.

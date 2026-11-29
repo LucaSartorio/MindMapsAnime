@@ -46,10 +46,17 @@ export class PartBuilder {
     return Math.max(3, Math.round(n * this.curveSegments));
   }
 
+  /**
+   * Optional local frame applied after each part's own transform: parts are then placed in that frame's
+   * coordinates (e.g. a house standing on the curved surface of a small planet). `null` = world coordinates.
+   */
+  frame: Matrix4 | null = null;
+
   matrix(at: XYZ, rot: XYZ = [0, 0, 0], scale: XYZ = [1, 1, 1]): Matrix4 {
     tmpE.set(rot[0], rot[1], rot[2], 'YXZ');
     tmpQ.setFromEuler(tmpE);
-    return tmpM.compose(tmpPos.set(at[0], at[1], at[2]), tmpQ, tmpScale.set(scale[0], scale[1], scale[2]));
+    tmpM.compose(tmpPos.set(at[0], at[1], at[2]), tmpQ, tmpScale.set(scale[0], scale[1], scale[2]));
+    return this.frame ? tmpM.premultiply(this.frame) : tmpM;
   }
 
   /** Box centred at `at`, size [x, y, z], rotated by `rotY` around Y. */

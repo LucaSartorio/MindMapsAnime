@@ -983,6 +983,8 @@ export const en = {
       stairs: 'Stairs',
       upperFloor: 'Upper floor',
       lounge: 'Lounge',
+      grounds: 'Grounds',
+      road: 'Road',
     },
     help: {
       observe: 'Drag to rotate, wheel or pinch to zoom, right button or two fingers to pan.',
