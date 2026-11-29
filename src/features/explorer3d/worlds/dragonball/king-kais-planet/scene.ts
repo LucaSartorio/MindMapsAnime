@@ -67,9 +67,33 @@ const C = {
   water: '#2b3d55',
   roof: '#b9533f',
   wood: '#8a5a35',
-  car: '#d8413a',
-  carDark: '#b2322c',
+  car: '#d6323a',
+  carDark: '#8e1f27',
   carRoof: '#f3efe6',
+  carCove: '#d9dde2',
+  carTop: '#f2ead6',
+  grille: '#3a3f46',
+  seat: '#efe0c0',
+  wheel: '#6b4a2e',
+  windscreen: '#d9eef7',
+  tailLight: '#ff4a3a',
+  halo: '#fff1a8',
+  robe: '#1c1f2b',
+  gold: '#f0c23a',
+  collar: '#cf3a4e',
+  sleeve: '#d23b62',
+  skin: '#9fd2ea',
+  cap: '#15161c',
+  lens: '#1d3b36',
+  whisker: '#f2f4f6',
+  mouth: '#c9415a',
+  fur: '#4a3530',
+  furSkin: '#e3ad8f',
+  eye: '#121214',
+  cricket: '#b3ad52',
+  cricketDark: '#7d7a34',
+  collarBrown: '#8a5a2e',
+  wing: '#8f8a46',
   chrome: '#dfe3e8',
   tyre: '#24262b',
   carGlass: '#3d5470',
@@ -90,6 +114,16 @@ const C = {
 const CENTER: XYZ = [0, 0, 0];
 const rad = (d: number) => (d * Math.PI) / 180;
 const frameAt = (s: SurfaceSpot, lift = 0): Matrix4 => surfaceFrame(CENTER, R, s.theta, s.phi, s.spin, lift);
+
+/** Spin (around the local normal) that turns a figure's local +X towards the world direction `dir` on the ground. */
+function spinToward(theta: number, phi: number, dir: readonly [number, number, number]): number {
+  const f0 = surfaceFrame(CENTER, R, theta, phi, 0);
+  const n = new Vector3(0, 1, 0).transformDirection(f0);
+  const x = new Vector3(1, 0, 0).transformDirection(f0);
+  const d = new Vector3(...dir);
+  d.addScaledVector(n, -d.dot(n)).normalize();
+  return Math.atan2(new Vector3().crossVectors(n, x).dot(d), x.dot(d));
+}
 
 /** Grass texture painted in code: base green, longitudinal bands and short brush strokes (anime planet look). */
 function grassTexture(ctx: BuildContext): CanvasTexture {
@@ -270,31 +304,168 @@ function well(pb: PartBuilder, solid: GeometryBatch, smooth: GeometryBatch): voi
   pb.prism(smooth, [0, 2.05, 0], [1.5, 0.6, 2 * r + 0.5], C.roof);
 }
 
-/** A rounded 1950s-style sedan (shape interpretive), length along local X, ~5 m. */
+/**
+ * King Kai's car: a red 1957 Chevrolet Bel Air (sources) as a convertible with the top down (owner request; DBS ep. 5
+ * shows it with a roof). Local +X = front, +Z = right side; ~5.0 × 1.95 m. Stylized: tail fins with tall chrome tail
+ * lights, wide chrome grille and bumpers, a chrome side spear with the silver cove insert, whitewall tyres, cream
+ * bench seats, a raked windscreen.
+ */
 function car(pb: PartBuilder, solid: GeometryBatch, smooth: GeometryBatch, glow: GeometryBatch): void {
   const L = PLAN.car.length;
   const W = PLAN.car.width;
-  pb.box(solid, [0, 0.66, 0], [L, 0.56, W], C.car);
-  pb.box(solid, [0, 0.42, 0], [L - 0.3, 0.12, W + 0.02], C.carDark);
-  pb.cylinder(smooth, [L * 0.3, 0.9, 0], W / 2 - 0.02, L * 0.38, C.car, { segments: 16, rot: [0, 0, Math.PI / 2], scaleZ: 0.4 });
-  // Cabin: white roof over dark glass.
-  pb.box(glow, [-0.25, 1.17, 0], [2.3, 0.5, W - 0.24], C.carGlass);
-  pb.box(solid, [-0.25, 1.47, 0], [2.0, 0.12, W - 0.3], C.carRoof);
-  for (const x of [-1.32, 0.82]) pb.box(solid, [x, 1.17, 0], [0.12, 0.52, W - 0.26], C.carRoof);
-  // Tail fins, bumpers, lights.
-  for (const z of [-W / 2 + 0.12, W / 2 - 0.12]) {
-    pb.prism(solid, [-L / 2 + 0.45, 0.94, z], [0.9, 0.32, 0.14], C.car, [0, 0, 0]);
-    pb.sphere(glow, [L / 2 + 0.01, 0.74, z * 0.85], 0.13, C.lamp, 8);
-    pb.sphere(glow, [-L / 2 - 0.01, 0.74, z * 0.85], 0.1, C.carDark, 8);
+  const hl = L / 2;
+  const hw = W / 2;
+  const cockpit = { x0: -1.3, x1: 0.85 };
+  // Body: lower hull, front deck (hood) and rear deck around an open cockpit; door tops along the cockpit.
+  pb.boxMinMax(solid, [-hl, 0.36, -hw], [hl, 0.9, hw], C.car);
+  pb.boxMinMax(solid, [cockpit.x1, 0.9, -hw], [hl - 0.05, 1.02, hw], C.car);
+  pb.boxMinMax(solid, [-hl + 0.05, 0.9, -hw], [cockpit.x0, 1.0, hw], C.car);
+  for (const sz of [-1, 1]) pb.boxMinMax(solid, [cockpit.x0, 0.9, sz > 0 ? hw - 0.12 : -hw], [cockpit.x1, 1.0, sz > 0 ? hw : -hw + 0.12], C.car);
+  // Hooded headlight fenders and the hood's centre ridge.
+  for (const sz of [-1, 1]) pb.cylinder(smooth, [hl - 0.55, 0.96, sz * (hw - 0.28)], 0.24, 1.1, C.car, { segments: 12, rot: [0, 0, Math.PI / 2], scaleZ: 0.9 });
+  pb.box(solid, [1.7, 1.04, 0], [1.4, 0.04, 0.16], C.carDark);
+  // Tail fins rising towards the rear, tall chrome tail-light housings with red lamps.
+  for (const sz of [-1, 1]) {
+    pb.box(solid, [-hl + 0.62, 1.07, sz * (hw - 0.1)], [1.3, 0.14, 0.16], C.car, [0, 0, 0.14]);
+    pb.box(solid, [-hl + 0.02, 0.92, sz * (hw - 0.12)], [0.08, 0.42, 0.22], C.chrome);
+    pb.box(glow, [-hl - 0.03, 0.95, sz * (hw - 0.12)], [0.03, 0.28, 0.14], C.tailLight);
   }
-  pb.box(solid, [L / 2 + 0.05, 0.46, 0], [0.12, 0.16, W + 0.06], C.chrome);
-  pb.box(solid, [-L / 2 - 0.05, 0.46, 0], [0.12, 0.16, W + 0.06], C.chrome);
-  for (const x of [-L * 0.32, L * 0.31]) {
-    for (const z of [-W / 2 + 0.05, W / 2 - 0.05]) {
-      pb.cylinder(solid, [x, 0.38, z], 0.38, 0.28, C.tyre, { segments: 14, rot: [Math.PI / 2, 0, 0] });
-      pb.cylinder(solid, [x, 0.38, z + Math.sign(z) * 0.15], 0.2, 0.03, C.white, { segments: 12, rot: [Math.PI / 2, 0, 0] });
+  // Side: chrome spear + the silver cove insert on the rear quarter.
+  for (const sz of [-1, 1]) {
+    pb.box(solid, [0.15, 0.78, sz * (hw + 0.01)], [3.9, 0.04, 0.02], C.chrome);
+    pb.boxMinMax(solid, [-hl + 0.25, 0.6, sz > 0 ? hw - 0.01 : -hw - 0.015], [-1.35, 0.76, sz > 0 ? hw + 0.015 : -hw + 0.01], C.carCove);
+  }
+  // Front: wide chrome grille with bars, bumper with two "bullets", headlights.
+  pb.boxMinMax(solid, [hl - 0.02, 0.5, -hw + 0.25], [hl + 0.04, 0.78, hw - 0.25], C.grille);
+  for (let k = 0; k < 4; k++) pb.box(solid, [hl + 0.05, 0.54 + k * 0.07, 0], [0.02, 0.02, W - 0.6], C.chrome);
+  pb.boxMinMax(solid, [hl - 0.05, 0.3, -hw - 0.04], [hl + 0.14, 0.46, hw + 0.04], C.chrome);
+  for (const sz of [-1, 1]) {
+    pb.sphere(solid, [hl + 0.14, 0.52, sz * 0.42], [0.1, 0.09, 0.09], C.chrome, 8);
+    pb.torus(solid, [hl + 0.03, 0.92, sz * (hw - 0.28)], 0.17, 0.035, C.chrome, { segments: 14, rot: [0, Math.PI / 2, 0] });
+    pb.cylinder(glow, [hl + 0.02, 0.92, sz * (hw - 0.28)], 0.15, 0.03, C.lamp, { segments: 14, rot: [0, 0, Math.PI / 2] });
+  }
+  pb.boxMinMax(solid, [-hl - 0.14, 0.3, -hw - 0.04], [-hl + 0.05, 0.48, hw + 0.04], C.chrome);
+  // Cockpit: floor, cream bench seats (front + rear), dashboard, steering wheel (driver on the left = −Z).
+  pb.boxMinMax(solid, [cockpit.x0, 0.45, -hw + 0.12], [cockpit.x1, 0.5, hw - 0.12], C.carDark);
+  for (const [x0, x1] of [[-0.05, 0.4], [-1.25, -0.8]] as const) {
+    pb.boxMinMax(solid, [x0, 0.5, -hw + 0.14], [x1, 0.74, hw - 0.14], C.seat);
+    pb.boxMinMax(solid, [x0 - 0.12, 0.6, -hw + 0.14], [x0 + 0.02, 1.15, hw - 0.14], C.seat);
+  }
+  pb.boxMinMax(solid, [cockpit.x1 - 0.12, 0.8, -hw + 0.12], [cockpit.x1, 1.05, hw - 0.12], C.carDark);
+  pb.torus(solid, [cockpit.x1 - 0.3, 1.0, -0.42], 0.19, 0.025, C.wheel, { segments: 16, rot: [0, Math.PI / 2, 0.45] });
+  // Raked windscreen: chrome frame posts + pale glass.
+  for (const sz of [-1, 1]) pb.box(solid, [cockpit.x1 + 0.05, 1.25, sz * (hw - 0.14)], [0.05, 0.5, 0.05], C.chrome, [0, 0, 0.45]);
+  pb.box(solid, [cockpit.x1 - 0.05, 1.47, 0], [0.05, 0.05, W - 0.26], C.chrome, [0, 0, 0.45]);
+  pb.box(glow, [cockpit.x1 + 0.05, 1.25, 0], [0.02, 0.46, W - 0.32], C.windscreen, [0, 0, 0.45]);
+  // Folded top behind the rear seat.
+  pb.cylinder(smooth, [cockpit.x0 + 0.02, 1.02, 0], 0.13, W - 0.4, C.carTop, { segments: 10, rot: [Math.PI / 2, 0, 0] });
+  // Wheels: black tyre, whitewall ring, chrome hubcap.
+  for (const x of [-L * 0.3, L * 0.31]) {
+    for (const z of [-hw + 0.08, hw - 0.08]) {
+      const out = Math.sign(z);
+      pb.cylinder(solid, [x, 0.38, z], 0.38, 0.26, C.tyre, { segments: 16, rot: [Math.PI / 2, 0, 0] });
+      pb.cylinder(solid, [x, 0.38, z + out * 0.13], 0.29, 0.02, C.white, { segments: 16, rot: [Math.PI / 2, 0, 0] });
+      pb.cylinder(solid, [x, 0.38, z + out * 0.145], 0.17, 0.02, C.chrome, { segments: 12, rot: [Math.PI / 2, 0, 0] });
     }
   }
+}
+
+/** Halo of the dead: a pale gold ring floating above the head (unlit, as drawn in the anime). */
+function halo(pb: PartBuilder, glow: GeometryBatch, y: number, r: number): void {
+  pb.torus(glow, [0, y, 0], r, r * 0.13, C.halo, { segments: 24, rot: [Math.PI / 2, 0, 0] });
+}
+
+/**
+ * King Kai (stylized from DBZ/DBS frames and the owner's reference): a short, stout figure in a black robe with wide
+ * padded shoulders edged in gold, a red collar under a gold collar ring, red sleeves with white cuffs, a gold emblem on
+ * the chest; light-blue round head with a black skullcap, two long antennae, round dark glasses, whiskers, pointed
+ * ears. Faces local +X. ~1.5 m with the halo.
+ */
+function kingKai(pb: PartBuilder, b: GeometryBatch, glow: GeometryBatch, fine: GeometryBatch = glow): void {
+  // Robe: a bell, wide shoulders, gold trim.
+  pb.cylinder(b, [0, 0.42, 0], 0.62, 0.84, C.robe, { segments: 18, taper: 0.82 });
+  pb.sphere(b, [0, 0.9, 0], [0.62, 0.32, 0.56], C.robe, 16);
+  for (const sz of [-1, 1]) {
+    pb.sphere(b, [0, 0.98, sz * 0.5], [0.3, 0.16, 0.3], C.robe, 12);
+    pb.torus(b, [0.02, 0.98, sz * 0.5], 0.27, 0.03, C.gold, { segments: 16, rot: [Math.PI / 2, 0, 0] });
+  }
+  pb.torus(b, [0, 0.02, 0], 0.6, 0.035, C.gold, { segments: 24, rot: [Math.PI / 2, 0, 0] });
+  // Chest emblem: gold ring, white disc, black bars (a stylized kanji block).
+  pb.cylinder(b, [0.56, 0.62, 0], 0.2, 0.03, C.gold, { segments: 18, rot: [0, 0, Math.PI / 2] });
+  pb.cylinder(b, [0.575, 0.62, 0], 0.16, 0.02, C.white, { segments: 16, rot: [0, 0, Math.PI / 2] });
+  for (const [y, w] of [[0.7, 0.18], [0.65, 0.22], [0.6, 0.18], [0.55, 0.14]] as const) pb.box(b, [0.59, y, 0], [0.01, 0.025, w], C.robe);
+  pb.box(b, [0.59, 0.62, 0], [0.01, 0.2, 0.025], C.robe);
+  // Collars and arms (red sleeves, white cuffs, blue hands folded in front).
+  pb.torus(b, [0, 1.06, 0], 0.27, 0.06, C.gold, { segments: 18, rot: [Math.PI / 2, 0, 0] });
+  pb.cylinder(b, [0, 1.08, 0], 0.25, 0.08, C.collar, { segments: 16 });
+  for (const sz of [-1, 1]) {
+    pb.cylinder(b, [0.25, 0.68, sz * 0.48], 0.13, 0.48, C.sleeve, { segments: 10, rot: [0, 0, -0.9] });
+    pb.cylinder(b, [0.45, 0.55, sz * 0.4], 0.11, 0.08, C.white, { segments: 10, rot: [0, 0, -0.9] });
+    pb.sphere(b, [0.52, 0.5, sz * 0.3], 0.1, C.skin, 8);
+  }
+  // Head.
+  const hy = 1.34;
+  pb.sphere(b, [0, hy, 0], [0.33, 0.3, 0.34], C.skin, 18);
+  pb.sphere(b, [-0.04, hy + 0.12, 0], [0.3, 0.2, 0.31], C.cap, 14);
+  for (const sz of [-1, 1]) {
+    // Pointed ears, round dark glasses with a thin frame, whiskers, antennae.
+    pb.box(b, [0.02, hy + 0.06, sz * 0.36], [0.06, 0.18, 0.12], C.skin, [sz * 0.5, 0, 0]);
+    pb.cylinder(b, [0.31, hy + 0.02, sz * 0.12], 0.075, 0.03, C.lens, { segments: 12, rot: [0, 0, Math.PI / 2] });
+    // Thin details go to the unlit batch: the outline shell would turn them into thick black blades.
+    pb.torus(fine, [0.32, hy + 0.02, sz * 0.12], 0.075, 0.012, C.antenna, { segments: 12, rot: [0, Math.PI / 2, 0] });
+    for (const dy of [-0.02, 0.02]) pb.box(fine, [0.29, hy - 0.08 + dy, sz * 0.36], [0.01, 0.012, 0.3], C.whisker, [sz * (dy > 0 ? 0.25 : 0.05), 0, 0]);
+    pb.cylinder(fine, [-0.02, hy + 0.42, sz * 0.13], 0.01, 0.42, C.cap, { segments: 4, rot: [sz * 0.32, 0, 0.1] });
+    pb.sphere(fine, [-0.06, hy + 0.62, sz * 0.2], 0.018, C.cap, 4);
+  }
+  pb.box(fine, [0.33, hy + 0.02, 0], [0.01, 0.012, 0.09], C.antenna);
+  pb.box(b, [0.32, hy - 0.1, 0], [0.02, 0.03, 0.1], C.mouth);
+  halo(pb, glow, hy + 0.78, 0.26);
+}
+
+/** Bubbles (owner reference + DBS frames): a big dark-brown monkey with a peach face, muzzle and large ears. ~1.6 m. */
+function bubbles(pb: PartBuilder, b: GeometryBatch, glow: GeometryBatch, fine: GeometryBatch = glow): void {
+  // Bigger than King Kai (owner reference): the whole figure is modelled at 1 m scale and enlarged by the frame.
+  pb.sphere(b, [0, 0.82, 0], [0.48, 0.55, 0.52], C.fur, 16);
+  pb.sphere(b, [0.05, 0.42, 0], [0.42, 0.35, 0.45], C.fur, 14);
+  for (const sz of [-1, 1]) {
+    // Long arms hanging to the ground, short legs.
+    pb.sphere(b, [0.1, 0.66, sz * 0.56], [0.14, 0.5, 0.14], C.fur, 10, [sz * 0.15, 0, 0]);
+    pb.sphere(b, [0.14, 0.14, sz * 0.58], [0.15, 0.1, 0.13], C.furSkin, 8);
+    pb.cylinder(b, [0.05, 0.14, sz * 0.22], 0.13, 0.28, C.fur, { segments: 8 });
+  }
+  const hy = 1.38;
+  pb.sphere(b, [0, hy, 0], [0.32, 0.3, 0.32], C.fur, 16);
+  // Face (owner reference): a peach mask under a dark brow ridge, a wide muzzle; small features unlit (no outline).
+  pb.sphere(b, [0.2, hy - 0.03, 0], [0.14, 0.24, 0.25], C.furSkin, 14);
+  pb.sphere(b, [0.27, hy - 0.14, 0], [0.12, 0.1, 0.19], C.furSkin, 12);
+  pb.sphere(b, [0.27, hy + 0.11, 0], [0.09, 0.05, 0.26], C.fur, 10);
+  for (const sz of [-1, 1]) {
+    pb.sphere(fine, [0.34, hy + 0.03, sz * 0.085], 0.028, C.eye, 6);
+    pb.sphere(fine, [0.385, hy - 0.11, sz * 0.045], 0.02, C.eye, 6);
+    pb.cylinder(b, [0, hy + 0.04, sz * 0.32], 0.12, 0.04, C.furSkin, { segments: 12, rot: [Math.PI / 2, 0, 0] });
+  }
+  pb.box(fine, [0.385, hy - 0.19, 0], [0.01, 0.014, 0.12], C.mouth);
+  halo(pb, glow, hy + 0.48, 0.24);
+}
+
+/** Gregory (owner reference + DBS frames): a small olive-green cricket with huge black eyes, long antennae, a brown collar. ~1 m. */
+function gregory(pb: PartBuilder, b: GeometryBatch, glow: GeometryBatch, fine: GeometryBatch = glow): void {
+  pb.sphere(b, [0, 0.36, 0], [0.2, 0.28, 0.2], C.cricket, 12);
+  pb.cylinder(b, [0, 0.62, 0], 0.15, 0.06, C.collarBrown, { segments: 12 });
+  for (const sz of [-1, 1]) {
+    pb.cylinder(b, [0.02, 0.1, sz * 0.1], 0.035, 0.22, C.cricketDark, { segments: 6 });
+    pb.cylinder(b, [0.1, 0.42, sz * 0.2], 0.03, 0.26, C.cricketDark, { segments: 6, rot: [sz * 0.7, 0, -0.4] });
+    pb.box(b, [-0.12, 0.42, sz * 0.12], [0.3, 0.04, 0.12], C.wing, [0, 0, 0.5]);
+  }
+  const hy = 0.82;
+  pb.sphere(b, [0, hy, 0], [0.2, 0.19, 0.21], C.cricket, 14);
+  for (const sz of [-1, 1]) {
+    pb.sphere(b, [0.13, hy + 0.04, sz * 0.14], [0.08, 0.11, 0.1], C.eye, 12);
+    pb.sphere(b, [0.19, hy + 0.08, sz * 0.15], 0.022, C.white, 6);
+    pb.cylinder(fine, [0.0, hy + 0.42, sz * 0.08], 0.008, 0.6, C.eye, { segments: 4, rot: [sz * 0.3, 0, 0.3] });
+  }
+  pb.box(b, [0.19, hy - 0.08, 0], [0.02, 0.03, 0.06], C.mouth);
+  halo(pb, glow, hy + 0.45, 0.17);
 }
 
 /**
@@ -636,6 +807,16 @@ function build(ctx: BuildContext): SceneBuild {
     groundPatch(ctx, patches, { theta: Math.acos(p.y / p.length()), phi: Math.atan2(p.z, p.x) }, 1.45, 0.12, C.roadShadow);
   }
   obstacles.push({ frame: pb.frame, segments: [{ ax: -cr.length / 2 + cr.width / 2, az: 0, bx: cr.length / 2 - cr.width / 2, bz: 0, half: cr.width / 2 + 0.05 }] });
+
+  // King Kai, Bubbles and Gregory between the car and the bench, all with halos (owner request).
+  const chars = PLAN.characters;
+  for (const [spot, make] of [[chars.kingKai, kingKai], [chars.bubbles, bubbles], [chars.gregory, gregory]] as const) {
+    pb.frame = frameAt({ theta: spot.theta, phi: spot.phi, spin: spinToward(spot.theta, spot.phi, chars.face) });
+    if (make === bubbles) pb.frame.multiply(new Matrix4().makeScale(1.3, 1.3, 1.3));
+    make(pb, smooth, glow);
+    groundPatch(ctx, patches, spot, spot.radius + 0.25);
+    obstacles.push({ frame: pb.frame, circles: [{ x: 0, z: 0, r: spot.radius }] });
+  }
 
   // Trees: radial, round dark-green crowns; trunks of the walkable ones block the player.
   const rnd = ctx.random;

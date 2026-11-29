@@ -86,8 +86,21 @@ export const PLAN = {
    * (≈ two car widths).
    */
   road: { theta: deg(26), width: 4.6 } as const,
-  /** Car parked on the road at its highest point, along the road (local +X = road tangent there). */
-  car: { theta: deg(26), phi: deg(90), spin: 0, length: 5.0, width: 2.0 } as const,
+  /**
+   * King Kai's car (sources: a red 1957 Chevrolet Bel Air; DBS ep. 5 shows it with a roof, the owner asked for the
+   * convertible version) parked on the road at its highest point, along the road (local +X = road tangent there).
+   */
+  car: { theta: deg(26), phi: deg(90), spin: 0, length: 5.0, width: 1.95 } as const,
+  /**
+   * King Kai, Bubbles and Gregory (owner request), all with the halo of the dead, standing between the car and the
+   * bench and facing `face` (a world direction, projected on the ground). Stylized figures built from primitives.
+   */
+  characters: {
+    kingKai: { theta: deg(15.4), phi: deg(83), radius: 0.65 },
+    bubbles: { theta: deg(17.3), phi: deg(96), radius: 0.6 },
+    gregory: { theta: deg(18.4), phi: deg(74), radius: 0.3 },
+    face: [1, 0, 0.75] as Vec3,
+  },
   /** Trees: (theta, phi, canopy scale), kept off the road (crown clear of its edge). */
   trees: [
     [26, 205, 1.0],
@@ -104,14 +117,14 @@ export const PLAN = {
     [96, 240, 1.2],
     [104, 330, 1.1],
     [118, 80, 1.25],
-    [124, 214, 1.2],
+    [124, 234, 1.2],
     [44, 228, 1.0],
     [47, 300, 0.95],
     [62, 345, 1.05],
     [80, 95, 1.1],
     [90, 205, 1.0],
     [110, 15, 1.15],
-    [146, 322, 1.2],
+    [146, 2, 1.2],
     [150, 60, 1.1],
     [166, 252, 1.2],
   ] as ReadonlyArray<readonly [number, number, number]>,
@@ -177,8 +190,9 @@ export const definition: SceneDefinition = {
     { id: 'house-door', zone: 'grounds', position: feet(porchOut + 2.2, 0), yaw: Math.PI / 2 },
     // Inside, just past the doorway, facing the back of the room.
     { id: 'house', zone: 'house', position: feet(hx + 1.8, 0), yaw: Math.PI / 2 },
-    // On the road, behind the car, facing along the road towards it (+X).
-    { id: 'road', zone: 'road', position: feet(-6.5, roadTop[2] - 0.3), yaw: -Math.PI / 2 },
+    // On the road's outer lane behind the car, facing along the road (+X): walking straight from here passes beside
+    // the car and goes all the way round the planet on the road (the loop of the browser test).
+    { id: 'road', zone: 'road', position: feet(-6.34, 15.22), yaw: -Math.PI / 2 },
     { id: 'well', zone: 'grounds', position: feet(-4.5, 9.5), yaw: 0.69 },
     // Underneath the planet (radial gravity: the sky is "below" the cloud sea from here).
     { id: 'far-side', zone: 'exterior', position: far, yaw: Math.PI / 2 },
@@ -186,7 +200,7 @@ export const definition: SceneDefinition = {
   defaultSpawn: 'field',
   hotspots: [
     { id: 'saiyan-arc', entity: { type: 'arc', id: 'arc-dbz-saiyan-saga' }, position: [0, R + 14, 0], zone: 'exterior' },
-    { id: 'king-kai', entity: { type: 'character', id: 'char-dbz-king-kai' }, position: [porchOut + 0.6, groundY(porchOut + 0.6, -2.2) + 2.0, -2.2], zone: 'grounds' },
+    { id: 'king-kai', entity: { type: 'character', id: 'char-dbz-king-kai' }, position: surfacePoint(PLAN.characters.kingKai.theta, PLAN.characters.kingKai.phi, 2.6), zone: 'grounds' },
     { id: 'goku', entity: { type: 'character', id: 'char-dbz-goku' }, position: [12.5, groundY(12.5, -6) + 2.0, -6], zone: 'grounds' },
     { id: 'training', entity: { type: 'event', id: 'evt-dbz-king-kai-training' }, position: [4, groundY(4, -12) + 2.2, -12], zone: 'grounds' },
     { id: 'beerus', entity: { type: 'event', id: 'evt-dbz-beerus-awakens' }, position: [roadTop[0] + 3.5, roadTop[1] + 3.2, roadTop[2] + 0.8], zone: 'road' },
@@ -214,6 +228,7 @@ export const definition: SceneDefinition = {
         "No legal review of whether a recognizable 3D reconstruction of the setting fits the site's fan-reference use.",
         'The fan wikis could not be read (HTTP 403): elements and the ~63 m size rely on search summaries and a fan estimate.',
         'Anime references are fan-uploaded video thumbnails and Kanzenshuu frames, looked at only; no official production material was consulted.',
+        'Since 2026-11-29 the scene also shows stylized figures of King Kai, Bubbles and Gregory (owner request): recognizable characters add their own rights question.',
       ],
     },
     notes: [
@@ -222,6 +237,8 @@ export const definition: SceneDefinition = {
       'Interpretive: the planet radius (fan estimate of ~63 m diameter), the road tilt and curbs, every object position, the house proportions, the brick porch over the doorway, the car shape, the shape of the well and of the small outbuilding (the separate small dome; DBZ frames show a smaller dome next to the house), the number of trees.',
       'Interpretive (owner request): the doorway is open (curtains drawn aside) and the house has an interior — kitchen counter with stove and sink, round table with stools, bed, rug, hanging lamp. No reference frame of the inside was found in accessible sources.',
       'Walking covers the whole planet with radial gravity (owner request); the far side looks up at the golden cloud sea.',
+      'Car (owner request: a sports convertible): a red 1957 Chevrolet Bel Air per the sources (fan wiki, Jalopnik), modelled with the top down; DBS ep. 5 shows it with a roof.',
+      'Characters (owner request): stylized figures of King Kai, Bubbles and Gregory with the halo of the dead, from the owner\'s reference image and DBZ/DBS frames, built only from primitives; poses and positions interpretive.',
       'Hotspot placement is interpretive; each hotspot links an entity the dataset already ties to loc-dbz-kaio-planet.',
     ],
   },
