@@ -79,11 +79,18 @@ storyboard (hover preview) data to the fetcher; not pursued.
 | Walkable cap limited to 40° | interpretive (engine limit) | single vertical gravity |
 | Contact shadows instead of cast shadows on the sphere | interpretive (rendering choice) | anime look, no grazing stains |
 
-## Measurements (fingerprint: see the last commit of this milestone)
-| Metric | low | high | method |
+## Measurements (fingerprint `e43b2b5680b508cfe3b4`, 2026-11-29, Cloud container, Chromium headless + SwiftShader)
+| Metric | low | medium / high | method |
 |---|---|---|---|
-| Draw calls (exterior, observation) | 10 | 17 | `capture:3d` stats (dev server) |
-| Triangles (exterior) | 20.0k | 162.8k (before the tree segment cut) | same |
+| Draw calls (last captured frame: walking view on the cap, shadow pass included) | 12 | 20 | `capture:3d --views hero,w-field` (dev server) |
+| Triangles | 16.8k | 123k (budget: mobile 50-100k, desktop 100-300k) | same |
+| Draw calls / triangles at open (auto level on SwiftShader = low) | 16 / 16.7k | — | `test:3d` (flag-on production build) |
+| Scene chunk | 15.5 KB raw / 6.6 KB gzip / 5.8 KB brotli | | `benchmark:3d:bundle` |
+| Shared `environment` chunk (Rollup split it once two scenes import the primitives) | 18.4 KB raw / 7.4 KB gzip | | same; viewer 16.7 KB + three 141.3 KB gzip unchanged |
+| 3D bytes on ordinary pages | 0 | | `test:3d` §1 (40/40 passed) |
+| FPS on real devices | not measured | | manual step for the owner |
+
+`benchmark:3d` (open time, frame times) measures the Baratie only; not run for this scene.
 
 ## Open issues / next step
 - Owner review: look, proportions, house/car colours, and rights (`pending-owner-review`; prototype only).
