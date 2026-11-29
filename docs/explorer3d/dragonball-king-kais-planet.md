@@ -106,18 +106,19 @@ storyboard (hover preview) data to the fetcher; not pursued.
 | Whole planet walkable, radial gravity | canon behaviour (characters walk all round it) | owner request; engine `sphereWalk.ts` |
 | Contact shadows instead of cast shadows on the sphere | interpretive (rendering choice) | anime look, no grazing stains |
 
-## Measurements (fingerprint `e43b2b5680b508cfe3b4`, 2026-11-29, Cloud container, Chromium headless + SwiftShader)
-| Metric | low | medium / high | method |
+## Measurements (fingerprint `305f75bc901b79e902aa`, 2026-11-29, round 2: whole-planet walking + house interior; Cloud container, Chromium headless + SwiftShader)
+| Metric | low | high | method |
 |---|---|---|---|
-| Draw calls (last captured frame: walking view on the cap, shadow pass included) | 12 | 20 | `capture:3d --views hero,w-field` (dev server) |
-| Triangles | 16.8k | 123k (budget: mobile 50-100k, desktop 100-300k) | same |
-| Draw calls / triangles at open (auto level on SwiftShader = low) | 16 / 16.7k | — | `test:3d` (flag-on production build) |
-| Scene chunk | 15.5 KB raw / 6.6 KB gzip / 5.8 KB brotli | | `benchmark:3d:bundle` |
-| Shared `environment` chunk (Rollup split it once two scenes import the primitives) | 18.4 KB raw / 7.4 KB gzip | | same; viewer 16.7 KB + three 141.3 KB gzip unchanged |
-| 3D bytes on ordinary pages | 0 | | `test:3d` §1 (40/40 passed) |
+| Draw calls / triangles, walking views (house interior loaded) | 7 / 15.2k | 14 / 107k (budget: mobile 50-100k, desktop 100-300k) | `capture:3d` (dev server), last frame |
+| Draw calls / triangles at open (auto level on SwiftShader = low) | 18 / 21.1k | — | `test:3d` (41/41 passed) |
+| Planet scene chunk | 24.3 KB raw / 9.8 KB gzip / 8.6 KB brotli | | `benchmark:3d:bundle` (production build, scene public) |
+| Viewer chunk (engine, now with `sphereWalk`) | 60.2 KB raw / 17.8 KB gzip (was 16.7) | | same; three.js 141.6 KB gzip, shared `environment` 7.7 KB gzip |
+| Full loop round the planet (straight, running) | ~31 s, back within 2.0 m of the start | | `test:3d` |
+| 3D bytes on ordinary pages | 0 | | `test:3d` §1, `smoke` |
 | FPS on real devices | not measured | | manual step for the owner |
 
-`benchmark:3d` (open time, frame times) measures the Baratie only; not run for this scene.
+Round 1 (top-cap walking, drum house): low 12 / 16.8k, high 20 / 123k; scene chunk 6.6 KB gzip (fingerprint
+`e43b2b5680b508cfe3b4`).
 
 ## Open issues / next step
 - Rights: published by owner decision, not verified (see "Publication").
