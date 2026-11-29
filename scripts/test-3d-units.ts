@@ -6,6 +6,7 @@ import assert from 'node:assert/strict';
 import { Vector3 } from 'three';
 import { CollisionWorld, floorContains, floorHeightAt, type Feet } from '../src/features/explorer3d/engine/collision';
 import { frameBoxCollider, sphereCapFloor, surfaceFrame } from '../src/features/explorer3d/primitives/planet';
+import { SphereWalker } from '../src/features/explorer3d/engine/sphereWalk';
 import { AutoQualityController, initialAutoLevel, QUALITY_PRESETS } from '../src/features/explorer3d/engine/quality';
 import { createRandom } from '../src/features/explorer3d/engine/random';
 import { zoneAt } from '../src/features/explorer3d/engine/zones';
@@ -131,6 +132,49 @@ test('surface frames stand objects along the sphere normal', () => {
   assert.ok(up.distanceTo(new Vector3(0, 0, 1)) < 1e-9, `local +Y along the normal: ${up.toArray()}`);
   const box = frameBoxCollider(surfaceFrame([0, 0, 0], 10, 0, 0), [-1, 0, -1], [1, 2, 1]);
   assert.deepEqual([box.minX, box.minY, box.maxY, box.maxZ].map((v) => Math.round(v * 1e6) / 1e6), [-1, 10, 12, 1]);
+});
+
+test('sphere walking: straight ahead follows a great circle and comes back after one turn', () => {
+  const R = 32;
+  const w = new SphereWalker({ center: [0, 0, 0], radius: R, obstacles: [] });
+  const p = new Vector3(0, R, 0);
+  const f = w.forwardFromYaw(p, -Math.PI / 2); // flat yaw −π/2 = +x
+  assert.ok(f.distanceTo(new Vector3(1, 0, 0)) < 1e-9, `heading at the pole: ${f.toArray()}`);
+  const steps = 2000;
+  let minY = Infinity;
+  for (let i = 0; i < steps; i++) {
+    w.move(p, f, 0, (2 * Math.PI * R) / steps);
+    minY = Math.min(minY, p.y);
+    assert.ok(Math.abs(p.length() - R) < 1e-6, `left the surface: |p|=${p.length()}`);
+    assert.ok(Math.abs(p.z) < 1e-6, `drifted off the great circle: z=${p.z}`);
+  }
+  assert.ok(minY < -R + 0.01, `never reached the far side (min y ${minY})`);
+  assert.ok(p.distanceTo(new Vector3(0, R, 0)) < 1e-3, `did not come back: ${p.toArray()}`);
+});
+
+test('sphere walking: obstacles in a surface frame block and slide; yaw round-trips near the pole', () => {
+  const R = 32;
+  const frame = surfaceFrame([0, 0, 0], R, 0.3, 0); // an object 0.3 rad from the pole towards +x
+  const w = new SphereWalker({ center: [0, 0, 0], radius: R, obstacles: [{ frame, circles: [{ x: 0, z: 0, r: 2 }] }] });
+  const origin = new Vector3().setFromMatrixPosition(frame);
+  // Head-on: stops in front of the circle (body radius 0.3 + circle radius 2).
+  const p = new Vector3(0, R, 0);
+  const f = w.forwardFromYaw(p, -Math.PI / 2);
+  for (let i = 0; i < 600; i++) w.move(p, f, 0, 0.05); // 30 m straight at the object
+  assert.ok(p.x < origin.x, `went through the obstacle: x=${p.x.toFixed(2)} centre ${origin.x.toFixed(2)}`);
+  assert.ok(p.distanceTo(origin) >= 2.3 - 1e-3, `inside the obstacle: ${p.distanceTo(origin).toFixed(3)} m from its centre`);
+  assert.ok(Math.abs(p.length() - R) < 1e-6, 'left the surface');
+  // Slightly off-centre: slides around it and carries on.
+  const p2 = w.project(new Vector3(0, R, 1));
+  const f2 = w.forwardFromYaw(p2, -Math.PI / 2);
+  for (let i = 0; i < 600; i++) w.move(p2, f2, 0, 0.05);
+  assert.ok(p2.x > origin.x + 2, `did not slide past: x=${p2.x.toFixed(2)}`);
+  const q = new Vector3(3, Math.sqrt(R * R - 9), -2);
+  for (const yaw of [0, 1, -2, 3]) {
+    const g = w.forwardFromYaw(q, yaw);
+    const back = w.yawOf(q, g);
+    assert.ok(Math.abs(Math.atan2(Math.sin(back - yaw), Math.cos(back - yaw))) < 1e-9, `yaw ${yaw} → ${back}`);
+  }
 });
 
 console.log('explorer3d · adaptive quality');

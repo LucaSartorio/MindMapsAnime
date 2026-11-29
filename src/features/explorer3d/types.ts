@@ -43,7 +43,8 @@ export type ZoneKind =
   | 'upperFloor'
   | 'lounge'
   | 'grounds'
-  | 'road';
+  | 'road'
+  | 'home';
 
 /**
  * `canon` = the element is shown in the work (shape may still be stylized);

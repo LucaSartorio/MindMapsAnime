@@ -1,11 +1,12 @@
-import { BufferAttribute, CanvasTexture, CircleGeometry, Color, Group, Matrix4, Mesh, MeshToonMaterial, Quaternion, RepeatWrapping, SphereGeometry, SRGBColorSpace, Vector3, type Object3D } from 'three';
-import { GeometryBatch, batchToMesh, type ColorSpec } from '../../../engine/batch';
-import type { WallBox } from '../../../engine/collision';
-import type { BuildContext, SceneBuild, SceneModule } from '../../../engine/sceneModule';
+import { BufferAttribute, BufferGeometry, CanvasTexture, CircleGeometry, Color, CylinderGeometry, Group, Matrix4, Mesh, MeshToonMaterial, Quaternion, RepeatWrapping, RingGeometry, SphereGeometry, SRGBColorSpace, Vector3, type Object3D } from 'three';
+import { GeometryBatch, SOURCE_COLORS, batchToMesh } from '../../../engine/batch';
+import type { BuildContext, SceneBuild, SceneModule, ZoneBuild } from '../../../engine/sceneModule';
+import type { SphereObstacle, SphereShapeSegment } from '../../../engine/sphereWalk';
+import { domeShellGeometry } from '../../../primitives/architecture';
 import { createDaylight, createSky } from '../../../primitives/environment';
 import { PartBuilder, type XYZ } from '../../../primitives/parts';
-import { frameBoxCollider, frameRingColliders, sphereCapFloor, surfaceFrame } from '../../../primitives/planet';
-import { definition, PLAN, R, roadPlaneNormal, WALK_ANGLE, type SurfaceSpot } from './config';
+import { sphereBandGeometry, surfaceFrame } from '../../../primitives/planet';
+import { definition, PLAN, R, roadPlaneNormal, type SurfaceSpot } from './config';
 
 /**
  * King Kai's Planet — procedural builder (reference-driven, see docs/explorer3d/dragonball-king-kais-planet.md).
@@ -17,8 +18,36 @@ const C = {
   grass: '#86cf5c',
   grassDark: '#5cab46',
   grassLight: '#a9e27c',
-  road: '#f5f1f7',
-  roadEdge: '#c9bbd6',
+  road: '#eef2f6',
+  roadLine: '#c6d3e0',
+  curb: '#9db1c6',
+  curbDark: '#7f93aa',
+  brick: '#f2e2a4',
+  brickLight: '#f8ecbd',
+  mortar: '#c9ab62',
+  porch: '#efdca0',
+  antenna: '#7d8590',
+  shutter: '#f4f4ef',
+  shutterSlat: '#c9cdd2',
+  floor: '#c99d63',
+  rug: '#c75a3a',
+  rugBorder: '#e9b84a',
+  cabinet: '#f1e6cc',
+  cabinetDoor: '#b98652',
+  worktop: '#7d5a3c',
+  stove: '#3a3d42',
+  burner: '#1d1f22',
+  pot: '#d0453b',
+  steel: '#c4cbd2',
+  jar: '#e7c66a',
+  blanket: '#e2643f',
+  blanketDark: '#b94a2e',
+  sheet: '#f7f3ea',
+  pillow: '#fdfbf4',
+  bedWood: '#9b6a3f',
+  lampShade: '#f0c75e',
+  bulb: '#fff2c4',
+  cold: '#a9d4ec',
   trunk: '#7a5032',
   leaf: '#2f8a3c',
   leafLight: '#45a650',
@@ -141,15 +170,29 @@ function buildPlanet(ctx: BuildContext): Mesh {
   return mesh;
 }
 
-/** Road band: a closed cylinder slightly wider than the sphere around the road's great circle; pale with lilac edges. */
-function buildRoad(pb: PartBuilder, b: GeometryBatch): void {
-  const m = new Vector3(...roadPlaneNormal());
-  const half = PLAN.road.width / 2;
-  const edge = new Color(C.roadEdge);
-  const mid = new Color(C.road);
-  const color: ColorSpec = (p) => (Math.abs(p.dot(m)) > half - 0.4 ? edge : mid);
-  const tilt = -Math.acos(m.y); // rotation about X taking +Y onto the plane normal (normal has no X component)
-  pb.cylinder(b, [0, 0, 0], R + 0.07, PLAN.road.width, color, { segments: 160, rot: [tilt, 0, 0] });
+/**
+ * Road (anime far shots: a pale white-blue band with a thin darker edge): a band hugging the sphere along its great
+ * circle, with low blue-grey curbs and a faint line inside each curb. Built as one indexed strip (vertex colours).
+ */
+function buildRoad(ctx: BuildContext, b: GeometryBatch): void {
+  const h = PLAN.road.width / 2;
+  const profile: Array<readonly [number, number, string]> = [
+    [-h - 0.35, -0.06, C.curbDark],
+    [-h - 0.25, 0.17, C.curb],
+    [-h + 0.02, 0.17, C.curb],
+    [-h + 0.08, 0.08, C.roadLine],
+    [-h + 0.32, 0.08, C.roadLine],
+    [-h + 0.4, 0.08, C.road],
+    [0, 0.1, C.road],
+    [h - 0.4, 0.08, C.road],
+    [h - 0.32, 0.08, C.roadLine],
+    [h - 0.08, 0.08, C.roadLine],
+    [h - 0.02, 0.17, C.curb],
+    [h + 0.25, 0.17, C.curb],
+    [h + 0.35, -0.06, C.curbDark],
+  ];
+  const geo = ctx.tracker.track(sphereBandGeometry(CENTER, R, roadPlaneNormal(), profile, ctx.level === 'low' ? 128 : 256));
+  b.add(geo, new Matrix4(), SOURCE_COLORS);
 }
 
 /** Anime tree: a short trunk under a big, round, lumpy crown (5-7 merged spheres). */
@@ -304,6 +347,248 @@ function cloudSea(ctx: BuildContext): Object3D[] {
   return out;
 }
 
+/** Pale yellow bricks (DBZ frames: the whole dome is brickwork), painted in code; u wraps around the dome twice. */
+function brickTexture(ctx: BuildContext): CanvasTexture {
+  const w = ctx.level === 'low' ? 256 : 512;
+  const h = w / 2;
+  const canvas = document.createElement('canvas');
+  canvas.width = w;
+  canvas.height = h;
+  const g = canvas.getContext('2d');
+  if (g) {
+    g.fillStyle = C.mortar;
+    g.fillRect(0, 0, w, h);
+    const rows = 13;
+    const perRow = 18;
+    const rh = h / rows;
+    const bw = w / perRow;
+    const gap = Math.max(1, w / 256);
+    for (let r = 0; r < rows; r++) {
+      const off = r % 2 ? bw / 2 : 0;
+      for (let k = -1; k < perRow; k++) {
+        g.fillStyle = (r * 7 + k * 3) % 5 === 0 ? C.brickLight : C.brick;
+        g.fillRect(k * bw + off + gap, r * rh + gap, bw - 2 * gap, rh - 2 * gap);
+      }
+    }
+  }
+  const tex = ctx.tracker.track(new CanvasTexture(canvas));
+  tex.colorSpace = SRGBColorSpace;
+  tex.wrapS = RepeatWrapping;
+  tex.repeat.set(2, 1);
+  return tex;
+}
+
+/** Open-ended cylinder arc (three.js angle convention: x = r·sin θ, z = r·cos θ), faces turned inwards when `inward`. */
+function openCylinder(ctx: BuildContext, radius: number, length: number, segments: number, inward: boolean, start = 0, arc = Math.PI * 2): BufferGeometry {
+  const g = new CylinderGeometry(radius, radius, length, segments, 1, true, start, arc);
+  if (inward) {
+    const idx = g.getIndex();
+    if (idx) {
+      const a = idx.array as Uint16Array | Uint32Array;
+      for (let i = 0; i < a.length; i += 3) [a[i + 1], a[i + 2]] = [a[i + 2], a[i + 1]];
+      idx.needsUpdate = true;
+    }
+    const n = g.getAttribute('normal');
+    for (let i = 0; i < n.count; i++) n.setXYZ(i, -n.getX(i), -n.getY(i), -n.getZ(i));
+  }
+  return ctx.tracker.track(g);
+}
+
+/** Open-ended half cylinder (vault), axis along local Y before rotation. */
+const vaultGeometry = (ctx: BuildContext, radius: number, length: number, segments: number, inward: boolean) => openCylinder(ctx, radius, length, segments, inward, 0, Math.PI);
+
+/**
+ * King Kai's house: an igloo-like dome of pale yellow bricks (outer + inner shell, textured), an arched brick porch
+ * on the doorway (local +X) left open with the curtains drawn aside, a white shuttered window and a small antenna.
+ * Returns the textured dome meshes; porch and details go into the batches (in the house frame set on `pb`).
+ */
+function brickHouse(ctx: BuildContext, pb: PartBuilder, solid: GeometryBatch, glow: GeometryBatch): Object3D[] {
+  const h = PLAN.house;
+  const seg = ctx.level === 'low' ? 40 : 72;
+  const rings = ctx.level === 'low' ? 12 : 22;
+  const dw = h.door.width / 2;
+  const cw = dw + 0.35; // hole half width, inside the porch walls (outer face at dw + 0.4)
+  const cut = (x: number, y: number, z: number) => x > 0 && Math.abs(z) < cw && y < h.door.height + Math.sqrt(Math.max(0, cw * cw - z * z));
+  const outer = ctx.tracker.track(domeShellGeometry(h.radius, h.height, seg, rings, cut));
+  const inner = ctx.tracker.track(domeShellGeometry(h.radius - h.wall, h.height - h.wall, seg, rings, cut, true));
+  const mat = ctx.tracker.track(new MeshToonMaterial({ map: brickTexture(ctx), gradientMap: ctx.materials.toon.gradientMap }));
+  const frame = pb.frame ?? new Matrix4();
+  const meshes: Object3D[] = [];
+  for (const [geo, name] of [[outer, 'house:dome'], [inner, 'house:inside']] as const) {
+    const m = new Mesh(geo, mat);
+    m.name = name;
+    m.matrixAutoUpdate = false;
+    m.matrix.copy(frame);
+    m.matrixWorldNeedsUpdate = true;
+    m.castShadow = name === 'house:dome';
+    m.receiveShadow = true;
+    if (name === 'house:dome' && ctx.quality.outlines) {
+      const hull = new Mesh(geo, ctx.materials.outline);
+      hull.name = 'house:dome:outline';
+      hull.matrixAutoUpdate = false;
+      m.add(hull);
+    }
+    meshes.push(m);
+  }
+  // Skirts under the dome (outside and inside) close the gap where the ground curves away below its base; open at the
+  // doorway (three.js angles: +X is θ = π/2).
+  for (const [r, inward] of [[h.radius, false], [h.radius - h.wall, true]] as const) {
+    const gap = Math.asin(Math.min(0.99, (cw + 0.02) / r));
+    pb.custom(solid, openCylinder(ctx, r, 0.8, seg, inward, Math.PI / 2 + gap, Math.PI * 2 - 2 * gap), [0, -0.4, 0], C.porch);
+  }
+  // Brick plinth ring hides where the dome meets the curved ground.
+  pb.torus(solid, [0, 0.02, 0], h.radius + 0.02, 0.16, C.porch, { segments: 48, rot: [Math.PI / 2, 0, 0] });
+
+  // Porch: two side walls + a vault (outer and inner faces) + half-ring faces at both mouths.
+  const { x0, x1 } = h.porch;
+  const len = x1 - x0;
+  const xm = (x0 + x1) / 2;
+  const top = h.door.height;
+  for (const sz of [-1, 1]) pb.boxMinMax(solid, [x0, -0.4, sz > 0 ? dw : -dw - 0.4], [x1, top, sz > 0 ? dw + 0.4 : -dw], C.porch);
+  // Porch floor (flat in the house frame; the ground curves away under its outer end) with a step at the mouth.
+  pb.boxMinMax(solid, [x0, -0.45, -dw], [x1, 0.1, dw], C.floor);
+  pb.boxMinMax(solid, [x1, -0.5, -dw - 0.4], [x1 + 0.45, 0.02, dw + 0.4], C.brickLight);
+  const vs = ctx.level === 'low' ? 10 : 18;
+  pb.custom(solid, vaultGeometry(ctx, dw + 0.4, len, vs, false), [xm, top, 0], C.porch, [0, 0, Math.PI / 2]);
+  pb.custom(solid, vaultGeometry(ctx, dw, len, vs, true), [xm, top, 0], C.porch, [0, 0, Math.PI / 2]);
+  const ring = ctx.tracker.track(new RingGeometry(dw, dw + 0.4, vs, 1, 0, Math.PI));
+  pb.custom(solid, ring, [x1, top, 0], C.brickLight, [0, Math.PI / 2, 0]);
+  pb.custom(solid, ring, [x0, top, 0], C.brickLight, [0, -Math.PI / 2, 0]);
+  for (const sz of [-1, 1]) pb.boxMinMax(solid, [x1 - 0.02, -0.4, sz > 0 ? dw : -dw - 0.4], [x1 + 0.06, top, sz > 0 ? dw + 0.4 : -dw], C.brickLight);
+  // Curtains drawn aside (the doorway is open): gathered lilac drapes inside the outer mouth, a valance on top.
+  for (const sz of [-1, 1]) {
+    pb.cylinder(solid, [x1 - 0.25, top / 2, sz * (dw - 0.14)], 0.13, top, C.curtain, { segments: 8, scaleZ: 0.8 });
+    pb.sphere(solid, [x1 - 0.25, top * 0.55, sz * (dw - 0.1)], [0.08, 0.06, 0.08], C.trim, 6);
+  }
+  pb.custom(solid, vaultGeometry(ctx, dw - 0.03, 0.12, vs, true), [x1 - 0.25, top + 0.02, 0], C.curtain, [0, 0, Math.PI / 2]);
+
+  // White shuttered window (DBZ frame) on the dome side, with its inside counterpart.
+  const wa = rad(118);
+  const wy = 1.75;
+  const rOut = h.radius * Math.sqrt(1 - (wy / h.height) ** 2);
+  const rIn = (h.radius - h.wall) * Math.sqrt(1 - (wy / (h.height - h.wall)) ** 2);
+  const yawW = -wa;
+  for (const [r, out] of [[rOut + 0.05, true], [rIn - 0.04, false]] as const) {
+    const at: XYZ = [Math.cos(wa) * r, wy, Math.sin(wa) * r];
+    pb.box(solid, at, [0.1, 1.05, 1.0], C.shutter, [0, yawW, 0]);
+    for (let k = 0; k < 5; k++) {
+      const y = wy - 0.38 + k * 0.19;
+      const d = out ? 0.06 : -0.06;
+      pb.box(solid, [Math.cos(wa) * (r + d), y, Math.sin(wa) * (r + d)], [0.03, 0.05, 0.86], C.shutterSlat, [0, yawW, 0]);
+    }
+    if (!out) pb.box(glow, [Math.cos(wa) * (r - 0.07), wy, Math.sin(wa) * (r - 0.07)], [0.02, 0.7, 0.66], C.cold, [0, yawW, 0]);
+  }
+  // Small antenna on the top.
+  pb.cylinder(solid, [0, h.height + 0.55, 0], 0.04, 1.2, C.antenna, { segments: 6 });
+  for (const [y, w] of [[h.height + 0.75, 0.9], [h.height + 1.0, 0.6]] as const) pb.box(solid, [0, y, 0], [w, 0.04, 0.04], C.antenna);
+  return meshes;
+}
+
+/** Obstacles of the house in its local frame: outer and inner dome walls with the doorway gap, porch walls, furniture. */
+function houseObstacle(frame: Matrix4): SphereObstacle {
+  const h = PLAN.house;
+  const dw = h.door.width / 2;
+  const segments: SphereShapeSegment[] = [];
+  const ring = (r: number, gapHalf: number, half: number) => {
+    const n = 40;
+    for (let i = 0; i < n; i++) {
+      const a0 = (i / n) * Math.PI * 2;
+      const a1 = ((i + 1) / n) * Math.PI * 2;
+      const ax = Math.cos(a0) * r;
+      const az = Math.sin(a0) * r;
+      const bx = Math.cos(a1) * r;
+      const bz = Math.sin(a1) * r;
+      const inGap = (x: number, z: number) => x > 0 && Math.abs(z) < gapHalf;
+      if (inGap(ax, az) || inGap(bx, bz) || inGap((ax + bx) / 2, (az + bz) / 2)) continue;
+      segments.push({ ax, az, bx, bz, half });
+    }
+  };
+  // Outer wall at body height (~1 m) and the inner wall (kept off the sloping ceiling).
+  ring(h.radius * Math.sqrt(1 - (1 / h.height) ** 2), dw + 0.45, 0.14);
+  ring(h.radius - h.wall - 0.55, dw + 0.02, 0.15);
+  for (const sz of [-1, 1]) segments.push({ ax: h.porch.x0 - 0.2, az: sz * (dw + 0.2), bx: h.porch.x1, bz: sz * (dw + 0.2), half: 0.2 });
+  // Furniture (see buildHouseInterior).
+  segments.push({ ax: KITCHEN.x, az: -KITCHEN.half, bx: KITCHEN.x, bz: KITCHEN.half, half: 0.36 });
+  segments.push({ ax: BED.x0, az: BED.z, bx: BED.x1, bz: BED.z, half: 0.55 });
+  return {
+    frame,
+    segments,
+    circles: [
+      { x: TABLE.x, z: TABLE.z, r: TABLE.r + 0.05 },
+      ...TABLE.chairs.map(([x, z]) => ({ x, z, r: 0.28 })),
+    ],
+  };
+}
+
+/** Interior layout (local house frame, door at +X). Interpretive: no reference frame shows the inside. */
+const KITCHEN = { x: -3.0, half: 1.6 } as const;
+const BED = { x0: -1.7, x1: 0.35, z: 2.25 } as const;
+const TABLE = { x: 0.5, z: -1.9, r: 0.62, chairs: [[-0.45, -2.05], [1.45, -2.05], [0.5, -0.95]] as Array<[number, number]> } as const;
+
+/** Inside the dome (zone-loaded): kitchen at the back, round table with chairs, bed, rug, hanging lamp. Interpretive. */
+function buildHouseInterior(ctx: BuildContext): ZoneBuild {
+  const group = new Group();
+  group.name = 'house-interior';
+  const pb = new PartBuilder(ctx.tracker, ctx.level === 'low' ? 0.5 : 1);
+  pb.frame = frameAt(PLAN.house);
+  const b = new GeometryBatch();
+  const glow = new GeometryBatch();
+  const y0 = 0.08; // floor level above the frame origin (the floor patch hugs the sphere just under it)
+
+  // Rug.
+  pb.cylinder(b, [0.2, y0 + 0.01, 0.2], 1.35, 0.02, C.rugBorder, { segments: 28 });
+  pb.cylinder(b, [0.2, y0 + 0.02, 0.2], 1.15, 0.02, C.rug, { segments: 28 });
+
+  // Kitchen: base cabinets with a worktop, a stove with a pot, a sink, a shelf with jars above.
+  const kx = KITCHEN.x;
+  const kh = KITCHEN.half;
+  pb.boxMinMax(b, [kx - 0.3, y0, -kh], [kx + 0.3, y0 + 0.86, kh], C.cabinet);
+  pb.boxMinMax(b, [kx - 0.33, y0 + 0.86, -kh - 0.03], [kx + 0.36, y0 + 0.92, kh + 0.03], C.worktop);
+  for (let z = -kh + 0.4; z < kh; z += 0.8) pb.box(b, [kx + 0.31, y0 + 0.45, z], [0.03, 0.66, 0.7], C.cabinetDoor);
+  pb.boxMinMax(b, [kx - 0.3, y0 + 0.92, -0.45], [kx + 0.32, y0 + 0.96, 0.45], C.stove);
+  for (const z of [-0.2, 0.2]) pb.torus(b, [kx + 0.02, y0 + 0.97, z], 0.13, 0.025, C.burner, { segments: 12, rot: [Math.PI / 2, 0, 0] });
+  pb.cylinder(b, [kx + 0.02, y0 + 1.1, -0.2], 0.17, 0.24, C.pot, { segments: 14 });
+  pb.boxMinMax(b, [kx - 0.2, y0 + 0.9, 0.75], [kx + 0.22, y0 + 0.94, 1.35], C.steel);
+  pb.cylinder(b, [kx - 0.12, y0 + 1.12, 1.05], 0.025, 0.4, C.steel, { segments: 6 });
+  pb.boxMinMax(b, [kx - 0.32, y0 + 1.55, -kh + 0.2], [kx - 0.02, y0 + 1.6, kh - 0.2], C.cabinetDoor);
+  for (let z = -kh + 0.45; z < kh - 0.3; z += 0.42) pb.cylinder(b, [kx - 0.17, y0 + 1.72, z], 0.09, 0.22, z > 0 ? C.jar : C.pot, { segments: 8 });
+
+  // Round table and chairs (DBZ meals: a white bench and table outside; inside, interpretive).
+  pb.cylinder(b, [TABLE.x, y0 + 0.74, TABLE.z], TABLE.r, 0.06, C.white, { segments: 24 });
+  pb.cylinder(b, [TABLE.x, y0 + 0.37, TABLE.z], 0.07, 0.72, C.bedWood, { segments: 8 });
+  pb.cylinder(b, [TABLE.x, y0 + 0.02, TABLE.z], 0.32, 0.04, C.bedWood, { segments: 12 });
+  pb.cylinder(b, [TABLE.x, y0 + 0.8, TABLE.z], 0.16, 0.06, C.pot, { segments: 12 });
+  for (const [x, z] of TABLE.chairs) {
+    pb.cylinder(b, [x, y0 + 0.45, z], 0.22, 0.06, C.white, { segments: 12 });
+    pb.cylinder(b, [x, y0 + 0.22, z], 0.04, 0.44, C.bedWood, { segments: 6 });
+  }
+
+  // Bed along the +Z wall: wooden frame, mattress, red blanket, pillow at the headboard (−X end).
+  const bx = (BED.x0 + BED.x1) / 2;
+  pb.boxMinMax(b, [BED.x0, y0, BED.z - 0.55], [BED.x1, y0 + 0.32, BED.z + 0.55], C.bedWood);
+  pb.boxMinMax(b, [BED.x0 + 0.05, y0 + 0.32, BED.z - 0.5], [BED.x1 - 0.05, y0 + 0.52, BED.z + 0.5], C.sheet);
+  pb.boxMinMax(b, [bx - 0.45, y0 + 0.52, BED.z - 0.52], [BED.x1 - 0.03, y0 + 0.6, BED.z + 0.52], C.blanket);
+  pb.boxMinMax(b, [bx - 0.5, y0 + 0.52, BED.z - 0.53], [bx - 0.42, y0 + 0.61, BED.z + 0.53], C.blanketDark);
+  pb.sphere(b, [BED.x0 + 0.35, y0 + 0.62, BED.z], [0.22, 0.1, 0.38], C.pillow, 10);
+  pb.boxMinMax(b, [BED.x0 - 0.08, y0, BED.z - 0.6], [BED.x0, y0 + 1.0, BED.z + 0.6], C.bedWood);
+  // Bedside table with a small lamp.
+  pb.boxMinMax(b, [BED.x0 + 0.05, y0, BED.z - 1.15], [BED.x0 + 0.5, y0 + 0.5, BED.z - 0.7], C.cabinetDoor);
+  pb.sphere(glow, [BED.x0 + 0.27, y0 + 0.62, BED.z - 0.92], 0.1, C.bulb, 8);
+
+  // Hanging lamp from the top of the dome.
+  const ceil = PLAN.house.height - PLAN.house.wall;
+  pb.cylinder(b, [0, (ceil + 2.75) / 2, 0], 0.015, ceil - 2.75, C.antenna, { segments: 4 });
+  pb.cylinder(b, [0, 2.7, 0], 0.32, 0.22, C.lampShade, { segments: 16, taper: 0.45 });
+  pb.sphere(glow, [0, 2.6, 0], 0.11, C.bulb, 8);
+
+  const outlines = ctx.quality.outlines;
+  const solidMesh = batchToMesh(b, ctx.tracker, { name: 'house-interior:solid', material: ctx.materials.toon, receiveShadow: false, inkMaterial: outlines ? ctx.materials.ink : undefined, inkThresholdDeg: 40 });
+  const glowMesh = batchToMesh(glow, ctx.tracker, { name: 'house-interior:glow', material: ctx.materials.glow });
+  if (solidMesh) group.add(solidMesh);
+  if (glowMesh) group.add(glowMesh);
+  return { object: group, colliders: { floors: [], walls: [] } };
+}
+
 function build(ctx: BuildContext): SceneBuild {
   const root = new Group();
   root.name = 'king-kais-planet';
@@ -314,41 +599,43 @@ function build(ctx: BuildContext): SceneBuild {
   const glow = new GeometryBatch();
   const road = new GeometryBatch();
   const detail = new GeometryBatch();
-  const walls: WallBox[] = [];
+  const obstacles: SphereObstacle[] = [];
 
   root.add(buildPlanet(ctx));
-  buildRoad(pb, road);
+  buildRoad(ctx, road);
   const patches = new GeometryBatch();
-  for (const [spot, r] of [[PLAN.house, PLAN.house.radius + 0.9], [PLAN.shed, PLAN.shed.radius + 0.6], [PLAN.well, 1.4], [PLAN.bench, 1.5]] as const) groundPatch(ctx, patches, spot, r);
+  for (const [spot, r] of [[PLAN.house, PLAN.house.radius + 0.7], [PLAN.shed, PLAN.shed.radius + 0.6], [PLAN.well, 1.4], [PLAN.bench, 1.5]] as const) groundPatch(ctx, patches, spot, r);
+  // Wooden floor inside the dome (hugs the sphere, above the contact patch).
+  groundPatch(ctx, patches, PLAN.house, PLAN.house.radius - 0.05, 0.08, C.floor);
 
-  // House (canon: domed building; proportions and colours of the dome interpretive).
-  const h = PLAN.house;
-  pb.frame = frameAt(h);
-  domedBuilding(pb, solid, smooth, glow, { radius: h.radius, wallH: h.wallH, domeH: h.domeH, wall: C.wall, dome: C.dome, door: [1.2, 2.1], windows: [rad(55), rad(-55), rad(125), rad(-125), rad(180)] });
-  walls.push(...frameRingColliders(pb.frame, h.radius + 0.1, 16, -1, h.wallH + 1));
+  // House (canon: a dome of pale yellow bricks with an arched doorway; open doorway and interior interpretive).
+  pb.frame = frameAt(PLAN.house);
+  for (const m of brickHouse(ctx, pb, solid, glow)) root.add(m);
+  obstacles.push(houseObstacle(pb.frame));
 
+  // Small domed outbuilding: unchanged (owner request).
   const s = PLAN.shed;
   pb.frame = frameAt(s);
   domedBuilding(pb, solid, smooth, glow, { radius: s.radius, wallH: s.wallH, domeH: s.domeH, wall: C.shed, dome: C.shedDome, door: [0.9, 1.5], windows: [rad(90), rad(-90)] });
-  walls.push(...frameRingColliders(pb.frame, s.radius + 0.1, 12, -1, s.wallH + 1));
+  obstacles.push({ frame: pb.frame, circles: [{ x: 0, z: 0, r: s.radius + 0.12 }] });
 
   pb.frame = frameAt(PLAN.well);
   well(pb, solid, smooth);
-  walls.push(frameBoxCollider(pb.frame, [-PLAN.well.radius, -1, -PLAN.well.radius], [PLAN.well.radius, 2.2, PLAN.well.radius]));
+  obstacles.push({ frame: pb.frame, circles: [{ x: 0, z: 0, r: PLAN.well.radius + 0.1 }] });
 
   pb.frame = frameAt(PLAN.bench);
   bench(pb, detail);
-  walls.push(frameBoxCollider(pb.frame, [-0.95, -1, -0.24], [0.95, 0.9, 1.48]));
+  obstacles.push({ frame: pb.frame, segments: [{ ax: -0.95, az: 0, bx: 0.95, bz: 0, half: 0.25 }, { ax: -0.65, az: 1.05, bx: 0.65, bz: 1.05, half: 0.45 }] });
 
-  // Car on the road (canon: King Kai's car; model and colour interpretive). Its frame sits on the road band.
+  // Car on the road (canon: King Kai's car; model and colour interpretive). Its frame sits on the road surface.
   const cr = PLAN.car;
-  pb.frame = frameAt(cr, 0.07);
+  pb.frame = frameAt(cr, 0.09);
   car(pb, solid, smooth, glow);
   for (const dx of [-1.3, 1.3]) {
     const p = new Vector3(dx, 0, 0).applyMatrix4(pb.frame);
-    groundPatch(ctx, patches, { theta: Math.acos(p.y / p.length()), phi: Math.atan2(p.z, p.x) }, 1.45, 0.1, C.roadShadow);
+    groundPatch(ctx, patches, { theta: Math.acos(p.y / p.length()), phi: Math.atan2(p.z, p.x) }, 1.45, 0.12, C.roadShadow);
   }
-  walls.push(frameBoxCollider(pb.frame, [-cr.length / 2 - 0.1, -1, -cr.width / 2 - 0.05], [cr.length / 2 + 0.1, 1.6, cr.width / 2 + 0.05]));
+  obstacles.push({ frame: pb.frame, segments: [{ ax: -cr.length / 2 + cr.width / 2, az: 0, bx: cr.length / 2 - cr.width / 2, bz: 0, half: cr.width / 2 + 0.05 }] });
 
   // Trees: radial, round dark-green crowns; trunks of the walkable ones block the player.
   const rnd = ctx.random;
@@ -359,13 +646,13 @@ function build(ctx: BuildContext): SceneBuild {
     const near = spot.theta < rad(50);
     tree(pb, near ? smooth : farTrees, near ? solid : farTrees, sc, rnd);
     groundPatch(ctx, patches, spot, 2.4 * sc);
-    if (spot.theta < WALK_ANGLE + 0.05) walls.push(frameBoxCollider(pb.frame, [-0.45 * sc, -1, -0.45 * sc], [0.45 * sc, 2.4 * sc, 0.45 * sc]));
+    obstacles.push({ frame: pb.frame, circles: [{ x: 0, z: 0, r: 0.45 * sc }] });
   }
   pb.frame = null;
 
   const outlines = ctx.quality.outlines;
   const add = (m: Object3D | null) => m && root.add(m);
-  add(batchToMesh(road, ctx.tracker, { name: 'road', material: ctx.materials.toon }));
+  add(batchToMesh(road, ctx.tracker, { name: 'road', material: ctx.materials.toon, inkMaterial: outlines ? ctx.materials.ink : undefined, inkThresholdDeg: 25 }));
   add(batchToMesh(patches, ctx.tracker, { name: 'surface:contact', material: ctx.materials.toon }));
   add(batchToMesh(solid, ctx.tracker, { name: 'surface:solid', material: ctx.materials.toon, castShadow: true, receiveShadow: true, inkMaterial: outlines ? ctx.materials.ink : undefined, inkThresholdDeg: 40 }));
   add(batchToMesh(smooth, ctx.tracker, { name: 'surface:smooth', material: ctx.materials.toon, castShadow: true, receiveShadow: true, outlineMaterial: outlines ? ctx.materials.outline : undefined }));
@@ -383,9 +670,11 @@ function build(ctx: BuildContext): SceneBuild {
 
   return {
     root,
-    colliders: { floors: [sphereCapFloor(CENTER, R, WALK_ANGLE)], walls },
+    // Whole-planet walking: radial gravity on the sphere, obstacles in the objects' own frames.
+    colliders: { floors: [], walls: [] },
+    sphereGround: { center: CENTER, radius: R, obstacles },
     details: detailMesh ? [{ object: detailMesh, center: new Vector3(0, R, 0) }] : [],
-    interiors: {},
+    interiors: { house: { zones: ['house'], build: () => buildHouseInterior(ctx) } },
     animate: [],
     sunDirection,
     fogColor: C.fog,

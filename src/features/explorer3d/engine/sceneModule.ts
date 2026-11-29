@@ -4,6 +4,7 @@ import type { FloorRect, WallBox } from './collision';
 import type { QualitySettings } from './quality';
 import type { ResourceTracker } from './resources';
 import type { MaterialKit } from '../materials/toon';
+import type { SphereGround } from './sphereWalk';
 
 /** What a scene builder receives: every resource it creates must go through `tracker`. */
 export interface BuildContext {
@@ -49,6 +50,11 @@ export interface SceneBuild {
   sunDirection: Vector3;
   /** Fog colour matching the scene's sky (CSS colour); default: the renderer's pale daylight blue. */
   fogColor?: string;
+  /**
+   * Whole-sphere walking (tiny planets): when set, exploration walks on this sphere with radial gravity and these
+   * obstacles; `colliders` is then unused by the walker.
+   */
+  sphereGround?: SphereGround;
 }
 
 export interface SceneModule {

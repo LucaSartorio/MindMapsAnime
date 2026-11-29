@@ -984,6 +984,7 @@ export const fr = {
       lounge: 'Salon',
       grounds: 'Terrain',
       road: 'Route',
+      home: 'Maison',
     },
     help: {
       observe: 'Glissez pour pivoter, molette ou pincement pour zoomer, clic droit ou deux doigts pour déplacer.',

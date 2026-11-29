@@ -985,6 +985,7 @@ export const en = {
       lounge: 'Lounge',
       grounds: 'Grounds',
       road: 'Road',
+      home: 'House',
     },
     help: {
       observe: 'Drag to rotate, wheel or pinch to zoom, right button or two fingers to pan.',

@@ -990,6 +990,7 @@ export const it = {
       lounge: 'Salottino',
       grounds: 'Terreno',
       road: 'Strada',
+      home: 'Casa',
     },
     help: {
       observe: 'Trascina per ruotare, rotellina o pizzico per lo zoom, tasto destro o due dita per spostare.',
