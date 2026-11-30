@@ -1,17 +1,18 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { spawnSync } from 'node:child_process';
-import { mkdirSync, mkdtempSync, symlinkSync, writeFileSync } from 'node:fs';
+import { mkdirSync, mkdtempSync, realpathSync, symlinkSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { decide, globToRegExp, pathReason } from './config-path-guard.mjs';
 
-const root = mkdtempSync(join(tmpdir(), 'path-guard-'));
+// real paths, like a real CLAUDE_PROJECT_DIR: os.tmpdir() can be an alias (8.3 `C:\Users\RUNNER~1\…` on windows-latest)
+const root = realpathSync.native(mkdtempSync(join(tmpdir(), 'path-guard-')));
 for (const d of ['.claude/agents', '.claude/skills/auto-config', '.claude/skills/seo-x', '.claude/hooks', 'docs', 'outside-target']) mkdirSync(join(root, d), { recursive: true });
 writeFileSync(join(root, 'CLAUDE.md'), 'x');
 writeFileSync(join(root, '.claude/settings.json'), '{}');
-const elsewhere = mkdtempSync(join(tmpdir(), 'path-guard-out-'));
+const elsewhere = realpathSync.native(mkdtempSync(join(tmpdir(), 'path-guard-out-')));
 // symlinks that look harmless but resolve to protected/outside files
 symlinkSync(join(root, 'CLAUDE.md'), join(root, '.claude/skills/seo-x/notes.md'));
 symlinkSync(join(root, '.claude/hooks'), join(root, '.claude/skills/hooks-link'));

@@ -4,7 +4,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { execFileSync, spawnSync } from 'node:child_process';
-import { copyFileSync, mkdirSync, mkdtempSync, readFileSync, writeFileSync } from 'node:fs';
+import { copyFileSync, mkdirSync, mkdtempSync, readFileSync, realpathSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -20,7 +20,8 @@ const skill = (name, desc, body = 'Do the thing for $ARGUMENTS.\n') => `---\nnam
 
 /** Minimal valid project: the real hooks, one read-only and one confined agent, one skill, wired settings. */
 function fixture() {
-  const root = mkdtempSync(join(tmpdir(), 'auto-config-'));
+  // real path, like a real project dir: os.tmpdir() can be an alias (8.3 `RUNNER~1` on windows-latest)
+  const root = realpathSync.native(mkdtempSync(join(tmpdir(), 'auto-config-')));
   const w = (f, t) => { mkdirSync(dirname(join(root, f)), { recursive: true }); writeFileSync(join(root, f), t); };
   for (const h of HOOKS) { mkdirSync(join(root, '.claude/hooks'), { recursive: true }); copyFileSync(join(REPO, '.claude/hooks', h), join(root, '.claude/hooks', h)); }
   w('package.json', JSON.stringify({ scripts: { 'claude:validate': 'x' } }));
