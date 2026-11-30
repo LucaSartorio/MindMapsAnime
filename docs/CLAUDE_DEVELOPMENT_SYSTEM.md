@@ -378,6 +378,26 @@ claude:posture:update`); una singola modifica fatta dal sistema = `git revert <c
 CODEOWNERS, ruleset, validatori, reviewer e manager, skill e policy `auto-config`, allowlist delle fonti, plugin o
 servizi esterni, ogni differenza dello snapshot di postura (policy §2).
 
+**Modifiche ai file della postura (flusso, dal 2026-11-30)**: vale per ogni file in `HASHED`
+(`.claude/hooks/posture.mjs`) e per ogni chiave di postura (permessi, hook, privilegi di agent e skill). Ordine:
+analisi → implementazione → test locali (`node --test .claude/hooks/*.test.mjs .claude/skills/*/scripts/*.test.mjs`)
+→ `node scripts/state-fingerprint.mjs` → review indipendente (`configuration-reviewer`; per gli hook anche
+`security-devops`) con l'impronta → anteprima della postura (`node .claude/hooks/posture.mjs`: chiave, hash prima →
+dopo) e impronta di nuovo: se differisce da quella data al reviewer, nuova review → UNA richiesta al proprietario con
+chiavi e hash esatti → `npm run claude:posture:update` (sessione principale) solo se l'anteprima elenca esattamente
+le chiavi e gli hash approvati, niente in più né in meno (`--write` riscrive l'intero snapshot) → `npm run
+claude:validate` a 0 errori → commit → un solo push → verifica CI. Anteprima e impronta sono passi della sessione
+principale (gli agent read-only li hanno negati e usano le righe posture di `claude:validate`). Regole: (a) non aprire
+la PR né fare push su una PR aperta finché `claude:validate` fallisce solo per la postura: ogni push rilancia Site CI
+e le notifiche; (b) per una prova che solo la CI dà (es. Windows), push del branch PRIMA di aprire la PR (Site CI
+parte solo su `pull_request` verso `main`) e lancio del solo "Claude config maintenance", dichiarando il motivo; (c)
+raggruppare le modifiche protette: una approvazione e una baseline per gruppo; (d) l'approvazione copre solo chiavi e
+hash elencati, mai modifiche successive; (e) se la review blocca: tutte le correzioni in UN passaggio, una nuova
+review, poi la singola richiesta (un'approvazione di hash poi cambiati è nulla). Costo (PR #372, 2026-11-30): 3
+dispatch (46495589868, 46496495853, 46499320847) e 3 Site CI (46496592593, 46499150976, 46499335377) falliti solo per
+la baseline in attesa (stima ≈ 2,3 minuti di runner, ~6 notifiche); Site CI si ferma già presto (Scope esegue
+`claude:validate` prima della build): il costo è soprattutto notifiche, iterazioni e token.
+
 **Review di sicurezza (`security-devops`, 2026-11-28)**: 0 critici, 2 high, 3 medium, 7 low. Corretti nella stessa
 PR, ognuno con test: `node --test` accettava qualsiasi opzione (`--import`, `--test-reporter-destination`) e `npx tsc`
 scritture a percorso libero (`--tsBuildInfoFile`, `--outDir`): la policy di sola lettura, usata anche dagli agent
