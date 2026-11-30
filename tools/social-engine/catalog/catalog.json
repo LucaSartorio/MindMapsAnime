@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-11-30T06:09:44.485Z",
+  "generatedAt": "2026-11-30T06:18:52.945Z",
   "locales": [
     "en",
     "it"
@@ -19416,7 +19416,9 @@
           "renderedLocales": [
             "en"
           ],
-          "scheduledLocales": [],
+          "scheduledLocales": [
+            "en"
+          ],
           "publishedLocales": [],
           "queuedLocales": [],
           "renderedBefore": true,
@@ -19426,12 +19428,12 @@
               "renderId": "guess-character:blackclover:asta@en",
               "locale": "en",
               "variant": null,
-              "status": "notPublished",
+              "status": "scheduled",
               "platforms": {
-                "instagram": "notScheduled",
-                "facebook": "notScheduled",
-                "tiktok": "notScheduled",
-                "youtube": "notScheduled"
+                "instagram": "scheduled",
+                "facebook": "scheduled",
+                "tiktok": "scheduled",
+                "youtube": "scheduled"
               }
             }
           ]
@@ -29611,65 +29613,13 @@
     "summary": {
       "rendered": 64,
       "unavailable": 5,
-      "notPublished": 6,
-      "scheduled": 52,
+      "notPublished": 5,
+      "scheduled": 53,
       "partiallyPublished": 3,
       "published": 3,
       "failed": 0
     },
-    "ready": [
-      {
-        "renderId": "guess-character:blackclover:asta@en",
-        "contentId": "guess-character:blackclover:asta",
-        "anime": "blackclover",
-        "subject": "asta",
-        "subjectName": "Asta",
-        "locale": "en",
-        "variant": null,
-        "segment": null,
-        "partNumber": null,
-        "partCount": null,
-        "renderedAt": "2026-11-30T06:09:43.293Z",
-        "durationSeconds": 26,
-        "publicationStatus": "notPublished",
-        "platforms": {
-          "instagram": "notScheduled",
-          "facebook": "notScheduled",
-          "tiktok": "notScheduled",
-          "youtube": "notScheduled"
-        },
-        "artifact": {
-          "name": "animapverse-social-render-46363959304-1",
-          "runId": "46363959304",
-          "runAttempt": "1",
-          "runUrl": "https://github.com/LucaSartorio/MindMapsAnime/actions/runs/46363959304",
-          "video": "videos/blackclover_asta_guess-character_en.mp4",
-          "manifest": "manifests/blackclover_asta_guess-character_en.manifest.json",
-          "sha256": "e0d940864b179f079ef97242e9cc700b931335da621eaea6c65ac1844fa82df2",
-          "cover": "covers/blackclover_asta_guess-character_en.cover.png",
-          "expiresAt": "2026-12-30T06:09:43.293Z"
-        },
-        "contentType": "guess-character",
-        "platformMetadata": {
-          "instagramCaption": "Only real Black Clover fans get this before the last place.\n\n6 places, one Black Clover character. Guess before the reveal!\n\nFollow for more anime journeys.\n\nSave it for your next rewatch.\n\n#blackclover #anime #animemap #AniMapVerse",
-          "tiktokCaption": "Only real Black Clover fans get this before the last place. Follow for more anime journeys. #blackclover #anime #animemap #AniMapVerse",
-          "youtubeTitle": "Guess the Black Clover Character From the Places They Visited 📖",
-          "youtubeDescription": "Only real Black Clover fans get this before the last place.\n\n6 places, one Black Clover character. Guess before the reveal!\n\nSubscribe for more anime journeys.\n\nInteractive map: https://animapverse.com/en/black-clover/map\n\n#blackclover #anime #animemap",
-          "facebookCaption": "Only real Black Clover fans get this before the last place.\n\n6 places, one Black Clover character. Guess before the reveal!\n\nFollow for more anime journeys.\n\nInteractive map: https://animapverse.com/en/black-clover/map",
-          "hashtags": [
-            "#blackclover",
-            "#anime",
-            "#animemap",
-            "#AniMapVerse"
-          ],
-          "youtube": {
-            "madeForKids": false
-          },
-          "madeForKids": false
-        },
-        "waitFor": {}
-      }
-    ],
+    "ready": [],
     "unavailable": [
       {
         "renderId": "character-journey:naruto:itachi-uchiha@it",

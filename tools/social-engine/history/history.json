@@ -7586,7 +7586,7 @@
       "segment": null,
       "segmentFingerprint": null,
       "createdAt": "2026-11-30T06:06:15.914Z",
-      "updatedAt": "2026-11-30T06:09:43.293Z",
+      "updatedAt": "2026-11-30T06:18:52.918Z",
       "renderStatus": "rendered",
       "renderedAt": "2026-11-30T06:09:43.293Z",
       "outputFile": "tools/social-engine/output/blackclover_asta_guess-character_en.mp4",
@@ -7648,9 +7648,86 @@
           "madeForKids": false
         }
       },
-      "publicationStatus": "notPublished",
+      "publicationStatus": "scheduled",
       "publishedAt": null,
-      "platforms": []
+      "platforms": [
+        {
+          "platform": "instagram",
+          "provider": "metricool",
+          "status": "scheduled",
+          "scheduledFor": "2026-11-30T12:00:00+01:00",
+          "scheduledAt": "2026-11-30T06:14:11Z",
+          "publishedAt": null,
+          "failedAt": null,
+          "providerPostId": "447233356",
+          "providerPostUuid": "-277318587753217396",
+          "plannerUrl": "https://app.metricool.com/planner/calendar?blogId=6468337&openWithPostUuid=-277318587753217396",
+          "publicUrl": null,
+          "lastError": null,
+          "attempts": 1,
+          "receipts": [
+            "blackclover_asta_guess-character_en.instagram.scheduled.8e229db5f0c0"
+          ],
+          "updatedAt": "2026-11-30T06:18:52.918Z"
+        },
+        {
+          "platform": "facebook",
+          "provider": "metricool",
+          "status": "scheduled",
+          "scheduledFor": "2026-11-30T12:00:00+01:00",
+          "scheduledAt": "2026-11-30T06:14:11Z",
+          "publishedAt": null,
+          "failedAt": null,
+          "providerPostId": "447233417",
+          "providerPostUuid": "-1666364804700419692",
+          "plannerUrl": "https://app.metricool.com/planner/calendar?blogId=6468337&openWithPostUuid=-1666364804700419692",
+          "publicUrl": null,
+          "lastError": null,
+          "attempts": 1,
+          "receipts": [
+            "blackclover_asta_guess-character_en.facebook.scheduled.70a32ca21070"
+          ],
+          "updatedAt": "2026-11-30T06:18:52.918Z"
+        },
+        {
+          "platform": "tiktok",
+          "provider": "metricool",
+          "status": "scheduled",
+          "scheduledFor": "2026-11-30T12:00:00+01:00",
+          "scheduledAt": "2026-11-30T06:14:11Z",
+          "publishedAt": null,
+          "failedAt": null,
+          "providerPostId": "447233527",
+          "providerPostUuid": "-6842605798409745411",
+          "plannerUrl": "https://app.metricool.com/planner/calendar?blogId=6468337&openWithPostUuid=-6842605798409745411",
+          "publicUrl": null,
+          "lastError": null,
+          "attempts": 1,
+          "receipts": [
+            "blackclover_asta_guess-character_en.tiktok.scheduled.fb16abd4393f"
+          ],
+          "updatedAt": "2026-11-30T06:18:52.918Z"
+        },
+        {
+          "platform": "youtube",
+          "provider": "metricool",
+          "status": "scheduled",
+          "scheduledFor": "2026-11-30T12:00:00+01:00",
+          "scheduledAt": "2026-11-30T06:14:11Z",
+          "publishedAt": null,
+          "failedAt": null,
+          "providerPostId": "447233479",
+          "providerPostUuid": "1828903215021113860",
+          "plannerUrl": "https://app.metricool.com/planner/calendar?blogId=6468337&openWithPostUuid=1828903215021113860",
+          "publicUrl": null,
+          "lastError": null,
+          "attempts": 1,
+          "receipts": [
+            "blackclover_asta_guess-character_en.youtube.scheduled.7ad87c788308"
+          ],
+          "updatedAt": "2026-11-30T06:18:52.918Z"
+        }
+      ]
     },
     "guess-character:blackclover:noelle-silva@en": {
       "renderId": "guess-character:blackclover:noelle-silva@en",
