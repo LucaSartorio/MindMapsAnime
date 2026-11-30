@@ -1,0 +1,18 @@
+{
+  "$schema": "../../schemas/social-content.schema.json",
+  "template": "guessCharacter",
+  "anime": "blackclover",
+  "subject": "asta",
+  "locale": "en",
+  "hook": "Only real Black Clover fans get this before the last place.",
+  "hookType": "challenge",
+  "hookId": "gc-challenge-2",
+  "cta": "Follow for the next one.",
+  "ctaType": "follow-for-more",
+  "selection": {
+    "mode": "coldstart",
+    "score": 91.74,
+    "seed": "feed58:character-journey:hunterxhunter:gon-freecss:part-02@en:samples0"
+  },
+  "notes": "growth selector (coldstart): coldstart: novelty +24.5, jitter +5.2; +12 main character"
+}
