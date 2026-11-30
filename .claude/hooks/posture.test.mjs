@@ -1,9 +1,11 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { cpSync, mkdirSync, mkdtempSync, readFileSync, writeFileSync } from 'node:fs';
+import { cpSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
-import { join } from 'node:path';
-import { check, compute, write } from './posture.mjs';
+import { dirname, join, posix, win32 } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { globToRegExp } from './config-path-guard.mjs';
+import { HASHED, SNAPSHOT, check, compute, posixKeys, toPosix, write } from './posture.mjs';
 
 function fixture() {
   const root = mkdtempSync(join(tmpdir(), 'posture-'));
@@ -77,4 +79,107 @@ test('a description or model tweak is not a posture change', () => {
   write(root);
   edit(root, '.claude/agents/reader.md', (t) => t.replace('description: d', 'description: shorter').replace('---\nbody', 'model: haiku\n---\nbody'));
   assert.deepEqual(check(root), []);
+});
+
+// ---------------------------------------------------------------- cross-platform paths (Windows run 46492579572:
+// globSync returned `.claude\hooks\x.mjs`, the snapshot had `.claude/hooks/x.mjs` → 48 false differences)
+
+const put = (root, f, text) => { mkdirSync(dirname(join(root, f)), { recursive: true }); writeFileSync(join(root, f), text); };
+const fileKeys = (root) => Object.keys(compute(root).files);
+
+test('toPosix: Windows separators become POSIX; on POSIX a backslash is a file-name character, kept', () => {
+  assert.equal(toPosix('.claude\\hooks\\posture.mjs', win32.sep), '.claude/hooks/posture.mjs');
+  assert.equal(toPosix('.claude/hooks/posture.mjs', win32.sep), '.claude/hooks/posture.mjs'); // mixed input
+  assert.equal(toPosix('.claude/hooks/posture.mjs', posix.sep), '.claude/hooks/posture.mjs');
+  assert.equal(toPosix('.claude/hooks/a\\b.mjs', posix.sep), '.claude/hooks/a\\b.mjs');
+});
+
+test('posixKeys: the same keys in the same order from Windows and Linux glob output', () => {
+  // `\` sorts after digits and capitals, `/` before them: sorting raw Windows paths would reorder the snapshot
+  const linux = [['.claude/skills/x/scripts/b.mjs', '.claude/skills/x/scripts0.mjs', '.claude/skills/x/Z.mjs']];
+  const windows = linux.map((g) => g.map((f) => f.split('/').join('\\')).reverse());
+  const keys = (pairs) => pairs.map(([k]) => k);
+  assert.deepEqual(keys(posixKeys(windows, win32.sep)), keys(posixKeys(linux, posix.sep)));
+  assert.deepEqual(keys(posixKeys(linux, posix.sep)), ['.claude/skills/x/Z.mjs', '.claude/skills/x/scripts/b.mjs', '.claude/skills/x/scripts0.mjs']);
+  assert.ok(posixKeys(windows, win32.sep).every(([k]) => !k.includes('\\')));
+});
+
+test('posixKeys: two different paths on one key are refused, never silently overwritten', () => {
+  assert.throws(() => posixKeys([['a\\b.mjs'], ['a/b.mjs']], win32.sep), /both map to "a\/b\.mjs"/);
+  assert.throws(() => posixKeys([['a\\b.mjs', 'a/b.mjs']], win32.sep), /both map to/);
+  // the same file matched by two overlapping globs is one entry, not a collision
+  assert.deepEqual(posixKeys([['a\\b.mjs'], ['a\\b.mjs', 'a\\c.mjs']], win32.sep), [['a/b.mjs', 'a\\b.mjs'], ['a/c.mjs', 'a\\c.mjs']]);
+});
+
+test('snapshot file keys are canonical POSIX on this OS and match the HASHED globs', () => {
+  const root = fixture();
+  put(root, '.claude/skills/auto-config/scripts/tool.mjs', 'x');
+  put(root, '.github/workflows/site-ci.yml', 'on: pull_request\n');
+  const keys = fileKeys(root);
+  assert.deepEqual(keys, ['.claude/hooks/bash-policy.mjs', '.claude/hooks/config-path-guard.mjs',
+    '.claude/skills/auto-config/scripts/tool.mjs', '.github/workflows/site-ci.yml']);
+  const globs = HASHED.map(globToRegExp);
+  for (const k of keys) {
+    assert.ok(!k.includes('\\') && !k.startsWith('/') && !k.startsWith('./'), k);
+    assert.ok(globs.some((r) => r.test(k)), `${k} matches no HASHED glob`);
+  }
+  write(root);
+  assert.ok(Object.keys(JSON.parse(readFileSync(join(root, SNAPSHOT), 'utf8')).files).every((k) => !k.includes('\\')));
+});
+
+test('the committed snapshot has the same protected-file keys as the live tree on this OS', () => {
+  const repo = fileURLToPath(new URL('../..', import.meta.url));
+  const committed = Object.keys(JSON.parse(readFileSync(join(repo, SNAPSHOT), 'utf8')).files);
+  assert.deepEqual(fileKeys(repo), committed); // same names and order on Windows and Linux (hashes are check()'s job)
+});
+
+test('a modified protected file is detected under its POSIX key; a CRLF checkout is not a change', () => {
+  const root = fixture();
+  put(root, '.claude/skills/auto-config/scripts/tool.mjs', 'export const a = 1;\nexport const b = 2;\n');
+  write(root);
+  edit(root, '.claude/skills/auto-config/scripts/tool.mjs', (t) => t.replace(/\n/g, '\r\n'));
+  assert.deepEqual(check(root), []);
+  edit(root, '.claude/skills/auto-config/scripts/tool.mjs', (t) => t.replace('2', '3'));
+  assert.deepEqual(check(root).map((m) => m.split(':')[1].trim()), ['files..claude/skills/auto-config/scripts/tool.mjs']);
+});
+
+test('an added and a removed protected file are both detected', () => {
+  const root = fixture();
+  write(root);
+  put(root, '.claude/hooks/new-guard.mjs', 'x');
+  assert.ok(check(root).some((m) => m.includes('files..claude/hooks/new-guard.mjs: (absent) →')), check(root).join('\n'));
+  rmSync(join(root, '.claude/hooks/new-guard.mjs'));
+  rmSync(join(root, '.claude/hooks/bash-policy.mjs'));
+  const problems = check(root);
+  assert.ok(problems.some((m) => /files\.\.claude\/hooks\/bash-policy\.mjs: "[0-9a-f]{16}" → \(absent\)/.test(m)), problems.join('\n'));
+});
+
+test('snapshot generation is idempotent and independent of file creation order', () => {
+  const a = fixture();
+  const b = fixture();
+  for (const f of ['z.mjs', 'a0.mjs', 'A.mjs']) put(a, `.claude/skills/auto-config/scripts/${f}`, f);
+  for (const f of ['A.mjs', 'a0.mjs', 'z.mjs']) put(b, `.claude/skills/auto-config/scripts/${f}`, f);
+  assert.equal(write(a), true);
+  const first = readFileSync(join(a, SNAPSHOT), 'utf8');
+  assert.equal(write(a), false);
+  assert.equal(readFileSync(join(a, SNAPSHOT), 'utf8'), first);
+  write(b);
+  assert.equal(readFileSync(join(b, SNAPSHOT), 'utf8'), first);
+});
+
+test('two agent files with the same name are refused (one would hide the other)', () => {
+  const root = fixture();
+  write(root);
+  put(root, '.claude/agents/team/reader.md', '---\nname: reader\ndescription: d\ntools: Read, Bash, Write\n---\n');
+  assert.throws(() => compute(root), /two agent files define "reader"/);
+  assert.match(check(root)[0] ?? '', /two agent files define "reader"/);
+  assert.throws(() => write(root), /two agent files define "reader"/);
+});
+
+test('POSIX only: a backslash inside a file name is its own entry, not merged with a directory path', { skip: process.platform === 'win32' && 'backslash is a separator on Windows' }, () => {
+  const root = fixture();
+  put(root, '.claude/hooks/x\\y.mjs', 'one');
+  put(root, '.claude/hooks/x/y.mjs', 'two'); // not matched by `.claude/hooks/*.mjs`
+  assert.ok(fileKeys(root).includes('.claude/hooks/x\\y.mjs'));
+  assert.ok(!fileKeys(root).includes('.claude/hooks/x/y.mjs'));
 });
