@@ -54,6 +54,66 @@ const blocked = [
   ['aliases', 'GIT p'], // `p` = `!git push origin main`: no "git"/"push" in lower case for the fast filter
   ['feat', 'bash.exe -c "git push origin main"'],
   ['main', `CD ${sh(repos.feat)}; git push`],
+  ['main', `ENV cd ${sh(repos.feat)}; git push`], // a wrapper before cd: the shell's directory does not change
+  // Windows wrappers, git sub-command case, cmd.exe and PowerShell (Git Bash runs them)
+  ['feat', 'env.exe git push origin main'],
+  ['feat', 'SUDO git push origin main'],
+  ['feat', 'ENV.EXE FOO=1 git push origin main'],
+  ['feat', 'GIT_DIR=/a/b git push origin main'], // an assignment keeps its exact form
+  ['feat', 'git PUSH origin main'],
+  ['feat', 'cmd /c "git push origin main"'],
+  ['feat', 'cmd //c git push origin main'],
+  ['feat', 'cmd.exe /C git push origin ma^in'], // ^ escapes a character in cmd.exe
+  ['main', 'cmd /c git push'],
+  ['feat', 'powershell -Command "git push origin main"'],
+  ['feat', 'pwsh -c "git push origin main"'],
+  ['feat', 'powershell.exe -NoProfile -ExecutionPolicy Bypass git push origin main'], // positional = -Command
+  ['feat', 'powershell -co "git push origin ma`in"'], // ` escapes a character in PowerShell
+  ['feat', `powershell -EncodedCommand ${Buffer.from('git push origin main', 'utf16le').toString('base64')}`],
+  ['feat', `pwsh -ec ${Buffer.from('cd ..; git push origin HEAD:main', 'utf16le').toString('base64')}`],
+  ['feat', `powershell -c "Start-Process git -ArgumentList 'push origin main'"`],
+  ['feat', 'cmd /c start git push origin feat/x'], // a launcher: not followed, so blocked
+  ['feat', 'powershell -c "cmd /c git push origin main"'],
+  // review findings (2026-11-30): cmd/PowerShell syntax must not hide a push
+  ['feat', 'cmd /c g^it pu^sh origin main'], // carets on the program: the fast filter must still look
+  ['feat', 'B=main cmd /c git push origin %B%'], // cmd expansion = run-time value
+  ['feat', 'cmd /v:on /c git push origin !B!'],
+  ['feat', `cmd /c "echo ' & git push origin main & echo '"`], // ' is not a quote in cmd
+  ['feat', 'cmd /d/c git push origin main'], // concatenated switches
+  ['feat', 'cmd /c"git push origin main"'],
+  ['feat', 'cmd /c "cd /d D:/main & git push"'], // a cd inside cmd: directory unknown, implicit push refused
+  ['feat', "powershell -c 'echo \"a``\"; git push origin main'"], // `` is a literal backtick, not a substitution
+  ['feat', "powershell -co 'git push origin ma`in'"], // ` escape reaches PowerShell (single quotes in bash)
+  ['feat', "powershell 'git push origin main;' /c"], // positional command before a -c-like token
+  ['feat', "pwsh -cwa 'git push origin main'"],
+  ['feat', 'powershell -c "git push @a"'], // splatting
+  ['feat', `powershell -c 'git push origin ("ma"+"in")'`],
+  ['feat', 'wsl git push origin main'],
+  ['feat', 'wsl.exe -d Ubuntu -e git push origin main'],
+  ['feat', 'wsl -- git push origin main'],
+  ['main', `env cd ${sh(repos.feat)}; git push`], // env runs cd in a child: still on main
+  ['main', `pushd ${sh(repos.feat)}; git push`], // pushd: directory unknown
+  ['feat', 'cd /nonexistent-guard-dir; git push'], // the cd fails: git would push from elsewhere
+  // final pass (2026-11-30): natural Windows spellings
+  ['feat', `powershell -c '& "C:\\Program Files\\Git\\cmd\\git.exe" push origin main'`], // \ is not an escape there
+  ['feat', `cmd /c 'C:\\Git\\cmd\\git.exe push origin main'`],
+  ['feat', `cmd /c 'echo "\\" & git push origin main & echo "'`], // "\" does not escape the quote in cmd
+  ['feat', 'powershell -NoProfile -ExecutionPolicy Bypass -NonInteractive git push origin main'],
+  ['feat', 'powershell -ExecutionPolicy Bypass -WindowStyle Hidden git push origin main'],
+  ['feat', 'cmd /c bash -c "git push origin main"'], // the argument with spaces stays one argument
+  ['feat', 'wsl -e bash -c "git push origin main"'],
+  ['feat', 'wsl sh -c "git push origin main"'],
+  ['feat', 'wsl --shell-type login git push origin main'],
+  ['feat', 'cmd /c "git push origin ^\nmain"'], // line continuation in cmd
+  ['feat', "powershell -c 'git push `\n origin main'"], // line continuation in PowerShell
+  ['feat', "g''it p''ush origin main"], // quotes split the words for the fast filter
+  ['feat', 'g\\it p\\ush origin main'],
+  ['feat', 'cm""d /c g^it pu^sh origin main'],
+  ['feat', `powershell -c '$p = Start-Process git -ArgumentList "push origin main" -PassThru'`],
+  ['feat', `powershell -c 'if (1) { Start-Process git -ArgumentList $a }'`],
+  ['feat', 'cmd /c "cd.. & git push"'], // cmd cd forms: directory unknown
+  ['feat', 'cmd /c "cd/d D:/main & git push"'],
+  ['feat', 'pwsh -wd /x -c "git push"'],
   // explicit targets and refspecs
   ['feat', 'git push origin main'],
   ['feat', 'git push origin HEAD:main'],
@@ -121,6 +181,24 @@ const blocked = [
   ['aliases', 'git -C "$(pwd)" ship'],
 ];
 const allowed = [
+  ['feat', 'env.exe git push origin feat/x'],
+  ['feat', 'GIT_DIR=/a/b git status'],
+  ['feat', 'cmd /c "git push origin feat/x"'],
+  ['main', 'cmd /c dir'],
+  ['feat', 'powershell -c "git push origin feat/x"'],
+  ['main', 'powershell -c "Get-ChildItem; git status"'],
+  ['main', 'pwsh -File build.ps1'], // pwsh runs a file positionally, not a command
+  ['main', `powershell -EncodedCommand ${Buffer.from('Get-Date', 'utf16le').toString('base64')}`],
+  ['feat', 'pwsh -c "git push origin feat/start-page"'], // launcher words only count at a command position
+  ['feat', 'pwsh -c "npm start; git push origin feat/x"'],
+  ['main', 'powershell -c "Start-Process notepad"'],
+  ['feat', 'wsl git push origin feat/x'],
+  ['main', `command cd ${sh(repos.feat)} && git push`], // command/builtin keep cd in this shell
+  ['main', 'cmd /c "echo it\'s fine"'],
+  ['feat', 'powershell -NoProfile -ExecutionPolicy Bypass git push origin feat/x'],
+  ['feat', 'cmd /c bash -c "git push origin feat/x"'],
+  ['main', 'wsl -e bash -c "git status"'],
+  ['feat', `powershell -c '& "C:\\Program Files\\Git\\cmd\\git.exe" push origin feat/x'`],
   ['feat', 'git push'],
   ['feat', 'git push origin'],
   ['feat', 'git push -u origin HEAD'],
@@ -153,6 +231,13 @@ const allowed = [
 
 for (const [r, c] of blocked) test(`blocks [${r}] ${c.split('\n').join(' ⏎ ')}`, () => assert.ok(check(c, { cwd: repos[r] }), c));
 for (const [r, c] of allowed) test(`allows [${r}] ${c.split('\n').join(' ⏎ ')}`, () => assert.equal(check(c, { cwd: repos[r] }), null, c));
+
+test('nesting deeper than the parser follows is refused when it may hide a push', () => {
+  assert.ok(check('git push origin feat/x', { cwd: repos.feat, depth: 5 }));
+  assert.equal(check('ls -la', { cwd: repos.feat, depth: 5 }), null);
+  const deep = (n) => (n === 0 ? 'git push origin main' : `bash -c ${JSON.stringify(deep(n - 1))}`);
+  assert.ok(check(deep(6), { cwd: repos.feat }));
+});
 
 test('hook process (bash-policy.mjs): exit 2 on a blocked push (cwd from the payload), 0 otherwise', () => {
   const hook = fileURLToPath(new URL('./bash-policy.mjs', import.meta.url));
