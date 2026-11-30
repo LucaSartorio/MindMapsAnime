@@ -10,11 +10,10 @@
  * security boundary — the ruleset on `main` is (docs/SECURITY_SEC-02.md).
  */
 import { readFileSync } from 'node:fs';
-import { resolve } from 'node:path';
-import { fileURLToPath } from 'node:url';
 import { CONFINED_AGENTS } from './config-path-guard.mjs';
 import { check as pushReason } from './guard-bash.mjs';
 import { reason as readOnlyReason } from './readonly-bash.mjs';
+import { isEntry } from './entry.mjs';
 
 /** Sub-agents whose Bash must stay read-only: the repo's read-only agents (kept in sync with .claude/agents by
  * `npm run claude:validate`) + the built-in `Plan` agent, which replaces the former code-architect for design work. */
@@ -37,7 +36,7 @@ export function decide(input) {
   return p ? [`${p}. See .claude/rules/security.md and CLAUDE.md "Git & delivery"`, 'guard-bash'] : null;
 }
 
-if (process.argv[1] && fileURLToPath(import.meta.url) === resolve(process.argv[1])) {
+if (isEntry(import.meta)) {
   let input;
   try {
     input = JSON.parse(readFileSync(0, 'utf8') || '{}');

@@ -48,6 +48,11 @@ const blocked = [
   ['remotePush', 'git push origin'],
   ['feat', `git -C ${sh(repos.main)} push`],
   ['feat', `cd ${sh(repos.main)} && git push`],
+  // Windows spellings of git and of a shell (Git Bash runs them); `CD` is not `cd` on Linux, so the push is from here
+  ['feat', 'git.exe push origin main'],
+  ['feat', 'GIT push origin main'],
+  ['feat', 'bash.exe -c "git push origin main"'],
+  ['main', `CD ${sh(repos.feat)}; git push`],
   // explicit targets and refspecs
   ['feat', 'git push origin main'],
   ['feat', 'git push origin HEAD:main'],

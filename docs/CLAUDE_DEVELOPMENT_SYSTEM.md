@@ -346,7 +346,9 @@ esistenti sono estesi, non duplicati):
 
 Gli script stanno in `.claude/skills/auto-config/scripts/` (coperti dalla riga `/.claude/` di CODEOWNERS); i test
 (`node --test`, nessun framework) girano in `claude:validate`: scenari A-M in `scenarios.test.mjs`,
-`docs-rag.test.mjs`, `.claude/hooks/{config-path-guard,posture}.test.mjs`.
+`docs-rag.test.mjs`, `.claude/hooks/{config-path-guard,posture,entry}.test.mjs`. Gli script si riconoscono come entry point con
+`isEntry(import.meta)` (`.claude/hooks/entry.mjs`), anche se lanciati da un percorso alias (symlink, nome 8.3, junction):
+il vecchio confronto di percorsi faceva uscire gli hook con 0 senza controllare nulla.
 
 **Uso**
 

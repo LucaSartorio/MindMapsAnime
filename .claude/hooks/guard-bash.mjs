@@ -216,14 +216,16 @@ export function check(command, { cwd = process.cwd(), git = runGit, depth = 0 } 
   for (const t of commands) {
     let i = programIndex(t);
     const prog = basename(t[i] ?? '');
-    if (prog === 'cd') { dir = moveTo(dir, t[i + 1]); continue; }
-    if (SHELLS.has(prog)) {
+    if (prog === 'cd') { dir = moveTo(dir, t[i + 1]); continue; } // exact: on Linux `CD x; git push` pushes from here
+    // Windows runs `git.exe`, `GIT`, `bash.exe`: match those too (a false match can only add a block, never remove one)
+    const name = prog.toLowerCase().replace(/\.exe$/, '');
+    if (SHELLS.has(name)) {
       const c = t.indexOf('-c', i);
       if (c > 0 && t[c + 1]) { const r = check(t[c + 1], { cwd: dir, git, depth: depth + 1 }); if (r) return r; }
       continue;
     }
-    if (prog === 'eval') { const r = check(t.slice(i + 1).join(' '), { cwd: dir, git, depth: depth + 1 }); if (r) return r; continue; }
-    if (prog !== 'git') continue;
+    if (name === 'eval') { const r = check(t.slice(i + 1).join(' '), { cwd: dir, git, depth: depth + 1 }); if (r) return r; continue; }
+    if (name !== 'git') continue;
     let gdir = dir;
     i++;
     while (i < t.length && t[i].startsWith('-')) {

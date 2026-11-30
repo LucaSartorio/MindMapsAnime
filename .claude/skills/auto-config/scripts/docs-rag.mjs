@@ -21,8 +21,8 @@
  */
 import { createHash } from 'node:crypto';
 import { existsSync, mkdirSync, readFileSync, renameSync, writeFileSync } from 'node:fs';
-import { dirname, join, resolve } from 'node:path';
-import { fileURLToPath } from 'node:url';
+import { dirname, join } from 'node:path';
+import { isEntry } from '../../../hooks/entry.mjs';
 
 const REL = {
   manifest: '.claude/skills/auto-config/references/sources.json',
@@ -460,6 +460,6 @@ export async function main(argv, { root = process.cwd(), out = (s) => process.st
   return cmd === 'help' ? 0 : 2;
 }
 
-if (process.argv[1] && fileURLToPath(import.meta.url) === resolve(process.argv[1])) {
+if (isEntry(import.meta)) {
   main(process.argv.slice(2)).then((code) => process.exit(code), (e) => { process.stderr.write(`[claude-docs] ${e.message}\n`); process.exit(1); });
 }

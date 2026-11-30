@@ -13,7 +13,7 @@ import { write as writePosture } from '../../../hooks/posture.mjs';
 
 const REPO = fileURLToPath(new URL('../../../../', import.meta.url));
 const VALIDATOR = join(REPO, 'scripts/validate-claude-config.mjs');
-const HOOKS = ['bash-policy.mjs', 'guard-bash.mjs', 'readonly-bash.mjs', 'config-path-guard.mjs', 'posture.mjs'];
+const HOOKS = ['entry.mjs', 'bash-policy.mjs', 'guard-bash.mjs', 'readonly-bash.mjs', 'config-path-guard.mjs', 'posture.mjs'];
 
 const agent = (name, tools, extra = '') => `---\nname: ${name}\ndescription: ${name} handles a narrowly scoped job in the fixture project, nothing else at all.\nmodel: sonnet\neffort: medium\ntools: ${tools}\n${extra}---\n\nBody.\n\n## Output contract\nSTATUS: done\n`;
 const skill = (name, desc, body = 'Do the thing for $ARGUMENTS.\n') => `---\nname: ${name}\ndescription: ${desc}\nargument-hint: [x]\n---\n\n${body}`;

@@ -21,8 +21,8 @@
  */
 import { createHash } from 'node:crypto';
 import { existsSync, globSync, readFileSync, readdirSync, statSync, writeFileSync } from 'node:fs';
-import { basename, join, resolve, sep } from 'node:path';
-import { fileURLToPath } from 'node:url';
+import { basename, join, sep } from 'node:path';
+import { isEntry } from './entry.mjs';
 
 export const SNAPSHOT = '.claude/security-posture.json';
 /** Files whose exact content is part of the posture. Globs are POSIX, relative to the project root. */
@@ -167,7 +167,7 @@ export function write(root) {
   return changed;
 }
 
-if (process.argv[1] && fileURLToPath(import.meta.url) === resolve(process.argv[1])) {
+if (isEntry(import.meta)) {
   const root = process.cwd();
   if (process.argv.includes('--write')) {
     console.log(`[posture] ${write(root) ? 'snapshot updated' : 'snapshot unchanged'}: ${SNAPSHOT}`);

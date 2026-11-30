@@ -49,6 +49,15 @@ test('blocks paths outside the project and invalid input', () => {
   assert.equal(pathReason('.claude/agents/relative.md', root), null); // relative paths resolve against the root
 });
 
+test('an aliased project root (symlink, junction, 8.3 name) does not change the decisions', () => {
+  let link;
+  try { link = join(elsewhere, 'root-link'); symlinkSync(root, link, process.platform === 'win32' ? 'junction' : 'dir'); } catch { return; }
+  const viaLink = (p) => pathReason(join(link, p), link);
+  for (const p of allowed) assert.equal(viaLink(p), null, p); // was "outside the project" (fail closed)
+  for (const p of ['.claude/settings.json', '.claude/hooks/x.md', '.claude/skills/auto-config/SKILL.md', '.claude/skills/hooks-link/new.md', 'docs/claude-config/SKILL.md'])
+    assert.ok(viaLink(p), p);
+});
+
 test('glob semantics: * is one segment, ** any depth', () => {
   assert.ok(globToRegExp('.claude/agents/**/*.md').test('.claude/agents/a.md'));
   assert.ok(globToRegExp('.claude/agents/**/*.md').test('.claude/agents/x/y/a.md'));
