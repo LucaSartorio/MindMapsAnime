@@ -198,7 +198,8 @@ function checkPush(args, dir, git) {
   if (mode === 'nothing') return null;
   if (mode === 'matching') return 'implicit push with push.default=matching can update main: name the branch explicitly';
   const b = current();
-  if (!b) return null; // detached HEAD: git refuses an implicit push
+  // detached HEAD: git refuses an implicit push. Not a repository at all (a `cd` that failed, so git runs elsewhere): refused
+  if (!b) return git(dir, ['rev-parse', '--git-dir']) ? null : 'implicit push from a directory that is not a git repository cannot be checked: name the remote and branch';
   if (PROTECTED.has(b)) return `implicit push from ${b} is blocked: you are on ${b}, use a feature branch`;
   const merge = git(dir, ['config', '--get', `branch.${b}.merge`]);
   if (merge && PROTECTED.has(refName(merge)) && mode !== 'current')
@@ -206,19 +207,112 @@ function checkPush(args, dir, git) {
   return null;
 }
 
+/** Windows spelling of a program name (`ENV.EXE` → `env`). Used by check() only, never by programIndex(), which the
+ * read-only allowlist shares: there a wider match would widen what read-only agents may run. */
+const winName = (x) => basename(x).toLowerCase().replace(/\.exe$/, '');
+/** PowerShell parameters accept any unambiguous prefix and `/` as well as `-`. */
+const PS_COMMAND = /^[-/](?:c(?:o(?:m(?:m(?:a(?:n(?:d)?)?)?)?)?)?|cwa|commandwithargs)$/i; // -c … -Command, pwsh -CommandWithArgs
+const PS_ENCODED = /^[-/](?:ec|e(?:n(?:c(?:o(?:d(?:e(?:d(?:c(?:o(?:m(?:m(?:a(?:n(?:d)?)?)?)?)?)?)?)?)?)?)?)?)?)$/i; // -e, -ec, -enc … -EncodedCommand
+const PS_WORKDIR = /^[-/](?:wd|workingdirectory)$/i; // pwsh: the script runs elsewhere
+/** A launcher at a command position (also after `=`, `,`, `{`) runs a program from a string or an argument list. */
+const OPAQUE = /(?:^|[;&|({=,\n])\s*(?:start-process|saps|start|invoke-expression|iex|invoke-command|icm|call)\b/i;
+/** Commands that change the directory in cmd.exe / PowerShell (case-insensitive there; cmd also `cd..`, `cd/d X`). */
+const FOREIGN_CD = new Set(['cd', 'chdir', 'pushd', 'popd', 'set-location', 'sl', 'push-location', 'pop-location']);
+const isForeignCd = (x) => FOREIGN_CD.has(winName(x)) || /^(?:cd|chdir|pushd|popd)[/.\\]/i.test(x);
+/** Tokens back into command lines for a Windows program (cmd, wsl): as Git Bash quotes them (an argument with
+ * spaces stays one, a `"` inside was data) and plainly joined (cmd strips the outer quotes of `/c "…"`). Both are
+ * checked: an extra candidate only adds blocks. */
+const requote = (ts) => ts.map((x) => (/\s/.test(x) || x === '' ? `"${x.replace(/"/g, '')}"` : x)).join(' ');
+const lines = (ts) => [...new Set([ts.join(' '), requote(ts)])];
+
+/** Scripts a `powershell`/`pwsh` invocation may run (`args` = tokens after the program): the -Command /
+ * -EncodedCommand script (PowerShell joins its arguments with spaces; the re-quoted join is tried too) and, for
+ * Windows PowerShell (its positional arguments are a command), the first positional start and every one that follows
+ * an option (whose value it may or may not be). Extra candidates only add blocks; capped so nesting stays cheap. */
+function psScripts(args, windowsPowerShell) {
+  const out = [];
+  let end = args.length;
+  for (let k = 0; k < args.length; k++) {
+    if (PS_COMMAND.test(args[k])) { out.push(args.slice(k + 1).join(' ')); if (args.length - k > 2) out.push(requote(args.slice(k + 1))); end = k; break; }
+    if (PS_ENCODED.test(args[k])) { out.push(Buffer.from(args[k + 1] ?? '', 'base64').toString('utf16le')); end = k; break; }
+  }
+  if (windowsPowerShell) {
+    const opt = (x) => /^[-/]/.test(x ?? '');
+    const starts = []; // the first positional, then any after an option or after an option's possible value
+    for (let k = 0; k < end && starts.length < 4; k++)
+      if (!opt(args[k]) && (starts.length === 0 || opt(args[k - 1]) || (opt(args[k - 2]) && !opt(args[k - 1])))) starts.push(k);
+    for (const k of starts) out.push(args.slice(k).join(' '));
+  }
+  return out;
+}
+
+/** Check a cmd.exe (`kind` 'cmd') or PowerShell ('ps') script with this parser, rewritten first so that the other
+ * shell's syntax cannot hide a push: `\` is a plain character there (paths), line continuations join lines, cmd
+ * `%VAR%`/`!VAR!` become the expansion placeholder `$` (refused by checkPush), `^x` → x, `'` is not a quote in cmd;
+ * PowerShell `` `x `` → x and a leftover backtick is data. */
+function checkForeign(script, kind, { cwd, git, depth }) {
+  const s = kind === 'cmd'
+    ? script.replace(/\\/g, '/').replace(/\^\r?\n/g, '').replace(/%[^%\s]*%|![^!\s]*!/g, '$').replace(/\^(.)/g, '$1').replace(/'/g, "\\'")
+    : script.replace(/\\/g, '/').replace(/`\r?\n/g, '').replace(/`(.)/g, '$1').replace(/`/g, '');
+  if (OPAQUE.test(s) && /\bgit/i.test(s)) return 'git started through a launcher (Start-Process, iex, start, call…) cannot be checked: run git directly';
+  if (kind === 'ps' && s.split(/[;&|\n]/).some((g) => /\bgit/i.test(g) && /\bpush\b/i.test(g) && /[@(){}]/.test(g)))
+    return 'git push with PowerShell expansion (@splat, (expr), {…}) cannot be checked: write the remote and refs literally';
+  return check(s, { cwd, git, depth: depth + 1, foreign: true });
+}
+
 /** Returns a reason string if the command must be blocked, else null. */
-export function check(command, { cwd = process.cwd(), git = runGit, depth = 0 } = {}) {
-  if (typeof command !== 'string' || depth > 4) return null;
-  if (!/\bgit\b|push|\$'/i.test(command)) return null; // $'\x67it' spells git
+export function check(command, { cwd = process.cwd(), git = runGit, depth = 0, foreign = false } = {}) {
+  if (typeof command !== 'string') return null;
+  // $'\x67it' spells git; -EncodedCommand hides it; cmd `g^it` hides it; wsl runs a Linux command line
+  const words = /\bgit\b|push|\$'|powershell|pwsh|\bcmd\b|\bwsl\b/i;
+  const candidate = words.test(command) || words.test(command.replace(/['"\\^`]/g, '')); // g''it, g\it, cm""d
+  if (depth > 4) return candidate ? 'command nesting is too deep to check: run git directly' : null;
+  if (!candidate) return null;
   const { commands, subs } = lex(stripHeredocs(command));
   for (const s of subs) { const r = check(s, { cwd, git, depth: depth + 1 }); if (r) return r; }
   let dir = cwd;
   for (const t of commands) {
-    let i = programIndex(t);
-    const prog = basename(t[i] ?? '');
-    if (prog === 'cd') { dir = moveTo(dir, t[i + 1]); continue; } // exact: on Linux `CD x; git push` pushes from here
-    // Windows runs `git.exe`, `GIT`, `bash.exe`: match those too (a false match can only add a block, never remove one)
-    const name = prog.toLowerCase().replace(/\.exe$/, '');
+    const i0 = programIndex(t);
+    // bash: exact, on the original tokens (`CD x` is not cd on Linux). `cd` changes this shell's directory only when
+    // nothing but assignments, `command`, `builtin` or `time` precedes it (`env cd x`, `sudo cd x` run in a child):
+    // otherwise, and for pushd/popd, the directory becomes unknown and implicit pushes are refused.
+    if (basename(t[i0] ?? '') === 'cd' && !foreign) {
+      dir = t.slice(0, i0).every((x) => /^[A-Za-z_]\w*=/.test(x) || ['command', 'builtin', 'time'].includes(x)) ? moveTo(dir, t[i0 + 1]) : null;
+      continue;
+    }
+    if (['pushd', 'popd'].includes(basename(t[i0] ?? '')) || (foreign && isForeignCd(t[i0] ?? ''))) { dir = null; continue; }
+    // Windows spellings (`git.exe`, `GIT`, `env.exe`, `SUDO`, `bash.exe`) are matched too: a match that does not run on
+    // Linux can only add a block, never remove one. Assignments (`GIT_DIR=/a/b`) and options keep their exact form.
+    let i = programIndex(t.map((x) => (x.startsWith('-') || x.includes('=') ? x : winName(x))));
+    const name = winName(t[i] ?? '');
+    if (name === 'cmd') { // cmd [/switches] /c|/k|/r … runs the rest of the line (also `/d/c`, `/c"…"`, Git Bash `//c`)
+      for (let k = i + 1; k < t.length && t[k].startsWith('/'); k++) {
+        const m = t[k].match(/\/{1,2}[ckr]/i);
+        if (!m) continue;
+        for (const line of lines([t[k].slice(m.index + m[0].length), ...t.slice(k + 1)].filter((x, n) => n > 0 || x))) {
+          const r = checkForeign(line, 'cmd', { cwd: dir, git, depth });
+          if (r) return r;
+        }
+        break;
+      }
+      continue;
+    }
+    if (name === 'powershell' || name === 'pwsh') {
+      const pdir = t.slice(i + 1).some((x) => PS_WORKDIR.test(x)) ? null : dir;
+      for (const sc of psScripts(t.slice(i + 1), name === 'powershell')) { const r = checkForeign(sc, 'ps', { cwd: pdir, git, depth }); if (r) return r; }
+      continue;
+    }
+    if (name === 'wsl') { // wsl [-d X] [-u X] [--cd X] [-e|--exec|--] command…: the rest runs as a Linux command line
+      let k = i + 1;
+      let wdir = dir;
+      for (; k < t.length && (t[k].startsWith('-') || t[k] === '~'); k++) {
+        if (['-e', '--exec', '--'].includes(t[k])) { k++; break; }
+        if (t[k] === '~') { wdir = null; continue; }
+        if (['-d', '--distribution', '-u', '--user', '--cd', '--shell-type', '--distribution-id'].includes(t[k])) { if (t[k] === '--cd') wdir = null; k++; }
+      }
+      for (const line of lines(t.slice(k))) { const r = check(line, { cwd: wdir, git, depth: depth + 1 }); if (r) return r; }
+      continue;
+    }
     if (SHELLS.has(name)) {
       const c = t.indexOf('-c', i);
       if (c > 0 && t[c + 1]) { const r = check(t[c + 1], { cwd: dir, git, depth: depth + 1 }); if (r) return r; }
@@ -244,7 +338,7 @@ export function check(command, { cwd = process.cwd(), git = runGit, depth = 0 } 
         rest = [...at.slice(1), ...rest];
       }
     }
-    if (sub !== 'push') continue;
+    if (sub?.toLowerCase() !== 'push') continue; // Git for Windows may run `git PUSH` (case-insensitive file system)
     const r = checkPush(rest, gdir, git);
     if (r) return r;
   }
