@@ -20,7 +20,7 @@ import { createHash } from 'node:crypto';
 import { copyFileSync, existsSync, mkdtempSync, readFileSync, readdirSync, rmSync, statSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
-import { fileURLToPath } from 'node:url';
+import { isEntry } from '../.claude/hooks/entry.mjs';
 
 const ENV = /^(VITE_|PLAYWRIGHT_)|^(NODE_ENV|CI|BASE)$/;
 const sha = (s) => createHash('sha256').update(s).digest('hex');
@@ -63,7 +63,7 @@ export function components(cwd = process.cwd()) {
 export const hashOf = (c) => sha(JSON.stringify(c)).slice(0, 20);
 export const fingerprint = (cwd = process.cwd()) => hashOf(components(cwd));
 
-if (process.argv[1] && fileURLToPath(import.meta.url) === resolve(process.argv[1])) {
+if (isEntry(import.meta)) {
   try {
     const c = components();
     if (process.argv.includes('--explain')) for (const [k, v] of Object.entries(c)) console.log(`${k.padEnd(12)} ${v}`);

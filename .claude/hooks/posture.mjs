@@ -21,8 +21,8 @@
  */
 import { createHash } from 'node:crypto';
 import { existsSync, globSync, readFileSync, readdirSync, statSync, writeFileSync } from 'node:fs';
-import { basename, join, resolve } from 'node:path';
-import { fileURLToPath } from 'node:url';
+import { basename, join, sep } from 'node:path';
+import { isEntry } from './entry.mjs';
 
 export const SNAPSHOT = '.claude/security-posture.json';
 /** Files whose exact content is part of the posture. Globs are POSIX, relative to the project root. */
@@ -31,6 +31,25 @@ export const HASHED = ['.claude/hooks/*.mjs', 'scripts/validate-claude-config.mj
   '.claude/skills/auto-config/SKILL.md', '.claude/skills/auto-config/references/policy.md',
   '.claude/skills/auto-config/references/sources.json', '.claude/skills/auto-config/scripts/*.mjs',
   '.github/CODEOWNERS', '.github/workflows/site-ci.yml', '.github/workflows/claude-config-maintenance.yml', '.mcp.json'];
+
+/** Repo-relative path with POSIX separators, so the snapshot is identical on every OS (globSync returns `\` on
+ * Windows). Only the OS separator is converted: on Linux a `\` is a legal file-name character, not a separator. */
+export const toPosix = (rel, separator = sep) => (separator === '/' ? rel : rel.split(separator).join('/'));
+
+/** `[posixKey, rawPath]` pairs: each group sorted by its POSIX key (platform-independent order), groups in the given
+ * order, the same path matched twice kept once. Two different paths on one key would silently overwrite an entry of
+ * the snapshot (hiding a file): refused. */
+export function posixKeys(groups, separator = sep) {
+  const owner = new Map();
+  const out = [];
+  for (const paths of groups)
+    for (const [key, raw] of paths.map((r) => [toPosix(r, separator), r]).sort(([a], [b]) => (a < b ? -1 : a > b ? 1 : 0))) {
+      const prev = owner.get(key);
+      if (prev === undefined) { owner.set(key, raw); out.push([key, raw]); }
+      else if (prev !== raw) throw new Error(`${SNAPSHOT}: "${prev}" and "${raw}" both map to "${key}"`);
+    }
+  return out;
+}
 
 const sha = (t) => createHash('sha256').update(t.replace(/\r\n?/g, '\n')).digest('hex').slice(0, 16);
 const sortList = (v) => (v === undefined ? undefined : [...(Array.isArray(v) ? v : String(v).split(/[,\s]+/))].map((s) => s.trim()).filter(Boolean).sort());
@@ -83,9 +102,12 @@ export function compute(root) {
   const agents = {};
   const agentDir = p('.claude/agents');
   if (existsSync(agentDir))
-    for (const f of globSync('**/*.md', { cwd: agentDir }).sort()) {
+    for (const [key, f] of posixKeys([globSync('**/*.md', { cwd: agentDir })])) {
       const a = fm(readFileSync(join(agentDir, f), 'utf8'));
-      agents[a.name ?? basename(f, '.md')] = { privileged: sha(privBlock(readFileSync(join(agentDir, f), 'utf8'))), tools: sortList(a.tools) ?? '(all)', disallowedTools: sortList(a.disallowedTools), permissionMode: a.permissionMode, mcpServers: a.mcpServers, hooks: a.hooks, isolation: a.isolation };
+      const name = a.name ?? basename(f, '.md');
+      // one entry per name: a second file with the same name would otherwise replace the first one unseen
+      if (Object.hasOwn(agents, name)) throw new Error(`${SNAPSHOT}: two agent files define "${name}" (.claude/agents/${key})`);
+      agents[name] = { privileged: sha(privBlock(readFileSync(join(agentDir, f), 'utf8'))), tools: sortList(a.tools) ?? '(all)', disallowedTools: sortList(a.disallowedTools), permissionMode: a.permissionMode, mcpServers: a.mcpServers, hooks: a.hooks, isolation: a.isolation };
     }
   const skills = {};
   const skillDir = p('.claude/skills');
@@ -97,7 +119,7 @@ export function compute(root) {
       skills[d] = { privileged: sha(privBlock(readFileSync(f, 'utf8'))), allowedTools: sortList(s['allowed-tools']), context: s.context, agent: s.agent, hooks: s.hooks, disableModelInvocation: s['disable-model-invocation'] };
     }
   const files = {};
-  for (const g of HASHED) for (const f of globSync(g, { cwd: root }).sort()) files[f] = sha(readFileSync(p(f), 'utf8'));
+  for (const [key, f] of posixKeys(HASHED.map((g) => globSync(g, { cwd: root })))) files[key] = sha(readFileSync(p(f), 'utf8'));
   return JSON.parse(JSON.stringify({
     settings: { allow: sortList(perms.allow ?? []), ask: sortList(perms.ask ?? []), deny: sortList(perms.deny ?? []), defaultMode: perms.defaultMode,
       additionalDirectories: perms.additionalDirectories, hooks, env: settings.env, sandbox: settings.sandbox,
@@ -132,7 +154,9 @@ export function check(root) {
   let snap;
   try { snap = JSON.parse(readFileSync(file, 'utf8')); } catch (e) { return [`${SNAPSHOT}: invalid JSON (${e.message})`]; }
   delete snap.$comment;
-  return diff(snap, compute(root)).map((d) => `security posture changed: ${d.key}: ${d.before} → ${d.after}`);
+  let live;
+  try { live = compute(root); } catch (e) { return [e.message]; }
+  return diff(snap, live).map((d) => `security posture changed: ${d.key}: ${d.before} → ${d.after}`);
 }
 
 export function write(root) {
@@ -143,7 +167,7 @@ export function write(root) {
   return changed;
 }
 
-if (process.argv[1] && fileURLToPath(import.meta.url) === resolve(process.argv[1])) {
+if (isEntry(import.meta)) {
   const root = process.cwd();
   if (process.argv.includes('--write')) {
     console.log(`[posture] ${write(root) ? 'snapshot updated' : 'snapshot unchanged'}: ${SNAPSHOT}`);

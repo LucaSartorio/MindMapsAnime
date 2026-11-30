@@ -4,7 +4,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { execFileSync, spawnSync } from 'node:child_process';
-import { copyFileSync, mkdirSync, mkdtempSync, readFileSync, writeFileSync } from 'node:fs';
+import { copyFileSync, mkdirSync, mkdtempSync, readFileSync, realpathSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -13,14 +13,15 @@ import { write as writePosture } from '../../../hooks/posture.mjs';
 
 const REPO = fileURLToPath(new URL('../../../../', import.meta.url));
 const VALIDATOR = join(REPO, 'scripts/validate-claude-config.mjs');
-const HOOKS = ['bash-policy.mjs', 'guard-bash.mjs', 'readonly-bash.mjs', 'config-path-guard.mjs', 'posture.mjs'];
+const HOOKS = ['entry.mjs', 'bash-policy.mjs', 'guard-bash.mjs', 'readonly-bash.mjs', 'config-path-guard.mjs', 'posture.mjs'];
 
 const agent = (name, tools, extra = '') => `---\nname: ${name}\ndescription: ${name} handles a narrowly scoped job in the fixture project, nothing else at all.\nmodel: sonnet\neffort: medium\ntools: ${tools}\n${extra}---\n\nBody.\n\n## Output contract\nSTATUS: done\n`;
 const skill = (name, desc, body = 'Do the thing for $ARGUMENTS.\n') => `---\nname: ${name}\ndescription: ${desc}\nargument-hint: [x]\n---\n\n${body}`;
 
 /** Minimal valid project: the real hooks, one read-only and one confined agent, one skill, wired settings. */
 function fixture() {
-  const root = mkdtempSync(join(tmpdir(), 'auto-config-'));
+  // real path, like a real project dir: os.tmpdir() can be an alias (8.3 `RUNNER~1` on windows-latest)
+  const root = realpathSync.native(mkdtempSync(join(tmpdir(), 'auto-config-')));
   const w = (f, t) => { mkdirSync(dirname(join(root, f)), { recursive: true }); writeFileSync(join(root, f), t); };
   for (const h of HOOKS) { mkdirSync(join(root, '.claude/hooks'), { recursive: true }); copyFileSync(join(REPO, '.claude/hooks', h), join(root, '.claude/hooks', h)); }
   w('package.json', JSON.stringify({ scripts: { 'claude:validate': 'x' } }));

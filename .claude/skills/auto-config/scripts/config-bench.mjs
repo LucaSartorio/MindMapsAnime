@@ -13,8 +13,8 @@
  */
 import { execFileSync } from 'node:child_process';
 import { globSync, lstatSync, readFileSync } from 'node:fs';
-import { join, resolve } from 'node:path';
-import { fileURLToPath } from 'node:url';
+import { join } from 'node:path';
+import { isEntry } from '../../../hooks/entry.mjs';
 
 const PATTERNS = [/^CLAUDE\.md$/, /^AGENTS\.md$/, /^\.claude\/agents\/.+\.md$/, /^\.claude\/skills\/[^/]+\/SKILL\.md$/, /^\.claude\/rules\/[^/]+\.md$/, /^\.claude\/settings\.json$/, /^\.claude\/hooks\/bash-policy\.mjs$/, /^\.claude\/hooks\/config-path-guard\.mjs$/];
 
@@ -147,6 +147,6 @@ export function main(argv, { root = process.cwd(), out = (s) => process.stdout.w
   return argv.includes('--strict') && f.length ? 1 : 0;
 }
 
-if (process.argv[1] && fileURLToPath(import.meta.url) === resolve(process.argv[1])) {
+if (isEntry(import.meta)) {
   try { process.exit(main(process.argv.slice(2))); } catch (e) { process.stderr.write(`[claude-bench] ${e.message}\n`); process.exit(2); }
 }

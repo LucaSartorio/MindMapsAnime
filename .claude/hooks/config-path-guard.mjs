@@ -18,7 +18,7 @@
  */
 import { existsSync, lstatSync, readFileSync, realpathSync } from 'node:fs';
 import { basename, dirname, isAbsolute, join, relative, resolve, sep } from 'node:path';
-import { fileURLToPath } from 'node:url';
+import { isEntry, namedAsEntry } from './entry.mjs';
 
 /** Sub-agents whose Edit/Write is confined here (and whose Bash is read-only, see bash-policy.mjs). */
 export const CONFINED_AGENTS = new Set(['configuration-manager']);
@@ -83,7 +83,10 @@ export function pathReason(filePath, root) {
   const inside = relative(resolve(root), abs);
   if (inside.split(sep).some((g) => /[.\s]$|[:~]/.test(g) && g !== '.' && g !== '..')) return `${filePath}: path segment ending in "." or space, or containing ":"/"~", is refused`;
   if (!inside.startsWith('..') && !isAbsolute(inside)) { const link = symlinkOnPath(resolve(root), abs); if (link) return `${link} is a symlink: writes through links are refused`; }
-  const candidates = new Set([relative(resolve(root), abs), relative(realRoot, abs), relative(realRoot, realish(abs))]);
+  // the path as given, and its real path from the real root (symlinks, 8.3 short names, junctions resolved). A third
+  // view, `relative(realRoot, abs)`, was dropped: equal to the first when the root is real, `..\…` (a false "outside
+  // the project") when the root is an alias such as `C:\Users\RUNNER~1\…`.
+  const candidates = new Set([relative(resolve(root), abs), relative(realRoot, realish(abs))]);
   for (const rel of candidates) {
     const posix = rel.split(sep).join('/');
     if (!posix || posix.startsWith('..') || isAbsolute(rel)) return `${filePath} is outside the project`;
@@ -192,7 +195,7 @@ export function decide(input, env = process.env) {
   }
 }
 
-if (process.argv[1] && fileURLToPath(import.meta.url) === resolve(process.argv[1])) {
+if (isEntry(import.meta)) {
   let input;
   try {
     input = JSON.parse(readFileSync(0, 'utf8') || '{}');
@@ -206,4 +209,8 @@ if (process.argv[1] && fileURLToPath(import.meta.url) === resolve(process.argv[1
     process.exit(2);
   }
   process.exit(0);
+} else if (namedAsEntry(import.meta)) {
+  // launched as this hook but not recognised as the entry point: never exit 0 with nothing checked
+  process.stderr.write('[config-path-guard] entry-point detection failed: blocked\n');
+  process.exit(2);
 }

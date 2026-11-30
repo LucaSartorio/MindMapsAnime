@@ -30,6 +30,9 @@ const repos = {
 };
 process.on('exit', () => { for (const d of Object.values(repos)) rmSync(d, { recursive: true, force: true }); });
 
+// paths typed into a shell command use `/` (in bash a `\` is an escape, so `C:\Users\…` would not be a path)
+const sh = (p) => p.split('\\').join('/');
+
 const blocked = [
   // implicit targets resolved from the repo state
   ['main', 'git push'],
@@ -43,8 +46,14 @@ const blocked = [
   ['featTracksMain', 'git push origin'],
   ['matching', 'git push'],
   ['remotePush', 'git push origin'],
-  ['feat', `git -C ${repos.main} push`],
-  ['feat', `cd ${repos.main} && git push`],
+  ['feat', `git -C ${sh(repos.main)} push`],
+  ['feat', `cd ${sh(repos.main)} && git push`],
+  // Windows spellings of git and of a shell (Git Bash runs them); `CD` is not `cd` on Linux, so the push is from here
+  ['feat', 'git.exe push origin main'],
+  ['feat', 'GIT push origin main'],
+  ['aliases', 'GIT p'], // `p` = `!git push origin main`: no "git"/"push" in lower case for the fast filter
+  ['feat', 'bash.exe -c "git push origin main"'],
+  ['main', `CD ${sh(repos.feat)}; git push`],
   // explicit targets and refspecs
   ['feat', 'git push origin main'],
   ['feat', 'git push origin HEAD:main'],

@@ -1,17 +1,18 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { spawnSync } from 'node:child_process';
-import { mkdirSync, mkdtempSync, symlinkSync, writeFileSync } from 'node:fs';
+import { mkdirSync, mkdtempSync, realpathSync, symlinkSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { decide, globToRegExp, pathReason } from './config-path-guard.mjs';
 
-const root = mkdtempSync(join(tmpdir(), 'path-guard-'));
+// real paths, like a real CLAUDE_PROJECT_DIR: os.tmpdir() can be an alias (8.3 `C:\Users\RUNNER~1\…` on windows-latest)
+const root = realpathSync.native(mkdtempSync(join(tmpdir(), 'path-guard-')));
 for (const d of ['.claude/agents', '.claude/skills/auto-config', '.claude/skills/seo-x', '.claude/hooks', 'docs', 'outside-target']) mkdirSync(join(root, d), { recursive: true });
 writeFileSync(join(root, 'CLAUDE.md'), 'x');
 writeFileSync(join(root, '.claude/settings.json'), '{}');
-const elsewhere = mkdtempSync(join(tmpdir(), 'path-guard-out-'));
+const elsewhere = realpathSync.native(mkdtempSync(join(tmpdir(), 'path-guard-out-')));
 // symlinks that look harmless but resolve to protected/outside files
 symlinkSync(join(root, 'CLAUDE.md'), join(root, '.claude/skills/seo-x/notes.md'));
 symlinkSync(join(root, '.claude/hooks'), join(root, '.claude/skills/hooks-link'));
@@ -46,6 +47,18 @@ test('blocks paths outside the project and invalid input', () => {
   assert.ok(pathReason(undefined, root));
   assert.ok(pathReason(abs('.claude/agents/a.md') + '\0', root));
   assert.equal(pathReason('.claude/agents/relative.md', root), null); // relative paths resolve against the root
+});
+
+test('an aliased project root (symlink, junction, 8.3 name) does not change the decisions', (t) => {
+  const link = join(elsewhere, 'root-link');
+  try { symlinkSync(root, link, process.platform === 'win32' ? 'junction' : 'dir'); } catch (e) {
+    assert.ok(!process.env.CI, `no directory link on a CI runner: ${e.message}`);
+    return t.skip('cannot create a directory link here');
+  }
+  const viaLink = (p) => pathReason(join(link, p), link);
+  for (const p of allowed) assert.equal(viaLink(p), null, p); // was "outside the project" (fail closed)
+  for (const p of ['.claude/settings.json', '.claude/hooks/x.md', '.claude/skills/auto-config/SKILL.md', '.claude/skills/hooks-link/new.md', 'docs/claude-config/SKILL.md'])
+    assert.ok(viaLink(p), p);
 });
 
 test('glob semantics: * is one segment, ** any depth', () => {
