@@ -13,7 +13,7 @@ import { readFileSync } from 'node:fs';
 import { CONFINED_AGENTS } from './config-path-guard.mjs';
 import { check as pushReason } from './guard-bash.mjs';
 import { reason as readOnlyReason } from './readonly-bash.mjs';
-import { isEntry } from './entry.mjs';
+import { isEntry, namedAsEntry } from './entry.mjs';
 
 /** Sub-agents whose Bash must stay read-only: the repo's read-only agents (kept in sync with .claude/agents by
  * `npm run claude:validate`) + the built-in `Plan` agent, which replaces the former code-architect for design work. */
@@ -50,4 +50,8 @@ if (isEntry(import.meta)) {
     process.exit(2);
   }
   process.exit(0);
+} else if (namedAsEntry(import.meta)) {
+  // launched as this hook but not recognised as the entry point: never exit 0 with nothing checked
+  process.stderr.write('[bash-policy] entry-point detection failed: blocked\n');
+  process.exit(2);
 }

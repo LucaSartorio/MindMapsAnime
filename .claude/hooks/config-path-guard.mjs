@@ -18,7 +18,7 @@
  */
 import { existsSync, lstatSync, readFileSync, realpathSync } from 'node:fs';
 import { basename, dirname, isAbsolute, join, relative, resolve, sep } from 'node:path';
-import { isEntry } from './entry.mjs';
+import { isEntry, namedAsEntry } from './entry.mjs';
 
 /** Sub-agents whose Edit/Write is confined here (and whose Bash is read-only, see bash-policy.mjs). */
 export const CONFINED_AGENTS = new Set(['configuration-manager']);
@@ -209,4 +209,8 @@ if (isEntry(import.meta)) {
     process.exit(2);
   }
   process.exit(0);
+} else if (namedAsEntry(import.meta)) {
+  // launched as this hook but not recognised as the entry point: never exit 0 with nothing checked
+  process.stderr.write('[config-path-guard] entry-point detection failed: blocked\n');
+  process.exit(2);
 }

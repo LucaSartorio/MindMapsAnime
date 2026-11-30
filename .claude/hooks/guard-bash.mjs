@@ -209,7 +209,7 @@ function checkPush(args, dir, git) {
 /** Returns a reason string if the command must be blocked, else null. */
 export function check(command, { cwd = process.cwd(), git = runGit, depth = 0 } = {}) {
   if (typeof command !== 'string' || depth > 4) return null;
-  if (!/\bgit\b|push|\$'/.test(command)) return null; // $'\x67it' spells git
+  if (!/\bgit\b|push|\$'/i.test(command)) return null; // $'\x67it' spells git
   const { commands, subs } = lex(stripHeredocs(command));
   for (const s of subs) { const r = check(s, { cwd, git, depth: depth + 1 }); if (r) return r; }
   let dir = cwd;

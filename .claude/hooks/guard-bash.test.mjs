@@ -51,6 +51,7 @@ const blocked = [
   // Windows spellings of git and of a shell (Git Bash runs them); `CD` is not `cd` on Linux, so the push is from here
   ['feat', 'git.exe push origin main'],
   ['feat', 'GIT push origin main'],
+  ['aliases', 'GIT p'], // `p` = `!git push origin main`: no "git"/"push" in lower case for the fast filter
   ['feat', 'bash.exe -c "git push origin main"'],
   ['main', `CD ${sh(repos.feat)}; git push`],
   // explicit targets and refspecs
