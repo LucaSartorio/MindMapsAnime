@@ -1,19 +1,8 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-11-29T06:13:45.525Z",
-  "status": "ready",
+  "generatedAt": "2026-11-30T06:09:44.485Z",
+  "status": "backlog",
   "feedTail": [
-    {
-      "renderId": "character-journey:blackclover:yuno-grinberryall:part-02@en",
-      "contentType": "character-journey",
-      "animes": [
-        "blackclover"
-      ],
-      "characters": [
-        "blackclover:yuno-grinberryall"
-      ],
-      "part": 2
-    },
     {
       "renderId": "character-versus:bleach:rukia-kuchiki-vs-fullmetalalchemist-edward-elric@en",
       "contentType": "character-versus",
@@ -72,6 +61,17 @@
         "hunterxhunter:gon-freecss"
       ],
       "part": 2
+    },
+    {
+      "renderId": "guess-character:blackclover:asta@en",
+      "contentType": "guess-character",
+      "animes": [
+        "blackclover"
+      ],
+      "characters": [
+        "blackclover:asta"
+      ],
+      "part": null
     }
   ],
   "rules": {
@@ -92,492 +92,28 @@
     "error": null
   },
   "backlog": {
-    "unpublished": [],
+    "unpublished": [
+      {
+        "renderId": "guess-character:blackclover:asta@en",
+        "contentType": "guess-character",
+        "renderedAt": "2026-11-30T06:09:43.293Z",
+        "missing": [
+          "instagram",
+          "facebook",
+          "tiktok",
+          "youtube"
+        ]
+      }
+    ],
     "unfinished": [],
     "inProgress": []
   },
   "mode": "coldstart",
-  "seed": "feed58:character-journey:hunterxhunter:gon-freecss:part-02@en:samples0",
-  "rejected": {
-    "JOURNEY_PART_ORDER": 36,
-    "MAX_SAME_CHARACTER_STREAK": 21
-  },
-  "considered": 731,
-  "trace": {
-    "traceVersion": 1,
-    "mode": "coldstart",
-    "seed": "feed58:character-journey:hunterxhunter:gon-freecss:part-02@en:samples0",
-    "analytics": {
-      "coldStart": true,
-      "samples": 0,
-      "contents": 0,
-      "minimumSamples": 8
-    },
-    "recent": [
-      {
-        "renderId": "character-journey:blackclover:yuno-grinberryall:part-02@en",
-        "contentType": "character-journey",
-        "animes": [
-          "blackclover"
-        ],
-        "characters": [
-          "blackclover:yuno-grinberryall"
-        ]
-      },
-      {
-        "renderId": "character-versus:bleach:rukia-kuchiki-vs-fullmetalalchemist-edward-elric@en",
-        "contentType": "character-versus",
-        "animes": [
-          "bleach",
-          "fullmetalalchemist"
-        ],
-        "characters": [
-          "bleach:rukia-kuchiki",
-          "fullmetalalchemist:edward-elric"
-        ]
-      },
-      {
-        "renderId": "guess-character:naruto:naruto-uzumaki@en",
-        "contentType": "guess-character",
-        "animes": [
-          "naruto"
-        ],
-        "characters": [
-          "naruto:naruto-uzumaki"
-        ]
-      },
-      {
-        "renderId": "character-journey:jujutsukaisen:suguru-geto@en",
-        "contentType": "character-journey",
-        "animes": [
-          "jujutsukaisen"
-        ],
-        "characters": [
-          "jujutsukaisen:suguru-geto"
-        ]
-      },
-      {
-        "renderId": "character-versus:attackontitan:mikasa-ackerman-vs-fullmetalalchemist-alphonse-elric@en",
-        "contentType": "character-versus",
-        "animes": [
-          "attackontitan",
-          "fullmetalalchemist"
-        ],
-        "characters": [
-          "attackontitan:mikasa-ackerman",
-          "fullmetalalchemist:alphonse-elric"
-        ]
-      },
-      {
-        "renderId": "character-journey:hunterxhunter:gon-freecss:part-02@en",
-        "contentType": "character-journey",
-        "animes": [
-          "hunterxhunter"
-        ],
-        "characters": [
-          "hunterxhunter:gon-freecss"
-        ]
-      }
-    ],
-    "constraints": {
-      "sameAnimeStreak": {
-        "animes": [
-          "hunterxhunter"
-        ],
-        "length": 1
-      },
-      "forcedAnimeRotation": false,
-      "blockedAnimes": [],
-      "blockedCharacters": [
-        "hunterxhunter:gon-freecss"
-      ],
-      "characterCooldown": [
-        "blackclover:yuno-grinberryall",
-        "bleach:rukia-kuchiki",
-        "fullmetalalchemist:edward-elric",
-        "naruto:naruto-uzumaki",
-        "jujutsukaisen:suguru-geto",
-        "attackontitan:mikasa-ackerman",
-        "fullmetalalchemist:alphonse-elric",
-        "hunterxhunter:gon-freecss"
-      ],
-      "contentTypeStreak": {
-        "contentType": "character-journey",
-        "length": 1
-      }
-    },
-    "hardRulesTriggered": {
-      "JOURNEY_PART_ORDER": 36,
-      "MAX_SAME_CHARACTER_STREAK": 21
-    },
-    "candidates": {
-      "considered": 731,
-      "eligible": 674,
-      "byContentType": {
-        "character-journey": {
-          "considered": 417,
-          "eligible": 381
-        },
-        "guess-character": {
-          "considered": 78,
-          "eligible": 77
-        },
-        "character-versus": {
-          "considered": 236,
-          "eligible": 216
-        }
-      }
-    },
-    "excluded": [
-      {
-        "renderId": "character-versus:hunterxhunter:gon-freecss-vs-attackontitan-armin-arlert@en",
-        "contentType": "character-versus",
-        "animes": [
-          "hunterxhunter",
-          "attackontitan"
-        ],
-        "characters": [
-          "hunterxhunter:gon-freecss",
-          "attackontitan:armin-arlert"
-        ],
-        "reasons": [
-          "MAX_SAME_CHARACTER_STREAK"
-        ],
-        "messages": [
-          "character streak: hunterxhunter:gon-freecss is in the last 1 item(s) (max 1)"
-        ],
-        "potentialScore": 62
-      },
-      {
-        "renderId": "character-versus:hunterxhunter:gon-freecss-vs-attackontitan-mikasa-ackerman@en",
-        "contentType": "character-versus",
-        "animes": [
-          "hunterxhunter",
-          "attackontitan"
-        ],
-        "characters": [
-          "hunterxhunter:gon-freecss",
-          "attackontitan:mikasa-ackerman"
-        ],
-        "reasons": [
-          "MAX_SAME_CHARACTER_STREAK"
-        ],
-        "messages": [
-          "character streak: hunterxhunter:gon-freecss is in the last 1 item(s) (max 1)"
-        ],
-        "potentialScore": 62
-      },
-      {
-        "renderId": "character-versus:hunterxhunter:gon-freecss-vs-attackontitan-reiner-braun@en",
-        "contentType": "character-versus",
-        "animes": [
-          "hunterxhunter",
-          "attackontitan"
-        ],
-        "characters": [
-          "hunterxhunter:gon-freecss",
-          "attackontitan:reiner-braun"
-        ],
-        "reasons": [
-          "MAX_SAME_CHARACTER_STREAK"
-        ],
-        "messages": [
-          "character streak: hunterxhunter:gon-freecss is in the last 1 item(s) (max 1)"
-        ],
-        "potentialScore": 62
-      },
-      {
-        "renderId": "character-versus:hunterxhunter:gon-freecss-vs-blackclover-asta@en",
-        "contentType": "character-versus",
-        "animes": [
-          "hunterxhunter",
-          "blackclover"
-        ],
-        "characters": [
-          "hunterxhunter:gon-freecss",
-          "blackclover:asta"
-        ],
-        "reasons": [
-          "MAX_SAME_CHARACTER_STREAK"
-        ],
-        "messages": [
-          "character streak: hunterxhunter:gon-freecss is in the last 1 item(s) (max 1)"
-        ],
-        "potentialScore": 62
-      },
-      {
-        "renderId": "character-versus:hunterxhunter:gon-freecss-vs-blackclover-noelle-silva@en",
-        "contentType": "character-versus",
-        "animes": [
-          "hunterxhunter",
-          "blackclover"
-        ],
-        "characters": [
-          "hunterxhunter:gon-freecss",
-          "blackclover:noelle-silva"
-        ],
-        "reasons": [
-          "MAX_SAME_CHARACTER_STREAK"
-        ],
-        "messages": [
-          "character streak: hunterxhunter:gon-freecss is in the last 1 item(s) (max 1)"
-        ],
-        "potentialScore": 62
-      },
-      {
-        "renderId": "character-versus:hunterxhunter:gon-freecss-vs-bleach-ichigo-kurosaki@en",
-        "contentType": "character-versus",
-        "animes": [
-          "hunterxhunter",
-          "bleach"
-        ],
-        "characters": [
-          "hunterxhunter:gon-freecss",
-          "bleach:ichigo-kurosaki"
-        ],
-        "reasons": [
-          "MAX_SAME_CHARACTER_STREAK"
-        ],
-        "messages": [
-          "character streak: hunterxhunter:gon-freecss is in the last 1 item(s) (max 1)"
-        ],
-        "potentialScore": 62
-      },
-      {
-        "renderId": "character-versus:hunterxhunter:gon-freecss-vs-bleach-rukia-kuchiki@en",
-        "contentType": "character-versus",
-        "animes": [
-          "hunterxhunter",
-          "bleach"
-        ],
-        "characters": [
-          "hunterxhunter:gon-freecss",
-          "bleach:rukia-kuchiki"
-        ],
-        "reasons": [
-          "MAX_SAME_CHARACTER_STREAK"
-        ],
-        "messages": [
-          "character streak: hunterxhunter:gon-freecss is in the last 1 item(s) (max 1)"
-        ],
-        "potentialScore": 62
-      },
-      {
-        "renderId": "character-versus:hunterxhunter:gon-freecss-vs-bleach-yasutora-chad-sado@en",
-        "contentType": "character-versus",
-        "animes": [
-          "hunterxhunter",
-          "bleach"
-        ],
-        "characters": [
-          "hunterxhunter:gon-freecss",
-          "bleach:yasutora-chad-sado"
-        ],
-        "reasons": [
-          "MAX_SAME_CHARACTER_STREAK"
-        ],
-        "messages": [
-          "character streak: hunterxhunter:gon-freecss is in the last 1 item(s) (max 1)"
-        ],
-        "potentialScore": 62
-      },
-      {
-        "renderId": "character-versus:hunterxhunter:gon-freecss-vs-dragonball-goku@en",
-        "contentType": "character-versus",
-        "animes": [
-          "hunterxhunter",
-          "dragonball"
-        ],
-        "characters": [
-          "hunterxhunter:gon-freecss",
-          "dragonball:goku"
-        ],
-        "reasons": [
-          "MAX_SAME_CHARACTER_STREAK"
-        ],
-        "messages": [
-          "character streak: hunterxhunter:gon-freecss is in the last 1 item(s) (max 1)"
-        ],
-        "potentialScore": 62
-      },
-      {
-        "renderId": "character-versus:hunterxhunter:gon-freecss-vs-dragonball-piccolo@en",
-        "contentType": "character-versus",
-        "animes": [
-          "hunterxhunter",
-          "dragonball"
-        ],
-        "characters": [
-          "hunterxhunter:gon-freecss",
-          "dragonball:piccolo"
-        ],
-        "reasons": [
-          "MAX_SAME_CHARACTER_STREAK"
-        ],
-        "messages": [
-          "character streak: hunterxhunter:gon-freecss is in the last 1 item(s) (max 1)"
-        ],
-        "potentialScore": 62
-      }
-    ],
-    "status": "selected",
-    "selectedId": "guess-character:blackclover:asta",
-    "renderId": "guess-character:blackclover:asta@en",
-    "contentType": "guess-character",
-    "animes": [
-      "blackclover"
-    ],
-    "characters": [
-      "blackclover:asta"
-    ],
-    "score": 91.74,
-    "base": 79.74,
-    "reasons": [
-      "coldstart: novelty +24.5, jitter +5.2",
-      "+12 main character"
-    ],
-    "ranked": [
-      {
-        "renderId": "guess-character:blackclover:asta@en",
-        "contentType": "guess-character",
-        "animes": [
-          "blackclover"
-        ],
-        "score": 91.74,
-        "reasons": [
-          "coldstart: novelty +24.5, jitter +5.2",
-          "+12 main character"
-        ]
-      },
-      {
-        "renderId": "guess-character:attackontitan:hange-zoe@en",
-        "contentType": "guess-character",
-        "animes": [
-          "attackontitan"
-        ],
-        "score": 91.4,
-        "reasons": [
-          "coldstart: novelty +24.0, jitter +5.4",
-          "+12 main character"
-        ]
-      },
-      {
-        "renderId": "guess-character:naruto:sakura-haruno@en",
-        "contentType": "guess-character",
-        "animes": [
-          "naruto"
-        ],
-        "score": 91.21,
-        "reasons": [
-          "coldstart: novelty +24.0, jitter +5.2",
-          "+12 main character"
-        ]
-      },
-      {
-        "renderId": "guess-character:bleach:uryu-ishida@en",
-        "contentType": "guess-character",
-        "animes": [
-          "bleach"
-        ],
-        "score": 91.11,
-        "reasons": [
-          "coldstart: novelty +24.0, jitter +5.1",
-          "+12 main character"
-        ]
-      },
-      {
-        "renderId": "guess-character:onepiece:franky@en",
-        "contentType": "guess-character",
-        "animes": [
-          "onepiece"
-        ],
-        "score": 90.96,
-        "reasons": [
-          "coldstart: novelty +23.5, jitter +5.5",
-          "+12 main character"
-        ]
-      },
-      {
-        "renderId": "character-versus:naruto:sasuke-uchiha-vs-fullmetalalchemist-scar@en",
-        "contentType": "character-versus",
-        "animes": [
-          "naruto",
-          "fullmetalalchemist"
-        ],
-        "score": 90.81,
-        "reasons": [
-          "coldstart: novelty +23.0, jitter +5.8",
-          "+12 main character"
-        ]
-      }
-    ],
-    "explanation": [
-      "Cold start: 0 scored video(s) < minimumSamples 8 → editorial/variety selection (performance not used yet).",
-      "hunterxhunter:gon-freecss excluded in every format (maxSameCharacterStreak 1).",
-      "Selected guess-character:blackclover:asta@en (guess-character, blackclover) — coldstart, score 91.74 among 674 valid candidate(s)."
-    ]
-  },
-  "pick": {
-    "contentId": "guess-character:blackclover:asta",
-    "renderId": "guess-character:blackclover:asta@en",
-    "contentType": "guess-character",
-    "animes": [
-      "blackclover"
-    ],
-    "characters": [
-      "blackclover:asta"
-    ],
-    "part": null,
-    "partCount": null,
-    "score": 91.74,
-    "reasons": [
-      "coldstart: novelty +24.5, jitter +5.2",
-      "+12 main character"
-    ]
-  },
-  "request": {
-    "template": "guessCharacter",
-    "anime": "blackclover",
-    "subject": "asta",
-    "locale": "en",
-    "hook": "Only real Black Clover fans get this before the last place.",
-    "hookType": "challenge",
-    "hookId": "gc-challenge-2",
-    "cta": "Follow for the next one.",
-    "ctaType": "follow-for-more",
-    "selection": {
-      "mode": "coldstart",
-      "score": 91.74,
-      "seed": "feed58:character-journey:hunterxhunter:gon-freecss:part-02@en:samples0"
-    },
-    "notes": "growth selector (coldstart): coldstart: novelty +24.5, jitter +5.2; +12 main character"
-  },
-  "alternatives": [
-    {
-      "renderId": "guess-character:attackontitan:hange-zoe@en",
-      "contentType": "guess-character",
-      "score": 91.4
-    },
-    {
-      "renderId": "guess-character:naruto:sakura-haruno@en",
-      "contentType": "guess-character",
-      "score": 91.21
-    },
-    {
-      "renderId": "guess-character:bleach:uryu-ishida@en",
-      "contentType": "guess-character",
-      "score": 91.11
-    },
-    {
-      "renderId": "guess-character:onepiece:franky@en",
-      "contentType": "guess-character",
-      "score": 90.96
-    },
-    {
-      "renderId": "character-versus:naruto:sasuke-uchiha-vs-fullmetalalchemist-scar@en",
-      "contentType": "character-versus",
-      "score": 90.81
-    }
-  ],
-  "eligible": 674
+  "seed": "",
+  "reason": "publish the existing render first: guess-character:blackclover:asta@en (it counts as today's video; no new content)",
+  "alternatives": [],
+  "rejected": {},
+  "considered": 0,
+  "eligible": 0,
+  "trace": null
 }

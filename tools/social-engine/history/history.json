@@ -7575,6 +7575,83 @@
         }
       ]
     },
+    "guess-character:blackclover:asta@en": {
+      "renderId": "guess-character:blackclover:asta@en",
+      "contentId": "guess-character:blackclover:asta",
+      "template": "guessCharacter",
+      "anime": "blackclover",
+      "subject": "asta",
+      "locale": "en",
+      "variant": null,
+      "segment": null,
+      "segmentFingerprint": null,
+      "createdAt": "2026-11-30T06:06:15.914Z",
+      "updatedAt": "2026-11-30T06:09:43.293Z",
+      "renderStatus": "rendered",
+      "renderedAt": "2026-11-30T06:09:43.293Z",
+      "outputFile": "tools/social-engine/output/blackclover_asta_guess-character_en.mp4",
+      "manifestFile": "tools/social-engine/output/blackclover_asta_guess-character_en.manifest.json",
+      "sourceFile": "0064-blackclover_asta_guess-character_en.json",
+      "durationSeconds": 26,
+      "attempts": 1,
+      "lastError": null,
+      "artifact": {
+        "name": "animapverse-social-render-46363959304-1",
+        "runId": "46363959304",
+        "runAttempt": "1",
+        "runUrl": "https://github.com/LucaSartorio/MindMapsAnime/actions/runs/46363959304",
+        "video": "videos/blackclover_asta_guess-character_en.mp4",
+        "manifest": "manifests/blackclover_asta_guess-character_en.manifest.json",
+        "sha256": "e0d940864b179f079ef97242e9cc700b931335da621eaea6c65ac1844fa82df2",
+        "cover": "covers/blackclover_asta_guess-character_en.cover.png",
+        "expiresAt": "2026-12-30T06:09:43.293Z"
+      },
+      "social": {
+        "contentType": "guess-character",
+        "animes": [
+          "blackclover"
+        ],
+        "characters": [
+          "blackclover:asta"
+        ],
+        "characterNames": [
+          "Asta"
+        ],
+        "part": null,
+        "partCount": null,
+        "hookType": "challenge",
+        "hookId": "gc-challenge-2",
+        "hook": "Only real Black Clover fans get this before the last place.",
+        "ctaType": "follow-for-more",
+        "cta": "Follow for the next one.",
+        "durationSeconds": 26,
+        "selection": {
+          "mode": "coldstart",
+          "score": 91.74,
+          "seed": "feed58:character-journey:hunterxhunter:gon-freecss:part-02@en:samples0"
+        },
+        "platformMetadata": {
+          "instagramCaption": "Only real Black Clover fans get this before the last place.\n\n6 places, one Black Clover character. Guess before the reveal!\n\nFollow for more anime journeys.\n\nSave it for your next rewatch.\n\n#blackclover #anime #animemap #AniMapVerse",
+          "tiktokCaption": "Only real Black Clover fans get this before the last place. Follow for more anime journeys. #blackclover #anime #animemap #AniMapVerse",
+          "youtubeTitle": "Guess the Black Clover Character From the Places They Visited 📖",
+          "youtubeDescription": "Only real Black Clover fans get this before the last place.\n\n6 places, one Black Clover character. Guess before the reveal!\n\nSubscribe for more anime journeys.\n\nInteractive map: https://animapverse.com/en/black-clover/map\n\n#blackclover #anime #animemap",
+          "facebookCaption": "Only real Black Clover fans get this before the last place.\n\n6 places, one Black Clover character. Guess before the reveal!\n\nFollow for more anime journeys.\n\nInteractive map: https://animapverse.com/en/black-clover/map",
+          "hashtags": [
+            "#blackclover",
+            "#anime",
+            "#animemap",
+            "#AniMapVerse"
+          ],
+          "youtube": {
+            "madeForKids": false
+          },
+          "madeForKids": false
+        }
+      },
+      "publicationStatus": "notPublished",
+      "publishedAt": null,
+      "platforms": []
+    },
     "guess-character:blackclover:noelle-silva@en": {
       "renderId": "guess-character:blackclover:noelle-silva@en",
       "contentId": "guess-character:blackclover:noelle-silva",
