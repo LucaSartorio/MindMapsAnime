@@ -1061,7 +1061,7 @@
       "segment": "part-06",
       "segmentFingerprint": "b113f246",
       "createdAt": "2026-12-01T06:09:00.385Z",
-      "updatedAt": "2026-12-01T06:12:32.370Z",
+      "updatedAt": "2026-12-01T06:21:34.660Z",
       "renderStatus": "rendered",
       "renderedAt": "2026-12-01T06:12:32.370Z",
       "outputFile": "tools/social-engine/output/dragonball_goku_character-journey_part-06_en.mp4",
@@ -1125,9 +1125,86 @@
           "madeForKids": false
         }
       },
-      "publicationStatus": "notPublished",
+      "publicationStatus": "scheduled",
       "publishedAt": null,
-      "platforms": []
+      "platforms": [
+        {
+          "platform": "instagram",
+          "provider": "metricool",
+          "status": "scheduled",
+          "scheduledFor": "2026-12-01T12:00:00+01:00",
+          "scheduledAt": "2026-12-01T06:16:43Z",
+          "publishedAt": null,
+          "failedAt": null,
+          "providerPostId": "448907602",
+          "providerPostUuid": "2640921849259049162",
+          "plannerUrl": "https://app.metricool.com/planner/calendar?blogId=6468337&openWithPostUuid=2640921849259049162",
+          "publicUrl": null,
+          "lastError": null,
+          "attempts": 1,
+          "receipts": [
+            "dragonball_goku_character-journey_part-06_en.instagram.scheduled.62a364c8d073"
+          ],
+          "updatedAt": "2026-12-01T06:21:34.660Z"
+        },
+        {
+          "platform": "facebook",
+          "provider": "metricool",
+          "status": "scheduled",
+          "scheduledFor": "2026-12-01T12:00:00+01:00",
+          "scheduledAt": "2026-12-01T06:16:43Z",
+          "publishedAt": null,
+          "failedAt": null,
+          "providerPostId": "448907669",
+          "providerPostUuid": "6813903315871550929",
+          "plannerUrl": "https://app.metricool.com/planner/calendar?blogId=6468337&openWithPostUuid=6813903315871550929",
+          "publicUrl": null,
+          "lastError": null,
+          "attempts": 1,
+          "receipts": [
+            "dragonball_goku_character-journey_part-06_en.facebook.scheduled.0eb6423c0df2"
+          ],
+          "updatedAt": "2026-12-01T06:21:34.660Z"
+        },
+        {
+          "platform": "tiktok",
+          "provider": "metricool",
+          "status": "scheduled",
+          "scheduledFor": "2026-12-01T12:00:00+01:00",
+          "scheduledAt": "2026-12-01T06:16:43Z",
+          "publishedAt": null,
+          "failedAt": null,
+          "providerPostId": "448907727",
+          "providerPostUuid": "8501577102865678614",
+          "plannerUrl": "https://app.metricool.com/planner/calendar?blogId=6468337&openWithPostUuid=8501577102865678614",
+          "publicUrl": null,
+          "lastError": null,
+          "attempts": 1,
+          "receipts": [
+            "dragonball_goku_character-journey_part-06_en.tiktok.scheduled.58a17fdde294"
+          ],
+          "updatedAt": "2026-12-01T06:21:34.660Z"
+        },
+        {
+          "platform": "youtube",
+          "provider": "metricool",
+          "status": "scheduled",
+          "scheduledFor": "2026-12-01T12:00:00+01:00",
+          "scheduledAt": "2026-12-01T06:16:43Z",
+          "publishedAt": null,
+          "failedAt": null,
+          "providerPostId": "448907700",
+          "providerPostUuid": "-9002482258533330991",
+          "plannerUrl": "https://app.metricool.com/planner/calendar?blogId=6468337&openWithPostUuid=-9002482258533330991",
+          "publicUrl": null,
+          "lastError": null,
+          "attempts": 1,
+          "receipts": [
+            "dragonball_goku_character-journey_part-06_en.youtube.scheduled.bef94549255d"
+          ],
+          "updatedAt": "2026-12-01T06:21:34.660Z"
+        }
+      ]
     },
     "character-journey:hunterxhunter:gon-freecss:part-01@en": {
       "renderId": "character-journey:hunterxhunter:gon-freecss:part-01@en",

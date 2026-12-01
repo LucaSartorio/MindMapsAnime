@@ -1,0 +1,30 @@
+{
+  "receiptId": "dragonball_goku_character-journey_part-06_en.instagram.scheduled.62a364c8d073",
+  "outcome": "applied",
+  "transition": {
+    "from": "notScheduled",
+    "to": "scheduled"
+  },
+  "note": null,
+  "appliedAt": "2026-12-01T06:21:34.660Z",
+  "sourceFile": "20261201T061643Z-dragonball_goku_character-journey_part-06_en-instagram-scheduled.json",
+  "run": {
+    "runId": "46589772034",
+    "runAttempt": "1",
+    "runUrl": "https://github.com/LucaSartorio/MindMapsAnime/actions/runs/46589772034",
+    "workflow": "Social publication state"
+  },
+  "receipt": {
+    "receiptVersion": 1,
+    "renderId": "character-journey:dragonball:goku:part-06@en",
+    "platform": "instagram",
+    "provider": "metricool",
+    "status": "scheduled",
+    "scheduledFor": "2026-12-01T12:00:00+01:00",
+    "providerPostId": "448907602",
+    "providerPostUuid": "2640921849259049162",
+    "plannerUrl": "https://app.metricool.com/planner/calendar?blogId=6468337&openWithPostUuid=2640921849259049162",
+    "recordedAt": "2026-12-01T06:16:43Z",
+    "recordedBy": "chatgpt-work-publishing-agent"
+  }
+}
