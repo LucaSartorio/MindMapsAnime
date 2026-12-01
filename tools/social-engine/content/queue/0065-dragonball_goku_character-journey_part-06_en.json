@@ -1,0 +1,19 @@
+{
+  "$schema": "../../schemas/social-content.schema.json",
+  "template": "characterJourney",
+  "anime": "dragonball",
+  "subject": "goku",
+  "segment": "part-06",
+  "locale": "en",
+  "hook": "Where did Goku go next? Part 6 of 6.",
+  "hookType": "question",
+  "hookId": "cj-cont-question-1",
+  "cta": "Which journey should we map next?",
+  "ctaType": "comment-next-journey",
+  "selection": {
+    "mode": "coldstart",
+    "score": 103.15,
+    "seed": "feed59:guess-character:blackclover:asta@en:samples0"
+  },
+  "notes": "growth selector (coldstart): coldstart: novelty +21.5, jitter +3.6; +12 main character; +14 continues a started series (Part 6 promised)"
+}
