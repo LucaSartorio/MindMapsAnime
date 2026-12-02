@@ -6796,6 +6796,91 @@
         }
       ]
     },
+    "character-versus:naruto:sasuke-uchiha-vs-hunterxhunter-kurapika@en": {
+      "renderId": "character-versus:naruto:sasuke-uchiha-vs-hunterxhunter-kurapika@en",
+      "contentId": "character-versus:naruto:sasuke-uchiha-vs-hunterxhunter-kurapika",
+      "template": "characterVersus",
+      "anime": "naruto",
+      "subject": "sasuke-uchiha-vs-hunterxhunter-kurapika",
+      "locale": "en",
+      "variant": null,
+      "segment": null,
+      "segmentFingerprint": null,
+      "createdAt": "2026-12-02T06:06:18.492Z",
+      "updatedAt": "2026-12-02T06:07:38.976Z",
+      "renderStatus": "rendered",
+      "renderedAt": "2026-12-02T06:07:38.976Z",
+      "outputFile": "tools/social-engine/output/naruto_sasuke-uchiha-vs-hunterxhunter-kurapika_character-versus_en.mp4",
+      "manifestFile": "tools/social-engine/output/naruto_sasuke-uchiha-vs-hunterxhunter-kurapika_character-versus_en.manifest.json",
+      "sourceFile": "0066-naruto_sasuke-uchiha-vs-hunterxhunter-kurapika_character-versus_en.json",
+      "durationSeconds": 22,
+      "attempts": 1,
+      "lastError": null,
+      "artifact": {
+        "name": "animapverse-social-render-46821985596-1",
+        "runId": "46821985596",
+        "runAttempt": "1",
+        "runUrl": "https://github.com/LucaSartorio/MindMapsAnime/actions/runs/46821985596",
+        "video": "videos/naruto_sasuke-uchiha-vs-hunterxhunter-kurapika_character-versus_en.mp4",
+        "manifest": "manifests/naruto_sasuke-uchiha-vs-hunterxhunter-kurapika_character-versus_en.manifest.json",
+        "sha256": "491736a5c3a8cc7cc319dd8ce7a43a2b5bcebe5db29ff04819f424f1317413d7",
+        "cover": "covers/naruto_sasuke-uchiha-vs-hunterxhunter-kurapika_character-versus_en.cover.png",
+        "expiresAt": "2027-01-01T06:07:38.976Z"
+      },
+      "social": {
+        "contentType": "character-versus",
+        "animes": [
+          "naruto",
+          "hunterxhunter"
+        ],
+        "characters": [
+          "naruto:sasuke-uchiha",
+          "hunterxhunter:kurapika"
+        ],
+        "characterNames": [
+          "Sasuke Uchiha",
+          "Kurapika"
+        ],
+        "part": null,
+        "partCount": null,
+        "hookType": "curiosity",
+        "hookId": "cv-curiosity-1",
+        "hook": "Sasuke Uchiha or Kurapika: who explored more of their world?",
+        "ctaType": "comment-pick-side",
+        "cta": "Sasuke Uchiha or Kurapika? Tell us.",
+        "durationSeconds": 22,
+        "selection": {
+          "mode": "coldstart",
+          "score": 91.66,
+          "seed": "feed60:character-journey:dragonball:goku:part-06@en:samples0"
+        },
+        "platformMetadata": {
+          "instagramCaption": "Sasuke Uchiha or Kurapika: who explored more of their world?\n\nSasuke Uchiha (Naruto) vs Kurapika (Hunter x Hunter): every place on the map, one winner.\n\nSasuke Uchiha or Kurapika? Pick a side 👇\n\nSave it for your next rewatch.\n\n#naruto #narutoshippuden #hunterxhunter #hxh #sasukeuchiha #kurapika #anime #animemap",
+          "tiktokCaption": "Sasuke Uchiha or Kurapika: who explored more of their world? Sasuke Uchiha or Kurapika? Pick a side 👇 #naruto #narutoshippuden #hunterxhunter #hxh #sasukeuchiha",
+          "youtubeTitle": "Sasuke Uchiha vs Kurapika: Who Travelled More? 🍥",
+          "youtubeDescription": "Sasuke Uchiha or Kurapika: who explored more of their world?\n\nSasuke Uchiha (Naruto) vs Kurapika (Hunter x Hunter): every place on the map, one winner.\n\nSasuke Uchiha or Kurapika? Pick a side 👇\n\nInteractive map: https://animapverse.com\n\n#naruto #narutoshippuden #hunterxhunter",
+          "facebookCaption": "Sasuke Uchiha or Kurapika: who explored more of their world?\n\nSasuke Uchiha (Naruto) vs Kurapika (Hunter x Hunter): every place on the map, one winner.\n\nSasuke Uchiha or Kurapika? Pick a side 👇\n\nInteractive map: https://animapverse.com",
+          "hashtags": [
+            "#naruto",
+            "#narutoshippuden",
+            "#hunterxhunter",
+            "#hxh",
+            "#sasukeuchiha",
+            "#kurapika",
+            "#anime",
+            "#animemap",
+            "#AniMapVerse"
+          ],
+          "youtube": {
+            "madeForKids": false
+          },
+          "madeForKids": false
+        }
+      },
+      "publicationStatus": "notPublished",
+      "publishedAt": null,
+      "platforms": []
+    },
     "character-versus:onepiece:sanji-vs-blackclover-yami-sukehiro@en": {
       "renderId": "character-versus:onepiece:sanji-vs-blackclover-yami-sukehiro@en",
       "contentId": "character-versus:onepiece:sanji-vs-blackclover-yami-sukehiro",
