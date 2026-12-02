@@ -1,0 +1,22 @@
+{
+  "$schema": "../../schemas/social-content.schema.json",
+  "template": "characterVersus",
+  "anime": "naruto",
+  "subject": "sasuke-uchiha",
+  "opponent": {
+    "anime": "hunterxhunter",
+    "subject": "kurapika"
+  },
+  "locale": "en",
+  "hook": "Sasuke Uchiha or Kurapika: who explored more of their world?",
+  "hookType": "curiosity",
+  "hookId": "cv-curiosity-1",
+  "cta": "Sasuke Uchiha or Kurapika? Tell us.",
+  "ctaType": "comment-pick-side",
+  "selection": {
+    "mode": "coldstart",
+    "score": 91.66,
+    "seed": "feed60:character-journey:dragonball:goku:part-06@en:samples0"
+  },
+  "notes": "growth selector (coldstart): coldstart: novelty +24.0, jitter +5.7; +12 main character"
+}
