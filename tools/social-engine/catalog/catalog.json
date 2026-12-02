@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-02T06:07:39.754Z",
+  "generatedAt": "2026-12-02T06:18:22.549Z",
   "locales": [
     "en",
     "it"
@@ -21512,7 +21512,9 @@
           "renderedLocales": [
             "en"
           ],
-          "scheduledLocales": [],
+          "scheduledLocales": [
+            "en"
+          ],
           "publishedLocales": [],
           "queuedLocales": [],
           "renderedBefore": true,
@@ -21522,12 +21524,12 @@
               "renderId": "character-versus:naruto:sasuke-uchiha-vs-hunterxhunter-kurapika@en",
               "locale": "en",
               "variant": null,
-              "status": "notPublished",
+              "status": "scheduled",
               "platforms": {
-                "instagram": "notScheduled",
-                "facebook": "notScheduled",
-                "tiktok": "notScheduled",
-                "youtube": "notScheduled"
+                "instagram": "scheduled",
+                "facebook": "scheduled",
+                "tiktok": "scheduled",
+                "youtube": "scheduled"
               }
             }
           ],
@@ -29645,70 +29647,13 @@
     "summary": {
       "rendered": 66,
       "unavailable": 5,
-      "notPublished": 6,
-      "scheduled": 54,
+      "notPublished": 5,
+      "scheduled": 55,
       "partiallyPublished": 3,
       "published": 3,
       "failed": 0
     },
-    "ready": [
-      {
-        "renderId": "character-versus:naruto:sasuke-uchiha-vs-hunterxhunter-kurapika@en",
-        "contentId": "character-versus:naruto:sasuke-uchiha-vs-hunterxhunter-kurapika",
-        "anime": "naruto",
-        "subject": "sasuke-uchiha-vs-hunterxhunter-kurapika",
-        "subjectName": "Sasuke Uchiha vs Kurapika",
-        "locale": "en",
-        "variant": null,
-        "segment": null,
-        "partNumber": null,
-        "partCount": null,
-        "renderedAt": "2026-12-02T06:07:38.976Z",
-        "durationSeconds": 22,
-        "publicationStatus": "notPublished",
-        "platforms": {
-          "instagram": "notScheduled",
-          "facebook": "notScheduled",
-          "tiktok": "notScheduled",
-          "youtube": "notScheduled"
-        },
-        "artifact": {
-          "name": "animapverse-social-render-46821985596-1",
-          "runId": "46821985596",
-          "runAttempt": "1",
-          "runUrl": "https://github.com/LucaSartorio/MindMapsAnime/actions/runs/46821985596",
-          "video": "videos/naruto_sasuke-uchiha-vs-hunterxhunter-kurapika_character-versus_en.mp4",
-          "manifest": "manifests/naruto_sasuke-uchiha-vs-hunterxhunter-kurapika_character-versus_en.manifest.json",
-          "sha256": "491736a5c3a8cc7cc319dd8ce7a43a2b5bcebe5db29ff04819f424f1317413d7",
-          "cover": "covers/naruto_sasuke-uchiha-vs-hunterxhunter-kurapika_character-versus_en.cover.png",
-          "expiresAt": "2027-01-01T06:07:38.976Z"
-        },
-        "contentType": "character-versus",
-        "platformMetadata": {
-          "instagramCaption": "Sasuke Uchiha or Kurapika: who explored more of their world?\n\nSasuke Uchiha (Naruto) vs Kurapika (Hunter x Hunter): every place on the map, one winner.\n\nSasuke Uchiha or Kurapika? Pick a side 👇\n\nSave it for your next rewatch.\n\n#naruto #narutoshippuden #hunterxhunter #hxh #sasukeuchiha #kurapika #anime #animemap",
-          "tiktokCaption": "Sasuke Uchiha or Kurapika: who explored more of their world? Sasuke Uchiha or Kurapika? Pick a side 👇 #naruto #narutoshippuden #hunterxhunter #hxh #sasukeuchiha",
-          "youtubeTitle": "Sasuke Uchiha vs Kurapika: Who Travelled More? 🍥",
-          "youtubeDescription": "Sasuke Uchiha or Kurapika: who explored more of their world?\n\nSasuke Uchiha (Naruto) vs Kurapika (Hunter x Hunter): every place on the map, one winner.\n\nSasuke Uchiha or Kurapika? Pick a side 👇\n\nInteractive map: https://animapverse.com\n\n#naruto #narutoshippuden #hunterxhunter",
-          "facebookCaption": "Sasuke Uchiha or Kurapika: who explored more of their world?\n\nSasuke Uchiha (Naruto) vs Kurapika (Hunter x Hunter): every place on the map, one winner.\n\nSasuke Uchiha or Kurapika? Pick a side 👇\n\nInteractive map: https://animapverse.com",
-          "hashtags": [
-            "#naruto",
-            "#narutoshippuden",
-            "#hunterxhunter",
-            "#hxh",
-            "#sasukeuchiha",
-            "#kurapika",
-            "#anime",
-            "#animemap",
-            "#AniMapVerse"
-          ],
-          "youtube": {
-            "madeForKids": false
-          },
-          "madeForKids": false
-        },
-        "waitFor": {}
-      }
-    ],
+    "ready": [],
     "unavailable": [
       {
         "renderId": "character-journey:naruto:itachi-uchiha@it",

@@ -1,0 +1,30 @@
+{
+  "receiptId": "naruto_sasuke-uchiha-vs-hunterxhunter-kurapika_character-versus_en.youtube.scheduled.917e71dd77c6",
+  "outcome": "applied",
+  "transition": {
+    "from": "notScheduled",
+    "to": "scheduled"
+  },
+  "note": null,
+  "appliedAt": "2026-12-02T06:18:22.520Z",
+  "sourceFile": "20261202T061217Z-naruto_sasuke-uchiha-vs-hunterxhunter-kurapika_character-versus_en-youtube-scheduled.json",
+  "run": {
+    "runId": "46823568981",
+    "runAttempt": "1",
+    "runUrl": "https://github.com/LucaSartorio/MindMapsAnime/actions/runs/46823568981",
+    "workflow": "Social publication state"
+  },
+  "receipt": {
+    "receiptVersion": 1,
+    "renderId": "character-versus:naruto:sasuke-uchiha-vs-hunterxhunter-kurapika@en",
+    "platform": "youtube",
+    "provider": "metricool",
+    "status": "scheduled",
+    "scheduledFor": "2026-12-02T12:00:00+01:00",
+    "providerPostId": "450513537",
+    "providerPostUuid": "7722294085824892103",
+    "plannerUrl": "https://app.metricool.com/planner/calendar?blogId=6468337&openWithPostUuid=7722294085824892103",
+    "recordedAt": "2026-12-02T06:12:17Z",
+    "recordedBy": "chatgpt-work-publishing-agent"
+  }
+}
