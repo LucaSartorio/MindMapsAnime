@@ -8974,6 +8974,83 @@
         }
       ]
     },
+    "guess-character:fullmetalalchemist:edward-elric@en": {
+      "renderId": "guess-character:fullmetalalchemist:edward-elric@en",
+      "contentId": "guess-character:fullmetalalchemist:edward-elric",
+      "template": "guessCharacter",
+      "anime": "fullmetalalchemist",
+      "subject": "edward-elric",
+      "locale": "en",
+      "variant": null,
+      "segment": null,
+      "segmentFingerprint": null,
+      "createdAt": "2026-12-03T06:14:18.343Z",
+      "updatedAt": "2026-12-03T06:17:05.186Z",
+      "renderStatus": "rendered",
+      "renderedAt": "2026-12-03T06:17:05.186Z",
+      "outputFile": "tools/social-engine/output/fullmetalalchemist_edward-elric_guess-character_en.mp4",
+      "manifestFile": "tools/social-engine/output/fullmetalalchemist_edward-elric_guess-character_en.manifest.json",
+      "sourceFile": "0067-fullmetalalchemist_edward-elric_guess-character_en.json",
+      "durationSeconds": 26,
+      "attempts": 1,
+      "lastError": null,
+      "artifact": {
+        "name": "animapverse-social-render-47048458678-1",
+        "runId": "47048458678",
+        "runAttempt": "1",
+        "runUrl": "https://github.com/LucaSartorio/MindMapsAnime/actions/runs/47048458678",
+        "video": "videos/fullmetalalchemist_edward-elric_guess-character_en.mp4",
+        "manifest": "manifests/fullmetalalchemist_edward-elric_guess-character_en.manifest.json",
+        "sha256": "8fb4478da0c4cf5b9a809f4b89c94e55e73142a83997ea52776045418c64699e",
+        "cover": "covers/fullmetalalchemist_edward-elric_guess-character_en.cover.png",
+        "expiresAt": "2027-01-02T06:17:05.186Z"
+      },
+      "social": {
+        "contentType": "guess-character",
+        "animes": [
+          "fullmetalalchemist"
+        ],
+        "characters": [
+          "fullmetalalchemist:edward-elric"
+        ],
+        "characterNames": [
+          "Edward Elric"
+        ],
+        "part": null,
+        "partCount": null,
+        "hookType": "fact",
+        "hookId": "gc-fact-1",
+        "hook": "These 6 places belong to one Fullmetal Alchemist character.",
+        "ctaType": "comment-guess",
+        "cta": "How many places did you recognize?",
+        "durationSeconds": 26,
+        "selection": {
+          "mode": "coldstart",
+          "score": 92.48,
+          "seed": "feed61:hbb30e3c8:samples0"
+        },
+        "platformMetadata": {
+          "instagramCaption": "These 6 places belong to one Fullmetal Alchemist character.\n\n6 places, one Fullmetal Alchemist character. Guess before the reveal!\n\nDid you get it right? Tell us how many places it took you 👇\n\nSave it for your next rewatch.\n\n#fullmetalalchemist #anime #animemap #AniMapVerse",
+          "tiktokCaption": "These 6 places belong to one Fullmetal Alchemist character. Did you get it right? Tell us how many places it took you 👇 #fullmetalalchemist #anime #animemap #AniMapVerse",
+          "youtubeTitle": "Guess the Fullmetal Alchemist Character From the Places They Visited 🗺️",
+          "youtubeDescription": "These 6 places belong to one Fullmetal Alchemist character.\n\n6 places, one Fullmetal Alchemist character. Guess before the reveal!\n\nDid you get it right? Tell us how many places it took you 👇\n\nInteractive map: https://animapverse.com/en/fullmetal-alchemist/map\n\n#fullmetalalchemist #anime #animemap",
+          "facebookCaption": "These 6 places belong to one Fullmetal Alchemist character.\n\n6 places, one Fullmetal Alchemist character. Guess before the reveal!\n\nDid you get it right? Tell us how many places it took you 👇\n\nInteractive map: https://animapverse.com/en/fullmetal-alchemist/map",
+          "hashtags": [
+            "#fullmetalalchemist",
+            "#anime",
+            "#animemap",
+            "#AniMapVerse"
+          ],
+          "youtube": {
+            "madeForKids": false
+          },
+          "madeForKids": false
+        }
+      },
+      "publicationStatus": "notPublished",
+      "publishedAt": null,
+      "platforms": []
+    },
     "guess-character:hunterxhunter:killua-zoldyck@en": {
       "renderId": "guess-character:hunterxhunter:killua-zoldyck@en",
       "contentId": "guess-character:hunterxhunter:killua-zoldyck",

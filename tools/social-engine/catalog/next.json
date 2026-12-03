@@ -1,19 +1,8 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-02T06:18:22.549Z",
-  "status": "ready",
+  "generatedAt": "2026-12-03T06:17:06.022Z",
+  "status": "backlog",
   "feedTail": [
-    {
-      "renderId": "character-journey:jujutsukaisen:suguru-geto@en",
-      "contentType": "character-journey",
-      "animes": [
-        "jujutsukaisen"
-      ],
-      "characters": [
-        "jujutsukaisen:suguru-geto"
-      ],
-      "part": null
-    },
     {
       "renderId": "character-versus:attackontitan:mikasa-ackerman-vs-fullmetalalchemist-alphonse-elric@en",
       "contentType": "character-versus",
@@ -72,6 +61,17 @@
         "hunterxhunter:kurapika"
       ],
       "part": null
+    },
+    {
+      "renderId": "guess-character:fullmetalalchemist:edward-elric@en",
+      "contentType": "guess-character",
+      "animes": [
+        "fullmetalalchemist"
+      ],
+      "characters": [
+        "fullmetalalchemist:edward-elric"
+      ],
+      "part": null
     }
   ],
   "rules": {
@@ -92,489 +92,28 @@
     "error": null
   },
   "backlog": {
-    "unpublished": [],
+    "unpublished": [
+      {
+        "renderId": "guess-character:fullmetalalchemist:edward-elric@en",
+        "contentType": "guess-character",
+        "renderedAt": "2026-12-03T06:17:05.186Z",
+        "missing": [
+          "instagram",
+          "facebook",
+          "tiktok",
+          "youtube"
+        ]
+      }
+    ],
     "unfinished": [],
     "inProgress": []
   },
   "mode": "coldstart",
-  "seed": "feed61:hbb30e3c8:samples0",
-  "rejected": {
-    "MAX_SAME_CHARACTER_STREAK": 40,
-    "JOURNEY_PART_ORDER": 36
-  },
-  "considered": 728,
-  "trace": {
-    "traceVersion": 1,
-    "mode": "coldstart",
-    "seed": "feed61:hbb30e3c8:samples0",
-    "analytics": {
-      "coldStart": true,
-      "samples": 0,
-      "contents": 0,
-      "minimumSamples": 8
-    },
-    "recent": [
-      {
-        "renderId": "character-journey:jujutsukaisen:suguru-geto@en",
-        "contentType": "character-journey",
-        "animes": [
-          "jujutsukaisen"
-        ],
-        "characters": [
-          "jujutsukaisen:suguru-geto"
-        ]
-      },
-      {
-        "renderId": "character-versus:attackontitan:mikasa-ackerman-vs-fullmetalalchemist-alphonse-elric@en",
-        "contentType": "character-versus",
-        "animes": [
-          "attackontitan",
-          "fullmetalalchemist"
-        ],
-        "characters": [
-          "attackontitan:mikasa-ackerman",
-          "fullmetalalchemist:alphonse-elric"
-        ]
-      },
-      {
-        "renderId": "character-journey:hunterxhunter:gon-freecss:part-02@en",
-        "contentType": "character-journey",
-        "animes": [
-          "hunterxhunter"
-        ],
-        "characters": [
-          "hunterxhunter:gon-freecss"
-        ]
-      },
-      {
-        "renderId": "guess-character:blackclover:asta@en",
-        "contentType": "guess-character",
-        "animes": [
-          "blackclover"
-        ],
-        "characters": [
-          "blackclover:asta"
-        ]
-      },
-      {
-        "renderId": "character-journey:dragonball:goku:part-06@en",
-        "contentType": "character-journey",
-        "animes": [
-          "dragonball"
-        ],
-        "characters": [
-          "dragonball:goku"
-        ]
-      },
-      {
-        "renderId": "character-versus:naruto:sasuke-uchiha-vs-hunterxhunter-kurapika@en",
-        "contentType": "character-versus",
-        "animes": [
-          "naruto",
-          "hunterxhunter"
-        ],
-        "characters": [
-          "naruto:sasuke-uchiha",
-          "hunterxhunter:kurapika"
-        ]
-      }
-    ],
-    "constraints": {
-      "sameAnimeStreak": {
-        "animes": [
-          "naruto",
-          "hunterxhunter"
-        ],
-        "length": 1
-      },
-      "forcedAnimeRotation": false,
-      "blockedAnimes": [],
-      "blockedCharacters": [
-        "naruto:sasuke-uchiha",
-        "hunterxhunter:kurapika"
-      ],
-      "characterCooldown": [
-        "jujutsukaisen:suguru-geto",
-        "attackontitan:mikasa-ackerman",
-        "fullmetalalchemist:alphonse-elric",
-        "hunterxhunter:gon-freecss",
-        "blackclover:asta",
-        "dragonball:goku",
-        "naruto:sasuke-uchiha",
-        "hunterxhunter:kurapika"
-      ],
-      "contentTypeStreak": {
-        "contentType": "character-versus",
-        "length": 1
-      }
-    },
-    "hardRulesTriggered": {
-      "MAX_SAME_CHARACTER_STREAK": 40,
-      "JOURNEY_PART_ORDER": 36
-    },
-    "candidates": {
-      "considered": 728,
-      "eligible": 653,
-      "byContentType": {
-        "character-journey": {
-          "considered": 416,
-          "eligible": 378
-        },
-        "guess-character": {
-          "considered": 77,
-          "eligible": 75
-        },
-        "character-versus": {
-          "considered": 235,
-          "eligible": 200
-        }
-      }
-    },
-    "excluded": [
-      {
-        "renderId": "character-journey:hunterxhunter:kurapika@en",
-        "contentType": "character-journey",
-        "animes": [
-          "hunterxhunter"
-        ],
-        "characters": [
-          "hunterxhunter:kurapika"
-        ],
-        "reasons": [
-          "MAX_SAME_CHARACTER_STREAK"
-        ],
-        "messages": [
-          "character streak: hunterxhunter:kurapika is in the last 1 item(s) (max 1)"
-        ],
-        "potentialScore": 62
-      },
-      {
-        "renderId": "character-journey:naruto:sasuke-uchiha:part-01@en",
-        "contentType": "character-journey",
-        "animes": [
-          "naruto"
-        ],
-        "characters": [
-          "naruto:sasuke-uchiha"
-        ],
-        "reasons": [
-          "MAX_SAME_CHARACTER_STREAK"
-        ],
-        "messages": [
-          "character streak: naruto:sasuke-uchiha is in the last 1 item(s) (max 1)"
-        ],
-        "potentialScore": 62
-      },
-      {
-        "renderId": "character-journey:naruto:sasuke-uchiha:part-02@en",
-        "contentType": "character-journey",
-        "animes": [
-          "naruto"
-        ],
-        "characters": [
-          "naruto:sasuke-uchiha"
-        ],
-        "reasons": [
-          "JOURNEY_PART_ORDER",
-          "MAX_SAME_CHARACTER_STREAK"
-        ],
-        "messages": [
-          "sequence: Part 2 before Part 1 (never publish parts out of order)",
-          "character streak: naruto:sasuke-uchiha is in the last 1 item(s) (max 1)"
-        ],
-        "potentialScore": 62
-      },
-      {
-        "renderId": "character-versus:hunterxhunter:kurapika-vs-attackontitan-armin-arlert@en",
-        "contentType": "character-versus",
-        "animes": [
-          "hunterxhunter",
-          "attackontitan"
-        ],
-        "characters": [
-          "hunterxhunter:kurapika",
-          "attackontitan:armin-arlert"
-        ],
-        "reasons": [
-          "MAX_SAME_CHARACTER_STREAK"
-        ],
-        "messages": [
-          "character streak: hunterxhunter:kurapika is in the last 1 item(s) (max 1)"
-        ],
-        "potentialScore": 62
-      },
-      {
-        "renderId": "character-versus:hunterxhunter:kurapika-vs-attackontitan-mikasa-ackerman@en",
-        "contentType": "character-versus",
-        "animes": [
-          "hunterxhunter",
-          "attackontitan"
-        ],
-        "characters": [
-          "hunterxhunter:kurapika",
-          "attackontitan:mikasa-ackerman"
-        ],
-        "reasons": [
-          "MAX_SAME_CHARACTER_STREAK"
-        ],
-        "messages": [
-          "character streak: hunterxhunter:kurapika is in the last 1 item(s) (max 1)"
-        ],
-        "potentialScore": 62
-      },
-      {
-        "renderId": "character-versus:hunterxhunter:kurapika-vs-attackontitan-reiner-braun@en",
-        "contentType": "character-versus",
-        "animes": [
-          "hunterxhunter",
-          "attackontitan"
-        ],
-        "characters": [
-          "hunterxhunter:kurapika",
-          "attackontitan:reiner-braun"
-        ],
-        "reasons": [
-          "MAX_SAME_CHARACTER_STREAK"
-        ],
-        "messages": [
-          "character streak: hunterxhunter:kurapika is in the last 1 item(s) (max 1)"
-        ],
-        "potentialScore": 62
-      },
-      {
-        "renderId": "character-versus:hunterxhunter:kurapika-vs-blackclover-asta@en",
-        "contentType": "character-versus",
-        "animes": [
-          "hunterxhunter",
-          "blackclover"
-        ],
-        "characters": [
-          "hunterxhunter:kurapika",
-          "blackclover:asta"
-        ],
-        "reasons": [
-          "MAX_SAME_CHARACTER_STREAK"
-        ],
-        "messages": [
-          "character streak: hunterxhunter:kurapika is in the last 1 item(s) (max 1)"
-        ],
-        "potentialScore": 62
-      },
-      {
-        "renderId": "character-versus:hunterxhunter:kurapika-vs-blackclover-noelle-silva@en",
-        "contentType": "character-versus",
-        "animes": [
-          "hunterxhunter",
-          "blackclover"
-        ],
-        "characters": [
-          "hunterxhunter:kurapika",
-          "blackclover:noelle-silva"
-        ],
-        "reasons": [
-          "MAX_SAME_CHARACTER_STREAK"
-        ],
-        "messages": [
-          "character streak: hunterxhunter:kurapika is in the last 1 item(s) (max 1)"
-        ],
-        "potentialScore": 62
-      },
-      {
-        "renderId": "character-versus:hunterxhunter:kurapika-vs-blackclover-yami-sukehiro@en",
-        "contentType": "character-versus",
-        "animes": [
-          "hunterxhunter",
-          "blackclover"
-        ],
-        "characters": [
-          "hunterxhunter:kurapika",
-          "blackclover:yami-sukehiro"
-        ],
-        "reasons": [
-          "MAX_SAME_CHARACTER_STREAK"
-        ],
-        "messages": [
-          "character streak: hunterxhunter:kurapika is in the last 1 item(s) (max 1)"
-        ],
-        "potentialScore": 62
-      },
-      {
-        "renderId": "character-versus:hunterxhunter:kurapika-vs-bleach-ichigo-kurosaki@en",
-        "contentType": "character-versus",
-        "animes": [
-          "hunterxhunter",
-          "bleach"
-        ],
-        "characters": [
-          "hunterxhunter:kurapika",
-          "bleach:ichigo-kurosaki"
-        ],
-        "reasons": [
-          "MAX_SAME_CHARACTER_STREAK"
-        ],
-        "messages": [
-          "character streak: hunterxhunter:kurapika is in the last 1 item(s) (max 1)"
-        ],
-        "potentialScore": 62
-      }
-    ],
-    "status": "selected",
-    "selectedId": "guess-character:fullmetalalchemist:edward-elric",
-    "renderId": "guess-character:fullmetalalchemist:edward-elric@en",
-    "contentType": "guess-character",
-    "animes": [
-      "fullmetalalchemist"
-    ],
-    "characters": [
-      "fullmetalalchemist:edward-elric"
-    ],
-    "score": 92.48,
-    "base": 80.48,
-    "reasons": [
-      "coldstart: novelty +25.5, jitter +5.0",
-      "+12 main character"
-    ],
-    "ranked": [
-      {
-        "renderId": "guess-character:fullmetalalchemist:edward-elric@en",
-        "contentType": "guess-character",
-        "animes": [
-          "fullmetalalchemist"
-        ],
-        "score": 92.48,
-        "reasons": [
-          "coldstart: novelty +25.5, jitter +5.0",
-          "+12 main character"
-        ]
-      },
-      {
-        "renderId": "guess-character:onepiece:tony-tony-chopper@en",
-        "contentType": "guess-character",
-        "animes": [
-          "onepiece"
-        ],
-        "score": 91.82,
-        "reasons": [
-          "coldstart: novelty +24.0, jitter +5.8",
-          "+12 main character"
-        ]
-      },
-      {
-        "renderId": "guess-character:onepiece:sanji@en",
-        "contentType": "guess-character",
-        "animes": [
-          "onepiece"
-        ],
-        "score": 91.5,
-        "reasons": [
-          "coldstart: novelty +24.0, jitter +5.5",
-          "+12 main character"
-        ]
-      },
-      {
-        "renderId": "guess-character:onepiece:jinbe@en",
-        "contentType": "guess-character",
-        "animes": [
-          "onepiece"
-        ],
-        "score": 91.17,
-        "reasons": [
-          "coldstart: novelty +24.0, jitter +5.2",
-          "+12 main character"
-        ]
-      },
-      {
-        "renderId": "guess-character:bleach:ichigo-kurosaki@en",
-        "contentType": "guess-character",
-        "animes": [
-          "bleach"
-        ],
-        "score": 90.99,
-        "reasons": [
-          "coldstart: novelty +24.0, jitter +5.0",
-          "+12 main character"
-        ]
-      },
-      {
-        "renderId": "guess-character:dragonball:vegeta@en",
-        "contentType": "guess-character",
-        "animes": [
-          "dragonball"
-        ],
-        "score": 90.97,
-        "reasons": [
-          "coldstart: novelty +24.0, jitter +5.0",
-          "+12 main character"
-        ]
-      }
-    ],
-    "explanation": [
-      "Cold start: 0 scored video(s) < minimumSamples 8 → editorial/variety selection (performance not used yet).",
-      "naruto:sasuke-uchiha, hunterxhunter:kurapika excluded in every format (maxSameCharacterStreak 1).",
-      "Selected guess-character:fullmetalalchemist:edward-elric@en (guess-character, fullmetalalchemist) — coldstart, score 92.48 among 653 valid candidate(s)."
-    ]
-  },
-  "pick": {
-    "contentId": "guess-character:fullmetalalchemist:edward-elric",
-    "renderId": "guess-character:fullmetalalchemist:edward-elric@en",
-    "contentType": "guess-character",
-    "animes": [
-      "fullmetalalchemist"
-    ],
-    "characters": [
-      "fullmetalalchemist:edward-elric"
-    ],
-    "part": null,
-    "partCount": null,
-    "score": 92.48,
-    "reasons": [
-      "coldstart: novelty +25.5, jitter +5.0",
-      "+12 main character"
-    ]
-  },
-  "request": {
-    "template": "guessCharacter",
-    "anime": "fullmetalalchemist",
-    "subject": "edward-elric",
-    "locale": "en",
-    "hook": "These 6 places belong to one Fullmetal Alchemist character.",
-    "hookType": "fact",
-    "hookId": "gc-fact-1",
-    "cta": "How many places did you recognize?",
-    "ctaType": "comment-guess",
-    "selection": {
-      "mode": "coldstart",
-      "score": 92.48,
-      "seed": "feed61:hbb30e3c8:samples0"
-    },
-    "notes": "growth selector (coldstart): coldstart: novelty +25.5, jitter +5.0; +12 main character"
-  },
-  "alternatives": [
-    {
-      "renderId": "guess-character:onepiece:tony-tony-chopper@en",
-      "contentType": "guess-character",
-      "score": 91.82
-    },
-    {
-      "renderId": "guess-character:onepiece:sanji@en",
-      "contentType": "guess-character",
-      "score": 91.5
-    },
-    {
-      "renderId": "guess-character:onepiece:jinbe@en",
-      "contentType": "guess-character",
-      "score": 91.17
-    },
-    {
-      "renderId": "guess-character:bleach:ichigo-kurosaki@en",
-      "contentType": "guess-character",
-      "score": 90.99
-    },
-    {
-      "renderId": "guess-character:dragonball:vegeta@en",
-      "contentType": "guess-character",
-      "score": 90.97
-    }
-  ],
-  "eligible": 653
+  "seed": "",
+  "reason": "publish the existing render first: guess-character:fullmetalalchemist:edward-elric@en (it counts as today's video; no new content)",
+  "alternatives": [],
+  "rejected": {},
+  "considered": 0,
+  "eligible": 0,
+  "trace": null
 }
