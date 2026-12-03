@@ -1,0 +1,18 @@
+{
+  "$schema": "../../schemas/social-content.schema.json",
+  "template": "guessCharacter",
+  "anime": "fullmetalalchemist",
+  "subject": "edward-elric",
+  "locale": "en",
+  "hook": "These 6 places belong to one Fullmetal Alchemist character.",
+  "hookType": "fact",
+  "hookId": "gc-fact-1",
+  "cta": "How many places did you recognize?",
+  "ctaType": "comment-guess",
+  "selection": {
+    "mode": "coldstart",
+    "score": 92.48,
+    "seed": "feed61:hbb30e3c8:samples0"
+  },
+  "notes": "growth selector (coldstart): coldstart: novelty +25.5, jitter +5.0; +12 main character"
+}
