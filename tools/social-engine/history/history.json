@@ -8985,7 +8985,7 @@
       "segment": null,
       "segmentFingerprint": null,
       "createdAt": "2026-12-03T06:14:18.343Z",
-      "updatedAt": "2026-12-03T06:17:05.186Z",
+      "updatedAt": "2026-12-03T06:27:14.350Z",
       "renderStatus": "rendered",
       "renderedAt": "2026-12-03T06:17:05.186Z",
       "outputFile": "tools/social-engine/output/fullmetalalchemist_edward-elric_guess-character_en.mp4",
@@ -9047,9 +9047,86 @@
           "madeForKids": false
         }
       },
-      "publicationStatus": "notPublished",
+      "publicationStatus": "scheduled",
       "publishedAt": null,
-      "platforms": []
+      "platforms": [
+        {
+          "platform": "instagram",
+          "provider": "metricool",
+          "status": "scheduled",
+          "scheduledFor": "2026-12-03T12:00:00+01:00",
+          "scheduledAt": "2026-12-03T06:22:03Z",
+          "publishedAt": null,
+          "failedAt": null,
+          "providerPostId": "452070192",
+          "providerPostUuid": "-5835343353116016402",
+          "plannerUrl": "https://app.metricool.com/planner/calendar?blogId=6468337&openWithPostUuid=-5835343353116016402",
+          "publicUrl": null,
+          "lastError": null,
+          "attempts": 1,
+          "receipts": [
+            "fullmetalalchemist_edward-elric_guess-character_en.instagram.scheduled.0d0972911f18"
+          ],
+          "updatedAt": "2026-12-03T06:27:14.350Z"
+        },
+        {
+          "platform": "facebook",
+          "provider": "metricool",
+          "status": "scheduled",
+          "scheduledFor": "2026-12-03T12:00:00+01:00",
+          "scheduledAt": "2026-12-03T06:22:03Z",
+          "publishedAt": null,
+          "failedAt": null,
+          "providerPostId": "452070249",
+          "providerPostUuid": "3426721890007533107",
+          "plannerUrl": "https://app.metricool.com/planner/calendar?blogId=6468337&openWithPostUuid=3426721890007533107",
+          "publicUrl": null,
+          "lastError": null,
+          "attempts": 1,
+          "receipts": [
+            "fullmetalalchemist_edward-elric_guess-character_en.facebook.scheduled.37aa45a8bab5"
+          ],
+          "updatedAt": "2026-12-03T06:27:14.350Z"
+        },
+        {
+          "platform": "tiktok",
+          "provider": "metricool",
+          "status": "scheduled",
+          "scheduledFor": "2026-12-03T12:00:00+01:00",
+          "scheduledAt": "2026-12-03T06:22:03Z",
+          "publishedAt": null,
+          "failedAt": null,
+          "providerPostId": "452070365",
+          "providerPostUuid": "1690553228768069772",
+          "plannerUrl": "https://app.metricool.com/planner/calendar?blogId=6468337&openWithPostUuid=1690553228768069772",
+          "publicUrl": null,
+          "lastError": null,
+          "attempts": 1,
+          "receipts": [
+            "fullmetalalchemist_edward-elric_guess-character_en.tiktok.scheduled.51c25c0dc60e"
+          ],
+          "updatedAt": "2026-12-03T06:27:14.350Z"
+        },
+        {
+          "platform": "youtube",
+          "provider": "metricool",
+          "status": "scheduled",
+          "scheduledFor": "2026-12-03T12:00:00+01:00",
+          "scheduledAt": "2026-12-03T06:22:03Z",
+          "publishedAt": null,
+          "failedAt": null,
+          "providerPostId": "452070310",
+          "providerPostUuid": "2215947500318314136",
+          "plannerUrl": "https://app.metricool.com/planner/calendar?blogId=6468337&openWithPostUuid=2215947500318314136",
+          "publicUrl": null,
+          "lastError": null,
+          "attempts": 1,
+          "receipts": [
+            "fullmetalalchemist_edward-elric_guess-character_en.youtube.scheduled.84a420b626e8"
+          ],
+          "updatedAt": "2026-12-03T06:27:14.350Z"
+        }
+      ]
     },
     "guess-character:hunterxhunter:killua-zoldyck@en": {
       "renderId": "guess-character:hunterxhunter:killua-zoldyck@en",

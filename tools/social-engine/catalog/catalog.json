@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-03T06:17:06.022Z",
+  "generatedAt": "2026-12-03T06:27:14.374Z",
   "locales": [
     "en",
     "it"
@@ -19349,7 +19349,9 @@
           "renderedLocales": [
             "en"
           ],
-          "scheduledLocales": [],
+          "scheduledLocales": [
+            "en"
+          ],
           "publishedLocales": [],
           "queuedLocales": [],
           "renderedBefore": true,
@@ -19359,12 +19361,12 @@
               "renderId": "guess-character:fullmetalalchemist:edward-elric@en",
               "locale": "en",
               "variant": null,
-              "status": "notPublished",
+              "status": "scheduled",
               "platforms": {
-                "instagram": "notScheduled",
-                "facebook": "notScheduled",
-                "tiktok": "notScheduled",
-                "youtube": "notScheduled"
+                "instagram": "scheduled",
+                "facebook": "scheduled",
+                "tiktok": "scheduled",
+                "youtube": "scheduled"
               }
             }
           ]
@@ -29662,65 +29664,13 @@
     "summary": {
       "rendered": 67,
       "unavailable": 5,
-      "notPublished": 6,
-      "scheduled": 55,
+      "notPublished": 5,
+      "scheduled": 56,
       "partiallyPublished": 3,
       "published": 3,
       "failed": 0
     },
-    "ready": [
-      {
-        "renderId": "guess-character:fullmetalalchemist:edward-elric@en",
-        "contentId": "guess-character:fullmetalalchemist:edward-elric",
-        "anime": "fullmetalalchemist",
-        "subject": "edward-elric",
-        "subjectName": "Edward Elric",
-        "locale": "en",
-        "variant": null,
-        "segment": null,
-        "partNumber": null,
-        "partCount": null,
-        "renderedAt": "2026-12-03T06:17:05.186Z",
-        "durationSeconds": 26,
-        "publicationStatus": "notPublished",
-        "platforms": {
-          "instagram": "notScheduled",
-          "facebook": "notScheduled",
-          "tiktok": "notScheduled",
-          "youtube": "notScheduled"
-        },
-        "artifact": {
-          "name": "animapverse-social-render-47048458678-1",
-          "runId": "47048458678",
-          "runAttempt": "1",
-          "runUrl": "https://github.com/LucaSartorio/MindMapsAnime/actions/runs/47048458678",
-          "video": "videos/fullmetalalchemist_edward-elric_guess-character_en.mp4",
-          "manifest": "manifests/fullmetalalchemist_edward-elric_guess-character_en.manifest.json",
-          "sha256": "8fb4478da0c4cf5b9a809f4b89c94e55e73142a83997ea52776045418c64699e",
-          "cover": "covers/fullmetalalchemist_edward-elric_guess-character_en.cover.png",
-          "expiresAt": "2027-01-02T06:17:05.186Z"
-        },
-        "contentType": "guess-character",
-        "platformMetadata": {
-          "instagramCaption": "These 6 places belong to one Fullmetal Alchemist character.\n\n6 places, one Fullmetal Alchemist character. Guess before the reveal!\n\nDid you get it right? Tell us how many places it took you 👇\n\nSave it for your next rewatch.\n\n#fullmetalalchemist #anime #animemap #AniMapVerse",
-          "tiktokCaption": "These 6 places belong to one Fullmetal Alchemist character. Did you get it right? Tell us how many places it took you 👇 #fullmetalalchemist #anime #animemap #AniMapVerse",
-          "youtubeTitle": "Guess the Fullmetal Alchemist Character From the Places They Visited 🗺️",
-          "youtubeDescription": "These 6 places belong to one Fullmetal Alchemist character.\n\n6 places, one Fullmetal Alchemist character. Guess before the reveal!\n\nDid you get it right? Tell us how many places it took you 👇\n\nInteractive map: https://animapverse.com/en/fullmetal-alchemist/map\n\n#fullmetalalchemist #anime #animemap",
-          "facebookCaption": "These 6 places belong to one Fullmetal Alchemist character.\n\n6 places, one Fullmetal Alchemist character. Guess before the reveal!\n\nDid you get it right? Tell us how many places it took you 👇\n\nInteractive map: https://animapverse.com/en/fullmetal-alchemist/map",
-          "hashtags": [
-            "#fullmetalalchemist",
-            "#anime",
-            "#animemap",
-            "#AniMapVerse"
-          ],
-          "youtube": {
-            "madeForKids": false
-          },
-          "madeForKids": false
-        },
-        "waitFor": {}
-      }
-    ],
+    "ready": [],
     "unavailable": [
       {
         "renderId": "character-journey:naruto:itachi-uchiha@it",

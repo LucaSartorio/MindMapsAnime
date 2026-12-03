@@ -1,0 +1,30 @@
+{
+  "receiptId": "fullmetalalchemist_edward-elric_guess-character_en.instagram.scheduled.0d0972911f18",
+  "outcome": "applied",
+  "transition": {
+    "from": "notScheduled",
+    "to": "scheduled"
+  },
+  "note": null,
+  "appliedAt": "2026-12-03T06:27:14.350Z",
+  "sourceFile": "20261203T062203Z-fullmetalalchemist_edward-elric_guess-character_en-instagram-scheduled.json",
+  "run": {
+    "runId": "47050100402",
+    "runAttempt": "1",
+    "runUrl": "https://github.com/LucaSartorio/MindMapsAnime/actions/runs/47050100402",
+    "workflow": "Social publication state"
+  },
+  "receipt": {
+    "receiptVersion": 1,
+    "renderId": "guess-character:fullmetalalchemist:edward-elric@en",
+    "platform": "instagram",
+    "provider": "metricool",
+    "status": "scheduled",
+    "scheduledFor": "2026-12-03T12:00:00+01:00",
+    "providerPostId": "452070192",
+    "providerPostUuid": "-5835343353116016402",
+    "plannerUrl": "https://app.metricool.com/planner/calendar?blogId=6468337&openWithPostUuid=-5835343353116016402",
+    "recordedAt": "2026-12-03T06:22:03Z",
+    "recordedBy": "chatgpt-work-publishing-agent"
+  }
+}
