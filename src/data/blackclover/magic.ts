@@ -1459,6 +1459,10 @@ export const blackcloverMagic: Jutsu[] = [
       it: "L'incantesimo dello spirito del fuoco: una fiammata che nessuna difesa d'attributo regge a lungo.",
       en: "The fire spirit's spell: a blast of flame no attribute defence holds against for long.",
     },
+    longDescription: {
+      it: "Il Soffio della Salamandra è l'attacco del Salamander, lo spirito del fuoco: una fiammata sprigionata dallo spirito, per questo classificata come Magia degli Spiriti e non come semplice Magia del Fuoco. Appartiene a chi ospita lo spirito: nella storia passa da Fana — l'elfa la cui anima si reincarna in una ragazza del Regno di Diamond con lo stesso nome — a Fuegoleon Vermillion, che Salamander sceglie come ospite dopo il suo risveglio dal coma.",
+      en: "Salamander's Breath is the attack of Salamander, the fire spirit: a blast of flame released by the spirit itself, which is why it is classed as Spirit Magic rather than ordinary Fire Magic. It belongs to whoever hosts the spirit: in the story it passes from Fana — the elf whose soul is reincarnated in a Diamond Kingdom girl of the same name — to Fuegoleon Vermillion, whom Salamander chooses as its host after he wakes from his coma.",
+    },
     canonStatus: 'canon',
     referenceStatus: 'verified',
     tags: ['fuoco', 'spiriti'],

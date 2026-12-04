@@ -295,6 +295,10 @@ export const hxhLocations: Location[] = [
       it: 'Videogioco realizzato col Nen su una vera isola: i giocatori vengono trasportati dentro al gioco.',
       en: 'A Nen-made video game built on a real island: players are transported inside the game.',
     },
+    longDescription: {
+      it: "Greed Island è un gioco creato con il Nen: i giocatori vengono trasportati sull'isola e per completarlo devono riempire le cento caselle della raccolta di carte. Gon e Killua vi entrano sulle tracce di Ging, tra i creatori del gioco; qui si allenano con Biscuit (Gyo, Ko, Ken, Ryu) e Gon mette a punto il suo primo Hatsu, lo Jajanken. L'isola ospita la sfida a dodgeball contro Razor, la minaccia dei Bomber di Genthru e la presenza di Hisoka e di alcuni membri della Brigata Fantasma. Il finale — una carta che li porta davanti a Kite invece che a Ging — apre l'arco delle Formiche Chimera. La sua sotto-mappa mostra le città dell'isola, come Antokiba, Masadora, Soufrabi, Limeiro e Aiai, in posizioni indicative.",
+      en: "Greed Island is a game made with Nen: players are transported onto the island and, to complete it, must fill the hundred slots of its card collection. Gon and Killua enter on the trail of Ging, one of the game's creators; here they train with Biscuit (Gyo, Ko, Ken, Ryu) and Gon develops his first Hatsu, Jajanken. The island hosts the dodgeball challenge against Razor, the threat of Genthru's Bombers, and the presence of Hisoka and some Phantom Troupe members. The ending, a card that leads them to Kite instead of Ging, opens the Chimera Ant arc. Its sub-map shows the island's towns, such as Antokiba, Masadora, Soufrabi, Limeiro and Aiai, in indicative positions.",
+    },
     subMapLevelId: 'hxh-map-greed-island',
     importance: 'main',
     arcIds: ['arc-hxh-greed-island'],
@@ -414,6 +418,10 @@ export const hxhLocations: Location[] = [
     shortDescription: {
       it: "Palazzo reale di East Gorteau, covo del Re delle Formiche Chimera e teatro della battaglia finale dell'arco.",
       en: "Royal palace of East Gorteau, lair of the Chimera Ant King and stage of the arc's final battle.",
+    },
+    longDescription: {
+      it: "East Gorteau è la dittatura che le Formiche Chimera occupano di nascosto per farne il proprio regno, e il suo palazzo reale diventa la tana del Re Meruem e della Guardia Reale. Qui converge l'intero arco: la «Selezione» con cui le Formiche radunano la popolazione per nutrire il Re, l'assalto dell'Associazione Hunter guidato da Netero e aperto dal Dragon Dive di Zeno Zoldyck, gli scontri tra Hunter e Guardia Reale (Knuckle e Shoot contro Menthuthuyoupi, Morel contro Shaiapouf), la furia di Gon contro Neferpitou. È anche il luogo in cui il Re conosce Komugi, la campionessa cieca di Gungi, fino all'ultima partita. Il duello tra Netero e Meruem comincia quando il Re lascia il palazzo insieme a lui e si combatte lontano da qui.",
+      en: "East Gorteau is the dictatorship the Chimera Ants secretly take over to make it their own kingdom, and its royal palace becomes the lair of King Meruem and the Royal Guard. The whole arc converges here: the \"Selection\" through which the Ants gather the population to feed the King, the Hunter Association's assault led by Netero and opened by Zeno Zoldyck's Dragon Dive, the clashes between Hunters and Royal Guard (Knuckle and Shoot against Menthuthuyoupi, Morel against Shaiapouf), and Gon's fury against Neferpitou. It is also where the King comes to know Komugi, the blind Gungi champion, up to their last game. The duel between Netero and Meruem begins when the King leaves the palace with him, and is fought far from it.",
     },
     nationId: 'nation-hxh-east-gorteau',
     subMapLevelId: 'hxh-map-east-gorteau',
