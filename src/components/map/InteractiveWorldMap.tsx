@@ -6,7 +6,7 @@ import {
   ReactFlow,
   ReactFlowProvider,
   useReactFlow,
-  useViewport,
+  useStore,
   getViewportForBounds,
   type Edge,
   type EdgeTypes,
@@ -38,6 +38,7 @@ import { MapLabelsLayer } from './MapLabelsLayer';
 import { markedPlaceIds } from '@/lib/mapMarkers';
 import { afterNextPaint } from '@/lib/afterNextPaint';
 import { MapPinFocusContext, createMapPinFocusStore } from './mapPinFocus';
+import { MapZoomScaleContext, createMapZoomScale, useMapZoomScale } from './mapZoomScale';
 import {
   MAP_BACKGROUND_NODE_ID,
   MAP_FIT_PADDING,
@@ -133,9 +134,10 @@ function InteractiveWorldMapInner({ dataset }: InteractiveWorldMapProps) {
   const openLocationModal = useUiStore((s) => s.openLocationModal);
   const { fitView, setCenter, getZoom, fitBounds } = useReactFlow();
   // Zoom corrente per il clustering. Quantizzato a passi di 0.05 così i cluster
-  // si ricalcolano solo a soglie discrete (non a ogni frame di zoom/pinch).
-  const { zoom } = useViewport();
-  const quantizedZoom = Math.round(zoom * 20) / 20;
+  // si ricalcolano solo a soglie discrete (non a ogni frame di zoom/pinch). Il
+  // selettore restituisce già il valore quantizzato: `useViewport` ri-renderizzava
+  // tutto il canvas (e `<ReactFlow>` con le sue props) a OGNI frame di pan/zoom.
+  const quantizedZoom = useStore((s) => Math.round(s.transform[2] * 20) / 20);
 
   const activeLevel = useMemo(
     () =>
@@ -580,8 +582,13 @@ function InteractiveWorldMapInner({ dataset }: InteractiveWorldMapProps) {
     );
   }, [initialViewport, activeLevel.width, activeLevel.height]);
 
+  // Contro-scala dei pin: scritta sul DOM dei wrapper a ogni passo di zoom, non un re-render per pin.
+  const [zoomScale] = useState(createMapZoomScale);
+  useMapZoomScale(zoomScale, initialViewport?.zoom);
+
   return (
     <MapPinFocusContext.Provider value={pinFocusStore}>
+    <MapZoomScaleContext.Provider value={zoomScale}>
     <div ref={containerRef} className="relative h-full w-full">
       {initialViewport && (
         <ReactFlow
@@ -623,6 +630,7 @@ function InteractiveWorldMapInner({ dataset }: InteractiveWorldMapProps) {
         </ReactFlow>
       )}
     </div>
+    </MapZoomScaleContext.Provider>
     </MapPinFocusContext.Provider>
   );
 }

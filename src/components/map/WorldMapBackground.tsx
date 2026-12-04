@@ -1,5 +1,7 @@
-import { useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
+import { useStore } from '@xyflow/react';
 import type { MapLevel, WorldDataset } from '@/types';
+import { worldMapProgressive } from '@/seo/images';
 
 interface WorldMapBackgroundProps {
   level: MapLevel;
@@ -25,34 +27,96 @@ export function WorldMapBackground({ level, dataset }: WorldMapBackgroundProps) 
     ? dataset.assets.find((a) => a.id === level.backgroundAssetId)
     : undefined;
 
-  const [imgFailed, setImgFailed] = useState(false);
-
-  if (asset?.url && !imgFailed) {
-    return (
-      <img
-        src={asset.url}
-        alt={`Map · ${level.name}`}
-        // È l'elemento più grande della rotta /map (LCP): niente lazy-load, e
-        // priorità alta (è lo stesso URL precaricato dall'HTML statico).
-        loading="eager"
-        decoding="async"
-        {...({ fetchpriority: 'high' } as Record<string, string>)}
-        className="absolute inset-0 h-full w-full object-contain select-none pointer-events-none"
-        draggable={false}
-        onError={() => setImgFailed(true)}
-      />
-    );
-  }
-
-  // Immagine attesa ma non presente → stato neutro con istruzioni
-  if (asset?.url && imgFailed) {
-    return <MissingImagePlaceholder level={level} url={asset.url} />;
+  if (asset?.url) {
+    return <RasterBackground key={asset.url} level={level} url={asset.url} />;
   }
 
   if (level.parentLevelId) {
     return <VillageSubmapPlaceholder level={level} />;
   }
   return <GenericPlaceholder level={level} />;
+}
+
+/**
+ * Mappa raster con caricamento progressivo (F-10, LCP di /map). Se esistono anteprime ridotte
+ * (`worldMapProgressive`) il primo fotogramma usa quella adatta al viewport — la stessa dell'anteprima
+ * statica pre-renderizzata (stesse stringhe `srcset`/`sizes`: il browser sceglie lo stesso file, una sola
+ * richiesta) — e il raster completo sostituisce l'anteprima quando serve:
+ *  - lo zoom richiede più pixel di quelli dell'anteprima (`zoom · larghezza piano · DPR > larghezza anteprima`;
+ *    include una vista iniziale su schermi ad alta densità);
+ *  - oppure al primo gesto sulla mappa (puntatore, rotella, tastiera), l'indizio più forte di uno zoom
+ *    imminente: il raster è già pronto quando serve, ma chi guarda soltanto non lo scarica.
+ * Lo scambio avviene a immagine scaricata e decodificata (nessun lampeggio) sullo stesso elemento <img>: stessa
+ * posizione, nessun nuovo candidato LCP. Niente anteprime (mondi senza `map-previews`, mappe SVG) → <img>
+ * identica a prima. Coordinate, pin e clustering non dipendono dal raster: il piano è `level.width/height`.
+ */
+function RasterBackground({ level, url }: { level: MapLevel; url: string }) {
+  const progressive = useMemo(
+    () => worldMapProgressive({ url, width: level.width, height: level.height }),
+    [url, level.width, level.height],
+  );
+  const [imgFailed, setImgFailed] = useState(false);
+  const [full, setFull] = useState(!progressive);
+  const imgRef = useRef<HTMLImageElement>(null);
+  const [intent, setIntent] = useState(false);
+  // Booleano: il componente si ri-renderizza solo quando lo zoom attraversa la soglia. Solo a `panZoom`
+  // pronto: prima lo store ha il trasform di partenza (zoom 1), non la vista inquadrata, e farebbe
+  // scaricare subito il raster completo.
+  const needsFull = useStore((s) =>
+    progressive && s.panZoom
+      ? s.transform[2] * level.width * (typeof window === 'undefined' ? 1 : window.devicePixelRatio || 1) > progressive.maxWidth
+      : false,
+  );
+  const wantFull = needsFull || intent;
+
+  useEffect(() => {
+    if (full || !progressive || intent) return;
+    const root = imgRef.current?.closest('.react-flow');
+    if (!root) return;
+    const onIntent = () => setIntent(true);
+    const opts = { once: true, passive: true } as const;
+    const events = ['pointerdown', 'wheel', 'keydown'] as const;
+    for (const e of events) root.addEventListener(e, onIntent, opts);
+    return () => {
+      for (const e of events) root.removeEventListener(e, onIntent);
+    };
+  }, [full, progressive, intent]);
+
+  useEffect(() => {
+    if (full || !wantFull) return;
+    let cancelled = false;
+    const probe = new Image();
+    // Solo per l'indizio (nessuno zoom ancora): non deve competere con altro traffico.
+    if (!needsFull) (probe as HTMLImageElement & { fetchPriority?: string }).fetchPriority = 'low';
+    probe.src = url;
+    const done = () => {
+      if (!cancelled) setFull(true);
+    };
+    // decode(): decodifica fuori dal main thread prima dello scambio; se non riesce, `onError` dell'<img> decide.
+    probe.decode().then(done, done);
+    return () => {
+      cancelled = true;
+    };
+  }, [full, wantFull, needsFull, url]);
+
+  if (imgFailed) return <MissingImagePlaceholder level={level} url={url} />;
+  return (
+    <img
+      ref={imgRef}
+      src={url}
+      srcSet={full ? undefined : progressive?.srcSet}
+      sizes={full ? undefined : progressive?.sizes}
+      alt={`Map · ${level.name}`}
+      // È l'elemento più grande della rotta /map (LCP): niente lazy-load, e
+      // priorità alta (è lo stesso file precaricato dall'HTML statico).
+      loading="eager"
+      decoding="async"
+      {...({ fetchpriority: 'high' } as Record<string, string>)}
+      className="absolute inset-0 h-full w-full object-contain select-none pointer-events-none"
+      draggable={false}
+      onError={() => setImgFailed(true)}
+    />
+  );
 }
 
 function MissingImagePlaceholder({

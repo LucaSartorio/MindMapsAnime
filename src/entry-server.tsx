@@ -28,7 +28,7 @@ export { renderHeadHtml } from '@/seo/head';
 export { enumeratePages, enumerateSlugRedirects } from '@/seo/routes';
 export { buildSitemaps } from '@/seo/sitemap';
 export { absoluteUrl, worldPath, mapPath } from '@/seo/paths';
-export { worldMapImage } from '@/seo/images';
+export { worldMapImage, worldMapProgressive } from '@/seo/images';
 export { getWorldUrlSlug } from '@/data/worlds';
 export { getLocalizedText } from '@/utils/localization';
 
