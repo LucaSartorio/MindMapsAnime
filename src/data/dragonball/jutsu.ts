@@ -14,8 +14,12 @@ export const dragonballJutsu: Jutsu[] = [
     type: 'energy_blast',
     characterIds: ['char-dbz-goku', 'char-dbz-master-roshi', 'char-dbz-gohan', 'char-dbz-cell'],
     shortDescription: {
-      it: "L'onda energetica più iconica della serie, creata dal Maestro Muten e insegnata a Goku fin da bambino.",
-      en: "The series' most iconic energy wave, created by Master Roshi and taught to Goku since childhood.",
+      it: "L'onda energetica più iconica della serie, creata dal Maestro Muten e copiata da Goku subito dopo averla vista.",
+      en: "The series' most iconic energy wave, created by Master Roshi and copied by Goku right after seeing it.",
+    },
+    longDescription: {
+      it: "Il Kamehameha debutta nel manga quando il Maestro Muten lo usa per spegnere l'incendio del Monte Fry-Pan, facendo però saltare in aria la montagna (cap. 14); Goku lo ripete subito dopo con un colpo minuscolo (cap. 15). Da lì diventa la firma della serie: Goku lo combina con il Kaio-ken contro il Galick Gun di Vegeta (cap. 231), lo usa in teletrasporto contro Cell (cap. 400-401) e Gohan lo scaglia nello scontro finale dei Cell Games (cap. 414). Oltre a Goku, al Maestro Muten e a Gohan, lo usa perfino Cell, perché è stato creato con le cellule di Goku.",
+      en: "The Kamehameha debuts in the manga when Master Roshi uses it to put out the fire on Mt. Fry-Pan, blowing up the mountain in the process (ch. 14); Goku repeats it right after with a tiny blast (ch. 15). From there it becomes the series' signature: Goku combines it with the Kaio-ken against Vegeta's Galick Gun (ch. 231), uses it with teleportation against Cell (ch. 400-401), and Gohan fires it in the Cell Games' final clash (ch. 414). Beyond Goku, Master Roshi and Gohan, even Cell uses it, because he was built from Goku's cells.",
     },
     canonStatus: 'canon',
     referenceStatus: 'verified',

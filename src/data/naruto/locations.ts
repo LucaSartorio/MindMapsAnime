@@ -632,6 +632,10 @@ export const narutoLocations: Location[] = [
       it: 'Campi della Quarta Guerra Ninja, prossimi al Paese del Ferro.',
       en: 'Battlefields of the Fourth Shinobi World War, near the Land of Iron.',
     },
+    longDescription: {
+      it: "Raccoglie le battaglie della Quarta Guerra Ninja, che nel manga si combattono su più fronti e non in un solo punto: sulla mappa è un unico segnaposto vicino al Paese del Ferro. Qui l'Alleanza degli shinobi affronta l'esercito di Edo Tensei di Kabuto, dopo la dichiarazione di guerra e il discorso di Gaara (cap. 515-520), poi Madara, riportato in vita, contro i cinque Kage (da cap. 560). Il campo di battaglia è anche il luogo in cui Tobi viene smascherato come Obito (cap. 599), in cui il Dieci Code viene risvegliato e in cui cade Neji (cap. 614). Il Team 7 si ritrova al completo sul fronte (cap. 631-632), Might Guy apre l'Ottava Porta contro Madara e Naruto e Sasuke ricevono i poteri del Saggio dei Sei Sentieri. La guerra si chiude con l'Infinite Tsukuyomi (cap. 677) e prosegue contro Kaguya (arco finale), fino alla liberazione dei cercoteri.",
+      en: "It gathers the battles of the Fourth Shinobi World War, which in the manga are fought on several fronts rather than in one spot: on the map it is a single marker near the Land of Iron. Here the Shinobi Alliance faces Kabuto's Edo Tensei army, after the declaration of war and Gaara's speech (ch. 515-520), then the reanimated Madara against the five Kage (from ch. 560). The battlefield is also where Tobi is unmasked as Obito (ch. 599), where the Ten-Tails is awakened and where Neji falls (ch. 614). Team 7 is whole again on the front line (ch. 631-632), Might Guy opens the Eighth Gate against Madara and Naruto and Sasuke receive the powers of the Sage of Six Paths. The war closes with the Infinite Tsukuyomi (ch. 677) and carries on against Kaguya (final arc), until the tailed beasts are freed.",
+    },
     characterIds: [
       'char-naruto',
       'char-sasuke',
@@ -1127,7 +1131,12 @@ export const narutoLocations: Location[] = [
       it: 'I volti degli Hokage scolpiti nella roccia che domina il villaggio.',
       en: 'The Hokage faces carved into the cliff overlooking the village.',
     },
+    longDescription: {
+      it: "Il monumento è scolpito nella parete rocciosa che sovrasta Konoha e ricorda i capi del villaggio, a partire dal Primo e dal Secondo Hokage, Hashirama e Tobirama Senju, seguiti da Hiruzen Sarutobi e Minato Namikaze. È il luogo da cui comincia la storia di Naruto: nel primo capitolo (\"Uzumaki Naruto!\") imbratta i volti per attirare l'attenzione degli abitanti che lo ignorano, e il sogno di vedere un giorno il proprio volto lassù guida tutto ciò che fa dopo. La sua storia lega Hiruzen, Minato e Tsunade, tre degli Hokage, e il ragazzo che sogna di diventarlo. Sulla mappa di Konoha si trova in alto, sopra le case del villaggio.",
+      en: "The monument is carved into the rock face that towers over Konoha and honours the village's leaders, beginning with the First and Second Hokage, Hashirama and Tobirama Senju, followed by Hiruzen Sarutobi and Minato Namikaze. It is where Naruto's story begins: in the first chapter (\"Uzumaki Naruto!\") he defaces the faces to get the attention of villagers who ignore him, and the dream of one day seeing his own face up there drives everything he does afterwards. Its story ties together Hiruzen, Minato and Tsunade, three of the Hokage, and the boy who dreams of becoming one. On the Konoha map it sits high up, above the village's rooftops.",
+    },
     characterIds: ['char-hiruzen', 'char-minato', 'char-tsunade', 'char-naruto'],
+    mangaChapters: ['1'],
     importance: 'main',
     canonStatus: 'canon',
     referenceStatus: 'verified',
