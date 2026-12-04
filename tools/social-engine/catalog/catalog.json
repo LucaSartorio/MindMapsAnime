@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-04T06:15:19.094Z",
+  "generatedAt": "2026-12-04T06:25:55.745Z",
   "locales": [
     "en",
     "it"
@@ -14544,7 +14544,9 @@
           "renderedLocales": [
             "en"
           ],
-          "scheduledLocales": [],
+          "scheduledLocales": [
+            "en"
+          ],
           "publishedLocales": [],
           "queuedLocales": [],
           "renderedBefore": true,
@@ -14554,12 +14556,12 @@
               "renderId": "character-journey:jujutsukaisen:kenjaku@en",
               "locale": "en",
               "variant": null,
-              "status": "notPublished",
+              "status": "scheduled",
               "platforms": {
-                "instagram": "notScheduled",
-                "facebook": "notScheduled",
-                "tiktok": "notScheduled",
-                "youtube": "notScheduled"
+                "instagram": "scheduled",
+                "facebook": "scheduled",
+                "tiktok": "scheduled",
+                "youtube": "scheduled"
               }
             }
           ]
@@ -29679,67 +29681,13 @@
     "summary": {
       "rendered": 68,
       "unavailable": 5,
-      "notPublished": 6,
-      "scheduled": 56,
+      "notPublished": 5,
+      "scheduled": 57,
       "partiallyPublished": 3,
       "published": 3,
       "failed": 0
     },
-    "ready": [
-      {
-        "renderId": "character-journey:jujutsukaisen:kenjaku@en",
-        "contentId": "character-journey:jujutsukaisen:kenjaku",
-        "anime": "jujutsukaisen",
-        "subject": "kenjaku",
-        "subjectName": "Kenjaku",
-        "locale": "en",
-        "variant": null,
-        "segment": null,
-        "partNumber": null,
-        "partCount": null,
-        "renderedAt": "2026-12-04T06:15:18.121Z",
-        "durationSeconds": 25,
-        "publicationStatus": "notPublished",
-        "platforms": {
-          "instagram": "notScheduled",
-          "facebook": "notScheduled",
-          "tiktok": "notScheduled",
-          "youtube": "notScheduled"
-        },
-        "artifact": {
-          "name": "animapverse-social-render-47279366681-1",
-          "runId": "47279366681",
-          "runAttempt": "1",
-          "runUrl": "https://github.com/LucaSartorio/MindMapsAnime/actions/runs/47279366681",
-          "video": "videos/jujutsukaisen_kenjaku_character-journey_en.mp4",
-          "manifest": "manifests/jujutsukaisen_kenjaku_character-journey_en.manifest.json",
-          "sha256": "6eaddf5e43bb873a082e24e5f90e2b4775411821549dce9bb5045ab4b021c68f",
-          "cover": "covers/jujutsukaisen_kenjaku_character-journey_en.cover.png",
-          "expiresAt": "2027-01-03T06:15:18.121Z"
-        },
-        "contentType": "character-journey",
-        "platformMetadata": {
-          "instagramCaption": "Only real Jujutsu Kaisen fans know all these places.\n\nKenjaku's journey across Jujutsu Kaisen: 4 places on the world map.\n\nFollow for more anime journeys.\n\nSave it for your next rewatch.\n\n#jujutsukaisen #jjk #kenjaku #anime #animemap #AniMapVerse",
-          "tiktokCaption": "Only real Jujutsu Kaisen fans know all these places. Follow for more anime journeys. #jujutsukaisen #jjk #kenjaku #anime #animemap",
-          "youtubeTitle": "Every Place Kenjaku Visited 🌀 | Jujutsu Kaisen Journey",
-          "youtubeDescription": "Only real Jujutsu Kaisen fans know all these places.\n\nKenjaku's journey across Jujutsu Kaisen: 4 places on the world map.\n\nSubscribe for more anime journeys.\n\nInteractive map: https://animapverse.com/en/jujutsu-kaisen/characters/kenjaku\n\n#jujutsukaisen #jjk #kenjaku",
-          "facebookCaption": "Only real Jujutsu Kaisen fans know all these places.\n\nKenjaku's journey across Jujutsu Kaisen: 4 places on the world map.\n\nFollow for more anime journeys.\n\nInteractive map: https://animapverse.com/en/jujutsu-kaisen/characters/kenjaku",
-          "hashtags": [
-            "#jujutsukaisen",
-            "#jjk",
-            "#kenjaku",
-            "#anime",
-            "#animemap",
-            "#AniMapVerse"
-          ],
-          "youtube": {
-            "madeForKids": false
-          },
-          "madeForKids": false
-        },
-        "waitFor": {}
-      }
-    ],
+    "ready": [],
     "unavailable": [
       {
         "renderId": "character-journey:naruto:itachi-uchiha@it",

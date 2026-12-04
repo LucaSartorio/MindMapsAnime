@@ -1867,7 +1867,7 @@
       "segment": null,
       "segmentFingerprint": null,
       "createdAt": "2026-12-04T06:11:35.553Z",
-      "updatedAt": "2026-12-04T06:15:18.121Z",
+      "updatedAt": "2026-12-04T06:25:55.726Z",
       "renderStatus": "rendered",
       "renderedAt": "2026-12-04T06:15:18.121Z",
       "outputFile": "tools/social-engine/output/jujutsukaisen_kenjaku_character-journey_en.mp4",
@@ -1931,9 +1931,86 @@
           "madeForKids": false
         }
       },
-      "publicationStatus": "notPublished",
+      "publicationStatus": "scheduled",
       "publishedAt": null,
-      "platforms": []
+      "platforms": [
+        {
+          "platform": "instagram",
+          "provider": "metricool",
+          "status": "scheduled",
+          "scheduledFor": "2026-12-04T12:00:00+01:00",
+          "scheduledAt": "2026-12-04T06:20:12Z",
+          "publishedAt": null,
+          "failedAt": null,
+          "providerPostId": "453647207",
+          "providerPostUuid": "7137456092827896286",
+          "plannerUrl": "https://app.metricool.com/planner/calendar?blogId=6468337&openWithPostUuid=7137456092827896286",
+          "publicUrl": null,
+          "lastError": null,
+          "attempts": 1,
+          "receipts": [
+            "jujutsukaisen_kenjaku_character-journey_en.instagram.scheduled.0d852839c7e8"
+          ],
+          "updatedAt": "2026-12-04T06:25:55.726Z"
+        },
+        {
+          "platform": "facebook",
+          "provider": "metricool",
+          "status": "scheduled",
+          "scheduledFor": "2026-12-04T12:00:00+01:00",
+          "scheduledAt": "2026-12-04T06:20:12Z",
+          "publishedAt": null,
+          "failedAt": null,
+          "providerPostId": "453647414",
+          "providerPostUuid": "-6238038947959651050",
+          "plannerUrl": "https://app.metricool.com/planner/calendar?blogId=6468337&openWithPostUuid=-6238038947959651050",
+          "publicUrl": null,
+          "lastError": null,
+          "attempts": 1,
+          "receipts": [
+            "jujutsukaisen_kenjaku_character-journey_en.facebook.scheduled.2eb06bb4e0bf"
+          ],
+          "updatedAt": "2026-12-04T06:25:55.726Z"
+        },
+        {
+          "platform": "tiktok",
+          "provider": "metricool",
+          "status": "scheduled",
+          "scheduledFor": "2026-12-04T12:00:00+01:00",
+          "scheduledAt": "2026-12-04T06:20:12Z",
+          "publishedAt": null,
+          "failedAt": null,
+          "providerPostId": "453647515",
+          "providerPostUuid": "-47252784030134672",
+          "plannerUrl": "https://app.metricool.com/planner/calendar?blogId=6468337&openWithPostUuid=-47252784030134672",
+          "publicUrl": null,
+          "lastError": null,
+          "attempts": 1,
+          "receipts": [
+            "jujutsukaisen_kenjaku_character-journey_en.tiktok.scheduled.8280b2e08f86"
+          ],
+          "updatedAt": "2026-12-04T06:25:55.726Z"
+        },
+        {
+          "platform": "youtube",
+          "provider": "metricool",
+          "status": "scheduled",
+          "scheduledFor": "2026-12-04T12:00:00+01:00",
+          "scheduledAt": "2026-12-04T06:20:12Z",
+          "publishedAt": null,
+          "failedAt": null,
+          "providerPostId": "453647470",
+          "providerPostUuid": "-8658546533637797226",
+          "plannerUrl": "https://app.metricool.com/planner/calendar?blogId=6468337&openWithPostUuid=-8658546533637797226",
+          "publicUrl": null,
+          "lastError": null,
+          "attempts": 1,
+          "receipts": [
+            "jujutsukaisen_kenjaku_character-journey_en.youtube.scheduled.3807836187f9"
+          ],
+          "updatedAt": "2026-12-04T06:25:55.726Z"
+        }
+      ]
     },
     "character-journey:jujutsukaisen:maki-zenin@en": {
       "renderId": "character-journey:jujutsukaisen:maki-zenin@en",

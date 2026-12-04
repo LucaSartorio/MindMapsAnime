@@ -1,0 +1,30 @@
+{
+  "receiptId": "jujutsukaisen_kenjaku_character-journey_en.instagram.scheduled.0d852839c7e8",
+  "outcome": "applied",
+  "transition": {
+    "from": "notScheduled",
+    "to": "scheduled"
+  },
+  "note": null,
+  "appliedAt": "2026-12-04T06:25:55.726Z",
+  "sourceFile": "20261204T062012Z-jujutsukaisen_kenjaku_character-journey_en-instagram-scheduled.json",
+  "run": {
+    "runId": "47281230193",
+    "runAttempt": "1",
+    "runUrl": "https://github.com/LucaSartorio/MindMapsAnime/actions/runs/47281230193",
+    "workflow": "Social publication state"
+  },
+  "receipt": {
+    "receiptVersion": 1,
+    "renderId": "character-journey:jujutsukaisen:kenjaku@en",
+    "platform": "instagram",
+    "provider": "metricool",
+    "status": "scheduled",
+    "scheduledFor": "2026-12-04T12:00:00+01:00",
+    "providerPostId": "453647207",
+    "providerPostUuid": "7137456092827896286",
+    "plannerUrl": "https://app.metricool.com/planner/calendar?blogId=6468337&openWithPostUuid=7137456092827896286",
+    "recordedAt": "2026-12-04T06:20:12Z",
+    "recordedBy": "chatgpt-work-publishing-agent"
+  }
+}
