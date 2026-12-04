@@ -1856,6 +1856,85 @@
         }
       ]
     },
+    "character-journey:jujutsukaisen:kenjaku@en": {
+      "renderId": "character-journey:jujutsukaisen:kenjaku@en",
+      "contentId": "character-journey:jujutsukaisen:kenjaku",
+      "template": "characterJourney",
+      "anime": "jujutsukaisen",
+      "subject": "kenjaku",
+      "locale": "en",
+      "variant": null,
+      "segment": null,
+      "segmentFingerprint": null,
+      "createdAt": "2026-12-04T06:11:35.553Z",
+      "updatedAt": "2026-12-04T06:15:18.121Z",
+      "renderStatus": "rendered",
+      "renderedAt": "2026-12-04T06:15:18.121Z",
+      "outputFile": "tools/social-engine/output/jujutsukaisen_kenjaku_character-journey_en.mp4",
+      "manifestFile": "tools/social-engine/output/jujutsukaisen_kenjaku_character-journey_en.manifest.json",
+      "sourceFile": "0068-jujutsukaisen_kenjaku_character-journey_en.json",
+      "durationSeconds": 25,
+      "attempts": 1,
+      "lastError": null,
+      "artifact": {
+        "name": "animapverse-social-render-47279366681-1",
+        "runId": "47279366681",
+        "runAttempt": "1",
+        "runUrl": "https://github.com/LucaSartorio/MindMapsAnime/actions/runs/47279366681",
+        "video": "videos/jujutsukaisen_kenjaku_character-journey_en.mp4",
+        "manifest": "manifests/jujutsukaisen_kenjaku_character-journey_en.manifest.json",
+        "sha256": "6eaddf5e43bb873a082e24e5f90e2b4775411821549dce9bb5045ab4b021c68f",
+        "cover": "covers/jujutsukaisen_kenjaku_character-journey_en.cover.png",
+        "expiresAt": "2027-01-03T06:15:18.121Z"
+      },
+      "social": {
+        "contentType": "character-journey",
+        "animes": [
+          "jujutsukaisen"
+        ],
+        "characters": [
+          "jujutsukaisen:kenjaku"
+        ],
+        "characterNames": [
+          "Kenjaku"
+        ],
+        "part": null,
+        "partCount": null,
+        "hookType": "challenge",
+        "hookId": "cj-challenge-1",
+        "hook": "Only real Jujutsu Kaisen fans know all these places.",
+        "ctaType": "follow-for-more",
+        "cta": "Follow for the next journey.",
+        "durationSeconds": 25,
+        "selection": {
+          "mode": "coldstart",
+          "score": 93.74,
+          "seed": "feed62:guess-character:fullmetalalchemist:edward-elric@en:samples0"
+        },
+        "platformMetadata": {
+          "instagramCaption": "Only real Jujutsu Kaisen fans know all these places.\n\nKenjaku's journey across Jujutsu Kaisen: 4 places on the world map.\n\nFollow for more anime journeys.\n\nSave it for your next rewatch.\n\n#jujutsukaisen #jjk #kenjaku #anime #animemap #AniMapVerse",
+          "tiktokCaption": "Only real Jujutsu Kaisen fans know all these places. Follow for more anime journeys. #jujutsukaisen #jjk #kenjaku #anime #animemap",
+          "youtubeTitle": "Every Place Kenjaku Visited 🌀 | Jujutsu Kaisen Journey",
+          "youtubeDescription": "Only real Jujutsu Kaisen fans know all these places.\n\nKenjaku's journey across Jujutsu Kaisen: 4 places on the world map.\n\nSubscribe for more anime journeys.\n\nInteractive map: https://animapverse.com/en/jujutsu-kaisen/characters/kenjaku\n\n#jujutsukaisen #jjk #kenjaku",
+          "facebookCaption": "Only real Jujutsu Kaisen fans know all these places.\n\nKenjaku's journey across Jujutsu Kaisen: 4 places on the world map.\n\nFollow for more anime journeys.\n\nInteractive map: https://animapverse.com/en/jujutsu-kaisen/characters/kenjaku",
+          "hashtags": [
+            "#jujutsukaisen",
+            "#jjk",
+            "#kenjaku",
+            "#anime",
+            "#animemap",
+            "#AniMapVerse"
+          ],
+          "youtube": {
+            "madeForKids": false
+          },
+          "madeForKids": false
+        }
+      },
+      "publicationStatus": "notPublished",
+      "publishedAt": null,
+      "platforms": []
+    },
     "character-journey:jujutsukaisen:maki-zenin@en": {
       "renderId": "character-journey:jujutsukaisen:maki-zenin@en",
       "contentId": "character-journey:jujutsukaisen:maki-zenin",

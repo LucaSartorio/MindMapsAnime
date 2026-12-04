@@ -1,21 +1,8 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-03T06:27:14.374Z",
-  "status": "ready",
+  "generatedAt": "2026-12-04T06:15:19.094Z",
+  "status": "backlog",
   "feedTail": [
-    {
-      "renderId": "character-versus:attackontitan:mikasa-ackerman-vs-fullmetalalchemist-alphonse-elric@en",
-      "contentType": "character-versus",
-      "animes": [
-        "attackontitan",
-        "fullmetalalchemist"
-      ],
-      "characters": [
-        "attackontitan:mikasa-ackerman",
-        "fullmetalalchemist:alphonse-elric"
-      ],
-      "part": null
-    },
     {
       "renderId": "character-journey:hunterxhunter:gon-freecss:part-02@en",
       "contentType": "character-journey",
@@ -72,6 +59,17 @@
         "fullmetalalchemist:edward-elric"
       ],
       "part": null
+    },
+    {
+      "renderId": "character-journey:jujutsukaisen:kenjaku@en",
+      "contentType": "character-journey",
+      "animes": [
+        "jujutsukaisen"
+      ],
+      "characters": [
+        "jujutsukaisen:kenjaku"
+      ],
+      "part": null
     }
   ],
   "rules": {
@@ -92,497 +90,28 @@
     "error": null
   },
   "backlog": {
-    "unpublished": [],
+    "unpublished": [
+      {
+        "renderId": "character-journey:jujutsukaisen:kenjaku@en",
+        "contentType": "character-journey",
+        "renderedAt": "2026-12-04T06:15:18.121Z",
+        "missing": [
+          "instagram",
+          "facebook",
+          "tiktok",
+          "youtube"
+        ]
+      }
+    ],
     "unfinished": [],
     "inProgress": []
   },
   "mode": "coldstart",
-  "seed": "feed62:guess-character:fullmetalalchemist:edward-elric@en:samples0",
-  "rejected": {
-    "JOURNEY_PART_ORDER": 36,
-    "MAX_SAME_CHARACTER_STREAK": 22
-  },
-  "considered": 727,
-  "trace": {
-    "traceVersion": 1,
-    "mode": "coldstart",
-    "seed": "feed62:guess-character:fullmetalalchemist:edward-elric@en:samples0",
-    "analytics": {
-      "coldStart": true,
-      "samples": 0,
-      "contents": 0,
-      "minimumSamples": 8
-    },
-    "recent": [
-      {
-        "renderId": "character-versus:attackontitan:mikasa-ackerman-vs-fullmetalalchemist-alphonse-elric@en",
-        "contentType": "character-versus",
-        "animes": [
-          "attackontitan",
-          "fullmetalalchemist"
-        ],
-        "characters": [
-          "attackontitan:mikasa-ackerman",
-          "fullmetalalchemist:alphonse-elric"
-        ]
-      },
-      {
-        "renderId": "character-journey:hunterxhunter:gon-freecss:part-02@en",
-        "contentType": "character-journey",
-        "animes": [
-          "hunterxhunter"
-        ],
-        "characters": [
-          "hunterxhunter:gon-freecss"
-        ]
-      },
-      {
-        "renderId": "guess-character:blackclover:asta@en",
-        "contentType": "guess-character",
-        "animes": [
-          "blackclover"
-        ],
-        "characters": [
-          "blackclover:asta"
-        ]
-      },
-      {
-        "renderId": "character-journey:dragonball:goku:part-06@en",
-        "contentType": "character-journey",
-        "animes": [
-          "dragonball"
-        ],
-        "characters": [
-          "dragonball:goku"
-        ]
-      },
-      {
-        "renderId": "character-versus:naruto:sasuke-uchiha-vs-hunterxhunter-kurapika@en",
-        "contentType": "character-versus",
-        "animes": [
-          "naruto",
-          "hunterxhunter"
-        ],
-        "characters": [
-          "naruto:sasuke-uchiha",
-          "hunterxhunter:kurapika"
-        ]
-      },
-      {
-        "renderId": "guess-character:fullmetalalchemist:edward-elric@en",
-        "contentType": "guess-character",
-        "animes": [
-          "fullmetalalchemist"
-        ],
-        "characters": [
-          "fullmetalalchemist:edward-elric"
-        ]
-      }
-    ],
-    "constraints": {
-      "sameAnimeStreak": {
-        "animes": [
-          "fullmetalalchemist"
-        ],
-        "length": 1
-      },
-      "forcedAnimeRotation": false,
-      "blockedAnimes": [],
-      "blockedCharacters": [
-        "fullmetalalchemist:edward-elric"
-      ],
-      "characterCooldown": [
-        "attackontitan:mikasa-ackerman",
-        "fullmetalalchemist:alphonse-elric",
-        "hunterxhunter:gon-freecss",
-        "blackclover:asta",
-        "dragonball:goku",
-        "naruto:sasuke-uchiha",
-        "hunterxhunter:kurapika",
-        "fullmetalalchemist:edward-elric"
-      ],
-      "contentTypeStreak": {
-        "contentType": "guess-character",
-        "length": 1
-      }
-    },
-    "hardRulesTriggered": {
-      "JOURNEY_PART_ORDER": 36,
-      "MAX_SAME_CHARACTER_STREAK": 22
-    },
-    "candidates": {
-      "considered": 727,
-      "eligible": 670,
-      "byContentType": {
-        "character-journey": {
-          "considered": 416,
-          "eligible": 379
-        },
-        "guess-character": {
-          "considered": 76,
-          "eligible": 76
-        },
-        "character-versus": {
-          "considered": 235,
-          "eligible": 215
-        }
-      }
-    },
-    "excluded": [
-      {
-        "renderId": "character-journey:fullmetalalchemist:edward-elric:part-01@en",
-        "contentType": "character-journey",
-        "animes": [
-          "fullmetalalchemist"
-        ],
-        "characters": [
-          "fullmetalalchemist:edward-elric"
-        ],
-        "reasons": [
-          "MAX_SAME_CHARACTER_STREAK"
-        ],
-        "messages": [
-          "character streak: fullmetalalchemist:edward-elric is in the last 1 item(s) (max 1)"
-        ],
-        "potentialScore": 62
-      },
-      {
-        "renderId": "character-journey:fullmetalalchemist:edward-elric:part-02@en",
-        "contentType": "character-journey",
-        "animes": [
-          "fullmetalalchemist"
-        ],
-        "characters": [
-          "fullmetalalchemist:edward-elric"
-        ],
-        "reasons": [
-          "JOURNEY_PART_ORDER",
-          "MAX_SAME_CHARACTER_STREAK"
-        ],
-        "messages": [
-          "sequence: Part 2 before Part 1 (never publish parts out of order)",
-          "character streak: fullmetalalchemist:edward-elric is in the last 1 item(s) (max 1)"
-        ],
-        "potentialScore": 62
-      },
-      {
-        "renderId": "character-versus:attackontitan:armin-arlert-vs-fullmetalalchemist-edward-elric@en",
-        "contentType": "character-versus",
-        "animes": [
-          "attackontitan",
-          "fullmetalalchemist"
-        ],
-        "characters": [
-          "attackontitan:armin-arlert",
-          "fullmetalalchemist:edward-elric"
-        ],
-        "reasons": [
-          "MAX_SAME_CHARACTER_STREAK"
-        ],
-        "messages": [
-          "character streak: fullmetalalchemist:edward-elric is in the last 1 item(s) (max 1)"
-        ],
-        "potentialScore": 62
-      },
-      {
-        "renderId": "character-versus:attackontitan:mikasa-ackerman-vs-fullmetalalchemist-edward-elric@en",
-        "contentType": "character-versus",
-        "animes": [
-          "attackontitan",
-          "fullmetalalchemist"
-        ],
-        "characters": [
-          "attackontitan:mikasa-ackerman",
-          "fullmetalalchemist:edward-elric"
-        ],
-        "reasons": [
-          "MAX_SAME_CHARACTER_STREAK"
-        ],
-        "messages": [
-          "character streak: fullmetalalchemist:edward-elric is in the last 1 item(s) (max 1)"
-        ],
-        "potentialScore": 62
-      },
-      {
-        "renderId": "character-versus:attackontitan:reiner-braun-vs-fullmetalalchemist-edward-elric@en",
-        "contentType": "character-versus",
-        "animes": [
-          "attackontitan",
-          "fullmetalalchemist"
-        ],
-        "characters": [
-          "attackontitan:reiner-braun",
-          "fullmetalalchemist:edward-elric"
-        ],
-        "reasons": [
-          "MAX_SAME_CHARACTER_STREAK"
-        ],
-        "messages": [
-          "character streak: fullmetalalchemist:edward-elric is in the last 1 item(s) (max 1)"
-        ],
-        "potentialScore": 62
-      },
-      {
-        "renderId": "character-versus:bleach:ichigo-kurosaki-vs-fullmetalalchemist-edward-elric@en",
-        "contentType": "character-versus",
-        "animes": [
-          "bleach",
-          "fullmetalalchemist"
-        ],
-        "characters": [
-          "bleach:ichigo-kurosaki",
-          "fullmetalalchemist:edward-elric"
-        ],
-        "reasons": [
-          "MAX_SAME_CHARACTER_STREAK"
-        ],
-        "messages": [
-          "character streak: fullmetalalchemist:edward-elric is in the last 1 item(s) (max 1)"
-        ],
-        "potentialScore": 62
-      },
-      {
-        "renderId": "character-versus:bleach:yasutora-chad-sado-vs-fullmetalalchemist-edward-elric@en",
-        "contentType": "character-versus",
-        "animes": [
-          "bleach",
-          "fullmetalalchemist"
-        ],
-        "characters": [
-          "bleach:yasutora-chad-sado",
-          "fullmetalalchemist:edward-elric"
-        ],
-        "reasons": [
-          "MAX_SAME_CHARACTER_STREAK"
-        ],
-        "messages": [
-          "character streak: fullmetalalchemist:edward-elric is in the last 1 item(s) (max 1)"
-        ],
-        "potentialScore": 62
-      },
-      {
-        "renderId": "character-versus:dragonball:goku-vs-fullmetalalchemist-edward-elric@en",
-        "contentType": "character-versus",
-        "animes": [
-          "dragonball",
-          "fullmetalalchemist"
-        ],
-        "characters": [
-          "dragonball:goku",
-          "fullmetalalchemist:edward-elric"
-        ],
-        "reasons": [
-          "MAX_SAME_CHARACTER_STREAK"
-        ],
-        "messages": [
-          "character streak: fullmetalalchemist:edward-elric is in the last 1 item(s) (max 1)"
-        ],
-        "potentialScore": 62
-      },
-      {
-        "renderId": "character-versus:dragonball:piccolo-vs-fullmetalalchemist-edward-elric@en",
-        "contentType": "character-versus",
-        "animes": [
-          "dragonball",
-          "fullmetalalchemist"
-        ],
-        "characters": [
-          "dragonball:piccolo",
-          "fullmetalalchemist:edward-elric"
-        ],
-        "reasons": [
-          "MAX_SAME_CHARACTER_STREAK"
-        ],
-        "messages": [
-          "character streak: fullmetalalchemist:edward-elric is in the last 1 item(s) (max 1)"
-        ],
-        "potentialScore": 62
-      },
-      {
-        "renderId": "character-versus:dragonball:vegeta-vs-fullmetalalchemist-edward-elric@en",
-        "contentType": "character-versus",
-        "animes": [
-          "dragonball",
-          "fullmetalalchemist"
-        ],
-        "characters": [
-          "dragonball:vegeta",
-          "fullmetalalchemist:edward-elric"
-        ],
-        "reasons": [
-          "MAX_SAME_CHARACTER_STREAK"
-        ],
-        "messages": [
-          "character streak: fullmetalalchemist:edward-elric is in the last 1 item(s) (max 1)"
-        ],
-        "potentialScore": 62
-      }
-    ],
-    "status": "selected",
-    "selectedId": "character-journey:jujutsukaisen:kenjaku",
-    "renderId": "character-journey:jujutsukaisen:kenjaku@en",
-    "contentType": "character-journey",
-    "animes": [
-      "jujutsukaisen"
-    ],
-    "characters": [
-      "jujutsukaisen:kenjaku"
-    ],
-    "score": 93.74,
-    "base": 77.74,
-    "reasons": [
-      "coldstart: novelty +22.5, jitter +5.2",
-      "+12 main character",
-      "+4 format below its target share (40% < 50%)"
-    ],
-    "ranked": [
-      {
-        "renderId": "character-journey:jujutsukaisen:kenjaku@en",
-        "contentType": "character-journey",
-        "animes": [
-          "jujutsukaisen"
-        ],
-        "score": 93.74,
-        "reasons": [
-          "coldstart: novelty +22.5, jitter +5.2",
-          "+12 main character",
-          "+4 format below its target share (40% < 50%)"
-        ]
-      },
-      {
-        "renderId": "character-journey:onepiece:sanji:part-01@en",
-        "contentType": "character-journey",
-        "animes": [
-          "onepiece"
-        ],
-        "score": 92.96,
-        "reasons": [
-          "coldstart: novelty +21.0, jitter +6.0",
-          "+12 main character",
-          "+4 format below its target share (40% < 50%)"
-        ]
-      },
-      {
-        "renderId": "character-journey:attackontitan:zeke-yeager@en",
-        "contentType": "character-journey",
-        "animes": [
-          "attackontitan"
-        ],
-        "score": 92.67,
-        "reasons": [
-          "coldstart: novelty +21.5, jitter +5.2",
-          "+12 main character",
-          "+4 format below its target share (40% < 50%)"
-        ]
-      },
-      {
-        "renderId": "character-journey:blackclover:noelle-silva:part-01@en",
-        "contentType": "character-journey",
-        "animes": [
-          "blackclover"
-        ],
-        "score": 92.61,
-        "reasons": [
-          "coldstart: novelty +21.0, jitter +5.6",
-          "+12 main character",
-          "+4 format below its target share (40% < 50%)"
-        ]
-      },
-      {
-        "renderId": "character-journey:dragonball:piccolo:part-01@en",
-        "contentType": "character-journey",
-        "animes": [
-          "dragonball"
-        ],
-        "score": 92.43,
-        "reasons": [
-          "coldstart: novelty +21.0, jitter +5.4",
-          "+12 main character",
-          "+4 format below its target share (40% < 50%)"
-        ]
-      },
-      {
-        "renderId": "character-journey:naruto:kakashi-hatake:part-01@en",
-        "contentType": "character-journey",
-        "animes": [
-          "naruto"
-        ],
-        "score": 92.25,
-        "reasons": [
-          "coldstart: novelty +21.0, jitter +5.3",
-          "+12 main character",
-          "+4 format below its target share (40% < 50%)"
-        ]
-      }
-    ],
-    "explanation": [
-      "Cold start: 0 scored video(s) < minimumSamples 8 → editorial/variety selection (performance not used yet).",
-      "fullmetalalchemist:edward-elric excluded in every format (maxSameCharacterStreak 1).",
-      "Selected character-journey:jujutsukaisen:kenjaku@en (character-journey, jujutsukaisen) — coldstart, score 93.74 among 670 valid candidate(s)."
-    ]
-  },
-  "pick": {
-    "contentId": "character-journey:jujutsukaisen:kenjaku",
-    "renderId": "character-journey:jujutsukaisen:kenjaku@en",
-    "contentType": "character-journey",
-    "animes": [
-      "jujutsukaisen"
-    ],
-    "characters": [
-      "jujutsukaisen:kenjaku"
-    ],
-    "part": null,
-    "partCount": null,
-    "score": 93.74,
-    "reasons": [
-      "coldstart: novelty +22.5, jitter +5.2",
-      "+12 main character",
-      "+4 format below its target share (40% < 50%)"
-    ]
-  },
-  "request": {
-    "template": "characterJourney",
-    "anime": "jujutsukaisen",
-    "subject": "kenjaku",
-    "locale": "en",
-    "hook": "Only real Jujutsu Kaisen fans know all these places.",
-    "hookType": "challenge",
-    "hookId": "cj-challenge-1",
-    "cta": "Follow for the next journey.",
-    "ctaType": "follow-for-more",
-    "selection": {
-      "mode": "coldstart",
-      "score": 93.74,
-      "seed": "feed62:guess-character:fullmetalalchemist:edward-elric@en:samples0"
-    },
-    "notes": "growth selector (coldstart): coldstart: novelty +22.5, jitter +5.2; +12 main character; +4 format below its target share (40% < 50%)"
-  },
-  "alternatives": [
-    {
-      "renderId": "character-journey:onepiece:sanji:part-01@en",
-      "contentType": "character-journey",
-      "score": 92.96
-    },
-    {
-      "renderId": "character-journey:attackontitan:zeke-yeager@en",
-      "contentType": "character-journey",
-      "score": 92.67
-    },
-    {
-      "renderId": "character-journey:blackclover:noelle-silva:part-01@en",
-      "contentType": "character-journey",
-      "score": 92.61
-    },
-    {
-      "renderId": "character-journey:dragonball:piccolo:part-01@en",
-      "contentType": "character-journey",
-      "score": 92.43
-    },
-    {
-      "renderId": "character-journey:naruto:kakashi-hatake:part-01@en",
-      "contentType": "character-journey",
-      "score": 92.25
-    }
-  ],
-  "eligible": 670
+  "seed": "",
+  "reason": "publish the existing render first: character-journey:jujutsukaisen:kenjaku@en (it counts as today's video; no new content)",
+  "alternatives": [],
+  "rejected": {},
+  "considered": 0,
+  "eligible": 0,
+  "trace": null
 }
