@@ -156,16 +156,21 @@ export function EntityImage({
       role="img"
       aria-label={name}
     >
+      {/* Solo il gradiente che serve: l'altro non è mai referenziato e costerebbe
+          4 nodi DOM per ogni scheda negli indici da migliaia di voci. */}
       <defs>
-        <linearGradient id={`g-${uid}`} x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0%" stopColor={light} />
-          <stop offset="100%" stopColor={dark} />
-        </linearGradient>
-        <radialGradient id={`r-${uid}`} cx="50%" cy="42%" r="62%">
-          <stop offset="0%" stopColor={shade(base, 0.45)} />
-          <stop offset="60%" stopColor={base} />
-          <stop offset="100%" stopColor={dark} />
-        </radialGradient>
+        {abilityArt ? (
+          <radialGradient id={`r-${uid}`} cx="50%" cy="42%" r="62%">
+            <stop offset="0%" stopColor={shade(base, 0.45)} />
+            <stop offset="60%" stopColor={base} />
+            <stop offset="100%" stopColor={dark} />
+          </radialGradient>
+        ) : (
+          <linearGradient id={`g-${uid}`} x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stopColor={light} />
+            <stop offset="100%" stopColor={dark} />
+          </linearGradient>
+        )}
       </defs>
 
       {abilityArt ? (
