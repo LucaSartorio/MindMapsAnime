@@ -4,12 +4,12 @@ import { Handle, Position, useStore, type NodeProps } from '@xyflow/react';
 import { cn } from '@/lib/cn';
 import { LOCATION_TYPE_COLOR, LOCATION_TYPE_ICON } from '@/lib/locationTypes';
 import type { Importance, LocationType } from '@/types';
+import { usePinFocus } from './mapPinFocus';
 
 export interface MapNodeData {
   label: string;
   type: LocationType;
   importance: Importance;
-  selected?: boolean;
   highlighted?: boolean;
   /**
    * Luogo evidenziato in rosso da un filtro: un Poneglyph (One Piece) o un
@@ -17,8 +17,8 @@ export interface MapNodeData {
    */
   marked?: boolean;
   hasSubMap?: boolean;
-  /** Focus mode: attenua i pin non collegati all'elemento selezionato. */
-  dimmed?: boolean;
+  // Selezione e focus mode (attenuazione) NON stanno nei `data`: li legge il pin
+  // da `usePinFocus` (vedi `mapPinFocus.ts`), così i nodi restano stabili.
   [key: string]: unknown;
 }
 
@@ -41,9 +41,11 @@ const IMPORTANCE_DOT_RADIUS: Record<Importance, number> = {
   minor: 5,
 };
 
-function MapNodeBase({ data }: NodeProps) {
+function MapNodeBase({ id, data }: NodeProps) {
   const { t } = useTranslation();
   const d = data as MapNodeData;
+  const focus = usePinFocus(id);
+  const selected = focus === 'selected';
   // React Flow posiziona il nodo dal suo angolo in alto a sinistra. Per far
   // combaciare il CENTRO del pallino con la coordinata (loc.x, loc.y) — quindi
   // con il puntino rosso della mappa — trasliamo la riga di mezza altezza e di
@@ -52,12 +54,12 @@ function MapNodeBase({ data }: NodeProps) {
   // Colore di categoria del marker. Gli stati speciali (marcato / selezionato
   // / evidenziato) hanno la precedenza e usano le classi dedicate qui sotto.
   const categoryColor = LOCATION_TYPE_COLOR[d.type];
-  const special = !!d.marked || !!d.selected || !!d.highlighted;
+  const special = !!d.marked || selected || !!d.highlighted;
   // Focus mode (UX-02): si attenuano solo il pallino e l'icona di tipo; il testo
   // dell'etichetta resta a contrasto AA (WCAG 1.4.3) e il pin resta un nodo
   // focusabile e cliccabile con il suo nome. Hover e focus da tastiera
   // ripristinano l'enfasi piena (regole `.map-pin[data-dimmed]` in globals.css).
-  const dimmed = !!d.dimmed && !d.selected && !d.highlighted;
+  const dimmed = focus === 'dimmed' && !d.highlighted;
   // Dimensione COSTANTE a schermo: React Flow scala i nodi con lo zoom, quindi
   // le etichette crescevano insieme allo zoom e si sovrapponevano sempre
   // (avvicinarsi non le separava). Contro-scalando di 1/zoom il fattore si
@@ -101,7 +103,7 @@ function MapNodeBase({ data }: NodeProps) {
           IMPORTANCE_SIZE[d.importance],
           d.marked
             ? 'bg-red-500 ring-red-300 shadow-[0_0_6px_rgba(239,68,68,0.9)]'
-            : d.selected
+            : selected
               ? 'bg-ember-400 ring-ember-200 shadow-ember'
               : d.highlighted
                 ? 'bg-ember-500 ring-ember-300/70'
@@ -116,7 +118,7 @@ function MapNodeBase({ data }: NodeProps) {
           IMPORTANCE_TEXT[d.importance],
           d.marked
             ? 'bg-red-950/80 border-red-500/70 text-red-100'
-            : d.selected
+            : selected
               ? 'bg-ember-900/80 border-ember-500/70 text-ember-100'
               : d.highlighted
                 ? 'bg-ember-900/40 border-ember-600/50 text-ember-100'

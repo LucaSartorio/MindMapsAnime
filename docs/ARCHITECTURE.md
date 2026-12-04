@@ -218,9 +218,18 @@ via `pngjs`) emit coordinates already converted to the flow plane — paste thei
 
 ### Focus mode & route stepper (narrative interactions)
 - **Focus mode**: when a location or route is selected, `InteractiveWorldMap` computes a "related"
-  set (same arc / same characters / same route) and passes `dimmed` to the unrelated `MapNode`s, so
+  set (same arc / same characters / same route) and dims the unrelated `MapNode`s, so
   the connected context stands out. `MapFocusBreadcrumb` shows what's in focus + an "exit" that
   clears the selection; clicking the map pane (`onPaneClick`) also exits.
+- **Pin click performance (INP)**: selection and focus are **not** in the React Flow node `data`.
+  They live in a per-map store (`mapPinFocus.ts`, `usePinFocus(id)`) that each pin reads with a
+  primitive selector, so a click re-renders only the pins whose state changes. Node objects stay
+  identical across selections (`samePinNode` reuses the previous object): React Flow compares nodes
+  by identity, and a new object resets its internal node's `measured` size (we pass no
+  `onNodesChange`), which forces every pin to be re-measured. The location scheda opens in the task after the
+  click's paint (`afterNextPaint`), so the click frame paints only the selection; a newer pin or pane
+  click cancels a pending open. Measured on `/en/naruto/map` (1280×800, CPU 4×, Event Timing): pin
+  open 336 → 176 ms median.
 - **Route stepper** (`src/components/map/RouteStepper.tsx`, embedded in `RouteDetailsModal`): "follow
   the route" — Prev/Next + auto **Play** walk the map through a route's steps by setting
   `selectedRoute` + `selectedLocation` in the store (the canvas centres/highlights each step). No

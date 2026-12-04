@@ -36,6 +36,8 @@ import { WorldMapBackground } from './WorldMapBackground';
 import { MapBoundaryOverlay } from './MapBoundaryOverlay';
 import { MapLabelsLayer } from './MapLabelsLayer';
 import { markedPlaceIds } from '@/lib/mapMarkers';
+import { afterNextPaint } from '@/lib/afterNextPaint';
+import { MapPinFocusContext, createMapPinFocusStore } from './mapPinFocus';
 import {
   MAP_BACKGROUND_NODE_ID,
   MAP_FIT_PADDING,
@@ -73,6 +75,40 @@ const FIT_VIEW_OPTIONS = {
  * "intrappolati" in un badge che non si apre. `maxZoom` del canvas è 3.
  */
 const CLUSTER_OFF_ZOOM = 2.6;
+
+type PinOrClusterNode = Node<MapNodeData | MapClusterNodeData>;
+
+/**
+ * Stesso contenuto visivo (posizione, nome accessibile, `data`)? Serve a riusare
+ * l'oggetto nodo precedente: React Flow confronta i nodi per identità e, per un
+ * oggetto nuovo, ricrea il nodo interno azzerandone la misura (→ rimisura). Le
+ * chiavi di `data` sono primitive, tranne `bbox` dei cluster (confrontato per campi).
+ */
+function samePinNode(a: PinOrClusterNode, b: PinOrClusterNode): boolean {
+  if (
+    a.type !== b.type ||
+    a.position.x !== b.position.x ||
+    a.position.y !== b.position.y ||
+    a.ariaLabel !== b.ariaLabel
+  )
+    return false;
+  const da = a.data as Record<string, unknown>;
+  const db = b.data as Record<string, unknown>;
+  const keys = Object.keys(da);
+  if (keys.length !== Object.keys(db).length) return false;
+  for (const k of keys) {
+    const va = da[k];
+    const vb = db[k];
+    if (va === vb) continue;
+    if (k === 'bbox') {
+      const ba = va as MapClusterNodeData['bbox'];
+      const bb = vb as MapClusterNodeData['bbox'];
+      if (ba.x === bb.x && ba.y === bb.y && ba.width === bb.width && ba.height === bb.height) continue;
+    }
+    return false;
+  }
+  return true;
+}
 
 export function InteractiveWorldMap(props: InteractiveWorldMapProps) {
   return (
@@ -167,6 +203,15 @@ function InteractiveWorldMapInner({ dataset }: InteractiveWorldMapProps) {
     return set;
   }, [selectedLocationId, selectedRouteId, route, graph]);
 
+  // Selezione e focus arrivano ai pin da uno store dedicato (non dai `data` dei
+  // nodi): cliccare un pin ri-renderizza solo i pin il cui stato cambia, senza
+  // ricreare (e far rimisurare a React Flow) tutti i nodi. Aggiornato in un layout
+  // effect: stesso task del click, prima del paint → nessun fotogramma incoerente.
+  const [pinFocusStore] = useState(createMapPinFocusStore);
+  useLayoutEffect(() => {
+    pinFocusStore.setState({ selectedId: selectedLocationId, relatedIds: focusRelatedIds });
+  }, [pinFocusStore, selectedLocationId, focusRelatedIds]);
+
   // Layer nodi (sfondo, confini, labels): dipendono SOLO da livello+dataset,
   // non dalla selezione. Memoizzati a parte così cliccare un pin non
   // ricostruisce (né ri-renderizza) l'overlay confini SVG e le labels —
@@ -253,10 +298,15 @@ function InteractiveWorldMapInner({ dataset }: InteractiveWorldMapProps) {
     [dataset, filters.highlightMarkers],
   );
 
-  // Pin location + cluster: derivati dalle voci clusterizzate. I singoli pin
-  // dipendono da selezione/locale; i cluster dal solo zoom quantizzato.
-  const pinNodes = useMemo<Node<MapNodeData | MapClusterNodeData>[]>(() => {
-    return clusterEntries.map((entry) => {
+  // Pin location + cluster: derivati dalle voci clusterizzate. Un nodo il cui
+  // contenuto non cambia mantiene l'oggetto precedente (`samePinNode`): così una
+  // selezione — che ricalcola i cluster per tenere fuori il pin selezionato —
+  // non rinnova i nodi rimasti uguali.
+  const pinNodeCache = useRef(new Map<string, PinOrClusterNode>());
+  const pinNodes = useMemo<PinOrClusterNode[]>(() => {
+    const prev = pinNodeCache.current;
+    const next = new Map<string, PinOrClusterNode>();
+    const out = clusterEntries.map((entry): PinOrClusterNode => {
       if (entry.kind === 'cluster') {
         const c = entry.cluster;
         return {
@@ -287,23 +337,27 @@ function InteractiveWorldMapInner({ dataset }: InteractiveWorldMapProps) {
           label,
           type: loc.type,
           importance: loc.importance,
-          selected: loc.id === selectedLocationId,
           highlighted: highlightedLocationIds.has(loc.id),
           marked: (filters.highlightPoneglyphs && !!loc.poneglyph) || markedIds.has(loc.id),
           hasSubMap: !!loc.subMapLevelId,
-          dimmed: !!focusRelatedIds && !focusRelatedIds.has(loc.id),
         },
         draggable: false,
         selectable: true,
       };
+    }).map((node) => {
+      const old = prev.get(node.id);
+      const stable = old && samePinNode(old, node) ? old : node;
+      next.set(node.id, stable);
+      return stable;
     });
+    pinNodeCache.current = next;
+    return out;
   }, [
     clusterEntries,
-    selectedLocationId,
     highlightedLocationIds,
     filters.highlightPoneglyphs,
     markedIds,
-    focusRelatedIds,
+    poneglyphIds,
     locale,
   ]);
 
@@ -435,6 +489,10 @@ function InteractiveWorldMapInner({ dataset }: InteractiveWorldMapProps) {
     return () => clearTimeout(id);
   }, [selectedLocationId, spreadLocations, setCenter, getZoom]);
 
+  // Apertura della scheda rinviata a dopo il paint del click (vedi handleNodeClick).
+  const cancelPendingOpen = useRef<(() => void) | null>(null);
+  useEffect(() => () => cancelPendingOpen.current?.(), []);
+
   function handleNodeClick(_: unknown, node: Node) {
     // ignora layer
     if (node.id.startsWith('__layer-')) return;
@@ -453,12 +511,23 @@ function InteractiveWorldMapInner({ dataset }: InteractiveWorldMapProps) {
       );
       return;
     }
+    // INP: la selezione (pin evidenziato + focus mode) è il feedback immediato e
+    // si dipinge nel fotogramma del click; la scheda — il montaggio più costoso —
+    // si apre nel task subito dopo quel paint. Un nuovo click annulla l'apertura
+    // ancora in attesa, così vince sempre l'ultimo pin scelto.
     setSelectedLocation(node.id);
-    openLocationModal(node.id);
+    cancelPendingOpen.current?.();
+    const id = node.id;
+    cancelPendingOpen.current = afterNextPaint(() => {
+      cancelPendingOpen.current = null;
+      openLocationModal(id);
+    });
   }
   // Click sullo sfondo mappa: esce dal focus (deseleziona). Con una scheda
   // aperta lo scrim la intercetta prima, quindi qui arriva solo a mappa "libera".
   function handlePaneClick() {
+    cancelPendingOpen.current?.();
+    cancelPendingOpen.current = null;
     if (selectedLocationId || selectedRouteId) resetSelections();
   }
   function handleNodeDoubleClick(_: unknown, node: Node) {
@@ -512,6 +581,7 @@ function InteractiveWorldMapInner({ dataset }: InteractiveWorldMapProps) {
   }, [initialViewport, activeLevel.width, activeLevel.height]);
 
   return (
+    <MapPinFocusContext.Provider value={pinFocusStore}>
     <div ref={containerRef} className="relative h-full w-full">
       {initialViewport && (
         <ReactFlow
@@ -553,5 +623,6 @@ function InteractiveWorldMapInner({ dataset }: InteractiveWorldMapProps) {
         </ReactFlow>
       )}
     </div>
+    </MapPinFocusContext.Provider>
   );
 }
