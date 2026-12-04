@@ -306,7 +306,7 @@ export const SEO_STRINGS: Record<SeoLocale, SeoStrings> = {
     about: {
       title: 'Qué es AniMapVerse',
       description:
-        'AniMapVerse es un proyecto no oficial de fans que convierte los mundos de anime y manga en mapas interactivos: qué es, cómo se construyen los datos y cómo informar de un error.',
+        'Proyecto no oficial de fans que convierte los mundos de anime y manga en mapas interactivos: cómo se construyen los datos y cómo informar de un error.',
     },
     support: {
       title: 'Apoya AniMapVerse',
@@ -399,7 +399,7 @@ export const SEO_STRINGS: Record<SeoLocale, SeoStrings> = {
     about: {
       title: 'Qu\'est-ce qu\'AniMapVerse',
       description:
-        'AniMapVerse est un projet de fans non officiel qui transforme les mondes d\'anime et de manga en cartes interactives : ce que c\'est, comment les données sont construites et comment signaler une erreur.',
+        'Projet de fans non officiel : les mondes d\'anime et de manga en cartes interactives, comment les données sont construites et comment signaler une erreur.',
     },
     support: {
       title: 'Soutenir AniMapVerse',

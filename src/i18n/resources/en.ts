@@ -529,7 +529,7 @@ export const en = {
     ],
     correctionsTitle: 'Found an error? How to report it',
     correctionsBody:
-      'Names, facts or chapter and episode references may be wrong or incomplete. Use the form to report a correction or suggest an improvement: name and email are optional, and the report goes straight to the project owner. You can also reach the project on its official channels.',
+      'Names, facts or chapter and episode references may be wrong or incomplete. Use the form to report a correction or suggest an improvement: name and email are optional, and the report is emailed to the project owner through a form service (Web3Forms; see the privacy policy). You can also reach the project on its official channels.',
     channelsIntro: 'Official channels:',
     rightsTitle: 'Unofficial project and rights',
     rightsBody:

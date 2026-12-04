@@ -527,7 +527,7 @@ export const de = {
     ],
     correctionsTitle: 'Einen Fehler gefunden? So meldest du ihn',
     correctionsBody:
-      'Namen, Fakten oder Verweise auf Kapitel und Episoden können falsch oder unvollständig sein. Nutze das Formular, um eine Korrektur zu melden oder eine Verbesserung vorzuschlagen: Name und E-Mail sind optional, und die Meldung geht direkt an den Projektverantwortlichen. Du kannst das Projekt auch über die offiziellen Kanäle erreichen.',
+      'Namen, Fakten oder Verweise auf Kapitel und Episoden können falsch oder unvollständig sein. Nutze das Formular, um eine Korrektur zu melden oder eine Verbesserung vorzuschlagen: Name und E-Mail sind optional, und die Meldung wird über einen Formulardienst (Web3Forms; siehe Datenschutzerklärung) per E-Mail an den Projektverantwortlichen gesendet. Du kannst das Projekt auch über die offiziellen Kanäle erreichen.',
     channelsIntro: 'Offizielle Kanäle:',
     rightsTitle: 'Inoffizielles Projekt und Rechte',
     rightsBody:

@@ -527,7 +527,7 @@ export const fr = {
     ],
     correctionsTitle: 'Une erreur ? Comment la signaler',
     correctionsBody:
-      'Les noms, les faits ou les références aux chapitres et aux épisodes peuvent être erronés ou incomplets. Utilisez le formulaire pour signaler une correction ou proposer une amélioration : le nom et l’adresse e-mail sont facultatifs, et le signalement parvient directement au responsable du projet. Vous pouvez aussi contacter le projet sur ses canaux officiels.',
+      'Les noms, les faits ou les références aux chapitres et aux épisodes peuvent être erronés ou incomplets. Utilisez le formulaire pour signaler une correction ou proposer une amélioration : le nom et l’adresse e-mail sont facultatifs, et le signalement est envoyé par e-mail au responsable du projet via un service de formulaires (Web3Forms ; voir la politique de confidentialité). Vous pouvez aussi contacter le projet sur ses canaux officiels.',
     channelsIntro: 'Canaux officiels :',
     rightsTitle: 'Projet non officiel et droits',
     rightsBody:

@@ -532,7 +532,7 @@ export const it = {
     ],
     correctionsTitle: 'Hai trovato un errore? Come segnalarlo',
     correctionsBody:
-      'Nomi, fatti o riferimenti a capitoli ed episodi possono essere errati o incompleti. Usa il modulo per segnalare una correzione o proporre una miglioria: nome ed email sono facoltativi e la segnalazione arriva direttamente al titolare del progetto. Puoi anche contattare il progetto sui canali ufficiali.',
+      'Nomi, fatti o riferimenti a capitoli ed episodi possono essere errati o incompleti. Usa il modulo per segnalare una correzione o proporre una miglioria: nome ed email sono facoltativi e la segnalazione viene inviata via email al titolare del progetto tramite un servizio di moduli (Web3Forms; vedi l\'informativa privacy). Puoi anche contattare il progetto sui canali ufficiali.',
     channelsIntro: 'Canali ufficiali:',
     rightsTitle: 'Progetto non ufficiale e diritti',
     rightsBody:

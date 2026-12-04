@@ -2,7 +2,7 @@ import { useEffect } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { Card } from '@/components/common/Card';
-import { SOCIAL_LINKS } from '@/components/layout/Footer';
+import { SOCIAL_LINKS } from '@/components/layout/socialLinks';
 import { Seo } from '@/components/seo/Seo';
 import { SITE } from '@/seo/config';
 import { ABOUT_CORRECTIONS_ID, homePath } from '@/seo/paths';

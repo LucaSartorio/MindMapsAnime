@@ -165,12 +165,12 @@ export function EntityPage({
 
   const facts: { label: string; value: ReactNode }[] = [];
   const sections: ReactNode[] = [];
-  const addRefs = (key: string, title: string, refs: EntityRef[]) => {
+  const addRefs = (key: string, title: string, refs: EntityRef[], limit = REL_LIMIT) => {
     const withPages = refs.filter((r) => refPath(lang, dataset, r));
     if (withPages.length === 0) return;
     sections.push(
       <Section key={key} id={key} title={title} count={withPages.length}>
-        <RefLinks dataset={dataset} lang={lang} refs={withPages} limit={REL_LIMIT} />
+        <RefLinks dataset={dataset} lang={lang} refs={withPages} limit={limit} />
       </Section>,
     );
   };
@@ -541,9 +541,8 @@ export function EntityPage({
         t('seoPages.sameUsersAbilities', { term: abilityTerm }),
         [...sameUsers.entries()]
           .sort(([, a], [, b]) => b.shared - a.shared || a.distance - b.distance)
-          .map(([ref]) => ({ type: 'technique' as const, id: ref }))
-          .filter((ref) => refPath(lang, dataset, ref))
-          .slice(0, SAME_USERS_LIMIT),
+          .map(([ref]) => ({ type: 'technique' as const, id: ref })),
+        SAME_USERS_LIMIT,
       );
       addRefs('factions', factionsTerm, ctx.factions);
       break;

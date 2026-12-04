@@ -12,6 +12,7 @@ import { refPath } from '@/seo/links';
 import type { ResolvedPage } from '@/seo/metadata';
 import { aboutCorrectionsPath, categoryPath, timelinePath } from '@/seo/paths';
 import { useSeoLang } from '@/seo/useSeoLang';
+import { useReportStore } from '@/store/useReportStore';
 
 /**
  * Mattoni condivisi delle pagine SEO (landing, entità, directory, timeline).
@@ -180,7 +181,11 @@ export function SourceNote({ dataset }: { dataset: WorldDataset }) {
   return (
     <aside className="text-xs text-ink-300 leading-relaxed border-t border-ink-800/70 pt-4">
       {t('seoPages.sourceNote', { world: title, owners: owners || title })}{' '}
-      <Link to={aboutCorrectionsPath(lang)} className="text-chakra-300 underline hover:text-chakra-200">
+      <Link
+        to={aboutCorrectionsPath(lang)}
+        onClick={() => useReportStore.getState().setSourcePage(window.location.href)}
+        className="text-chakra-300 underline hover:text-chakra-200"
+      >
         {t('seoPages.reportError')}
       </Link>
     </aside>
