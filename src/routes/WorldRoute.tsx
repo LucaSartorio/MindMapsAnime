@@ -17,6 +17,7 @@ import { Seo } from '@/components/seo/Seo';
 import { ErrorBoundary } from '@/components/common/ErrorBoundary';
 import { ModalDeepLink } from '@/components/modals/ModalDeepLink';
 import { resolveSeoPath, type ResolvedPage } from '@/seo/metadata';
+import { buildWorldGraph } from '@/lib/graph';
 import {
   CharactersPage,
   ClansAndFactionsPage,
@@ -101,6 +102,20 @@ export function WorldRoute() {
       cancelled = true;
     };
   }, [slug]);
+
+  // PERF-08 (INP): the knowledge graph (memoized per dataset) is otherwise built inside the FIRST tap that needs it:
+  // opening a character/location scheda (relation groups) or the first search query. On the One Piece characters
+  // index that was ~55 % of the tap's processing time (4× CPU). Build it once while the browser is idle instead.
+  useEffect(() => {
+    if (!dataset) return;
+    const run = () => void buildWorldGraph(dataset);
+    if (typeof window.requestIdleCallback === 'function') {
+      const id = window.requestIdleCallback(run, { timeout: 5000 });
+      return () => window.cancelIdleCallback(id);
+    }
+    const id = setTimeout(run, 2000); // Safari: no requestIdleCallback
+    return () => clearTimeout(id);
+  }, [dataset]);
 
   const resolved = useMemo<ResolvedPage | null>(
     () =>

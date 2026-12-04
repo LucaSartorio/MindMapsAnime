@@ -41,9 +41,17 @@ export function AppRoutes() {
   );
 }
 
+/**
+ * PERF-05 (INP): route changes render as React transitions (React Router's v7 default), so a click on a link is
+ * answered by the next frame instead of after a synchronous render + commit of the whole new page (150-400 ms on a
+ * mid-range phone). `NavigationProgress` (in `AppShell`) paints the immediate feedback. The first render and
+ * hydration are unaffected (transitions only apply to history updates).
+ */
+const ROUTER_FUTURE = { v7_startTransition: true } as const;
+
 export function AppRouter() {
   return (
-    <BrowserRouter>
+    <BrowserRouter future={ROUTER_FUTURE}>
       <AppRoutes />
     </BrowserRouter>
   );
