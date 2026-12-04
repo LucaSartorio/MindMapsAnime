@@ -1,4 +1,4 @@
-import { Suspense, lazy, type ReactNode } from 'react';
+import { Component, Suspense, lazy, type ComponentType, type ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 import { TopNav } from './TopNav';
 import { Footer } from './Footer';
@@ -8,7 +8,27 @@ import { useHydrated } from '@/lib/useHydrated';
 import { NavigationProgress } from './NavigationProgress';
 
 /** Chunk a parte: il form di segnalazione serve solo dopo un'apertura esplicita (mai al primo paint). */
-const ReportModal = lazy(() => import('@/components/report/ReportModal').then((m) => ({ default: m.ReportModal })));
+const loadReportModal = () => lazy(() => import('@/components/report/ReportModal').then((m) => ({ default: m.ReportModal })));
+let ReportModal: ComponentType = loadReportModal();
+
+/**
+ * Se il chunk non arriva (offline, deploy che ha rimosso il vecchio hash) il modale si chiude senza far cadere
+ * l'app nell'ErrorBoundary globale; il lazy viene ricreato, così il clic successivo riprova l'import.
+ */
+class ReportModalBoundary extends Component<{ children: ReactNode }, { failed: boolean }> {
+  state = { failed: false };
+  static getDerivedStateFromError() {
+    return { failed: true };
+  }
+  componentDidCatch(error: unknown) {
+    console.error('ReportModal non caricato:', error);
+    ReportModal = loadReportModal();
+    useReportStore.getState().close();
+  }
+  render() {
+    return this.state.failed ? null : this.props.children;
+  }
+}
 
 interface AppShellProps {
   children: ReactNode;
@@ -50,9 +70,11 @@ export function AppShell({ children }: AppShellProps) {
       <Footer />
       <CookieConsent />
       {hydrated && reportOpen && (
-        <Suspense fallback={null}>
-          <ReportModal />
-        </Suspense>
+        <ReportModalBoundary>
+          <Suspense fallback={null}>
+            <ReportModal />
+          </Suspense>
+        </ReportModalBoundary>
       )}
     </div>
   );

@@ -162,7 +162,8 @@ for (const { file, type } of samplePages()) {
       } else {
         const href = attr(tag, 'href') ?? '';
         mapImg = size(href);
-        if (!href.endsWith('.svg') && !Number.isNaN(mapImg) && mapImg > BUDGET.mapRasterMax) {
+        if (Number.isNaN(mapImg)) violations.push(`${file}: /map image preload references a missing file (${href})`);
+        else if (!href.endsWith('.svg') && mapImg > BUDGET.mapRasterMax) {
           violations.push(`${file}: /map preloads a ${(mapImg / KB).toFixed(0)} KB raster without imagesrcset previews > ${BUDGET.mapRasterMax / KB} KB (scripts/map-previews.py)`);
         }
       }

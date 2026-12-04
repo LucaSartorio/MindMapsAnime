@@ -55,7 +55,11 @@ export function CookieConsent() {
     if (!bannerVisible) return;
     let timer: ReturnType<typeof setTimeout> | undefined;
     const raf = requestAnimationFrame(() => {
-      timer = setTimeout(() => bannerRef.current?.focus({ preventScroll: true }), 0);
+      timer = setTimeout(() => {
+        // Non rubare il focus a chi ha già iniziato a interagire (skip link, campo con autofocus…).
+        const active = document.activeElement;
+        if (!active || active === document.body) bannerRef.current?.focus({ preventScroll: true });
+      }, 0);
     });
     return () => {
       cancelAnimationFrame(raf);

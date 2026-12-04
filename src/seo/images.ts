@@ -67,10 +67,14 @@ export interface MapRasterPreview {
 
 export function worldMapProgressive(image: { url: string; width: number; height: number }): MapRasterPreview | undefined {
   const candidates = previewCandidates(image.url);
-  if (!candidates.length || !(image.width > 0) || !(image.height > 0)) return undefined;
+  // Dimensioni arrotondate come in `worldMapImage`: preload, anteprima statica e mappa interattiva devono
+  // produrre la STESSA stringa `sizes` (altrimenti il browser può scegliere due file diversi).
+  const width = Math.round(image.width);
+  const height = Math.round(image.height);
+  if (!candidates.length || !(width > 0) || !(height > 0)) return undefined;
   // Il piano è inquadrato con padding 0.18 (`MAP_FIT_PADDING`): larghezza ≈ min(100vw, 100vh · w/h) / 1.18.
   const vw = 100 / 1.18;
-  const vh = (vw * image.width) / image.height;
+  const vh = (vw * width) / height;
   return {
     srcSet: candidates.map(([w, u]) => `${u} ${w}w`).join(', '),
     sizes: `min(${vw.toFixed(1)}vw, ${vh.toFixed(1)}vh)`,

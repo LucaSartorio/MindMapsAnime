@@ -57,14 +57,19 @@ function RasterBackground({ level, url }: { level: MapLevel; url: string }) {
   );
   const [imgFailed, setImgFailed] = useState(false);
   const [full, setFull] = useState(!progressive);
+  // Il raster completo non si è caricato/decodificato: si resta sull'anteprima (meglio sfocata che nessuna mappa).
+  const [fullFailed, setFullFailed] = useState(false);
   const imgRef = useRef<HTMLImageElement>(null);
   const [intent, setIntent] = useState(false);
+  // Larghezza dell'anteprima davvero scelta dal browser (dipende da viewport e DPR): finché non è caricata,
+  // la più grande del srcset (prudente: non scarica il raster prima del bisogno).
+  const [previewWidth, setPreviewWidth] = useState(progressive?.maxWidth ?? 0);
   // Booleano: il componente si ri-renderizza solo quando lo zoom attraversa la soglia. Solo a `panZoom`
   // pronto: prima lo store ha il trasform di partenza (zoom 1), non la vista inquadrata, e farebbe
-  // scaricare subito il raster completo.
+  // scaricare subito il raster completo. Copre anche gli zoom programmatici (ricerca, pannelli, fitBounds).
   const needsFull = useStore((s) =>
     progressive && s.panZoom
-      ? s.transform[2] * level.width * (typeof window === 'undefined' ? 1 : window.devicePixelRatio || 1) > progressive.maxWidth
+      ? s.transform[2] * level.width * (typeof window === 'undefined' ? 1 : window.devicePixelRatio || 1) > previewWidth
       : false,
   );
   const wantFull = needsFull || intent;
@@ -83,21 +88,27 @@ function RasterBackground({ level, url }: { level: MapLevel; url: string }) {
   }, [full, progressive, intent]);
 
   useEffect(() => {
-    if (full || !wantFull) return;
+    if (full || fullFailed || !wantFull) return;
     let cancelled = false;
     const probe = new Image();
     // Solo per l'indizio (nessuno zoom ancora): non deve competere con altro traffico.
     if (!needsFull) (probe as HTMLImageElement & { fetchPriority?: string }).fetchPriority = 'low';
     probe.src = url;
-    const done = () => {
-      if (!cancelled) setFull(true);
-    };
-    // decode(): decodifica fuori dal main thread prima dello scambio; se non riesce, `onError` dell'<img> decide.
-    probe.decode().then(done, done);
+    // decode(): decodifica fuori dal main thread prima dello scambio. Se fallisce (file mancante, rete
+    // interrotta) l'anteprima resta: niente scambio verso un'immagine rotta.
+    probe.decode().then(
+      () => {
+        if (!cancelled) setFull(true);
+      },
+      () => {
+        if (!cancelled) setFullFailed(true);
+      },
+    );
     return () => {
       cancelled = true;
+      probe.src = ''; // interrompe il download se il livello cambia o la mappa si smonta
     };
-  }, [full, wantFull, needsFull, url]);
+  }, [full, fullFailed, wantFull, needsFull, url]);
 
   if (imgFailed) return <MissingImagePlaceholder level={level} url={url} />;
   return (
@@ -114,7 +125,11 @@ function RasterBackground({ level, url }: { level: MapLevel; url: string }) {
       {...({ fetchpriority: 'high' } as Record<string, string>)}
       className="absolute inset-0 h-full w-full object-contain select-none pointer-events-none"
       draggable={false}
-      onError={() => setImgFailed(true)}
+      onLoad={(e) => {
+        if (!full) setPreviewWidth(e.currentTarget.naturalWidth || progressive?.maxWidth || 0);
+      }}
+      // Anteprima rotta → si prova il raster completo; raster completo rotto → segnaposto.
+      onError={() => (full || fullFailed ? setImgFailed(true) : setFull(true))}
     />
   );
 }
