@@ -10,7 +10,8 @@ import { Breadcrumbs } from '@/components/seo/Breadcrumbs';
 import { cn } from '@/lib/cn';
 import { refPath } from '@/seo/links';
 import type { ResolvedPage } from '@/seo/metadata';
-import { categoryPath, timelinePath } from '@/seo/paths';
+import { aboutCorrectionsPath, categoryPath, timelinePath } from '@/seo/paths';
+import { useSeoLang } from '@/seo/useSeoLang';
 
 /**
  * Mattoni condivisi delle pagine SEO (landing, entità, directory, timeline).
@@ -172,12 +173,16 @@ export function MapCta({ to, label, secondary }: { to: string; label: string; se
 export function SourceNote({ dataset }: { dataset: WorldDataset }) {
   const { t } = useTranslation();
   const locale = useLocaleStore((s) => s.locale);
+  const lang = useSeoLang();
   const title = getLocalizedText(dataset.world.title, locale);
   const md = dataset.world.metadata ?? {};
   const owners = [md.author, md.publisher].filter((x): x is string => typeof x === 'string').join(' / ');
   return (
     <aside className="text-xs text-ink-300 leading-relaxed border-t border-ink-800/70 pt-4">
-      {t('seoPages.sourceNote', { world: title, owners: owners || title })}
+      {t('seoPages.sourceNote', { world: title, owners: owners || title })}{' '}
+      <Link to={aboutCorrectionsPath(lang)} className="text-chakra-300 underline hover:text-chakra-200">
+        {t('seoPages.reportError')}
+      </Link>
     </aside>
   );
 }

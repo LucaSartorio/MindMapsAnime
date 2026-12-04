@@ -17,7 +17,7 @@ interface SocialLink {
   Icon: ComponentType<SVGProps<SVGSVGElement>>;
 }
 
-const SOCIAL_LINKS: SocialLink[] = [
+export const SOCIAL_LINKS: SocialLink[] = [
   {
     key: 'instagram',
     label: 'Instagram',

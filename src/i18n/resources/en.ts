@@ -493,7 +493,7 @@ export const en = {
     },
     noAssets: 'No assets registered.',
     sourceNotice:
-      'Narrative data are initial seeds, to verify before publication. References to specific chapters/episodes are marked as "Needs verification" when not confirmed. Official images (logos, screens, scans) are not included: locally-generated SVG placeholders are used instead.',
+      'Data are compiled from the manga and the anime, citing chapters and episodes where known; references not yet confirmed are marked “Needs verification”. Official images (logos, screens, scans) are not included: original generated illustrations are used instead.',
     sourceNoticeShort: 'Source note.',
     editorialTitle: 'Editorial notes',
     editorialList: [
@@ -507,7 +507,7 @@ export const en = {
     eyebrow: 'About',
     title: 'AniMapVerse',
     lead:
-      'A generic frontend platform for interactive maps of anime and manga. For each supported work you can explore the world, its nations, villages, characters, story arcs and protagonists\' journeys.',
+      'AniMapVerse is an unofficial fan project for exploring anime and manga worlds through interactive maps, relations between characters, factions and places, story arcs and timelines.',
     offersTitle: 'What it offers',
     offers: [
       'Interactive maps with pan, zoom, minimap and routes.',
@@ -516,11 +516,24 @@ export const en = {
       'Archives of characters, clans, factions and arcs.',
       'Global search contextual to the selected world.',
     ],
-    architectureTitle: 'Architecture',
-    architectureBody1:
-      'Built with React + TypeScript on Vite, Zustand, React Flow, Tailwind CSS and React Router.',
-    architectureBody2:
-      'No backend: all data lives in local TypeScript files in src/data/<slug>/. Adding a new anime means creating a new dataset and registering it in registry.ts.',
+    whoTitle: 'Who is behind it',
+    whoBody:
+      'AniMapVerse was founded by {{author}}. It is an independent fan project, not affiliated with or endorsed by the authors, publishers or studios of the works it covers.',
+    methodTitle: 'How the data is built',
+    methodItems: [
+      'Each world is built from the original manga and its anime adaptation. Entries cite manga chapters and anime episodes where they are known.',
+      'Items are tagged with a canon status: canon (manga), anime-only, filler, movie, novel or uncertain. Adaptation-only material is never presented as manga canon.',
+      'Items whose chapter or episode reference is not yet confirmed are marked “Needs verification”. The map hides them by default and a filter shows them.',
+      'Spoilers: pages and timelines cover the whole story and may reveal later events. On the map, the “Story moment” filter shows only what has appeared up to the arc you choose.',
+      'No official images are used (no logos, screenshots or scans). Portraits, ability art and place illustrations are original and generated from textual descriptions.',
+    ],
+    correctionsTitle: 'Found an error? How to report it',
+    correctionsBody:
+      'Names, facts or chapter and episode references may be wrong or incomplete. Use the form to report a correction or suggest an improvement: name and email are optional, and the report goes straight to the project owner. You can also reach the project on its official channels.',
+    channelsIntro: 'Official channels:',
+    rightsTitle: 'Unofficial project and rights',
+    rightsBody:
+      'Titles, characters, names and related marks belong to their respective owners. AniMapVerse does not reproduce official images or text. Rights holders who want something corrected or removed can use the same reporting channels.',
     backToHome: 'Back to homepage',
   },
   comingSoonPage: {
@@ -871,6 +884,8 @@ export const en = {
     seeAll: 'See all',
     mainLocations: 'Main locations',
     sourceNote: '{{world}} and its characters belong to their respective owners ({{owners}}). AniMapVerse is an independent fan project: content comes from the project dataset, and data marked “to verify” may be incomplete.',
+    reportError: 'Found an error? How to report it',
+    sameUsersAbilities: '{{term}} of the same users',
     mapH1: '{{world}} map — interactive world map',
     mapLead: 'Interactive map of the {{world}} world: locations, regions, character journeys and an event timeline. Use search (Ctrl+K) to reach any place from the keyboard.',
     mapLoading: 'Loading the interactive map…',
