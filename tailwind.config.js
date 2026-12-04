@@ -82,6 +82,8 @@ export default {
         // Entrata dei pannelli scheda: bottom-sheet su mobile, side-panel su desktop.
         slideUp: 'slideUp 0.22s cubic-bezier(0.22,1,0.36,1) both',
         slideInRight: 'slideInRight 0.24s cubic-bezier(0.22,1,0.36,1) both',
+        // Barra indeterminata delle navigazioni client in corso (NavigationProgress, PERF-05).
+        navProgress: 'navProgress 0.9s ease-in-out infinite',
       },
       keyframes: {
         pulseSoft: {
@@ -107,6 +109,10 @@ export default {
         slideInRight: {
           from: { opacity: '0', transform: 'translateX(24px)' },
           to: { opacity: '1', transform: 'translateX(0)' },
+        },
+        navProgress: {
+          from: { transform: 'translateX(-100%)' },
+          to: { transform: 'translateX(300%)' },
         },
       },
     },
