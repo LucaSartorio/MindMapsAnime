@@ -1,0 +1,18 @@
+{
+  "$schema": "../../schemas/social-content.schema.json",
+  "template": "characterJourney",
+  "anime": "jujutsukaisen",
+  "subject": "kenjaku",
+  "locale": "en",
+  "hook": "Only real Jujutsu Kaisen fans know all these places.",
+  "hookType": "challenge",
+  "hookId": "cj-challenge-1",
+  "cta": "Follow for the next journey.",
+  "ctaType": "follow-for-more",
+  "selection": {
+    "mode": "coldstart",
+    "score": 93.74,
+    "seed": "feed62:guess-character:fullmetalalchemist:edward-elric@en:samples0"
+  },
+  "notes": "growth selector (coldstart): coldstart: novelty +22.5, jitter +5.2; +12 main character; +4 format below its target share (40% < 50%)"
+}
