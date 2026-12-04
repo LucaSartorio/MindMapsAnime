@@ -16,7 +16,12 @@
  *  - CSS: brotli bytes of the render-blocking stylesheet(s);
  *  - font preloads: at most 2 (only the above-the-fold faces);
  *  - images on the homepage: no single eager-loadable `<img>` asset above IMG_MAX (world logos were 3840×2160
- *    PNGs shown at 151×85).
+ *    PNGs shown at 151×85);
+ *  - DOM size: HTML elements of the pre-rendered page (≈ DOM nodes after hydration). An index that renders a
+ *    heavy subtree per card (e.g. one SVG gradient set per placeholder) multiplies it by hundreds of cards;
+ *  - /map LCP image: the raster the HTML preloads. A world with map previews must preload them (`imagesrcset`,
+ *    smallest candidate ≤ MAP_PREVIEW_MAX); a single raster above MAP_RASTER_MAX without previews fails (the
+ *    738 KB-1.1 MB rasters were the LCP of /map on mobile, F-10 in docs/performance/).
  *
  * Budgets are calibrated on the 2026-12-04 build with ~10 % headroom (docs/performance/2026-12-04-performance-recovery-audit.md).
  * Raising one is a decision: explain it in the PR with the before/after numbers, never to make a build green.
@@ -34,13 +39,18 @@ const KB = 1024;
 // Budgets (brotli bytes). Keys: page type.
 // 2026-12-04 measured maxima (after PERF-04): critical JS home 159.0 / world 207.7 / map 487.2, eager JS 487.2 (One
 // Piece; the map page loads React Flow only after boot), CSS 25.2.
+// Phase 2 (latin/latin-ext font subsets, one gradient per placeholder, map previews): CSS 11.1, DOM elements max
+// 14,102 (/en/one-piece/characters); /map preloads previews instead of the 738 KB-1.1 MB rasters (values: --report).
 const BUDGET = {
   // map: the dataset keeps its default priority there (see scripts/prerender.ts), so critical = eager.
   criticalJs: { home: 175 * KB, world: 230 * KB, map: 540 * KB },
   eagerJs: { home: 175 * KB, world: 540 * KB, map: 540 * KB },
-  css: 28 * KB,
+  css: 13 * KB,
   fontPreloads: 2,
   imgMax: 64 * KB,
+  domElements: 15_500,
+  mapPreviewMax: 170 * KB,
+  mapRasterMax: 400 * KB,
 };
 
 if (!existsSync(join(DIST, 'assets'))) {
@@ -134,20 +144,45 @@ for (const { file, type } of samplePages()) {
       }
     }
   }
-  rows.push({ file, type, critical, eager, css, fonts });
+  const dom = (html.match(/<[a-zA-Z][\w-]*[\s/>]/g) ?? []).length;
+  check('HTML elements (DOM size)', dom, BUDGET.domElements, 'n');
+  let mapImg = 0;
+  if (type === 'map') {
+    for (const tag of html.match(/<link\b[^>]*>/g) ?? []) {
+      if (attr(tag, 'rel') !== 'preload' || attr(tag, 'as') !== 'image') continue;
+      const size = (src) => {
+        const p = join(DIST, src.slice(1));
+        return src.startsWith('/') && !src.includes('..') && existsSync(p) ? statSync(p).size : NaN;
+      };
+      const set = attr(tag, 'imagesrcset');
+      if (set) {
+        const sizes = set.split(',').map((c) => size(c.trim().split(/\s+/)[0]));
+        mapImg = Math.min(...sizes);
+        check('smallest /map preview (imagesrcset)', mapImg, BUDGET.mapPreviewMax);
+      } else {
+        const href = attr(tag, 'href') ?? '';
+        mapImg = size(href);
+        if (!href.endsWith('.svg') && !Number.isNaN(mapImg) && mapImg > BUDGET.mapRasterMax) {
+          violations.push(`${file}: /map preloads a ${(mapImg / KB).toFixed(0)} KB raster without imagesrcset previews > ${BUDGET.mapRasterMax / KB} KB (scripts/map-previews.py)`);
+        }
+      }
+    }
+  }
+  rows.push({ file, type, critical, eager, css, fonts, dom, mapImg });
 }
 
 if (rows.length < 10) violations.push(`only ${rows.length} pages sampled: is dist/ complete?`);
 
 if (report) {
   const k = (n) => (n / KB).toFixed(1).padStart(7);
-  console.log('page'.padEnd(64), 'type ', 'critJS', ' eagerJS', '    CSS', 'fonts');
-  for (const r of rows) console.log(r.file.padEnd(64), r.type.padEnd(5), k(r.critical), k(r.eager), k(r.css), r.fonts);
+  console.log('page'.padEnd(64), 'type ', 'critJS', ' eagerJS', '    CSS', 'fonts', '   DOM', ' mapImg');
+  for (const r of rows) console.log(r.file.padEnd(64), r.type.padEnd(5), k(r.critical), k(r.eager), k(r.css), String(r.fonts).padStart(5), String(r.dom).padStart(6), r.mapImg ? k(r.mapImg) : '      -');
 }
 const max = (t, f) => Math.max(0, ...rows.filter((r) => t.includes(r.type)).map((r) => r[f]));
 console.log(
   `[perf:budget] ${rows.length} pages · max critical JS home ${(max(['home'], 'critical') / KB).toFixed(1)} KB / world ${(max(['world'], 'critical') / KB).toFixed(1)} KB` +
-    ` / map ${(max(['map'], 'critical') / KB).toFixed(1)} KB · max eager JS world ${(max(['world'], 'eager') / KB).toFixed(1)} KB / map ${(max(['map'], 'eager') / KB).toFixed(1)} KB · CSS ${(max(['home', 'world', 'map'], 'css') / KB).toFixed(1)} KB (brotli)`,
+    ` / map ${(max(['map'], 'critical') / KB).toFixed(1)} KB · max eager JS world ${(max(['world'], 'eager') / KB).toFixed(1)} KB / map ${(max(['map'], 'eager') / KB).toFixed(1)} KB · CSS ${(max(['home', 'world', 'map'], 'css') / KB).toFixed(1)} KB (brotli)` +
+    ` · DOM max ${max(['home', 'world', 'map'], 'dom')} elements · /map image max ${(max(['map'], 'mapImg') / KB).toFixed(0)} KB`,
 );
 if (violations.length) {
   console.error(`[perf:budget] ${violations.length} violations:`);
