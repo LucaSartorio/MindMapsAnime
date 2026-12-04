@@ -30,6 +30,14 @@ sitemap, duplicate titles, broken links, the prerender per-language summary) is 
    For a traffic DROP follow the playbook in `.claude/agents/seo-growth-engineer.md` before proposing fixes.
 3. **Classify every item**: `verified issue` (failing check / evidence in dist) · `opportunity` (data-backed: e.g.
    40 character pages just under the threshold whose relations exist) · `hypothesis` (needs field data).
+   **Content-quality method** (thin/enrichment work): classify each entity page A-E from deterministic signals only
+   (own `en` text chars, graph relations, events/arcs/places, inbound entity links, presence in the thin list).
+   E = text < 80 and ≤ 4 relations (checked first, subset of the thin list); C = text < 120; B = text ≥ 120 but
+   templated (4-word shingles, Jaccard ≥ 0.6 in the same world+category), or text < 180 with ≥ 8 relations, or
+   ≤ 2 relations and text < 220; A = text ≥ 120 and no defect; D = derived journey canonicalized to its protagonist.
+   Keep `noindex` (thin_content) pages in a separate bucket. When proposing an enrichment batch, also pick a matched control group of
+   the same size and category, left untouched, so the owner can compare both in GSC at 28/60/90 days. Never claim
+   traffic impact; list the GSC exports to pull and hand that list to the owner (never invent GSC data).
 4. **Rank** by (pages affected × likely value) / effort; prefer fixes that improve real content and links
    (enrichment, relation groups, hub pages) over template text.
 5. **Report** a table: item · class · evidence · pages affected · fix · owner skill (`/enrich-anime-world`,
