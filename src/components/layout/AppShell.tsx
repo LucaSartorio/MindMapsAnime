@@ -1,11 +1,14 @@
-import type { ReactNode } from 'react';
+import { Suspense, lazy, type ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 import { TopNav } from './TopNav';
 import { Footer } from './Footer';
 import { CookieConsent } from '@/components/cookie/CookieConsent';
-import { ReportModal } from '@/components/report/ReportModal';
+import { useReportStore } from '@/store/useReportStore';
 import { useHydrated } from '@/lib/useHydrated';
 import { NavigationProgress } from './NavigationProgress';
+
+/** Chunk a parte: il form di segnalazione serve solo dopo un'apertura esplicita (mai al primo paint). */
+const ReportModal = lazy(() => import('@/components/report/ReportModal').then((m) => ({ default: m.ReportModal })));
 
 interface AppShellProps {
   children: ReactNode;
@@ -24,6 +27,7 @@ export function AppShell({ children }: AppShellProps) {
   // l'idratazione. Il banner cookie invece è nell'HTML pre-renderizzato (LCP) e
   // gestisce da sé il consenso sconosciuto lato server (vedi CookieConsent).
   const hydrated = useHydrated();
+  const reportOpen = useReportStore((s) => s.isOpen);
   return (
     <div className="h-dvh flex flex-col">
       {/* Skip link: visibile al focus da tastiera, IN FLUSSO sopra l'header (UX-02).
@@ -45,7 +49,11 @@ export function AppShell({ children }: AppShellProps) {
       </main>
       <Footer />
       <CookieConsent />
-      {hydrated && <ReportModal />}
+      {hydrated && reportOpen && (
+        <Suspense fallback={null}>
+          <ReportModal />
+        </Suspense>
+      )}
     </div>
   );
 }
