@@ -465,22 +465,46 @@ async function main() {
     // stesso rettangolo e React Flow non si sposta dopo il primo fotogramma
     // (niente fotogramma a scale(1), niente fitView che salta); il chunk della
     // mappa è scaricato una volta e solo sulle /map; l'immagine una volta sola.
+    // F-10: dove la mappa ha anteprime ridotte (`mapViewImage`), il preload,
+    // l'anteprima statica e lo strato di anteprima di React Flow scelgono lo
+    // STESSO candidato del srcset (scaricato una volta), il raster completo
+    // arriva dopo l'idratazione (una volta) e nessun altro candidato è scaricato.
     // Verifiche di comportamento, non di tempi (i tempi si misurano a parte).
     {
       const viewports = [
         { name: 'mobile', viewport: { width: 412, height: 823 }, isMobile: true, hasTouch: true },
         { name: 'desktop', viewport: { width: 1350, height: 940 }, isMobile: false, hasTouch: false },
       ];
-      const rfImg = '.react-flow__node[data-id="__layer-background"] img';
+      // Il raster completo (lo strato di anteprima, se c'è, sparisce quando è caricato e decodificato).
+      const rfImg = '.react-flow__node[data-id="__layer-background"] img[data-map-image="full"]';
       for (const vp of viewports) {
-        for (const path of ['/en/naruto/map', '/en/one-piece/map']) {
+        for (const path of ['/en/naruto/map', '/en/one-piece/map', '/en/black-clover/map']) {
           const opts = { viewport: vp.viewport, isMobile: vp.isMobile, hasTouch: vp.hasTouch };
           const staticCtx = await browser.newContext({ ...opts, javaScriptEnabled: false });
           const sp = await staticCtx.newPage();
           await sp.goto(`${BASE}${path}`, { waitUntil: 'load', timeout: 30_000 });
           const previewImg = sp.locator('#root img[fetchpriority="high"]').first();
-          const preview = await previewImg.boundingBox({ timeout: 10_000 }).catch(() => null);
-          const imgPath = await previewImg.getAttribute('src', { timeout: 10_000 }).catch(() => null);
+          // Rettangolo SENZA l'overdraw dichiarato (`--map-bleed`, F-10: ordine delle candidate LCP), stesso centro.
+          const preview = await previewImg
+            .evaluate((i: HTMLElement) => {
+              const r = i.getBoundingClientRect();
+              const k = Number(getComputedStyle(i).getPropertyValue('--map-bleed')) || 1;
+              const w = r.width / k;
+              const h = r.height / k;
+              return { x: r.x + (r.width - w) / 2, y: r.y + (r.height - h) / 2, width: w, height: h };
+            })
+            .catch(() => null);
+          // Il candidato scelto dal browser (srcset) e tutti i candidati possibili della stessa mappa.
+          const shown = await previewImg
+            .evaluate((i: HTMLImageElement) => ({
+              current: new URL(i.currentSrc).pathname,
+              full: new URL(i.src).pathname,
+              all: [i.src, ...i.srcset.split(',').map((c) => c.trim().split(/\s+/)[0])]
+                .filter(Boolean)
+                .map((u) => new URL(u, location.href).pathname),
+            }))
+            .catch(() => null);
+          const imgPath = shown?.current ?? null;
           await staticCtx.close();
 
           const ctx = await browser.newContext(opts);
@@ -501,8 +525,10 @@ async function main() {
           const loaded = await p
             .waitForFunction((sel) => {
               const i = document.querySelector(sel) as HTMLImageElement | null;
-              return !!i && i.complete && i.naturalWidth > 0;
-            }, rfImg, { timeout: 20_000 })
+              // Visibile: lo strato di anteprima è stato rimosso, il raster completo non è più trasparente.
+              return !!i && i.complete && i.naturalWidth > 0 && getComputedStyle(i).opacity === '1' &&
+                !document.querySelector('[data-map-image="preview"]');
+            }, rfImg, { timeout: 30_000 })
             .then(() => true, () => false);
           await p.waitForTimeout(1_200); // oltre la durata di un fitView animato (600 ms)
           const rf = loaded ? await p.locator(rfImg).boundingBox() : null;
@@ -525,10 +551,15 @@ async function main() {
               : Infinity;
           const chunks = requested.filter((u) => /^\/assets\/WorldMapPage-[^/]+\.js$/.test(u)).length;
           const images = requested.filter((u) => u === imgPath).length;
-          const ok = delta <= 2 && steady && chunks === 1 && images === 1;
+          // Candidati della mappa scaricati: esattamente quello dell'anteprima e il raster completo, una volta ciascuno.
+          const candidates = new Set(shown?.all ?? []);
+          const fetched = requested.filter((u) => candidates.has(u)).sort();
+          const expected = [...new Set([imgPath ?? '', shown?.full ?? ''])].sort();
+          const sameCandidate = JSON.stringify(fetched) === JSON.stringify(expected);
+          const ok = delta <= 2 && steady && chunks === 1 && images === 1 && sameCandidate;
           if (!ok) failures += 1;
           console.log(
-            `${ok ? '✓' : '✗'} mappa ${vp.name} ${path}: anteprima = React Flow (Δ ${delta.toFixed(1)} px), primo fotogramma già inquadrato (${steady}), chunk mappa ×${chunks}, immagine ×${images}`,
+            `${ok ? '✓' : '✗'} mappa ${vp.name} ${path}: anteprima = React Flow (Δ ${delta.toFixed(1)} px), primo fotogramma già inquadrato (${steady}), chunk mappa ×${chunks}, immagine ×${images} (${imgPath?.split('/').pop()}), candidati scaricati ${fetched.length} (${sameCandidate ? 'anteprima + raster completo' : fetched.join(' ')})`,
           );
           if (!ok) console.log(`    anteprima ${JSON.stringify(preview)} · React Flow ${JSON.stringify(rf)} · ${firstRf} → ${nowRf}`);
         }

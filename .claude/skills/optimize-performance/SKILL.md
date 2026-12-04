@@ -36,8 +36,9 @@ measurements taken the same way.
      in the repo). Lighthouse `--throttling-method=devtools` also throttles for real but with its own values
      (562.5 ms / 1.44 Mbps mobile): don't compare it with CDP runs.
    - map previews: `python3 scripts/map-previews.py [--check]` regenerates
-     `src/assets/worlds/map-previews/<stem>-{480,800,1280}w.webp` (landing srcset); run it after a main map raster
-     changes, `--check` verifies; not in CI. A new main raster over ~150 KB: add it to `TARGETS` in the script first.
+     `src/assets/worlds/map-previews/<stem>-{480,800,1080,1280,1920}w.webp` (landing srcset + first view of `/map`); run
+     it after a main map raster changes, `--check` verifies; not in CI. A new main raster over ~150 KB: add it to
+     `TARGETS` in the script first.
    Lab numbers ≠ field data (LCP/INP/CLS for real users live in Vercel Speed Insights, not in the repo).
 2. **Find the cause** before changing code (largest module in the chunk, unnecessary eager import, re-render on
    every zoom tick, unmemoized dataset scans, oversized SVG/PNG).
@@ -55,4 +56,8 @@ measurements taken the same way.
   feedback from `NavigationProgress`: keep new routing code inside that model.
 - Memoizable per-dataset work (e.g. `buildWorldGraph`) is warmed in `requestIdleCallback` (`WorldRoute.tsx`), not on
   the first tap.
+- `/map` LCP (F-10): the static preview, its preload and the React Flow preview layer share `mapViewImage`
+  (`src/seo/images.ts`) → one viewport-sized candidate; the full raster loads after hydration and replaces the
+  preview once decoded. Keep the three in sync (smoke checks "candidati scaricati"). AVIF re-encoding of the main
+  rasters and tiling were measured and rejected (`docs/performance/2026-12-04-map-lcp-f10.md`).
 - Images ≤ ~3× their displayed size (retina headroom); the budget only caps home `<img>` weight (≤ 64 KB), the rest is on you.

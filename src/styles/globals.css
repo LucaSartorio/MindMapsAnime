@@ -231,7 +231,10 @@ body {
     inset: auto;
     left: 50%;
     top: 50%;
-    transform: translate(-50%, -50%);
+    /* F-10: a viewport-sized preview overdraws by --map-bleed (MapPage) around its centre, so the larger layers
+       painted after it (React Flow preview, full raster) are never reported as a new, later LCP. 1 = exact
+       rectangle. Inside `transform` (not the `scale` property, which would also scale the centring translate). */
+    transform: translate(-50%, -50%) scale(var(--map-bleed, 1));
     width: clamp(
       calc(var(--map-w) * 0.2px),
       min(

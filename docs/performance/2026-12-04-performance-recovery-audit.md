@@ -148,7 +148,7 @@ dalla guardia di build). Nessun dataset di un altro mondo caricato durante la na
 | F-07 | LOW | `src/main.tsx` | lingue it+en entrambe nell'entry (80 KB raw) | scelta per idratazione sincrona | ~10 KB brotli per chi non usa it | non modificato: beneficio piccolo, rischio di mismatch di idratazione | Accettato |
 | F-08 | LOW | `/en/one-piece/characters` | 15.734 nodi DOM | un indice di ~1.000 voci in una pagina SEO | memoria/stile su mobile | non modificato: è il contenuto indicizzato, `content-visibility` già attivo | Accettato |
 | F-09 | HIGH | mappa interattiva | pin 280-296 ms (desktop, CPU 4×), 270 ms di presentazione | la selezione cambia `dimmed` su quasi tutti i pin → tutti i nodi React Flow ricreati e rimisurati + animazione | INP sulla mappa | **non implementato** qui: richiede di spostare l'oscuramento in CSS (motore mappa, `map-engineer` / `/optimize-map`) | Aperto, follow-up |
-| F-10 | HIGH | `/en/one-piece/map` | LCP 7,9 s (applicato) | raster 4096×2048 da 738 KB necessario alla mappa | LCP rotta /map One Piece | **non implementato**: servono tile/varianti progressive o un'altra codifica, decisione di qualità visiva (`map-engineer`) | Aperto, follow-up |
+| F-10 | HIGH | `/en/one-piece/map` | LCP 7,9 s (applicato) | raster 4096×2048 da 738 KB necessario alla mappa | LCP rotta /map One Piece | anteprima `srcset` sul primo fotogramma, raster completo dopo l'idratazione (follow-up, `2026-12-04-map-lcp-f10.md`) | **Risolto**: LCP applicato 8,2 → 2,7 s (One Piece), 8,9 → 4,8 s (Black Clover) |
 | F-11 | INFO | consenso cookie | 120 ms | montaggio script Vercel dopo consenso | singolo tap | invariato (fuori soglia) | — |
 | F-12 | INFO | 3D | `validate:3d`, `test:3d` | già isolato e lazy | — | nessuna modifica | — |
 

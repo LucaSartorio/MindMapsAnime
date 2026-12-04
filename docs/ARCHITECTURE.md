@@ -151,7 +151,11 @@ Everything that varies per work is centralized in `AnimeWorld.config` (`WorldCon
   cluster can get "stuck".
 
 `WorldMapBackground` renders the map level's `backgroundAssetId` as an `<img>` when the asset has a
-`url`, otherwise falls back to locally-generated SVG placeholders. Boundaries (`MapBoundaryOverlay` /
+`url`, otherwise falls back to locally-generated SVG placeholders. Raster maps with reduced previews
+(`scripts/map-previews.py`) are progressive (F-10): the first view of `/map` — static preview, its
+`<link rel="preload">` and the React Flow preview layer — uses one viewport-sized `srcset` candidate
+(`mapViewImage`, `src/seo/images.ts`), and the full raster (needed for zoom) loads after hydration and
+replaces the preview only once decoded (`docs/performance/2026-12-04-map-lcp-f10.md`). Boundaries (`MapBoundaryOverlay` /
 `MapRegionPath`) are transparent clickable SVG paths that highlight on hover/selection — but some
 worlds use a fan-made map that already draws its own borders, so `src/lib/worldMapPrefs.ts`
 (`worldShowsBoundaryHighlight`) disables the highlight overlay for them (e.g. HxH) while keeping pins

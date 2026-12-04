@@ -6,7 +6,7 @@ import { getLocalizedText } from '@/utils/localization';
 import { useHydrated } from '@/lib/useHydrated';
 import { InteractiveMapView } from '@/routes/lazyPages';
 import type { ResolvedPage } from '@/seo/metadata';
-import { worldMapImage } from '@/seo/images';
+import { mapViewImage, worldMapImage } from '@/seo/images';
 import { MapGuide } from './MapGuide';
 
 /**
@@ -36,7 +36,7 @@ export function MapPage({ resolved, dataset }: { resolved: ResolvedPage; dataset
       {hydrated ? (
         <Suspense fallback={<MapStaticPreview dataset={dataset} />}>
           <div className="absolute inset-0">
-            <InteractiveMapView dataset={dataset} />
+            <InteractiveMapView dataset={dataset} mapViewImage={mapViewImage} />
           </div>
         </Suspense>
       ) : (
@@ -51,6 +51,7 @@ function MapStaticPreview({ dataset }: { dataset: WorldDataset }) {
   const { t } = useTranslation();
   const locale = useLocaleStore((s) => s.locale);
   const image = worldMapImage(dataset);
+  const responsive = image ? mapViewImage(image) : undefined;
   const world = getLocalizedText(dataset.world.title, locale);
 
   // Stesso rettangolo dell'immagine nella mappa React Flow al primo fotogramma
@@ -61,6 +62,10 @@ function MapStaticPreview({ dataset }: { dataset: WorldDataset }) {
       {image && (
         <img
           src={image.url}
+          // F-10: candidate sized to the viewport (same srcSet/sizes as the preload and as the preview layer of
+          // the React Flow background); the full raster for zoom loads after hydration.
+          srcSet={responsive?.srcSet}
+          sizes={responsive?.sizes}
           width={image.width}
           height={image.height}
           alt={t('seoPages.mapImageAlt', { world })}
@@ -68,7 +73,16 @@ function MapStaticPreview({ dataset }: { dataset: WorldDataset }) {
           {...({ fetchpriority: 'high' } as Record<string, string>)}
           className="map-preview-img select-none"
           // Dimensioni del piano; padding e zoom min/max sono in globals.css.
-          style={{ '--map-w': image.width, '--map-h': image.height } as CSSProperties}
+          style={
+            {
+              '--map-w': image.width,
+              '--map-h': image.height,
+              // F-10: LCP order static preview > React Flow preview (`WorldMapBackground`) > full raster: each
+              // later layer must be strictly smaller or Chrome reports it as a new, later LCP. 0.2 % per side
+              // (≈ 0.7 px on a phone), the React Flow preview 0.1 %, the full raster 0 (exact plane).
+              ...(responsive ? { '--map-bleed': 1.004 } : {}),
+            } as CSSProperties
+          }
         />
       )}
       <p

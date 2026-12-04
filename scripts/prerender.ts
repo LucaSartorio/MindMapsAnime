@@ -126,7 +126,10 @@ async function main() {
     }
     if (p.kind === 'map' && dataset) {
       const img = entry.worldMapImage(dataset);
-      if (img) tags.push(`<link rel="preload" as="image" href="${esc(img.url)}" fetchpriority="high" />`);
+      // Same candidates as the static preview (`mapViewImage`): the browser preloads the image it will paint.
+      const view = img ? entry.mapViewImage(img) : undefined;
+      const srcset = view ? ` imagesrcset="${esc(view.srcSet)}" imagesizes="${esc(view.sizes)}"` : '';
+      if (img) tags.push(`<link rel="preload" as="image" href="${esc(img.url)}"${srcset} fetchpriority="high" />`);
     }
     return tags;
   }

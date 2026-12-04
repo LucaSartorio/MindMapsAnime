@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Anteprime ridotte delle world map raster per la landing del mondo (PERF-07).
+"""Anteprime ridotte delle world map raster: landing del mondo (PERF-07) e primo fotogramma di /map (F-10).
 
     python3 scripts/map-previews.py           # scrive le anteprime mancanti o non aggiornate
     python3 scripts/map-previews.py --check   # verifica soltanto (exit 1 se mancano o sono vecchie)
@@ -12,7 +12,8 @@ la larghezza sotto `md`, una colonna di 14rem sopra), ma scaricava il raster com
 Cosa fa:
   - per ogni sorgente in `TARGETS` scrive `src/assets/worlds/map-previews/<stem>-<w>w.webp` per ogni larghezza in
     `WIDTHS` minore di quella originale (stesse proporzioni, ricampionamento Lanczos, WebP q82, metodo 6);
-  - NON tocca l'originale: la rotta /map e la mappa interattiva continuano a usarlo a piena risoluzione;
+  - NON tocca l'originale: la mappa interattiva lo carica dopo l'idratazione e lo usa a piena risoluzione per lo
+    zoom; su /map l'anteprima serve solo al primo fotogramma (LCP) finché il raster completo non è caricato;
   - è deterministico (stessi byte a parità di Pillow/libwebp);
   - i file stanno in `src/assets/`: Vite li pubblica con hash nel nome (cache immutabile) e
     `src/seo/images.ts` li trova da solo per nome (`import.meta.glob`), quindi un mondo senza anteprima usa
@@ -41,8 +42,11 @@ TARGETS: tuple[str, ...] = (
     "dragonball/maps/dragonball-world-map.webp",
     "hunterxhunter/maps/hxh-world-map.webp",
 )
-# 480: colonna desktop (14rem) a 2×; 800: telefoni a DPR ≤ 2; 1280: telefoni a DPR 3 e tablet sotto `md`.
-WIDTHS: tuple[int, ...] = (480, 800, 1280)
+# 480: colonna desktop (14rem) a 2×; 800: telefoni a DPR ≤ 2; 1080: primo fotogramma di /map sui telefoni a DPR
+# 2,6-3 (la mappa è larga ~330-400 px CSS → 920-1050 px; F-10); 1280: telefoni a DPR 3 e tablet sotto `md`, desktop
+# fino a ~1500 px; 1920: primo fotogramma di /map su desktop 1920×1080 (`mapViewImage` in src/seo/images.ts, F-10).
+# Sopra, il browser sceglie il raster completo.
+WIDTHS: tuple[int, ...] = (480, 800, 1080, 1280, 1920)
 QUALITY = 82
 
 

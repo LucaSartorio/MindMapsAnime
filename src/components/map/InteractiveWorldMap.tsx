@@ -33,6 +33,7 @@ import {
 import { MapClusterNode, type MapClusterNodeData } from './MapClusterNode';
 import { MapEdge, type MapEdgeData } from './MapEdge';
 import { WorldMapBackground } from './WorldMapBackground';
+import type { MapViewImage } from '@/seo/images';
 import { MapBoundaryOverlay } from './MapBoundaryOverlay';
 import { MapLabelsLayer } from './MapLabelsLayer';
 import { markedPlaceIds } from '@/lib/mapMarkers';
@@ -52,6 +53,8 @@ const EDGE_TYPES: EdgeTypes = { 'map-edge': MapEdge };
 
 interface InteractiveWorldMapProps {
   dataset: WorldDataset;
+  /** See `WorldMapBackground` (F-10). A prop, not an import: `@/seo/images` must stay out of the map chunk. */
+  mapViewImage?: MapViewImage;
 }
 
 /**
@@ -82,7 +85,7 @@ export function InteractiveWorldMap(props: InteractiveWorldMapProps) {
   );
 }
 
-function InteractiveWorldMapInner({ dataset }: InteractiveWorldMapProps) {
+function InteractiveWorldMapInner({ dataset, mapViewImage }: InteractiveWorldMapProps) {
   const locale = useLocaleStore((s) => s.locale);
   const activeMapLevelId = useMapStore((s) => s.activeMapLevelId);
   const selectedLocationId = useMapStore((s) => s.selectedLocationId);
@@ -190,7 +193,7 @@ function InteractiveWorldMapInner({ dataset }: InteractiveWorldMapProps) {
               className="relative"
               style={{ width: activeLevel.width, height: activeLevel.height }}
             >
-              <WorldMapBackground level={activeLevel} dataset={dataset} />
+              <WorldMapBackground level={activeLevel} dataset={dataset} mapViewImage={mapViewImage} />
             </div>
           ),
         },
