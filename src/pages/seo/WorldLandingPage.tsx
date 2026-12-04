@@ -8,7 +8,7 @@ import type { ResolvedPage } from '@/seo/metadata';
 import { subMapLevels, worldHasCategory } from '@/seo/metadata';
 import { categoryEntities, seoLocations } from '@/seo/categories';
 import { categoryPath, entityPath, mapPath, timelinePath } from '@/seo/paths';
-import { worldMapImage } from '@/seo/images';
+import { worldMapImage, worldMapPreviewSrcSet } from '@/seo/images';
 import { FactList, LinkCards, MapCta, PageShell, Section, SeeAll, SourceNote } from './parts';
 import { OtherWorldMaps } from '@/components/seo/OtherWorldMaps';
 import { countWorldScenes } from '@/features/explorer3d/launcher/manifests';
@@ -30,6 +30,7 @@ export function WorldLandingPage({ resolved, dataset }: { resolved: ResolvedPage
   const factionsTerm = getFactionsTerm(world, locale, t('nav.clansFactions'));
   const abilityTerm = getAbilityTerm(world, locale);
   const image = worldMapImage(dataset);
+  const imageSrcSet = image ? worldMapPreviewSrcSet(image) : undefined;
 
   const places = seoLocations(dataset);
   const mainPlaces = [...places]
@@ -76,6 +77,10 @@ export function WorldLandingPage({ resolved, dataset }: { resolved: ResolvedPage
           <Link to={mapPath(lang, dataset)} className="block panel-soft overflow-hidden rounded-xl" aria-label={mapCta}>
             <img
               src={image.url}
+              // PERF-07: a downscaled preview (the 14rem column on desktop, full width below `md`) instead of the
+              // full-resolution raster of the interactive map (up to 1.1 MB). Same aspect ratio → same box, no CLS.
+              srcSet={imageSrcSet}
+              sizes={imageSrcSet ? '(min-width: 768px) 14rem, 100vw' : undefined}
               width={image.width}
               height={image.height}
               alt={t('seoPages.mapImageAlt', { world: title })}

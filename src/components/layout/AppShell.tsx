@@ -5,6 +5,7 @@ import { Footer } from './Footer';
 import { CookieConsent } from '@/components/cookie/CookieConsent';
 import { ReportModal } from '@/components/report/ReportModal';
 import { useHydrated } from '@/lib/useHydrated';
+import { NavigationProgress } from './NavigationProgress';
 
 interface AppShellProps {
   children: ReactNode;
@@ -34,6 +35,7 @@ export function AppShell({ children }: AppShellProps) {
       >
         {t('a11y.skipToContent')}
       </a>
+      <NavigationProgress />
       <TopNav />
       <main
         id="main-content"

@@ -21,6 +21,8 @@ You verify AniMapVerse changes. Read `.claude/rules/testing.md` first if it is n
 - Performance: always baseline → change → measure with the same command (e.g. `npx vite build` chunk sizes,
   `/usr/bin/time` on a script, Playwright traces only when needed). No percentages without two measurements.
   Lab numbers are not field data (LCP/INP/CLS from users come from Vercel Speed Insights, not the repo).
+  `perf:budget` is blocking (end of `build`); `perf:interactions` and Lighthouse are measurements, never gates:
+  procedure in skill `optimize-performance`, reports in `docs/performance/`.
 - A11y: `npm run preview:static` then `npm run audit:a11y` / `npm run audit:contrast` with `BASE=http://localhost:4173`.
 - Tests stay proportional: no new framework; extend existing scripts.
 - 3D explorer: `npm run test:3d` (flag-on full build + browser scenarios: no 3D request on ordinary pages, 10×
