@@ -109,10 +109,21 @@ async function main() {
     if (!p || p.kind === 'home' || p.kind === 'static') return tags;
     const keys = ['src/routes/WorldRoute.tsx'];
     const dataset = p.dataset;
-    if (dataset) keys.push(`src/data/${dataset.world.slug}/index.ts`);
+    const datasetKey = dataset ? `src/data/${dataset.world.slug}/index.ts` : undefined;
+    if (datasetKey) keys.push(datasetKey);
     keys.push(p.kind === 'category' && ARCHIVE[p.category] ? ARCHIVE[p.category] : 'src/pages/seo/SeoPageSwitch.tsx');
     const js = new Set(keys.flatMap((k) => chunkFiles(manifest, k, entryFiles)));
-    for (const f of js) tags.push(`<link rel="modulepreload" crossorigin href="/${f}" />`);
+    // PERF-04: the world dataset chunk (≈100-340 KB compressed) is needed for hydration, never for the first paint
+    // (the HTML is pre-rendered). At the default High priority it shared the mobile link with the render-blocking
+    // CSS and the fonts, pushing FCP/LCP of every world page ~1.7 s behind the homepage (Lighthouse mobile, 2026-12-04).
+    // `fetchpriority="low"` keeps it preloaded (no request waterfall at boot) but behind the critical resources.
+    // Not on /map: there the LCP is the map raster (already `fetchpriority="high"`), a low-priority dataset did not
+    // move that LCP and started hydration ~320 ms later (applied 4× CPU / 1.6 Mbps throttling, same audit).
+    const lowPriority = datasetKey && p.kind !== 'map' ? manifest[datasetKey]?.file : undefined;
+    for (const f of js) {
+      const prio = f === lowPriority ? ' fetchpriority="low"' : '';
+      tags.push(`<link rel="modulepreload" crossorigin href="/${f}"${prio} />`);
+    }
     if (p.kind === 'map' && dataset) {
       const img = entry.worldMapImage(dataset);
       if (img) tags.push(`<link rel="preload" as="image" href="${esc(img.url)}" fetchpriority="high" />`);
