@@ -7,17 +7,25 @@ import { preloadRoute } from './routes/lazyPages';
 import { langFromPath, worldOfPath } from './seo/paths';
 import { seoLocaleFor } from './seo/config';
 import type { SupportedLocale } from './types/i18n';
+// Solo i subset latin + latin-ext (accenti it/fr/de/es, macron romaji): niente @font-face cirillico/greco/vietnamita inutilizzati.
 // Font self-hosted (privacy: nessuna richiesta a Google Fonts CDN → nessun IP
 // trasmesso a terzi). I family name combaciano con tailwind.config.
-import '@fontsource/inter/300.css';
-import '@fontsource/inter/400.css';
-import '@fontsource/inter/500.css';
-import '@fontsource/inter/600.css';
-import '@fontsource/inter/700.css';
+import '@fontsource/inter/latin-300.css';
+import '@fontsource/inter/latin-ext-300.css';
+import '@fontsource/inter/latin-400.css';
+import '@fontsource/inter/latin-ext-400.css';
+import '@fontsource/inter/latin-500.css';
+import '@fontsource/inter/latin-ext-500.css';
+import '@fontsource/inter/latin-600.css';
+import '@fontsource/inter/latin-ext-600.css';
+import '@fontsource/inter/latin-700.css';
+import '@fontsource/inter/latin-ext-700.css';
 import '@fontsource/cinzel/500.css';
 import '@fontsource/cinzel/700.css';
-import '@fontsource/jetbrains-mono/400.css';
-import '@fontsource/jetbrains-mono/500.css';
+import '@fontsource/jetbrains-mono/latin-400.css';
+import '@fontsource/jetbrains-mono/latin-ext-400.css';
+import '@fontsource/jetbrains-mono/latin-500.css';
+import '@fontsource/jetbrains-mono/latin-ext-500.css';
 import './styles/globals.css';
 
 /**
