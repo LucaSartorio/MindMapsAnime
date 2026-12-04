@@ -26,9 +26,10 @@ measurements taken the same way.
      raising one needs a justification in the PR, never to get green. It is a guard, not a measurement.
    - interactions (INP-like): `npm run perf:interactions` on a running `npm run preview:static` (env `BASE`, `RUNS`=3,
      `CPU`=4; argv = scenario list). Event Timing API under CDP CPU 4×; **never a gate**. Compare builds on the same
-     machine, alternating, ≥ 3 runs. Options and scenarios: header of `scripts/perf-interactions.mjs`.
-   - Lighthouse (not a dependency): `CHROME_PATH=<Chromium path from .claude/rules/testing.md> npx lighthouse@12 <url>
-     --form-factor=mobile` (and `--preset=desktop`) `--chrome-flags="--headless --no-sandbox"`; never install a
+     machine, A/B in alternating rounds, ≥ 3 runs, median. DOM node count per template (counted by a script or CDP,
+     never read into context) is a cheap second signal for hydration/memory cost. Options and scenarios: header of `scripts/perf-interactions.mjs`.
+   - Lighthouse (not a dependency; never a single-run blocking gate):
+     `CHROME_PATH=<Chromium path from .claude/rules/testing.md> npx lighthouse@12 <url> --form-factor=mobile` (and `--preset=desktop`) `--chrome-flags="--headless --no-sandbox"`; never install a
      browser; **median of 3** per form factor. `scripts/serve-static.ts` does not compress: a brotli/gzip proxy in
      front (scratchpad helper, not a repo script) or bytes are overstated. Simulated (Lantern) throttling counts
      high-priority modulepreloads for FCP and every request started before LCP for LCP, so it can blame fixes that
@@ -46,6 +47,7 @@ measurements taken the same way.
 4. **Re-measure** with the same command; keep the change only if it helps and nothing regresses (`npm run smoke`,
    which runs the full build first, `perf:budget` included: no separate `npm run build`).
 5. **Report** table: metric · baseline · after · delta · method; regressions; rollback note (commit to revert).
+   Classify every PageSpeed/Lighthouse item FIXED / IMPROVED / NOT_REPRODUCIBLE / ACCEPTED / BLOCKED (with evidence).
    Dated reports go in `docs/performance/` (see `2026-12-04-performance-recovery-audit.md`).
 
 ## Lessons (2026-12-04 audit; check before re-inventing)
@@ -55,4 +57,5 @@ measurements taken the same way.
   feedback from `NavigationProgress`: keep new routing code inside that model.
 - Memoizable per-dataset work (e.g. `buildWorldGraph`) is warmed in `requestIdleCallback` (`WorldRoute.tsx`), not on
   the first tap.
+- Never publish source maps just to silence a Lighthouse "missing source maps" item: classify it ACCEPTED.
 - Images ≤ ~3× their displayed size (retina headroom); the budget only caps home `<img>` weight (≤ 64 KB), the rest is on you.
