@@ -17,7 +17,7 @@ La scoperta avviene a build time via `import.meta.glob` (vedi
 `src/components/common/EntityImage.tsx`): basta aggiungere il file, non serve
 registrarlo da nessuna parte.
 
-Il **logo del mondo** sta invece in `src/assets/worlds/logos/blackclover.png`,
+Il **logo del mondo** sta invece in `src/assets/worlds/logos/blackclover.webp`,
 e la **world map** in `public/assets/worlds/blackclover/maps/` (vedi il README
 lì per il piano coordinate).
 
