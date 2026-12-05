@@ -126,7 +126,18 @@ async function main() {
     }
     if (p.kind === 'map' && dataset) {
       const img = entry.worldMapImage(dataset);
-      if (img) tags.push(`<link rel="preload" as="image" href="${esc(img.url)}" fetchpriority="high" />`);
+      if (img) {
+        // F-10: preload the file the page paints FIRST — the reduced preview picked by srcset/sizes, the same
+        // strings as `MapStaticPreview` (src/pages/seo/MapPage.tsx) — not the full raster that only arrives on
+        // zoom. `href` stays the full raster as the fallback of a browser without imagesrcset. Worlds without
+        // previews (and SVG maps) keep the plain preload.
+        const prog = entry.worldMapProgressive(img);
+        tags.push(
+          prog
+            ? `<link rel="preload" as="image" href="${esc(img.url)}" imagesrcset="${esc(prog.srcSet)}" imagesizes="${esc(prog.sizes)}" fetchpriority="high" />`
+            : `<link rel="preload" as="image" href="${esc(img.url)}" fetchpriority="high" />`,
+        );
+      }
     }
     return tags;
   }

@@ -49,8 +49,22 @@ export function CookieConsent() {
   // A11y: quando il banner appare, sposta il focus su di esso così gli utenti
   // da tastiera / screen reader lo raggiungono e lo sentono annunciare.
   const bannerVisible = isBannerOpen && !isPreferencesOpen;
+  // Il focus va dato dopo il primo paint (rAF + timeout): `focus()` subito dopo
+  // l'idratazione forza uno style/layout sincrono (reflow forzato, ~80 ms su home).
   useEffect(() => {
-    if (bannerVisible) bannerRef.current?.focus();
+    if (!bannerVisible) return;
+    let timer: ReturnType<typeof setTimeout> | undefined;
+    const raf = requestAnimationFrame(() => {
+      timer = setTimeout(() => {
+        // Non rubare il focus a chi ha già iniziato a interagire (skip link, campo con autofocus…).
+        const active = document.activeElement;
+        if (!active || active === document.body) bannerRef.current?.focus({ preventScroll: true });
+      }, 0);
+    });
+    return () => {
+      cancelAnimationFrame(raf);
+      if (timer !== undefined) clearTimeout(timer);
+    };
   }, [bannerVisible]);
 
   // Il banner non è modale: chi prosegue con Tab non deve finire su elementi
@@ -65,9 +79,11 @@ export function CookieConsent() {
     const root = document.documentElement;
     const apply = () =>
       root.style.setProperty('--cookie-banner-h', `${Math.max(0, Math.ceil(window.innerHeight - el.getBoundingClientRect().top))}px`);
-    apply();
+    // Niente lettura sincrona qui (forzerebbe il layout subito dopo l'idratazione):
+    // la prima callback di ResizeObserver arriva dopo il layout, a costo zero.
     const ro = typeof ResizeObserver !== 'undefined' ? new ResizeObserver(apply) : null;
-    ro?.observe(el);
+    if (ro) ro.observe(el);
+    else apply();
     window.addEventListener('resize', apply);
     return () => {
       ro?.disconnect();
