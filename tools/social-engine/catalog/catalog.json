@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-05T05:22:59.686Z",
+  "generatedAt": "2026-12-05T15:06:48.461Z",
   "locales": [
     "en",
     "it"
@@ -14511,13 +14511,28 @@
             "arcs": 2,
             "journeyArcs": 2
           },
-          "renderedLocales": [],
+          "renderedLocales": [
+            "en"
+          ],
           "scheduledLocales": [],
           "publishedLocales": [],
           "queuedLocales": [],
-          "renderedBefore": false,
+          "renderedBefore": true,
           "publishedBefore": false,
-          "publication": []
+          "publication": [
+            {
+              "renderId": "character-journey:jujutsukaisen:ryomen-sukuna@en",
+              "locale": "en",
+              "variant": null,
+              "status": "notPublished",
+              "platforms": {
+                "instagram": "notScheduled",
+                "facebook": "notScheduled",
+                "tiktok": "notScheduled",
+                "youtube": "notScheduled"
+              }
+            }
+          ]
         },
         {
           "id": "character-journey:jujutsukaisen:kenjaku",
@@ -29696,15 +29711,69 @@
       "metricool"
     ],
     "summary": {
-      "rendered": 69,
+      "rendered": 70,
       "unavailable": 5,
-      "notPublished": 5,
+      "notPublished": 6,
       "scheduled": 58,
       "partiallyPublished": 3,
       "published": 3,
       "failed": 0
     },
-    "ready": [],
+    "ready": [
+      {
+        "renderId": "character-journey:jujutsukaisen:ryomen-sukuna@en",
+        "contentId": "character-journey:jujutsukaisen:ryomen-sukuna",
+        "anime": "jujutsukaisen",
+        "subject": "ryomen-sukuna",
+        "subjectName": "Ryomen Sukuna",
+        "locale": "en",
+        "variant": null,
+        "segment": null,
+        "partNumber": null,
+        "partCount": null,
+        "renderedAt": "2026-12-05T15:06:47.514Z",
+        "durationSeconds": 24,
+        "publicationStatus": "notPublished",
+        "platforms": {
+          "instagram": "notScheduled",
+          "facebook": "notScheduled",
+          "tiktok": "notScheduled",
+          "youtube": "notScheduled"
+        },
+        "artifact": {
+          "name": "animapverse-social-render-47533950758-1",
+          "runId": "47533950758",
+          "runAttempt": "1",
+          "runUrl": "https://github.com/LucaSartorio/MindMapsAnime/actions/runs/47533950758",
+          "video": "videos/jujutsukaisen_ryomen-sukuna_character-journey_en.mp4",
+          "manifest": "manifests/jujutsukaisen_ryomen-sukuna_character-journey_en.manifest.json",
+          "sha256": "6f55793ed9d008eb87e004926b42d4027d4db053b5db884d0945c02ca973371b",
+          "cover": "covers/jujutsukaisen_ryomen-sukuna_character-journey_en.cover.png",
+          "expiresAt": "2027-01-04T15:06:47.514Z"
+        },
+        "contentType": "character-journey",
+        "platformMetadata": {
+          "instagramCaption": "You've never seen Ryomen Sukuna's journey like this.\n\nRyomen Sukuna's journey across Jujutsu Kaisen: 3 places on the world map.\n\nEvery place, on the interactive map: https://animapverse.com/en/jujutsu-kaisen/characters/ryomen-sukuna\n\nSave it for your next rewatch.\n\n#jujutsukaisen #jjk #ryomensukuna #anime #animemap #AniMapVerse",
+          "tiktokCaption": "You've never seen Ryomen Sukuna's journey like this. Every place, on the interactive map: https://animapverse.com/en/jujutsu-kaisen/characters/ryomen-sukuna #jujutsukaisen #jjk #ryomensukuna #anime #animemap",
+          "youtubeTitle": "Every Place Ryomen Sukuna Visited 🌀 | Jujutsu Kaisen Journey",
+          "youtubeDescription": "You've never seen Ryomen Sukuna's journey like this.\n\nRyomen Sukuna's journey across Jujutsu Kaisen: 3 places on the world map.\n\nEvery place, on the interactive map: https://animapverse.com/en/jujutsu-kaisen/characters/ryomen-sukuna\n\nInteractive map: https://animapverse.com/en/jujutsu-kaisen/characters/ryomen-sukuna\n\n#jujutsukaisen #jjk #ryomensukuna",
+          "facebookCaption": "You've never seen Ryomen Sukuna's journey like this.\n\nRyomen Sukuna's journey across Jujutsu Kaisen: 3 places on the world map.\n\nEvery place, on the interactive map: https://animapverse.com/en/jujutsu-kaisen/characters/ryomen-sukuna\n\nInteractive map: https://animapverse.com/en/jujutsu-kaisen/characters/ryomen-sukuna",
+          "hashtags": [
+            "#jujutsukaisen",
+            "#jjk",
+            "#ryomensukuna",
+            "#anime",
+            "#animemap",
+            "#AniMapVerse"
+          ],
+          "youtube": {
+            "madeForKids": false
+          },
+          "madeForKids": false
+        },
+        "waitFor": {}
+      }
+    ],
     "unavailable": [
       {
         "renderId": "character-journey:naruto:itachi-uchiha@it",
