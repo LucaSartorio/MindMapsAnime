@@ -1,11 +1,11 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-05T17:42:33.585Z",
+  "generatedAt": "2026-12-05T19:26:23.300Z",
   "templates": {
     "characterJourney": {
       "byReason": {
-        "single_location": 550,
-        "no_journey_data": 609
+        "single_location": 553,
+        "no_journey_data": 605
       },
       "items": [
         {
@@ -8056,7 +8056,7 @@
           "subject": "son-kihoon",
           "subjectId": "char-sl-son-kihoon",
           "displayName": "Son Kihoon",
-          "reason": "no_journey_data"
+          "reason": "single_location"
         },
         {
           "anime": "sololeveling",
@@ -8070,7 +8070,7 @@
           "subject": "hoshino-minoru",
           "subjectId": "char-sl-hoshino-minoru",
           "displayName": "Hoshino Minoru",
-          "reason": "no_journey_data"
+          "reason": "single_location"
         },
         {
           "anime": "sololeveling",
@@ -8081,17 +8081,10 @@
         },
         {
           "anime": "sololeveling",
-          "subject": "tarnak",
-          "subjectId": "char-sl-tarnak",
-          "displayName": "Tarnak",
-          "reason": "single_location"
-        },
-        {
-          "anime": "sololeveling",
           "subject": "yogumunt",
           "subjectId": "char-sl-yogumunt",
           "displayName": "Yogumunt",
-          "reason": "no_journey_data"
+          "reason": "single_location"
         },
         {
           "anime": "sololeveling",
@@ -8112,7 +8105,7 @@
           "subject": "esil-radiru",
           "subjectId": "char-sl-esil-radiru",
           "displayName": "Esil Radiru",
-          "reason": "no_journey_data"
+          "reason": "single_location"
         },
         {
           "anime": "sololeveling",

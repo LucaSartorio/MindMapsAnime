@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-05T17:42:33.585Z",
+  "generatedAt": "2026-12-05T19:26:23.300Z",
   "locales": [
     "en",
     "it"
@@ -71,10 +71,10 @@
           "excluded": 86
         },
         "sololeveling": {
-          "characters": 5,
-          "videos": 5,
+          "characters": 6,
+          "videos": 6,
           "series": 0,
-          "excluded": 44
+          "excluded": 43
         }
       },
       "items": [
@@ -16928,6 +16928,36 @@
           "recommendedDurationSeconds": 24,
           "facts": {
             "importance": "major",
+            "places": 2,
+            "animatedStops": 2,
+            "arcs": 2,
+            "journeyArcs": 2
+          },
+          "renderedLocales": [],
+          "scheduledLocales": [],
+          "publishedLocales": [],
+          "queuedLocales": [],
+          "renderedBefore": false,
+          "publishedBefore": false,
+          "publication": []
+        },
+        {
+          "id": "character-journey:sololeveling:tarnak",
+          "anime": "sololeveling",
+          "animeTitle": "Solo Leveling",
+          "subject": "tarnak",
+          "series": null,
+          "displayName": {
+            "en": "Tarnak",
+            "it": "Tarnak"
+          },
+          "locales": [
+            "en",
+            "it"
+          ],
+          "recommendedDurationSeconds": 24,
+          "facts": {
+            "importance": "minor",
             "places": 2,
             "animatedStops": 2,
             "arcs": 2,

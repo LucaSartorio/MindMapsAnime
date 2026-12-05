@@ -60,7 +60,6 @@ export const slCharactersShadows: Character[] = [
     importance: 'major',
     role: ['shadow_soldier'],
     status: 'unknown',
-    referenceStatus: 'needs_verification',
     allies: ['char-sl-sung-jinwoo', 'char-sl-ashborn'],
     shortDescription: {
       it: "Il Gran Maresciallo dell'esercito d'ombre, descritto come la più forte fra le ombre.",

@@ -39,8 +39,8 @@ export const slLocations: Location[] = [
       en: 'The country of the story: Hunters, Gates and guilds under the supervision of the Korean Hunters Association. Double-click to open the South Korea map.',
     },
     longDescription: {
-      it: "Sung Jinwoo è un Hunter coreano e la storia segue le sue imprese: l'Associazione Hunter coreana, guidata prima da Go Gunhee e poi da Woo Jinchul, sovrintende a tutti gli Hunter, i Gate e le gilde attivi nel paese. L'edizione giapponese sposta la vicenda in Giappone e cambia i nomi; qui si segue l'originale coreano.",
-      en: "Sung Jinwoo is a Korean Hunter and the story follows his exploits: the Korean Hunters Association, headed first by Go Gunhee and then by Woo Jinchul, oversees all the hunters, gates and guilds active in the country. The Japanese edition moves the story to Japan and changes the names; this dataset follows the Korean original.",
+      it: "Sung Jinwoo è un Hunter coreano e la storia segue le sue imprese: l'Associazione Hunter coreana, guidata prima da Go Gunhee e poi da Woo Jinchul, sovrintende a tutti gli Hunter, i Gate e le gilde attivi nel paese. L'edizione giapponese sposta la vicenda in Giappone e cambia i nomi; l'originale coreano la ambienta in Corea del Sud.",
+      en: "Sung Jinwoo is a Korean Hunter and the story follows his exploits: the Korean Hunters Association, headed first by Go Gunhee and then by Woo Jinchul, oversees all the hunters, gates and guilds active in the country. The Japanese edition moves the story to Japan and changes the names; the Korean original sets it in South Korea.",
     },
     tags: ['paese', 'corea'],
   }),
@@ -193,14 +193,14 @@ export const slLocations: Location[] = [
     importance: 'secondary',
     nationId: 'nation-sl-south-korea',
     boundaryId: 'bnd-sl-seoul',
-    referenceStatus: 'needs_verification',
+    characterIds: ['char-sl-sung-jinwoo'],
     shortDescription: {
       it: "La capitale, mostrata come un'unica area senza distretti.",
       en: 'The capital, shown as a single area without districts.',
     },
     longDescription: {
-      it: "Seul è la capitale della Corea del Sud, il paese della storia; sulla mappa è disegnata come un'unica area, senza distretti.",
-      en: "Seoul is the capital of South Korea, the country of the story; on the map it is drawn as a single area, without districts.",
+      it: "Seul è la capitale della Corea del Sud e il luogo in cui si apre la storia: qui Sung Jinwoo, il più debole tra gli Hunter di rango E, fa il cacciatore per mantenere la sorella minore e pagare le cure della madre. Sulla mappa è disegnata come un'unica area, senza distretti.",
+      en: "Seoul is the capital of South Korea and the place where the story opens: here Sung Jinwoo, the weakest of the E-rank Hunters, works as a hunter to support his younger sister and pay for his mother's care. On the map it is drawn as a single area, without districts.",
     },
     tags: ['capitale'],
   }),
@@ -304,6 +304,7 @@ export const slLocations: Location[] = [
     type: 'planet',
     importance: 'secondary',
     boundaryId: 'bnd-sl-earth',
+    characterIds: ['char-sl-antares', 'char-sl-sung-jinwoo'],
     shortDescription: {
       it: 'Il mondo umano, dove si aprono i Gate da cui passano i mostri; centro del layout dei dungeon.',
       en: 'The human world, where the Gates open through which monsters cross; the centre of the dungeon layout.',

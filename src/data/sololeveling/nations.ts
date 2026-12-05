@@ -51,8 +51,8 @@ export const slNations: Nation[] = [
     localizedName: { it: 'Stati Uniti', en: 'United States' },
     type: 'great_nation',
     description: {
-      it: "Il paese di Thomas Andre, tra gli Hunter più forti d'America, e dove opera anche il coreano Hwang Dongsoo.",
-      en: "The country of Thomas Andre, one of America's strongest Hunters, and where the Korean Hunter Hwang Dongsoo is also active.",
+      it: "Il paese di Thomas Andre, primo tra gli Hunter di livello nazionale e capo della Scavenger Guild, e di Christopher Reed, terzo. Vi si è trasferito anche il coreano Hwang Dongsoo, Hunter di rango S e membro della stessa gilda. Sung Ilhwan, il padre di Jinwoo, riappare dentro un Gate americano.",
+      en: "The country of Thomas Andre, ranked first among the National Level Hunters and head of the Scavenger Guild, and of Christopher Reed, ranked third. The Korean S-rank Hunter Hwang Dongsoo, a member of the same guild, has also moved there. Jinwoo's father Sung Ilhwan reappears inside an American Gate.",
     },
     relatedLocationIds: ['loc-sl-united-states'],
     boundaryId: 'bnd-sl-united-states',
@@ -65,8 +65,8 @@ export const slNations: Nation[] = [
     localizedName: { it: 'Cina', en: 'China' },
     type: 'great_nation',
     description: {
-      it: "Il paese di Liu Zhigang, ritenuto il più forte Hunter cinese e secondo tra gli Hunter di livello nazionale.",
-      en: "The country of Liu Zhigang, regarded as China's strongest Hunter and ranked second among the National Level Hunters.",
+      it: "Il paese di Liu Zhigang, il più forte Hunter cinese, secondo tra gli Hunter di livello nazionale e uno dei recipienti dei Sovrani. In Cina gli Hunter si classificano a stelle, fino a cinque, e Liu è l'eccezione con sette. È il più forte d'Asia finché Jinwoo non lo supera; i due si incontrano per la prima volta alla conferenza annuale delle gilde.",
+      en: "The country of Liu Zhigang, China's strongest Hunter, ranked second among the National Level Hunters and one of the Rulers' vessels. Hunters in China are ranked in stars, up to five, and Liu is the exception at seven. He is the strongest in Asia until Jinwoo surpasses him; the two first meet at the annual guild conference.",
     },
     relatedLocationIds: ['loc-sl-china'],
     boundaryId: 'bnd-sl-china',

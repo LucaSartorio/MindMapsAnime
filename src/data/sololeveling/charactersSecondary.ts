@@ -58,7 +58,6 @@ export const slCharactersSecondary: Character[] = [
     ninjaRank: 'b',
     gender: 'male',
     status: 'deceased',
-    referenceStatus: 'needs_verification',
     enemies: ['char-sl-sung-jinwoo'],
     relationships: [
       { targetCharacterId: 'char-sl-sung-jinwoo', label: { it: 'Tenta di eliminarlo per nascondere i propri crimini e muore per mano sua', en: 'Tries to eliminate him to hide his own crimes and dies at his hands' } },
@@ -84,7 +83,6 @@ export const slCharactersSecondary: Character[] = [
     ninjaRank: 'c',
     gender: 'male',
     status: 'deceased',
-    referenceStatus: 'needs_verification',
     enemies: ['char-sl-sung-jinwoo'],
     relationships: [
       { targetCharacterId: 'char-sl-hwang-dongsoo', label: { it: 'Fratello minore, che giura vendetta dopo la sua morte', en: 'Younger brother, who swears revenge after his death' } },
@@ -136,7 +134,6 @@ export const slCharactersSecondary: Character[] = [
     ninjaRank: 's',
     gender: 'male',
     status: 'deceased',
-    referenceStatus: 'needs_verification',
     allies: ['char-sl-baek-yoonho', 'char-sl-lee-eunseok'],
     relationships: [
       { targetCharacterId: 'char-sl-baek-yoonho', label: { it: 'Vecchio amico', en: 'Old friend' } },
@@ -265,16 +262,18 @@ export const slCharactersSecondary: Character[] = [
     gender: 'male',
     status: 'alive',
     referenceStatus: 'needs_verification',
+    arcIds: ['arc-sl-jeju-island'],
+    locationIds: ['loc-sl-jeju'],
     relationships: [
-      { targetCharacterId: 'char-sl-goto-ryuji', label: { it: 'Compagno di gruppo: sopravvive al Re delle Formiche grazie al sacrificio di Goto', en: "Group mate: survives the Ant King thanks to Goto's sacrifice" } },
+      { targetCharacterId: 'char-sl-goto-ryuji', label: { it: 'Compagno di gruppo: sopravvive al Re delle Formiche grazie a Goto', en: 'Group mate: survives the Ant King thanks to Goto' } },
     ],
     shortDescription: {
       it: 'Hunter giapponese di rango S, l\'unico a sopravvivere all\'incontro con il Re delle Formiche.',
       en: 'A Japanese S-rank Hunter, the only one to survive meeting the Ant King.',
     },
     longDescription: {
-      it: "Minoru è un Hunter giapponese di rango S nel gruppo di Goto Ryuji. A Jeju è l'unico a sopravvivere all'incontro con il Re delle Formiche, grazie a Goto.",
-      en: "Minoru is a Japanese S-rank Hunter in Goto Ryuji's group. On Jeju he is the only one to survive meeting the Ant King, thanks to Goto.",
+      it: "Minoru è un Hunter giapponese di rango S nel gruppo di Goto Ryuji, insieme a Ishida Mari. Nella quarta incursione a Jeju è l'unico a sopravvivere all'incontro con il Re delle Formiche, grazie a Goto, che invece muore.",
+      en: "Minoru is a Japanese S-rank Hunter in Goto Ryuji's group, together with Ishida Mari. In the fourth Jeju raid he is the only one to survive meeting the Ant King, thanks to Goto, who dies there.",
     },
     tags: ['hunter-rango-s', 'giappone', 'jeju'],
   }),
@@ -313,7 +312,6 @@ export const slCharactersSecondary: Character[] = [
     role: ['monarch'],
     gender: 'male',
     status: 'unknown',
-    referenceStatus: 'needs_verification',
     allies: ['char-sl-rakan', 'char-sl-querehsha'],
     relationships: [
       { targetCharacterId: 'char-sl-rakan', label: { it: 'Si allea con lui durante la crisi giapponese', en: 'Teams up with him during the Japan crisis' } },
@@ -324,8 +322,8 @@ export const slCharactersSecondary: Character[] = [
       en: 'The King of Monstrous Humanoids and Monarch of the Iron Body, an ally of Rakan and Querehsha.',
     },
     longDescription: {
-      it: "Tarnak è uno dei Monarchi originali, il Re degli Umanoidi Mostruosi e Monarca del Corpo di Ferro. Durante la crisi giapponese unisce le forze con Rakan e Querehsha contro Jinwoo.",
-      en: "Tarnak is one of the original Monarchs, the King of Monstrous Humanoids and Monarch of the Iron Body. During the Japan crisis he joins forces with Rakan and Querehsha against Jinwoo.",
+      it: "Tarnak è uno dei Monarchi originali, il Re degli Umanoidi Mostruosi e Monarca del Corpo di Ferro. Durante la crisi giapponese unisce le forze con Rakan e Querehsha contro Jinwoo; nella battaglia finale invade il mondo degli uomini con Yogumunt ed è sconfitto dall'esercito d'ombre di Jinwoo.",
+      en: "Tarnak is one of the original Monarchs, the King of Monstrous Humanoids and Monarch of the Iron Body. During the Japan crisis he joins forces with Rakan and Querehsha against Jinwoo; in the final battle he invades the human world with Yogumunt and is beaten by Jinwoo's shadow army.",
     },
     tags: ['monarca', 'monarchi'],
   }),
@@ -338,14 +336,13 @@ export const slCharactersSecondary: Character[] = [
     role: ['monarch'],
     gender: 'male',
     status: 'unknown',
-    referenceStatus: 'needs_verification',
     shortDescription: {
       it: 'Il Re degli Spettri Demoniaci e Monarca della Trasfigurazione, uno degli otto Monarchi originali.',
       en: 'The King of Demonic Spectres and Monarch of Transfiguration, one of the eight original Monarchs.',
     },
     longDescription: {
-      it: "Yogumunt è il Re degli Spettri Demoniaci e il Monarca della Trasfigurazione, uno degli otto Monarchi originali in guerra con i Sovrani. Della sua parte nella storia si sa poco più del titolo.",
-      en: "Yogumunt is the King of Demonic Spectres and the Monarch of Transfiguration, one of the eight original Monarchs at war with the Rulers. Little is known of his part in the story beyond his title.",
+      it: "Yogumunt è il Re degli Spettri Demoniaci e il Monarca della Trasfigurazione, uno degli otto Monarchi originali in guerra con i Sovrani. Nella battaglia finale affianca Antares e Tarnak nell'invasione del mondo degli uomini e vi muore.",
+      en: "Yogumunt is the King of Demonic Spectres and the Monarch of Transfiguration, one of the eight original Monarchs at war with the Rulers. In the final battle he stands with Antares and Tarnak in the invasion of the human world and dies there.",
     },
     tags: ['monarca', 'monarchi'],
   }),
@@ -357,7 +354,6 @@ export const slCharactersSecondary: Character[] = [
     role: ['antagonist', 'shadow_soldier'],
     gender: 'male',
     status: 'deceased',
-    referenceStatus: 'needs_verification',
     enemies: ['char-sl-sung-jinwoo'],
     relationships: [
       { targetCharacterId: 'char-sl-sung-jinwoo', label: { it: 'Boss del Gate che Jinwoo uccide; ne estrae l\'ombra', en: 'Gate boss whom Jinwoo kills, then extracts as a shadow' } },
@@ -403,7 +399,6 @@ export const slCharactersSecondary: Character[] = [
     race: 'demon',
     gender: 'female',
     status: 'alive',
-    referenceStatus: 'needs_verification',
     allies: ['char-sl-sung-jinwoo'],
     enemies: ['char-sl-baran'],
     relationships: [

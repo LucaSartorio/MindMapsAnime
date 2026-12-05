@@ -205,7 +205,6 @@ export const slCharactersKorea: Character[] = [
     ninjaRank: 'c',
     gender: 'male',
     status: 'alive',
-    referenceStatus: 'needs_verification',
     allies: ['char-sl-sung-jinwoo', 'char-sl-lee-joohee'],
     shortDescription: {
       it: 'Hunter di rango C e maestro di kumdo, sopravvissuto al Doppio Dungeon.',
@@ -313,8 +312,8 @@ export const slCharactersKorea: Character[] = [
       en: 'An S-rank Hunter, guild master of the Hunters Guild and a fire-magic user.',
     },
     longDescription: {
-      it: "Jongin è un Hunter di rango S che usa la magia del fuoco e guida la Gilda degli Hunter.",
-      en: "Jongin is an S-rank Hunter who uses fire magic and leads the Hunters Guild.",
+      it: "Jongin è un Hunter di rango S di tipo mago, che usa soprattutto la magia del fuoco, e guida la Gilda degli Hunter, di cui Cha Hae-In è vicecapo. Jinwoo lo conosce quando entra in una squadra della sua gilda per ripulire un Gate di rango A, dove il boss Kargalgan mette quasi in rotta la Strike Team B.",
+      en: "Jongin is an S-rank mage-type Hunter who mostly uses fire magic, and he leads the Hunters Guild, of which Cha Hae-In is the vice master. Jinwoo meets him when he joins a team of his guild to clear an A-rank Gate, where the boss Kargalgan nearly routs Strike Team B.",
     },
     tags: ['capogilda', 'hunter-rango-s'],
   }),

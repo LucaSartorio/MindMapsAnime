@@ -211,6 +211,7 @@ export const slFactions: Faction[] = [
       'char-sl-kargalgan',
     ],
     arcIds: ['arc-sl-job-change', 'arc-sl-jeju-island', 'arc-sl-monarchs-war', 'arc-sl-final-battle'],
+    jutsuIds: ['tec-sl-shadow-soldiers', 'tec-sl-shadow-preservation', 'tec-sl-monarchs-domain'],
     tags: ['esercito-d-ombre', 'monarca-delle-ombre'],
   }),
   fac({
@@ -265,6 +266,7 @@ export const slFactions: Faction[] = [
       'char-sl-sung-ilhwan',
     ],
     arcIds: ['arc-sl-monarchs-war', 'arc-sl-final-battle'],
+    jutsuIds: ['tec-sl-rulers-authority', 'tec-sl-rulers-vessel', 'tec-sl-cup-of-reincarnation'],
     tags: ['sovrani', 'monarchi', 'vasi'],
   }),
 ];

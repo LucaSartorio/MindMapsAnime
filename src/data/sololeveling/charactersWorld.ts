@@ -20,7 +20,6 @@ export const slCharactersWorld: Character[] = [
     ninjaRank: 'national',
     gender: 'male',
     status: 'alive',
-    referenceStatus: 'needs_verification',
     allies: ['char-sl-sung-jinwoo', 'char-sl-liu-zhigang'],
     relationships: [
       { targetCharacterId: 'char-sl-sung-jinwoo', label: { it: 'Sconfitto da lui, ne diventa amico e gli dà l\'Ira di Kamish', en: "Defeated by him, becomes his friend and gives him Kamish's Wrath" } },
@@ -65,7 +64,6 @@ export const slCharactersWorld: Character[] = [
     ninjaRank: 'national',
     gender: 'male',
     status: 'deceased',
-    referenceStatus: 'needs_verification',
     shortDescription: {
       it: "L'Hunter americano di livello nazionale, terzo della classifica, il primo a morire per mano dei Monarchi.",
       en: 'The American National Level Hunter, ranked third and the first to die at the hands of the Monarchs.',
@@ -137,7 +135,7 @@ export const slCharactersWorld: Character[] = [
     gender: 'male',
     status: 'deceased',
     relationships: [
-      { targetCharacterId: 'char-sl-hoshino-minoru', label: { it: 'Compagno di gruppo che si salva grazie al suo sacrificio', en: 'Group mate who survives thanks to his sacrifice' } },
+      { targetCharacterId: 'char-sl-hoshino-minoru', label: { it: 'Compagno di gruppo che si salva grazie a lui', en: 'Group mate who survives thanks to him' } },
       { targetCharacterId: 'char-sl-sugimoto-reiji', label: { it: 'Il suo vice nella gilda Draw Sword, che gli succede', en: 'His vice in the Draw Sword Guild, who succeeds him' } },
       { targetCharacterId: 'char-sl-matsumoto-shigeo', label: { it: "Il presidente dell'Associazione giapponese che manda il suo gruppo a Jeju", en: 'The Japanese Association chairman who sends his group to Jeju' } },
     ],
@@ -146,8 +144,8 @@ export const slCharactersWorld: Character[] = [
       en: 'The strongest Japanese Hunter, an S-rank, killed in one blow by the Ant King on Jeju.',
     },
     longDescription: {
-      it: "Ryuji è considerato il più forte Hunter del Giappone, di rango S, arrogante e spietato. Partecipa alla quarta incursione di Jeju e viene ucciso con un solo colpo dal Re delle Formiche; il suo sacrificio permette a Hoshino Minoru di sopravvivere.",
-      en: "Ryuji is regarded as Japan's strongest Hunter, an S-rank, arrogant and callous. He joins the fourth Jeju Island raid and is killed in one blow by the Ant King; his sacrifice lets Hoshino Minoru survive.",
+      it: "Ryuji è considerato il più forte Hunter del Giappone, di rango S, arrogante e spietato. Partecipa alla quarta incursione di Jeju e viene ucciso con un solo colpo dal Re delle Formiche; Hoshino Minoru sopravvive grazie a lui.",
+      en: "Ryuji is regarded as Japan's strongest Hunter, an S-rank, arrogant and callous. He joins the fourth Jeju Island raid and is killed in one blow by the Ant King; Hoshino Minoru survives thanks to him.",
     },
     tags: ['hunter-rango-s', 'giappone'],
   }),
