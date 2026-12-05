@@ -7,8 +7,8 @@ import { P } from './periods';
  * anime: stagione 1 ep. 1-12 e stagione 2 ep. 13-25). `order` = ordine della storia (il retroscena sta prima
  * del capitolo 1), con salti di 10 per gli inserimenti. I capitoli sono l'intervallo dell'arco (suddivisione
  * editoriale, non ufficiale): nessun capitolo più preciso senza un riscontro concreto, perciò ogni evento è
- * `needs_verification`. Il retroscena non ha capitoli. Niente fazioni, schieramenti di scontro né tag-marcatore
- * (batch 7-8); i personaggi e i luoghi sono quelli che il fatto coinvolge davvero.
+ * `needs_verification`. Il retroscena non ha capitoli. Fazioni (`factionIds`) aggiunte nel batch 7;
+ * schieramenti in `battles.ts` e tag-marcatore in `markerTags.ts` (batch 8); i personaggi e i luoghi sono quelli che il fatto coinvolge davvero.
  */
 export const slEventsSeason1: TimelineEvent[] = [
   /* ---------------- Retroscena ---------------- */

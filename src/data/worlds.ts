@@ -1276,6 +1276,29 @@ export const animeWorlds: AnimeWorld[] = [
       nationTerm: { it: 'Paese', en: 'Country', ja: '国', fr: 'Pays', de: 'Land', es: 'País' },
       factionsTerm: { it: 'Gilde & Organizzazioni', en: 'Guilds & Organizations', ja: 'ギルドと組織', fr: 'Guildes & Organisations', de: 'Gilden & Organisationen', es: 'Gremios y organizaciones' },
       placesTerm: { it: 'luoghi', en: 'places', ja: '場所', fr: 'lieux', de: 'Orte', es: 'lugares' },
+      mapMarkers: [
+        {
+          id: 'deaths',
+          eventTag: 'morte',
+          icon: '✝',
+          filterLabel: { it: 'Evidenzia le morti', en: 'Highlight deaths', ja: '死を強調', fr: 'Mettre en évidence les morts', de: 'Tode hervorheben', es: 'Resaltar muertes' },
+          sectionTitle: { it: 'Morti in questo luogo', en: 'Deaths at this place', ja: 'この場所での死', fr: 'Morts en ce lieu', de: 'Tode an diesem Ort', es: 'Muertes en este lugar' },
+        },
+        {
+          id: 'gate-openings',
+          eventTag: 'apertura-gate',
+          icon: '◎',
+          filterLabel: { it: 'Evidenzia l\'apertura dei Gate', en: 'Highlight Gate openings', ja: 'ゲートの出現を強調', fr: 'Mettre en évidence l\'ouverture des portails', de: 'Tor-Öffnungen hervorheben', es: 'Resaltar la apertura de portales' },
+          sectionTitle: { it: 'Gate aperti in questo luogo', en: 'Gates opened at this place', ja: 'この場所で開いたゲート', fr: 'Portails ouverts en ce lieu', de: 'An diesem Ort geöffnete Tore', es: 'Portales abiertos en este lugar' },
+        },
+        {
+          id: 'shadow-extraction',
+          eventTag: 'ombra-estratta',
+          icon: '◉',
+          filterLabel: { it: 'Evidenzia le estrazioni di ombre', en: 'Highlight shadow extractions', ja: '影の抽出を強調', fr: 'Mettre en évidence les extractions d\'ombres', de: 'Schatten-Extraktionen hervorheben', es: 'Resaltar extracciones de sombras' },
+          sectionTitle: { it: 'Ombre estratte in questo luogo', en: 'Shadows extracted at this place', ja: 'この場所で抽出された影', fr: 'Ombres extraites en ce lieu', de: 'An diesem Ort extrahierte Schatten', es: 'Sombras extraídas en este lugar' },
+        },
+      ],
       featured: {
         factions: [
           'faction-sl-shadow-army',

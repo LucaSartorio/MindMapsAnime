@@ -17,11 +17,15 @@ import { slStructure } from './structure';
 import { slFamily } from './family';
 import { withFactionExtras } from '../shared/factionKit';
 import { withFamily } from '../shared/familyKit';
+import { applyBattles } from '../shared/battleKit';
+import { withEventTags } from '../shared/eventTagKit';
+import { slBattles } from './battles';
+import { slMarkerTags } from './markerTags';
 
 const soloLeveling = animeWorlds.find((w) => w.slug === 'sololeveling')!;
 
 // Eventi in ordine cronologico della storia (`order`); gli `eventIds` degli archi sono derivati da qui (una sola fonte di verità).
-const events: TimelineEvent[] = [...slEventsSeason1, ...slEventsSeason2].sort((a, b) => a.order - b.order);
+const events: TimelineEvent[] = applyBattles([...slEventsSeason1, ...slEventsSeason2], slBattles).sort((a, b) => a.order - b.order);
 
 const arcs: StoryArc[] = slArcs.map((arc) => ({
   ...arc,
@@ -57,4 +61,7 @@ const slBaseDataset: WorldDataset = {
   assets: slAssets,
 };
 
-export const slDataset: WorldDataset = withFactionExtras(withFamily(slBaseDataset, slFamily, 'char-sl-'), slStructure);
+export const slDataset: WorldDataset = withEventTags(
+  withFactionExtras(withFamily(slBaseDataset, slFamily, 'char-sl-'), slStructure),
+  slMarkerTags,
+);

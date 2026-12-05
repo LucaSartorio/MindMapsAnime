@@ -8,7 +8,7 @@ import { P } from './periods';
  * `order` prosegue da `eventsSeason1.ts` con salti di 10. I capitoli sono l'intervallo dell'arco (suddivisione
  * editoriale): nessun capitolo più preciso senza un riscontro concreto, perciò ogni evento è `needs_verification`.
  * Dove la collocazione di un fatto in un arco è incerta il testo non dà dettagli che la presuppongano.
- * Niente fazioni, schieramenti di scontro né tag-marcatore (batch 7-8).
+ * Fazioni (`factionIds`) dal batch 7; schieramenti in `battles.ts` e tag-marcatore in `markerTags.ts` (batch 8).
  */
 export const slEventsSeason2: TimelineEvent[] = [
   /* ---------------- Arco 15: Ahjin Guild (capp. 111-122) ---------------- */
@@ -179,9 +179,9 @@ export const slEventsSeason2: TimelineEvent[] = [
   }),
   ev({
     id: 'evt-sl-holy-water-cures-yoo-myunghan',
-    title: { it: "La Holy Water of Life cura Yoo Myunghan", en: 'The Holy Water of Life cures Yoo Myunghan' },
+    title: { it: "L'Acqua Santa della Vita guarisce Yoo Myunghan", en: 'The Holy Water of Life cures Yoo Myunghan' },
     description: {
-      it: "Yoo Myunghan, il padre di Yoo Jinho, è caduto in un sonno senza risveglio. Jinwoo usa una dose di Holy Water of Life per guarirlo.",
+      it: "Yoo Myunghan, il padre di Yoo Jinho, è caduto in un sonno senza risveglio. Jinwoo usa una dose di Acqua Santa della Vita per guarirlo.",
       en: "Yoo Myunghan, Yoo Jinho's father, has fallen into a sleep he cannot wake from. Jinwoo uses a dose of Holy Water of Life to cure him.",
     },
     period: P.guild,
