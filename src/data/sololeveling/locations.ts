@@ -24,8 +24,8 @@ export const slLocations: Location[] = [
   loc({
     id: 'loc-sl-south-korea',
     mapLevelId: 'sl-map-world',
-    x: 1710,
-    y: 340,
+    x: 1712,
+    y: 344,
     name: 'South Korea',
     localizedName: { it: 'Corea del Sud', en: 'South Korea' },
     type: 'nation',
@@ -47,8 +47,8 @@ export const slLocations: Location[] = [
   loc({
     id: 'loc-sl-japan',
     mapLevelId: 'sl-map-world',
-    x: 1750,
-    y: 381,
+    x: 1734,
+    y: 402,
     name: 'Japan',
     localizedName: { it: 'Giappone', en: 'Japan' },
     type: 'nation',
@@ -117,8 +117,8 @@ export const slLocations: Location[] = [
   loc({
     id: 'loc-sl-china',
     mapLevelId: 'sl-map-world',
-    x: 1530,
-    y: 327,
+    x: 1680,
+    y: 284,
     name: 'China',
     localizedName: { it: 'Cina', en: 'China' },
     type: 'nation',
@@ -139,8 +139,8 @@ export const slLocations: Location[] = [
   loc({
     id: 'loc-sl-gates',
     mapLevelId: 'sl-map-world',
-    x: 760,
-    y: 430,
+    x: 840,
+    y: 590,
     name: 'The Gates',
     localizedName: { it: 'I Gate', en: 'The Gates' },
     type: 'dimension',

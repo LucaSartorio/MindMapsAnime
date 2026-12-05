@@ -53,12 +53,12 @@ Pt = tuple[float, float]
 # Il pallino del pin è centrato su (x, y); l'etichetta del pin si estende a destra del pallino.
 PINS_BY_LEVEL: dict[str, dict[str, Pt]] = {
     "world": {
-        "loc-sl-south-korea": (1710, 340),       # penisola ingrandita, sopra il punto-guida dell'etichetta
-        "loc-sl-japan": (1750, 381),             # Honshu occidentale
+        "loc-sl-south-korea": (1712, 344),       # penisola ingrandita, sopra il punto-guida dell'etichetta
+        "loc-sl-japan": (1734, 402),             # Kyushu (sud-ovest): sotto la Corea, etichette distinte a zoom di fit
         "loc-sl-tokyo-s-rank-gate": (1811, 358), # costa orientale di Honshu, staccato dal pin del paese
         "loc-sl-united-states": (470, 415),      # Stati Uniti contigui, sotto l'etichetta (nessuna città)
-        "loc-sl-china": (1530, 327),             # Cina, sopra l'etichetta, lontano dalla costa
-        "loc-sl-gates": (760, 430),              # SIMBOLICO: oceano aperto (Atlantico), nessuna geografia implicata
+        "loc-sl-china": (1680, 284),             # Cina nord-orientale: l'etichetta (a destra) sta sopra il gruppo Corea/Giappone
+        "loc-sl-gates": (840, 590),              # SIMBOLICO: oceano aperto (Atlantico equatoriale), sotto l'etichetta degli USA
     },
     "korea": {
         "loc-sl-jeju": (312, 868),               # a sinistra della montagna di Jeju
@@ -85,6 +85,21 @@ PIN_DOT_CLEAR = 18.0      # distanza minima tra il pin e un punto-guida (cerchie
 PIN_EDGE_MIN = 4.0        # il pin sta dentro l'area con almeno questo margine dal bordo
 LABEL_BOXES: dict[str, list[tuple[str, float, float, float, float]]] = {}   # livello → (nome, x0, y0, x1, y1)
 LEADER_DOTS: dict[str, list[Pt]] = {}
+# Etichette dei pin (React Flow) a zoom di fit: ogni pin è un riquadro a destra del punto, di dimensione COSTANTE sullo
+# schermo (contro-scala 1/zoom), quindi a zoom basso i pin devono distare molte unità-mondo. `check_pins` (regola 6)
+# simula il clustering a griglia del motore (`src/lib/clusterPins.ts`: celle di 54 px / zoom quantizzato a 0.05) e
+# verifica che nessuna etichetta/cluster si sovrapponga a uno zoom di fit misurato.
+LABEL_FIT_ZOOMS: dict[str, tuple[float, ...]] = {"world": (0.2, 0.326, 0.579)}   # 320-390 px · 768 px · 1366 px
+PIN_LABEL_PX: dict[str, float] = {   # larghezza misurata dell'etichetta EN (px); mancante = PIN_LABEL_PX_DEFAULT
+    "loc-sl-south-korea": 154, "loc-sl-japan": 89, "loc-sl-united-states": 131, "loc-sl-china": 76, "loc-sl-gates": 127,
+}
+PIN_LABEL_PX_DEFAULT = 140.0
+PIN_LABEL_SLACK = 1.15    # margine per le lingue più verbose (it/es/fr)
+PIN_LABEL_H_PX = 26.0     # altezza del riquadro pin (pallino + etichetta)
+CLUSTER_PX = 28.0         # lato del badge del cluster
+CLUSTER_CELL_PX = 54.0    # `targetPx` di clusterLocations
+LABEL_GAP_PX = 2.0        # distanza minima tra due riquadri
+PIN_HIDDEN_BY_DEFAULT = {"loc-sl-tokyo-s-rank-gate"}   # importance 'minor': il livello "minor villages" è spento di default
 SYMBOLIC_FRAME = 40.0     # un pin simbolico sta ad almeno questo margine dal bordo della mappa
 SYMBOLIC_CLEAR = 45.0     # ...e a questa distanza da terre, aree e decorazioni (anelli di Gate, targa, bussola, nota)
 LAND_RINGS: dict[str, list[list[Pt]]] = {}                       # livello → contorni delle terre disegnate
@@ -746,6 +761,34 @@ def _edge_dist(x: float, y: float, ring: list[Pt]) -> float:
 LEVEL_SIZE = {"world": (WW, WH), "korea": (KW, KH), "dungeons": (DW, DH)}
 
 
+def label_overlaps(level: str, pins: dict[str, Pt], zoom: float) -> list[str]:
+    """Replica deterministica del clustering a griglia di `clusterLocations` (zoom quantizzato a 0.05, celle di
+    CLUSTER_CELL_PX / zoom) e restituisce le coppie di riquadri (pin: etichetta a destra del punto; cluster: badge)
+    che a `zoom` si sovrappongono a meno di LABEL_GAP_PX. Pin nascosti di default (`PIN_HIDDEN_BY_DEFAULT`) esclusi."""
+    cell = CLUSTER_CELL_PX / (round(zoom * 20) / 20)
+    cells: dict[tuple[int, int], list[str]] = {}
+    for pid, (x, y) in pins.items():
+        if pid not in PIN_HIDDEN_BY_DEFAULT:
+            cells.setdefault((math.floor(x / cell), math.floor(y / cell)), []).append(pid)
+    boxes: list[tuple[str, float, float, float, float]] = []   # (nome, x, y, larghezza, altezza) in px di schermo
+    for members in cells.values():
+        if len(members) == 1:
+            pid = members[0]
+            w = PIN_LABEL_PX.get(pid, PIN_LABEL_PX_DEFAULT) * PIN_LABEL_SLACK
+            boxes.append((pid, pins[pid][0] * zoom, pins[pid][1] * zoom, w, PIN_LABEL_H_PX))
+        else:
+            cx = sum(pins[m][0] for m in members) / len(members)
+            cy = sum(pins[m][1] for m in members) / len(members)
+            boxes.append(("cluster(" + "+".join(sorted(members)) + ")", cx * zoom, cy * zoom, CLUSTER_PX, CLUSTER_PX))
+    out = []
+    for i, a in enumerate(boxes):
+        for b in boxes[i + 1:]:
+            if (a[1] - LABEL_GAP_PX < b[1] + b[3] and b[1] - LABEL_GAP_PX < a[1] + a[3]
+                    and a[2] - LABEL_GAP_PX < b[2] + b[4] and b[2] - LABEL_GAP_PX < a[2] + a[4]):
+                out.append(f"{a[0]} / {b[0]}")
+    return out
+
+
 def check_pins() -> None:
     """Regole dei pin (da chiamare DOPO aver costruito i livelli, che registrano etichette e punti-guida):
     1. ogni luogo ha un pin e ogni pin ha la sua area dichiarata (`PIN_AREA`), sullo stesso livello;
@@ -754,7 +797,9 @@ def check_pins() -> None:
     4. due pin dello stesso livello distano ≥ MIN_PIN_GAP;
     5. pin SIMBOLICO (`PIN_AREA[id] is None`, es. i Gate): niente area; dentro la cornice (≥ SYMBOLIC_FRAME dai bordi),
        fuori da ogni terra e area del livello e a ≥ SYMBOLIC_CLEAR da terre, aree, anelli di Gate decorativi, targa,
-       bussola e nota a piè di mappa (le regole 3 e 4 valgono comunque)."""
+       bussola e nota a piè di mappa (le regole 3 e 4 valgono comunque);
+    6. a ogni zoom di fit di `LABEL_FIT_ZOOMS` (320-390 · 768 · 1366 px) i riquadri dei pin e dei cluster (quelli che il
+       motore formerebbe) non si sovrappongono (`label_overlaps`)."""
     errs: list[str] = []
     if set(PINS) != set(PIN_AREA):
         errs.append(f"PINS e PIN_AREA non coincidono: {sorted(set(PINS) ^ set(PIN_AREA))}")
@@ -798,6 +843,9 @@ def check_pins() -> None:
                 d = math.hypot(pins[a][0] - pins[b][0], pins[a][1] - pins[b][1])
                 if d < MIN_PIN_GAP:
                     errs.append(f"{a} / {b}: troppo vicini ({d:.0f} < {MIN_PIN_GAP:.0f})")
+        for z in LABEL_FIT_ZOOMS.get(level, ()):
+            for pair in label_overlaps(level, pins, z):
+                errs.append(f"etichette sovrapposte a zoom di fit {z}: {pair}")
     if errs:
         raise SystemExit("check_pins:\n  " + "\n  ".join(errs))
     print(f"check_pins OK: {len(PINS)} pin")
