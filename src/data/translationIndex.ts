@@ -95,5 +95,15 @@ export const TRANSLATION_GAPS: TranslationGapIndex = {
       "entities": 1047,
       "gaps": []
     }
+  },
+  "sololeveling": {
+    "es": {
+      "entities": 119,
+      "gaps": []
+    },
+    "fr": {
+      "entities": 119,
+      "gaps": []
+    }
   }
 };

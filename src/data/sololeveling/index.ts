@@ -1,5 +1,6 @@
 import type { Character, StoryArc, TimelineEvent, WorldDataset } from '@/types';
 import { animeWorlds } from '@/data/worlds';
+import { sololevelingSlugs } from './slugs';
 import { slAssets } from './assets';
 import { slMapLevels } from './mapLevels';
 import { slNations } from './nations';
@@ -47,8 +48,8 @@ const arcs: StoryArc[] = slArcs.map((arc) => ({
 }));
 
 /**
- * Dataset Solo Leveling — IN COSTRUZIONE (`status: 'coming_soon'` in `worlds.ts`): privato
- * ovunque (sito, sitemap, catalogo social) ma già controllato da validate:data e validate:i18n.
+ * Dataset Solo Leveling — pubblicato (`status: 'available'` in `worlds.ts`, approvazione del
+ * proprietario 2026-12-05), in it/en/es/fr.
  *
  * Perimetro canonico: il webtoon (storia Chugong, adattamento h-goon, disegni DUBU / REDICE
  * STUDIO; KakaoPage 2018-2021, capitoli 1-179) più la side story (2023, capitoli 180-200).
@@ -61,6 +62,8 @@ const arcs: StoryArc[] = slArcs.map((arc) => ({
  * Prefisso degli id: `sl` (`char-sl-…`, `loc-sl-…`, `evt-sl-…`, `arc-sl-…`, `faction-sl-…`).
  */
 const slBaseDataset: WorldDataset = {
+  // Slug SEO pubblicati (congelati): vedi src/seo/slug.ts e `npm run seo:slugs`.
+  seoSlugs: sololevelingSlugs,
   world: soloLeveling,
   mapLevels: slMapLevels,
   nations: slNations,

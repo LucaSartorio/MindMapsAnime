@@ -1,11 +1,11 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-05T15:21:14.484Z",
+  "generatedAt": "2026-12-05T17:42:33.585Z",
   "templates": {
     "characterJourney": {
       "byReason": {
-        "single_location": 527,
-        "no_journey_data": 588
+        "single_location": 550,
+        "no_journey_data": 609
       },
       "items": [
         {
@@ -7812,13 +7812,321 @@
           "subjectId": "char-bc-witch-queen",
           "displayName": "Witch Queen",
           "reason": "single_location"
+        },
+        {
+          "anime": "sololeveling",
+          "subject": "sung-jinah",
+          "subjectId": "char-sl-sung-jinah",
+          "displayName": "Sung Jinah",
+          "reason": "no_journey_data"
+        },
+        {
+          "anime": "sololeveling",
+          "subject": "park-kyunghye",
+          "subjectId": "char-sl-park-kyunghye",
+          "displayName": "Park Kyunghye",
+          "reason": "no_journey_data"
+        },
+        {
+          "anime": "sololeveling",
+          "subject": "sung-ilhwan",
+          "subjectId": "char-sl-sung-ilhwan",
+          "displayName": "Sung Ilhwan",
+          "reason": "no_journey_data"
+        },
+        {
+          "anime": "sololeveling",
+          "subject": "yoo-jinho",
+          "subjectId": "char-sl-yoo-jinho",
+          "displayName": "Yoo Jinho",
+          "reason": "single_location"
+        },
+        {
+          "anime": "sololeveling",
+          "subject": "lee-joohee",
+          "subjectId": "char-sl-lee-joohee",
+          "displayName": "Lee Joohee",
+          "reason": "single_location"
+        },
+        {
+          "anime": "sololeveling",
+          "subject": "song-chiyul",
+          "subjectId": "char-sl-song-chiyul",
+          "displayName": "Song Chiyul",
+          "reason": "single_location"
+        },
+        {
+          "anime": "sololeveling",
+          "subject": "woo-jinchul",
+          "subjectId": "char-sl-woo-jinchul",
+          "displayName": "Woo Jinchul",
+          "reason": "single_location"
+        },
+        {
+          "anime": "sololeveling",
+          "subject": "go-gunhee",
+          "subjectId": "char-sl-go-gunhee",
+          "displayName": "Go Gunhee",
+          "reason": "no_journey_data"
+        },
+        {
+          "anime": "sololeveling",
+          "subject": "baek-yoonho",
+          "subjectId": "char-sl-baek-yoonho",
+          "displayName": "Baek Yoonho",
+          "reason": "single_location"
+        },
+        {
+          "anime": "sololeveling",
+          "subject": "igris",
+          "subjectId": "char-sl-igris",
+          "displayName": "Igris",
+          "reason": "no_journey_data"
+        },
+        {
+          "anime": "sololeveling",
+          "subject": "beru",
+          "subjectId": "char-sl-beru",
+          "displayName": "Beru",
+          "reason": "single_location"
+        },
+        {
+          "anime": "sololeveling",
+          "subject": "bellion",
+          "subjectId": "char-sl-bellion",
+          "displayName": "Bellion",
+          "reason": "single_location"
+        },
+        {
+          "anime": "sololeveling",
+          "subject": "iron",
+          "subjectId": "char-sl-iron",
+          "displayName": "Iron",
+          "reason": "single_location"
+        },
+        {
+          "anime": "sololeveling",
+          "subject": "tank",
+          "subjectId": "char-sl-tank",
+          "displayName": "Tank",
+          "reason": "single_location"
+        },
+        {
+          "anime": "sololeveling",
+          "subject": "kaisel",
+          "subjectId": "char-sl-kaisel",
+          "displayName": "Kaisel",
+          "reason": "single_location"
+        },
+        {
+          "anime": "sololeveling",
+          "subject": "thomas-andre",
+          "subjectId": "char-sl-thomas-andre",
+          "displayName": "Thomas Andre",
+          "reason": "single_location"
+        },
+        {
+          "anime": "sololeveling",
+          "subject": "christopher-reed",
+          "subjectId": "char-sl-christopher-reed",
+          "displayName": "Christopher Reed",
+          "reason": "no_journey_data"
+        },
+        {
+          "anime": "sololeveling",
+          "subject": "siddharth-bachchan",
+          "subjectId": "char-sl-siddharth-bachchan",
+          "displayName": "Siddharth Bachchan",
+          "reason": "no_journey_data"
+        },
+        {
+          "anime": "sololeveling",
+          "subject": "hwang-dongsoo",
+          "subjectId": "char-sl-hwang-dongsoo",
+          "displayName": "Hwang Dongsoo",
+          "reason": "single_location"
+        },
+        {
+          "anime": "sololeveling",
+          "subject": "goto-ryuji",
+          "subjectId": "char-sl-goto-ryuji",
+          "displayName": "Goto Ryuji",
+          "reason": "single_location"
+        },
+        {
+          "anime": "sololeveling",
+          "subject": "matsumoto-shigeo",
+          "subjectId": "char-sl-matsumoto-shigeo",
+          "displayName": "Matsumoto Shigeo",
+          "reason": "single_location"
+        },
+        {
+          "anime": "sololeveling",
+          "subject": "antares",
+          "subjectId": "char-sl-antares",
+          "displayName": "Antares",
+          "reason": "single_location"
+        },
+        {
+          "anime": "sololeveling",
+          "subject": "baran",
+          "subjectId": "char-sl-baran",
+          "displayName": "Baran",
+          "reason": "single_location"
+        },
+        {
+          "anime": "sololeveling",
+          "subject": "legia",
+          "subjectId": "char-sl-legia",
+          "displayName": "Legia",
+          "reason": "single_location"
+        },
+        {
+          "anime": "sololeveling",
+          "subject": "rakan",
+          "subjectId": "char-sl-rakan",
+          "displayName": "Rakan",
+          "reason": "single_location"
+        },
+        {
+          "anime": "sololeveling",
+          "subject": "sillad",
+          "subjectId": "char-sl-sillad",
+          "displayName": "Sillad",
+          "reason": "no_journey_data"
+        },
+        {
+          "anime": "sololeveling",
+          "subject": "querehsha",
+          "subjectId": "char-sl-querehsha",
+          "displayName": "Querehsha",
+          "reason": "single_location"
+        },
+        {
+          "anime": "sololeveling",
+          "subject": "park-jongsoo",
+          "subjectId": "char-sl-park-jongsoo",
+          "displayName": "Park Jongsoo",
+          "reason": "no_journey_data"
+        },
+        {
+          "anime": "sololeveling",
+          "subject": "kang-taeshik",
+          "subjectId": "char-sl-kang-taeshik",
+          "displayName": "Kang Taeshik",
+          "reason": "no_journey_data"
+        },
+        {
+          "anime": "sololeveling",
+          "subject": "hwang-dongsuk",
+          "subjectId": "char-sl-hwang-dongsuk",
+          "displayName": "Hwang Dongsuk",
+          "reason": "no_journey_data"
+        },
+        {
+          "anime": "sololeveling",
+          "subject": "yoo-myunghan",
+          "subjectId": "char-sl-yoo-myunghan",
+          "displayName": "Yoo Myunghan",
+          "reason": "no_journey_data"
+        },
+        {
+          "anime": "sololeveling",
+          "subject": "min-byunggu",
+          "subjectId": "char-sl-min-byunggu",
+          "displayName": "Min Byunggu",
+          "reason": "single_location"
+        },
+        {
+          "anime": "sololeveling",
+          "subject": "lee-eunseok",
+          "subjectId": "char-sl-lee-eunseok",
+          "displayName": "Lee Eunseok",
+          "reason": "single_location"
+        },
+        {
+          "anime": "sololeveling",
+          "subject": "ahn-sangmin",
+          "subjectId": "char-sl-ahn-sangmin",
+          "displayName": "Ahn Sangmin",
+          "reason": "no_journey_data"
+        },
+        {
+          "anime": "sololeveling",
+          "subject": "son-kihoon",
+          "subjectId": "char-sl-son-kihoon",
+          "displayName": "Son Kihoon",
+          "reason": "no_journey_data"
+        },
+        {
+          "anime": "sololeveling",
+          "subject": "sugimoto-reiji",
+          "subjectId": "char-sl-sugimoto-reiji",
+          "displayName": "Sugimoto Reiji",
+          "reason": "no_journey_data"
+        },
+        {
+          "anime": "sololeveling",
+          "subject": "hoshino-minoru",
+          "subjectId": "char-sl-hoshino-minoru",
+          "displayName": "Hoshino Minoru",
+          "reason": "no_journey_data"
+        },
+        {
+          "anime": "sololeveling",
+          "subject": "lennart-niermann",
+          "subjectId": "char-sl-lennart-niermann",
+          "displayName": "Lennart Niermann",
+          "reason": "no_journey_data"
+        },
+        {
+          "anime": "sololeveling",
+          "subject": "tarnak",
+          "subjectId": "char-sl-tarnak",
+          "displayName": "Tarnak",
+          "reason": "single_location"
+        },
+        {
+          "anime": "sololeveling",
+          "subject": "yogumunt",
+          "subjectId": "char-sl-yogumunt",
+          "displayName": "Yogumunt",
+          "reason": "no_journey_data"
+        },
+        {
+          "anime": "sololeveling",
+          "subject": "kargalgan",
+          "subjectId": "char-sl-kargalgan",
+          "displayName": "Kargalgan",
+          "reason": "single_location"
+        },
+        {
+          "anime": "sololeveling",
+          "subject": "kamish",
+          "subjectId": "char-sl-kamish",
+          "displayName": "Kamish",
+          "reason": "no_journey_data"
+        },
+        {
+          "anime": "sololeveling",
+          "subject": "esil-radiru",
+          "subjectId": "char-sl-esil-radiru",
+          "displayName": "Esil Radiru",
+          "reason": "no_journey_data"
+        },
+        {
+          "anime": "sololeveling",
+          "subject": "sung-suho",
+          "subjectId": "char-sl-sung-suho",
+          "displayName": "Sung Suho",
+          "reason": "no_journey_data"
         }
       ]
     },
     "guessCharacter": {
       "byReason": {
-        "not_guessable": 211,
-        "no_journey_data": 13
+        "not_guessable": 225,
+        "no_journey_data": 17
       },
       "items": [
         {
@@ -9612,6 +9920,150 @@
           "displayName": "Megicula",
           "reason": "not_guessable",
           "detail": "3 spoiler-free places"
+        },
+        {
+          "anime": "sololeveling",
+          "subject": "sung-jinah",
+          "subjectId": "char-sl-sung-jinah",
+          "displayName": "Sung Jinah",
+          "reason": "no_journey_data",
+          "detail": "0 spoiler-free places"
+        },
+        {
+          "anime": "sololeveling",
+          "subject": "sung-ilhwan",
+          "subjectId": "char-sl-sung-ilhwan",
+          "displayName": "Sung Ilhwan",
+          "reason": "no_journey_data",
+          "detail": "0 spoiler-free places"
+        },
+        {
+          "anime": "sololeveling",
+          "subject": "cha-hae-in",
+          "subjectId": "char-sl-cha-hae-in",
+          "displayName": "Cha Hae-In",
+          "reason": "not_guessable",
+          "detail": "2 spoiler-free places"
+        },
+        {
+          "anime": "sololeveling",
+          "subject": "yoo-jinho",
+          "subjectId": "char-sl-yoo-jinho",
+          "displayName": "Yoo Jinho",
+          "reason": "not_guessable",
+          "detail": "1 spoiler-free places"
+        },
+        {
+          "anime": "sololeveling",
+          "subject": "woo-jinchul",
+          "subjectId": "char-sl-woo-jinchul",
+          "displayName": "Woo Jinchul",
+          "reason": "not_guessable",
+          "detail": "1 spoiler-free places"
+        },
+        {
+          "anime": "sololeveling",
+          "subject": "go-gunhee",
+          "subjectId": "char-sl-go-gunhee",
+          "displayName": "Go Gunhee",
+          "reason": "no_journey_data",
+          "detail": "0 spoiler-free places"
+        },
+        {
+          "anime": "sololeveling",
+          "subject": "baek-yoonho",
+          "subjectId": "char-sl-baek-yoonho",
+          "displayName": "Baek Yoonho",
+          "reason": "not_guessable",
+          "detail": "1 spoiler-free places"
+        },
+        {
+          "anime": "sololeveling",
+          "subject": "choi-jongin",
+          "subjectId": "char-sl-choi-jongin",
+          "displayName": "Choi Jongin",
+          "reason": "not_guessable",
+          "detail": "2 spoiler-free places"
+        },
+        {
+          "anime": "sololeveling",
+          "subject": "igris",
+          "subjectId": "char-sl-igris",
+          "displayName": "Igris",
+          "reason": "no_journey_data",
+          "detail": "0 spoiler-free places"
+        },
+        {
+          "anime": "sololeveling",
+          "subject": "beru",
+          "subjectId": "char-sl-beru",
+          "displayName": "Beru",
+          "reason": "not_guessable",
+          "detail": "1 spoiler-free places"
+        },
+        {
+          "anime": "sololeveling",
+          "subject": "bellion",
+          "subjectId": "char-sl-bellion",
+          "displayName": "Bellion",
+          "reason": "not_guessable",
+          "detail": "1 spoiler-free places"
+        },
+        {
+          "anime": "sololeveling",
+          "subject": "thomas-andre",
+          "subjectId": "char-sl-thomas-andre",
+          "displayName": "Thomas Andre",
+          "reason": "not_guessable",
+          "detail": "1 spoiler-free places"
+        },
+        {
+          "anime": "sololeveling",
+          "subject": "hwang-dongsoo",
+          "subjectId": "char-sl-hwang-dongsoo",
+          "displayName": "Hwang Dongsoo",
+          "reason": "not_guessable",
+          "detail": "1 spoiler-free places"
+        },
+        {
+          "anime": "sololeveling",
+          "subject": "goto-ryuji",
+          "subjectId": "char-sl-goto-ryuji",
+          "displayName": "Goto Ryuji",
+          "reason": "not_guessable",
+          "detail": "1 spoiler-free places"
+        },
+        {
+          "anime": "sololeveling",
+          "subject": "ashborn",
+          "subjectId": "char-sl-ashborn",
+          "displayName": "Ashborn",
+          "reason": "not_guessable",
+          "detail": "2 spoiler-free places"
+        },
+        {
+          "anime": "sololeveling",
+          "subject": "antares",
+          "subjectId": "char-sl-antares",
+          "displayName": "Antares",
+          "reason": "not_guessable",
+          "detail": "1 spoiler-free places"
+        },
+        {
+          "anime": "sololeveling",
+          "subject": "baran",
+          "subjectId": "char-sl-baran",
+          "displayName": "Baran",
+          "reason": "not_guessable",
+          "detail": "1 spoiler-free places"
+        },
+        {
+          "anime": "sololeveling",
+          "subject": "legia",
+          "subjectId": "char-sl-legia",
+          "displayName": "Legia",
+          "reason": "not_guessable",
+          "detail": "1 spoiler-free places"
         }
       ]
     },

@@ -1,6 +1,6 @@
 # Solo Leveling — world pipeline
 
-- slug: `sololeveling` · urlSlug: `solo-leveling` (owner decision 2026-12-05) · status in worlds.ts: coming_soon
+- slug: `sololeveling` · urlSlug: `solo-leveling` (owner decision 2026-12-05) · status in worlds.ts: available (published with owner approval 2026-12-05)
 - canon perimeter: the **webtoon** 나 혼자만 레벨업 (story Chugong, adaptation h-goon, art DUBU = Jang Sung-rak /
   REDICE STUDIO; KakaoPage 2018-03-04 → 2021-12-29, season 1 ended 2020-03-19, season 2 from 2020-08-01) [S1][S3][S12],
   plus its **side story** (2023-01-21 → 2023-06-01, 21 chapters, art DISCIPLES) [S13][S14][S29]. Owner decision
@@ -16,7 +16,7 @@
   authors: web novel by Daul 2023-2025, webtoon by Daul/JIN/Brix from 2024, protagonist Sung Suho) →
   **`uncertain`** (owner decision 2026-12-05), never feeds `mangaChapters` (separate numbering); film *Beyond the System* (announced 2026-07-03, no content known) → not modelled.
 - id prefix: `sl` (`char-sl-…`, `loc-sl-…`, `evt-sl-…`, `arc-sl-…`, `faction-sl-…`); dataset export `slDataset`
-- last update: 2026-12-05 · next step: batch 12 — publication gate (owner approval required before `status: 'available'`)
+- last update: 2026-12-05 · next step: none for the build; follow-ups are enrichment (`/enrich-anime-world sololeveling`): thin United States/China nations and abilities, `needs_verification` items that rest only on S25
 
 ## Model mapping (discovery, to confirm per batch with sources)
 
@@ -50,7 +50,7 @@
 | 9 | power system | done | abilities 18 (all canon; 10 verified / 8 needs_verification); 5 categories; 10/18 indexable | (this commit) | `SL_ABILITY_CATEGORIES` in `config.ts` (system, shadow_monarch, rulers, character_skills, artifacts; labels it/en/fr/de/es, fr/de/es to recheck in batch 11, no ja) → `ability.categories`; no `ability.attribute` (nothing sourced); `abilities.ts` with `characterIds` → derived `character.jutsuIds`; ids `tec-sl-…`. Items: only Kamish's Wrath and the Cup of Reincarnation (own effect + an existing event); Holy Water of Life skipped (name S25-only). Skipped: Hunter classes as categories (no class sourced for Fighter/Assassin/Mage/Ranger; Tank/Healer covered by taunt and healing magic), Monarchs' powers (titles only, no abilities), stats, quests/store/inventory, "Arise" as a skill name, Dagger Rush/Stealth/Dominator's Touch (no fetched source). Thin (noindex): level-up-ability, shadow-preservation, transformation-magic, fire-magic, healing-magic, taunt, kaisel-flight, cup-of-reincarnation — not padded. Art falls back to the world motif `spark` |
 | 10 | routes, secondary chars, portraits | done | part A: +17 characters (49 total; 15 canon + Esil canon + Sung Suho `uncertain`; all 17 needs_verification); 49/49 indexable; family +1 (Yoo Myunghan → Jinho); 7 structure labels → members; 0 hand-written routes | (this commit) | `charactersSecondary.ts`: Park Jongsoo, Kang Taeshik, Hwang Dongsuk, Yoo Myunghan, Min Byunggu, Lee Eunseok, Ahn Sangmin, Son Kihoon, Sugimoto Reiji, Hoshino Minoru, Lennart Niermann, Tarnak, Yogumunt, Kargalgan (aliases Fang/Tusk), Kamish, Esil Radiru, Sung Suho. Ragnarok: Suho only (`uncertain`, text says sequel by other authors, no `mangaChapters`, relationships only — not in the family tree since the parents' marriage is kept out of it); Esil is a webtoon/anime character (`canon`), her Baran-succession sentence is labelled as sequel content. Event/arc `characterIds` added only where the text already names the person. Skipped: Lim Taegyu, Ma Dongwook (no link), Yoo Soohyun (no source), Gray, Ammut, Arsha, Sirka (sequel-only), Baruka, Kasaka, Architect, Kandiaru (no reputable source). Part B: 18/19 main/major portraits in `appearance.ts` (`withAppearance` applied last), built only from textual descriptions; colours and clothes from community profile pages (S53-S56, discovery-grade → to recheck); Bellion left to the world motif (no description found); kit approximations: Beru (no insect shape), Igris (faceless helm + plume), Baran (2 horns vs 4), Ilhwan (no curly hair); conflicts: Woo Jinchul dirty blond vs orange (dirty blond used), Jinah brown in the webtoon vs purple in the anime (brown used); base looks only (no revised-timeline ageing). Rendered in isolation (grid screenshot): OK; in-app check at the publication gate |
 | 11 | translations | done | it/en 100 % (validate:i18n 0/0); es 723/723 and fr 723/723 overlay texts (35 config labels inline) | 72842bd (fr) + (this commit) | owner asked for it/en/es/fr: overlays `i18n/es.ts`, `i18n/fr.ts` via i18n:extract → translate → i18n:merge (0 warnings); loaders in `worldTranslationLoaders`, `translatedLocales: ['es','fr']`; `i18n:index` skips non-published worlds (Solo Leveling enters the index at publication); `i18n:audit` OK. Terms from es/fr Wikipedia only (Norma and Delcourt/KBooks glossaries not consulted): es cazador, puerta, mazmorra, Gobernantes; fr chasseur, portail, donjon, Dirigeants (fr Rulers label fixed from "Souverains"); skill/item proper names kept in English unless a localized form is attested; glossaries added to `docs/I18N.md` |
-| 12 | publication gate | todo | | | owner approval required |
+| 12 | publication gate | done | 117 slugs frozen (`slugs.ts`); 516 prerendered SL pages in it/en/es/fr (476 indexable, 40 noindex thin); 468 URLs in `sitemap-solo-leveling.xml` | (this commit) | owner approval 2026-12-05 ("Pubblicalo"). `status: 'available'`, published description in 6 UI languages; `seo:slugs` + `i18n:index` (es/fr 0/119 untranslated); 11 shown-tag labels in `tagLabels.ts`; `social:catalog` + `social:schema` (world enum) → `social:validate` 141/141; `seo:baseline` rewritten (new SL groups; every other change is an increase from hub links, 0 decreases); `smoke` OK; Playwright: South Korea pin (inside a cluster at fit view) and Gate pin → modal → sub-map opens korea / dungeons SVG, 0 page errors |
 
 ## Sources
 
@@ -200,7 +200,7 @@ matter are recorded here.
 
 ## Open issues
 
-- Not yet checked by hand: double-click on the South Korea / Gate pin switching to its sub-map (Playwright could not trigger it; the modal's "show sub-map" button was not exercised). Recheck in the browser at the publication gate.
+- Checked at the publication gate (2026-12-05): the modal's "zoom into location" button on the South Korea and Gate pins opens the korea / dungeons sub-maps (Playwright, 0 page errors). The raw double-click gesture is still exercised only through that button, not directly.
 - Thin pages (noindex) still open after batch 7: nations United States and China (need one more sourced link or fact; no padding).
 - Public texts carry no provenance (sources/ledger only here): keep it that way in every batch.
 - Ragnarok flag decided (owner 2026-12-05): Ragnarok entities (Sung Suho, …) get `canonStatus: 'uncertain'` + a
