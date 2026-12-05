@@ -2,6 +2,10 @@ import type { WorldDataset } from '@/types';
 import { animeWorlds } from '@/data/worlds';
 import { slAssets } from './assets';
 import { slMapLevels } from './mapLevels';
+import { slCharactersKorea } from './charactersKorea';
+import { slCharactersShadows } from './charactersShadows';
+import { slCharactersWorld } from './charactersWorld';
+import { slCharactersMonarchs } from './charactersMonarchs';
 
 const soloLeveling = animeWorlds.find((w) => w.slug === 'sololeveling')!;
 
@@ -23,7 +27,7 @@ export const slDataset: WorldDataset = {
   mapLevels: slMapLevels,
   nations: [],
   locations: [],
-  characters: [],
+  characters: [...slCharactersKorea, ...slCharactersShadows, ...slCharactersWorld, ...slCharactersMonarchs],
   factions: [],
   arcs: [],
   events: [],

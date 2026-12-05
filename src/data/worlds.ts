@@ -24,6 +24,7 @@ import {
   JJK_TECHNIQUE_CATEGORIES,
 } from '@/data/jujutsukaisen/config';
 import { FMA_ABILITY_CATEGORIES, FMA_ROLES } from '@/data/fullmetalalchemist/config';
+import { SL_RANKS, SL_ROLES } from '@/data/sololeveling/config';
 
 /**
  * Registro generico di tutti gli anime/manga supportati o pianificati.
@@ -1267,7 +1268,11 @@ export const animeWorlds: AnimeWorld[] = [
         term: { it: 'Abilità', en: 'Skills', ja: 'スキル', fr: 'Compétences', de: 'Fähigkeiten', es: 'Habilidades' },
         categoryTerm: { it: 'Tipo', en: 'Type', ja: 'タイプ', fr: 'Type', de: 'Typ', es: 'Tipo' },
       },
-      characterRank: { term: { it: 'Rango Hunter', en: 'Hunter rank', ja: 'ハンターランク', fr: 'Rang de chasseur', de: 'Jägerrang', es: 'Rango de cazador' } },
+      characterRank: {
+        term: { it: 'Rango Hunter', en: 'Hunter rank', ja: 'ハンターランク', fr: 'Rang de chasseur', de: 'Jägerrang', es: 'Rango de cazador' },
+        options: SL_RANKS,
+      },
+      characterRoles: SL_ROLES,
       nationTerm: { it: 'Paese', en: 'Country', ja: '国', fr: 'Pays', de: 'Land', es: 'País' },
       factionsTerm: { it: 'Gilde & Organizzazioni', en: 'Guilds & Organizations', ja: 'ギルドと組織', fr: 'Guildes & Organisations', de: 'Gilden & Organisationen', es: 'Gremios y organizaciones' },
       placesTerm: { it: 'luoghi', en: 'places', ja: '場所', fr: 'lieux', de: 'Orte', es: 'lugares' },

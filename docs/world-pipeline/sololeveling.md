@@ -16,7 +16,7 @@
   authors: web novel by Daul 2023-2025, webtoon by Daul/JIN/Brix from 2024, protagonist Sung Suho) →
   **`uncertain`** (owner decision 2026-12-05), never feeds `mangaChapters` (separate numbering); film *Beyond the System* (announced 2026-07-03, no content known) → not modelled.
 - id prefix: `sl` (`char-sl-…`, `loc-sl-…`, `evt-sl-…`, `arc-sl-…`, `faction-sl-…`); dataset export `slDataset`
-- last update: 2026-12-05 · next step: batch 3 — main characters (≈ 30 from S1)
+- last update: 2026-12-05 · next step: batch 4 — places, nations/regions (pins on the batch 2 areas)
 
 ## Model mapping (discovery, to confirm per batch with sources)
 
@@ -41,7 +41,7 @@
 |---|---|---|---|---|---|
 | 1 | config + skeleton + loader | done | all kinds 0 | (this commit) | `worlds.ts` entry (`coming_soon`, no map levels yet, no `translatedLocales` until the es/fr overlays exist in batch 11); metadata author Chugong, artist DUBU (REDICE STUDIO), publisher D&C Media, 2018-2023 [S1][S3][S12][S29]; `WorldConfig` terms (Skills, Hunter rank, Country, Guilds & Organizations); theme violet/blue original palette; placeholder style `sololeveling` (existing motifs aura/spark/badge, no new shared motif); `src/data/sololeveling/index.ts` (empty `slDataset`) + loader in `registry.ts` |
 | 2 | map levels + generator | done | levels 3 (`sl-map-world` 2000×1125 root · `sl-map-korea` 1000×1000 · `sl-map-dungeons` 1400×1000, both `parentLevelId: sl-map-world`) | (this commit) | original schematic SVGs (CC0, hand-typed coarse coastlines, no third-party geodata) from `scripts/mapgen/sololeveling.py`, deterministic (2 runs byte-identical), 70 / 49 / 72 KB; it/en proper-name labels + "not canon" disclaimers in the image. Areas for batch 4 in generated `boundaryGeometry.ts` (`SL_AREA_GEOMETRY`): world = united-states, china, india, germany, japan, south-korea (small countries enlarged; India outline folds in Bangladesh/Nepal); korea = korea-mainland, seoul, jeju (both enlarged; Seoul pin at or below the polygon centroid, the polygon is close to the DMZ line); dungeons = double-dungeon, demon-castle, red-gate, chaos-world, earth (a NARRATIVE layout: Gate links from Earth are presentation only, no spatial claim). `PINS` empty, `apply_pins` wired. A level with no locations was not exercised in the browser (the world is private) → check in batch 4 |
-| 3 | main characters | todo | chars 0 | | ≈ 30 from S1 cast list (family 4, allies 10, guild/association heads 6, shadows 7, National Level Hunters 4, Monarchs); first chapters unsourced so far |
+| 3 | main characters | done | chars 32 (2 main, 17 major, 12 supporting, 1 minor; all canon); 23 verified / 9 needs_verification | (this commit) | files `charactersKorea/Shadows/World/Monarchs.ts` + `characterHelpers.ts`; `SL_ROLES` (8) + `SL_RANKS` (E→S, National Level) in `config.ts` → `characterRoles`, `characterRank.options`; rank (`ninjaRank`) only where S1/S3 state it (Jinwoo none: his rank changes, described in `rank`); Hangul `nameLocal` for 27 from S3; no `japaneseName` (Japanese-edition names), no first chapter/episode (no source: S2 has titles only), no places/factions/events/family yet. Romanization: Korean order, given names unhyphenated as in the it/es/fr editions and Tapas (Sung Jinwoo, Yoo Jinho, Go Gunhee) except "Cha Hae-In" (edition form); en-wiki hyphenated forms as `aliases`; Park Kyunghye and Sung Ilhwan follow the rule (edition spelling not checked). Greed = Hwang Dongsoo (one entity). Deferred to batch 10: Ragnarok figures (Suho, Esil, …), Tarnak, Yogumunt (thin), Fang (name contested), secondary guild masters and hunters; not modelled: Jima, Norma Selner, Yoo Soohyun, Architect, Ant King, Kamish (unverified mirror only, or not people). Thin (noindex): Choi Jongin, Querehsha; graph orphans: Reed, Siddharth, Goto, Matsumoto |
 | 4 | places, nations/regions | todo | | | country level only unless a reputable source names a city |
 | 5 | arcs | todo | | | 22-arc editorial list [S20-S24]: no official division; arcs 9/10 share ch. 61; arcs 14-20 need a spot check |
 | 6 | events | todo | | | |
@@ -106,6 +106,23 @@ matter are recorded here.
 | (Ragnarok) | web novel ended with 375 chapters | S15, S31 vs S1 (357) | disputed | 357 likely a typo |
 | (arcs) | 22-arc division, ch. 61 shared by arcs 9/10 | S20-S24 | unverified | editorial convention, no official arcs |
 | (places) | Tokyo, Busan, Brazil, Double Dungeon location | S25 | unverified | not used until a reputable source is found |
+| char-sl-sung-jinwoo | E-rank, then Shadow Monarch | S1, S3 | verified | ko-wiki adds "S-rank after re-awakening"; text follows S1, no `ninjaRank` |
+| char-sl-cha-hae-in | S-rank, only female S-rank in Korea | S1, S3 | verified | spelling "Cha Hae-In" per editions S5-S7 and Tapas |
+| char-sl-cha-hae-in, char-sl-sung-jinah, char-sl-yoo-jinho | marriages in the revised timeline (Jinwoo–Cha Hae-In, Jinah–Jinho) | S1 | unverified | single source; text says "revised timeline/epilogue" |
+| char-sl-sung-ilhwan | S-rank, vanished ≈ 10 years before; dies, alive again in the new timeline; Rulers' vessel | S1 (S3 lists him, no rank) | unverified | dataset needs_verification, `status: varies_by_era` |
+| char-sl-go-gunhee | S-rank, Association chairman; death and "Rulers' vessel" | S1, S3 (rank) | verified (rank) / unverified (death, vessel) | |
+| char-sl-song-chiyul | C-rank, kumdo teacher | S1 | unverified | not in ko-wiki; dataset needs_verification |
+| char-sl-thomas-andre, char-sl-christopher-reed, char-sl-siddharth-bachchan | National Level ranks 1, 3, 4; Rulers' vessels | S1 (Andre also S3) | unverified | dataset needs_verification |
+| char-sl-liu-zhigang | National Level rank 2 | S1, S3 | verified | "7 stars" in China's own system: S3 only, unverified |
+| char-sl-hwang-dongsoo | S-rank in the US, becomes the shadow Greed | S1, S3 | verified | Korean nationality from S3 |
+| char-sl-goto-ryuji | S-rank, killed by the Ant King in the 4th Jeju raid | S1, S3 | verified (rank) / unverified (death) | |
+| char-sl-matsumoto-shigeo | chairman of the Japanese Hunters Association | S1 | unverified | dataset needs_verification |
+| char-sl-bellion | Grand Marshal, strongest shadow | S1 (S3 lists him) | unverified | dataset needs_verification |
+| char-sl-ashborn | "Monarch of Shadows" and "strongest Ruler" | S1 | disputed | wording inconsistent inside S1; both stated in the text |
+| char-sl-legia | hidden boss of the Tokyo S-rank gate | S1 | unverified | place link waits for batch 4 |
+| char-sl-sillad | Frost Monarch / king of the snow folk | S1 | unverified | dataset needs_verification |
+| char-sl-igris, char-sl-iron | Kim Chul killed in the Baruka fight, becomes Iron (formerly A-rank tank) | S1, S3 | verified | |
+| (all) | `status: alive` when no death is stated | S1 | inference | shadows with no stated fate → `unknown` |
 
 ## Open issues
 
@@ -113,4 +130,4 @@ matter are recorded here.
   ledger row "official sequel by other authors, outside the webtoon perimeter"; their chapters are never written in
   `mangaChapters`. Planned for batch 10.
 - Spot check of the chapter list (Kakao/Tapas) for numbering 180-200 and arc boundaries 14-20.
-- Character first chapters and Hangul names: unsourced so far.
+- Character first chapters/episodes: unsourced so far (Hangul names now from S3 for 27 characters). Official Kakao/Tapas pages and Namuwiki/Fandom unreachable: the 9 needs_verification characters wait for a spot check.
