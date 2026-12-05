@@ -55,6 +55,7 @@ export const slLocations: Location[] = [
     importance: 'secondary',
     nationId: 'nation-sl-japan',
     boundaryId: 'bnd-sl-japan',
+    arcIds: ['arc-sl-japan-crisis'],
     characterIds: ['char-sl-goto-ryuji', 'char-sl-matsumoto-shigeo', 'char-sl-rakan', 'char-sl-querehsha'],
     shortDescription: {
       it: "Il paese di Goto Ryuji e dell'Associazione Hunter giapponese, teatro della «crisi giapponese».",
@@ -77,6 +78,7 @@ export const slLocations: Location[] = [
     importance: 'minor',
     nationId: 'nation-sl-japan',
     boundaryId: 'bnd-sl-japan',
+    arcIds: ['arc-sl-japan-crisis'],
     characterIds: ['char-sl-legia'],
     referenceStatus: 'needs_verification',
     shortDescription: {
@@ -100,6 +102,7 @@ export const slLocations: Location[] = [
     importance: 'secondary',
     nationId: 'nation-sl-united-states',
     boundaryId: 'bnd-sl-united-states',
+    arcIds: ['arc-sl-international-guild-conference'],
     characterIds: ['char-sl-thomas-andre', 'char-sl-christopher-reed', 'char-sl-hwang-dongsoo'],
     shortDescription: {
       it: "Il paese di Thomas Andre e Christopher Reed, tra gli Hunter più forti d'America; qui opera anche Hwang Dongsoo.",
@@ -167,6 +170,7 @@ export const slLocations: Location[] = [
     importance: 'main',
     nationId: 'nation-sl-south-korea',
     boundaryId: 'bnd-sl-jeju',
+    arcIds: ['arc-sl-jeju-island'],
     characterIds: ['char-sl-sung-jinwoo', 'char-sl-cha-hae-in', 'char-sl-goto-ryuji'],
     shortDescription: {
       it: "L'isola delle incursioni contro il Re delle Formiche, in cui muoiono diversi Hunter di alto rango.",
@@ -212,6 +216,7 @@ export const slLocations: Location[] = [
     type: 'cave',
     importance: 'main',
     boundaryId: 'bnd-sl-double-dungeon',
+    arcIds: ['arc-sl-d-rank-dungeon', 'arc-sl-double-dungeon'],
     characterIds: ['char-sl-sung-jinwoo', 'char-sl-lee-joohee', 'char-sl-song-chiyul'],
     shortDescription: {
       it: 'Il raro e potentissimo dungeon doppio che quasi stermina il gruppo di Jinwoo e da cui nasce la sua ascesa.',
@@ -233,6 +238,7 @@ export const slLocations: Location[] = [
     type: 'landmark',
     importance: 'main',
     boundaryId: 'bnd-sl-demon-castle',
+    arcIds: ['arc-sl-demon-castle', 'arc-sl-return-to-demon-castle'],
     characterIds: ['char-sl-sung-jinwoo', 'char-sl-baran'],
     shortDescription: {
       it: 'Il dungeon-castello dove Jinwoo sconfigge Baran, il primo Monarca che affronta.',
@@ -254,6 +260,7 @@ export const slLocations: Location[] = [
     type: 'dimension',
     importance: 'secondary',
     boundaryId: 'bnd-sl-red-gate',
+    arcIds: ['arc-sl-red-gate', 'arc-sl-hunters-guild-gate'],
     characterIds: ['char-sl-tank'],
     shortDescription: {
       it: "Il dungeon dell'«incidente del Red Gate», in cui compare Tank.",

@@ -1,4 +1,4 @@
-import type { WorldDataset } from '@/types';
+import type { StoryArc, TimelineEvent, WorldDataset } from '@/types';
 import { animeWorlds } from '@/data/worlds';
 import { slAssets } from './assets';
 import { slMapLevels } from './mapLevels';
@@ -9,8 +9,17 @@ import { slCharactersKorea } from './charactersKorea';
 import { slCharactersShadows } from './charactersShadows';
 import { slCharactersWorld } from './charactersWorld';
 import { slCharactersMonarchs } from './charactersMonarchs';
+import { slArcs } from './arcs';
 
 const soloLeveling = animeWorlds.find((w) => w.slug === 'sololeveling')!;
+
+// Eventi in ordine cronologico della storia (`order`); gli `eventIds` degli archi sono derivati da qui (una sola fonte di verità).
+const events: TimelineEvent[] = [];
+
+const arcs: StoryArc[] = slArcs.map((arc) => ({
+  ...arc,
+  eventIds: events.filter((e) => e.arcId === arc.id).map((e) => e.id),
+}));
 
 /**
  * Dataset Solo Leveling — IN COSTRUZIONE (`status: 'coming_soon'` in `worlds.ts`): privato
@@ -33,8 +42,8 @@ export const slDataset: WorldDataset = {
   locations: slLocations,
   characters: [...slCharactersKorea, ...slCharactersShadows, ...slCharactersWorld, ...slCharactersMonarchs],
   factions: [],
-  arcs: [],
-  events: [],
+  arcs,
+  events,
   routes: [],
   jutsu: [],
   assets: slAssets,
