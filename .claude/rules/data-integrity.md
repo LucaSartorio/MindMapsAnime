@@ -41,6 +41,8 @@ progress of a world live in `docs/world-pipeline/<slug>.md` (README there). Dete
   and `validate:i18n` / `test:seo` fail. Keep canonical names (Uchiha, Akatsuki, Konohagakure, Rasengan); add
   `localizedName: { it, en }` only when the name really differs between dubs. New `Localizable` fields must be added
   to `LOCALIZABLE_FIELDS`.
+- **Editorial hygiene**: narrative text never refers to the site or dataset ("in the dataset", "sources consulted");
+  no approximate chapter/episode refs (omit rather than guess); verify deaths, defeats and who-does-what.
 - `canonStatus` (`canon | anime_only | movie | filler | novel | uncertain`) / `referenceStatus` (`verified |
   needs_verification | unknown`): mark uncertain data `needs_verification` and anime/movie-only content with the
   matching `canonStatus`. Never present uncertain data as hard canon.

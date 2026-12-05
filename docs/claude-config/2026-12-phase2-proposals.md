@@ -72,6 +72,20 @@ once those paths exist, so no instruction cites a missing file. (b) `maps.md` ne
  5. **Report**
 ```
 
+## Status (2026-12-05)
+
+The performance PR (#392) is merged and every identifier cited above resolves on `main`. The owner approved (a)-(d)
+explicitly in the session of PR #391 (ask prompt, 2026-12-05); they were applied there from the main session, since
+`config-path-guard.mjs` keeps `CLAUDE.md` and `.claude/rules/` out of the manager's reach.
+
+| Item | Status |
+| --- | --- |
+| a) `CLAUDE.md` | applied (owner approval 2026-12-05, PR #391), optional `perf:interactions` line included |
+| b) `.claude/rules/maps.md` | applied (owner approval 2026-12-05, PR #391) |
+| c) `.claude/rules/data-integrity.md` (+ `enrich-anime-world` pointer) | applied (owner approval 2026-12-05, PR #391); the skill keeps the example cases and the pronoun check, which the rule does not carry |
+| d) `.claude/rules/frontend.md` | applied (owner approval 2026-12-05, PR #391) |
+| `optimize-map` "Verified patterns" paragraph | applied via `/auto-config` (PR #391) |
+
 ## Notes
 
 - Posture: no privilege-bearing key changed; the applied skill edits touch bodies only.

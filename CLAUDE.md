@@ -61,7 +61,7 @@ guardrails · `testing.md` how to test and report · `explorer-3d.md` 3D explore
 ```bash
 npm install              # first, in a fresh checkout
 npm run dev              # Vite dev server → http://localhost:5173
-npm run build            # validate:data → validate:i18n → validate:3d → test:3d:unit → tsc -b → test:seo → i18n:audit → vite (+3D chunk guard) → SSR → prerender → seo:check (ALL blocking)
+npm run build            # validate:data → validate:i18n → validate:3d → test:3d:unit → tsc -b → test:seo → i18n:audit → vite (+3D chunk guard) → SSR → prerender → seo:check → perf:budget (ALL blocking)
 npm run smoke            # build + browser smoke test (routes, hydration, language switch, 404, modals, header)
 npm run validate:data    # integrity of every registered dataset (exit 1 on errors)
 npm run validate:i18n    # UI keys aligned in all 6 locales + every dataset Localizable is { it, en }
@@ -74,6 +74,7 @@ npm run preview:static   # serve dist/ with Vercel semantics (real 404s) → :41
 npm run data:coverage    # per-world gap report; `-- <world> [--json]`
 npm run claude:validate  # .claude/ config + hook tests (also in Site CI)
 npm run test:3d          # 3D explorer: flag-on full build + Chromium scenarios (benchmark:3d reuses it)
+npm run perf:interactions  # INP-like A/B on preview:static; never a gate
 ```
 
 Area commands live in their rules (i18n overlays, map scripts, social engine) and in `package.json`. There is no
@@ -116,6 +117,7 @@ check. `scripts/*.ts` run with `tsx --tsconfig scripts/tsconfig.json` (they impo
 | Social engine | `social:validate` (+ dry runs, see `social-safety.md`) → `build`, skipped only if every changed file is under `tools/social-engine/` (Site CI skips it too) |
 | Workflows / CI / package*.json | `security-devops` review + `test:ci-scope` + `build` |
 | 3D explorer (`src/features/explorer3d/`) | `validate:3d` + `test:3d:unit` → `npx tsc -b` → `test:3d` (+ screenshots for visual changes) → `smoke` |
+| Performance (chunks, images, hydration, map render) | build (`perf:budget`) → `perf:interactions` A/B + Lighthouse median of 3 (`/optimize-performance`) |
 | `.claude/` config | `claude:validate` |
 
 Cheapest first, stop at the first failure. Supersets run once per tree state: `smoke` = `build` + browser (never

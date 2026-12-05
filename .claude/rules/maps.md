@@ -25,6 +25,11 @@ config (`worldMapPrefs`, `WorldConfig.mapMarkers`, `presentLocationTypes`), neve
   one `MapNode` pin per visible location, `MapClusterNode`. Pins and clusters counter-scale by `1/zoom` (quantized
   zoom from `useStore`); React Flow wrappers stay `pointer-events:none !important` and only the visible content is
   clickable (the a11y audit clicks it).
+- **Progressive raster**: the prerender preload, the static preview and the React Flow `<img>` use the same
+  `srcset`/`sizes` (one request, `worldMapProgressive`); load the full raster only after `decode()` when zoom needs
+  more pixels or on the first gesture.
+- **Counter-scale** is written through the registered wrappers of `src/components/map/mapZoomScale.ts` on each
+  quantized zoom step; never a CSS variable on the container (measured +100 ms style recalc per pin click).
 - **Colour is never the only cue** (`LOCATION_TYPE_COLOR` + type icon + label); selected/highlighted/poneglyph/marked
   states override it; the legend uses the same swatches and its rows are `aria-pressed` filters on `filters.locationTypes`.
 - **Clustering** (`clusterPins.ts`): world-space grid recomputed on zoom only; the selected pin and active route
