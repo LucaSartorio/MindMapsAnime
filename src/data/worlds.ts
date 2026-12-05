@@ -1252,7 +1252,8 @@ export const animeWorlds: AnimeWorld[] = [
       highlight: '#a78bfa',
       background: '#0c0d11',
     },
-    availableMapLevelIds: [],
+    defaultMapLevelId: 'sl-map-world',
+    availableMapLevelIds: ['sl-map-world', 'sl-map-korea', 'sl-map-dungeons'],
     tags: ['manhwa', 'webtoon', 'chugong', 'd&c media'],
     metadata: {
       author: 'Chugong',

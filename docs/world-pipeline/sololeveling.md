@@ -16,7 +16,7 @@
   authors: web novel by Daul 2023-2025, webtoon by Daul/JIN/Brix from 2024, protagonist Sung Suho) →
   **`uncertain`** (owner decision 2026-12-05), never feeds `mangaChapters` (separate numbering); film *Beyond the System* (announced 2026-07-03, no content known) → not modelled.
 - id prefix: `sl` (`char-sl-…`, `loc-sl-…`, `evt-sl-…`, `arc-sl-…`, `faction-sl-…`); dataset export `slDataset`
-- last update: 2026-12-05 · next step: batch 2 — map levels + `scripts/mapgen/sololeveling.py`
+- last update: 2026-12-05 · next step: batch 3 — main characters (≈ 30 from S1)
 
 ## Model mapping (discovery, to confirm per batch with sources)
 
@@ -40,7 +40,7 @@
 | # | Batch | Status | Counts | Commit | Notes |
 |---|---|---|---|---|---|
 | 1 | config + skeleton + loader | done | all kinds 0 | (this commit) | `worlds.ts` entry (`coming_soon`, no map levels yet, no `translatedLocales` until the es/fr overlays exist in batch 11); metadata author Chugong, artist DUBU (REDICE STUDIO), publisher D&C Media, 2018-2023 [S1][S3][S12][S29]; `WorldConfig` terms (Skills, Hunter rank, Country, Guilds & Organizations); theme violet/blue original palette; placeholder style `sololeveling` (existing motifs aura/spark/badge, no new shared motif); `src/data/sololeveling/index.ts` (empty `slDataset`) + loader in `registry.ts` |
-| 2 | map levels + generator | todo | levels 0 | | |
+| 2 | map levels + generator | done | levels 3 (`sl-map-world` 2000×1125 root · `sl-map-korea` 1000×1000 · `sl-map-dungeons` 1400×1000, both `parentLevelId: sl-map-world`) | (this commit) | original schematic SVGs (CC0, hand-typed coarse coastlines, no third-party geodata) from `scripts/mapgen/sololeveling.py`, deterministic (2 runs byte-identical), 70 / 49 / 72 KB; it/en proper-name labels + "not canon" disclaimers in the image. Areas for batch 4 in generated `boundaryGeometry.ts` (`SL_AREA_GEOMETRY`): world = united-states, china, india, germany, japan, south-korea (small countries enlarged; India outline folds in Bangladesh/Nepal); korea = korea-mainland, seoul, jeju (both enlarged; Seoul pin at or below the polygon centroid, the polygon is close to the DMZ line); dungeons = double-dungeon, demon-castle, red-gate, chaos-world, earth (a NARRATIVE layout: Gate links from Earth are presentation only, no spatial claim). `PINS` empty, `apply_pins` wired. A level with no locations was not exercised in the browser (the world is private) → check in batch 4 |
 | 3 | main characters | todo | chars 0 | | ≈ 30 from S1 cast list (family 4, allies 10, guild/association heads 6, shadows 7, National Level Hunters 4, Monarchs); first chapters unsourced so far |
 | 4 | places, nations/regions | todo | | | country level only unless a reputable source names a city |
 | 5 | arcs | todo | | | 22-arc editorial list [S20-S24]: no official division; arcs 9/10 share ch. 61; arcs 14-20 need a spot check |

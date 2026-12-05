@@ -1,5 +1,7 @@
 import type { WorldDataset } from '@/types';
 import { animeWorlds } from '@/data/worlds';
+import { slAssets } from './assets';
+import { slMapLevels } from './mapLevels';
 
 const soloLeveling = animeWorlds.find((w) => w.slug === 'sololeveling')!;
 
@@ -18,7 +20,7 @@ const soloLeveling = animeWorlds.find((w) => w.slug === 'sololeveling')!;
  */
 export const slDataset: WorldDataset = {
   world: soloLeveling,
-  mapLevels: [],
+  mapLevels: slMapLevels,
   nations: [],
   locations: [],
   characters: [],
@@ -27,5 +29,5 @@ export const slDataset: WorldDataset = {
   events: [],
   routes: [],
   jutsu: [],
-  assets: [],
+  assets: slAssets,
 };
