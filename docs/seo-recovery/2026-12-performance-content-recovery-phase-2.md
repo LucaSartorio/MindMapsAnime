@@ -30,13 +30,13 @@ Metodo di misura (riproducibile, nessun servizio esterno):
 | 2 | Risorse render-blocking (220 ms) | solo il CSS (`index.css`), 25,8 KB br, di cui 14 KB di `@font-face` cirillico/greco/vietnamita inutilizzati | `scripts/font-faces.mjs` → `src/styles/fonts.generated.css`: solo latin + latin-ext **con `unicode-range`**; CSS 25,8 → 11,1 KB br. Inlining del CSS critico valutato e scartato (+25 KB per HTML × 16k pagine, nuova dipendenza) | IMPROVED |
 | 3 | Forced reflow | `CookieConsent`: `focus()` e `getBoundingClientRect()` sincroni subito dopo l'idratazione | focus dopo il primo paint (rAF + timeout, solo se nessun altro elemento ha il focus), altezza solo via `ResizeObserver` | FIXED (lab) |
 | 4 | Albero dipendenze di rete | dataset del mondo precaricato ad alta priorità (risolto in fase 1); su /map raster a piena risoluzione come risorsa LCP | preload `imagesrcset` delle anteprime su /map; nuovo chunk `images-*.js` 2,4 KB già nel modulepreload | IMPROVED |
-| 5 | Ottimizzazione immagini (111 KiB) | loghi 931×320 mostrati a ~85 px; raster mappe 738 KB–1,1 MB | varianti 320/480/640w (`scripts/logo-variants.py`), `srcset`/`sizes`; anteprime progressive delle mappe. Home: −52 % byte immagine desktop, −26 % mobile (DPR 1,75); a DPR ≥ 2,6 il browser sceglie gli originali (corretto) | IMPROVED |
+| 5 | Ottimizzazione immagini (111 KiB) | loghi 931×320 mostrati a ~85 px; raster mappe 738 KB–1,1 MB | varianti 320/480/640w (`scripts/logo-variants.py`), `srcset`/`sizes`; anteprime progressive delle mappe. Home: −52 % byte immagine desktop, −26 % mobile (DPR 1,75); a DPR ≥ 2,6 il browser sceglie gli originali (corretto). Su /map il raster completo arriva comunque dopo l'LCP (A.3) | IMPROVED |
 | 6 | Variazioni del layout | loghi senza dimensioni intrinseche | `width`/`height` generati (`npm run logos:sizes`); CLS mediano invariato ≈ 0 | FIXED |
 | 7 | Dimensioni DOM | 4 nodi `<linearGradient>` inutilizzati per ogni segnaposto SVG | `EntityImage` emette solo il gradiente usato: `/en/one-piece/characters` 15.802 → 14.106 elementi (−10,7 %). Paginazione degli indici **non** introdotta (vincolo SEO: serve analisi e review dedicata) | IMPROVED |
 | 8 | Suddivisione LCP | /map: il "resource load delay/duration" era il raster completo | anteprime responsive e preload con `imagesrcset`: vedi A.2 | FIXED su /map (pagine di contenuto: LCP = testo, dipende da FCP) |
 | 9 | Immagini senza width/height | loghi home | come #6 | FIXED |
-| 10 | CSS inutilizzato (23 KiB) | `@font-face` di subset non usati + utility per pagine diverse (Tailwind, un solo foglio) | subset font rimossi (−14 KB br); il resto è CSS di altre rotte nello stesso file: split per rotta non giustificato (più richieste, rischio FOUC) | IMPROVED / residuo ACCEPTED |
-| 11 | JavaScript inutilizzato (49 KiB) | `ReportModal` nel bundle principale; resto = codice di rotta/condiviso eseguito solo su interazione | `ReportModal` lazy, montato solo all'apertura (con retry se il chunk manca); entry −0,8 KB br. Ulteriori split rimandati: guadagno < rischio di waterfall | IMPROVED (marginale) / residuo ACCEPTED |
+| 10 | CSS inutilizzato (23 KiB) | `@font-face` di subset non usati + utility per pagine diverse (Tailwind, un solo foglio) | subset font rimossi (−14 KB br); il resto è CSS di altre rotte nello stesso file: split per rotta non giustificato (più richieste, rischio FOUC). Nell'A/B l'audit non è più segnalato (21 KB → 0) | FIXED (lab) |
+| 11 | JavaScript inutilizzato (49 KiB) | `ReportModal` nel bundle principale; resto = codice di rotta/condiviso eseguito solo su interazione | `ReportModal` lazy, montato solo all'apertura (con retry se il chunk manca); entry −0,8 KB br. Ulteriori split rimandati: guadagno < rischio di waterfall. Nell'A/B l'audit resta 44-94 KB per pagina | ACCEPTED (intervento marginale, residuo motivato) |
 | 12 | Long task (3) | idratazione home (~100-150 ms a CPU 4×); su /map re-render di ogni pin a ogni passo di zoom | pin contro-scalati via wrapper registrati (`mapZoomScale.ts`), nessun render React per pin; idratazione home invariata entro il rumore | IMPROVED (mappa) / ACCEPTED (idratazione) |
 | 13 | Source map mancanti | `sourcemap: false` per scelta | **non** pubblicate solo per togliere l'avviso (vincolo del brief) | ACCEPTED |
 
@@ -83,9 +83,64 @@ Zoom e click sui pin, CPU 4×, mediane A/B alternate:
   - il primo tocco sulla mappa scarica il raster completo a bassa priorità;
   - Jujutsu Kaisen precarica un raster da 384 KB senza anteprime → backlog.
 
-### A.3 Lighthouse prima/dopo (mobile, mediana, A/B alternato)
+### A.3 Lighthouse prima/dopo (mediana di 3, A/B alternato, 05/12/2026)
 
-_Tabella in A.3.1 (compilata dalla misura A/B finale)._
+"Prima" è `main` 66f7754 e "dopo" è questa branch (587b838), entrambe servite da `dist/` locale dietro brotli.
+Le due versioni sono state misurate a round alternati sulla stessa macchina. Si riporta la mediana di 3 esecuzioni per
+pagina e lato. Sono numeri di laboratorio (Lantern): servono per il confronto relativo, non come valori di campo.
+
+| Pagina (mobile) | Perf | FCP ms | LCP ms | TBT ms | KB trasferiti | DOM |
+| --- | --- | --- | --- | --- | --- | --- |
+| `/en` | 83 → 87 | 2.855 → 2.711 | 3.830 → 3.461 | 65 → 56 | 542 → 487 | 400 → 400 |
+| `/en/one-piece` | 76 → 75 | 2.912 → 2.861 | 4.974 → 5.278 | 55 → 52 | 775 → 761 | 700 → 700 |
+| `/en/one-piece/map` | 62 → 67 | 4.561 → 4.585 | 9.246 → 5.711 | 169 → 88 | 1.559 → 1.585 | 1.097 → 1.097 |
+| `/en/black-clover/map` | 67 → 69 | 3.510 → 3.812 | 10.357 → 5.904 | 121 → 124 | 1.695 → 1.834 | 613 → 613 |
+| `/it/naruto/map` | 74 → 70 | 4.004 → 4.103 | 4.552 → 5.201 | 66 → 84 | 733 → 720 | 786 → 786 |
+| `/en/one-piece/characters/monkey-d-luffy` | 74 → 73 | 3.309 → 3.344 | 5.116 → 5.281 | 72 → 107 | 768 → 754 | 1.417 → 1.413 |
+| `/en/one-piece/characters` | 74 → 74 | 3.091 → 3.101 | 5.379 → 5.346 | 63 → 67 | 779 → 760 | 15.734 → 14.038 |
+| `/en/one-piece/locations/baratie` | 74 → 75 | 3.018 → 3.049 | 5.132 → 5.190 | 106 → 82 | 807 → 793 | 352 → 352 |
+| `/en/one-piece/abilities/armament-haki` | 74 → 74 | 3.332 → 3.188 | 5.122 → 5.116 | 44 → 70 | 730 → 716 | 222 → 219 |
+| `/en/one-piece/factions/baroque-works` | 77 → 75 | 3.018 → 3.183 | 4.681 → 5.042 | 61 → 107 | 731 → 717 | 260 → 256 |
+| `/en/one-piece/arcs/alabasta` | 76 → 78 | 3.017 → 2.871 | 4.751 → 4.675 | 110 → 75 | 732 → 718 | 342 → 338 |
+| `/en/one-piece/timeline` | 76 → 73 | 3.170 → 3.337 | 4.972 → 5.269 | 65 → 51 | 746 → 732 | 1.764 → 1.764 |
+| `/es/one-piece/characters/roronoa-zoro` | 76 → 77 | 3.020 → 2.974 | 4.988 → 4.822 | 67 → 95 | 878 → 864 | 605 → 601 |
+| `/fr/hunter-x-hunter/locations/200th-floor` | 84 → 83 | 2.904 → 2.866 | 3.808 → 3.933 | 40 → 58 | 607 → 593 | 200 → 196 |
+
+| Pagina (desktop) | Perf | FCP ms | LCP ms | TBT ms | KB trasferiti | DOM |
+| --- | --- | --- | --- | --- | --- | --- |
+| `/en` | 99 → 100 | 584 → 568 | 767 → 708 | 0 → 0 | 557 → 458 | 400 → 400 |
+| `/en/one-piece` | 98 → 98 | 699 → 664 | 1.022 → 1.008 | 0 → 0 | 752 → 738 | 700 → 700 |
+| `/en/one-piece/map` | 92 → 96 | 956 → 952 | 1.728 → 1.173 | 0 → 0 | 1.559 → 1.635 | 1.431 → 1.431 |
+| `/en/one-piece/characters` | 97 → 98 | 800 → 750 | 1.154 → 1.104 | 0 → 0 | 779 → 760 | 15.734 → 14.038 |
+| `/en/one-piece/characters/monkey-d-luffy` | 98 → 98 | 797 → 767 | 1.056 → 1.064 | 0 → 0 | 768 → 754 | 1.417 → 1.413 |
+
+**Lettura.**
+
+- **Mappe con anteprime (One Piece, Black Clover):**
+  - LCP mobile −38 % / −43 % (9,2 → 5,7 s e 10,4 → 5,9 s); desktop One Piece −32 %;
+  - TBT One Piece mobile −48 %.
+  - I **byte totali crescono** (+26 KB One Piece, +139 KB Black Clover mobile). Dopo l'anteprima il raster completo
+    viene comunque scaricato a priorità bassa, perché allo zoom iniziale (DPR 1,75) l'anteprima ha meno pixel di quelli
+    mostrati. Il download arriva dopo l'LCP e non compete con esso.
+  - È lo scambio scelto per non perdere nitidezza (vincolo "qualità grafica"). L'anteprima di Black Clover (152 KB) è
+    nel backlog.
+- **Home:** perf 83 → 87, LCP −370 ms mobile; −55 KB mobile e −99 KB desktop (loghi).
+- **Pagine di contenuto e indice:**
+  - perf, FCP e LCP entro il rumore: variazioni di ±1-3 punti e ±150-350 ms in entrambe le direzioni, con intervalli
+    fra le 3 esecuzioni che si sovrappongono;
+  - −14 KB per pagina (CSS);
+  - `/en/one-piece/characters`: DOM −1.696 elementi.
+  - La regressione della prima misura "dopo" (+100 KB di font latin-ext e FCP più lento) è **assente** dopo 587b838.
+- **Mappa Naruto (senza anteprime):**
+  - LCP mediano 4.552 → 5.201 ms, perf 74 → 70;
+  - ma la rete è identica salvo −14 KB di CSS, e gli intervalli si sovrappongono (4.364-4.861 contro 4.420-5.222 ms).
+  - Il codice della mappa cambiato (contro-scala dei pin) non interviene prima dell'LCP.
+  - Lettura: rumore della simulazione, non una regressione dimostrata. Da riverificare sul campo (F, 28 giorni).
+- **Audit Lighthouse:**
+  - "CSS inutilizzato": non più segnalato (21 KB → 0);
+  - "JS inutilizzato": invariato (44-94 KB, codice di rotta condiviso);
+  - long task in laboratorio: invariati entro ±1;
+  - CLS: invariato.
 
 ### A.4 Controlli permanenti aggiunti (`npm run perf:budget`, bloccante dentro `build`)
 
@@ -94,6 +149,9 @@ _Tabella in A.3.1 (compilata dalla misura A/B finale)._
   - un raster > 400 KB senza anteprime;
   - un preload che punta a un file mancante.
 - **CSS render-blocking**: budget 28 → 13 KB (11,1 KB misurati).
+- **`perf:interactions` non modificato:** gli scenari esistenti (`pin-open`, `nav-related` e gli altri) coprono già
+  click sui pin e navigazione. Resta un controllo informativo e non bloccante: le tempistiche di interazione variano
+  troppo da un'esecuzione all'altra per un gate basato su una sola misura (vincolo del brief).
 - **Generatori con `--check`:** `logos:sizes`, `scripts/logo-variants.py`, `scripts/font-faces.mjs`. Non sono ancora
   nella build: la proposta per il proprietario è aggiungere il controllo TS/Node a `build` (Python non è garantito in CI).
 
@@ -328,6 +386,12 @@ Nessun backlink acquistato, nessuna PBN, nessun contatto autonomo.
 
 | Area | Stato | Note |
 | --- | --- | --- |
-| A — Performance | _vedi chiusura_ | |
+| A — Performance | PASS (lab) | 13/13 classificate; mappe LCP −38/−43 %, nessuna regressione dimostrata; il campo (CrUX/Speed Insights) va letto a 28 giorni |
 | B — SEO & contenuti | PASS (PR #385) | effetto sul traffico non dimostrabile senza GSC: misura a 28/60/90 gg |
 | C — Ecosistema Claude | PASS (PR #386) | proposte su file protetti in attesa del proprietario |
+| D — Validazione | PASS | matrice completa su ogni PR (A.5, PR #385, PR #386); `/code-review` e `security-devops` eseguiti; `lint` non configurato |
+
+**Passi manuali per il proprietario:**
+- revisionare e unire le 3 PR, in qualsiasi ordine: sono indipendenti;
+- eseguire gli export GSC della sezione D **prima** del deploy della PR 2;
+- decidere sulle proposte in `docs/claude-config/2026-12-phase2-proposals.md` e sulle voci "decisione del proprietario" in B ed E.
