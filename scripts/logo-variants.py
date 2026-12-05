@@ -13,7 +13,7 @@ Cosa fa (nessun elenco per mondo: scopre i file da solo):
   - per ogni `src/assets/worlds/logos/<slug>.<ext>` scrive `logos/variants/<slug>-<w>w.webp` per ogni larghezza in
     `WIDTHS` che sia almeno ~15% piu piccola dell'originale e la cui variante pesi meno del 90% dell'originale (altrimenti non fa risparmiare);
   - ricampionamento Lanczos con alpha (Pillow premoltiplica l'RGBA), WebP q80, alpha_quality 75, metodo 6;
-  - NON tocca gli originali; deterministico a parita di Pillow/libwebp; `--check` rifa il rendering e confronta;
+  - NON tocca gli originali; deterministico a parita di Pillow/libwebp; `--check` rifa il rendering e lo confronta con il suo round-trip WebP;
   - non e `npm run optimize:images` (distruttivo): qui si scrivono solo file nuovi in `variants/`.
 Aggiungere un logo = rilanciare lo script (poi `npm run logos:sizes`).
 """
@@ -48,12 +48,24 @@ def flat(im: Image.Image) -> Image.Image:
     return Image.alpha_composite(bg, im.convert("RGBA")).convert("RGB")
 
 
+def encode(im: Image.Image) -> bytes:
+    buf = io.BytesIO()
+    im.save(buf, "WEBP", quality=QUALITY, alpha_quality=ALPHA_QUALITY, method=6)
+    return buf.getvalue()
+
+
 def same(a: Image.Image, b: Image.Image) -> bool:
+    """`a` = variante su disco, `b` = rendering atteso: confronta con il round-trip di `b`, non con `b`.
+
+    Un logo saturo (rosso/blu, sottocampionamento croma) si allontana dal sorgente oltre la soglia anche quando la
+    variante e aggiornata; la tolleranza assorbe solo le differenze tra versioni di libwebp.
+    """
     if a.size != b.size:
         return False
-    hist = ImageChops.difference(flat(a), flat(b)).convert("L").histogram()
+    with Image.open(io.BytesIO(encode(b))) as rt:
+        hist = ImageChops.difference(flat(a), flat(rt)).convert("L").histogram()
     mean = sum(i * n for i, n in enumerate(hist)) / max(1, sum(hist))
-    return mean < 4  # il round-trip WebP lossy non e byte-identico
+    return mean < 4
 
 
 def sources() -> list[Path]:
@@ -68,9 +80,7 @@ def variants(src: Path) -> list[tuple[int, Path]]:
     for x in WIDTHS:
         if x >= w * MIN_SAVING:
             continue
-        buf = io.BytesIO()
-        render(src, x).save(buf, "WEBP", quality=QUALITY, alpha_quality=ALPHA_QUALITY, method=6)
-        if len(buf.getvalue()) < size * 0.9:  # una variante piu pesante dell'originale non serve a nulla
+        if len(encode(render(src, x))) < size * 0.9:  # una variante piu pesante dell'originale non serve a nulla
             out.append((x, OUT / f"{src.stem}-{x}w.webp"))
     return out
 
@@ -101,7 +111,7 @@ def main() -> int:
             if check:
                 problems.append(f"variante mancante o non aggiornata: {dst.relative_to(ROOT)}")
                 continue
-            img.save(dst, "WEBP", quality=QUALITY, alpha_quality=ALPHA_QUALITY, method=6)
+            dst.write_bytes(encode(img))
             print(f"scritta {dst.relative_to(ROOT)} {img.size[0]}x{img.size[1]} {dst.stat().st_size} B")
     for f in sorted(OUT.glob("*.webp")):
         if f not in expected_files:

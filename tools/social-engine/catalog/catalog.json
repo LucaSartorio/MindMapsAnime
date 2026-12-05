@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-05T15:21:14.484Z",
+  "generatedAt": "2026-12-05T19:26:23.300Z",
   "locales": [
     "en",
     "it"
@@ -69,6 +69,12 @@
           "videos": 56,
           "series": 4,
           "excluded": 86
+        },
+        "sololeveling": {
+          "characters": 6,
+          "videos": 6,
+          "series": 0,
+          "excluded": 43
         }
       },
       "items": [
@@ -16784,6 +16790,186 @@
           "renderedBefore": false,
           "publishedBefore": false,
           "publication": []
+        },
+        {
+          "id": "character-journey:sololeveling:sung-jinwoo",
+          "anime": "sololeveling",
+          "animeTitle": "Solo Leveling",
+          "subject": "sung-jinwoo",
+          "series": null,
+          "displayName": {
+            "en": "Sung Jinwoo",
+            "it": "Sung Jinwoo"
+          },
+          "locales": [
+            "en",
+            "it"
+          ],
+          "recommendedDurationSeconds": 33,
+          "facts": {
+            "importance": "main",
+            "places": 7,
+            "animatedStops": 7,
+            "arcs": 7,
+            "journeyArcs": 7
+          },
+          "renderedLocales": [],
+          "scheduledLocales": [],
+          "publishedLocales": [],
+          "queuedLocales": [],
+          "renderedBefore": false,
+          "publishedBefore": false,
+          "publication": []
+        },
+        {
+          "id": "character-journey:sololeveling:cha-hae-in",
+          "anime": "sololeveling",
+          "animeTitle": "Solo Leveling",
+          "subject": "cha-hae-in",
+          "series": null,
+          "displayName": {
+            "en": "Cha Hae-In",
+            "it": "Cha Hae-In"
+          },
+          "locales": [
+            "en",
+            "it"
+          ],
+          "recommendedDurationSeconds": 24,
+          "facts": {
+            "importance": "main",
+            "places": 2,
+            "animatedStops": 2,
+            "arcs": 2,
+            "journeyArcs": 2
+          },
+          "renderedLocales": [],
+          "scheduledLocales": [],
+          "publishedLocales": [],
+          "queuedLocales": [],
+          "renderedBefore": false,
+          "publishedBefore": false,
+          "publication": []
+        },
+        {
+          "id": "character-journey:sololeveling:choi-jongin",
+          "anime": "sololeveling",
+          "animeTitle": "Solo Leveling",
+          "subject": "choi-jongin",
+          "series": null,
+          "displayName": {
+            "en": "Choi Jongin",
+            "it": "Choi Jongin"
+          },
+          "locales": [
+            "en",
+            "it"
+          ],
+          "recommendedDurationSeconds": 24,
+          "facts": {
+            "importance": "major",
+            "places": 3,
+            "animatedStops": 3,
+            "arcs": 3,
+            "journeyArcs": 3
+          },
+          "renderedLocales": [],
+          "scheduledLocales": [],
+          "publishedLocales": [],
+          "queuedLocales": [],
+          "renderedBefore": false,
+          "publishedBefore": false,
+          "publication": []
+        },
+        {
+          "id": "character-journey:sololeveling:liu-zhigang",
+          "anime": "sololeveling",
+          "animeTitle": "Solo Leveling",
+          "subject": "liu-zhigang",
+          "series": null,
+          "displayName": {
+            "en": "Liu Zhigang",
+            "it": "Liu Zhigang"
+          },
+          "locales": [
+            "en",
+            "it"
+          ],
+          "recommendedDurationSeconds": 24,
+          "facts": {
+            "importance": "supporting",
+            "places": 2,
+            "animatedStops": 2,
+            "arcs": 2,
+            "journeyArcs": 2
+          },
+          "renderedLocales": [],
+          "scheduledLocales": [],
+          "publishedLocales": [],
+          "queuedLocales": [],
+          "renderedBefore": false,
+          "publishedBefore": false,
+          "publication": []
+        },
+        {
+          "id": "character-journey:sololeveling:ashborn",
+          "anime": "sololeveling",
+          "animeTitle": "Solo Leveling",
+          "subject": "ashborn",
+          "series": null,
+          "displayName": {
+            "en": "Ashborn",
+            "it": "Ashborn"
+          },
+          "locales": [
+            "en",
+            "it"
+          ],
+          "recommendedDurationSeconds": 24,
+          "facts": {
+            "importance": "major",
+            "places": 2,
+            "animatedStops": 2,
+            "arcs": 2,
+            "journeyArcs": 2
+          },
+          "renderedLocales": [],
+          "scheduledLocales": [],
+          "publishedLocales": [],
+          "queuedLocales": [],
+          "renderedBefore": false,
+          "publishedBefore": false,
+          "publication": []
+        },
+        {
+          "id": "character-journey:sololeveling:tarnak",
+          "anime": "sololeveling",
+          "animeTitle": "Solo Leveling",
+          "subject": "tarnak",
+          "series": null,
+          "displayName": {
+            "en": "Tarnak",
+            "it": "Tarnak"
+          },
+          "locales": [
+            "en",
+            "it"
+          ],
+          "recommendedDurationSeconds": 24,
+          "facts": {
+            "importance": "minor",
+            "places": 2,
+            "animatedStops": 2,
+            "arcs": 2,
+            "journeyArcs": 2
+          },
+          "renderedLocales": [],
+          "scheduledLocales": [],
+          "publishedLocales": [],
+          "queuedLocales": [],
+          "renderedBefore": false,
+          "publishedBefore": false,
+          "publication": []
         }
       ]
     },
@@ -16849,6 +17035,12 @@
           "videos": 9,
           "series": 0,
           "excluded": 14
+        },
+        "sololeveling": {
+          "characters": 1,
+          "videos": 1,
+          "series": 0,
+          "excluded": 18
         }
       },
       "items": [
@@ -19763,6 +19955,34 @@
           "renderedBefore": false,
           "publishedBefore": false,
           "publication": []
+        },
+        {
+          "id": "guess-character:sololeveling:sung-jinwoo",
+          "anime": "sololeveling",
+          "animeTitle": "Solo Leveling",
+          "subject": "sung-jinwoo",
+          "series": null,
+          "displayName": {
+            "en": "Sung Jinwoo",
+            "it": "Sung Jinwoo"
+          },
+          "locales": [
+            "en",
+            "it"
+          ],
+          "recommendedDurationSeconds": 21,
+          "facts": {
+            "importance": "main",
+            "places": 4,
+            "clues": 4
+          },
+          "renderedLocales": [],
+          "scheduledLocales": [],
+          "publishedLocales": [],
+          "queuedLocales": [],
+          "renderedBefore": false,
+          "publishedBefore": false,
+          "publication": []
         }
       ]
     },
@@ -19776,44 +19996,44 @@
       },
       "summary": {
         "naruto": {
-          "characters": 63,
-          "videos": 63,
+          "characters": 66,
+          "videos": 66,
           "series": 0,
           "excluded": 0
         },
         "hunterxhunter": {
-          "characters": 54,
-          "videos": 54,
+          "characters": 57,
+          "videos": 57,
           "series": 0,
           "excluded": 0
         },
         "onepiece": {
-          "characters": 45,
-          "videos": 45,
+          "characters": 48,
+          "videos": 48,
           "series": 0,
           "excluded": 0
         },
         "dragonball": {
-          "characters": 36,
-          "videos": 36,
+          "characters": 39,
+          "videos": 39,
           "series": 0,
           "excluded": 0
         },
         "attackontitan": {
-          "characters": 27,
-          "videos": 27,
+          "characters": 30,
+          "videos": 30,
           "series": 0,
           "excluded": 0
         },
         "bleach": {
-          "characters": 18,
-          "videos": 18,
+          "characters": 21,
+          "videos": 21,
           "series": 0,
           "excluded": 0
         },
         "fullmetalalchemist": {
-          "characters": 9,
-          "videos": 9,
+          "characters": 12,
+          "videos": 12,
           "series": 0,
           "excluded": 0
         },
@@ -19824,6 +20044,12 @@
           "excluded": 0
         },
         "blackclover": {
+          "characters": 3,
+          "videos": 3,
+          "series": 0,
+          "excluded": 0
+        },
+        "sololeveling": {
           "characters": 0,
           "videos": 0,
           "series": 0,
@@ -20643,6 +20869,44 @@
             "opponent": {
               "anime": "blackclover",
               "subject": "yami-sukehiro"
+            }
+          }
+        },
+        {
+          "id": "character-versus:naruto:naruto-uzumaki-vs-sololeveling-sung-jinwoo",
+          "anime": "naruto",
+          "animeTitle": "Naruto",
+          "subject": "naruto-uzumaki-vs-sololeveling-sung-jinwoo",
+          "series": null,
+          "displayName": {
+            "en": "Naruto Uzumaki vs Sung Jinwoo",
+            "it": "Naruto Uzumaki vs Sung Jinwoo"
+          },
+          "locales": [
+            "en",
+            "it"
+          ],
+          "recommendedDurationSeconds": 22,
+          "facts": {
+            "importance": "main",
+            "opponentImportance": "main",
+            "opponentAnime": "sololeveling",
+            "opponentSubject": "sung-jinwoo",
+            "placesA": 10,
+            "placesB": 4
+          },
+          "renderedLocales": [],
+          "scheduledLocales": [],
+          "publishedLocales": [],
+          "queuedLocales": [],
+          "renderedBefore": false,
+          "publishedBefore": false,
+          "publication": [],
+          "request": {
+            "subject": "naruto-uzumaki",
+            "opponent": {
+              "anime": "sololeveling",
+              "subject": "sung-jinwoo"
             }
           }
         },
@@ -21475,6 +21739,44 @@
             "opponent": {
               "anime": "blackclover",
               "subject": "yami-sukehiro"
+            }
+          }
+        },
+        {
+          "id": "character-versus:naruto:obito-uchiha-vs-sololeveling-sung-jinwoo",
+          "anime": "naruto",
+          "animeTitle": "Naruto",
+          "subject": "obito-uchiha-vs-sololeveling-sung-jinwoo",
+          "series": null,
+          "displayName": {
+            "en": "Obito Uchiha vs Sung Jinwoo",
+            "it": "Obito Uchiha vs Sung Jinwoo"
+          },
+          "locales": [
+            "en",
+            "it"
+          ],
+          "recommendedDurationSeconds": 22,
+          "facts": {
+            "importance": "main",
+            "opponentImportance": "main",
+            "opponentAnime": "sololeveling",
+            "opponentSubject": "sung-jinwoo",
+            "placesA": 9,
+            "placesB": 4
+          },
+          "renderedLocales": [],
+          "scheduledLocales": [],
+          "publishedLocales": [],
+          "queuedLocales": [],
+          "renderedBefore": false,
+          "publishedBefore": false,
+          "publication": [],
+          "request": {
+            "subject": "obito-uchiha",
+            "opponent": {
+              "anime": "sololeveling",
+              "subject": "sung-jinwoo"
             }
           }
         },
@@ -22345,6 +22647,44 @@
           }
         },
         {
+          "id": "character-versus:naruto:sasuke-uchiha-vs-sololeveling-sung-jinwoo",
+          "anime": "naruto",
+          "animeTitle": "Naruto",
+          "subject": "sasuke-uchiha-vs-sololeveling-sung-jinwoo",
+          "series": null,
+          "displayName": {
+            "en": "Sasuke Uchiha vs Sung Jinwoo",
+            "it": "Sasuke Uchiha vs Sung Jinwoo"
+          },
+          "locales": [
+            "en",
+            "it"
+          ],
+          "recommendedDurationSeconds": 22,
+          "facts": {
+            "importance": "main",
+            "opponentImportance": "main",
+            "opponentAnime": "sololeveling",
+            "opponentSubject": "sung-jinwoo",
+            "placesA": 9,
+            "placesB": 4
+          },
+          "renderedLocales": [],
+          "scheduledLocales": [],
+          "publishedLocales": [],
+          "queuedLocales": [],
+          "renderedBefore": false,
+          "publishedBefore": false,
+          "publication": [],
+          "request": {
+            "subject": "sasuke-uchiha",
+            "opponent": {
+              "anime": "sololeveling",
+              "subject": "sung-jinwoo"
+            }
+          }
+        },
+        {
           "id": "character-versus:hunterxhunter:gon-freecss-vs-onepiece-monkey-d-luffy",
           "anime": "hunterxhunter",
           "animeTitle": "Hunter x Hunter",
@@ -23046,6 +23386,44 @@
           }
         },
         {
+          "id": "character-versus:hunterxhunter:gon-freecss-vs-sololeveling-sung-jinwoo",
+          "anime": "hunterxhunter",
+          "animeTitle": "Hunter x Hunter",
+          "subject": "gon-freecss-vs-sololeveling-sung-jinwoo",
+          "series": null,
+          "displayName": {
+            "en": "Gon Freecss vs Sung Jinwoo",
+            "it": "Gon Freecss vs Sung Jinwoo"
+          },
+          "locales": [
+            "en",
+            "it"
+          ],
+          "recommendedDurationSeconds": 22,
+          "facts": {
+            "importance": "main",
+            "opponentImportance": "main",
+            "opponentAnime": "sololeveling",
+            "opponentSubject": "sung-jinwoo",
+            "placesA": 9,
+            "placesB": 4
+          },
+          "renderedLocales": [],
+          "scheduledLocales": [],
+          "publishedLocales": [],
+          "queuedLocales": [],
+          "renderedBefore": false,
+          "publishedBefore": false,
+          "publication": [],
+          "request": {
+            "subject": "gon-freecss",
+            "opponent": {
+              "anime": "sololeveling",
+              "subject": "sung-jinwoo"
+            }
+          }
+        },
+        {
           "id": "character-versus:hunterxhunter:killua-zoldyck-vs-onepiece-monkey-d-luffy",
           "anime": "hunterxhunter",
           "animeTitle": "Hunter x Hunter",
@@ -23726,6 +24104,44 @@
             "opponent": {
               "anime": "blackclover",
               "subject": "yami-sukehiro"
+            }
+          }
+        },
+        {
+          "id": "character-versus:hunterxhunter:killua-zoldyck-vs-sololeveling-sung-jinwoo",
+          "anime": "hunterxhunter",
+          "animeTitle": "Hunter x Hunter",
+          "subject": "killua-zoldyck-vs-sololeveling-sung-jinwoo",
+          "series": null,
+          "displayName": {
+            "en": "Killua Zoldyck vs Sung Jinwoo",
+            "it": "Killua Zoldyck vs Sung Jinwoo"
+          },
+          "locales": [
+            "en",
+            "it"
+          ],
+          "recommendedDurationSeconds": 22,
+          "facts": {
+            "importance": "main",
+            "opponentImportance": "main",
+            "opponentAnime": "sololeveling",
+            "opponentSubject": "sung-jinwoo",
+            "placesA": 8,
+            "placesB": 4
+          },
+          "renderedLocales": [],
+          "scheduledLocales": [],
+          "publishedLocales": [],
+          "queuedLocales": [],
+          "renderedBefore": false,
+          "publishedBefore": false,
+          "publication": [],
+          "request": {
+            "subject": "killua-zoldyck",
+            "opponent": {
+              "anime": "sololeveling",
+              "subject": "sung-jinwoo"
             }
           }
         },
@@ -24431,6 +24847,44 @@
           }
         },
         {
+          "id": "character-versus:hunterxhunter:kurapika-vs-sololeveling-sung-jinwoo",
+          "anime": "hunterxhunter",
+          "animeTitle": "Hunter x Hunter",
+          "subject": "kurapika-vs-sololeveling-sung-jinwoo",
+          "series": null,
+          "displayName": {
+            "en": "Kurapika vs Sung Jinwoo",
+            "it": "Kurapika vs Sung Jinwoo"
+          },
+          "locales": [
+            "en",
+            "it"
+          ],
+          "recommendedDurationSeconds": 22,
+          "facts": {
+            "importance": "main",
+            "opponentImportance": "main",
+            "opponentAnime": "sololeveling",
+            "opponentSubject": "sung-jinwoo",
+            "placesA": 4,
+            "placesB": 4
+          },
+          "renderedLocales": [],
+          "scheduledLocales": [],
+          "publishedLocales": [],
+          "queuedLocales": [],
+          "renderedBefore": false,
+          "publishedBefore": false,
+          "publication": [],
+          "request": {
+            "subject": "kurapika",
+            "opponent": {
+              "anime": "sololeveling",
+              "subject": "sung-jinwoo"
+            }
+          }
+        },
+        {
           "id": "character-versus:onepiece:monkey-d-luffy-vs-dragonball-goku",
           "anime": "onepiece",
           "animeTitle": "One Piece",
@@ -25001,6 +25455,44 @@
           }
         },
         {
+          "id": "character-versus:onepiece:monkey-d-luffy-vs-sololeveling-sung-jinwoo",
+          "anime": "onepiece",
+          "animeTitle": "One Piece",
+          "subject": "monkey-d-luffy-vs-sololeveling-sung-jinwoo",
+          "series": null,
+          "displayName": {
+            "en": "Monkey D. Luffy vs Sung Jinwoo",
+            "it": "Monkey D. Rufy vs Sung Jinwoo"
+          },
+          "locales": [
+            "en",
+            "it"
+          ],
+          "recommendedDurationSeconds": 22,
+          "facts": {
+            "importance": "main",
+            "opponentImportance": "main",
+            "opponentAnime": "sololeveling",
+            "opponentSubject": "sung-jinwoo",
+            "placesA": 31,
+            "placesB": 4
+          },
+          "renderedLocales": [],
+          "scheduledLocales": [],
+          "publishedLocales": [],
+          "queuedLocales": [],
+          "renderedBefore": false,
+          "publishedBefore": false,
+          "publication": [],
+          "request": {
+            "subject": "monkey-d-luffy",
+            "opponent": {
+              "anime": "sololeveling",
+              "subject": "sung-jinwoo"
+            }
+          }
+        },
+        {
           "id": "character-versus:onepiece:roronoa-zoro-vs-dragonball-goku",
           "anime": "onepiece",
           "animeTitle": "One Piece",
@@ -25567,6 +26059,44 @@
             "opponent": {
               "anime": "blackclover",
               "subject": "yami-sukehiro"
+            }
+          }
+        },
+        {
+          "id": "character-versus:onepiece:roronoa-zoro-vs-sololeveling-sung-jinwoo",
+          "anime": "onepiece",
+          "animeTitle": "One Piece",
+          "subject": "roronoa-zoro-vs-sololeveling-sung-jinwoo",
+          "series": null,
+          "displayName": {
+            "en": "Roronoa Zoro vs Sung Jinwoo",
+            "it": "Roronoa Zoro vs Sung Jinwoo"
+          },
+          "locales": [
+            "en",
+            "it"
+          ],
+          "recommendedDurationSeconds": 22,
+          "facts": {
+            "importance": "main",
+            "opponentImportance": "main",
+            "opponentAnime": "sololeveling",
+            "opponentSubject": "sung-jinwoo",
+            "placesA": 20,
+            "placesB": 4
+          },
+          "renderedLocales": [],
+          "scheduledLocales": [],
+          "publishedLocales": [],
+          "queuedLocales": [],
+          "renderedBefore": false,
+          "publishedBefore": false,
+          "publication": [],
+          "request": {
+            "subject": "roronoa-zoro",
+            "opponent": {
+              "anime": "sololeveling",
+              "subject": "sung-jinwoo"
             }
           }
         },
@@ -26158,6 +26688,44 @@
           }
         },
         {
+          "id": "character-versus:onepiece:sanji-vs-sololeveling-sung-jinwoo",
+          "anime": "onepiece",
+          "animeTitle": "One Piece",
+          "subject": "sanji-vs-sololeveling-sung-jinwoo",
+          "series": null,
+          "displayName": {
+            "en": "Sanji vs Sung Jinwoo",
+            "it": "Sanji vs Sung Jinwoo"
+          },
+          "locales": [
+            "en",
+            "it"
+          ],
+          "recommendedDurationSeconds": 22,
+          "facts": {
+            "importance": "main",
+            "opponentImportance": "main",
+            "opponentAnime": "sololeveling",
+            "opponentSubject": "sung-jinwoo",
+            "placesA": 18,
+            "placesB": 4
+          },
+          "renderedLocales": [],
+          "scheduledLocales": [],
+          "publishedLocales": [],
+          "queuedLocales": [],
+          "renderedBefore": false,
+          "publishedBefore": false,
+          "publication": [],
+          "request": {
+            "subject": "sanji",
+            "opponent": {
+              "anime": "sololeveling",
+              "subject": "sung-jinwoo"
+            }
+          }
+        },
+        {
           "id": "character-versus:dragonball:goku-vs-attackontitan-armin-arlert",
           "anime": "dragonball",
           "animeTitle": "Dragon Ball",
@@ -26610,6 +27178,44 @@
             "opponent": {
               "anime": "blackclover",
               "subject": "yami-sukehiro"
+            }
+          }
+        },
+        {
+          "id": "character-versus:dragonball:goku-vs-sololeveling-sung-jinwoo",
+          "anime": "dragonball",
+          "animeTitle": "Dragon Ball",
+          "subject": "goku-vs-sololeveling-sung-jinwoo",
+          "series": null,
+          "displayName": {
+            "en": "Goku vs Sung Jinwoo",
+            "it": "Son Goku vs Sung Jinwoo"
+          },
+          "locales": [
+            "en",
+            "it"
+          ],
+          "recommendedDurationSeconds": 22,
+          "facts": {
+            "importance": "main",
+            "opponentImportance": "main",
+            "opponentAnime": "sololeveling",
+            "opponentSubject": "sung-jinwoo",
+            "placesA": 17,
+            "placesB": 4
+          },
+          "renderedLocales": [],
+          "scheduledLocales": [],
+          "publishedLocales": [],
+          "queuedLocales": [],
+          "renderedBefore": false,
+          "publishedBefore": false,
+          "publication": [],
+          "request": {
+            "subject": "goku",
+            "opponent": {
+              "anime": "sololeveling",
+              "subject": "sung-jinwoo"
             }
           }
         },
@@ -27087,6 +27693,44 @@
           }
         },
         {
+          "id": "character-versus:dragonball:piccolo-vs-sololeveling-sung-jinwoo",
+          "anime": "dragonball",
+          "animeTitle": "Dragon Ball",
+          "subject": "piccolo-vs-sololeveling-sung-jinwoo",
+          "series": null,
+          "displayName": {
+            "en": "Piccolo vs Sung Jinwoo",
+            "it": "Piccolo vs Sung Jinwoo"
+          },
+          "locales": [
+            "en",
+            "it"
+          ],
+          "recommendedDurationSeconds": 22,
+          "facts": {
+            "importance": "main",
+            "opponentImportance": "main",
+            "opponentAnime": "sololeveling",
+            "opponentSubject": "sung-jinwoo",
+            "placesA": 11,
+            "placesB": 4
+          },
+          "renderedLocales": [],
+          "scheduledLocales": [],
+          "publishedLocales": [],
+          "queuedLocales": [],
+          "renderedBefore": false,
+          "publishedBefore": false,
+          "publication": [],
+          "request": {
+            "subject": "piccolo",
+            "opponent": {
+              "anime": "sololeveling",
+              "subject": "sung-jinwoo"
+            }
+          }
+        },
+        {
           "id": "character-versus:dragonball:vegeta-vs-attackontitan-armin-arlert",
           "anime": "dragonball",
           "animeTitle": "Dragon Ball",
@@ -27543,6 +28187,44 @@
           }
         },
         {
+          "id": "character-versus:dragonball:vegeta-vs-sololeveling-sung-jinwoo",
+          "anime": "dragonball",
+          "animeTitle": "Dragon Ball",
+          "subject": "vegeta-vs-sololeveling-sung-jinwoo",
+          "series": null,
+          "displayName": {
+            "en": "Vegeta vs Sung Jinwoo",
+            "it": "Vegeta vs Sung Jinwoo"
+          },
+          "locales": [
+            "en",
+            "it"
+          ],
+          "recommendedDurationSeconds": 22,
+          "facts": {
+            "importance": "main",
+            "opponentImportance": "main",
+            "opponentAnime": "sololeveling",
+            "opponentSubject": "sung-jinwoo",
+            "placesA": 10,
+            "placesB": 4
+          },
+          "renderedLocales": [],
+          "scheduledLocales": [],
+          "publishedLocales": [],
+          "queuedLocales": [],
+          "renderedBefore": false,
+          "publishedBefore": false,
+          "publication": [],
+          "request": {
+            "subject": "vegeta",
+            "opponent": {
+              "anime": "sololeveling",
+              "subject": "sung-jinwoo"
+            }
+          }
+        },
+        {
           "id": "character-versus:attackontitan:armin-arlert-vs-bleach-rukia-kuchiki",
           "anime": "attackontitan",
           "animeTitle": "Attack on Titan",
@@ -27881,6 +28563,44 @@
             "opponent": {
               "anime": "blackclover",
               "subject": "yami-sukehiro"
+            }
+          }
+        },
+        {
+          "id": "character-versus:attackontitan:armin-arlert-vs-sololeveling-sung-jinwoo",
+          "anime": "attackontitan",
+          "animeTitle": "Attack on Titan",
+          "subject": "armin-arlert-vs-sololeveling-sung-jinwoo",
+          "series": null,
+          "displayName": {
+            "en": "Armin Arlert vs Sung Jinwoo",
+            "it": "Armin Arlert vs Sung Jinwoo"
+          },
+          "locales": [
+            "en",
+            "it"
+          ],
+          "recommendedDurationSeconds": 22,
+          "facts": {
+            "importance": "main",
+            "opponentImportance": "main",
+            "opponentAnime": "sololeveling",
+            "opponentSubject": "sung-jinwoo",
+            "placesA": 5,
+            "placesB": 4
+          },
+          "renderedLocales": [],
+          "scheduledLocales": [],
+          "publishedLocales": [],
+          "queuedLocales": [],
+          "renderedBefore": false,
+          "publishedBefore": false,
+          "publication": [],
+          "request": {
+            "subject": "armin-arlert",
+            "opponent": {
+              "anime": "sololeveling",
+              "subject": "sung-jinwoo"
             }
           }
         },
@@ -28263,6 +28983,44 @@
           }
         },
         {
+          "id": "character-versus:attackontitan:mikasa-ackerman-vs-sololeveling-sung-jinwoo",
+          "anime": "attackontitan",
+          "animeTitle": "Attack on Titan",
+          "subject": "mikasa-ackerman-vs-sololeveling-sung-jinwoo",
+          "series": null,
+          "displayName": {
+            "en": "Mikasa Ackerman vs Sung Jinwoo",
+            "it": "Mikasa Ackerman vs Sung Jinwoo"
+          },
+          "locales": [
+            "en",
+            "it"
+          ],
+          "recommendedDurationSeconds": 22,
+          "facts": {
+            "importance": "main",
+            "opponentImportance": "main",
+            "opponentAnime": "sololeveling",
+            "opponentSubject": "sung-jinwoo",
+            "placesA": 5,
+            "placesB": 4
+          },
+          "renderedLocales": [],
+          "scheduledLocales": [],
+          "publishedLocales": [],
+          "queuedLocales": [],
+          "renderedBefore": false,
+          "publishedBefore": false,
+          "publication": [],
+          "request": {
+            "subject": "mikasa-ackerman",
+            "opponent": {
+              "anime": "sololeveling",
+              "subject": "sung-jinwoo"
+            }
+          }
+        },
+        {
           "id": "character-versus:attackontitan:reiner-braun-vs-bleach-rukia-kuchiki",
           "anime": "attackontitan",
           "animeTitle": "Attack on Titan",
@@ -28622,6 +29380,44 @@
           }
         },
         {
+          "id": "character-versus:attackontitan:reiner-braun-vs-sololeveling-sung-jinwoo",
+          "anime": "attackontitan",
+          "animeTitle": "Attack on Titan",
+          "subject": "reiner-braun-vs-sololeveling-sung-jinwoo",
+          "series": null,
+          "displayName": {
+            "en": "Reiner Braun vs Sung Jinwoo",
+            "it": "Reiner Braun vs Sung Jinwoo"
+          },
+          "locales": [
+            "en",
+            "it"
+          ],
+          "recommendedDurationSeconds": 22,
+          "facts": {
+            "importance": "main",
+            "opponentImportance": "main",
+            "opponentAnime": "sololeveling",
+            "opponentSubject": "sung-jinwoo",
+            "placesA": 5,
+            "placesB": 4
+          },
+          "renderedLocales": [],
+          "scheduledLocales": [],
+          "publishedLocales": [],
+          "queuedLocales": [],
+          "renderedBefore": false,
+          "publishedBefore": false,
+          "publication": [],
+          "request": {
+            "subject": "reiner-braun",
+            "opponent": {
+              "anime": "sololeveling",
+              "subject": "sung-jinwoo"
+            }
+          }
+        },
+        {
           "id": "character-versus:bleach:rukia-kuchiki-vs-fullmetalalchemist-edward-elric",
           "anime": "bleach",
           "animeTitle": "Bleach",
@@ -28884,6 +29680,44 @@
           }
         },
         {
+          "id": "character-versus:bleach:rukia-kuchiki-vs-sololeveling-sung-jinwoo",
+          "anime": "bleach",
+          "animeTitle": "Bleach",
+          "subject": "rukia-kuchiki-vs-sololeveling-sung-jinwoo",
+          "series": null,
+          "displayName": {
+            "en": "Rukia Kuchiki vs Sung Jinwoo",
+            "it": "Rukia Kuchiki vs Sung Jinwoo"
+          },
+          "locales": [
+            "en",
+            "it"
+          ],
+          "recommendedDurationSeconds": 22,
+          "facts": {
+            "importance": "main",
+            "opponentImportance": "main",
+            "opponentAnime": "sololeveling",
+            "opponentSubject": "sung-jinwoo",
+            "placesA": 11,
+            "placesB": 4
+          },
+          "renderedLocales": [],
+          "scheduledLocales": [],
+          "publishedLocales": [],
+          "queuedLocales": [],
+          "renderedBefore": false,
+          "publishedBefore": false,
+          "publication": [],
+          "request": {
+            "subject": "rukia-kuchiki",
+            "opponent": {
+              "anime": "sololeveling",
+              "subject": "sung-jinwoo"
+            }
+          }
+        },
+        {
           "id": "character-versus:bleach:ichigo-kurosaki-vs-fullmetalalchemist-edward-elric",
           "anime": "bleach",
           "animeTitle": "Bleach",
@@ -29108,6 +29942,44 @@
             "opponent": {
               "anime": "blackclover",
               "subject": "yami-sukehiro"
+            }
+          }
+        },
+        {
+          "id": "character-versus:bleach:ichigo-kurosaki-vs-sololeveling-sung-jinwoo",
+          "anime": "bleach",
+          "animeTitle": "Bleach",
+          "subject": "ichigo-kurosaki-vs-sololeveling-sung-jinwoo",
+          "series": null,
+          "displayName": {
+            "en": "Ichigo Kurosaki vs Sung Jinwoo",
+            "it": "Ichigo Kurosaki vs Sung Jinwoo"
+          },
+          "locales": [
+            "en",
+            "it"
+          ],
+          "recommendedDurationSeconds": 22,
+          "facts": {
+            "importance": "main",
+            "opponentImportance": "main",
+            "opponentAnime": "sololeveling",
+            "opponentSubject": "sung-jinwoo",
+            "placesA": 10,
+            "placesB": 4
+          },
+          "renderedLocales": [],
+          "scheduledLocales": [],
+          "publishedLocales": [],
+          "queuedLocales": [],
+          "renderedBefore": false,
+          "publishedBefore": false,
+          "publication": [],
+          "request": {
+            "subject": "ichigo-kurosaki",
+            "opponent": {
+              "anime": "sololeveling",
+              "subject": "sung-jinwoo"
             }
           }
         },
@@ -29357,6 +30229,44 @@
           }
         },
         {
+          "id": "character-versus:bleach:yasutora-chad-sado-vs-sololeveling-sung-jinwoo",
+          "anime": "bleach",
+          "animeTitle": "Bleach",
+          "subject": "yasutora-chad-sado-vs-sololeveling-sung-jinwoo",
+          "series": null,
+          "displayName": {
+            "en": "Yasutora \"Chad\" Sado vs Sung Jinwoo",
+            "it": "Yasutora «Chad» Sado vs Sung Jinwoo"
+          },
+          "locales": [
+            "en",
+            "it"
+          ],
+          "recommendedDurationSeconds": 22,
+          "facts": {
+            "importance": "main",
+            "opponentImportance": "main",
+            "opponentAnime": "sololeveling",
+            "opponentSubject": "sung-jinwoo",
+            "placesA": 8,
+            "placesB": 4
+          },
+          "renderedLocales": [],
+          "scheduledLocales": [],
+          "publishedLocales": [],
+          "queuedLocales": [],
+          "renderedBefore": false,
+          "publishedBefore": false,
+          "publication": [],
+          "request": {
+            "subject": "yasutora-chad-sado",
+            "opponent": {
+              "anime": "sololeveling",
+              "subject": "sung-jinwoo"
+            }
+          }
+        },
+        {
           "id": "character-versus:fullmetalalchemist:edward-elric-vs-blackclover-asta",
           "anime": "fullmetalalchemist",
           "animeTitle": "Fullmetal Alchemist",
@@ -29467,6 +30377,44 @@
             "opponent": {
               "anime": "blackclover",
               "subject": "yami-sukehiro"
+            }
+          }
+        },
+        {
+          "id": "character-versus:fullmetalalchemist:edward-elric-vs-sololeveling-sung-jinwoo",
+          "anime": "fullmetalalchemist",
+          "animeTitle": "Fullmetal Alchemist",
+          "subject": "edward-elric-vs-sololeveling-sung-jinwoo",
+          "series": null,
+          "displayName": {
+            "en": "Edward Elric vs Sung Jinwoo",
+            "it": "Edward Elric vs Sung Jinwoo"
+          },
+          "locales": [
+            "en",
+            "it"
+          ],
+          "recommendedDurationSeconds": 22,
+          "facts": {
+            "importance": "main",
+            "opponentImportance": "main",
+            "opponentAnime": "sololeveling",
+            "opponentSubject": "sung-jinwoo",
+            "placesA": 10,
+            "placesB": 4
+          },
+          "renderedLocales": [],
+          "scheduledLocales": [],
+          "publishedLocales": [],
+          "queuedLocales": [],
+          "renderedBefore": false,
+          "publishedBefore": false,
+          "publication": [],
+          "request": {
+            "subject": "edward-elric",
+            "opponent": {
+              "anime": "sololeveling",
+              "subject": "sung-jinwoo"
             }
           }
         },
@@ -29585,6 +30533,44 @@
           }
         },
         {
+          "id": "character-versus:fullmetalalchemist:alphonse-elric-vs-sololeveling-sung-jinwoo",
+          "anime": "fullmetalalchemist",
+          "animeTitle": "Fullmetal Alchemist",
+          "subject": "alphonse-elric-vs-sololeveling-sung-jinwoo",
+          "series": null,
+          "displayName": {
+            "en": "Alphonse Elric vs Sung Jinwoo",
+            "it": "Alphonse Elric vs Sung Jinwoo"
+          },
+          "locales": [
+            "en",
+            "it"
+          ],
+          "recommendedDurationSeconds": 22,
+          "facts": {
+            "importance": "main",
+            "opponentImportance": "main",
+            "opponentAnime": "sololeveling",
+            "opponentSubject": "sung-jinwoo",
+            "placesA": 9,
+            "placesB": 4
+          },
+          "renderedLocales": [],
+          "scheduledLocales": [],
+          "publishedLocales": [],
+          "queuedLocales": [],
+          "renderedBefore": false,
+          "publishedBefore": false,
+          "publication": [],
+          "request": {
+            "subject": "alphonse-elric",
+            "opponent": {
+              "anime": "sololeveling",
+              "subject": "sung-jinwoo"
+            }
+          }
+        },
+        {
           "id": "character-versus:fullmetalalchemist:scar-vs-blackclover-asta",
           "anime": "fullmetalalchemist",
           "animeTitle": "Fullmetal Alchemist",
@@ -29695,6 +30681,158 @@
             "opponent": {
               "anime": "blackclover",
               "subject": "yami-sukehiro"
+            }
+          }
+        },
+        {
+          "id": "character-versus:fullmetalalchemist:scar-vs-sololeveling-sung-jinwoo",
+          "anime": "fullmetalalchemist",
+          "animeTitle": "Fullmetal Alchemist",
+          "subject": "scar-vs-sololeveling-sung-jinwoo",
+          "series": null,
+          "displayName": {
+            "en": "Scar vs Sung Jinwoo",
+            "it": "Scar vs Sung Jinwoo"
+          },
+          "locales": [
+            "en",
+            "it"
+          ],
+          "recommendedDurationSeconds": 22,
+          "facts": {
+            "importance": "major",
+            "opponentImportance": "main",
+            "opponentAnime": "sololeveling",
+            "opponentSubject": "sung-jinwoo",
+            "placesA": 4,
+            "placesB": 4
+          },
+          "renderedLocales": [],
+          "scheduledLocales": [],
+          "publishedLocales": [],
+          "queuedLocales": [],
+          "renderedBefore": false,
+          "publishedBefore": false,
+          "publication": [],
+          "request": {
+            "subject": "scar",
+            "opponent": {
+              "anime": "sololeveling",
+              "subject": "sung-jinwoo"
+            }
+          }
+        },
+        {
+          "id": "character-versus:blackclover:asta-vs-sololeveling-sung-jinwoo",
+          "anime": "blackclover",
+          "animeTitle": "Black Clover",
+          "subject": "asta-vs-sololeveling-sung-jinwoo",
+          "series": null,
+          "displayName": {
+            "en": "Asta vs Sung Jinwoo",
+            "it": "Asta vs Sung Jinwoo"
+          },
+          "locales": [
+            "en",
+            "it"
+          ],
+          "recommendedDurationSeconds": 22,
+          "facts": {
+            "importance": "main",
+            "opponentImportance": "main",
+            "opponentAnime": "sololeveling",
+            "opponentSubject": "sung-jinwoo",
+            "placesA": 13,
+            "placesB": 4
+          },
+          "renderedLocales": [],
+          "scheduledLocales": [],
+          "publishedLocales": [],
+          "queuedLocales": [],
+          "renderedBefore": false,
+          "publishedBefore": false,
+          "publication": [],
+          "request": {
+            "subject": "asta",
+            "opponent": {
+              "anime": "sololeveling",
+              "subject": "sung-jinwoo"
+            }
+          }
+        },
+        {
+          "id": "character-versus:blackclover:noelle-silva-vs-sololeveling-sung-jinwoo",
+          "anime": "blackclover",
+          "animeTitle": "Black Clover",
+          "subject": "noelle-silva-vs-sololeveling-sung-jinwoo",
+          "series": null,
+          "displayName": {
+            "en": "Noelle Silva vs Sung Jinwoo",
+            "it": "Noelle Silva vs Sung Jinwoo"
+          },
+          "locales": [
+            "en",
+            "it"
+          ],
+          "recommendedDurationSeconds": 22,
+          "facts": {
+            "importance": "main",
+            "opponentImportance": "main",
+            "opponentAnime": "sololeveling",
+            "opponentSubject": "sung-jinwoo",
+            "placesA": 9,
+            "placesB": 4
+          },
+          "renderedLocales": [],
+          "scheduledLocales": [],
+          "publishedLocales": [],
+          "queuedLocales": [],
+          "renderedBefore": false,
+          "publishedBefore": false,
+          "publication": [],
+          "request": {
+            "subject": "noelle-silva",
+            "opponent": {
+              "anime": "sololeveling",
+              "subject": "sung-jinwoo"
+            }
+          }
+        },
+        {
+          "id": "character-versus:blackclover:yami-sukehiro-vs-sololeveling-sung-jinwoo",
+          "anime": "blackclover",
+          "animeTitle": "Black Clover",
+          "subject": "yami-sukehiro-vs-sololeveling-sung-jinwoo",
+          "series": null,
+          "displayName": {
+            "en": "Yami Sukehiro vs Sung Jinwoo",
+            "it": "Yami Sukehiro vs Sung Jinwoo"
+          },
+          "locales": [
+            "en",
+            "it"
+          ],
+          "recommendedDurationSeconds": 22,
+          "facts": {
+            "importance": "main",
+            "opponentImportance": "main",
+            "opponentAnime": "sololeveling",
+            "opponentSubject": "sung-jinwoo",
+            "placesA": 8,
+            "placesB": 4
+          },
+          "renderedLocales": [],
+          "scheduledLocales": [],
+          "publishedLocales": [],
+          "queuedLocales": [],
+          "renderedBefore": false,
+          "publishedBefore": false,
+          "publication": [],
+          "request": {
+            "subject": "yami-sukehiro",
+            "opponent": {
+              "anime": "sololeveling",
+              "subject": "sung-jinwoo"
             }
           }
         }

@@ -32,6 +32,8 @@ const worldDatasetLoaders: Record<string, () => Promise<WorldDataset>> = {
     import('@/data/jujutsukaisen').then((m) => m.jjkDataset),
   fullmetalalchemist: () =>
     import('@/data/fullmetalalchemist').then((m) => m.fmaDataset),
+  sololeveling: () =>
+    import('@/data/sololeveling').then((m) => m.slDataset),
 };
 
 /** Cache dei dataset già caricati (gli oggetti sono singleton immutabili). */
@@ -124,6 +126,10 @@ const worldTranslationLoaders: Record<string, Partial<Record<SupportedLocale, ()
   fullmetalalchemist: {
     es: () => import('@/data/fullmetalalchemist/i18n/es').then((m) => m.default),
     fr: () => import('@/data/fullmetalalchemist/i18n/fr').then((m) => m.default),
+  },
+  sololeveling: {
+    es: () => import('@/data/sololeveling/i18n/es').then((m) => m.default),
+    fr: () => import('@/data/sololeveling/i18n/fr').then((m) => m.default),
   },
 };
 

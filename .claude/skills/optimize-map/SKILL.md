@@ -24,4 +24,12 @@ maps only — 3D scenes of a location are `/create-3d-location` (`src/features/e
 4. **Verify**: `npx tsc -b`, `npm run validate:data`, then `npm run smoke` (it runs the full build first: no separate
    `npm run build`); for generators open the
    `PREVIEW_DIR` HTML; compare before/after numbers when the goal was performance.
+**Verified patterns (2026-12-04, measured; check before re-inventing)**: the map raster is progressive
+(`worldMapProgressive` previews): the prerender preload, the static preview and the React Flow `<img>` carry the
+same `srcset`/`sizes` strings (one request); swap to the full raster only after `decode()`, when zoom needs more
+pixels or on the first gesture. Pin counter-scale goes through registered wrappers
+(`src/components/map/mapZoomScale.ts`) written on each quantized zoom step, not a CSS variable on the container
+(measured: +100 ms style recalc per pin click, no net gain). Measure with CDP `Performance.getMetrics`, A/B in
+alternating rounds, median.
+
 5. **Report**: problem → cause → fix → evidence (screens/metrics) → worlds checked → residual issues.

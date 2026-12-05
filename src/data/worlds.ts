@@ -24,6 +24,7 @@ import {
   JJK_TECHNIQUE_CATEGORIES,
 } from '@/data/jujutsukaisen/config';
 import { FMA_ABILITY_CATEGORIES, FMA_ROLES } from '@/data/fullmetalalchemist/config';
+import { SL_ABILITY_CATEGORIES, SL_RANKS, SL_ROLES } from '@/data/sololeveling/config';
 
 /**
  * Registro generico di tutti gli anime/manga supportati o pianificati.
@@ -1213,6 +1214,101 @@ export const animeWorlds: AnimeWorld[] = [
           'faction-bc-crimson-lion',
           'faction-bc-eye-midnight-sun',
           'faction-bc-dark-triad',
+        ],
+      },
+    },
+  },
+  {
+    id: 'world-sololeveling',
+    slug: 'sololeveling',
+    urlSlug: 'solo-leveling',
+    title: {
+      it: 'Solo Leveling',
+      en: 'Solo Leveling',
+      ja: '俺だけレベルアップな件',
+      fr: 'Solo Leveling',
+      de: 'Solo Leveling',
+      es: 'Solo Leveling',
+    },
+    subtitle: {
+      it: 'Hunter, Gate e dungeon',
+      en: 'Hunters, Gates and dungeons',
+      ja: 'ハンター、ゲート、ダンジョン',
+      fr: 'Chasseurs, portails et donjons',
+      de: 'Jäger, Tore und Dungeons',
+      es: 'Cazadores, portales y mazmorras',
+    },
+    description: {
+      it: "La Terra di Solo Leveling ricostruita in mappe originali: i paesi degli Hunter di livello nazionale, la Corea del Sud con Seul e l'isola di Jeju, e una mappa narrativa dei dungeon e degli altri mondi, dal Doppio Dungeon al Castello del Demone. Sung Jinwoo, l'Hunter più debole che il Sistema sceglie come unico Giocatore, le gilde e l'Associazione Hunter, l'esercito delle ombre, i Monarchi e i Sovrani: le 22 saghe del webtoon e della side story, dal Doppio Dungeon alla guerra dei Monarchi.",
+      en: "The Earth of Solo Leveling rebuilt in original maps: the countries of the National Level Hunters, South Korea with Seoul and Jeju Island, and a narrative map of dungeons and other worlds, from the Double Dungeon to the Demon Castle. Sung Jinwoo, the weakest Hunter chosen by the System as its only Player, the guilds and the Hunters Association, the shadow army, the Monarchs and the Rulers: the 22 arcs of the webtoon and its side story, from the Double Dungeon to the war of the Monarchs.",
+      ja: '『俺だけレベルアップな件』の地球をオリジナル地図で再構成：国家権力級ハンターの国々、ソウルと済州島のある韓国、そして二重ダンジョンから悪魔城までのダンジョンと異世界の物語マップ。システムに唯一のプレイヤーとして選ばれた最弱のハンター、ソン・ジヌ、ギルドとハンター協会、影の軍団、君主たちと支配者たち——ウェブトゥーンと外伝の22のアーク。',
+      fr: "La Terre de Solo Leveling reconstituée dans des cartes originales : les pays des chasseurs de niveau national, la Corée du Sud avec Séoul et l'île de Jeju, et une carte narrative des donjons et des autres mondes, du double donjon à la Forteresse démoniaque. Sung Jinwoo, le chasseur le plus faible choisi par le Système comme unique Joueur, les guildes et l'Association des chasseurs, l'Armée des ombres, les Monarques et les Dirigeants : les 22 arcs du webtoon et de son histoire parallèle, du double donjon à la guerre des Monarques.",
+      de: 'Die Erde von Solo Leveling auf originalen Karten rekonstruiert: die Länder der Jäger auf nationaler Ebene, Südkorea mit Seoul und der Insel Jeju sowie eine erzählerische Karte der Dungeons und anderen Welten, vom Doppel-Dungeon bis zum Dämonenschloss. Sung Jinwoo, der schwächste Jäger, den das System als einzigen Spieler auswählt, die Gilden und die Jägervereinigung, die Schattenarmee, die Monarchen und die Herrscher: die 22 Arcs des Webtoons und seiner Nebengeschichte.',
+      es: 'La Tierra de Solo Leveling reconstruida en mapas originales: los países de los cazadores de nivel nacional, Corea del Sur con Seúl y la isla de Jeju, y un mapa narrativo de las mazmorras y otros mundos, de la Mazmorra Doble al Castillo del Demonio. Sung Jinwoo, el cazador más débil al que el Sistema elige como único Jugador, los gremios y la Asociación de Cazadores, el Ejército de las Sombras, los Monarcas y los Gobernantes: los 22 arcos del webtoon y su historia paralela, de la Mazmorra Doble a la guerra de los Monarcas.',
+    },
+    status: 'available',
+    theme: {
+      primary: '#6d5ce8',
+      accent: '#38bdf8',
+      highlight: '#a78bfa',
+      background: '#0c0d11',
+    },
+    defaultMapLevelId: 'sl-map-world',
+    translatedLocales: ['es', 'fr'],
+    availableMapLevelIds: ['sl-map-world', 'sl-map-korea', 'sl-map-dungeons'],
+    tags: ['manhwa', 'webtoon', 'chugong', 'd&c media'],
+    metadata: {
+      author: 'Chugong',
+      artist: 'DUBU (REDICE STUDIO)',
+      publisher: 'D&C Media',
+      yearStart: 2018,
+      yearEnd: 2023,
+    },
+    config: {
+      ability: {
+        term: { it: 'Abilità', en: 'Skills', ja: 'スキル', fr: 'Compétences', de: 'Fähigkeiten', es: 'Habilidades' },
+        categoryTerm: { it: 'Tipo', en: 'Type', ja: 'タイプ', fr: 'Type', de: 'Typ', es: 'Tipo' },
+        categories: SL_ABILITY_CATEGORIES,
+      },
+      characterRank: {
+        term: { it: 'Rango Hunter', en: 'Hunter rank', ja: 'ハンターランク', fr: 'Rang de chasseur', de: 'Jägerrang', es: 'Rango de cazador' },
+        options: SL_RANKS,
+      },
+      characterRoles: SL_ROLES,
+      nationTerm: { it: 'Paese', en: 'Country', ja: '国', fr: 'Pays', de: 'Land', es: 'País' },
+      factionsTerm: { it: 'Gilde & Organizzazioni', en: 'Guilds & Organizations', ja: 'ギルドと組織', fr: 'Guildes & Organisations', de: 'Gilden & Organisationen', es: 'Gremios y organizaciones' },
+      placesTerm: { it: 'luoghi', en: 'places', ja: '場所', fr: 'lieux', de: 'Orte', es: 'lugares' },
+      mapMarkers: [
+        {
+          id: 'deaths',
+          eventTag: 'morte',
+          icon: '✝',
+          filterLabel: { it: 'Evidenzia le morti', en: 'Highlight deaths', ja: '死を強調', fr: 'Mettre en évidence les morts', de: 'Tode hervorheben', es: 'Resaltar muertes' },
+          sectionTitle: { it: 'Morti in questo luogo', en: 'Deaths at this place', ja: 'この場所での死', fr: 'Morts en ce lieu', de: 'Tode an diesem Ort', es: 'Muertes en este lugar' },
+        },
+        {
+          id: 'gate-openings',
+          eventTag: 'apertura-gate',
+          icon: '◎',
+          filterLabel: { it: 'Evidenzia l\'apertura dei Gate', en: 'Highlight Gate openings', ja: 'ゲートの出現を強調', fr: 'Mettre en évidence l\'ouverture des portails', de: 'Tor-Öffnungen hervorheben', es: 'Resaltar la apertura de portales' },
+          sectionTitle: { it: 'Gate aperti in questo luogo', en: 'Gates opened at this place', ja: 'この場所で開いたゲート', fr: 'Portails ouverts en ce lieu', de: 'An diesem Ort geöffnete Tore', es: 'Portales abiertos en este lugar' },
+        },
+        {
+          id: 'shadow-extraction',
+          eventTag: 'ombra-estratta',
+          icon: '◉',
+          filterLabel: { it: 'Evidenzia le estrazioni di ombre', en: 'Highlight shadow extractions', ja: '影の抽出を強調', fr: 'Mettre en évidence les extractions d\'ombres', de: 'Schatten-Extraktionen hervorheben', es: 'Resaltar extracciones de sombras' },
+          sectionTitle: { it: 'Ombre estratte in questo luogo', en: 'Shadows extracted at this place', ja: 'この場所で抽出された影', fr: 'Ombres extraites en ce lieu', de: 'An diesem Ort extrahierte Schatten', es: 'Sombras extraídas en este lugar' },
+        },
+      ],
+      featured: {
+        factions: [
+          'faction-sl-shadow-army',
+          'faction-sl-korean-hunters-association',
+          'faction-sl-hunters-guild',
+          'faction-sl-white-tiger-guild',
+          'faction-sl-monarchs',
+          'faction-sl-rulers',
         ],
       },
     },

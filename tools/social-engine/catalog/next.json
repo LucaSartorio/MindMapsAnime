@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-05T15:21:14.484Z",
+  "generatedAt": "2026-12-05T19:26:23.300Z",
   "status": "ready",
   "feedTail": [
     {
@@ -99,7 +99,7 @@
   "rejected": {
     "JOURNEY_PART_ORDER": 36
   },
-  "considered": 724,
+  "considered": 755,
   "trace": {
     "traceVersion": 1,
     "mode": "coldstart",
@@ -204,20 +204,20 @@
       "JOURNEY_PART_ORDER": 36
     },
     "candidates": {
-      "considered": 724,
-      "eligible": 688,
+      "considered": 755,
+      "eligible": 719,
       "byContentType": {
         "character-journey": {
-          "considered": 414,
-          "eligible": 378
+          "considered": 420,
+          "eligible": 384
         },
         "guess-character": {
-          "considered": 75,
-          "eligible": 75
+          "considered": 76,
+          "eligible": 76
         },
         "character-versus": {
-          "considered": 235,
-          "eligible": 235
+          "considered": 259,
+          "eligible": 259
         }
       }
     },
@@ -394,63 +394,24 @@
       }
     ],
     "status": "selected",
-    "selectedId": "character-versus:dragonball:vegeta-vs-fullmetalalchemist-alphonse-elric",
-    "renderId": "character-versus:dragonball:vegeta-vs-fullmetalalchemist-alphonse-elric@en",
+    "selectedId": "character-versus:dragonball:piccolo-vs-fullmetalalchemist-scar",
+    "renderId": "character-versus:dragonball:piccolo-vs-fullmetalalchemist-scar@en",
     "contentType": "character-versus",
     "animes": [
       "dragonball",
       "fullmetalalchemist"
     ],
     "characters": [
-      "dragonball:vegeta",
-      "fullmetalalchemist:alphonse-elric"
+      "dragonball:piccolo",
+      "fullmetalalchemist:scar"
     ],
-    "score": 92.87,
-    "base": 80.87,
+    "score": 92.88,
+    "base": 80.88,
     "reasons": [
       "coldstart: novelty +25.0, jitter +5.9",
       "+12 main character"
     ],
     "ranked": [
-      {
-        "renderId": "character-versus:dragonball:vegeta-vs-fullmetalalchemist-alphonse-elric@en",
-        "contentType": "character-versus",
-        "animes": [
-          "dragonball",
-          "fullmetalalchemist"
-        ],
-        "score": 92.87,
-        "reasons": [
-          "coldstart: novelty +25.0, jitter +5.9",
-          "+12 main character"
-        ]
-      },
-      {
-        "renderId": "character-versus:naruto:naruto-uzumaki-vs-fullmetalalchemist-alphonse-elric@en",
-        "contentType": "character-versus",
-        "animes": [
-          "naruto",
-          "fullmetalalchemist"
-        ],
-        "score": 92.44,
-        "reasons": [
-          "coldstart: novelty +24.5, jitter +5.9",
-          "+12 main character"
-        ]
-      },
-      {
-        "renderId": "character-versus:onepiece:monkey-d-luffy-vs-bleach-rukia-kuchiki@en",
-        "contentType": "character-versus",
-        "animes": [
-          "onepiece",
-          "bleach"
-        ],
-        "score": 92.37,
-        "reasons": [
-          "coldstart: novelty +24.5, jitter +5.9",
-          "+12 main character"
-        ]
-      },
       {
         "renderId": "character-versus:dragonball:piccolo-vs-fullmetalalchemist-scar@en",
         "contentType": "character-versus",
@@ -458,18 +419,57 @@
           "dragonball",
           "fullmetalalchemist"
         ],
-        "score": 92.35,
+        "score": 92.88,
         "reasons": [
-          "coldstart: novelty +25.0, jitter +5.4",
+          "coldstart: novelty +25.0, jitter +5.9",
           "+12 main character"
         ]
       },
       {
-        "renderId": "character-versus:onepiece:roronoa-zoro-vs-fullmetalalchemist-alphonse-elric@en",
+        "renderId": "character-versus:dragonball:vegeta-vs-sololeveling-sung-jinwoo@en",
+        "contentType": "character-versus",
+        "animes": [
+          "dragonball",
+          "sololeveling"
+        ],
+        "score": 92.81,
+        "reasons": [
+          "coldstart: novelty +25.0, jitter +5.8",
+          "+12 main character"
+        ]
+      },
+      {
+        "renderId": "character-versus:dragonball:vegeta-vs-fullmetalalchemist-scar@en",
+        "contentType": "character-versus",
+        "animes": [
+          "dragonball",
+          "fullmetalalchemist"
+        ],
+        "score": 92.78,
+        "reasons": [
+          "coldstart: novelty +25.0, jitter +5.8",
+          "+12 main character"
+        ]
+      },
+      {
+        "renderId": "character-versus:dragonball:vegeta-vs-fullmetalalchemist-alphonse-elric@en",
+        "contentType": "character-versus",
+        "animes": [
+          "dragonball",
+          "fullmetalalchemist"
+        ],
+        "score": 92.34,
+        "reasons": [
+          "coldstart: novelty +25.0, jitter +5.3",
+          "+12 main character"
+        ]
+      },
+      {
+        "renderId": "character-versus:onepiece:roronoa-zoro-vs-bleach-rukia-kuchiki@en",
         "contentType": "character-versus",
         "animes": [
           "onepiece",
-          "fullmetalalchemist"
+          "bleach"
         ],
         "score": 92.31,
         "reasons": [
@@ -478,15 +478,15 @@
         ]
       },
       {
-        "renderId": "character-versus:onepiece:monkey-d-luffy-vs-fullmetalalchemist-scar@en",
+        "renderId": "character-versus:attackontitan:reiner-braun-vs-fullmetalalchemist-alphonse-elric@en",
         "contentType": "character-versus",
         "animes": [
-          "onepiece",
+          "attackontitan",
           "fullmetalalchemist"
         ],
-        "score": 92.2,
+        "score": 92,
         "reasons": [
-          "coldstart: novelty +24.5, jitter +5.7",
+          "coldstart: novelty +24.0, jitter +6.0",
           "+12 main character"
         ]
       }
@@ -494,24 +494,24 @@
     "explanation": [
       "Cold start: 0 scored video(s) < minimumSamples 8 → editorial/variety selection (performance not used yet).",
       "jujutsukaisen:ryomen-sukuna excluded in every format (maxSameCharacterStreak 1).",
-      "Selected character-versus:dragonball:vegeta-vs-fullmetalalchemist-alphonse-elric@en (character-versus, dragonball + fullmetalalchemist) — coldstart, score 92.87 among 688 valid candidate(s)."
+      "Selected character-versus:dragonball:piccolo-vs-fullmetalalchemist-scar@en (character-versus, dragonball + fullmetalalchemist) — coldstart, score 92.88 among 719 valid candidate(s)."
     ]
   },
   "pick": {
-    "contentId": "character-versus:dragonball:vegeta-vs-fullmetalalchemist-alphonse-elric",
-    "renderId": "character-versus:dragonball:vegeta-vs-fullmetalalchemist-alphonse-elric@en",
+    "contentId": "character-versus:dragonball:piccolo-vs-fullmetalalchemist-scar",
+    "renderId": "character-versus:dragonball:piccolo-vs-fullmetalalchemist-scar@en",
     "contentType": "character-versus",
     "animes": [
       "dragonball",
       "fullmetalalchemist"
     ],
     "characters": [
-      "dragonball:vegeta",
-      "fullmetalalchemist:alphonse-elric"
+      "dragonball:piccolo",
+      "fullmetalalchemist:scar"
     ],
     "part": null,
     "partCount": null,
-    "score": 92.87,
+    "score": 92.88,
     "reasons": [
       "coldstart: novelty +25.0, jitter +5.9",
       "+12 main character"
@@ -520,50 +520,50 @@
   "request": {
     "template": "characterVersus",
     "anime": "dragonball",
-    "subject": "vegeta",
+    "subject": "piccolo",
     "opponent": {
       "anime": "fullmetalalchemist",
-      "subject": "alphonse-elric"
+      "subject": "scar"
     },
     "locale": "en",
-    "hook": "Vegeta vs Alphonse Elric: whose journey is bigger?",
+    "hook": "Piccolo vs Scar: whose journey is bigger?",
     "hookType": "versus",
     "hookId": "cv-versus-2",
-    "cta": "Vegeta or Alphonse Elric? Tell us.",
+    "cta": "Piccolo or Scar? Tell us.",
     "ctaType": "comment-pick-side",
     "selection": {
       "mode": "coldstart",
-      "score": 92.87,
+      "score": 92.88,
       "seed": "feed65:character-journey:jujutsukaisen:ryomen-sukuna@en:samples0"
     },
     "notes": "growth selector (coldstart): coldstart: novelty +25.0, jitter +5.9; +12 main character"
   },
   "alternatives": [
     {
-      "renderId": "character-versus:naruto:naruto-uzumaki-vs-fullmetalalchemist-alphonse-elric@en",
+      "renderId": "character-versus:dragonball:vegeta-vs-sololeveling-sung-jinwoo@en",
       "contentType": "character-versus",
-      "score": 92.44
+      "score": 92.81
     },
     {
-      "renderId": "character-versus:onepiece:monkey-d-luffy-vs-bleach-rukia-kuchiki@en",
+      "renderId": "character-versus:dragonball:vegeta-vs-fullmetalalchemist-scar@en",
       "contentType": "character-versus",
-      "score": 92.37
+      "score": 92.78
     },
     {
-      "renderId": "character-versus:dragonball:piccolo-vs-fullmetalalchemist-scar@en",
+      "renderId": "character-versus:dragonball:vegeta-vs-fullmetalalchemist-alphonse-elric@en",
       "contentType": "character-versus",
-      "score": 92.35
+      "score": 92.34
     },
     {
-      "renderId": "character-versus:onepiece:roronoa-zoro-vs-fullmetalalchemist-alphonse-elric@en",
+      "renderId": "character-versus:onepiece:roronoa-zoro-vs-bleach-rukia-kuchiki@en",
       "contentType": "character-versus",
       "score": 92.31
     },
     {
-      "renderId": "character-versus:onepiece:monkey-d-luffy-vs-fullmetalalchemist-scar@en",
+      "renderId": "character-versus:attackontitan:reiner-braun-vs-fullmetalalchemist-alphonse-elric@en",
       "contentType": "character-versus",
-      "score": 92.2
+      "score": 92
     }
   ],
-  "eligible": 688
+  "eligible": 719
 }

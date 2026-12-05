@@ -3,7 +3,7 @@
 Produced by `configuration-manager` (optimize mode). The skill changes (`enrich-anime-world`, `seo-opportunities`,
 `optimize-performance`) are applied in this PR. Everything below is owner-level (CLAUDE.md, rules) or depends on the
 unmerged performance PR (`perf2-map`): none of it is applied. Each item was checked against the base rules and is
-not already present. Source of the facts: Performance Recovery Phase 2 and SEO content batch 1 reviews.
+not already present (superseded: see "Status" below, all applied in PR #391). Source of the facts: Performance Recovery Phase 2 and SEO content batch 1 reviews.
 
 ## a) `CLAUDE.md`
 
@@ -71,6 +71,20 @@ once those paths exist, so no instruction cites a missing file. (b) `maps.md` ne
 +
  5. **Report**
 ```
+
+## Status (2026-12-05)
+
+The performance PR (#392) is merged and every identifier cited above resolves on `main`. The owner approved (a)-(d)
+explicitly in the session of PR #391 (ask prompt, 2026-12-05); they were applied there from the main session, since
+`config-path-guard.mjs` keeps `CLAUDE.md` and `.claude/rules/` out of the manager's reach.
+
+| Item | Status |
+| --- | --- |
+| a) `CLAUDE.md` | applied (owner approval 2026-12-05, PR #391), optional `perf:interactions` line included |
+| b) `.claude/rules/maps.md` | applied (owner approval 2026-12-05, PR #391) |
+| c) `.claude/rules/data-integrity.md` (+ `enrich-anime-world` pointer) | applied (owner approval 2026-12-05, PR #391); the skill keeps the example cases and the pronoun check, which the rule does not carry |
+| d) `.claude/rules/frontend.md` | applied (owner approval 2026-12-05, PR #391) |
+| `optimize-map` "Verified patterns" paragraph | applied (drafted by `configuration-manager`, committed with the items above in PR #391) |
 
 ## Notes
 

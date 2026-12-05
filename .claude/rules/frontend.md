@@ -23,6 +23,8 @@ How it works (decisions, measurements): `docs/ARCHITECTURE.md` › Frontend. Vis
   `entityExists` + `openModal`, or it silently closes. Filters (`FiltersDrawer`, which data) and layers
   (`LayersDrawer`, what is visible) stay separate and mutually exclusive in `useUiStore`. Result counts only through
   `selectVisibleLocations` / `useFilteredLocations`. The map mode is derived (`useMapMode`), never new state.
+- **Navigation** runs in React Router `future.v7_startTransition` (`AppRouter.tsx`) with `NavigationProgress` for
+  immediate feedback; shared UI must not reintroduce synchronous route swaps.
 - **SSR/hydration**: zustand renders SSR *and* hydration from the store's INITIAL state. Stores set before the first
   render use `createSnapshotStore`; any other store read during the first render keeps an identical initial value
   on server and client or is gated by `useHydrated`. No `window`/`localStorage` during render.

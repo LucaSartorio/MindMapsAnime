@@ -134,8 +134,8 @@ Everything that varies per work is centralized in `AnimeWorld.config` (`WorldCon
   The floating legend shows the same per-type colour swatches.
   **Constant screen size**: React Flow scales nodes with the zoom, so pin labels grew with the
   zoom and always overlapped (zooming never separated close pins). `MapNode`/`MapClusterNode`
-  **counter-scale by `1/zoom`** (`useStore` reading the viewport zoom, quantized to limit
-  re-renders) so pins+labels stay a fixed screen size — zooming genuinely spreads the pins and
+  **counter-scale by `1/zoom`** (written by the ref-callback registry of `mapZoomScale.ts` on
+  each quantized zoom step, without re-rendering the pins) so pins+labels stay a fixed screen size — zooming genuinely spreads the pins and
   labels stop piling up. A CSS counter-scale doesn't shrink the *layout* box, so the RF node
   wrapper stays huge and would block clicks over a big transparent area; the wrappers are
   `pointer-events:none !important` (globals.css) with only the visible content `pointer-events:auto`

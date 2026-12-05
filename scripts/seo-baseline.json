@@ -1,9 +1,9 @@
 {
   "version": 1,
   "totals": {
-    "pages": 16701,
-    "indexable": 14348,
-    "sitemap": 14348
+    "pages": 17217,
+    "indexable": 14856,
+    "sitemap": 14856
   },
   "groups": {
     "-|-|static": {
@@ -19,7 +19,7 @@
       "indexable": 3,
       "noindex": 2,
       "canonicalized": 0,
-      "medianText": 1036,
+      "medianText": 2175,
       "medianLinks": 1
     },
     "en|attack-on-titan|abilities": {
@@ -27,15 +27,15 @@
       "indexable": 40,
       "noindex": 0,
       "canonicalized": 0,
-      "medianText": 695,
-      "medianLinks": 6
+      "medianText": 898,
+      "medianLinks": 14
     },
     "en|attack-on-titan|abilities:index": {
       "pages": 1,
       "indexable": 1,
       "noindex": 0,
       "canonicalized": 0,
-      "medianText": 10220,
+      "medianText": 10210,
       "medianLinks": 40
     },
     "en|attack-on-titan|arcs": {
@@ -43,15 +43,15 @@
       "indexable": 14,
       "noindex": 0,
       "canonicalized": 0,
-      "medianText": 3125,
-      "medianLinks": 39
+      "medianText": 3158,
+      "medianLinks": 40
     },
     "en|attack-on-titan|arcs:index": {
       "pages": 1,
       "indexable": 1,
       "noindex": 0,
       "canonicalized": 0,
-      "medianText": 5539,
+      "medianText": 5529,
       "medianLinks": 14
     },
     "en|attack-on-titan|characters": {
@@ -59,15 +59,15 @@
       "indexable": 82,
       "noindex": 0,
       "canonicalized": 0,
-      "medianText": 1780,
-      "medianLinks": 19
+      "medianText": 1813,
+      "medianLinks": 20
     },
     "en|attack-on-titan|characters:index": {
       "pages": 1,
       "indexable": 1,
       "noindex": 0,
       "canonicalized": 0,
-      "medianText": 22589,
+      "medianText": 22579,
       "medianLinks": 82
     },
     "en|attack-on-titan|factions": {
@@ -75,15 +75,15 @@
       "indexable": 24,
       "noindex": 0,
       "canonicalized": 0,
-      "medianText": 2178,
-      "medianLinks": 22
+      "medianText": 2211,
+      "medianLinks": 23
     },
     "en|attack-on-titan|factions:index": {
       "pages": 1,
       "indexable": 1,
       "noindex": 0,
       "canonicalized": 0,
-      "medianText": 6559,
+      "medianText": 6549,
       "medianLinks": 24
     },
     "en|attack-on-titan|journeys": {
@@ -91,87 +91,87 @@
       "indexable": 14,
       "noindex": 0,
       "canonicalized": 19,
-      "medianText": 1061,
-      "medianLinks": 20
+      "medianText": 1094,
+      "medianLinks": 21
     },
     "en|attack-on-titan|journeys:index": {
       "pages": 1,
       "indexable": 1,
       "noindex": 0,
       "canonicalized": 0,
-      "medianText": 5776,
-      "medianLinks": 34
+      "medianText": 5809,
+      "medianLinks": 35
     },
     "en|attack-on-titan|landing": {
       "pages": 1,
       "indexable": 1,
       "noindex": 0,
       "canonicalized": 0,
-      "medianText": 14321,
-      "medianLinks": 107
+      "medianText": 14397,
+      "medianLinks": 109
     },
     "en|attack-on-titan|locations": {
       "pages": 70,
       "indexable": 70,
       "noindex": 0,
       "canonicalized": 0,
-      "medianText": 2041,
-      "medianLinks": 54
+      "medianText": 2074,
+      "medianLinks": 55
     },
     "en|attack-on-titan|locations:index": {
       "pages": 1,
       "indexable": 1,
       "noindex": 0,
       "canonicalized": 0,
-      "medianText": 14041,
-      "medianLinks": 71
+      "medianText": 14074,
+      "medianLinks": 72
     },
     "en|attack-on-titan|map": {
       "pages": 1,
       "indexable": 1,
       "noindex": 0,
       "canonicalized": 0,
-      "medianText": 4568,
-      "medianLinks": 101
+      "medianText": 4598,
+      "medianLinks": 102
     },
     "en|attack-on-titan|regions": {
       "pages": 8,
       "indexable": 8,
       "noindex": 0,
       "canonicalized": 0,
-      "medianText": 863,
-      "medianLinks": 15
+      "medianText": 896,
+      "medianLinks": 16
     },
     "en|attack-on-titan|regions:index": {
       "pages": 1,
       "indexable": 1,
       "noindex": 0,
       "canonicalized": 0,
-      "medianText": 2324,
-      "medianLinks": 9
+      "medianText": 2357,
+      "medianLinks": 10
     },
     "en|attack-on-titan|timeline": {
       "pages": 1,
       "indexable": 1,
       "noindex": 0,
       "canonicalized": 0,
-      "medianText": 33683,
-      "medianLinks": 372
+      "medianText": 33716,
+      "medianLinks": 373
     },
     "en|black-clover|abilities": {
       "pages": 91,
       "indexable": 89,
       "noindex": 2,
       "canonicalized": 0,
-      "medianText": 576,
-      "medianLinks": 6
+      "medianText": 651,
+      "medianLinks": 8
     },
     "en|black-clover|abilities:index": {
       "pages": 1,
       "indexable": 1,
       "noindex": 0,
       "canonicalized": 0,
-      "medianText": 16527,
+      "medianText": 16517,
       "medianLinks": 91
     },
     "en|black-clover|arcs": {
@@ -179,15 +179,15 @@
       "indexable": 19,
       "noindex": 0,
       "canonicalized": 0,
-      "medianText": 2411,
-      "medianLinks": 32
+      "medianText": 2444,
+      "medianLinks": 33
     },
     "en|black-clover|arcs:index": {
       "pages": 1,
       "indexable": 1,
       "noindex": 0,
       "canonicalized": 0,
-      "medianText": 6445,
+      "medianText": 6435,
       "medianLinks": 19
     },
     "en|black-clover|characters": {
@@ -195,15 +195,15 @@
       "indexable": 131,
       "noindex": 6,
       "canonicalized": 0,
-      "medianText": 1286,
-      "medianLinks": 17
+      "medianText": 1319,
+      "medianLinks": 18
     },
     "en|black-clover|characters:index": {
       "pages": 1,
       "indexable": 1,
       "noindex": 0,
       "canonicalized": 0,
-      "medianText": 29104,
+      "medianText": 29094,
       "medianLinks": 137
     },
     "en|black-clover|factions": {
@@ -211,15 +211,15 @@
       "indexable": 43,
       "noindex": 0,
       "canonicalized": 0,
-      "medianText": 1094,
-      "medianLinks": 19
+      "medianText": 1127,
+      "medianLinks": 20
     },
     "en|black-clover|factions:index": {
       "pages": 1,
       "indexable": 1,
       "noindex": 0,
       "canonicalized": 0,
-      "medianText": 7418,
+      "medianText": 7408,
       "medianLinks": 43
     },
     "en|black-clover|journeys": {
@@ -227,80 +227,80 @@
       "indexable": 11,
       "noindex": 0,
       "canonicalized": 12,
-      "medianText": 1165,
-      "medianLinks": 16
+      "medianText": 1198,
+      "medianLinks": 17
     },
     "en|black-clover|journeys:index": {
       "pages": 1,
       "indexable": 1,
       "noindex": 0,
       "canonicalized": 0,
-      "medianText": 4373,
-      "medianLinks": 24
+      "medianText": 4406,
+      "medianLinks": 25
     },
     "en|black-clover|landing": {
       "pages": 1,
       "indexable": 1,
       "noindex": 0,
       "canonicalized": 0,
-      "medianText": 11842,
-      "medianLinks": 111
+      "medianText": 11918,
+      "medianLinks": 113
     },
     "en|black-clover|locations": {
       "pages": 85,
       "indexable": 82,
       "noindex": 3,
       "canonicalized": 0,
-      "medianText": 1596,
-      "medianLinks": 42
+      "medianText": 1629,
+      "medianLinks": 43
     },
     "en|black-clover|locations:index": {
       "pages": 1,
       "indexable": 1,
       "noindex": 0,
       "canonicalized": 0,
-      "medianText": 14332,
-      "medianLinks": 86
+      "medianText": 14365,
+      "medianLinks": 87
     },
     "en|black-clover|map": {
       "pages": 1,
       "indexable": 1,
       "noindex": 0,
       "canonicalized": 0,
-      "medianText": 5092,
-      "medianLinks": 111
+      "medianText": 5122,
+      "medianLinks": 112
     },
     "en|black-clover|regions": {
       "pages": 8,
       "indexable": 8,
       "noindex": 0,
       "canonicalized": 0,
-      "medianText": 702,
-      "medianLinks": 11
+      "medianText": 735,
+      "medianLinks": 12
     },
     "en|black-clover|regions:index": {
       "pages": 1,
       "indexable": 1,
       "noindex": 0,
       "canonicalized": 0,
-      "medianText": 1895,
-      "medianLinks": 9
+      "medianText": 1928,
+      "medianLinks": 10
     },
     "en|black-clover|timeline": {
       "pages": 1,
       "indexable": 1,
       "noindex": 0,
       "canonicalized": 0,
-      "medianText": 23638,
-      "medianLinks": 247
+      "medianText": 23671,
+      "medianLinks": 248
     },
     "en|bleach|abilities": {
       "pages": 102,
       "indexable": 102,
       "noindex": 0,
       "canonicalized": 0,
-      "medianText": 645,
-      "medianLinks": 4
+      "medianText": 746,
+      "medianLinks": 7
     },
     "en|bleach|abilities:index": {
       "pages": 1,
@@ -315,15 +315,15 @@
       "indexable": 17,
       "noindex": 0,
       "canonicalized": 0,
-      "medianText": 3604,
-      "medianLinks": 54
+      "medianText": 3637,
+      "medianLinks": 55
     },
     "en|bleach|arcs:index": {
       "pages": 1,
       "indexable": 1,
       "noindex": 0,
       "canonicalized": 0,
-      "medianText": 6500,
+      "medianText": 6490,
       "medianLinks": 17
     },
     "en|bleach|characters": {
@@ -331,15 +331,15 @@
       "indexable": 147,
       "noindex": 0,
       "canonicalized": 0,
-      "medianText": 1762,
-      "medianLinks": 20
+      "medianText": 1795,
+      "medianLinks": 21
     },
     "en|bleach|characters:index": {
       "pages": 1,
       "indexable": 1,
       "noindex": 0,
       "canonicalized": 0,
-      "medianText": 41482,
+      "medianText": 41472,
       "medianLinks": 147
     },
     "en|bleach|factions": {
@@ -347,15 +347,15 @@
       "indexable": 34,
       "noindex": 0,
       "canonicalized": 0,
-      "medianText": 1371,
-      "medianLinks": 18
+      "medianText": 1404,
+      "medianLinks": 19
     },
     "en|bleach|factions:index": {
       "pages": 1,
       "indexable": 1,
       "noindex": 0,
       "canonicalized": 0,
-      "medianText": 7373,
+      "medianText": 7363,
       "medianLinks": 34
     },
     "en|bleach|journeys": {
@@ -363,72 +363,72 @@
       "indexable": 13,
       "noindex": 0,
       "canonicalized": 18,
-      "medianText": 1150,
-      "medianLinks": 16
+      "medianText": 1183,
+      "medianLinks": 17
     },
     "en|bleach|journeys:index": {
       "pages": 1,
       "indexable": 1,
       "noindex": 0,
       "canonicalized": 0,
-      "medianText": 5667,
-      "medianLinks": 32
+      "medianText": 5700,
+      "medianLinks": 33
     },
     "en|bleach|landing": {
       "pages": 1,
       "indexable": 1,
       "noindex": 0,
       "canonicalized": 0,
-      "medianText": 14806,
-      "medianLinks": 107
+      "medianText": 14882,
+      "medianLinks": 109
     },
     "en|bleach|locations": {
       "pages": 73,
       "indexable": 73,
       "noindex": 0,
       "canonicalized": 0,
-      "medianText": 2434,
-      "medianLinks": 58
+      "medianText": 2467,
+      "medianLinks": 59
     },
     "en|bleach|locations:index": {
       "pages": 1,
       "indexable": 1,
       "noindex": 0,
       "canonicalized": 0,
-      "medianText": 16431,
-      "medianLinks": 74
+      "medianText": 16464,
+      "medianLinks": 75
     },
     "en|bleach|map": {
       "pages": 1,
       "indexable": 1,
       "noindex": 0,
       "canonicalized": 0,
-      "medianText": 4861,
-      "medianLinks": 103
+      "medianText": 4891,
+      "medianLinks": 104
     },
     "en|bleach|regions": {
       "pages": 7,
       "indexable": 7,
       "noindex": 0,
       "canonicalized": 0,
-      "medianText": 712,
-      "medianLinks": 11
+      "medianText": 745,
+      "medianLinks": 12
     },
     "en|bleach|regions:index": {
       "pages": 1,
       "indexable": 1,
       "noindex": 0,
       "canonicalized": 0,
-      "medianText": 1865,
-      "medianLinks": 8
+      "medianText": 1898,
+      "medianLinks": 9
     },
     "en|bleach|timeline": {
       "pages": 1,
       "indexable": 1,
       "noindex": 0,
       "canonicalized": 0,
-      "medianText": 41899,
-      "medianLinks": 414
+      "medianText": 41932,
+      "medianLinks": 415
     },
     "en|demon-slayer|landing": {
       "pages": 1,
@@ -443,15 +443,15 @@
       "indexable": 107,
       "noindex": 3,
       "canonicalized": 0,
-      "medianText": 605,
-      "medianLinks": 4
+      "medianText": 780,
+      "medianLinks": 12
     },
     "en|dragon-ball|abilities:index": {
       "pages": 1,
       "indexable": 1,
       "noindex": 0,
       "canonicalized": 0,
-      "medianText": 27062,
+      "medianText": 27058,
       "medianLinks": 110
     },
     "en|dragon-ball|arcs": {
@@ -459,15 +459,15 @@
       "indexable": 37,
       "noindex": 0,
       "canonicalized": 0,
-      "medianText": 1732,
-      "medianLinks": 19
+      "medianText": 1765,
+      "medianLinks": 20
     },
     "en|dragon-ball|arcs:index": {
       "pages": 1,
       "indexable": 1,
       "noindex": 0,
       "canonicalized": 0,
-      "medianText": 10274,
+      "medianText": 10264,
       "medianLinks": 37
     },
     "en|dragon-ball|characters": {
@@ -475,15 +475,15 @@
       "indexable": 165,
       "noindex": 19,
       "canonicalized": 0,
-      "medianText": 1153,
-      "medianLinks": 13
+      "medianText": 1186,
+      "medianLinks": 14
     },
     "en|dragon-ball|characters:index": {
       "pages": 1,
       "indexable": 1,
       "noindex": 0,
       "canonicalized": 0,
-      "medianText": 40885,
+      "medianText": 40875,
       "medianLinks": 184
     },
     "en|dragon-ball|factions": {
@@ -491,15 +491,15 @@
       "indexable": 21,
       "noindex": 0,
       "canonicalized": 0,
-      "medianText": 691,
-      "medianLinks": 13
+      "medianText": 724,
+      "medianLinks": 14
     },
     "en|dragon-ball|factions:index": {
       "pages": 1,
       "indexable": 1,
       "noindex": 0,
       "canonicalized": 0,
-      "medianText": 4159,
+      "medianText": 4149,
       "medianLinks": 21
     },
     "en|dragon-ball|journeys": {
@@ -507,72 +507,72 @@
       "indexable": 21,
       "noindex": 0,
       "canonicalized": 6,
-      "medianText": 1005,
-      "medianLinks": 17
+      "medianText": 1038,
+      "medianLinks": 18
     },
     "en|dragon-ball|journeys:index": {
       "pages": 1,
       "indexable": 1,
       "noindex": 0,
       "canonicalized": 0,
-      "medianText": 6436,
-      "medianLinks": 28
+      "medianText": 6469,
+      "medianLinks": 29
     },
     "en|dragon-ball|landing": {
       "pages": 1,
       "indexable": 1,
       "noindex": 0,
       "canonicalized": 0,
-      "medianText": 13958,
-      "medianLinks": 129
+      "medianText": 14040,
+      "medianLinks": 131
     },
     "en|dragon-ball|locations": {
       "pages": 106,
       "indexable": 95,
       "noindex": 11,
       "canonicalized": 0,
-      "medianText": 1948,
-      "medianLinks": 55
+      "medianText": 1981,
+      "medianLinks": 56
     },
     "en|dragon-ball|locations:index": {
       "pages": 1,
       "indexable": 1,
       "noindex": 0,
       "canonicalized": 0,
-      "medianText": 19989,
-      "medianLinks": 107
+      "medianText": 20022,
+      "medianLinks": 108
     },
     "en|dragon-ball|map": {
       "pages": 1,
       "indexable": 1,
       "noindex": 0,
       "canonicalized": 0,
-      "medianText": 5764,
-      "medianLinks": 117
+      "medianText": 5794,
+      "medianLinks": 118
     },
     "en|dragon-ball|regions": {
       "pages": 6,
       "indexable": 6,
       "noindex": 0,
       "canonicalized": 0,
-      "medianText": 595,
-      "medianLinks": 3
+      "medianText": 628,
+      "medianLinks": 4
     },
     "en|dragon-ball|regions:index": {
       "pages": 1,
       "indexable": 1,
       "noindex": 0,
       "canonicalized": 0,
-      "medianText": 1555,
-      "medianLinks": 7
+      "medianText": 1588,
+      "medianLinks": 8
     },
     "en|dragon-ball|timeline": {
       "pages": 2,
       "indexable": 2,
       "noindex": 0,
       "canonicalized": 0,
-      "medianText": 2983,
-      "medianLinks": 24
+      "medianText": 3016,
+      "medianLinks": 25
     },
     "en|fairy-tail|landing": {
       "pages": 1,
@@ -595,15 +595,15 @@
       "indexable": 29,
       "noindex": 1,
       "canonicalized": 0,
-      "medianText": 654,
-      "medianLinks": 3
+      "medianText": 804,
+      "medianLinks": 7
     },
     "en|fullmetal-alchemist|abilities:index": {
       "pages": 1,
       "indexable": 1,
       "noindex": 0,
       "canonicalized": 0,
-      "medianText": 8269,
+      "medianText": 8259,
       "medianLinks": 30
     },
     "en|fullmetal-alchemist|arcs": {
@@ -611,15 +611,15 @@
       "indexable": 18,
       "noindex": 0,
       "canonicalized": 0,
-      "medianText": 1349,
-      "medianLinks": 11
+      "medianText": 1382,
+      "medianLinks": 12
     },
     "en|fullmetal-alchemist|arcs:index": {
       "pages": 1,
       "indexable": 1,
       "noindex": 0,
       "canonicalized": 0,
-      "medianText": 6302,
+      "medianText": 6292,
       "medianLinks": 18
     },
     "en|fullmetal-alchemist|characters": {
@@ -627,15 +627,15 @@
       "indexable": 52,
       "noindex": 0,
       "canonicalized": 0,
-      "medianText": 1667,
-      "medianLinks": 12
+      "medianText": 1700,
+      "medianLinks": 13
     },
     "en|fullmetal-alchemist|characters:index": {
       "pages": 1,
       "indexable": 1,
       "noindex": 0,
       "canonicalized": 0,
-      "medianText": 8672,
+      "medianText": 8662,
       "medianLinks": 52
     },
     "en|fullmetal-alchemist|factions": {
@@ -643,15 +643,15 @@
       "indexable": 11,
       "noindex": 0,
       "canonicalized": 0,
-      "medianText": 1265,
-      "medianLinks": 14
+      "medianText": 1298,
+      "medianLinks": 15
     },
     "en|fullmetal-alchemist|factions:index": {
       "pages": 1,
       "indexable": 1,
       "noindex": 0,
       "canonicalized": 0,
-      "medianText": 2272,
+      "medianText": 2262,
       "medianLinks": 11
     },
     "en|fullmetal-alchemist|journeys": {
@@ -667,79 +667,79 @@
       "indexable": 1,
       "noindex": 0,
       "canonicalized": 0,
-      "medianText": 1282,
-      "medianLinks": 7
+      "medianText": 1315,
+      "medianLinks": 8
     },
     "en|fullmetal-alchemist|landing": {
       "pages": 1,
       "indexable": 1,
       "noindex": 0,
       "canonicalized": 0,
-      "medianText": 10391,
-      "medianLinks": 94
+      "medianText": 10467,
+      "medianLinks": 96
     },
     "en|fullmetal-alchemist|locations": {
       "pages": 18,
       "indexable": 10,
       "noindex": 8,
       "canonicalized": 0,
-      "medianText": 1476,
-      "medianLinks": 17
+      "medianText": 1509,
+      "medianLinks": 18
     },
     "en|fullmetal-alchemist|locations:index": {
       "pages": 1,
       "indexable": 1,
       "noindex": 0,
       "canonicalized": 0,
-      "medianText": 2540,
-      "medianLinks": 19
+      "medianText": 2573,
+      "medianLinks": 20
     },
     "en|fullmetal-alchemist|map": {
       "pages": 1,
       "indexable": 1,
       "noindex": 0,
       "canonicalized": 0,
-      "medianText": 1630,
-      "medianLinks": 40
+      "medianText": 1660,
+      "medianLinks": 41
     },
     "en|fullmetal-alchemist|regions": {
       "pages": 5,
       "indexable": 1,
       "noindex": 4,
       "canonicalized": 0,
-      "medianText": 813,
-      "medianLinks": 27
+      "medianText": 846,
+      "medianLinks": 28
     },
     "en|fullmetal-alchemist|regions:index": {
       "pages": 1,
       "indexable": 1,
       "noindex": 0,
       "canonicalized": 0,
-      "medianText": 892,
-      "medianLinks": 6
+      "medianText": 925,
+      "medianLinks": 7
     },
     "en|fullmetal-alchemist|timeline": {
       "pages": 1,
       "indexable": 1,
       "noindex": 0,
       "canonicalized": 0,
-      "medianText": 17134,
-      "medianLinks": 135
+      "medianText": 17167,
+      "medianLinks": 136
     },
     "en|hunter-x-hunter|abilities": {
       "pages": 73,
       "indexable": 59,
       "noindex": 14,
       "canonicalized": 0,
-      "medianText": 697,
-      "medianLinks": 3
+      "medianText": 766,
+      "medianLinks": 7
     },
     "en|hunter-x-hunter|abilities:index": {
       "pages": 1,
       "indexable": 1,
       "noindex": 0,
       "canonicalized": 0,
-      "medianText": 11358,
+      "medianText": 11348,
       "medianLinks": 73
     },
     "en|hunter-x-hunter|arcs": {
@@ -747,15 +747,15 @@
       "indexable": 8,
       "noindex": 0,
       "canonicalized": 0,
-      "medianText": 2784,
-      "medianLinks": 54
+      "medianText": 2817,
+      "medianLinks": 55
     },
     "en|hunter-x-hunter|arcs:index": {
       "pages": 1,
       "indexable": 1,
       "noindex": 0,
       "canonicalized": 0,
-      "medianText": 2444,
+      "medianText": 2434,
       "medianLinks": 8
     },
     "en|hunter-x-hunter|characters": {
@@ -763,15 +763,15 @@
       "indexable": 133,
       "noindex": 32,
       "canonicalized": 0,
-      "medianText": 1097,
-      "medianLinks": 13
+      "medianText": 1130,
+      "medianLinks": 14
     },
     "en|hunter-x-hunter|characters:index": {
       "pages": 1,
       "indexable": 1,
       "noindex": 0,
       "canonicalized": 0,
-      "medianText": 24896,
+      "medianText": 24886,
       "medianLinks": 165
     },
     "en|hunter-x-hunter|factions": {
@@ -779,15 +779,15 @@
       "indexable": 23,
       "noindex": 1,
       "canonicalized": 0,
-      "medianText": 942,
-      "medianLinks": 11
+      "medianText": 975,
+      "medianLinks": 12
     },
     "en|hunter-x-hunter|factions:index": {
       "pages": 1,
       "indexable": 1,
       "noindex": 0,
       "canonicalized": 0,
-      "medianText": 4438,
+      "medianText": 4428,
       "medianLinks": 24
     },
     "en|hunter-x-hunter|journeys": {
@@ -795,87 +795,87 @@
       "indexable": 16,
       "noindex": 0,
       "canonicalized": 4,
-      "medianText": 859,
-      "medianLinks": 14
+      "medianText": 892,
+      "medianLinks": 15
     },
     "en|hunter-x-hunter|journeys:index": {
       "pages": 1,
       "indexable": 1,
       "noindex": 0,
       "canonicalized": 0,
-      "medianText": 3619,
-      "medianLinks": 21
+      "medianText": 3652,
+      "medianLinks": 22
     },
     "en|hunter-x-hunter|landing": {
       "pages": 1,
       "indexable": 1,
       "noindex": 0,
       "canonicalized": 0,
-      "medianText": 10697,
-      "medianLinks": 112
+      "medianText": 10773,
+      "medianLinks": 114
     },
     "en|hunter-x-hunter|locations": {
       "pages": 77,
       "indexable": 48,
       "noindex": 29,
       "canonicalized": 0,
-      "medianText": 1223,
-      "medianLinks": 18
+      "medianText": 1256,
+      "medianLinks": 19
     },
     "en|hunter-x-hunter|locations:index": {
       "pages": 1,
       "indexable": 1,
       "noindex": 0,
       "canonicalized": 0,
-      "medianText": 11262,
-      "medianLinks": 78
+      "medianText": 11295,
+      "medianLinks": 79
     },
     "en|hunter-x-hunter|map": {
       "pages": 1,
       "indexable": 1,
       "noindex": 0,
       "canonicalized": 0,
-      "medianText": 4254,
-      "medianLinks": 117
+      "medianText": 4284,
+      "medianLinks": 118
     },
     "en|hunter-x-hunter|regions": {
       "pages": 17,
       "indexable": 5,
       "noindex": 12,
       "canonicalized": 0,
-      "medianText": 669,
-      "medianLinks": 8
+      "medianText": 702,
+      "medianLinks": 9
     },
     "en|hunter-x-hunter|regions:index": {
       "pages": 1,
       "indexable": 1,
       "noindex": 0,
       "canonicalized": 0,
-      "medianText": 2598,
-      "medianLinks": 18
+      "medianText": 2631,
+      "medianLinks": 19
     },
     "en|hunter-x-hunter|timeline": {
       "pages": 1,
       "indexable": 1,
       "noindex": 0,
       "canonicalized": 0,
-      "medianText": 26484,
-      "medianLinks": 352
+      "medianText": 26517,
+      "medianLinks": 353
     },
     "en|jujutsu-kaisen|abilities": {
       "pages": 68,
       "indexable": 68,
       "noindex": 0,
       "canonicalized": 0,
-      "medianText": 661,
-      "medianLinks": 4
+      "medianText": 791,
+      "medianLinks": 11
     },
     "en|jujutsu-kaisen|abilities:index": {
       "pages": 1,
       "indexable": 1,
       "noindex": 0,
       "canonicalized": 0,
-      "medianText": 16145,
+      "medianText": 16135,
       "medianLinks": 68
     },
     "en|jujutsu-kaisen|arcs": {
@@ -883,15 +883,15 @@
       "indexable": 13,
       "noindex": 0,
       "canonicalized": 0,
-      "medianText": 2128,
-      "medianLinks": 26
+      "medianText": 2161,
+      "medianLinks": 27
     },
     "en|jujutsu-kaisen|arcs:index": {
       "pages": 1,
       "indexable": 1,
       "noindex": 0,
       "canonicalized": 0,
-      "medianText": 5166,
+      "medianText": 5156,
       "medianLinks": 13
     },
     "en|jujutsu-kaisen|characters": {
@@ -899,15 +899,15 @@
       "indexable": 71,
       "noindex": 1,
       "canonicalized": 0,
-      "medianText": 1484,
-      "medianLinks": 17
+      "medianText": 1517,
+      "medianLinks": 18
     },
     "en|jujutsu-kaisen|characters:index": {
       "pages": 1,
       "indexable": 1,
       "noindex": 0,
       "canonicalized": 0,
-      "medianText": 20120,
+      "medianText": 20110,
       "medianLinks": 72
     },
     "en|jujutsu-kaisen|factions": {
@@ -915,15 +915,15 @@
       "indexable": 15,
       "noindex": 0,
       "canonicalized": 0,
-      "medianText": 1960,
-      "medianLinks": 20
+      "medianText": 1993,
+      "medianLinks": 21
     },
     "en|jujutsu-kaisen|factions:index": {
       "pages": 1,
       "indexable": 1,
       "noindex": 0,
       "canonicalized": 0,
-      "medianText": 4216,
+      "medianText": 4206,
       "medianLinks": 15
     },
     "en|jujutsu-kaisen|journeys": {
@@ -931,87 +931,87 @@
       "indexable": 12,
       "noindex": 0,
       "canonicalized": 12,
-      "medianText": 1102,
-      "medianLinks": 20
+      "medianText": 1135,
+      "medianLinks": 21
     },
     "en|jujutsu-kaisen|journeys:index": {
       "pages": 1,
       "indexable": 1,
       "noindex": 0,
       "canonicalized": 0,
-      "medianText": 4623,
-      "medianLinks": 25
+      "medianText": 4656,
+      "medianLinks": 26
     },
     "en|jujutsu-kaisen|landing": {
       "pages": 1,
       "indexable": 1,
       "noindex": 0,
       "canonicalized": 0,
-      "medianText": 14986,
-      "medianLinks": 109
+      "medianText": 15062,
+      "medianLinks": 111
     },
     "en|jujutsu-kaisen|locations": {
       "pages": 44,
       "indexable": 44,
       "noindex": 0,
       "canonicalized": 0,
-      "medianText": 1536,
-      "medianLinks": 35
+      "medianText": 1569,
+      "medianLinks": 36
     },
     "en|jujutsu-kaisen|locations:index": {
       "pages": 1,
       "indexable": 1,
       "noindex": 0,
       "canonicalized": 0,
-      "medianText": 10039,
-      "medianLinks": 45
+      "medianText": 10072,
+      "medianLinks": 46
     },
     "en|jujutsu-kaisen|map": {
       "pages": 1,
       "indexable": 1,
       "noindex": 0,
       "canonicalized": 0,
-      "medianText": 3618,
-      "medianLinks": 79
+      "medianText": 3648,
+      "medianLinks": 80
     },
     "en|jujutsu-kaisen|regions": {
       "pages": 12,
       "indexable": 7,
       "noindex": 5,
       "canonicalized": 0,
-      "medianText": 587,
-      "medianLinks": 4
+      "medianText": 620,
+      "medianLinks": 5
     },
     "en|jujutsu-kaisen|regions:index": {
       "pages": 1,
       "indexable": 1,
       "noindex": 0,
       "canonicalized": 0,
-      "medianText": 2404,
-      "medianLinks": 13
+      "medianText": 2437,
+      "medianLinks": 14
     },
     "en|jujutsu-kaisen|timeline": {
       "pages": 1,
       "indexable": 1,
       "noindex": 0,
       "canonicalized": 0,
-      "medianText": 25570,
-      "medianLinks": 260
+      "medianText": 25603,
+      "medianLinks": 261
     },
     "en|naruto|abilities": {
       "pages": 153,
       "indexable": 144,
       "noindex": 9,
       "canonicalized": 0,
-      "medianText": 631,
-      "medianLinks": 4
+      "medianText": 828,
+      "medianLinks": 12
     },
     "en|naruto|abilities:index": {
       "pages": 1,
       "indexable": 1,
       "noindex": 0,
       "canonicalized": 0,
-      "medianText": 30144,
+      "medianText": 30134,
       "medianLinks": 153
     },
     "en|naruto|arcs": {
@@ -1019,15 +1019,15 @@
       "indexable": 32,
       "noindex": 0,
       "canonicalized": 0,
-      "medianText": 1264,
-      "medianLinks": 16
+      "medianText": 1297,
+      "medianLinks": 17
     },
     "en|naruto|arcs:index": {
       "pages": 1,
       "indexable": 1,
       "noindex": 0,
       "canonicalized": 0,
-      "medianText": 8391,
+      "medianText": 8381,
       "medianLinks": 32
     },
     "en|naruto|characters": {
@@ -1035,15 +1035,15 @@
       "indexable": 218,
       "noindex": 35,
       "canonicalized": 0,
-      "medianText": 938,
-      "medianLinks": 10
+      "medianText": 971,
+      "medianLinks": 11
     },
     "en|naruto|characters:index": {
       "pages": 1,
       "indexable": 1,
       "noindex": 0,
       "canonicalized": 0,
-      "medianText": 41001,
+      "medianText": 40991,
       "medianLinks": 253
     },
     "en|naruto|factions": {
@@ -1051,15 +1051,15 @@
       "indexable": 57,
       "noindex": 0,
       "canonicalized": 0,
-      "medianText": 740,
-      "medianLinks": 8
+      "medianText": 773,
+      "medianLinks": 9
     },
     "en|naruto|factions:index": {
       "pages": 1,
       "indexable": 1,
       "noindex": 0,
       "canonicalized": 0,
-      "medianText": 12657,
+      "medianText": 12647,
       "medianLinks": 57
     },
     "en|naruto|journeys": {
@@ -1067,87 +1067,87 @@
       "indexable": 38,
       "noindex": 5,
       "canonicalized": 4,
-      "medianText": 692,
-      "medianLinks": 8
+      "medianText": 725,
+      "medianLinks": 9
     },
     "en|naruto|journeys:index": {
       "pages": 1,
       "indexable": 1,
       "noindex": 0,
       "canonicalized": 0,
-      "medianText": 5554,
-      "medianLinks": 48
+      "medianText": 5587,
+      "medianLinks": 49
     },
     "en|naruto|landing": {
       "pages": 1,
       "indexable": 1,
       "noindex": 0,
       "canonicalized": 0,
-      "medianText": 9511,
-      "medianLinks": 147
+      "medianText": 9587,
+      "medianLinks": 149
     },
     "en|naruto|locations": {
       "pages": 108,
       "indexable": 65,
       "noindex": 43,
       "canonicalized": 0,
-      "medianText": 903,
-      "medianLinks": 14
+      "medianText": 950,
+      "medianLinks": 15
     },
     "en|naruto|locations:index": {
       "pages": 1,
       "indexable": 1,
       "noindex": 0,
       "canonicalized": 0,
-      "medianText": 10038,
-      "medianLinks": 109
+      "medianText": 10071,
+      "medianLinks": 110
     },
     "en|naruto|map": {
       "pages": 1,
       "indexable": 1,
       "noindex": 0,
       "canonicalized": 0,
-      "medianText": 4320,
-      "medianLinks": 153
+      "medianText": 4350,
+      "medianLinks": 154
     },
     "en|naruto|regions": {
       "pages": 27,
       "indexable": 9,
       "noindex": 18,
       "canonicalized": 0,
-      "medianText": 508,
-      "medianLinks": 9
+      "medianText": 541,
+      "medianLinks": 10
     },
     "en|naruto|regions:index": {
       "pages": 1,
       "indexable": 1,
       "noindex": 0,
       "canonicalized": 0,
-      "medianText": 2640,
-      "medianLinks": 28
+      "medianText": 2673,
+      "medianLinks": 29
     },
     "en|naruto|timeline": {
       "pages": 1,
       "indexable": 1,
       "noindex": 0,
       "canonicalized": 0,
-      "medianText": 33900,
-      "medianLinks": 435
+      "medianText": 33933,
+      "medianLinks": 436
     },
     "en|one-piece|abilities": {
       "pages": 125,
       "indexable": 119,
       "noindex": 6,
       "canonicalized": 0,
-      "medianText": 654,
-      "medianLinks": 4
+      "medianText": 690,
+      "medianLinks": 5
     },
     "en|one-piece|abilities:index": {
       "pages": 1,
       "indexable": 1,
       "noindex": 0,
       "canonicalized": 0,
-      "medianText": 16619,
+      "medianText": 16609,
       "medianLinks": 125
     },
     "en|one-piece|arcs": {
@@ -1155,15 +1155,15 @@
       "indexable": 37,
       "noindex": 0,
       "canonicalized": 0,
-      "medianText": 2198,
-      "medianLinks": 24
+      "medianText": 2231,
+      "medianLinks": 25
     },
     "en|one-piece|arcs:index": {
       "pages": 1,
       "indexable": 1,
       "noindex": 0,
       "canonicalized": 0,
-      "medianText": 13159,
+      "medianText": 13149,
       "medianLinks": 37
     },
     "en|one-piece|characters": {
@@ -1171,15 +1171,15 @@
       "indexable": 409,
       "noindex": 9,
       "canonicalized": 0,
-      "medianText": 842,
-      "medianLinks": 8
+      "medianText": 875,
+      "medianLinks": 9
     },
     "en|one-piece|characters:index": {
       "pages": 1,
       "indexable": 1,
       "noindex": 0,
       "canonicalized": 0,
-      "medianText": 60694,
+      "medianText": 60684,
       "medianLinks": 418
     },
     "en|one-piece|factions": {
@@ -1187,15 +1187,15 @@
       "indexable": 73,
       "noindex": 10,
       "canonicalized": 0,
-      "medianText": 844,
-      "medianLinks": 9
+      "medianText": 877,
+      "medianLinks": 10
     },
     "en|one-piece|factions:index": {
       "pages": 1,
       "indexable": 1,
       "noindex": 0,
       "canonicalized": 0,
-      "medianText": 12974,
+      "medianText": 12964,
       "medianLinks": 83
     },
     "en|one-piece|journeys": {
@@ -1203,72 +1203,208 @@
       "indexable": 22,
       "noindex": 0,
       "canonicalized": 24,
-      "medianText": 674,
-      "medianLinks": 7
+      "medianText": 707,
+      "medianLinks": 8
     },
     "en|one-piece|journeys:index": {
       "pages": 1,
       "indexable": 1,
       "noindex": 0,
       "canonicalized": 0,
-      "medianText": 8106,
-      "medianLinks": 47
+      "medianText": 8139,
+      "medianLinks": 48
     },
     "en|one-piece|landing": {
       "pages": 1,
       "indexable": 1,
       "noindex": 0,
       "canonicalized": 0,
-      "medianText": 12877,
-      "medianLinks": 150
+      "medianText": 12953,
+      "medianLinks": 152
     },
     "en|one-piece|locations": {
       "pages": 330,
       "indexable": 137,
       "noindex": 193,
       "canonicalized": 0,
-      "medianText": 1092,
-      "medianLinks": 17
+      "medianText": 1125,
+      "medianLinks": 18
     },
     "en|one-piece|locations:index": {
       "pages": 2,
       "indexable": 2,
       "noindex": 0,
       "canonicalized": 0,
-      "medianText": 21594,
-      "medianLinks": 151
+      "medianText": 21627,
+      "medianLinks": 152
     },
     "en|one-piece|map": {
       "pages": 1,
       "indexable": 1,
       "noindex": 0,
       "canonicalized": 0,
-      "medianText": 8985,
-      "medianLinks": 263
+      "medianText": 9015,
+      "medianLinks": 264
     },
     "en|one-piece|regions": {
       "pages": 8,
       "indexable": 8,
       "noindex": 0,
       "canonicalized": 0,
-      "medianText": 954,
-      "medianLinks": 21
+      "medianText": 987,
+      "medianLinks": 22
     },
     "en|one-piece|regions:index": {
       "pages": 1,
       "indexable": 1,
       "noindex": 0,
       "canonicalized": 0,
-      "medianText": 2394,
-      "medianLinks": 9
+      "medianText": 2427,
+      "medianLinks": 10
     },
     "en|one-piece|timeline": {
       "pages": 2,
       "indexable": 2,
       "noindex": 0,
       "canonicalized": 0,
-      "medianText": 11133,
-      "medianLinks": 138
+      "medianText": 11166,
+      "medianLinks": 139
+    },
+    "en|solo-leveling|abilities": {
+      "pages": 18,
+      "indexable": 18,
+      "noindex": 0,
+      "canonicalized": 0,
+      "medianText": 945,
+      "medianLinks": 12
+    },
+    "en|solo-leveling|abilities:index": {
+      "pages": 1,
+      "indexable": 1,
+      "noindex": 0,
+      "canonicalized": 0,
+      "medianText": 4289,
+      "medianLinks": 18
+    },
+    "en|solo-leveling|arcs": {
+      "pages": 22,
+      "indexable": 22,
+      "noindex": 0,
+      "canonicalized": 0,
+      "medianText": 1489,
+      "medianLinks": 11
+    },
+    "en|solo-leveling|arcs:index": {
+      "pages": 1,
+      "indexable": 1,
+      "noindex": 0,
+      "canonicalized": 0,
+      "medianText": 8614,
+      "medianLinks": 22
+    },
+    "en|solo-leveling|characters": {
+      "pages": 49,
+      "indexable": 49,
+      "noindex": 0,
+      "canonicalized": 0,
+      "medianText": 1378,
+      "medianLinks": 11
+    },
+    "en|solo-leveling|characters:index": {
+      "pages": 1,
+      "indexable": 1,
+      "noindex": 0,
+      "canonicalized": 0,
+      "medianText": 7072,
+      "medianLinks": 49
+    },
+    "en|solo-leveling|factions": {
+      "pages": 11,
+      "indexable": 11,
+      "noindex": 0,
+      "canonicalized": 0,
+      "medianText": 1939,
+      "medianLinks": 14
+    },
+    "en|solo-leveling|factions:index": {
+      "pages": 1,
+      "indexable": 1,
+      "noindex": 0,
+      "canonicalized": 0,
+      "medianText": 2137,
+      "medianLinks": 11
+    },
+    "en|solo-leveling|journeys": {
+      "pages": 2,
+      "indexable": 0,
+      "noindex": 0,
+      "canonicalized": 2,
+      "medianText": 0,
+      "medianLinks": 0
+    },
+    "en|solo-leveling|journeys:index": {
+      "pages": 1,
+      "indexable": 1,
+      "noindex": 0,
+      "canonicalized": 0,
+      "medianText": 711,
+      "medianLinks": 4
+    },
+    "en|solo-leveling|landing": {
+      "pages": 1,
+      "indexable": 1,
+      "noindex": 0,
+      "canonicalized": 0,
+      "medianText": 8709,
+      "medianLinks": 98
+    },
+    "en|solo-leveling|locations": {
+      "pages": 13,
+      "indexable": 13,
+      "noindex": 0,
+      "canonicalized": 0,
+      "medianText": 1750,
+      "medianLinks": 21
+    },
+    "en|solo-leveling|locations:index": {
+      "pages": 1,
+      "indexable": 1,
+      "noindex": 0,
+      "canonicalized": 0,
+      "medianText": 1975,
+      "medianLinks": 15
+    },
+    "en|solo-leveling|map": {
+      "pages": 1,
+      "indexable": 1,
+      "noindex": 0,
+      "canonicalized": 0,
+      "medianText": 1956,
+      "medianLinks": 31
+    },
+    "en|solo-leveling|regions": {
+      "pages": 4,
+      "indexable": 4,
+      "noindex": 0,
+      "canonicalized": 0,
+      "medianText": 700,
+      "medianLinks": 5
+    },
+    "en|solo-leveling|regions:index": {
+      "pages": 1,
+      "indexable": 1,
+      "noindex": 0,
+      "canonicalized": 0,
+      "medianText": 1563,
+      "medianLinks": 6
+    },
+    "en|solo-leveling|timeline": {
+      "pages": 1,
+      "indexable": 1,
+      "noindex": 0,
+      "canonicalized": 0,
+      "medianText": 16956,
+      "medianLinks": 147
     },
     "en|toriko|landing": {
       "pages": 1,
@@ -1283,7 +1419,7 @@
       "indexable": 3,
       "noindex": 2,
       "canonicalized": 0,
-      "medianText": 1173,
+      "medianText": 2512,
       "medianLinks": 1
     },
     "es|attack-on-titan|abilities": {
@@ -1291,15 +1427,15 @@
       "indexable": 40,
       "noindex": 0,
       "canonicalized": 0,
-      "medianText": 797,
-      "medianLinks": 6
+      "medianText": 1043,
+      "medianLinks": 14
     },
     "es|attack-on-titan|abilities:index": {
       "pages": 1,
       "indexable": 1,
       "noindex": 0,
       "canonicalized": 0,
-      "medianText": 11286,
+      "medianText": 11266,
       "medianLinks": 40
     },
     "es|attack-on-titan|arcs": {
@@ -1307,15 +1443,15 @@
       "indexable": 14,
       "noindex": 0,
       "canonicalized": 0,
-      "medianText": 3411,
-      "medianLinks": 39
+      "medianText": 3451,
+      "medianLinks": 40
     },
     "es|attack-on-titan|arcs:index": {
       "pages": 1,
       "indexable": 1,
       "noindex": 0,
       "canonicalized": 0,
-      "medianText": 5901,
+      "medianText": 5881,
       "medianLinks": 14
     },
     "es|attack-on-titan|characters": {
@@ -1323,15 +1459,15 @@
       "indexable": 82,
       "noindex": 0,
       "canonicalized": 0,
-      "medianText": 1960,
-      "medianLinks": 19
+      "medianText": 2000,
+      "medianLinks": 20
     },
     "es|attack-on-titan|characters:index": {
       "pages": 1,
       "indexable": 1,
       "noindex": 0,
       "canonicalized": 0,
-      "medianText": 24298,
+      "medianText": 24278,
       "medianLinks": 82
     },
     "es|attack-on-titan|factions": {
@@ -1339,15 +1475,15 @@
       "indexable": 24,
       "noindex": 0,
       "canonicalized": 0,
-      "medianText": 2388,
-      "medianLinks": 22
+      "medianText": 2428,
+      "medianLinks": 23
     },
     "es|attack-on-titan|factions:index": {
       "pages": 1,
       "indexable": 1,
       "noindex": 0,
       "canonicalized": 0,
-      "medianText": 7293,
+      "medianText": 7273,
       "medianLinks": 24
     },
     "es|attack-on-titan|journeys": {
@@ -1355,87 +1491,87 @@
       "indexable": 14,
       "noindex": 0,
       "canonicalized": 19,
-      "medianText": 1192,
-      "medianLinks": 20
+      "medianText": 1232,
+      "medianLinks": 21
     },
     "es|attack-on-titan|journeys:index": {
       "pages": 1,
       "indexable": 1,
       "noindex": 0,
       "canonicalized": 0,
-      "medianText": 5933,
-      "medianLinks": 34
+      "medianText": 5973,
+      "medianLinks": 35
     },
     "es|attack-on-titan|landing": {
       "pages": 1,
       "indexable": 1,
       "noindex": 0,
       "canonicalized": 0,
-      "medianText": 15197,
-      "medianLinks": 107
+      "medianText": 15284,
+      "medianLinks": 109
     },
     "es|attack-on-titan|locations": {
       "pages": 70,
       "indexable": 70,
       "noindex": 0,
       "canonicalized": 0,
-      "medianText": 2315,
-      "medianLinks": 54
+      "medianText": 2355,
+      "medianLinks": 55
     },
     "es|attack-on-titan|locations:index": {
       "pages": 1,
       "indexable": 1,
       "noindex": 0,
       "canonicalized": 0,
-      "medianText": 15406,
-      "medianLinks": 71
+      "medianText": 15446,
+      "medianLinks": 72
     },
     "es|attack-on-titan|map": {
       "pages": 1,
       "indexable": 1,
       "noindex": 0,
       "canonicalized": 0,
-      "medianText": 5167,
-      "medianLinks": 101
+      "medianText": 5201,
+      "medianLinks": 102
     },
     "es|attack-on-titan|regions": {
       "pages": 8,
       "indexable": 8,
       "noindex": 0,
       "canonicalized": 0,
-      "medianText": 943,
-      "medianLinks": 15
+      "medianText": 983,
+      "medianLinks": 16
     },
     "es|attack-on-titan|regions:index": {
       "pages": 1,
       "indexable": 1,
       "noindex": 0,
       "canonicalized": 0,
-      "medianText": 2481,
-      "medianLinks": 9
+      "medianText": 2521,
+      "medianLinks": 10
     },
     "es|attack-on-titan|timeline": {
       "pages": 1,
       "indexable": 1,
       "noindex": 0,
       "canonicalized": 0,
-      "medianText": 36552,
-      "medianLinks": 372
+      "medianText": 36592,
+      "medianLinks": 373
     },
     "es|black-clover|abilities": {
       "pages": 91,
       "indexable": 89,
       "noindex": 2,
       "canonicalized": 0,
-      "medianText": 650,
-      "medianLinks": 6
+      "medianText": 738,
+      "medianLinks": 8
     },
     "es|black-clover|abilities:index": {
       "pages": 1,
       "indexable": 1,
       "noindex": 0,
       "canonicalized": 0,
-      "medianText": 17919,
+      "medianText": 17899,
       "medianLinks": 91
     },
     "es|black-clover|arcs": {
@@ -1443,15 +1579,15 @@
       "indexable": 19,
       "noindex": 0,
       "canonicalized": 0,
-      "medianText": 2675,
-      "medianLinks": 32
+      "medianText": 2715,
+      "medianLinks": 33
     },
     "es|black-clover|arcs:index": {
       "pages": 1,
       "indexable": 1,
       "noindex": 0,
       "canonicalized": 0,
-      "medianText": 7047,
+      "medianText": 7027,
       "medianLinks": 19
     },
     "es|black-clover|characters": {
@@ -1459,15 +1595,15 @@
       "indexable": 131,
       "noindex": 6,
       "canonicalized": 0,
-      "medianText": 1431,
-      "medianLinks": 17
+      "medianText": 1471,
+      "medianLinks": 18
     },
     "es|black-clover|characters:index": {
       "pages": 1,
       "indexable": 1,
       "noindex": 0,
       "canonicalized": 0,
-      "medianText": 31510,
+      "medianText": 31490,
       "medianLinks": 137
     },
     "es|black-clover|factions": {
@@ -1475,15 +1611,15 @@
       "indexable": 43,
       "noindex": 0,
       "canonicalized": 0,
-      "medianText": 1262,
-      "medianLinks": 19
+      "medianText": 1302,
+      "medianLinks": 20
     },
     "es|black-clover|factions:index": {
       "pages": 1,
       "indexable": 1,
       "noindex": 0,
       "canonicalized": 0,
-      "medianText": 8055,
+      "medianText": 8035,
       "medianLinks": 43
     },
     "es|black-clover|journeys": {
@@ -1491,87 +1627,87 @@
       "indexable": 11,
       "noindex": 0,
       "canonicalized": 12,
-      "medianText": 1312,
-      "medianLinks": 16
+      "medianText": 1352,
+      "medianLinks": 17
     },
     "es|black-clover|journeys:index": {
       "pages": 1,
       "indexable": 1,
       "noindex": 0,
       "canonicalized": 0,
-      "medianText": 4538,
-      "medianLinks": 24
+      "medianText": 4578,
+      "medianLinks": 25
     },
     "es|black-clover|landing": {
       "pages": 1,
       "indexable": 1,
       "noindex": 0,
       "canonicalized": 0,
-      "medianText": 12710,
-      "medianLinks": 111
+      "medianText": 12797,
+      "medianLinks": 113
     },
     "es|black-clover|locations": {
       "pages": 85,
       "indexable": 82,
       "noindex": 3,
       "canonicalized": 0,
-      "medianText": 1888,
-      "medianLinks": 42
+      "medianText": 1928,
+      "medianLinks": 43
     },
     "es|black-clover|locations:index": {
       "pages": 1,
       "indexable": 1,
       "noindex": 0,
       "canonicalized": 0,
-      "medianText": 15824,
-      "medianLinks": 86
+      "medianText": 15864,
+      "medianLinks": 87
     },
     "es|black-clover|map": {
       "pages": 1,
       "indexable": 1,
       "noindex": 0,
       "canonicalized": 0,
-      "medianText": 5826,
-      "medianLinks": 111
+      "medianText": 5860,
+      "medianLinks": 112
     },
     "es|black-clover|regions": {
       "pages": 8,
       "indexable": 8,
       "noindex": 0,
       "canonicalized": 0,
-      "medianText": 771,
-      "medianLinks": 11
+      "medianText": 811,
+      "medianLinks": 12
     },
     "es|black-clover|regions:index": {
       "pages": 1,
       "indexable": 1,
       "noindex": 0,
       "canonicalized": 0,
-      "medianText": 2028,
-      "medianLinks": 9
+      "medianText": 2068,
+      "medianLinks": 10
     },
     "es|black-clover|timeline": {
       "pages": 1,
       "indexable": 1,
       "noindex": 0,
       "canonicalized": 0,
-      "medianText": 26535,
-      "medianLinks": 247
+      "medianText": 26575,
+      "medianLinks": 248
     },
     "es|bleach|abilities": {
       "pages": 102,
       "indexable": 102,
       "noindex": 0,
       "canonicalized": 0,
-      "medianText": 721,
-      "medianLinks": 4
+      "medianText": 843,
+      "medianLinks": 7
     },
     "es|bleach|abilities:index": {
       "pages": 1,
       "indexable": 1,
       "noindex": 0,
       "canonicalized": 0,
-      "medianText": 24133,
+      "medianText": 24116,
       "medianLinks": 102
     },
     "es|bleach|arcs": {
@@ -1579,15 +1715,15 @@
       "indexable": 17,
       "noindex": 0,
       "canonicalized": 0,
-      "medianText": 3826,
-      "medianLinks": 54
+      "medianText": 3866,
+      "medianLinks": 55
     },
     "es|bleach|arcs:index": {
       "pages": 1,
       "indexable": 1,
       "noindex": 0,
       "canonicalized": 0,
-      "medianText": 7062,
+      "medianText": 7042,
       "medianLinks": 17
     },
     "es|bleach|characters": {
@@ -1595,15 +1731,15 @@
       "indexable": 147,
       "noindex": 0,
       "canonicalized": 0,
-      "medianText": 1908,
-      "medianLinks": 20
+      "medianText": 1948,
+      "medianLinks": 21
     },
     "es|bleach|characters:index": {
       "pages": 1,
       "indexable": 1,
       "noindex": 0,
       "canonicalized": 0,
-      "medianText": 43234,
+      "medianText": 43214,
       "medianLinks": 147
     },
     "es|bleach|factions": {
@@ -1611,15 +1747,15 @@
       "indexable": 34,
       "noindex": 0,
       "canonicalized": 0,
-      "medianText": 1485,
-      "medianLinks": 18
+      "medianText": 1525,
+      "medianLinks": 19
     },
     "es|bleach|factions:index": {
       "pages": 1,
       "indexable": 1,
       "noindex": 0,
       "canonicalized": 0,
-      "medianText": 7842,
+      "medianText": 7822,
       "medianLinks": 34
     },
     "es|bleach|journeys": {
@@ -1627,87 +1763,87 @@
       "indexable": 13,
       "noindex": 0,
       "canonicalized": 18,
-      "medianText": 1302,
-      "medianLinks": 16
+      "medianText": 1342,
+      "medianLinks": 17
     },
     "es|bleach|journeys:index": {
       "pages": 1,
       "indexable": 1,
       "noindex": 0,
       "canonicalized": 0,
-      "medianText": 5770,
-      "medianLinks": 32
+      "medianText": 5810,
+      "medianLinks": 33
     },
     "es|bleach|landing": {
       "pages": 1,
       "indexable": 1,
       "noindex": 0,
       "canonicalized": 0,
-      "medianText": 15539,
-      "medianLinks": 107
+      "medianText": 15626,
+      "medianLinks": 109
     },
     "es|bleach|locations": {
       "pages": 73,
       "indexable": 73,
       "noindex": 0,
       "canonicalized": 0,
-      "medianText": 2744,
-      "medianLinks": 58
+      "medianText": 2784,
+      "medianLinks": 59
     },
     "es|bleach|locations:index": {
       "pages": 1,
       "indexable": 1,
       "noindex": 0,
       "canonicalized": 0,
-      "medianText": 17491,
-      "medianLinks": 74
+      "medianText": 17531,
+      "medianLinks": 75
     },
     "es|bleach|map": {
       "pages": 1,
       "indexable": 1,
       "noindex": 0,
       "canonicalized": 0,
-      "medianText": 5357,
-      "medianLinks": 103
+      "medianText": 5391,
+      "medianLinks": 104
     },
     "es|bleach|regions": {
       "pages": 7,
       "indexable": 7,
       "noindex": 0,
       "canonicalized": 0,
-      "medianText": 809,
-      "medianLinks": 11
+      "medianText": 849,
+      "medianLinks": 12
     },
     "es|bleach|regions:index": {
       "pages": 1,
       "indexable": 1,
       "noindex": 0,
       "canonicalized": 0,
-      "medianText": 1991,
-      "medianLinks": 8
+      "medianText": 2031,
+      "medianLinks": 9
     },
     "es|bleach|timeline": {
       "pages": 1,
       "indexable": 1,
       "noindex": 0,
       "canonicalized": 0,
-      "medianText": 45475,
-      "medianLinks": 414
+      "medianText": 45515,
+      "medianLinks": 415
     },
     "es|dragon-ball|abilities": {
       "pages": 110,
       "indexable": 107,
       "noindex": 3,
       "canonicalized": 0,
-      "medianText": 681,
-      "medianLinks": 4
+      "medianText": 878,
+      "medianLinks": 12
     },
     "es|dragon-ball|abilities:index": {
       "pages": 1,
       "indexable": 1,
       "noindex": 0,
       "canonicalized": 0,
-      "medianText": 29155,
+      "medianText": 29140,
       "medianLinks": 110
     },
     "es|dragon-ball|arcs": {
@@ -1715,15 +1851,15 @@
       "indexable": 37,
       "noindex": 0,
       "canonicalized": 0,
-      "medianText": 1891,
-      "medianLinks": 19
+      "medianText": 1931,
+      "medianLinks": 20
     },
     "es|dragon-ball|arcs:index": {
       "pages": 1,
       "indexable": 1,
       "noindex": 0,
       "canonicalized": 0,
-      "medianText": 11281,
+      "medianText": 11261,
       "medianLinks": 37
     },
     "es|dragon-ball|characters": {
@@ -1731,15 +1867,15 @@
       "indexable": 165,
       "noindex": 19,
       "canonicalized": 0,
-      "medianText": 1286,
-      "medianLinks": 13
+      "medianText": 1326,
+      "medianLinks": 14
     },
     "es|dragon-ball|characters:index": {
       "pages": 1,
       "indexable": 1,
       "noindex": 0,
       "canonicalized": 0,
-      "medianText": 43832,
+      "medianText": 43812,
       "medianLinks": 184
     },
     "es|dragon-ball|factions": {
@@ -1747,15 +1883,15 @@
       "indexable": 21,
       "noindex": 0,
       "canonicalized": 0,
-      "medianText": 778,
-      "medianLinks": 13
+      "medianText": 818,
+      "medianLinks": 14
     },
     "es|dragon-ball|factions:index": {
       "pages": 1,
       "indexable": 1,
       "noindex": 0,
       "canonicalized": 0,
-      "medianText": 4543,
+      "medianText": 4523,
       "medianLinks": 21
     },
     "es|dragon-ball|journeys": {
@@ -1763,87 +1899,87 @@
       "indexable": 21,
       "noindex": 0,
       "canonicalized": 6,
-      "medianText": 1142,
-      "medianLinks": 17
+      "medianText": 1182,
+      "medianLinks": 18
     },
     "es|dragon-ball|journeys:index": {
       "pages": 1,
       "indexable": 1,
       "noindex": 0,
       "canonicalized": 0,
-      "medianText": 6725,
-      "medianLinks": 28
+      "medianText": 6765,
+      "medianLinks": 29
     },
     "es|dragon-ball|landing": {
       "pages": 1,
       "indexable": 1,
       "noindex": 0,
       "canonicalized": 0,
-      "medianText": 14994,
-      "medianLinks": 129
+      "medianText": 15086,
+      "medianLinks": 131
     },
     "es|dragon-ball|locations": {
       "pages": 106,
       "indexable": 95,
       "noindex": 11,
       "canonicalized": 0,
-      "medianText": 2236,
-      "medianLinks": 55
+      "medianText": 2276,
+      "medianLinks": 56
     },
     "es|dragon-ball|locations:index": {
       "pages": 1,
       "indexable": 1,
       "noindex": 0,
       "canonicalized": 0,
-      "medianText": 22024,
-      "medianLinks": 107
+      "medianText": 22064,
+      "medianLinks": 108
     },
     "es|dragon-ball|map": {
       "pages": 1,
       "indexable": 1,
       "noindex": 0,
       "canonicalized": 0,
-      "medianText": 6320,
-      "medianLinks": 117
+      "medianText": 6354,
+      "medianLinks": 118
     },
     "es|dragon-ball|regions": {
       "pages": 6,
       "indexable": 6,
       "noindex": 0,
       "canonicalized": 0,
-      "medianText": 675,
-      "medianLinks": 3
+      "medianText": 715,
+      "medianLinks": 4
     },
     "es|dragon-ball|regions:index": {
       "pages": 1,
       "indexable": 1,
       "noindex": 0,
       "canonicalized": 0,
-      "medianText": 1720,
-      "medianLinks": 7
+      "medianText": 1760,
+      "medianLinks": 8
     },
     "es|dragon-ball|timeline": {
       "pages": 2,
       "indexable": 2,
       "noindex": 0,
       "canonicalized": 0,
-      "medianText": 3288,
-      "medianLinks": 24
+      "medianText": 3328,
+      "medianLinks": 25
     },
     "es|fullmetal-alchemist|abilities": {
       "pages": 30,
       "indexable": 29,
       "noindex": 1,
       "canonicalized": 0,
-      "medianText": 722,
-      "medianLinks": 3
+      "medianText": 892,
+      "medianLinks": 7
     },
     "es|fullmetal-alchemist|abilities:index": {
       "pages": 1,
       "indexable": 1,
       "noindex": 0,
       "canonicalized": 0,
-      "medianText": 8900,
+      "medianText": 8880,
       "medianLinks": 30
     },
     "es|fullmetal-alchemist|arcs": {
@@ -1851,15 +1987,15 @@
       "indexable": 18,
       "noindex": 0,
       "canonicalized": 0,
-      "medianText": 1451,
-      "medianLinks": 11
+      "medianText": 1491,
+      "medianLinks": 12
     },
     "es|fullmetal-alchemist|arcs:index": {
       "pages": 1,
       "indexable": 1,
       "noindex": 0,
       "canonicalized": 0,
-      "medianText": 6635,
+      "medianText": 6615,
       "medianLinks": 18
     },
     "es|fullmetal-alchemist|characters": {
@@ -1867,15 +2003,15 @@
       "indexable": 52,
       "noindex": 0,
       "canonicalized": 0,
-      "medianText": 1770,
-      "medianLinks": 12
+      "medianText": 1810,
+      "medianLinks": 13
     },
     "es|fullmetal-alchemist|characters:index": {
       "pages": 1,
       "indexable": 1,
       "noindex": 0,
       "canonicalized": 0,
-      "medianText": 8956,
+      "medianText": 8936,
       "medianLinks": 52
     },
     "es|fullmetal-alchemist|factions": {
@@ -1883,15 +2019,15 @@
       "indexable": 11,
       "noindex": 0,
       "canonicalized": 0,
-      "medianText": 1354,
-      "medianLinks": 14
+      "medianText": 1394,
+      "medianLinks": 15
     },
     "es|fullmetal-alchemist|factions:index": {
       "pages": 1,
       "indexable": 1,
       "noindex": 0,
       "canonicalized": 0,
-      "medianText": 2501,
+      "medianText": 2481,
       "medianLinks": 11
     },
     "es|fullmetal-alchemist|journeys": {
@@ -1907,79 +2043,79 @@
       "indexable": 1,
       "noindex": 0,
       "canonicalized": 0,
-      "medianText": 1338,
-      "medianLinks": 7
+      "medianText": 1378,
+      "medianLinks": 8
     },
     "es|fullmetal-alchemist|landing": {
       "pages": 1,
       "indexable": 1,
       "noindex": 0,
       "canonicalized": 0,
-      "medianText": 10984,
-      "medianLinks": 94
+      "medianText": 11071,
+      "medianLinks": 96
     },
     "es|fullmetal-alchemist|locations": {
       "pages": 18,
       "indexable": 10,
       "noindex": 8,
       "canonicalized": 0,
-      "medianText": 1583,
-      "medianLinks": 17
+      "medianText": 1623,
+      "medianLinks": 18
     },
     "es|fullmetal-alchemist|locations:index": {
       "pages": 1,
       "indexable": 1,
       "noindex": 0,
       "canonicalized": 0,
-      "medianText": 2745,
-      "medianLinks": 19
+      "medianText": 2785,
+      "medianLinks": 20
     },
     "es|fullmetal-alchemist|map": {
       "pages": 1,
       "indexable": 1,
       "noindex": 0,
       "canonicalized": 0,
-      "medianText": 1761,
-      "medianLinks": 40
+      "medianText": 1795,
+      "medianLinks": 41
     },
     "es|fullmetal-alchemist|regions": {
       "pages": 5,
       "indexable": 1,
       "noindex": 4,
       "canonicalized": 0,
-      "medianText": 876,
-      "medianLinks": 27
+      "medianText": 916,
+      "medianLinks": 28
     },
     "es|fullmetal-alchemist|regions:index": {
       "pages": 1,
       "indexable": 1,
       "noindex": 0,
       "canonicalized": 0,
-      "medianText": 926,
-      "medianLinks": 6
+      "medianText": 966,
+      "medianLinks": 7
     },
     "es|fullmetal-alchemist|timeline": {
       "pages": 1,
       "indexable": 1,
       "noindex": 0,
       "canonicalized": 0,
-      "medianText": 18349,
-      "medianLinks": 135
+      "medianText": 18389,
+      "medianLinks": 136
     },
     "es|hunter-x-hunter|abilities": {
       "pages": 73,
       "indexable": 59,
       "noindex": 14,
       "canonicalized": 0,
-      "medianText": 777,
-      "medianLinks": 3
+      "medianText": 865,
+      "medianLinks": 7
     },
     "es|hunter-x-hunter|abilities:index": {
       "pages": 1,
       "indexable": 1,
       "noindex": 0,
       "canonicalized": 0,
-      "medianText": 12759,
+      "medianText": 12739,
       "medianLinks": 73
     },
     "es|hunter-x-hunter|arcs": {
@@ -1987,15 +2123,15 @@
       "indexable": 8,
       "noindex": 0,
       "canonicalized": 0,
-      "medianText": 3074,
-      "medianLinks": 54
+      "medianText": 3114,
+      "medianLinks": 55
     },
     "es|hunter-x-hunter|arcs:index": {
       "pages": 1,
       "indexable": 1,
       "noindex": 0,
       "canonicalized": 0,
-      "medianText": 2810,
+      "medianText": 2790,
       "medianLinks": 8
     },
     "es|hunter-x-hunter|characters": {
@@ -2003,15 +2139,15 @@
       "indexable": 133,
       "noindex": 32,
       "canonicalized": 0,
-      "medianText": 1253,
-      "medianLinks": 13
+      "medianText": 1293,
+      "medianLinks": 14
     },
     "es|hunter-x-hunter|characters:index": {
       "pages": 1,
       "indexable": 1,
       "noindex": 0,
       "canonicalized": 0,
-      "medianText": 27756,
+      "medianText": 27736,
       "medianLinks": 165
     },
     "es|hunter-x-hunter|factions": {
@@ -2019,15 +2155,15 @@
       "indexable": 23,
       "noindex": 1,
       "canonicalized": 0,
-      "medianText": 1102,
-      "medianLinks": 11
+      "medianText": 1142,
+      "medianLinks": 12
     },
     "es|hunter-x-hunter|factions:index": {
       "pages": 1,
       "indexable": 1,
       "noindex": 0,
       "canonicalized": 0,
-      "medianText": 4977,
+      "medianText": 4957,
       "medianLinks": 24
     },
     "es|hunter-x-hunter|journeys": {
@@ -2035,87 +2171,87 @@
       "indexable": 16,
       "noindex": 0,
       "canonicalized": 4,
-      "medianText": 986,
-      "medianLinks": 14
+      "medianText": 1026,
+      "medianLinks": 15
     },
     "es|hunter-x-hunter|journeys:index": {
       "pages": 1,
       "indexable": 1,
       "noindex": 0,
       "canonicalized": 0,
-      "medianText": 3960,
-      "medianLinks": 21
+      "medianText": 4000,
+      "medianLinks": 22
     },
     "es|hunter-x-hunter|landing": {
       "pages": 1,
       "indexable": 1,
       "noindex": 0,
       "canonicalized": 0,
-      "medianText": 11803,
-      "medianLinks": 112
+      "medianText": 11890,
+      "medianLinks": 114
     },
     "es|hunter-x-hunter|locations": {
       "pages": 77,
       "indexable": 48,
       "noindex": 29,
       "canonicalized": 0,
-      "medianText": 1380,
-      "medianLinks": 18
+      "medianText": 1420,
+      "medianLinks": 19
     },
     "es|hunter-x-hunter|locations:index": {
       "pages": 1,
       "indexable": 1,
       "noindex": 0,
       "canonicalized": 0,
-      "medianText": 12688,
-      "medianLinks": 78
+      "medianText": 12728,
+      "medianLinks": 79
     },
     "es|hunter-x-hunter|map": {
       "pages": 1,
       "indexable": 1,
       "noindex": 0,
       "canonicalized": 0,
-      "medianText": 4753,
-      "medianLinks": 117
+      "medianText": 4787,
+      "medianLinks": 118
     },
     "es|hunter-x-hunter|regions": {
       "pages": 17,
       "indexable": 5,
       "noindex": 12,
       "canonicalized": 0,
-      "medianText": 746,
-      "medianLinks": 8
+      "medianText": 786,
+      "medianLinks": 9
     },
     "es|hunter-x-hunter|regions:index": {
       "pages": 1,
       "indexable": 1,
       "noindex": 0,
       "canonicalized": 0,
-      "medianText": 2825,
-      "medianLinks": 18
+      "medianText": 2865,
+      "medianLinks": 19
     },
     "es|hunter-x-hunter|timeline": {
       "pages": 1,
       "indexable": 1,
       "noindex": 0,
       "canonicalized": 0,
-      "medianText": 30389,
-      "medianLinks": 352
+      "medianText": 30429,
+      "medianLinks": 353
     },
     "es|jujutsu-kaisen|abilities": {
       "pages": 68,
       "indexable": 68,
       "noindex": 0,
       "canonicalized": 0,
-      "medianText": 724,
-      "medianLinks": 4
+      "medianText": 885,
+      "medianLinks": 11
     },
     "es|jujutsu-kaisen|abilities:index": {
       "pages": 1,
       "indexable": 1,
       "noindex": 0,
       "canonicalized": 0,
-      "medianText": 17151,
+      "medianText": 17131,
       "medianLinks": 68
     },
     "es|jujutsu-kaisen|arcs": {
@@ -2123,15 +2259,15 @@
       "indexable": 13,
       "noindex": 0,
       "canonicalized": 0,
-      "medianText": 2277,
-      "medianLinks": 26
+      "medianText": 2317,
+      "medianLinks": 27
     },
     "es|jujutsu-kaisen|arcs:index": {
       "pages": 1,
       "indexable": 1,
       "noindex": 0,
       "canonicalized": 0,
-      "medianText": 5469,
+      "medianText": 5449,
       "medianLinks": 13
     },
     "es|jujutsu-kaisen|characters": {
@@ -2139,15 +2275,15 @@
       "indexable": 71,
       "noindex": 1,
       "canonicalized": 0,
-      "medianText": 1648,
-      "medianLinks": 17
+      "medianText": 1688,
+      "medianLinks": 18
     },
     "es|jujutsu-kaisen|characters:index": {
       "pages": 1,
       "indexable": 1,
       "noindex": 0,
       "canonicalized": 0,
-      "medianText": 21667,
+      "medianText": 21647,
       "medianLinks": 72
     },
     "es|jujutsu-kaisen|factions": {
@@ -2155,15 +2291,15 @@
       "indexable": 15,
       "noindex": 0,
       "canonicalized": 0,
-      "medianText": 2126,
-      "medianLinks": 20
+      "medianText": 2166,
+      "medianLinks": 21
     },
     "es|jujutsu-kaisen|factions:index": {
       "pages": 1,
       "indexable": 1,
       "noindex": 0,
       "canonicalized": 0,
-      "medianText": 4600,
+      "medianText": 4580,
       "medianLinks": 15
     },
     "es|jujutsu-kaisen|journeys": {
@@ -2171,87 +2307,87 @@
       "indexable": 12,
       "noindex": 0,
       "canonicalized": 12,
-      "medianText": 1221,
-      "medianLinks": 20
+      "medianText": 1261,
+      "medianLinks": 21
     },
     "es|jujutsu-kaisen|journeys:index": {
       "pages": 1,
       "indexable": 1,
       "noindex": 0,
       "canonicalized": 0,
-      "medianText": 4887,
-      "medianLinks": 25
+      "medianText": 4927,
+      "medianLinks": 26
     },
     "es|jujutsu-kaisen|landing": {
       "pages": 1,
       "indexable": 1,
       "noindex": 0,
       "canonicalized": 0,
-      "medianText": 16086,
-      "medianLinks": 109
+      "medianText": 16173,
+      "medianLinks": 111
     },
     "es|jujutsu-kaisen|locations": {
       "pages": 44,
       "indexable": 44,
       "noindex": 0,
       "canonicalized": 0,
-      "medianText": 1709,
-      "medianLinks": 35
+      "medianText": 1749,
+      "medianLinks": 36
     },
     "es|jujutsu-kaisen|locations:index": {
       "pages": 1,
       "indexable": 1,
       "noindex": 0,
       "canonicalized": 0,
-      "medianText": 11062,
-      "medianLinks": 45
+      "medianText": 11102,
+      "medianLinks": 46
     },
     "es|jujutsu-kaisen|map": {
       "pages": 1,
       "indexable": 1,
       "noindex": 0,
       "canonicalized": 0,
-      "medianText": 3964,
-      "medianLinks": 79
+      "medianText": 3998,
+      "medianLinks": 80
     },
     "es|jujutsu-kaisen|regions": {
       "pages": 12,
       "indexable": 7,
       "noindex": 5,
       "canonicalized": 0,
-      "medianText": 632,
-      "medianLinks": 4
+      "medianText": 672,
+      "medianLinks": 5
     },
     "es|jujutsu-kaisen|regions:index": {
       "pages": 1,
       "indexable": 1,
       "noindex": 0,
       "canonicalized": 0,
-      "medianText": 2560,
-      "medianLinks": 13
+      "medianText": 2600,
+      "medianLinks": 14
     },
     "es|jujutsu-kaisen|timeline": {
       "pages": 1,
       "indexable": 1,
       "noindex": 0,
       "canonicalized": 0,
-      "medianText": 28045,
-      "medianLinks": 260
+      "medianText": 28085,
+      "medianLinks": 261
     },
     "es|naruto|abilities": {
       "pages": 153,
       "indexable": 144,
       "noindex": 9,
       "canonicalized": 0,
-      "medianText": 708,
-      "medianLinks": 4
+      "medianText": 942,
+      "medianLinks": 12
     },
     "es|naruto|abilities:index": {
       "pages": 1,
       "indexable": 1,
       "noindex": 0,
       "canonicalized": 0,
-      "medianText": 32696,
+      "medianText": 32676,
       "medianLinks": 153
     },
     "es|naruto|arcs": {
@@ -2259,15 +2395,15 @@
       "indexable": 32,
       "noindex": 0,
       "canonicalized": 0,
-      "medianText": 1404,
-      "medianLinks": 16
+      "medianText": 1444,
+      "medianLinks": 17
     },
     "es|naruto|arcs:index": {
       "pages": 1,
       "indexable": 1,
       "noindex": 0,
       "canonicalized": 0,
-      "medianText": 8998,
+      "medianText": 8978,
       "medianLinks": 32
     },
     "es|naruto|characters": {
@@ -2275,15 +2411,15 @@
       "indexable": 218,
       "noindex": 35,
       "canonicalized": 0,
-      "medianText": 1038,
-      "medianLinks": 10
+      "medianText": 1078,
+      "medianLinks": 11
     },
     "es|naruto|characters:index": {
       "pages": 1,
       "indexable": 1,
       "noindex": 0,
       "canonicalized": 0,
-      "medianText": 43393,
+      "medianText": 43373,
       "medianLinks": 253
     },
     "es|naruto|factions": {
@@ -2291,15 +2427,15 @@
       "indexable": 57,
       "noindex": 0,
       "canonicalized": 0,
-      "medianText": 823,
-      "medianLinks": 8
+      "medianText": 863,
+      "medianLinks": 9
     },
     "es|naruto|factions:index": {
       "pages": 1,
       "indexable": 1,
       "noindex": 0,
       "canonicalized": 0,
-      "medianText": 13659,
+      "medianText": 13639,
       "medianLinks": 57
     },
     "es|naruto|journeys": {
@@ -2307,87 +2443,87 @@
       "indexable": 38,
       "noindex": 5,
       "canonicalized": 4,
-      "medianText": 802,
-      "medianLinks": 8
+      "medianText": 842,
+      "medianLinks": 9
     },
     "es|naruto|journeys:index": {
       "pages": 1,
       "indexable": 1,
       "noindex": 0,
       "canonicalized": 0,
-      "medianText": 5851,
-      "medianLinks": 48
+      "medianText": 5891,
+      "medianLinks": 49
     },
     "es|naruto|landing": {
       "pages": 1,
       "indexable": 1,
       "noindex": 0,
       "canonicalized": 0,
-      "medianText": 10543,
-      "medianLinks": 147
+      "medianText": 10630,
+      "medianLinks": 149
     },
     "es|naruto|locations": {
       "pages": 108,
       "indexable": 65,
       "noindex": 43,
       "canonicalized": 0,
-      "medianText": 1028,
-      "medianLinks": 14
+      "medianText": 1077,
+      "medianLinks": 15
     },
     "es|naruto|locations:index": {
       "pages": 1,
       "indexable": 1,
       "noindex": 0,
       "canonicalized": 0,
-      "medianText": 11630,
-      "medianLinks": 109
+      "medianText": 11670,
+      "medianLinks": 110
     },
     "es|naruto|map": {
       "pages": 1,
       "indexable": 1,
       "noindex": 0,
       "canonicalized": 0,
-      "medianText": 5046,
-      "medianLinks": 153
+      "medianText": 5080,
+      "medianLinks": 154
     },
     "es|naruto|regions": {
       "pages": 27,
       "indexable": 9,
       "noindex": 18,
       "canonicalized": 0,
-      "medianText": 587,
-      "medianLinks": 9
+      "medianText": 627,
+      "medianLinks": 10
     },
     "es|naruto|regions:index": {
       "pages": 1,
       "indexable": 1,
       "noindex": 0,
       "canonicalized": 0,
-      "medianText": 2888,
-      "medianLinks": 28
+      "medianText": 2928,
+      "medianLinks": 29
     },
     "es|naruto|timeline": {
       "pages": 1,
       "indexable": 1,
       "noindex": 0,
       "canonicalized": 0,
-      "medianText": 38056,
-      "medianLinks": 435
+      "medianText": 38096,
+      "medianLinks": 436
     },
     "es|one-piece|abilities": {
       "pages": 125,
       "indexable": 119,
       "noindex": 6,
       "canonicalized": 0,
-      "medianText": 749,
-      "medianLinks": 4
+      "medianText": 798,
+      "medianLinks": 5
     },
     "es|one-piece|abilities:index": {
       "pages": 1,
       "indexable": 1,
       "noindex": 0,
       "canonicalized": 0,
-      "medianText": 17834,
+      "medianText": 17814,
       "medianLinks": 125
     },
     "es|one-piece|arcs": {
@@ -2395,15 +2531,15 @@
       "indexable": 37,
       "noindex": 0,
       "canonicalized": 0,
-      "medianText": 2345,
-      "medianLinks": 24
+      "medianText": 2385,
+      "medianLinks": 25
     },
     "es|one-piece|arcs:index": {
       "pages": 1,
       "indexable": 1,
       "noindex": 0,
       "canonicalized": 0,
-      "medianText": 14040,
+      "medianText": 14020,
       "medianLinks": 37
     },
     "es|one-piece|characters": {
@@ -2411,15 +2547,15 @@
       "indexable": 409,
       "noindex": 9,
       "canonicalized": 0,
-      "medianText": 938,
-      "medianLinks": 8
+      "medianText": 978,
+      "medianLinks": 9
     },
     "es|one-piece|characters:index": {
       "pages": 1,
       "indexable": 1,
       "noindex": 0,
       "canonicalized": 0,
-      "medianText": 64198,
+      "medianText": 64178,
       "medianLinks": 418
     },
     "es|one-piece|factions": {
@@ -2427,15 +2563,15 @@
       "indexable": 73,
       "noindex": 10,
       "canonicalized": 0,
-      "medianText": 950,
-      "medianLinks": 9
+      "medianText": 990,
+      "medianLinks": 10
     },
     "es|one-piece|factions:index": {
       "pages": 1,
       "indexable": 1,
       "noindex": 0,
       "canonicalized": 0,
-      "medianText": 14512,
+      "medianText": 14492,
       "medianLinks": 83
     },
     "es|one-piece|journeys": {
@@ -2443,79 +2579,215 @@
       "indexable": 22,
       "noindex": 0,
       "canonicalized": 24,
-      "medianText": 755,
-      "medianLinks": 7
+      "medianText": 795,
+      "medianLinks": 8
     },
     "es|one-piece|journeys:index": {
       "pages": 1,
       "indexable": 1,
       "noindex": 0,
       "canonicalized": 0,
-      "medianText": 8288,
-      "medianLinks": 47
+      "medianText": 8328,
+      "medianLinks": 48
     },
     "es|one-piece|landing": {
       "pages": 1,
       "indexable": 1,
       "noindex": 0,
       "canonicalized": 0,
-      "medianText": 13896,
-      "medianLinks": 150
+      "medianText": 13983,
+      "medianLinks": 152
     },
     "es|one-piece|locations": {
       "pages": 330,
       "indexable": 137,
       "noindex": 193,
       "canonicalized": 0,
-      "medianText": 1168,
-      "medianLinks": 17
+      "medianText": 1208,
+      "medianLinks": 18
     },
     "es|one-piece|locations:index": {
       "pages": 2,
       "indexable": 2,
       "noindex": 0,
       "canonicalized": 0,
-      "medianText": 23407,
-      "medianLinks": 151
+      "medianText": 23447,
+      "medianLinks": 152
     },
     "es|one-piece|map": {
       "pages": 1,
       "indexable": 1,
       "noindex": 0,
       "canonicalized": 0,
-      "medianText": 9478,
-      "medianLinks": 263
+      "medianText": 9512,
+      "medianLinks": 264
     },
     "es|one-piece|regions": {
       "pages": 8,
       "indexable": 8,
       "noindex": 0,
       "canonicalized": 0,
-      "medianText": 1083,
-      "medianLinks": 21
+      "medianText": 1123,
+      "medianLinks": 22
     },
     "es|one-piece|regions:index": {
       "pages": 1,
       "indexable": 1,
       "noindex": 0,
       "canonicalized": 0,
-      "medianText": 2530,
-      "medianLinks": 9
+      "medianText": 2570,
+      "medianLinks": 10
     },
     "es|one-piece|timeline": {
       "pages": 2,
       "indexable": 2,
       "noindex": 0,
       "canonicalized": 0,
-      "medianText": 12084,
-      "medianLinks": 138
+      "medianText": 12124,
+      "medianLinks": 139
+    },
+    "es|solo-leveling|abilities": {
+      "pages": 18,
+      "indexable": 18,
+      "noindex": 0,
+      "canonicalized": 0,
+      "medianText": 1071,
+      "medianLinks": 12
+    },
+    "es|solo-leveling|abilities:index": {
+      "pages": 1,
+      "indexable": 1,
+      "noindex": 0,
+      "canonicalized": 0,
+      "medianText": 4845,
+      "medianLinks": 18
+    },
+    "es|solo-leveling|arcs": {
+      "pages": 22,
+      "indexable": 22,
+      "noindex": 0,
+      "canonicalized": 0,
+      "medianText": 1626,
+      "medianLinks": 11
+    },
+    "es|solo-leveling|arcs:index": {
+      "pages": 1,
+      "indexable": 1,
+      "noindex": 0,
+      "canonicalized": 0,
+      "medianText": 9347,
+      "medianLinks": 22
+    },
+    "es|solo-leveling|characters": {
+      "pages": 49,
+      "indexable": 49,
+      "noindex": 0,
+      "canonicalized": 0,
+      "medianText": 1581,
+      "medianLinks": 11
+    },
+    "es|solo-leveling|characters:index": {
+      "pages": 1,
+      "indexable": 1,
+      "noindex": 0,
+      "canonicalized": 0,
+      "medianText": 7672,
+      "medianLinks": 49
+    },
+    "es|solo-leveling|factions": {
+      "pages": 11,
+      "indexable": 11,
+      "noindex": 0,
+      "canonicalized": 0,
+      "medianText": 2226,
+      "medianLinks": 14
+    },
+    "es|solo-leveling|factions:index": {
+      "pages": 1,
+      "indexable": 1,
+      "noindex": 0,
+      "canonicalized": 0,
+      "medianText": 2446,
+      "medianLinks": 11
+    },
+    "es|solo-leveling|journeys": {
+      "pages": 2,
+      "indexable": 0,
+      "noindex": 0,
+      "canonicalized": 2,
+      "medianText": 0,
+      "medianLinks": 0
+    },
+    "es|solo-leveling|journeys:index": {
+      "pages": 1,
+      "indexable": 1,
+      "noindex": 0,
+      "canonicalized": 0,
+      "medianText": 797,
+      "medianLinks": 4
+    },
+    "es|solo-leveling|landing": {
+      "pages": 1,
+      "indexable": 1,
+      "noindex": 0,
+      "canonicalized": 0,
+      "medianText": 9742,
+      "medianLinks": 98
+    },
+    "es|solo-leveling|locations": {
+      "pages": 13,
+      "indexable": 13,
+      "noindex": 0,
+      "canonicalized": 0,
+      "medianText": 1976,
+      "medianLinks": 21
+    },
+    "es|solo-leveling|locations:index": {
+      "pages": 1,
+      "indexable": 1,
+      "noindex": 0,
+      "canonicalized": 0,
+      "medianText": 2162,
+      "medianLinks": 15
+    },
+    "es|solo-leveling|map": {
+      "pages": 1,
+      "indexable": 1,
+      "noindex": 0,
+      "canonicalized": 0,
+      "medianText": 2226,
+      "medianLinks": 31
+    },
+    "es|solo-leveling|regions": {
+      "pages": 4,
+      "indexable": 4,
+      "noindex": 0,
+      "canonicalized": 0,
+      "medianText": 784,
+      "medianLinks": 5
+    },
+    "es|solo-leveling|regions:index": {
+      "pages": 1,
+      "indexable": 1,
+      "noindex": 0,
+      "canonicalized": 0,
+      "medianText": 1703,
+      "medianLinks": 6
+    },
+    "es|solo-leveling|timeline": {
+      "pages": 1,
+      "indexable": 1,
+      "noindex": 0,
+      "canonicalized": 0,
+      "medianText": 19506,
+      "medianLinks": 147
     },
     "fr|-|static": {
       "pages": 5,
       "indexable": 3,
       "noindex": 2,
       "canonicalized": 0,
-      "medianText": 1280,
+      "medianText": 2624,
       "medianLinks": 1
     },
     "fr|attack-on-titan|abilities": {
@@ -2523,15 +2795,15 @@
       "indexable": 40,
       "noindex": 0,
       "canonicalized": 0,
-      "medianText": 808,
-      "medianLinks": 6
+      "medianText": 1055,
+      "medianLinks": 14
     },
     "fr|attack-on-titan|abilities:index": {
       "pages": 1,
       "indexable": 1,
       "noindex": 0,
       "canonicalized": 0,
-      "medianText": 11817,
+      "medianText": 11791,
       "medianLinks": 40
     },
     "fr|attack-on-titan|arcs": {
@@ -2539,15 +2811,15 @@
       "indexable": 14,
       "noindex": 0,
       "canonicalized": 0,
-      "medianText": 3522,
-      "medianLinks": 39
+      "medianText": 3555,
+      "medianLinks": 40
     },
     "fr|attack-on-titan|arcs:index": {
       "pages": 1,
       "indexable": 1,
       "noindex": 0,
       "canonicalized": 0,
-      "medianText": 6185,
+      "medianText": 6159,
       "medianLinks": 14
     },
     "fr|attack-on-titan|characters": {
@@ -2555,15 +2827,15 @@
       "indexable": 82,
       "noindex": 0,
       "canonicalized": 0,
-      "medianText": 2023,
-      "medianLinks": 19
+      "medianText": 2056,
+      "medianLinks": 20
     },
     "fr|attack-on-titan|characters:index": {
       "pages": 1,
       "indexable": 1,
       "noindex": 0,
       "canonicalized": 0,
-      "medianText": 25027,
+      "medianText": 25001,
       "medianLinks": 82
     },
     "fr|attack-on-titan|factions": {
@@ -2571,15 +2843,15 @@
       "indexable": 24,
       "noindex": 0,
       "canonicalized": 0,
-      "medianText": 2505,
-      "medianLinks": 22
+      "medianText": 2538,
+      "medianLinks": 23
     },
     "fr|attack-on-titan|factions:index": {
       "pages": 1,
       "indexable": 1,
       "noindex": 0,
       "canonicalized": 0,
-      "medianText": 7675,
+      "medianText": 7649,
       "medianLinks": 24
     },
     "fr|attack-on-titan|journeys": {
@@ -2587,87 +2859,87 @@
       "indexable": 14,
       "noindex": 0,
       "canonicalized": 19,
-      "medianText": 1167,
-      "medianLinks": 20
+      "medianText": 1200,
+      "medianLinks": 21
     },
     "fr|attack-on-titan|journeys:index": {
       "pages": 1,
       "indexable": 1,
       "noindex": 0,
       "canonicalized": 0,
-      "medianText": 6465,
-      "medianLinks": 34
+      "medianText": 6498,
+      "medianLinks": 35
     },
     "fr|attack-on-titan|landing": {
       "pages": 1,
       "indexable": 1,
       "noindex": 0,
       "canonicalized": 0,
-      "medianText": 15997,
-      "medianLinks": 107
+      "medianText": 16077,
+      "medianLinks": 109
     },
     "fr|attack-on-titan|locations": {
       "pages": 70,
       "indexable": 70,
       "noindex": 0,
       "canonicalized": 0,
-      "medianText": 2356,
-      "medianLinks": 54
+      "medianText": 2389,
+      "medianLinks": 55
     },
     "fr|attack-on-titan|locations:index": {
       "pages": 1,
       "indexable": 1,
       "noindex": 0,
       "canonicalized": 0,
-      "medianText": 15300,
-      "medianLinks": 71
+      "medianText": 15333,
+      "medianLinks": 72
     },
     "fr|attack-on-titan|map": {
       "pages": 1,
       "indexable": 1,
       "noindex": 0,
       "canonicalized": 0,
-      "medianText": 5159,
-      "medianLinks": 101
+      "medianText": 5194,
+      "medianLinks": 102
     },
     "fr|attack-on-titan|regions": {
       "pages": 8,
       "indexable": 8,
       "noindex": 0,
       "canonicalized": 0,
-      "medianText": 966,
-      "medianLinks": 15
+      "medianText": 999,
+      "medianLinks": 16
     },
     "fr|attack-on-titan|regions:index": {
       "pages": 1,
       "indexable": 1,
       "noindex": 0,
       "canonicalized": 0,
-      "medianText": 2480,
-      "medianLinks": 9
+      "medianText": 2513,
+      "medianLinks": 10
     },
     "fr|attack-on-titan|timeline": {
       "pages": 1,
       "indexable": 1,
       "noindex": 0,
       "canonicalized": 0,
-      "medianText": 39072,
-      "medianLinks": 372
+      "medianText": 39105,
+      "medianLinks": 373
     },
     "fr|black-clover|abilities": {
       "pages": 91,
       "indexable": 89,
       "noindex": 2,
       "canonicalized": 0,
-      "medianText": 665,
-      "medianLinks": 6
+      "medianText": 742,
+      "medianLinks": 8
     },
     "fr|black-clover|abilities:index": {
       "pages": 1,
       "indexable": 1,
       "noindex": 0,
       "canonicalized": 0,
-      "medianText": 19133,
+      "medianText": 19107,
       "medianLinks": 91
     },
     "fr|black-clover|arcs": {
@@ -2675,15 +2947,15 @@
       "indexable": 19,
       "noindex": 0,
       "canonicalized": 0,
-      "medianText": 2822,
-      "medianLinks": 32
+      "medianText": 2855,
+      "medianLinks": 33
     },
     "fr|black-clover|arcs:index": {
       "pages": 1,
       "indexable": 1,
       "noindex": 0,
       "canonicalized": 0,
-      "medianText": 7227,
+      "medianText": 7201,
       "medianLinks": 19
     },
     "fr|black-clover|characters": {
@@ -2691,15 +2963,15 @@
       "indexable": 131,
       "noindex": 6,
       "canonicalized": 0,
-      "medianText": 1465,
-      "medianLinks": 17
+      "medianText": 1498,
+      "medianLinks": 18
     },
     "fr|black-clover|characters:index": {
       "pages": 1,
       "indexable": 1,
       "noindex": 0,
       "canonicalized": 0,
-      "medianText": 32531,
+      "medianText": 32505,
       "medianLinks": 137
     },
     "fr|black-clover|factions": {
@@ -2707,15 +2979,15 @@
       "indexable": 43,
       "noindex": 0,
       "canonicalized": 0,
-      "medianText": 1266,
-      "medianLinks": 19
+      "medianText": 1299,
+      "medianLinks": 20
     },
     "fr|black-clover|factions:index": {
       "pages": 1,
       "indexable": 1,
       "noindex": 0,
       "canonicalized": 0,
-      "medianText": 8426,
+      "medianText": 8400,
       "medianLinks": 43
     },
     "fr|black-clover|journeys": {
@@ -2723,87 +2995,87 @@
       "indexable": 11,
       "noindex": 0,
       "canonicalized": 12,
-      "medianText": 1329,
-      "medianLinks": 16
+      "medianText": 1362,
+      "medianLinks": 17
     },
     "fr|black-clover|journeys:index": {
       "pages": 1,
       "indexable": 1,
       "noindex": 0,
       "canonicalized": 0,
-      "medianText": 4990,
-      "medianLinks": 24
+      "medianText": 5023,
+      "medianLinks": 25
     },
     "fr|black-clover|landing": {
       "pages": 1,
       "indexable": 1,
       "noindex": 0,
       "canonicalized": 0,
-      "medianText": 13555,
-      "medianLinks": 111
+      "medianText": 13635,
+      "medianLinks": 113
     },
     "fr|black-clover|locations": {
       "pages": 85,
       "indexable": 82,
       "noindex": 3,
       "canonicalized": 0,
-      "medianText": 1843,
-      "medianLinks": 42
+      "medianText": 1876,
+      "medianLinks": 43
     },
     "fr|black-clover|locations:index": {
       "pages": 1,
       "indexable": 1,
       "noindex": 0,
       "canonicalized": 0,
-      "medianText": 16457,
-      "medianLinks": 86
+      "medianText": 16490,
+      "medianLinks": 87
     },
     "fr|black-clover|map": {
       "pages": 1,
       "indexable": 1,
       "noindex": 0,
       "canonicalized": 0,
-      "medianText": 5960,
-      "medianLinks": 111
+      "medianText": 5995,
+      "medianLinks": 112
     },
     "fr|black-clover|regions": {
       "pages": 8,
       "indexable": 8,
       "noindex": 0,
       "canonicalized": 0,
-      "medianText": 780,
-      "medianLinks": 11
+      "medianText": 813,
+      "medianLinks": 12
     },
     "fr|black-clover|regions:index": {
       "pages": 1,
       "indexable": 1,
       "noindex": 0,
       "canonicalized": 0,
-      "medianText": 2006,
-      "medianLinks": 9
+      "medianText": 2039,
+      "medianLinks": 10
     },
     "fr|black-clover|timeline": {
       "pages": 1,
       "indexable": 1,
       "noindex": 0,
       "canonicalized": 0,
-      "medianText": 27978,
-      "medianLinks": 247
+      "medianText": 28011,
+      "medianLinks": 248
     },
     "fr|bleach|abilities": {
       "pages": 102,
       "indexable": 102,
       "noindex": 0,
       "canonicalized": 0,
-      "medianText": 725,
-      "medianLinks": 4
+      "medianText": 838,
+      "medianLinks": 7
     },
     "fr|bleach|abilities:index": {
       "pages": 1,
       "indexable": 1,
       "noindex": 0,
       "canonicalized": 0,
-      "medianText": 25064,
+      "medianText": 25041,
       "medianLinks": 102
     },
     "fr|bleach|arcs": {
@@ -2811,15 +3083,15 @@
       "indexable": 17,
       "noindex": 0,
       "canonicalized": 0,
-      "medianText": 3809,
-      "medianLinks": 54
+      "medianText": 3842,
+      "medianLinks": 55
     },
     "fr|bleach|arcs:index": {
       "pages": 1,
       "indexable": 1,
       "noindex": 0,
       "canonicalized": 0,
-      "medianText": 6999,
+      "medianText": 6973,
       "medianLinks": 17
     },
     "fr|bleach|characters": {
@@ -2827,15 +3099,15 @@
       "indexable": 147,
       "noindex": 0,
       "canonicalized": 0,
-      "medianText": 1919,
-      "medianLinks": 20
+      "medianText": 1952,
+      "medianLinks": 21
     },
     "fr|bleach|characters:index": {
       "pages": 1,
       "indexable": 1,
       "noindex": 0,
       "canonicalized": 0,
-      "medianText": 43719,
+      "medianText": 43693,
       "medianLinks": 147
     },
     "fr|bleach|factions": {
@@ -2843,15 +3115,15 @@
       "indexable": 34,
       "noindex": 0,
       "canonicalized": 0,
-      "medianText": 1479,
-      "medianLinks": 18
+      "medianText": 1512,
+      "medianLinks": 19
     },
     "fr|bleach|factions:index": {
       "pages": 1,
       "indexable": 1,
       "noindex": 0,
       "canonicalized": 0,
-      "medianText": 7799,
+      "medianText": 7773,
       "medianLinks": 34
     },
     "fr|bleach|journeys": {
@@ -2859,87 +3131,87 @@
       "indexable": 13,
       "noindex": 0,
       "canonicalized": 18,
-      "medianText": 1227,
-      "medianLinks": 16
+      "medianText": 1260,
+      "medianLinks": 17
     },
     "fr|bleach|journeys:index": {
       "pages": 1,
       "indexable": 1,
       "noindex": 0,
       "canonicalized": 0,
-      "medianText": 6090,
-      "medianLinks": 32
+      "medianText": 6123,
+      "medianLinks": 33
     },
     "fr|bleach|landing": {
       "pages": 1,
       "indexable": 1,
       "noindex": 0,
       "canonicalized": 0,
-      "medianText": 15677,
-      "medianLinks": 107
+      "medianText": 15757,
+      "medianLinks": 109
     },
     "fr|bleach|locations": {
       "pages": 73,
       "indexable": 73,
       "noindex": 0,
       "canonicalized": 0,
-      "medianText": 2678,
-      "medianLinks": 58
+      "medianText": 2711,
+      "medianLinks": 59
     },
     "fr|bleach|locations:index": {
       "pages": 1,
       "indexable": 1,
       "noindex": 0,
       "canonicalized": 0,
-      "medianText": 17623,
-      "medianLinks": 74
+      "medianText": 17656,
+      "medianLinks": 75
     },
     "fr|bleach|map": {
       "pages": 1,
       "indexable": 1,
       "noindex": 0,
       "canonicalized": 0,
-      "medianText": 5283,
-      "medianLinks": 103
+      "medianText": 5318,
+      "medianLinks": 104
     },
     "fr|bleach|regions": {
       "pages": 7,
       "indexable": 7,
       "noindex": 0,
       "canonicalized": 0,
-      "medianText": 760,
-      "medianLinks": 11
+      "medianText": 793,
+      "medianLinks": 12
     },
     "fr|bleach|regions:index": {
       "pages": 1,
       "indexable": 1,
       "noindex": 0,
       "canonicalized": 0,
-      "medianText": 1924,
-      "medianLinks": 8
+      "medianText": 1957,
+      "medianLinks": 9
     },
     "fr|bleach|timeline": {
       "pages": 1,
       "indexable": 1,
       "noindex": 0,
       "canonicalized": 0,
-      "medianText": 45983,
-      "medianLinks": 414
+      "medianText": 46016,
+      "medianLinks": 415
     },
     "fr|dragon-ball|abilities": {
       "pages": 110,
       "indexable": 107,
       "noindex": 3,
       "canonicalized": 0,
-      "medianText": 709,
-      "medianLinks": 4
+      "medianText": 902,
+      "medianLinks": 12
     },
     "fr|dragon-ball|abilities:index": {
       "pages": 1,
       "indexable": 1,
       "noindex": 0,
       "canonicalized": 0,
-      "medianText": 31246,
+      "medianText": 31223,
       "medianLinks": 110
     },
     "fr|dragon-ball|arcs": {
@@ -2947,15 +3219,15 @@
       "indexable": 37,
       "noindex": 0,
       "canonicalized": 0,
-      "medianText": 2019,
-      "medianLinks": 19
+      "medianText": 2052,
+      "medianLinks": 20
     },
     "fr|dragon-ball|arcs:index": {
       "pages": 1,
       "indexable": 1,
       "noindex": 0,
       "canonicalized": 0,
-      "medianText": 11727,
+      "medianText": 11701,
       "medianLinks": 37
     },
     "fr|dragon-ball|characters": {
@@ -2963,15 +3235,15 @@
       "indexable": 165,
       "noindex": 19,
       "canonicalized": 0,
-      "medianText": 1292,
-      "medianLinks": 13
+      "medianText": 1325,
+      "medianLinks": 14
     },
     "fr|dragon-ball|characters:index": {
       "pages": 1,
       "indexable": 1,
       "noindex": 0,
       "canonicalized": 0,
-      "medianText": 44800,
+      "medianText": 44774,
       "medianLinks": 184
     },
     "fr|dragon-ball|factions": {
@@ -2979,15 +3251,15 @@
       "indexable": 21,
       "noindex": 0,
       "canonicalized": 0,
-      "medianText": 779,
-      "medianLinks": 13
+      "medianText": 812,
+      "medianLinks": 14
     },
     "fr|dragon-ball|factions:index": {
       "pages": 1,
       "indexable": 1,
       "noindex": 0,
       "canonicalized": 0,
-      "medianText": 4710,
+      "medianText": 4684,
       "medianLinks": 21
     },
     "fr|dragon-ball|journeys": {
@@ -2995,87 +3267,87 @@
       "indexable": 21,
       "noindex": 0,
       "canonicalized": 6,
-      "medianText": 1120,
-      "medianLinks": 17
+      "medianText": 1153,
+      "medianLinks": 18
     },
     "fr|dragon-ball|journeys:index": {
       "pages": 1,
       "indexable": 1,
       "noindex": 0,
       "canonicalized": 0,
-      "medianText": 7093,
-      "medianLinks": 28
+      "medianText": 7126,
+      "medianLinks": 29
     },
     "fr|dragon-ball|landing": {
       "pages": 1,
       "indexable": 1,
       "noindex": 0,
       "canonicalized": 0,
-      "medianText": 15919,
-      "medianLinks": 129
+      "medianText": 16002,
+      "medianLinks": 131
     },
     "fr|dragon-ball|locations": {
       "pages": 106,
       "indexable": 95,
       "noindex": 11,
       "canonicalized": 0,
-      "medianText": 2163,
-      "medianLinks": 55
+      "medianText": 2196,
+      "medianLinks": 56
     },
     "fr|dragon-ball|locations:index": {
       "pages": 1,
       "indexable": 1,
       "noindex": 0,
       "canonicalized": 0,
-      "medianText": 22437,
-      "medianLinks": 107
+      "medianText": 22470,
+      "medianLinks": 108
     },
     "fr|dragon-ball|map": {
       "pages": 1,
       "indexable": 1,
       "noindex": 0,
       "canonicalized": 0,
-      "medianText": 6396,
-      "medianLinks": 117
+      "medianText": 6431,
+      "medianLinks": 118
     },
     "fr|dragon-ball|regions": {
       "pages": 6,
       "indexable": 6,
       "noindex": 0,
       "canonicalized": 0,
-      "medianText": 675,
-      "medianLinks": 3
+      "medianText": 708,
+      "medianLinks": 4
     },
     "fr|dragon-ball|regions:index": {
       "pages": 1,
       "indexable": 1,
       "noindex": 0,
       "canonicalized": 0,
-      "medianText": 1720,
-      "medianLinks": 7
+      "medianText": 1753,
+      "medianLinks": 8
     },
     "fr|dragon-ball|timeline": {
       "pages": 2,
       "indexable": 2,
       "noindex": 0,
       "canonicalized": 0,
-      "medianText": 3557,
-      "medianLinks": 24
+      "medianText": 3590,
+      "medianLinks": 25
     },
     "fr|fullmetal-alchemist|abilities": {
       "pages": 30,
       "indexable": 29,
       "noindex": 1,
       "canonicalized": 0,
-      "medianText": 733,
-      "medianLinks": 3
+      "medianText": 895,
+      "medianLinks": 7
     },
     "fr|fullmetal-alchemist|abilities:index": {
       "pages": 1,
       "indexable": 1,
       "noindex": 0,
       "canonicalized": 0,
-      "medianText": 9519,
+      "medianText": 9493,
       "medianLinks": 30
     },
     "fr|fullmetal-alchemist|arcs": {
@@ -3083,15 +3355,15 @@
       "indexable": 18,
       "noindex": 0,
       "canonicalized": 0,
-      "medianText": 1448,
-      "medianLinks": 11
+      "medianText": 1481,
+      "medianLinks": 12
     },
     "fr|fullmetal-alchemist|arcs:index": {
       "pages": 1,
       "indexable": 1,
       "noindex": 0,
       "canonicalized": 0,
-      "medianText": 7004,
+      "medianText": 6978,
       "medianLinks": 18
     },
     "fr|fullmetal-alchemist|characters": {
@@ -3099,15 +3371,15 @@
       "indexable": 52,
       "noindex": 0,
       "canonicalized": 0,
-      "medianText": 1814,
-      "medianLinks": 12
+      "medianText": 1847,
+      "medianLinks": 13
     },
     "fr|fullmetal-alchemist|characters:index": {
       "pages": 1,
       "indexable": 1,
       "noindex": 0,
       "canonicalized": 0,
-      "medianText": 9144,
+      "medianText": 9118,
       "medianLinks": 52
     },
     "fr|fullmetal-alchemist|factions": {
@@ -3115,15 +3387,15 @@
       "indexable": 11,
       "noindex": 0,
       "canonicalized": 0,
-      "medianText": 1336,
-      "medianLinks": 14
+      "medianText": 1369,
+      "medianLinks": 15
     },
     "fr|fullmetal-alchemist|factions:index": {
       "pages": 1,
       "indexable": 1,
       "noindex": 0,
       "canonicalized": 0,
-      "medianText": 2521,
+      "medianText": 2495,
       "medianLinks": 11
     },
     "fr|fullmetal-alchemist|journeys": {
@@ -3139,79 +3411,79 @@
       "indexable": 1,
       "noindex": 0,
       "canonicalized": 0,
-      "medianText": 1435,
-      "medianLinks": 7
+      "medianText": 1468,
+      "medianLinks": 8
     },
     "fr|fullmetal-alchemist|landing": {
       "pages": 1,
       "indexable": 1,
       "noindex": 0,
       "canonicalized": 0,
-      "medianText": 11534,
-      "medianLinks": 94
+      "medianText": 11614,
+      "medianLinks": 96
     },
     "fr|fullmetal-alchemist|locations": {
       "pages": 18,
       "indexable": 10,
       "noindex": 8,
       "canonicalized": 0,
-      "medianText": 1591,
-      "medianLinks": 17
+      "medianText": 1624,
+      "medianLinks": 18
     },
     "fr|fullmetal-alchemist|locations:index": {
       "pages": 1,
       "indexable": 1,
       "noindex": 0,
       "canonicalized": 0,
-      "medianText": 2831,
-      "medianLinks": 19
+      "medianText": 2864,
+      "medianLinks": 20
     },
     "fr|fullmetal-alchemist|map": {
       "pages": 1,
       "indexable": 1,
       "noindex": 0,
       "canonicalized": 0,
-      "medianText": 1829,
-      "medianLinks": 40
+      "medianText": 1864,
+      "medianLinks": 41
     },
     "fr|fullmetal-alchemist|regions": {
       "pages": 5,
       "indexable": 1,
       "noindex": 4,
       "canonicalized": 0,
-      "medianText": 880,
-      "medianLinks": 27
+      "medianText": 913,
+      "medianLinks": 28
     },
     "fr|fullmetal-alchemist|regions:index": {
       "pages": 1,
       "indexable": 1,
       "noindex": 0,
       "canonicalized": 0,
-      "medianText": 960,
-      "medianLinks": 6
+      "medianText": 993,
+      "medianLinks": 7
     },
     "fr|fullmetal-alchemist|timeline": {
       "pages": 1,
       "indexable": 1,
       "noindex": 0,
       "canonicalized": 0,
-      "medianText": 19107,
-      "medianLinks": 135
+      "medianText": 19140,
+      "medianLinks": 136
     },
     "fr|hunter-x-hunter|abilities": {
       "pages": 73,
       "indexable": 59,
       "noindex": 14,
       "canonicalized": 0,
-      "medianText": 816,
-      "medianLinks": 3
+      "medianText": 888,
+      "medianLinks": 7
     },
     "fr|hunter-x-hunter|abilities:index": {
       "pages": 1,
       "indexable": 1,
       "noindex": 0,
       "canonicalized": 0,
-      "medianText": 13434,
+      "medianText": 13408,
       "medianLinks": 73
     },
     "fr|hunter-x-hunter|arcs": {
@@ -3219,15 +3491,15 @@
       "indexable": 8,
       "noindex": 0,
       "canonicalized": 0,
-      "medianText": 3172,
-      "medianLinks": 54
+      "medianText": 3205,
+      "medianLinks": 55
     },
     "fr|hunter-x-hunter|arcs:index": {
       "pages": 1,
       "indexable": 1,
       "noindex": 0,
       "canonicalized": 0,
-      "medianText": 2924,
+      "medianText": 2898,
       "medianLinks": 8
     },
     "fr|hunter-x-hunter|characters": {
@@ -3235,15 +3507,15 @@
       "indexable": 133,
       "noindex": 32,
       "canonicalized": 0,
-      "medianText": 1270,
-      "medianLinks": 13
+      "medianText": 1303,
+      "medianLinks": 14
     },
     "fr|hunter-x-hunter|characters:index": {
       "pages": 1,
       "indexable": 1,
       "noindex": 0,
       "canonicalized": 0,
-      "medianText": 28167,
+      "medianText": 28141,
       "medianLinks": 165
     },
     "fr|hunter-x-hunter|factions": {
@@ -3251,15 +3523,15 @@
       "indexable": 23,
       "noindex": 1,
       "canonicalized": 0,
-      "medianText": 1099,
-      "medianLinks": 11
+      "medianText": 1132,
+      "medianLinks": 12
     },
     "fr|hunter-x-hunter|factions:index": {
       "pages": 1,
       "indexable": 1,
       "noindex": 0,
       "canonicalized": 0,
-      "medianText": 5210,
+      "medianText": 5184,
       "medianLinks": 24
     },
     "fr|hunter-x-hunter|journeys": {
@@ -3267,87 +3539,87 @@
       "indexable": 16,
       "noindex": 0,
       "canonicalized": 4,
-      "medianText": 969,
-      "medianLinks": 14
+      "medianText": 1002,
+      "medianLinks": 15
     },
     "fr|hunter-x-hunter|journeys:index": {
       "pages": 1,
       "indexable": 1,
       "noindex": 0,
       "canonicalized": 0,
-      "medianText": 4214,
-      "medianLinks": 21
+      "medianText": 4247,
+      "medianLinks": 22
     },
     "fr|hunter-x-hunter|landing": {
       "pages": 1,
       "indexable": 1,
       "noindex": 0,
       "canonicalized": 0,
-      "medianText": 12412,
-      "medianLinks": 112
+      "medianText": 12492,
+      "medianLinks": 114
     },
     "fr|hunter-x-hunter|locations": {
       "pages": 77,
       "indexable": 48,
       "noindex": 29,
       "canonicalized": 0,
-      "medianText": 1431,
-      "medianLinks": 18
+      "medianText": 1464,
+      "medianLinks": 19
     },
     "fr|hunter-x-hunter|locations:index": {
       "pages": 1,
       "indexable": 1,
       "noindex": 0,
       "canonicalized": 0,
-      "medianText": 13030,
-      "medianLinks": 78
+      "medianText": 13063,
+      "medianLinks": 79
     },
     "fr|hunter-x-hunter|map": {
       "pages": 1,
       "indexable": 1,
       "noindex": 0,
       "canonicalized": 0,
-      "medianText": 4897,
-      "medianLinks": 117
+      "medianText": 4932,
+      "medianLinks": 118
     },
     "fr|hunter-x-hunter|regions": {
       "pages": 17,
       "indexable": 5,
       "noindex": 12,
       "canonicalized": 0,
-      "medianText": 731,
-      "medianLinks": 8
+      "medianText": 764,
+      "medianLinks": 9
     },
     "fr|hunter-x-hunter|regions:index": {
       "pages": 1,
       "indexable": 1,
       "noindex": 0,
       "canonicalized": 0,
-      "medianText": 2834,
-      "medianLinks": 18
+      "medianText": 2867,
+      "medianLinks": 19
     },
     "fr|hunter-x-hunter|timeline": {
       "pages": 1,
       "indexable": 1,
       "noindex": 0,
       "canonicalized": 0,
-      "medianText": 31908,
-      "medianLinks": 352
+      "medianText": 31941,
+      "medianLinks": 353
     },
     "fr|jujutsu-kaisen|abilities": {
       "pages": 68,
       "indexable": 68,
       "noindex": 0,
       "canonicalized": 0,
-      "medianText": 745,
-      "medianLinks": 4
+      "medianText": 901,
+      "medianLinks": 11
     },
     "fr|jujutsu-kaisen|abilities:index": {
       "pages": 1,
       "indexable": 1,
       "noindex": 0,
       "canonicalized": 0,
-      "medianText": 17955,
+      "medianText": 17929,
       "medianLinks": 68
     },
     "fr|jujutsu-kaisen|arcs": {
@@ -3355,15 +3627,15 @@
       "indexable": 13,
       "noindex": 0,
       "canonicalized": 0,
-      "medianText": 2333,
-      "medianLinks": 26
+      "medianText": 2366,
+      "medianLinks": 27
     },
     "fr|jujutsu-kaisen|arcs:index": {
       "pages": 1,
       "indexable": 1,
       "noindex": 0,
       "canonicalized": 0,
-      "medianText": 5784,
+      "medianText": 5758,
       "medianLinks": 13
     },
     "fr|jujutsu-kaisen|characters": {
@@ -3371,15 +3643,15 @@
       "indexable": 71,
       "noindex": 1,
       "canonicalized": 0,
-      "medianText": 1638,
-      "medianLinks": 17
+      "medianText": 1671,
+      "medianLinks": 18
     },
     "fr|jujutsu-kaisen|characters:index": {
       "pages": 1,
       "indexable": 1,
       "noindex": 0,
       "canonicalized": 0,
-      "medianText": 22480,
+      "medianText": 22454,
       "medianLinks": 72
     },
     "fr|jujutsu-kaisen|factions": {
@@ -3387,15 +3659,15 @@
       "indexable": 15,
       "noindex": 0,
       "canonicalized": 0,
-      "medianText": 2179,
-      "medianLinks": 20
+      "medianText": 2212,
+      "medianLinks": 21
     },
     "fr|jujutsu-kaisen|factions:index": {
       "pages": 1,
       "indexable": 1,
       "noindex": 0,
       "canonicalized": 0,
-      "medianText": 4907,
+      "medianText": 4881,
       "medianLinks": 15
     },
     "fr|jujutsu-kaisen|journeys": {
@@ -3403,87 +3675,87 @@
       "indexable": 12,
       "noindex": 0,
       "canonicalized": 12,
-      "medianText": 1200,
-      "medianLinks": 20
+      "medianText": 1233,
+      "medianLinks": 21
     },
     "fr|jujutsu-kaisen|journeys:index": {
       "pages": 1,
       "indexable": 1,
       "noindex": 0,
       "canonicalized": 0,
-      "medianText": 5218,
-      "medianLinks": 25
+      "medianText": 5251,
+      "medianLinks": 26
     },
     "fr|jujutsu-kaisen|landing": {
       "pages": 1,
       "indexable": 1,
       "noindex": 0,
       "canonicalized": 0,
-      "medianText": 17037,
-      "medianLinks": 109
+      "medianText": 17117,
+      "medianLinks": 111
     },
     "fr|jujutsu-kaisen|locations": {
       "pages": 44,
       "indexable": 44,
       "noindex": 0,
       "canonicalized": 0,
-      "medianText": 1737,
-      "medianLinks": 35
+      "medianText": 1770,
+      "medianLinks": 36
     },
     "fr|jujutsu-kaisen|locations:index": {
       "pages": 1,
       "indexable": 1,
       "noindex": 0,
       "canonicalized": 0,
-      "medianText": 11555,
-      "medianLinks": 45
+      "medianText": 11588,
+      "medianLinks": 46
     },
     "fr|jujutsu-kaisen|map": {
       "pages": 1,
       "indexable": 1,
       "noindex": 0,
       "canonicalized": 0,
-      "medianText": 4157,
-      "medianLinks": 79
+      "medianText": 4192,
+      "medianLinks": 80
     },
     "fr|jujutsu-kaisen|regions": {
       "pages": 12,
       "indexable": 7,
       "noindex": 5,
       "canonicalized": 0,
-      "medianText": 642,
-      "medianLinks": 4
+      "medianText": 675,
+      "medianLinks": 5
     },
     "fr|jujutsu-kaisen|regions:index": {
       "pages": 1,
       "indexable": 1,
       "noindex": 0,
       "canonicalized": 0,
-      "medianText": 2698,
-      "medianLinks": 13
+      "medianText": 2731,
+      "medianLinks": 14
     },
     "fr|jujutsu-kaisen|timeline": {
       "pages": 1,
       "indexable": 1,
       "noindex": 0,
       "canonicalized": 0,
-      "medianText": 29447,
-      "medianLinks": 260
+      "medianText": 29480,
+      "medianLinks": 261
     },
     "fr|naruto|abilities": {
       "pages": 153,
       "indexable": 144,
       "noindex": 9,
       "canonicalized": 0,
-      "medianText": 709,
-      "medianLinks": 4
+      "medianText": 909,
+      "medianLinks": 12
     },
     "fr|naruto|abilities:index": {
       "pages": 1,
       "indexable": 1,
       "noindex": 0,
       "canonicalized": 0,
-      "medianText": 33310,
+      "medianText": 33284,
       "medianLinks": 153
     },
     "fr|naruto|arcs": {
@@ -3491,15 +3763,15 @@
       "indexable": 32,
       "noindex": 0,
       "canonicalized": 0,
-      "medianText": 1409,
-      "medianLinks": 16
+      "medianText": 1442,
+      "medianLinks": 17
     },
     "fr|naruto|arcs:index": {
       "pages": 1,
       "indexable": 1,
       "noindex": 0,
       "canonicalized": 0,
-      "medianText": 9245,
+      "medianText": 9219,
       "medianLinks": 32
     },
     "fr|naruto|characters": {
@@ -3507,15 +3779,15 @@
       "indexable": 218,
       "noindex": 35,
       "canonicalized": 0,
-      "medianText": 1046,
-      "medianLinks": 10
+      "medianText": 1079,
+      "medianLinks": 11
     },
     "fr|naruto|characters:index": {
       "pages": 1,
       "indexable": 1,
       "noindex": 0,
       "canonicalized": 0,
-      "medianText": 44444,
+      "medianText": 44418,
       "medianLinks": 253
     },
     "fr|naruto|factions": {
@@ -3523,15 +3795,15 @@
       "indexable": 57,
       "noindex": 0,
       "canonicalized": 0,
-      "medianText": 824,
-      "medianLinks": 8
+      "medianText": 857,
+      "medianLinks": 9
     },
     "fr|naruto|factions:index": {
       "pages": 1,
       "indexable": 1,
       "noindex": 0,
       "canonicalized": 0,
-      "medianText": 14174,
+      "medianText": 14148,
       "medianLinks": 57
     },
     "fr|naruto|journeys": {
@@ -3539,87 +3811,87 @@
       "indexable": 38,
       "noindex": 5,
       "canonicalized": 4,
-      "medianText": 795,
-      "medianLinks": 8
+      "medianText": 828,
+      "medianLinks": 9
     },
     "fr|naruto|journeys:index": {
       "pages": 1,
       "indexable": 1,
       "noindex": 0,
       "canonicalized": 0,
-      "medianText": 6270,
-      "medianLinks": 48
+      "medianText": 6303,
+      "medianLinks": 49
     },
     "fr|naruto|landing": {
       "pages": 1,
       "indexable": 1,
       "noindex": 0,
       "canonicalized": 0,
-      "medianText": 10932,
-      "medianLinks": 147
+      "medianText": 11012,
+      "medianLinks": 149
     },
     "fr|naruto|locations": {
       "pages": 108,
       "indexable": 65,
       "noindex": 43,
       "canonicalized": 0,
-      "medianText": 1030,
-      "medianLinks": 14
+      "medianText": 1097,
+      "medianLinks": 15
     },
     "fr|naruto|locations:index": {
       "pages": 1,
       "indexable": 1,
       "noindex": 0,
       "canonicalized": 0,
-      "medianText": 11773,
-      "medianLinks": 109
+      "medianText": 11806,
+      "medianLinks": 110
     },
     "fr|naruto|map": {
       "pages": 1,
       "indexable": 1,
       "noindex": 0,
       "canonicalized": 0,
-      "medianText": 5014,
-      "medianLinks": 153
+      "medianText": 5049,
+      "medianLinks": 154
     },
     "fr|naruto|regions": {
       "pages": 27,
       "indexable": 9,
       "noindex": 18,
       "canonicalized": 0,
-      "medianText": 594,
-      "medianLinks": 9
+      "medianText": 627,
+      "medianLinks": 10
     },
     "fr|naruto|regions:index": {
       "pages": 1,
       "indexable": 1,
       "noindex": 0,
       "canonicalized": 0,
-      "medianText": 2821,
-      "medianLinks": 28
+      "medianText": 2854,
+      "medianLinks": 29
     },
     "fr|naruto|timeline": {
       "pages": 1,
       "indexable": 1,
       "noindex": 0,
       "canonicalized": 0,
-      "medianText": 39798,
-      "medianLinks": 435
+      "medianText": 39831,
+      "medianLinks": 436
     },
     "fr|one-piece|abilities": {
       "pages": 125,
       "indexable": 119,
       "noindex": 6,
       "canonicalized": 0,
-      "medianText": 761,
-      "medianLinks": 4
+      "medianText": 796,
+      "medianLinks": 5
     },
     "fr|one-piece|abilities:index": {
       "pages": 1,
       "indexable": 1,
       "noindex": 0,
       "canonicalized": 0,
-      "medianText": 18869,
+      "medianText": 18843,
       "medianLinks": 125
     },
     "fr|one-piece|arcs": {
@@ -3627,15 +3899,15 @@
       "indexable": 37,
       "noindex": 0,
       "canonicalized": 0,
-      "medianText": 2393,
-      "medianLinks": 24
+      "medianText": 2426,
+      "medianLinks": 25
     },
     "fr|one-piece|arcs:index": {
       "pages": 1,
       "indexable": 1,
       "noindex": 0,
       "canonicalized": 0,
-      "medianText": 14733,
+      "medianText": 14707,
       "medianLinks": 37
     },
     "fr|one-piece|characters": {
@@ -3643,15 +3915,15 @@
       "indexable": 409,
       "noindex": 9,
       "canonicalized": 0,
-      "medianText": 945,
-      "medianLinks": 8
+      "medianText": 978,
+      "medianLinks": 9
     },
     "fr|one-piece|characters:index": {
       "pages": 1,
       "indexable": 1,
       "noindex": 0,
       "canonicalized": 0,
-      "medianText": 67276,
+      "medianText": 67250,
       "medianLinks": 418
     },
     "fr|one-piece|factions": {
@@ -3659,15 +3931,15 @@
       "indexable": 73,
       "noindex": 10,
       "canonicalized": 0,
-      "medianText": 963,
-      "medianLinks": 9
+      "medianText": 996,
+      "medianLinks": 10
     },
     "fr|one-piece|factions:index": {
       "pages": 1,
       "indexable": 1,
       "noindex": 0,
       "canonicalized": 0,
-      "medianText": 14992,
+      "medianText": 14966,
       "medianLinks": 83
     },
     "fr|one-piece|journeys": {
@@ -3675,79 +3947,215 @@
       "indexable": 22,
       "noindex": 0,
       "canonicalized": 24,
-      "medianText": 743,
-      "medianLinks": 7
+      "medianText": 776,
+      "medianLinks": 8
     },
     "fr|one-piece|journeys:index": {
       "pages": 1,
       "indexable": 1,
       "noindex": 0,
       "canonicalized": 0,
-      "medianText": 9140,
-      "medianLinks": 47
+      "medianText": 9173,
+      "medianLinks": 48
     },
     "fr|one-piece|landing": {
       "pages": 1,
       "indexable": 1,
       "noindex": 0,
       "canonicalized": 0,
-      "medianText": 14482,
-      "medianLinks": 150
+      "medianText": 14562,
+      "medianLinks": 152
     },
     "fr|one-piece|locations": {
       "pages": 330,
       "indexable": 137,
       "noindex": 193,
       "canonicalized": 0,
-      "medianText": 1204,
-      "medianLinks": 17
+      "medianText": 1237,
+      "medianLinks": 18
     },
     "fr|one-piece|locations:index": {
       "pages": 2,
       "indexable": 2,
       "noindex": 0,
       "canonicalized": 0,
-      "medianText": 23946,
-      "medianLinks": 151
+      "medianText": 23979,
+      "medianLinks": 152
     },
     "fr|one-piece|map": {
       "pages": 1,
       "indexable": 1,
       "noindex": 0,
       "canonicalized": 0,
-      "medianText": 9805,
-      "medianLinks": 263
+      "medianText": 9840,
+      "medianLinks": 264
     },
     "fr|one-piece|regions": {
       "pages": 8,
       "indexable": 8,
       "noindex": 0,
       "canonicalized": 0,
-      "medianText": 1084,
-      "medianLinks": 21
+      "medianText": 1117,
+      "medianLinks": 22
     },
     "fr|one-piece|regions:index": {
       "pages": 1,
       "indexable": 1,
       "noindex": 0,
       "canonicalized": 0,
-      "medianText": 2629,
-      "medianLinks": 9
+      "medianText": 2662,
+      "medianLinks": 10
     },
     "fr|one-piece|timeline": {
       "pages": 2,
       "indexable": 2,
       "noindex": 0,
       "canonicalized": 0,
-      "medianText": 12852,
-      "medianLinks": 138
+      "medianText": 12885,
+      "medianLinks": 139
+    },
+    "fr|solo-leveling|abilities": {
+      "pages": 18,
+      "indexable": 18,
+      "noindex": 0,
+      "canonicalized": 0,
+      "medianText": 1102,
+      "medianLinks": 12
+    },
+    "fr|solo-leveling|abilities:index": {
+      "pages": 1,
+      "indexable": 1,
+      "noindex": 0,
+      "canonicalized": 0,
+      "medianText": 5072,
+      "medianLinks": 18
+    },
+    "fr|solo-leveling|arcs": {
+      "pages": 22,
+      "indexable": 22,
+      "noindex": 0,
+      "canonicalized": 0,
+      "medianText": 1653,
+      "medianLinks": 11
+    },
+    "fr|solo-leveling|arcs:index": {
+      "pages": 1,
+      "indexable": 1,
+      "noindex": 0,
+      "canonicalized": 0,
+      "medianText": 9564,
+      "medianLinks": 22
+    },
+    "fr|solo-leveling|characters": {
+      "pages": 49,
+      "indexable": 49,
+      "noindex": 0,
+      "canonicalized": 0,
+      "medianText": 1539,
+      "medianLinks": 11
+    },
+    "fr|solo-leveling|characters:index": {
+      "pages": 1,
+      "indexable": 1,
+      "noindex": 0,
+      "canonicalized": 0,
+      "medianText": 7538,
+      "medianLinks": 49
+    },
+    "fr|solo-leveling|factions": {
+      "pages": 11,
+      "indexable": 11,
+      "noindex": 0,
+      "canonicalized": 0,
+      "medianText": 2223,
+      "medianLinks": 14
+    },
+    "fr|solo-leveling|factions:index": {
+      "pages": 1,
+      "indexable": 1,
+      "noindex": 0,
+      "canonicalized": 0,
+      "medianText": 2500,
+      "medianLinks": 11
+    },
+    "fr|solo-leveling|journeys": {
+      "pages": 2,
+      "indexable": 0,
+      "noindex": 0,
+      "canonicalized": 2,
+      "medianText": 0,
+      "medianLinks": 0
+    },
+    "fr|solo-leveling|journeys:index": {
+      "pages": 1,
+      "indexable": 1,
+      "noindex": 0,
+      "canonicalized": 0,
+      "medianText": 812,
+      "medianLinks": 4
+    },
+    "fr|solo-leveling|landing": {
+      "pages": 1,
+      "indexable": 1,
+      "noindex": 0,
+      "canonicalized": 0,
+      "medianText": 10048,
+      "medianLinks": 98
+    },
+    "fr|solo-leveling|locations": {
+      "pages": 13,
+      "indexable": 13,
+      "noindex": 0,
+      "canonicalized": 0,
+      "medianText": 1999,
+      "medianLinks": 21
+    },
+    "fr|solo-leveling|locations:index": {
+      "pages": 1,
+      "indexable": 1,
+      "noindex": 0,
+      "canonicalized": 0,
+      "medianText": 2224,
+      "medianLinks": 15
+    },
+    "fr|solo-leveling|map": {
+      "pages": 1,
+      "indexable": 1,
+      "noindex": 0,
+      "canonicalized": 0,
+      "medianText": 2314,
+      "medianLinks": 31
+    },
+    "fr|solo-leveling|regions": {
+      "pages": 4,
+      "indexable": 4,
+      "noindex": 0,
+      "canonicalized": 0,
+      "medianText": 789,
+      "medianLinks": 5
+    },
+    "fr|solo-leveling|regions:index": {
+      "pages": 1,
+      "indexable": 1,
+      "noindex": 0,
+      "canonicalized": 0,
+      "medianText": 1768,
+      "medianLinks": 6
+    },
+    "fr|solo-leveling|timeline": {
+      "pages": 1,
+      "indexable": 1,
+      "noindex": 0,
+      "canonicalized": 0,
+      "medianText": 20083,
+      "medianLinks": 147
     },
     "it|-|static": {
       "pages": 5,
       "indexable": 3,
       "noindex": 2,
       "canonicalized": 0,
-      "medianText": 1111,
+      "medianText": 2394,
       "medianLinks": 1
     },
     "it|attack-on-titan|abilities": {
@@ -3755,15 +4163,15 @@
       "indexable": 40,
       "noindex": 0,
       "canonicalized": 0,
-      "medianText": 765,
-      "medianLinks": 6
+      "medianText": 1025,
+      "medianLinks": 14
     },
     "it|attack-on-titan|abilities:index": {
       "pages": 1,
       "indexable": 1,
       "noindex": 0,
       "canonicalized": 0,
-      "medianText": 11154,
+      "medianText": 11140,
       "medianLinks": 40
     },
     "it|attack-on-titan|arcs": {
@@ -3771,15 +4179,15 @@
       "indexable": 14,
       "noindex": 0,
       "canonicalized": 0,
-      "medianText": 3266,
-      "medianLinks": 39
+      "medianText": 3305,
+      "medianLinks": 40
     },
     "it|attack-on-titan|arcs:index": {
       "pages": 1,
       "indexable": 1,
       "noindex": 0,
       "canonicalized": 0,
-      "medianText": 5608,
+      "medianText": 5594,
       "medianLinks": 14
     },
     "it|attack-on-titan|characters": {
@@ -3787,15 +4195,15 @@
       "indexable": 82,
       "noindex": 0,
       "canonicalized": 0,
-      "medianText": 1870,
-      "medianLinks": 19
+      "medianText": 1909,
+      "medianLinks": 20
     },
     "it|attack-on-titan|characters:index": {
       "pages": 1,
       "indexable": 1,
       "noindex": 0,
       "canonicalized": 0,
-      "medianText": 23779,
+      "medianText": 23765,
       "medianLinks": 82
     },
     "it|attack-on-titan|factions": {
@@ -3803,15 +4211,15 @@
       "indexable": 24,
       "noindex": 0,
       "canonicalized": 0,
-      "medianText": 2287,
-      "medianLinks": 22
+      "medianText": 2326,
+      "medianLinks": 23
     },
     "it|attack-on-titan|factions:index": {
       "pages": 1,
       "indexable": 1,
       "noindex": 0,
       "canonicalized": 0,
-      "medianText": 6892,
+      "medianText": 6878,
       "medianLinks": 24
     },
     "it|attack-on-titan|journeys": {
@@ -3819,87 +4227,87 @@
       "indexable": 14,
       "noindex": 0,
       "canonicalized": 19,
-      "medianText": 1183,
-      "medianLinks": 20
+      "medianText": 1222,
+      "medianLinks": 21
     },
     "it|attack-on-titan|journeys:index": {
       "pages": 1,
       "indexable": 1,
       "noindex": 0,
       "canonicalized": 0,
-      "medianText": 5777,
-      "medianLinks": 34
+      "medianText": 5816,
+      "medianLinks": 35
     },
     "it|attack-on-titan|landing": {
       "pages": 1,
       "indexable": 1,
       "noindex": 0,
       "canonicalized": 0,
-      "medianText": 15051,
-      "medianLinks": 107
+      "medianText": 15137,
+      "medianLinks": 109
     },
     "it|attack-on-titan|locations": {
       "pages": 70,
       "indexable": 70,
       "noindex": 0,
       "canonicalized": 0,
-      "medianText": 2223,
-      "medianLinks": 54
+      "medianText": 2262,
+      "medianLinks": 55
     },
     "it|attack-on-titan|locations:index": {
       "pages": 1,
       "indexable": 1,
       "noindex": 0,
       "canonicalized": 0,
-      "medianText": 14998,
-      "medianLinks": 71
+      "medianText": 15037,
+      "medianLinks": 72
     },
     "it|attack-on-titan|map": {
       "pages": 1,
       "indexable": 1,
       "noindex": 0,
       "canonicalized": 0,
-      "medianText": 4997,
-      "medianLinks": 101
+      "medianText": 5032,
+      "medianLinks": 102
     },
     "it|attack-on-titan|regions": {
       "pages": 8,
       "indexable": 8,
       "noindex": 0,
       "canonicalized": 0,
-      "medianText": 910,
-      "medianLinks": 15
+      "medianText": 949,
+      "medianLinks": 16
     },
     "it|attack-on-titan|regions:index": {
       "pages": 1,
       "indexable": 1,
       "noindex": 0,
       "canonicalized": 0,
-      "medianText": 2435,
-      "medianLinks": 9
+      "medianText": 2474,
+      "medianLinks": 10
     },
     "it|attack-on-titan|timeline": {
       "pages": 1,
       "indexable": 1,
       "noindex": 0,
       "canonicalized": 0,
-      "medianText": 36007,
-      "medianLinks": 372
+      "medianText": 36046,
+      "medianLinks": 373
     },
     "it|black-clover|abilities": {
       "pages": 91,
       "indexable": 89,
       "noindex": 2,
       "canonicalized": 0,
-      "medianText": 641,
-      "medianLinks": 6
+      "medianText": 737,
+      "medianLinks": 8
     },
     "it|black-clover|abilities:index": {
       "pages": 1,
       "indexable": 1,
       "noindex": 0,
       "canonicalized": 0,
-      "medianText": 18775,
+      "medianText": 18761,
       "medianLinks": 91
     },
     "it|black-clover|arcs": {
@@ -3907,15 +4315,15 @@
       "indexable": 19,
       "noindex": 0,
       "canonicalized": 0,
-      "medianText": 2643,
-      "medianLinks": 32
+      "medianText": 2682,
+      "medianLinks": 33
     },
     "it|black-clover|arcs:index": {
       "pages": 1,
       "indexable": 1,
       "noindex": 0,
       "canonicalized": 0,
-      "medianText": 6947,
+      "medianText": 6933,
       "medianLinks": 19
     },
     "it|black-clover|characters": {
@@ -3923,15 +4331,15 @@
       "indexable": 131,
       "noindex": 6,
       "canonicalized": 0,
-      "medianText": 1410,
-      "medianLinks": 17
+      "medianText": 1449,
+      "medianLinks": 18
     },
     "it|black-clover|characters:index": {
       "pages": 1,
       "indexable": 1,
       "noindex": 0,
       "canonicalized": 0,
-      "medianText": 31349,
+      "medianText": 31335,
       "medianLinks": 137
     },
     "it|black-clover|factions": {
@@ -3939,15 +4347,15 @@
       "indexable": 43,
       "noindex": 0,
       "canonicalized": 0,
-      "medianText": 1254,
-      "medianLinks": 19
+      "medianText": 1293,
+      "medianLinks": 20
     },
     "it|black-clover|factions:index": {
       "pages": 1,
       "indexable": 1,
       "noindex": 0,
       "canonicalized": 0,
-      "medianText": 7995,
+      "medianText": 7981,
       "medianLinks": 43
     },
     "it|black-clover|journeys": {
@@ -3955,87 +4363,87 @@
       "indexable": 11,
       "noindex": 0,
       "canonicalized": 12,
-      "medianText": 1244,
-      "medianLinks": 16
+      "medianText": 1283,
+      "medianLinks": 17
     },
     "it|black-clover|journeys:index": {
       "pages": 1,
       "indexable": 1,
       "noindex": 0,
       "canonicalized": 0,
-      "medianText": 4494,
-      "medianLinks": 24
+      "medianText": 4533,
+      "medianLinks": 25
     },
     "it|black-clover|landing": {
       "pages": 1,
       "indexable": 1,
       "noindex": 0,
       "canonicalized": 0,
-      "medianText": 12796,
-      "medianLinks": 111
+      "medianText": 12882,
+      "medianLinks": 113
     },
     "it|black-clover|locations": {
       "pages": 85,
       "indexable": 82,
       "noindex": 3,
       "canonicalized": 0,
-      "medianText": 1810,
-      "medianLinks": 42
+      "medianText": 1849,
+      "medianLinks": 43
     },
     "it|black-clover|locations:index": {
       "pages": 1,
       "indexable": 1,
       "noindex": 0,
       "canonicalized": 0,
-      "medianText": 15662,
-      "medianLinks": 86
+      "medianText": 15701,
+      "medianLinks": 87
     },
     "it|black-clover|map": {
       "pages": 1,
       "indexable": 1,
       "noindex": 0,
       "canonicalized": 0,
-      "medianText": 5565,
-      "medianLinks": 111
+      "medianText": 5600,
+      "medianLinks": 112
     },
     "it|black-clover|regions": {
       "pages": 8,
       "indexable": 8,
       "noindex": 0,
       "canonicalized": 0,
-      "medianText": 750,
-      "medianLinks": 11
+      "medianText": 789,
+      "medianLinks": 12
     },
     "it|black-clover|regions:index": {
       "pages": 1,
       "indexable": 1,
       "noindex": 0,
       "canonicalized": 0,
-      "medianText": 1883,
-      "medianLinks": 9
+      "medianText": 1922,
+      "medianLinks": 10
     },
     "it|black-clover|timeline": {
       "pages": 1,
       "indexable": 1,
       "noindex": 0,
       "canonicalized": 0,
-      "medianText": 26742,
-      "medianLinks": 247
+      "medianText": 26781,
+      "medianLinks": 248
     },
     "it|bleach|abilities": {
       "pages": 102,
       "indexable": 102,
       "noindex": 0,
       "canonicalized": 0,
-      "medianText": 696,
-      "medianLinks": 4
+      "medianText": 814,
+      "medianLinks": 7
     },
     "it|bleach|abilities:index": {
       "pages": 1,
       "indexable": 1,
       "noindex": 0,
       "canonicalized": 0,
-      "medianText": 23946,
+      "medianText": 23935,
       "medianLinks": 102
     },
     "it|bleach|arcs": {
@@ -4043,15 +4451,15 @@
       "indexable": 17,
       "noindex": 0,
       "canonicalized": 0,
-      "medianText": 3676,
-      "medianLinks": 54
+      "medianText": 3715,
+      "medianLinks": 55
     },
     "it|bleach|arcs:index": {
       "pages": 1,
       "indexable": 1,
       "noindex": 0,
       "canonicalized": 0,
-      "medianText": 6780,
+      "medianText": 6766,
       "medianLinks": 17
     },
     "it|bleach|characters": {
@@ -4059,15 +4467,15 @@
       "indexable": 147,
       "noindex": 0,
       "canonicalized": 0,
-      "medianText": 1877,
-      "medianLinks": 20
+      "medianText": 1916,
+      "medianLinks": 21
     },
     "it|bleach|characters:index": {
       "pages": 1,
       "indexable": 1,
       "noindex": 0,
       "canonicalized": 0,
-      "medianText": 41568,
+      "medianText": 41554,
       "medianLinks": 147
     },
     "it|bleach|factions": {
@@ -4075,15 +4483,15 @@
       "indexable": 34,
       "noindex": 0,
       "canonicalized": 0,
-      "medianText": 1418,
-      "medianLinks": 18
+      "medianText": 1457,
+      "medianLinks": 19
     },
     "it|bleach|factions:index": {
       "pages": 1,
       "indexable": 1,
       "noindex": 0,
       "canonicalized": 0,
-      "medianText": 7486,
+      "medianText": 7472,
       "medianLinks": 34
     },
     "it|bleach|journeys": {
@@ -4091,72 +4499,72 @@
       "indexable": 13,
       "noindex": 0,
       "canonicalized": 18,
-      "medianText": 1204,
-      "medianLinks": 16
+      "medianText": 1243,
+      "medianLinks": 17
     },
     "it|bleach|journeys:index": {
       "pages": 1,
       "indexable": 1,
       "noindex": 0,
       "canonicalized": 0,
-      "medianText": 5586,
-      "medianLinks": 32
+      "medianText": 5625,
+      "medianLinks": 33
     },
     "it|bleach|landing": {
       "pages": 1,
       "indexable": 1,
       "noindex": 0,
       "canonicalized": 0,
-      "medianText": 15150,
-      "medianLinks": 107
+      "medianText": 15236,
+      "medianLinks": 109
     },
     "it|bleach|locations": {
       "pages": 73,
       "indexable": 73,
       "noindex": 0,
       "canonicalized": 0,
-      "medianText": 2569,
-      "medianLinks": 58
+      "medianText": 2608,
+      "medianLinks": 59
     },
     "it|bleach|locations:index": {
       "pages": 1,
       "indexable": 1,
       "noindex": 0,
       "canonicalized": 0,
-      "medianText": 17279,
-      "medianLinks": 74
+      "medianText": 17318,
+      "medianLinks": 75
     },
     "it|bleach|map": {
       "pages": 1,
       "indexable": 1,
       "noindex": 0,
       "canonicalized": 0,
-      "medianText": 5022,
-      "medianLinks": 103
+      "medianText": 5057,
+      "medianLinks": 104
     },
     "it|bleach|regions": {
       "pages": 7,
       "indexable": 7,
       "noindex": 0,
       "canonicalized": 0,
-      "medianText": 744,
-      "medianLinks": 11
+      "medianText": 783,
+      "medianLinks": 12
     },
     "it|bleach|regions:index": {
       "pages": 1,
       "indexable": 1,
       "noindex": 0,
       "canonicalized": 0,
-      "medianText": 1858,
-      "medianLinks": 8
+      "medianText": 1897,
+      "medianLinks": 9
     },
     "it|bleach|timeline": {
       "pages": 1,
       "indexable": 1,
       "noindex": 0,
       "canonicalized": 0,
-      "medianText": 44050,
-      "medianLinks": 414
+      "medianText": 44089,
+      "medianLinks": 415
     },
     "it|demon-slayer|landing": {
       "pages": 1,
@@ -4171,15 +4579,15 @@
       "indexable": 107,
       "noindex": 3,
       "canonicalized": 0,
-      "medianText": 663,
-      "medianLinks": 4
+      "medianText": 872,
+      "medianLinks": 12
     },
     "it|dragon-ball|abilities:index": {
       "pages": 1,
       "indexable": 1,
       "noindex": 0,
       "canonicalized": 0,
-      "medianText": 29029,
+      "medianText": 29024,
       "medianLinks": 110
     },
     "it|dragon-ball|arcs": {
@@ -4187,15 +4595,15 @@
       "indexable": 37,
       "noindex": 0,
       "canonicalized": 0,
-      "medianText": 1857,
-      "medianLinks": 19
+      "medianText": 1896,
+      "medianLinks": 20
     },
     "it|dragon-ball|arcs:index": {
       "pages": 1,
       "indexable": 1,
       "noindex": 0,
       "canonicalized": 0,
-      "medianText": 10996,
+      "medianText": 10982,
       "medianLinks": 37
     },
     "it|dragon-ball|characters": {
@@ -4203,15 +4611,15 @@
       "indexable": 165,
       "noindex": 19,
       "canonicalized": 0,
-      "medianText": 1249,
-      "medianLinks": 13
+      "medianText": 1288,
+      "medianLinks": 14
     },
     "it|dragon-ball|characters:index": {
       "pages": 1,
       "indexable": 1,
       "noindex": 0,
       "canonicalized": 0,
-      "medianText": 43392,
+      "medianText": 43378,
       "medianLinks": 184
     },
     "it|dragon-ball|factions": {
@@ -4219,15 +4627,15 @@
       "indexable": 21,
       "noindex": 0,
       "canonicalized": 0,
-      "medianText": 756,
-      "medianLinks": 13
+      "medianText": 795,
+      "medianLinks": 14
     },
     "it|dragon-ball|factions:index": {
       "pages": 1,
       "indexable": 1,
       "noindex": 0,
       "canonicalized": 0,
-      "medianText": 4467,
+      "medianText": 4453,
       "medianLinks": 21
     },
     "it|dragon-ball|journeys": {
@@ -4235,72 +4643,72 @@
       "indexable": 21,
       "noindex": 0,
       "canonicalized": 6,
-      "medianText": 1096,
-      "medianLinks": 17
+      "medianText": 1135,
+      "medianLinks": 18
     },
     "it|dragon-ball|journeys:index": {
       "pages": 1,
       "indexable": 1,
       "noindex": 0,
       "canonicalized": 0,
-      "medianText": 6726,
-      "medianLinks": 28
+      "medianText": 6765,
+      "medianLinks": 29
     },
     "it|dragon-ball|landing": {
       "pages": 1,
       "indexable": 1,
       "noindex": 0,
       "canonicalized": 0,
-      "medianText": 14996,
-      "medianLinks": 129
+      "medianText": 15091,
+      "medianLinks": 131
     },
     "it|dragon-ball|locations": {
       "pages": 106,
       "indexable": 95,
       "noindex": 11,
       "canonicalized": 0,
-      "medianText": 2200,
-      "medianLinks": 55
+      "medianText": 2239,
+      "medianLinks": 56
     },
     "it|dragon-ball|locations:index": {
       "pages": 1,
       "indexable": 1,
       "noindex": 0,
       "canonicalized": 0,
-      "medianText": 21594,
-      "medianLinks": 107
+      "medianText": 21633,
+      "medianLinks": 108
     },
     "it|dragon-ball|map": {
       "pages": 1,
       "indexable": 1,
       "noindex": 0,
       "canonicalized": 0,
-      "medianText": 6321,
-      "medianLinks": 117
+      "medianText": 6356,
+      "medianLinks": 118
     },
     "it|dragon-ball|regions": {
       "pages": 6,
       "indexable": 6,
       "noindex": 0,
       "canonicalized": 0,
-      "medianText": 641,
-      "medianLinks": 3
+      "medianText": 680,
+      "medianLinks": 4
     },
     "it|dragon-ball|regions:index": {
       "pages": 1,
       "indexable": 1,
       "noindex": 0,
       "canonicalized": 0,
-      "medianText": 1635,
-      "medianLinks": 7
+      "medianText": 1674,
+      "medianLinks": 8
     },
     "it|dragon-ball|timeline": {
       "pages": 2,
       "indexable": 2,
       "noindex": 0,
       "canonicalized": 0,
-      "medianText": 3318,
-      "medianLinks": 24
+      "medianText": 3357,
+      "medianLinks": 25
     },
     "it|fairy-tail|landing": {
       "pages": 1,
@@ -4323,15 +4731,15 @@
       "indexable": 29,
       "noindex": 1,
       "canonicalized": 0,
-      "medianText": 700,
-      "medianLinks": 3
+      "medianText": 867,
+      "medianLinks": 7
     },
     "it|fullmetal-alchemist|abilities:index": {
       "pages": 1,
       "indexable": 1,
       "noindex": 0,
       "canonicalized": 0,
-      "medianText": 8977,
+      "medianText": 8963,
       "medianLinks": 30
     },
     "it|fullmetal-alchemist|arcs": {
@@ -4339,15 +4747,15 @@
       "indexable": 18,
       "noindex": 0,
       "canonicalized": 0,
-      "medianText": 1427,
-      "medianLinks": 11
+      "medianText": 1466,
+      "medianLinks": 12
     },
     "it|fullmetal-alchemist|arcs:index": {
       "pages": 1,
       "indexable": 1,
       "noindex": 0,
       "canonicalized": 0,
-      "medianText": 6532,
+      "medianText": 6518,
       "medianLinks": 18
     },
     "it|fullmetal-alchemist|characters": {
@@ -4355,15 +4763,15 @@
       "indexable": 52,
       "noindex": 0,
       "canonicalized": 0,
-      "medianText": 1741,
-      "medianLinks": 12
+      "medianText": 1780,
+      "medianLinks": 13
     },
     "it|fullmetal-alchemist|characters:index": {
       "pages": 1,
       "indexable": 1,
       "noindex": 0,
       "canonicalized": 0,
-      "medianText": 8684,
+      "medianText": 8670,
       "medianLinks": 52
     },
     "it|fullmetal-alchemist|factions": {
@@ -4371,15 +4779,15 @@
       "indexable": 11,
       "noindex": 0,
       "canonicalized": 0,
-      "medianText": 1312,
-      "medianLinks": 14
+      "medianText": 1351,
+      "medianLinks": 15
     },
     "it|fullmetal-alchemist|factions:index": {
       "pages": 1,
       "indexable": 1,
       "noindex": 0,
       "canonicalized": 0,
-      "medianText": 2374,
+      "medianText": 2360,
       "medianLinks": 11
     },
     "it|fullmetal-alchemist|journeys": {
@@ -4395,79 +4803,79 @@
       "indexable": 1,
       "noindex": 0,
       "canonicalized": 0,
-      "medianText": 1288,
-      "medianLinks": 7
+      "medianText": 1327,
+      "medianLinks": 8
     },
     "it|fullmetal-alchemist|landing": {
       "pages": 1,
       "indexable": 1,
       "noindex": 0,
       "canonicalized": 0,
-      "medianText": 10975,
-      "medianLinks": 94
+      "medianText": 11061,
+      "medianLinks": 96
     },
     "it|fullmetal-alchemist|locations": {
       "pages": 18,
       "indexable": 10,
       "noindex": 8,
       "canonicalized": 0,
-      "medianText": 1528,
-      "medianLinks": 17
+      "medianText": 1567,
+      "medianLinks": 18
     },
     "it|fullmetal-alchemist|locations:index": {
       "pages": 1,
       "indexable": 1,
       "noindex": 0,
       "canonicalized": 0,
-      "medianText": 2736,
-      "medianLinks": 19
+      "medianText": 2775,
+      "medianLinks": 20
     },
     "it|fullmetal-alchemist|map": {
       "pages": 1,
       "indexable": 1,
       "noindex": 0,
       "canonicalized": 0,
-      "medianText": 1714,
-      "medianLinks": 40
+      "medianText": 1749,
+      "medianLinks": 41
     },
     "it|fullmetal-alchemist|regions": {
       "pages": 5,
       "indexable": 1,
       "noindex": 4,
       "canonicalized": 0,
-      "medianText": 857,
-      "medianLinks": 27
+      "medianText": 896,
+      "medianLinks": 28
     },
     "it|fullmetal-alchemist|regions:index": {
       "pages": 1,
       "indexable": 1,
       "noindex": 0,
       "canonicalized": 0,
-      "medianText": 868,
-      "medianLinks": 6
+      "medianText": 907,
+      "medianLinks": 7
     },
     "it|fullmetal-alchemist|timeline": {
       "pages": 1,
       "indexable": 1,
       "noindex": 0,
       "canonicalized": 0,
-      "medianText": 18622,
-      "medianLinks": 135
+      "medianText": 18661,
+      "medianLinks": 136
     },
     "it|hunter-x-hunter|abilities": {
       "pages": 73,
       "indexable": 59,
       "noindex": 14,
       "canonicalized": 0,
-      "medianText": 778,
-      "medianLinks": 3
+      "medianText": 864,
+      "medianLinks": 7
     },
     "it|hunter-x-hunter|abilities:index": {
       "pages": 1,
       "indexable": 1,
       "noindex": 0,
       "canonicalized": 0,
-      "medianText": 13455,
+      "medianText": 13441,
       "medianLinks": 73
     },
     "it|hunter-x-hunter|arcs": {
@@ -4475,15 +4883,15 @@
       "indexable": 8,
       "noindex": 0,
       "canonicalized": 0,
-      "medianText": 3027,
-      "medianLinks": 54
+      "medianText": 3066,
+      "medianLinks": 55
     },
     "it|hunter-x-hunter|arcs:index": {
       "pages": 1,
       "indexable": 1,
       "noindex": 0,
       "canonicalized": 0,
-      "medianText": 2756,
+      "medianText": 2742,
       "medianLinks": 8
     },
     "it|hunter-x-hunter|characters": {
@@ -4491,15 +4899,15 @@
       "indexable": 133,
       "noindex": 32,
       "canonicalized": 0,
-      "medianText": 1234,
-      "medianLinks": 13
+      "medianText": 1273,
+      "medianLinks": 14
     },
     "it|hunter-x-hunter|characters:index": {
       "pages": 1,
       "indexable": 1,
       "noindex": 0,
       "canonicalized": 0,
-      "medianText": 27849,
+      "medianText": 27835,
       "medianLinks": 165
     },
     "it|hunter-x-hunter|factions": {
@@ -4507,15 +4915,15 @@
       "indexable": 23,
       "noindex": 1,
       "canonicalized": 0,
-      "medianText": 1051,
-      "medianLinks": 11
+      "medianText": 1090,
+      "medianLinks": 12
     },
     "it|hunter-x-hunter|factions:index": {
       "pages": 1,
       "indexable": 1,
       "noindex": 0,
       "canonicalized": 0,
-      "medianText": 4854,
+      "medianText": 4840,
       "medianLinks": 24
     },
     "it|hunter-x-hunter|journeys": {
@@ -4523,87 +4931,87 @@
       "indexable": 16,
       "noindex": 0,
       "canonicalized": 4,
-      "medianText": 944,
-      "medianLinks": 14
+      "medianText": 983,
+      "medianLinks": 15
     },
     "it|hunter-x-hunter|journeys:index": {
       "pages": 1,
       "indexable": 1,
       "noindex": 0,
       "canonicalized": 0,
-      "medianText": 3903,
-      "medianLinks": 21
+      "medianText": 3942,
+      "medianLinks": 22
     },
     "it|hunter-x-hunter|landing": {
       "pages": 1,
       "indexable": 1,
       "noindex": 0,
       "canonicalized": 0,
-      "medianText": 11564,
-      "medianLinks": 112
+      "medianText": 11650,
+      "medianLinks": 114
     },
     "it|hunter-x-hunter|locations": {
       "pages": 77,
       "indexable": 48,
       "noindex": 29,
       "canonicalized": 0,
-      "medianText": 1388,
-      "medianLinks": 18
+      "medianText": 1427,
+      "medianLinks": 19
     },
     "it|hunter-x-hunter|locations:index": {
       "pages": 1,
       "indexable": 1,
       "noindex": 0,
       "canonicalized": 0,
-      "medianText": 12738,
-      "medianLinks": 78
+      "medianText": 12777,
+      "medianLinks": 79
     },
     "it|hunter-x-hunter|map": {
       "pages": 1,
       "indexable": 1,
       "noindex": 0,
       "canonicalized": 0,
-      "medianText": 4763,
-      "medianLinks": 117
+      "medianText": 4798,
+      "medianLinks": 118
     },
     "it|hunter-x-hunter|regions": {
       "pages": 17,
       "indexable": 5,
       "noindex": 12,
       "canonicalized": 0,
-      "medianText": 724,
-      "medianLinks": 8
+      "medianText": 763,
+      "medianLinks": 9
     },
     "it|hunter-x-hunter|regions:index": {
       "pages": 1,
       "indexable": 1,
       "noindex": 0,
       "canonicalized": 0,
-      "medianText": 2796,
-      "medianLinks": 18
+      "medianText": 2835,
+      "medianLinks": 19
     },
     "it|hunter-x-hunter|timeline": {
       "pages": 1,
       "indexable": 1,
       "noindex": 0,
       "canonicalized": 0,
-      "medianText": 30291,
-      "medianLinks": 352
+      "medianText": 30330,
+      "medianLinks": 353
     },
     "it|jujutsu-kaisen|abilities": {
       "pages": 68,
       "indexable": 68,
       "noindex": 0,
       "canonicalized": 0,
-      "medianText": 713,
-      "medianLinks": 4
+      "medianText": 866,
+      "medianLinks": 11
     },
     "it|jujutsu-kaisen|abilities:index": {
       "pages": 1,
       "indexable": 1,
       "noindex": 0,
       "canonicalized": 0,
-      "medianText": 16943,
+      "medianText": 16929,
       "medianLinks": 68
     },
     "it|jujutsu-kaisen|arcs": {
@@ -4611,15 +5019,15 @@
       "indexable": 13,
       "noindex": 0,
       "canonicalized": 0,
-      "medianText": 2252,
-      "medianLinks": 26
+      "medianText": 2291,
+      "medianLinks": 27
     },
     "it|jujutsu-kaisen|arcs:index": {
       "pages": 1,
       "indexable": 1,
       "noindex": 0,
       "canonicalized": 0,
-      "medianText": 5319,
+      "medianText": 5305,
       "medianLinks": 13
     },
     "it|jujutsu-kaisen|characters": {
@@ -4627,15 +5035,15 @@
       "indexable": 71,
       "noindex": 1,
       "canonicalized": 0,
-      "medianText": 1589,
-      "medianLinks": 17
+      "medianText": 1628,
+      "medianLinks": 18
     },
     "it|jujutsu-kaisen|characters:index": {
       "pages": 1,
       "indexable": 1,
       "noindex": 0,
       "canonicalized": 0,
-      "medianText": 21542,
+      "medianText": 21528,
       "medianLinks": 72
     },
     "it|jujutsu-kaisen|factions": {
@@ -4643,15 +5051,15 @@
       "indexable": 15,
       "noindex": 0,
       "canonicalized": 0,
-      "medianText": 2000,
-      "medianLinks": 20
+      "medianText": 2039,
+      "medianLinks": 21
     },
     "it|jujutsu-kaisen|factions:index": {
       "pages": 1,
       "indexable": 1,
       "noindex": 0,
       "canonicalized": 0,
-      "medianText": 4543,
+      "medianText": 4529,
       "medianLinks": 15
     },
     "it|jujutsu-kaisen|journeys": {
@@ -4659,87 +5067,87 @@
       "indexable": 12,
       "noindex": 0,
       "canonicalized": 12,
-      "medianText": 1162,
-      "medianLinks": 20
+      "medianText": 1201,
+      "medianLinks": 21
     },
     "it|jujutsu-kaisen|journeys:index": {
       "pages": 1,
       "indexable": 1,
       "noindex": 0,
       "canonicalized": 0,
-      "medianText": 4824,
-      "medianLinks": 25
+      "medianText": 4863,
+      "medianLinks": 26
     },
     "it|jujutsu-kaisen|landing": {
       "pages": 1,
       "indexable": 1,
       "noindex": 0,
       "canonicalized": 0,
-      "medianText": 15873,
-      "medianLinks": 109
+      "medianText": 15959,
+      "medianLinks": 111
     },
     "it|jujutsu-kaisen|locations": {
       "pages": 44,
       "indexable": 44,
       "noindex": 0,
       "canonicalized": 0,
-      "medianText": 1670,
-      "medianLinks": 35
+      "medianText": 1709,
+      "medianLinks": 36
     },
     "it|jujutsu-kaisen|locations:index": {
       "pages": 1,
       "indexable": 1,
       "noindex": 0,
       "canonicalized": 0,
-      "medianText": 10853,
-      "medianLinks": 45
+      "medianText": 10892,
+      "medianLinks": 46
     },
     "it|jujutsu-kaisen|map": {
       "pages": 1,
       "indexable": 1,
       "noindex": 0,
       "canonicalized": 0,
-      "medianText": 3965,
-      "medianLinks": 79
+      "medianText": 4000,
+      "medianLinks": 80
     },
     "it|jujutsu-kaisen|regions": {
       "pages": 12,
       "indexable": 7,
       "noindex": 5,
       "canonicalized": 0,
-      "medianText": 597,
-      "medianLinks": 4
+      "medianText": 636,
+      "medianLinks": 5
     },
     "it|jujutsu-kaisen|regions:index": {
       "pages": 1,
       "indexable": 1,
       "noindex": 0,
       "canonicalized": 0,
-      "medianText": 2444,
-      "medianLinks": 13
+      "medianText": 2483,
+      "medianLinks": 14
     },
     "it|jujutsu-kaisen|timeline": {
       "pages": 1,
       "indexable": 1,
       "noindex": 0,
       "canonicalized": 0,
-      "medianText": 27320,
-      "medianLinks": 260
+      "medianText": 27359,
+      "medianLinks": 261
     },
     "it|naruto|abilities": {
       "pages": 153,
       "indexable": 144,
       "noindex": 9,
       "canonicalized": 0,
-      "medianText": 692,
-      "medianLinks": 4
+      "medianText": 932,
+      "medianLinks": 12
     },
     "it|naruto|abilities:index": {
       "pages": 1,
       "indexable": 1,
       "noindex": 0,
       "canonicalized": 0,
-      "medianText": 32515,
+      "medianText": 32501,
       "medianLinks": 153
     },
     "it|naruto|arcs": {
@@ -4747,15 +5155,15 @@
       "indexable": 32,
       "noindex": 0,
       "canonicalized": 0,
-      "medianText": 1338,
-      "medianLinks": 16
+      "medianText": 1377,
+      "medianLinks": 17
     },
     "it|naruto|arcs:index": {
       "pages": 1,
       "indexable": 1,
       "noindex": 0,
       "canonicalized": 0,
-      "medianText": 8647,
+      "medianText": 8633,
       "medianLinks": 32
     },
     "it|naruto|characters": {
@@ -4763,15 +5171,15 @@
       "indexable": 218,
       "noindex": 35,
       "canonicalized": 0,
-      "medianText": 1003,
-      "medianLinks": 10
+      "medianText": 1042,
+      "medianLinks": 11
     },
     "it|naruto|characters:index": {
       "pages": 1,
       "indexable": 1,
       "noindex": 0,
       "canonicalized": 0,
-      "medianText": 42258,
+      "medianText": 42244,
       "medianLinks": 253
     },
     "it|naruto|factions": {
@@ -4779,15 +5187,15 @@
       "indexable": 57,
       "noindex": 0,
       "canonicalized": 0,
-      "medianText": 804,
-      "medianLinks": 8
+      "medianText": 843,
+      "medianLinks": 9
     },
     "it|naruto|factions:index": {
       "pages": 1,
       "indexable": 1,
       "noindex": 0,
       "canonicalized": 0,
-      "medianText": 13445,
+      "medianText": 13431,
       "medianLinks": 57
     },
     "it|naruto|journeys": {
@@ -4795,87 +5203,87 @@
       "indexable": 38,
       "noindex": 5,
       "canonicalized": 4,
-      "medianText": 771,
-      "medianLinks": 8
+      "medianText": 810,
+      "medianLinks": 9
     },
     "it|naruto|journeys:index": {
       "pages": 1,
       "indexable": 1,
       "noindex": 0,
       "canonicalized": 0,
-      "medianText": 5622,
-      "medianLinks": 48
+      "medianText": 5661,
+      "medianLinks": 49
     },
     "it|naruto|landing": {
       "pages": 1,
       "indexable": 1,
       "noindex": 0,
       "canonicalized": 0,
-      "medianText": 10247,
-      "medianLinks": 147
+      "medianText": 10333,
+      "medianLinks": 149
     },
     "it|naruto|locations": {
       "pages": 108,
       "indexable": 65,
       "noindex": 43,
       "canonicalized": 0,
-      "medianText": 989,
-      "medianLinks": 14
+      "medianText": 1040,
+      "medianLinks": 15
     },
     "it|naruto|locations:index": {
       "pages": 1,
       "indexable": 1,
       "noindex": 0,
       "canonicalized": 0,
-      "medianText": 11555,
-      "medianLinks": 109
+      "medianText": 11594,
+      "medianLinks": 110
     },
     "it|naruto|map": {
       "pages": 1,
       "indexable": 1,
       "noindex": 0,
       "canonicalized": 0,
-      "medianText": 5006,
-      "medianLinks": 153
+      "medianText": 5041,
+      "medianLinks": 154
     },
     "it|naruto|regions": {
       "pages": 27,
       "indexable": 9,
       "noindex": 18,
       "canonicalized": 0,
-      "medianText": 566,
-      "medianLinks": 9
+      "medianText": 605,
+      "medianLinks": 10
     },
     "it|naruto|regions:index": {
       "pages": 1,
       "indexable": 1,
       "noindex": 0,
       "canonicalized": 0,
-      "medianText": 2714,
-      "medianLinks": 28
+      "medianText": 2753,
+      "medianLinks": 29
     },
     "it|naruto|timeline": {
       "pages": 1,
       "indexable": 1,
       "noindex": 0,
       "canonicalized": 0,
-      "medianText": 36428,
-      "medianLinks": 435
+      "medianText": 36467,
+      "medianLinks": 436
     },
     "it|one-piece|abilities": {
       "pages": 125,
       "indexable": 119,
       "noindex": 6,
       "canonicalized": 0,
-      "medianText": 732,
-      "medianLinks": 4
+      "medianText": 788,
+      "medianLinks": 5
     },
     "it|one-piece|abilities:index": {
       "pages": 1,
       "indexable": 1,
       "noindex": 0,
       "canonicalized": 0,
-      "medianText": 18337,
+      "medianText": 18323,
       "medianLinks": 125
     },
     "it|one-piece|arcs": {
@@ -4883,15 +5291,15 @@
       "indexable": 37,
       "noindex": 0,
       "canonicalized": 0,
-      "medianText": 2292,
-      "medianLinks": 24
+      "medianText": 2331,
+      "medianLinks": 25
     },
     "it|one-piece|arcs:index": {
       "pages": 1,
       "indexable": 1,
       "noindex": 0,
       "canonicalized": 0,
-      "medianText": 13798,
+      "medianText": 13784,
       "medianLinks": 37
     },
     "it|one-piece|characters": {
@@ -4899,15 +5307,15 @@
       "indexable": 409,
       "noindex": 9,
       "canonicalized": 0,
-      "medianText": 910,
-      "medianLinks": 8
+      "medianText": 949,
+      "medianLinks": 9
     },
     "it|one-piece|characters:index": {
       "pages": 1,
       "indexable": 1,
       "noindex": 0,
       "canonicalized": 0,
-      "medianText": 62421,
+      "medianText": 62407,
       "medianLinks": 418
     },
     "it|one-piece|factions": {
@@ -4915,15 +5323,15 @@
       "indexable": 73,
       "noindex": 10,
       "canonicalized": 0,
-      "medianText": 909,
-      "medianLinks": 9
+      "medianText": 948,
+      "medianLinks": 10
     },
     "it|one-piece|factions:index": {
       "pages": 1,
       "indexable": 1,
       "noindex": 0,
       "canonicalized": 0,
-      "medianText": 13494,
+      "medianText": 13480,
       "medianLinks": 83
     },
     "it|one-piece|journeys": {
@@ -4931,72 +5339,208 @@
       "indexable": 22,
       "noindex": 0,
       "canonicalized": 24,
-      "medianText": 719,
-      "medianLinks": 7
+      "medianText": 758,
+      "medianLinks": 8
     },
     "it|one-piece|journeys:index": {
       "pages": 1,
       "indexable": 1,
       "noindex": 0,
       "canonicalized": 0,
-      "medianText": 8134,
-      "medianLinks": 47
+      "medianText": 8173,
+      "medianLinks": 48
     },
     "it|one-piece|landing": {
       "pages": 1,
       "indexable": 1,
       "noindex": 0,
       "canonicalized": 0,
-      "medianText": 13423,
-      "medianLinks": 150
+      "medianText": 13509,
+      "medianLinks": 152
     },
     "it|one-piece|locations": {
       "pages": 330,
       "indexable": 137,
       "noindex": 193,
       "canonicalized": 0,
-      "medianText": 1188,
-      "medianLinks": 17
+      "medianText": 1227,
+      "medianLinks": 18
     },
     "it|one-piece|locations:index": {
       "pages": 2,
       "indexable": 2,
       "noindex": 0,
       "canonicalized": 0,
-      "medianText": 23167,
-      "medianLinks": 151
+      "medianText": 23206,
+      "medianLinks": 152
     },
     "it|one-piece|map": {
       "pages": 1,
       "indexable": 1,
       "noindex": 0,
       "canonicalized": 0,
-      "medianText": 9742,
-      "medianLinks": 263
+      "medianText": 9777,
+      "medianLinks": 264
     },
     "it|one-piece|regions": {
       "pages": 8,
       "indexable": 8,
       "noindex": 0,
       "canonicalized": 0,
-      "medianText": 1067,
-      "medianLinks": 21
+      "medianText": 1106,
+      "medianLinks": 22
     },
     "it|one-piece|regions:index": {
       "pages": 1,
       "indexable": 1,
       "noindex": 0,
       "canonicalized": 0,
-      "medianText": 2418,
-      "medianLinks": 9
+      "medianText": 2457,
+      "medianLinks": 10
     },
     "it|one-piece|timeline": {
       "pages": 2,
       "indexable": 2,
       "noindex": 0,
       "canonicalized": 0,
-      "medianText": 11982,
-      "medianLinks": 138
+      "medianText": 12021,
+      "medianLinks": 139
+    },
+    "it|solo-leveling|abilities": {
+      "pages": 18,
+      "indexable": 18,
+      "noindex": 0,
+      "canonicalized": 0,
+      "medianText": 1037,
+      "medianLinks": 12
+    },
+    "it|solo-leveling|abilities:index": {
+      "pages": 1,
+      "indexable": 1,
+      "noindex": 0,
+      "canonicalized": 0,
+      "medianText": 4568,
+      "medianLinks": 18
+    },
+    "it|solo-leveling|arcs": {
+      "pages": 22,
+      "indexable": 22,
+      "noindex": 0,
+      "canonicalized": 0,
+      "medianText": 1630,
+      "medianLinks": 11
+    },
+    "it|solo-leveling|arcs:index": {
+      "pages": 1,
+      "indexable": 1,
+      "noindex": 0,
+      "canonicalized": 0,
+      "medianText": 9186,
+      "medianLinks": 22
+    },
+    "it|solo-leveling|characters": {
+      "pages": 49,
+      "indexable": 49,
+      "noindex": 0,
+      "canonicalized": 0,
+      "medianText": 1502,
+      "medianLinks": 11
+    },
+    "it|solo-leveling|characters:index": {
+      "pages": 1,
+      "indexable": 1,
+      "noindex": 0,
+      "canonicalized": 0,
+      "medianText": 7527,
+      "medianLinks": 49
+    },
+    "it|solo-leveling|factions": {
+      "pages": 11,
+      "indexable": 11,
+      "noindex": 0,
+      "canonicalized": 0,
+      "medianText": 2060,
+      "medianLinks": 14
+    },
+    "it|solo-leveling|factions:index": {
+      "pages": 1,
+      "indexable": 1,
+      "noindex": 0,
+      "canonicalized": 0,
+      "medianText": 2278,
+      "medianLinks": 11
+    },
+    "it|solo-leveling|journeys": {
+      "pages": 2,
+      "indexable": 0,
+      "noindex": 0,
+      "canonicalized": 2,
+      "medianText": 0,
+      "medianLinks": 0
+    },
+    "it|solo-leveling|journeys:index": {
+      "pages": 1,
+      "indexable": 1,
+      "noindex": 0,
+      "canonicalized": 0,
+      "medianText": 757,
+      "medianLinks": 4
+    },
+    "it|solo-leveling|landing": {
+      "pages": 1,
+      "indexable": 1,
+      "noindex": 0,
+      "canonicalized": 0,
+      "medianText": 9353,
+      "medianLinks": 98
+    },
+    "it|solo-leveling|locations": {
+      "pages": 13,
+      "indexable": 13,
+      "noindex": 0,
+      "canonicalized": 0,
+      "medianText": 1898,
+      "medianLinks": 21
+    },
+    "it|solo-leveling|locations:index": {
+      "pages": 1,
+      "indexable": 1,
+      "noindex": 0,
+      "canonicalized": 0,
+      "medianText": 2091,
+      "medianLinks": 15
+    },
+    "it|solo-leveling|map": {
+      "pages": 1,
+      "indexable": 1,
+      "noindex": 0,
+      "canonicalized": 0,
+      "medianText": 2188,
+      "medianLinks": 31
+    },
+    "it|solo-leveling|regions": {
+      "pages": 4,
+      "indexable": 4,
+      "noindex": 0,
+      "canonicalized": 0,
+      "medianText": 752,
+      "medianLinks": 5
+    },
+    "it|solo-leveling|regions:index": {
+      "pages": 1,
+      "indexable": 1,
+      "noindex": 0,
+      "canonicalized": 0,
+      "medianText": 1608,
+      "medianLinks": 6
+    },
+    "it|solo-leveling|timeline": {
+      "pages": 1,
+      "indexable": 1,
+      "noindex": 0,
+      "canonicalized": 0,
+      "medianText": 18994,
+      "medianLinks": 147
     },
     "it|toriko|landing": {
       "pages": 1,

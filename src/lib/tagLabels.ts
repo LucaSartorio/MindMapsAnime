@@ -124,6 +124,8 @@ export const TAG_LABELS: Record<string, Localizable> = {
   inframondo: { it: 'Inframondo', en: 'Underworld', es: 'Inframundo', ja: '冥域', fr: 'Monde souterrain', de: 'Unterwelt' },
   'yuki tabata': 'Yūki Tabata',
   /* --- Generi e temi (tag dei mondi) --- */
+  manhwa: { it: 'Manhwa', en: 'Manhwa', es: 'Manhwa', ja: 'マンファ', fr: 'Manhwa', de: 'Manhwa' },
+  webtoon: { it: 'Webtoon', en: 'Webtoon', es: 'Webtoon', ja: 'ウェブトゥーン', fr: 'Webtoon', de: 'Webtoon' },
   shonen: { it: 'Shōnen', en: 'Shōnen', ja: '少年', fr: 'Shōnen', de: 'Shōnen', es: 'Shōnen' },
   azione: { it: 'Azione', en: 'Action', ja: 'アクション', fr: 'Action', de: 'Action', es: 'Acción' },
   fantasy: {
@@ -223,7 +225,16 @@ export const TAG_LABELS: Record<string, Localizable> = {
     fr: 'Koyoharu Gotouge', de: 'Koyoharu Gotouge', es: 'Koyoharu Gotouge',
   },
 
+  chugong: {
+    it: 'Chugong', en: 'Chugong', ja: 'チュゴン',
+    fr: 'Chugong', de: 'Chugong', es: 'Chugong',
+  },
+
   /* --- Riviste / editori --- */
+  'd&c media': {
+    it: 'D&C Media', en: 'D&C Media', ja: 'D&C MEDIA',
+    fr: 'D&C Media', de: 'D&C Media', es: 'D&C Media',
+  },
   jump: {
     it: 'Weekly Shōnen Jump', en: 'Weekly Shōnen Jump', ja: '週刊少年ジャンプ',
     fr: 'Weekly Shōnen Jump', de: 'Weekly Shōnen Jump', es: 'Weekly Shōnen Jump',
@@ -242,6 +253,13 @@ export const TAG_LABELS: Record<string, Localizable> = {
   },
 
   /* --- Geografia e ambienti (tag di nazioni e confini) --- */
+  corea: { it: 'Corea', en: 'Korea', es: 'Corea', ja: '韓国', fr: 'Corée', de: 'Korea' },
+  giappone: { it: 'Giappone', en: 'Japan', es: 'Japón', ja: '日本', fr: 'Japon', de: 'Japan' },
+  'stati-uniti': { it: 'Stati Uniti', en: 'United States', es: 'Estados Unidos', ja: 'アメリカ合衆国', fr: 'États-Unis', de: 'Vereinigte Staaten' },
+  cina: { it: 'Cina', en: 'China', es: 'China', ja: '中国', fr: 'Chine', de: 'China' },
+  paese: { it: 'Paese', en: 'Country', es: 'País', ja: '国', fr: 'Pays', de: 'Land' },
+  'altro-mondo': { it: 'Altro mondo', en: 'Other world', es: 'Otro mundo', ja: '異界', fr: 'Autre monde', de: 'Andere Welt' },
+  'associazione-hunter': { it: 'Associazione Hunter', en: 'Hunter Association', es: 'Asociación de Cazadores', ja: 'ハンター協会', fr: 'Association des chasseurs', de: 'Jägervereinigung' },
   mare: { it: 'Mare', en: 'Sea', ja: '海', fr: 'Mer', de: 'Meer', es: 'Mar' },
   isole: { it: 'Isole', en: 'Islands', ja: '島々', fr: 'Îles', de: 'Inseln', es: 'Islas' },
   continente: {
