@@ -85,6 +85,11 @@ export const slCharactersWorld: Character[] = [
     gender: 'male',
     status: 'alive',
     referenceStatus: 'needs_verification',
+    relationships: [
+      { targetCharacterId: 'char-sl-thomas-andre', label: { it: 'Anche lui Hunter di livello nazionale: Andre è il primo della classifica, lui il quarto', en: 'Also a National Level Hunter: Andre is ranked first, he is ranked fourth' } },
+      { targetCharacterId: 'char-sl-liu-zhigang', label: { it: 'Anche lui Hunter di livello nazionale: Liu è il secondo della classifica', en: 'Also a National Level Hunter: Liu is ranked second' } },
+      { targetCharacterId: 'char-sl-christopher-reed', label: { it: 'Anche lui Hunter di livello nazionale: Reed è il terzo della classifica', en: 'Also a National Level Hunter: Reed is ranked third' } },
+    ],
     shortDescription: {
       it: "L'Hunter indiano di livello nazionale, quarto della classifica, che non compare mai di persona nel webtoon.",
       en: 'The Indian National Level Hunter, ranked fourth, who never appears in person in the webtoon.',
@@ -130,6 +135,9 @@ export const slCharactersWorld: Character[] = [
     ninjaRank: 's',
     gender: 'male',
     status: 'deceased',
+    relationships: [
+      { targetCharacterId: 'char-sl-matsumoto-shigeo', label: { it: "Il presidente dell'Associazione giapponese che manda il suo gruppo a Jeju", en: 'The Japanese Association chairman who sends his group to Jeju' } },
+    ],
     shortDescription: {
       it: "Il più forte Hunter giapponese, di rango S, ucciso con un colpo dal Re delle Formiche a Jeju.",
       en: 'The strongest Japanese Hunter, an S-rank, killed in one blow by the Ant King on Jeju.',
@@ -149,6 +157,9 @@ export const slCharactersWorld: Character[] = [
     gender: 'male',
     status: 'alive',
     referenceStatus: 'needs_verification',
+    relationships: [
+      { targetCharacterId: 'char-sl-goto-ryuji', label: { it: 'Manda il suo gruppo a Jeju per rivendicare l\'isola', en: 'Sends his group to Jeju to claim the island' } },
+    ],
     shortDescription: {
       it: "Il presidente dell'Associazione Hunter giapponese, manipolatore, che voleva sfruttare la situazione di Jeju.",
       en: 'The chairman of the Japanese Hunters Association, a manipulator who wanted to exploit the Jeju situation.',

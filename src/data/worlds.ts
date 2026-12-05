@@ -1276,6 +1276,16 @@ export const animeWorlds: AnimeWorld[] = [
       nationTerm: { it: 'Paese', en: 'Country', ja: '国', fr: 'Pays', de: 'Land', es: 'País' },
       factionsTerm: { it: 'Gilde & Organizzazioni', en: 'Guilds & Organizations', ja: 'ギルドと組織', fr: 'Guildes & Organisations', de: 'Gilden & Organisationen', es: 'Gremios y organizaciones' },
       placesTerm: { it: 'luoghi', en: 'places', ja: '場所', fr: 'lieux', de: 'Orte', es: 'lugares' },
+      featured: {
+        factions: [
+          'faction-sl-shadow-army',
+          'faction-sl-korean-hunters-association',
+          'faction-sl-hunters-guild',
+          'faction-sl-white-tiger-guild',
+          'faction-sl-monarchs',
+          'faction-sl-rulers',
+        ],
+      },
     },
   },
 ];

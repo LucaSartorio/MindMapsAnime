@@ -12,6 +12,11 @@ import { slCharactersMonarchs } from './charactersMonarchs';
 import { slArcs } from './arcs';
 import { slEventsSeason1 } from './eventsSeason1';
 import { slEventsSeason2 } from './eventsSeason2';
+import { slFactions } from './factions';
+import { slStructure } from './structure';
+import { slFamily } from './family';
+import { withFactionExtras } from '../shared/factionKit';
+import { withFamily } from '../shared/familyKit';
 
 const soloLeveling = animeWorlds.find((w) => w.slug === 'sololeveling')!;
 
@@ -34,19 +39,22 @@ const arcs: StoryArc[] = slArcs.map((arc) => ({
  *
  * Il mondo si costruisce a batch verificati (`/add-anime-world`): stato, fonti e ledger in
  * `docs/world-pipeline/sololeveling.md`.
+ * Famiglia (`family.ts`) e organigrammi (`structure.ts`) sono applicati sopra il dataset di base.
  * Prefisso degli id: `sl` (`char-sl-…`, `loc-sl-…`, `evt-sl-…`, `arc-sl-…`, `faction-sl-…`).
  */
-export const slDataset: WorldDataset = {
+const slBaseDataset: WorldDataset = {
   world: soloLeveling,
   mapLevels: slMapLevels,
   nations: slNations,
   boundaries: slBoundaries,
   locations: slLocations,
   characters: [...slCharactersKorea, ...slCharactersShadows, ...slCharactersWorld, ...slCharactersMonarchs],
-  factions: [],
+  factions: slFactions,
   arcs,
   events,
   routes: [],
   jutsu: [],
   assets: slAssets,
 };
+
+export const slDataset: WorldDataset = withFactionExtras(withFamily(slBaseDataset, slFamily, 'char-sl-'), slStructure);

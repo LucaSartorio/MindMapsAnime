@@ -16,7 +16,7 @@
   authors: web novel by Daul 2023-2025, webtoon by Daul/JIN/Brix from 2024, protagonist Sung Suho) →
   **`uncertain`** (owner decision 2026-12-05), never feeds `mangaChapters` (separate numbering); film *Beyond the System* (announced 2026-07-03, no content known) → not modelled.
 - id prefix: `sl` (`char-sl-…`, `loc-sl-…`, `evt-sl-…`, `arc-sl-…`, `faction-sl-…`); dataset export `slDataset`
-- last update: 2026-12-05 · next step: batch 7 — factions, relations, family
+- last update: 2026-12-05 · next step: batch 8 — battles, map markers (no tournaments)
 
 ## Model mapping (discovery, to confirm per batch with sources)
 
@@ -45,7 +45,7 @@
 | 4 | places, nations/regions | done | nations 4 (South Korea, Japan, United States, China; all verified); boundaries 14 (world 6 incl. India/Germany without nation, korea 3, dungeons 5 `special_area`); locations 13 (10 verified / 3 needs_verification: Tokyo S-rank Gate, Seoul, Chaos World; Chaos World also `uncertain`); `nationId` on 10 characters | 83d3e6d (data) · ffd12bc (pins) · 5cb55aa (texts, Gate) · (this commit) | `nations.ts`, `boundaries.ts` (geometry only from generated `SL_AREA_GEOMETRY`), `locations.ts`; `sl-map-korea` opened by `loc-sl-south-korea`, `sl-map-dungeons` by the **symbolic** `loc-sl-gates` (owner decision 2026-12-05: a marker of the Gate phenomenon placed in the open Atlantic, not a place). Pins only from the generator (`PINS_BY_LEVEL` + `check_pins`: inside its area ≥ 4 from the edge, clear of drawn labels, ≥ 45 apart; symbolic pins outside every area/land/decoration). Korea HQ of the Association, Seoul districts, Busan, Brazil, Cartenon Temple (name only in S25) not modelled. Public texts made provenance-free (like FMA 11b): 30 entities rewritten; this made 4 pages thin (Siddharth, Legia, Sillad, United States) — not padded, to be enriched by events/factions. Browser check (temporary local `available`, restored): no console errors, pins clickable, Korea and dungeons levels render; needs_verification pins hidden by default (`showUnverified`) |
 | 5 | arcs | done | arcs 22 (all canon, all needs_verification; 21 webtoon ch. 1-179 contiguous + side story 180-200); `saga` Season 1 (arcs 1-14, ch. 1-110) / Season 2 (15-21) / side story | (this commit) | `arcs.ts`; editorial 22-arc division (S20-S24, one lineage: arcs 14-20 NOT confirmable — Kakao/Tapas show no chapter titles); ch. 61 kept shared by arcs 9/10 as all lists do; arc 22 named "Side story", not the community label "Academy" (S13 describes side episodes + epilogue); anime episodes for arcs 1-14 from S22/S24 (+ S18/S34/S35: S2 ends at ch. 110 = ep. 25), approximate; no arc for ReAwakening (recap, no story of its own); `eventIds` derived in `index.ts`; links: arc `characterIds`/`locationIds`/`nationIds` + `arcIds` on 7 locations. Effect: characters indexable 28 → 30/32 (Legia, Sillad), loc_no_arc 13 → 6. Kang Taeshik, Kargalgan, the Architect named in arc text only (no entity yet) |
 | 6 | events | done | events 59 (all canon; 0 verified / 59 needs_verification); ≥ 1 per arc (A19 8, A13/A15/A17/A20 4); 4 backstory; webtoon coverage 200/200 ch. (100 %), 0 gaps ≥ 5 | (this commit) | `eventHelpers.ts`, `periods.ts` (7 editorial phases, no in-story dates), `eventsSeason1.ts` (29), `eventsSeason2.ts` (30); `mangaChapters` = the arc's range only (no source pins a narrower chapter), 3 backstory events without chapter/arc; `animeEpisodes` arc-level for arcs 1-13. **Caveat**: about a dozen events rest only on S25 (fandom-derived mirror, discovery-grade) — kept as needs_verification, listed in the ledger; first candidates for removal if a check contradicts them. Effects: orphans 0 (chars, locations, arcs), char_no_event 32 → 2 (Baek Yoonho, Iron), loc_no_event 13 → 1, Choi Jongin indexable (31/32); still thin: Siddharth, nations United States and China. Orchestrator aligned two arc texts with the events (Kamish's Wrath not in the conference arc; Final Battle: Ashborn's succession happens earlier, the Rulers kill Antares) |
-| 7 | factions, relations, family | todo | | | |
+| 7 | factions, relations, family | done | factions 11 (8 organization, 1 army, 2 race; 4 verified / 7 needs_verification); structure 9 factions (2 successions); family 3 links; `factionIds` on 28 events; relations added for 7 characters | (this commit) | `factions.ts`, `structure.ts` (`factionKit`), `family.ts` (`familyKit`); `config.featured.factions` (6) in `worlds.ts`. Family = Ilhwan + Park Kyunghye → Jinwoo, Jinah; revised-timeline marriages NOT in the tree (the model cannot carry the single-source caveat: they stay in `relationships` labels). Skipped: Fiend, Fame, Reapers (master's name only), "China Guild Association" (fan label), Asura Guild and Itarim (Ragnarok), US Federal Bureau of Hunters (fan database). Knights Guild kept with no member entity. `evt-sl-red-gate-incident` got Iron and Baek Yoonho (+ one sentence it/en). Effects: factions 11/11 indexable, characters 32/32, char_no_event 0; still thin: nations United States, China |
 | 8 | battles, tournaments, markers | todo | | | no tournaments |
 | 9 | power system | todo | | | |
 | 10 | routes, secondary chars, portraits | todo | | | |
@@ -96,6 +96,11 @@
 | S38 | Beebom, "National Level Hunters, Explained" (beebom.com/solo-leveling-national-level-hunters-explained) | editorial | National Level Hunters, Gates ≈ 10 years before | web fetch |
 | S39 | AnimeHunch, "What are Gates & Dungeons in Solo Leveling" | editorial | Gates and dungeons (no year given) | web fetch |
 | S40 | search summaries (TV Tropes, AnimeHunch, Fandom) on when the Gates appeared | mixed | "about ten years ago" | search only |
+| S41 | Beebom, "10 Most Powerful Hunter Guilds in Solo Leveling, Ranked" (beebom.com/strongest-hunter-guilds-solo-leveling) | editorial | guilds, masters, members | web fetch |
+| S42 | FandomWire, "Solo Leveling: Strongest Guilds in the Series, Ranked" | editorial | guilds | web fetch |
+| S43 | search summaries on the Red Gate arc (Sportskeeda and others) | mixed | White Tiger, Kim Chul, Baek Yoonho | search only |
+| S44 | search summaries on the Scavenger Guild | mixed | Scavenger Guild | search only |
+| S45 | search summaries on the Draw Sword Guild | mixed | Draw Sword Guild | search only |
 
 Not reachable (no bypass attempted): Fandom wiki (402), Namuwiki, ANN, Crunchyroll, official anime site, Wikiwand,
 SciFi Japan (403), KakaoPage content (client-side app). Rejected: notices.mce.ca.gov "season 3" pages (spam mirrors).
@@ -156,11 +161,22 @@ matter are recorded here.
 | evt-sl-jeju-fourth-raid-goto-dies | Goto and Min Byung-gu die; Choi Jongin present | S1, S25 | unverified | Choi only from S25 |
 | evt-sl-time-rewound-cup-of-reincarnation | the Rulers rewind time by 10 years | S1 ("revised timeline"), S25 ("10 years") | unverified | |
 | evt-sl-side-story-* | Giants vs shadow army; Jinwoo and Cha Hae-In | S13 | unverified | generic press-release content |
+| faction-sl-korean-hunters-association | chairmen Go Gunhee → Woo Jinchul; surveillance team (Woo, Kang Taeshik) | S1, S36 | verified (chairmen) / unverified (team) | no HQ modelled |
+| faction-sl-japanese-hunters-association | Matsumoto chairman; sends Goto's group to Jeju | S1 | unverified | |
+| faction-sl-hunters-guild | master Choi Jongin; Cha Hae-In vice master; Strike Team B | S1; S41, S42 | verified (master) / unverified (Cha's role, team) | |
+| faction-sl-white-tiger-guild | master Baek Yoonho; Kim Chul (Iron) member; founded by Hunters who left Fiend | S1, S41, S42, S27, S43 | unverified | |
+| faction-sl-ahjin-guild | Jinwoo founder, Yoo Jinho vice; name suggested by Jinah; Cha Hae-In joins | S1 (unnamed), S41, S42, S25 | unverified | |
+| faction-sl-knights-guild | master Park Jongsoo, A-ranks only; Jinwoo's first contract | S1, S41, S25 | unverified | no member entity |
+| faction-sl-scavenger-guild | US guild; Thomas Andre head; Hwang Dongsoo member | S41, S42, S44 | unverified | S1 silent; FandomWire says master unnamed |
+| faction-sl-draw-sword-guild | Japan; Goto master; 7 of 11 S-ranks killed by the Ant King; Reiji Sugimoto succeeds | S41, S42, S45 | unverified | S1 silent |
+| faction-sl-rulers | vessels: Andre, Liu, Reed, Siddharth, Go Gunhee, Ilhwan | S1 | unverified | Ashborn not a member (disputed wording) |
+| faction-sl-shadow-army | Bellion Grand Marshal; Igris, Beru marshals | S1 | verified | |
+| (family) | revised-timeline marriages | S1 | unverified | not in the family tree, only in relationship labels |
 
 ## Open issues
 
 - Not yet checked by hand: double-click on the South Korea / Gate pin switching to its sub-map (Playwright could not trigger it; the modal's "show sub-map" button was not exercised). Recheck in the browser at the publication gate.
-- Thin pages (noindex) to enrich with real facts in batches 5-10: Choi Jongin, Siddharth Bachchan, Legia, Sillad, United States, China.
+- Thin pages (noindex) still open after batch 7: nations United States and China (need one more sourced link or fact; no padding).
 - Public texts carry no provenance (sources/ledger only here): keep it that way in every batch.
 - Ragnarok flag decided (owner 2026-12-05): Ragnarok entities (Sung Suho, …) get `canonStatus: 'uncertain'` + a
   ledger row "official sequel by other authors, outside the webtoon perimeter"; their chapters are never written in

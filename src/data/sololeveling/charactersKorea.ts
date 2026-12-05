@@ -138,6 +138,7 @@ export const slCharactersKorea: Character[] = [
     allies: ['char-sl-sung-jinwoo', 'char-sl-yoo-jinho'],
     relationships: [
       { targetCharacterId: 'char-sl-sung-jinwoo', label: { it: 'Si innamora di lui dopo che l\'ha salvata; lo sposa nella linea temporale rivista', en: 'Falls for him after he saves her; marries him in the revised timeline' } },
+      { targetCharacterId: 'char-sl-choi-jongin', label: { it: 'Vicecapo della Gilda degli Hunter, di cui lui è capogilda', en: 'Vice master of the Hunters Guild, of which he is guild master' } },
     ],
     shortDescription: {
       it: "La spadaccina di rango S, l'unica donna di rango S della Corea, che si lega a Jinwoo.",
@@ -277,6 +278,11 @@ export const slCharactersKorea: Character[] = [
     gender: 'male',
     status: 'alive',
     allies: ['char-sl-sung-jinwoo'],
+    relationships: [
+      { targetCharacterId: 'char-sl-sung-jinwoo', label: { it: 'Il primo Hunter di rango S a capire che Jinwoo può crescere', en: 'The first S-rank to realise that Jinwoo can grow' } },
+      { targetCharacterId: 'char-sl-iron', label: { it: 'Kim Chul, tank della sua gilda, poi ombra di Jinwoo', en: 'Kim Chul, a tank of his guild, later Jinwoo\'s shadow' } },
+      { targetCharacterId: 'char-sl-choi-jongin', label: { it: 'Anche lui capogilda: le due gilde sono tra le più forti della Corea', en: 'A guild master like him: the two guilds are among the strongest in Korea' } },
+    ],
     shortDescription: {
       it: 'Hunter di rango S, capogilda della Gilda della Tigre Bianca e specialista della magia di trasformazione.',
       en: 'An S-rank Hunter, guild master of the White Tiger Guild and a transformation-magic specialist.',
@@ -298,6 +304,10 @@ export const slCharactersKorea: Character[] = [
     gender: 'male',
     status: 'alive',
     allies: ['char-sl-baek-yoonho'],
+    relationships: [
+      { targetCharacterId: 'char-sl-cha-hae-in', label: { it: 'Capogilda di cui lei è vicecapo', en: 'Guild master whose vice master she is' } },
+      { targetCharacterId: 'char-sl-sung-jinwoo', label: { it: 'Jinwoo si unisce a una squadra della sua gilda per un Gate di rango A', en: 'Jinwoo joins a team of his guild for an A-rank Gate' } },
+    ],
     shortDescription: {
       it: 'Hunter di rango S, capogilda della Gilda degli Hunter e maestro della magia del fuoco.',
       en: 'An S-rank Hunter, guild master of the Hunters Guild and a fire-magic user.',
