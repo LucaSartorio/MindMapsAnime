@@ -1217,6 +1217,61 @@ export const animeWorlds: AnimeWorld[] = [
       },
     },
   },
+  {
+    id: 'world-sololeveling',
+    slug: 'sololeveling',
+    urlSlug: 'solo-leveling',
+    title: {
+      it: 'Solo Leveling',
+      en: 'Solo Leveling',
+      ja: '俺だけレベルアップな件',
+      fr: 'Solo Leveling',
+      de: 'Solo Leveling',
+      es: 'Solo Leveling',
+    },
+    subtitle: {
+      it: 'Hunter, Gate e dungeon',
+      en: 'Hunters, Gates and dungeons',
+      ja: 'ハンター、ゲート、ダンジョン',
+      fr: 'Chasseurs, portails et donjons',
+      de: 'Jäger, Tore und Dungeons',
+      es: 'Cazadores, portales y mazmorras',
+    },
+    description: {
+      it: 'Il mondo di Solo Leveling è in arrivo: i Gate e i dungeon apparsi sulla Terra, gli Hunter classificati per rango e le loro gilde, la Corea e i paesi coinvolti nella storia di Sung Jinwoo, dal Doppio Dungeon alla guerra dei Monarchi.',
+      en: 'The world of Solo Leveling is coming: the Gates and dungeons that appeared on Earth, the ranked Hunters and their guilds, Korea and the countries drawn into Sung Jinwoo\'s story, from the Double Dungeon to the war of the Monarchs.',
+      ja: '『俺だけレベルアップな件』の世界が近日公開。地球に現れたゲートとダンジョン、ランク分けされたハンターとギルド、韓国と物語に関わる国々——二重ダンジョンから君主たちの戦争まで。',
+      fr: 'Le monde de Solo Leveling arrive bientôt : les portails et donjons apparus sur Terre, les chasseurs classés par rang et leurs guildes, la Corée et les pays entraînés dans l’histoire de Sung Jinwoo, du Double Donjon à la guerre des Monarques.',
+      de: 'Die Welt von Solo Leveling kommt bald: die Tore und Dungeons, die auf der Erde erschienen sind, die nach Rang eingestuften Jäger und ihre Gilden, Korea und die Länder, die in Sung Jinwoos Geschichte hineingezogen werden, vom Doppel-Dungeon bis zum Krieg der Monarchen.',
+      es: 'El mundo de Solo Leveling está en camino: los portales y mazmorras aparecidos en la Tierra, los cazadores clasificados por rango y sus gremios, Corea y los países arrastrados a la historia de Sung Jinwoo, de la Doble Mazmorra a la guerra de los Monarcas.',
+    },
+    status: 'coming_soon',
+    theme: {
+      primary: '#6d5ce8',
+      accent: '#38bdf8',
+      highlight: '#a78bfa',
+      background: '#0c0d11',
+    },
+    availableMapLevelIds: [],
+    tags: ['manhwa', 'webtoon', 'chugong', 'd&c media'],
+    metadata: {
+      author: 'Chugong',
+      artist: 'DUBU (REDICE STUDIO)',
+      publisher: 'D&C Media',
+      yearStart: 2018,
+      yearEnd: 2023,
+    },
+    config: {
+      ability: {
+        term: { it: 'Abilità', en: 'Skills', ja: 'スキル', fr: 'Compétences', de: 'Fähigkeiten', es: 'Habilidades' },
+        categoryTerm: { it: 'Tipo', en: 'Type', ja: 'タイプ', fr: 'Type', de: 'Typ', es: 'Tipo' },
+      },
+      characterRank: { term: { it: 'Rango Hunter', en: 'Hunter rank', ja: 'ハンターランク', fr: 'Rang de chasseur', de: 'Jägerrang', es: 'Rango de cazador' } },
+      nationTerm: { it: 'Paese', en: 'Country', ja: '国', fr: 'Pays', de: 'Land', es: 'País' },
+      factionsTerm: { it: 'Gilde & Organizzazioni', en: 'Guilds & Organizations', ja: 'ギルドと組織', fr: 'Guildes & Organisations', de: 'Gilden & Organisationen', es: 'Gremios y organizaciones' },
+      placesTerm: { it: 'luoghi', en: 'places', ja: '場所', fr: 'lieux', de: 'Orte', es: 'lugares' },
+    },
+  },
 ];
 
 /** Recupera un mondo tramite slug. */

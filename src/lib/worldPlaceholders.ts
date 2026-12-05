@@ -181,6 +181,11 @@ const WORLD_STYLES: Record<string, WorldPlaceholderStyle> = {
     ability: 'slash',
     emblem: 'crest_star',
     ink: '#e8b647',
+  },  sololeveling: {
+    character: 'aura',
+    ability: 'spark',
+    emblem: 'badge',
+    ink: '#7c6cf0', // l'aura viola dell'esercito delle ombre
   },
 };
 
