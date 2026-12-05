@@ -119,8 +119,8 @@ export const slCharactersKorea: Character[] = [
       en: "Jinwoo's father, an S-rank Hunter who vanished in a dungeon about ten years before the story begins.",
     },
     longDescription: {
-      it: "Ilhwan era un Hunter di rango S ed è scomparso in un dungeon circa dieci anni prima degli eventi principali, lasciando la famiglia. Secondo la wiki inglese è uno dei «vasi» dei Sovrani; muore tra le braccia del figlio e viene riportato in vita dalla nuova linea temporale creata alla fine. Chiede poi ai Sovrani di cancellargli i ricordi per non gravare sui familiari. Lo stato (vivo/morto) dipende dalla linea temporale: i dettagli su Sovrani e rinascita vengono da una sola fonte e restano da verificare.",
-      en: "Ilhwan was an S-rank Hunter and vanished in a dungeon roughly ten years before the main events, leaving his family behind. According to the English Wikipedia he is one of the Rulers' vessels; he dies in his son's arms and is brought back by the new timeline created at the end. He then asks the Rulers to erase his memories so he will not burden his family. His status depends on the timeline: the details about the Rulers and the rebirth come from a single source and still need checking.",
+      it: "Ilhwan era un Hunter di rango S ed è scomparso in un dungeon circa dieci anni prima degli eventi principali, lasciando la famiglia. È uno dei «vasi» dei Sovrani; muore tra le braccia del figlio e viene riportato in vita dalla nuova linea temporale creata alla fine. Chiede poi ai Sovrani di cancellargli i ricordi per non gravare sui familiari. Lo stato (vivo/morto) dipende dalla linea temporale.",
+      en: "Ilhwan was an S-rank Hunter and vanished in a dungeon roughly ten years before the main events, leaving his family behind. He is one of the Rulers' vessels; he dies in his son's arms and is brought back by the new timeline created at the end. He then asks the Rulers to erase his memories so he will not burden his family. His status depends on the timeline.",
     },
     tags: ['famiglia-sung'],
   }),
@@ -211,8 +211,8 @@ export const slCharactersKorea: Character[] = [
       en: 'A C-rank Hunter and kumdo teacher who survived the Double Dungeon.',
     },
     longDescription: {
-      it: "Chiyul è un Hunter di rango C che insegna kumdo, l'arte della spada coreana, ed è uno dei sopravvissuti al Doppio Dungeon insieme a Jinwoo. Nel dataset compare solo nell'elenco dei personaggi della wiki inglese (la ko-wiki consultata non lo elenca): rango e ruolo restano da confermare con una seconda fonte.",
-      en: "Chiyul is a C-rank Hunter who teaches kumdo, the Korean sword art, and one of the survivors of the Double Dungeon together with Jinwoo. He appears only in the English Wikipedia character list (the Korean Wikipedia list consulted does not include him): rank and role still need a second source.",
+      it: "Chiyul è un Hunter di rango C che insegna kumdo, l'arte della spada coreana, ed è uno dei sopravvissuti al Doppio Dungeon insieme a Jinwoo.",
+      en: "Chiyul is a C-rank Hunter who teaches kumdo, the Korean sword art, and one of the survivors of the Double Dungeon together with Jinwoo.",
     },
     tags: ['sopravvissuto-doppio-dungeon'],
   }),
@@ -236,8 +236,8 @@ export const slCharactersKorea: Character[] = [
       en: 'An A-rank Hunter who succeeds Go Gunhee at the head of the Korean Hunters Association.',
     },
     longDescription: {
-      it: "Jinchul è un Hunter di rango A, descritto dalla ko-wiki come vicino al rango S. Dopo Go Gunhee diventa presidente dell'Associazione Hunter coreana ed è il primo essere umano a scoprire la guerra tra Monarchi e Sovrani.",
-      en: "Jinchul is an A-rank Hunter, described by the Korean Wikipedia as close to S-rank. After Go Gunhee he becomes chairman of the Korean Hunters Association, and he is the first human to learn of the war between Monarchs and Rulers.",
+      it: "Jinchul è un Hunter di rango A, vicino al rango S. Dopo Go Gunhee diventa presidente dell'Associazione Hunter coreana ed è il primo essere umano a scoprire la guerra tra Monarchi e Sovrani.",
+      en: "Jinchul is an A-rank Hunter, close to S-rank. After Go Gunhee he becomes chairman of the Korean Hunters Association, and he is the first human to learn of the war between Monarchs and Rulers.",
     },
     tags: ['associazione-hunter'],
   }),
@@ -261,8 +261,8 @@ export const slCharactersKorea: Character[] = [
       en: 'Chairman of the Korean Hunters Association and one of the strongest S-rank Hunters in the country.',
     },
     longDescription: {
-      it: "Gunhee guida l'Associazione Hunter coreana ed è considerato tra i migliori Hunter di rango S. Secondo la wiki inglese è anche un «vaso» dei Sovrani e muore combattendo contro i Monarchi; gli succede Woo Jinchul.",
-      en: "Gunhee heads the Korean Hunters Association and is counted among the best S-rank Hunters. According to the English Wikipedia he is also a Rulers' vessel and dies fighting the Monarchs; Woo Jinchul succeeds him.",
+      it: "Gunhee guida l'Associazione Hunter coreana ed è considerato tra i migliori Hunter di rango S. È anche un «vaso» dei Sovrani e muore combattendo contro i Monarchi; gli succede Woo Jinchul.",
+      en: "Gunhee heads the Korean Hunters Association and is counted among the best S-rank Hunters. He is also a Rulers' vessel and dies fighting the Monarchs; Woo Jinchul succeeds him.",
     },
     tags: ['associazione-hunter', 'hunter-rango-s'],
   }),

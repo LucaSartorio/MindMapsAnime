@@ -107,8 +107,8 @@ export const slBoundaries: MapBoundary[] = [
     color: '#4f9d78',
     referenceStatus: 'needs_verification',
     descriptionShort: {
-      it: "Il paese d'origine di Siddharth Bachchan, quarto tra gli Hunter di livello nazionale. Nessun luogo indiano è documentato; il dato poggia su una sola fonte.",
-      en: 'The home country of Siddharth Bachchan, ranked fourth among the National Level Hunters. No Indian place is documented; the data rests on a single source.',
+      it: "Il paese d'origine di Siddharth Bachchan, quarto tra gli Hunter di livello nazionale.",
+      en: 'The home country of Siddharth Bachchan, ranked fourth among the National Level Hunters.',
     },
     relatedLocationIds: [],
     relatedCharacterIds: ['char-sl-siddharth-bachchan'],
@@ -122,8 +122,8 @@ export const slBoundaries: MapBoundary[] = [
     color: '#8a8f9c',
     referenceStatus: 'needs_verification',
     descriptionShort: {
-      it: "Il paese d'origine di Lennart Niermann, indicato come il più forte Hunter tedesco. Nessun luogo tedesco è documentato; il dato poggia su una sola fonte.",
-      en: 'The home country of Lennart Niermann, named as the strongest German Hunter. No German place is documented; the data rests on a single source.',
+      it: "Il paese d'origine di Lennart Niermann, indicato come il più forte Hunter tedesco.",
+      en: 'The home country of Lennart Niermann, named as the strongest German Hunter.',
     },
     relatedLocationIds: [],
     tags: ['paese'],
@@ -138,8 +138,8 @@ export const slBoundaries: MapBoundary[] = [
     color: '#6c63d9',
     nationId: 'nation-sl-south-korea',
     descriptionShort: {
-      it: "La parte continentale della Corea del Sud, dove opera l'Associazione Hunter coreana. Nessun luogo continentale è documentato oltre a Seul.",
-      en: 'The mainland part of South Korea, where the Korean Hunters Association operates. No mainland place is documented besides Seoul.',
+      it: "La parte continentale della Corea del Sud, dove opera l'Associazione Hunter coreana.",
+      en: 'The mainland part of South Korea, where the Korean Hunters Association operates.',
     },
     relatedLocationIds: ['loc-sl-seoul'],
     tags: ['corea'],
@@ -153,8 +153,8 @@ export const slBoundaries: MapBoundary[] = [
     nationId: 'nation-sl-south-korea',
     referenceStatus: 'needs_verification',
     descriptionShort: {
-      it: 'La capitale, disegnata come un\'unica area ingrandita e senza distretti. Come luogo della storia poggia solo su fonti non ufficiali.',
-      en: 'The capital, drawn as a single enlarged area without districts. As a place of the story it rests only on unofficial sources.',
+      it: 'La capitale, disegnata come un\'unica area ingrandita e senza distretti.',
+      en: 'The capital, drawn as a single enlarged area without districts.',
     },
     relatedLocationIds: ['loc-sl-seoul'],
     tags: ['capitale'],

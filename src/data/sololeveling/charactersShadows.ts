@@ -67,8 +67,8 @@ export const slCharactersShadows: Character[] = [
       en: "The Grand Marshal of the shadow army, described as the strongest of the shadows.",
     },
     longDescription: {
-      it: "Bellion è il Gran Maresciallo dell'esercito d'ombre di Jinwoo e la più potente fra le ombre; rivaleggia con Igris e Beru. La wiki inglese lo collega ad Ashborn come prima ombra da lui creata, ma i dettagli sulla sua origine provengono da un'unica fonte e restano da verificare.",
-      en: "Bellion is the Grand Marshal of Jinwoo's shadow army and the strongest of the shadows, rivaling Igris and Beru. The English Wikipedia ties him to Ashborn as the first shadow he created, but the details of his origin come from a single source and still need checking.",
+      it: "Bellion è il Gran Maresciallo dell'esercito d'ombre di Jinwoo e la più potente fra le ombre; rivaleggia con Igris e Beru. È collegato ad Ashborn come prima ombra da lui creata.",
+      en: "Bellion is the Grand Marshal of Jinwoo's shadow army and the strongest of the shadows, rivaling Igris and Beru. He is tied to Ashborn as the first shadow he created.",
     },
     tags: ['esercito-d-ombre'],
   }),
@@ -87,8 +87,8 @@ export const slCharactersShadows: Character[] = [
       en: "The shadow of the Hunter Kim Chul, killed by Igris during the fight with Baruka and then extracted by Jinwoo.",
     },
     longDescription: {
-      it: "Iron è l'ombra di Kim Chul, un Hunter (secondo la ko-wiki, un tank di rango A) che attacca Jinwoo mentre questi combatte Baruka e viene ucciso da Igris. Jinwoo ne estrae il cadavere e ne fa un soldato d'ombra, noto per il carattere sciocco. Come umano Kim Chul è morto; l'ombra è nel suo esercito.",
-      en: "Iron is the shadow of Kim Chul, a Hunter (an A-rank tank according to the Korean Wikipedia) who attacks Jinwoo while he fights Baruka and is killed by Igris. Jinwoo extracts his corpse and makes him a shadow soldier, known for being foolish. Kim Chul himself is dead; the shadow serves in the army.",
+      it: "Iron è l'ombra di Kim Chul, un Hunter (un tank di rango A) che attacca Jinwoo mentre questi combatte Baruka e viene ucciso da Igris. Jinwoo ne estrae il cadavere e ne fa un soldato d'ombra, noto per il carattere sciocco. Come umano Kim Chul è morto; l'ombra è nel suo esercito.",
+      en: "Iron is the shadow of Kim Chul, a Hunter (an A-rank tank) who attacks Jinwoo while he fights Baruka and is killed by Igris. Jinwoo extracts his corpse and makes him a shadow soldier, known for being foolish. Kim Chul himself is dead; the shadow serves in the army.",
     },
     tags: ['esercito-d-ombre'],
   }),
@@ -123,8 +123,8 @@ export const slCharactersShadows: Character[] = [
       en: "The shadow of a wyvern, Baran's mount, which Jinwoo uses only for flight.",
     },
     longDescription: {
-      it: "Kaisel è una viverna, la cavalcatura di Baran (chiamata Kaisellin), che entra nell'esercito di Jinwoo come ombra. Secondo la wiki inglese viene impiegata soltanto per il volo.",
-      en: "Kaisel is a wyvern, the mount of Baran (called Kaisellin), who joins Jinwoo's army as a shadow. According to the English Wikipedia it is used only for flight.",
+      it: "Kaisel è una viverna, la cavalcatura di Baran (chiamata Kaisellin), che entra nell'esercito di Jinwoo come ombra. Viene impiegata soltanto per il volo.",
+      en: "Kaisel is a wyvern, the mount of Baran (called Kaisellin), who joins Jinwoo's army as a shadow. It is used only for flight.",
     },
     tags: ['esercito-d-ombre', 'viverna'],
   }),

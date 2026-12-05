@@ -51,8 +51,8 @@ export const slNations: Nation[] = [
     localizedName: { it: 'Stati Uniti', en: 'United States' },
     type: 'great_nation',
     description: {
-      it: "Il paese di Thomas Andre, tra gli Hunter più forti d'America, e dove opera anche il coreano Hwang Dongsoo. Nessuna città americana è nominata dalle fonti consultate.",
-      en: "The country of Thomas Andre, one of America's strongest Hunters, and where the Korean Hunter Hwang Dongsoo is also active. None of the sources consulted names an American city.",
+      it: "Il paese di Thomas Andre, tra gli Hunter più forti d'America, e dove opera anche il coreano Hwang Dongsoo.",
+      en: "The country of Thomas Andre, one of America's strongest Hunters, and where the Korean Hunter Hwang Dongsoo is also active.",
     },
     relatedLocationIds: ['loc-sl-united-states'],
     boundaryId: 'bnd-sl-united-states',

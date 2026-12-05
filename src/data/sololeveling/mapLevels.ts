@@ -9,7 +9,8 @@ import { SL_DUNGEONS_VIEWBOX, SL_KOREA_VIEWBOX, SL_MAP_VIEWBOX } from './mapCons
  * - `sl-map-dungeons`: layout NARRATIVO (non geografico) di dungeon e altri mondi.
  *
  * La mappa della Corea si apre dal luogo `loc-sl-south-korea` (`triggerLocationId` + `subMapLevelId`); i dungeon
- * (layout narrativo, nessun punto della Terra li ospita) si raggiungono dal selettore dei livelli.
+ * (layout narrativo, nessun punto della Terra li ospita) si aprono dal marcatore simbolico `loc-sl-gates`, che
+ * rappresenta il fenomeno dei Gate e non una posizione reale (stesso meccanismo, `triggerLocationId` + `subMapLevelId`).
  */
 export const slMapLevels: MapLevel[] = [
   {
@@ -53,6 +54,7 @@ export const slMapLevels: MapLevel[] = [
       en: 'A narrative layout, not geography: a zone-by-zone arrangement of the dungeons and other worlds of the story — the Double Dungeon with the Cartenon Temple, the Demon Castle, the Red Gate dungeon and the Chaos World — where positions and distances carry no spatial meaning. Gates open onto Earth.',
     },
     parentLevelId: 'sl-map-world',
+    triggerLocationId: 'loc-sl-gates',
     backgroundAssetId: 'sl-dungeons-map',
     width: SL_DUNGEONS_VIEWBOX.width,
     height: SL_DUNGEONS_VIEWBOX.height,

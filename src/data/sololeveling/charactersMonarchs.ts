@@ -28,8 +28,8 @@ export const slCharactersMonarchs: Character[] = [
       en: 'The original Shadow Monarch, weary of the war, who chooses Jinwoo as his successor.',
     },
     longDescription: {
-      it: "Ashborn è il Monarca delle Ombre originale, chiamato anche Re dei Morti. Stanco dello scontro eterno tra Monarchi e Sovrani, designa Jinwoo come successore: quando i Monarchi uccidono Jinwoo, Ashborn compare, lo riporta in vita, gli racconta il proprio passato e gli trasmette i poteri che gli restano, poi cade in un sonno eterno. La wiki inglese lo definisce anche «il più forte dei Sovrani», in apparente contrasto con il titolo di Monarca: la questione resta da verificare.",
-      en: "Ashborn is the original Shadow Monarch, also called the King of the Dead. Weary of the eternal clash between Monarchs and Rulers, he names Jinwoo as successor: when the Monarchs kill Jinwoo, Ashborn appears, brings him back, tells him of his past and passes on the powers he has left, then falls into an eternal sleep. The English Wikipedia also calls him 'the strongest Ruler', which seems to clash with the Monarch title: the point remains to be verified.",
+      it: "Ashborn è il Monarca delle Ombre originale, chiamato anche Re dei Morti. Stanco dello scontro eterno tra Monarchi e Sovrani, designa Jinwoo come successore: quando i Monarchi uccidono Jinwoo, Ashborn compare, lo riporta in vita, gli racconta il proprio passato e gli trasmette i poteri che gli restano, poi cade in un sonno eterno. È detto anche «il più forte dei Sovrani», in apparente contrasto con il titolo di Monarca.",
+      en: "Ashborn is the original Shadow Monarch, also called the King of the Dead. Weary of the eternal clash between Monarchs and Rulers, he names Jinwoo as successor: when the Monarchs kill Jinwoo, Ashborn appears, brings him back, tells him of his past and passes on the powers he has left, then falls into an eternal sleep. He is also called 'the strongest Ruler', which seems to clash with the Monarch title.",
     },
     tags: ['monarca-delle-ombre', 'successione'],
   }),
@@ -91,8 +91,8 @@ export const slCharactersMonarchs: Character[] = [
       en: 'The King of Giants and Monarch of the Beginning, the hidden boss of the Tokyo S-rank Gate.',
     },
     longDescription: {
-      it: "Legia è il Re dei Giganti, il Monarca dell'Inizio. Nella crisi giapponese è il boss nascosto del Gate di rango S di Tokyo. Il Gate è associato a Tokyo da una sola fonte (wiki inglese): la città non è confermata altrove.",
-      en: "Legia is the King of Giants, the Monarch of the Beginning. In the Japan crisis he is the hidden boss of the S-rank Gate in Tokyo. The Gate is tied to Tokyo by a single source (English Wikipedia): the city is not confirmed elsewhere.",
+      it: "Legia è il Re dei Giganti, il Monarca dell'Inizio. Nella crisi giapponese è il boss nascosto del Gate di rango S di Tokyo.",
+      en: "Legia is the King of Giants, the Monarch of the Beginning. In the Japan crisis he is the hidden boss of the S-rank Gate in Tokyo.",
     },
     tags: ['monarca', 'giganti'],
   }),
@@ -110,8 +110,8 @@ export const slCharactersMonarchs: Character[] = [
       en: 'The King of Beasts and Fang Monarch, who investigates Jinwoo with Sillad after Jeju.',
     },
     longDescription: {
-      it: "Rakan è il Re delle Bestie, il Monarca delle Zanne. Il successo di Jinwoo a Jeju attira la sua attenzione: indaga su di lui insieme a Sillad, e durante la crisi giapponese si allea con Tarnak e Querehsha. La ko-wiki lo elenca solo con il titolo («Monarca delle Zanne»), senza il nome.",
-      en: "Rakan is the King of Beasts, the Fang Monarch. Jinwoo's success on Jeju draws his attention: he investigates him together with Sillad, and during the Japan crisis he teams up with Tarnak and Querehsha. The Korean Wikipedia lists him only by title ('Monarch of Fangs'), without the name.",
+      it: "Rakan è il Re delle Bestie, il Monarca delle Zanne. Il successo di Jinwoo a Jeju attira la sua attenzione: indaga su di lui insieme a Sillad, e durante la crisi giapponese si allea con Tarnak e Querehsha.",
+      en: "Rakan is the King of Beasts, the Fang Monarch. Jinwoo's success on Jeju draws his attention: he investigates him together with Sillad, and during the Japan crisis he teams up with Tarnak and Querehsha.",
     },
     tags: ['monarca', 'bestie'],
   }),
@@ -130,8 +130,8 @@ export const slCharactersMonarchs: Character[] = [
       en: 'The King of Snow Folk and Frost Monarch, who investigates Jinwoo alongside Rakan.',
     },
     longDescription: {
-      it: "Sillad è il Re del Popolo della Neve, il Monarca del Gelo. Dopo gli eventi di Jeju indaga su Jinwoo insieme a Rakan. Non compare nell'elenco della ko-wiki consultata: i dati poggiano su una sola fonte.",
-      en: "Sillad is the King of Snow Folk, the Frost Monarch. After the Jeju events he investigates Jinwoo together with Rakan. He is not in the Korean Wikipedia list consulted: the data rests on a single source.",
+      it: "Sillad è il Re del Popolo della Neve, il Monarca del Gelo. Dopo gli eventi di Jeju indaga su Jinwoo insieme a Rakan.",
+      en: "Sillad is the King of Snow Folk, the Frost Monarch. After the Jeju events he investigates Jinwoo together with Rakan.",
     },
     tags: ['monarca', 'popolo-della-neve'],
   }),
