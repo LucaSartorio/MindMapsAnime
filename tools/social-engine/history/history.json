@@ -2335,7 +2335,7 @@
       "segment": null,
       "segmentFingerprint": null,
       "createdAt": "2026-12-05T15:03:34.632Z",
-      "updatedAt": "2026-12-05T15:06:47.514Z",
+      "updatedAt": "2026-12-05T15:21:14.415Z",
       "renderStatus": "rendered",
       "renderedAt": "2026-12-05T15:06:47.514Z",
       "outputFile": "tools/social-engine/output/jujutsukaisen_ryomen-sukuna_character-journey_en.mp4",
@@ -2399,9 +2399,86 @@
           "madeForKids": false
         }
       },
-      "publicationStatus": "notPublished",
+      "publicationStatus": "scheduled",
       "publishedAt": null,
-      "platforms": []
+      "platforms": [
+        {
+          "platform": "instagram",
+          "provider": "metricool",
+          "status": "scheduled",
+          "scheduledFor": "2026-12-05T20:00:00+01:00",
+          "scheduledAt": "2026-12-05T15:13:05Z",
+          "publishedAt": null,
+          "failedAt": null,
+          "providerPostId": "455478829",
+          "providerPostUuid": "-7753446095825780437",
+          "plannerUrl": "https://app.metricool.com/planner/calendar?blogId=6468337&openWithPostUuid=-7753446095825780437",
+          "publicUrl": null,
+          "lastError": null,
+          "attempts": 1,
+          "receipts": [
+            "jujutsukaisen_ryomen-sukuna_character-journey_en.instagram.scheduled.d8a6460e78d3"
+          ],
+          "updatedAt": "2026-12-05T15:21:14.415Z"
+        },
+        {
+          "platform": "facebook",
+          "provider": "metricool",
+          "status": "scheduled",
+          "scheduledFor": "2026-12-05T20:00:00+01:00",
+          "scheduledAt": "2026-12-05T15:13:05Z",
+          "publishedAt": null,
+          "failedAt": null,
+          "providerPostId": "455478876",
+          "providerPostUuid": "8646595063531522411",
+          "plannerUrl": "https://app.metricool.com/planner/calendar?blogId=6468337&openWithPostUuid=8646595063531522411",
+          "publicUrl": null,
+          "lastError": null,
+          "attempts": 1,
+          "receipts": [
+            "jujutsukaisen_ryomen-sukuna_character-journey_en.facebook.scheduled.6b766fa28486"
+          ],
+          "updatedAt": "2026-12-05T15:21:14.415Z"
+        },
+        {
+          "platform": "tiktok",
+          "provider": "metricool",
+          "status": "scheduled",
+          "scheduledFor": "2026-12-05T20:00:00+01:00",
+          "scheduledAt": "2026-12-05T15:13:05Z",
+          "publishedAt": null,
+          "failedAt": null,
+          "providerPostId": "455478984",
+          "providerPostUuid": "-9037683582437929681",
+          "plannerUrl": "https://app.metricool.com/planner/calendar?blogId=6468337&openWithPostUuid=-9037683582437929681",
+          "publicUrl": null,
+          "lastError": null,
+          "attempts": 1,
+          "receipts": [
+            "jujutsukaisen_ryomen-sukuna_character-journey_en.tiktok.scheduled.77a5ddadff06"
+          ],
+          "updatedAt": "2026-12-05T15:21:14.415Z"
+        },
+        {
+          "platform": "youtube",
+          "provider": "metricool",
+          "status": "scheduled",
+          "scheduledFor": "2026-12-05T20:00:00+01:00",
+          "scheduledAt": "2026-12-05T15:13:05Z",
+          "publishedAt": null,
+          "failedAt": null,
+          "providerPostId": "455478913",
+          "providerPostUuid": "-4898252969807755107",
+          "plannerUrl": "https://app.metricool.com/planner/calendar?blogId=6468337&openWithPostUuid=-4898252969807755107",
+          "publicUrl": null,
+          "lastError": null,
+          "attempts": 1,
+          "receipts": [
+            "jujutsukaisen_ryomen-sukuna_character-journey_en.youtube.scheduled.b8957284edee"
+          ],
+          "updatedAt": "2026-12-05T15:21:14.415Z"
+        }
+      ]
     },
     "character-journey:jujutsukaisen:satoru-gojo@en": {
       "renderId": "character-journey:jujutsukaisen:satoru-gojo@en",
