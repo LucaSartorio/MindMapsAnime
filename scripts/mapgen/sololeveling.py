@@ -48,10 +48,42 @@ LAND_EDGE = "#6b72c4"
 
 Pt = tuple[float, float]
 
-# I pin arrivano nei batch successivi: `{loc-sl-...: (x, y)}`, un solo dizionario per livello, scritto qui e
-# riapplicato con `apply_pins` (mai a mano nei file dati). Ogni pin va validato dentro la sua AREA.
-PINS: dict[str, Pt] = {}
-PINS_BY_LEVEL: dict[str, dict[str, Pt]] = {"world": {}, "korea": {}, "dungeons": {}}
+# Pin dei luoghi: `{loc-sl-...: (x, y)}`, un dizionario per livello, scritto qui e riapplicato con `apply_pins`
+# (mai a mano nei file dati). `PIN_AREA` dichiara l'AREA in cui ogni pin deve cadere (verificata da `check_pins`).
+# Il pallino del pin è centrato su (x, y); l'etichetta del pin si estende a destra del pallino.
+PINS_BY_LEVEL: dict[str, dict[str, Pt]] = {
+    "world": {
+        "loc-sl-south-korea": (1710, 340),       # penisola ingrandita, sopra il punto-guida dell'etichetta
+        "loc-sl-japan": (1750, 381),             # Honshu occidentale
+        "loc-sl-tokyo-s-rank-gate": (1811, 358), # costa orientale di Honshu, staccato dal pin del paese
+        "loc-sl-united-states": (470, 415),      # Stati Uniti contigui, sotto l'etichetta (nessuna città)
+        "loc-sl-china": (1530, 327),             # Cina, sopra l'etichetta, lontano dalla costa
+    },
+    "korea": {
+        "loc-sl-jeju": (312, 868),               # a sinistra della montagna di Jeju
+        "loc-sl-seoul": (414, 318),              # sotto il baricentro del poligono di Seul
+    },
+    "dungeons": {
+        "loc-sl-double-dungeon": (235, 520),     # centro zona (tempio)
+        "loc-sl-demon-castle": (675, 500),       # centro zona (castello)
+        "loc-sl-red-gate": (1150, 655),          # centro zona (anello del Gate)
+        "loc-sl-chaos-world": (1120, 225),       # centro zona spostato di poco, sotto/destra del titolo
+        "loc-sl-earth": (700, 840),              # sul nodo dei Gate
+    },
+}
+PIN_AREA: dict[str, str] = {
+    "loc-sl-south-korea": "south-korea", "loc-sl-japan": "japan", "loc-sl-tokyo-s-rank-gate": "japan",
+    "loc-sl-united-states": "united-states", "loc-sl-china": "china", "loc-sl-jeju": "jeju", "loc-sl-seoul": "seoul",
+    "loc-sl-double-dungeon": "double-dungeon", "loc-sl-demon-castle": "demon-castle", "loc-sl-red-gate": "red-gate",
+    "loc-sl-chaos-world": "chaos-world", "loc-sl-earth": "earth",
+}
+PINS: dict[str, Pt] = {pid: pt for level in PINS_BY_LEVEL.values() for pid, pt in level.items()}
+MIN_PIN_GAP = 45.0        # distanza minima tra due pin dello stesso livello (come FMA)
+PIN_LABEL_CLEAR = 14.0    # distanza minima tra il pallino e il testo disegnato nell'SVG
+PIN_DOT_CLEAR = 18.0      # distanza minima tra il pin e un punto-guida (cerchietto) di un'etichetta
+PIN_EDGE_MIN = 4.0        # il pin sta dentro l'area con almeno questo margine dal bordo
+LABEL_BOXES: dict[str, list[tuple[str, float, float, float, float]]] = {}   # livello → (nome, x0, y0, x1, y1)
+LEADER_DOTS: dict[str, list[Pt]] = {}
 
 
 # =============================================================================
@@ -163,6 +195,19 @@ def draw_label(svg: Svg, key: str, x: float, y: float, main: str, sub: str | Non
                 f'<circle cx="{f(cx)}" cy="{f(cy)}" r="3.5" fill="{LIGHT}"/>')
     svg.add(region_label(x, y, main, sub=sub, size=size, color=color, halo=INK, family=DISPLAY, spacing=spacing))
     AREA_LABELS[key] = (round(x), round(y))
+    note_text(AREAS[key][0], key, x, y, main, sub, size, spacing)
+    if leader:
+        LEADER_DOTS.setdefault(AREAS[key][0], []).append(centroid(max(AREAS[key][1], key=len)))
+
+
+def note_text(level: str, name: str, x: float, y: float, main: str, sub: str | None, size: float, spacing: float) -> None:
+    """Registra l'ingombro (stimato, per eccesso) di un'etichetta disegnata nell'SVG: serve a `check_pins`."""
+    w = len(main) * (size * 0.7 + spacing)
+    y1 = y + size * 0.25
+    if sub:
+        w = max(w, len(sub) * size * 0.45 * 0.6)
+        y1 = y + size * 0.95 + size * 0.45 * 0.3
+    LABEL_BOXES.setdefault(level, []).append((name, x - w / 2, y - size * 0.85, x + w / 2, y1))
 
 
 def inside_area(key: str, x: float, y: float) -> bool:
@@ -461,8 +506,9 @@ def build_korea() -> Svg:
     sx, sy = AREA_LABELS["seoul"]
     draw_label(svg, "seoul", 262, sy - 4, "Seul", "Seoul", 26, leader=True)
     draw_label(svg, "jeju", jc[0] + 120, jc[1] - 6, "Jeju", "Jeju Island", 22, leader=True)
-    draw_label(svg, "korea-mainland", 845, 520, "Corea del Sud", "South Korea", 20, color="#c9cdfa", spacing=3)
+    draw_label(svg, "korea-mainland", 800, 536, "Corea del Sud", "South Korea", 20, color="#c9cdfa", spacing=3)
     svg.add(region_label(560, 80, "Corea del Nord", sub="North Korea", size=22, color="#8a93e6", halo=INK, family=DISPLAY, spacing=4))
+    note_text("korea", "north-korea", 560, 80, "Corea del Nord", "North Korea", 22, 4)
 
     vignette(svg)
     hud_frame(svg)
@@ -678,20 +724,60 @@ def write_boundary_geometry() -> None:
         open(path, "w", encoding="utf-8").write(new)
 
 
+def _edge_dist(x: float, y: float, ring: list[Pt]) -> float:
+    best = 1e9
+    for (ax, ay), (bx, by) in zip(ring, ring[1:] + ring[:1]):
+        dx, dy = bx - ax, by - ay
+        t = 0.0 if dx == dy == 0 else max(0.0, min(1.0, ((x - ax) * dx + (y - ay) * dy) / (dx * dx + dy * dy)))
+        best = min(best, math.hypot(x - ax - t * dx, y - ay - t * dy))
+    return best
+
+
 def check_pins() -> None:
-    """Quando arriveranno i pin: ogni pin deve stare dentro l'area dichiarata (`PIN_AREA`)."""
-    for pid, pt in PINS.items():
-        if not any(inside_area(k, *pt) for k, (lv, _) in AREAS.items()):
-            raise SystemExit(f"pin fuori da ogni area: {pid} {pt}")
+    """Regole dei pin (da chiamare DOPO aver costruito i livelli, che registrano etichette e punti-guida):
+    1. ogni luogo ha un pin e ogni pin ha la sua area dichiarata (`PIN_AREA`), sullo stesso livello;
+    2. il pin sta dentro i poligoni della SUA area, a ≥ PIN_EDGE_MIN dal bordo;
+    3. il pallino sta a ≥ PIN_LABEL_CLEAR dal testo disegnato nell'SVG e a ≥ PIN_DOT_CLEAR dai punti-guida;
+    4. due pin dello stesso livello distano ≥ MIN_PIN_GAP."""
+    errs: list[str] = []
+    if set(PINS) != set(PIN_AREA):
+        errs.append(f"PINS e PIN_AREA non coincidono: {sorted(set(PINS) ^ set(PIN_AREA))}")
+    for level, pins in PINS_BY_LEVEL.items():
+        for pid, (x, y) in pins.items():
+            key = PIN_AREA[pid]
+            lv, rings = AREAS[key]
+            if lv != level:
+                errs.append(f"{pid}: l'area {key} è del livello {lv}, il pin è in {level}")
+                continue
+            if not any(pip(x, y, r) for r in rings):
+                errs.append(f"{pid} {(x, y)}: fuori dall'area {key}")
+            elif min(_edge_dist(x, y, r) for r in rings if pip(x, y, r)) < PIN_EDGE_MIN:
+                errs.append(f"{pid} {(x, y)}: a meno di {PIN_EDGE_MIN} dal bordo di {key}")
+            for name, x0, y0, x1, y1 in LABEL_BOXES.get(level, []):
+                d = math.hypot(max(x0 - x, 0, x - x1), max(y0 - y, 0, y - y1))
+                if d < PIN_LABEL_CLEAR:
+                    errs.append(f"{pid} {(x, y)}: sul testo dell'etichetta '{name}' (distanza {d:.0f})")
+            for dx, dy in LEADER_DOTS.get(level, []):
+                if math.hypot(x - dx, y - dy) < PIN_DOT_CLEAR:
+                    errs.append(f"{pid} {(x, y)}: sul punto-guida ({dx:.0f}, {dy:.0f})")
+        ids = list(pins)
+        for i, a in enumerate(ids):
+            for b in ids[i + 1:]:
+                d = math.hypot(pins[a][0] - pins[b][0], pins[a][1] - pins[b][1])
+                if d < MIN_PIN_GAP:
+                    errs.append(f"{a} / {b}: troppo vicini ({d:.0f} < {MIN_PIN_GAP:.0f})")
+    if errs:
+        raise SystemExit("check_pins:\n  " + "\n  ".join(errs))
+    print(f"check_pins OK: {len(PINS)} pin")
 
 
 if __name__ == "__main__":
-    check_pins()
     outputs = (("world", build_world, "sololeveling-world-map.svg", WW, WH),
                ("korea", build_korea, "sololeveling-korea-map.svg", KW, KH),
                ("dungeons", build_dungeons, "sololeveling-dungeons-map.svg", DW, DH))
-    for level, builder, fname, w, h in outputs:
-        svg = builder()
+    built = [(level, builder(), fname, w, h) for level, builder, fname, w, h in outputs]
+    check_pins()
+    for level, svg, fname, w, h in built:
         svg.save(out_path(WORLD_DIR, fname))
         preview(svg.path, PINS_BY_LEVEL[level], w, h)
     write_boundary_geometry()

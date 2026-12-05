@@ -8,14 +8,12 @@ import type { Location } from '@/types';
  * Non compaiono (nessuna fonte affidabile): distretti di Seul, Busan, città americane, Brasile, sede
  * dell'Associazione Hunter, Tempio di Cartenon (solo S25, mirror non verificato), la collocazione terrestre dei dungeon.
  *
- * `x`/`y` sono placeholder 0/0: li scrive `apply_pins` del generatore `scripts/mapgen/sololeveling.py`
- * (dizionario `PINS`): non modificarle a mano. Capitoli/episodi omessi: nessuna fonte li dichiara per luogo.
+ * `x`/`y` li scrive `apply_pins` del generatore `scripts/mapgen/sololeveling.py` (dizionari `PINS_BY_LEVEL`):
+ * non modificarle a mano. Capitoli/episodi omessi: nessuna fonte li dichiara per luogo.
  */
-const loc = (l: Omit<Location, 'worldId' | 'x' | 'y' | 'canonStatus' | 'referenceStatus'> &
+const loc = (l: Omit<Location, 'worldId' | 'canonStatus' | 'referenceStatus'> &
   Partial<Pick<Location, 'canonStatus' | 'referenceStatus'>>): Location => ({
   worldId: 'world-sololeveling',
-  x: 0,
-  y: 0,
   canonStatus: 'canon',
   referenceStatus: 'verified',
   ...l,
@@ -26,6 +24,8 @@ export const slLocations: Location[] = [
   loc({
     id: 'loc-sl-south-korea',
     mapLevelId: 'sl-map-world',
+    x: 1710,
+    y: 340,
     name: 'South Korea',
     localizedName: { it: 'Corea del Sud', en: 'South Korea' },
     type: 'nation',
@@ -47,6 +47,8 @@ export const slLocations: Location[] = [
   loc({
     id: 'loc-sl-japan',
     mapLevelId: 'sl-map-world',
+    x: 1750,
+    y: 381,
     name: 'Japan',
     localizedName: { it: 'Giappone', en: 'Japan' },
     type: 'nation',
@@ -67,6 +69,8 @@ export const slLocations: Location[] = [
   loc({
     id: 'loc-sl-tokyo-s-rank-gate',
     mapLevelId: 'sl-map-world',
+    x: 1811,
+    y: 358,
     name: 'Tokyo S-rank Gate',
     localizedName: { it: 'Gate di rango S di Tokyo', en: 'Tokyo S-rank Gate' },
     type: 'landmark',
@@ -88,6 +92,8 @@ export const slLocations: Location[] = [
   loc({
     id: 'loc-sl-united-states',
     mapLevelId: 'sl-map-world',
+    x: 470,
+    y: 415,
     name: 'United States',
     localizedName: { it: 'Stati Uniti', en: 'United States' },
     type: 'nation',
@@ -108,6 +114,8 @@ export const slLocations: Location[] = [
   loc({
     id: 'loc-sl-china',
     mapLevelId: 'sl-map-world',
+    x: 1530,
+    y: 327,
     name: 'China',
     localizedName: { it: 'Cina', en: 'China' },
     type: 'nation',
@@ -130,6 +138,8 @@ export const slLocations: Location[] = [
   loc({
     id: 'loc-sl-jeju',
     mapLevelId: 'sl-map-korea',
+    x: 312,
+    y: 868,
     name: 'Jeju Island',
     localizedName: { it: 'Isola di Jeju', en: 'Jeju Island' },
     type: 'region',
@@ -150,6 +160,8 @@ export const slLocations: Location[] = [
   loc({
     id: 'loc-sl-seoul',
     mapLevelId: 'sl-map-korea',
+    x: 414,
+    y: 318,
     name: 'Seoul',
     localizedName: { it: 'Seul', en: 'Seoul' },
     type: 'city',
@@ -172,6 +184,8 @@ export const slLocations: Location[] = [
   loc({
     id: 'loc-sl-double-dungeon',
     mapLevelId: 'sl-map-dungeons',
+    x: 235,
+    y: 520,
     name: 'Double Dungeon',
     localizedName: { it: 'Doppio Dungeon', en: 'Double Dungeon' },
     type: 'cave',
@@ -191,6 +205,8 @@ export const slLocations: Location[] = [
   loc({
     id: 'loc-sl-demon-castle',
     mapLevelId: 'sl-map-dungeons',
+    x: 675,
+    y: 500,
     name: 'Demon Castle',
     localizedName: { it: 'Castello del Demone', en: 'Demon Castle' },
     type: 'landmark',
@@ -210,6 +226,8 @@ export const slLocations: Location[] = [
   loc({
     id: 'loc-sl-red-gate',
     mapLevelId: 'sl-map-dungeons',
+    x: 1150,
+    y: 655,
     name: 'Red Gate',
     localizedName: { it: 'Red Gate', en: 'Red Gate' },
     type: 'dimension',
@@ -229,6 +247,8 @@ export const slLocations: Location[] = [
   loc({
     id: 'loc-sl-chaos-world',
     mapLevelId: 'sl-map-dungeons',
+    x: 1120,
+    y: 225,
     name: 'Chaos World',
     localizedName: { it: 'Mondo del Caos', en: 'Chaos World' },
     type: 'dimension',
@@ -249,6 +269,8 @@ export const slLocations: Location[] = [
   loc({
     id: 'loc-sl-earth',
     mapLevelId: 'sl-map-dungeons',
+    x: 700,
+    y: 840,
     name: 'Earth',
     localizedName: { it: 'La Terra', en: 'Earth' },
     type: 'planet',
