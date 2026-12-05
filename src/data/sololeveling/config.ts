@@ -44,7 +44,7 @@ export const SL_RANKS: LabeledOption[] = [
 export const SL_ABILITY_CATEGORIES: LabeledOption[] = [
   { id: 'system', label: { it: 'Il Sistema', en: 'The System', fr: 'Le Système', de: 'Das System', es: 'El Sistema' } },
   { id: 'shadow_monarch', label: { it: 'Poteri del Monarca delle Ombre', en: 'Shadow Monarch powers', fr: 'Pouvoirs du Monarque des Ombres', de: 'Kräfte des Schattenmonarchen', es: 'Poderes del Monarca de las Sombras' } },
-  { id: 'rulers', label: { it: 'Poteri dei Sovrani', en: "Rulers' powers", fr: 'Pouvoirs des Souverains', de: 'Kräfte der Herrscher', es: 'Poderes de los Gobernantes' } },
+  { id: 'rulers', label: { it: 'Poteri dei Sovrani', en: "Rulers' powers", fr: 'Pouvoirs des Dirigeants', de: 'Kräfte der Herrscher', es: 'Poderes de los Gobernantes' } },
   { id: 'character_skills', label: { it: 'Specialità dei personaggi', en: 'Character specialties', fr: 'Spécialités des personnages', de: 'Spezialitäten der Charaktere', es: 'Especialidades de los personajes' } },
   { id: 'artifacts', label: { it: 'Oggetti magici', en: 'Magic items', fr: 'Objets magiques', de: 'Magische Gegenstände', es: 'Objetos mágicos' } },
 ];
