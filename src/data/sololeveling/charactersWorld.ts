@@ -11,6 +11,7 @@ import { ch } from './characterHelpers';
 export const slCharactersWorld: Character[] = [
   ch({
     id: 'char-sl-thomas-andre',
+    nationId: 'nation-sl-united-states',
     name: 'Thomas Andre',
     nameLocal: '토마스 안드레',
     aliases: [{ it: 'Golia', en: 'Goliath' }],
@@ -36,6 +37,7 @@ export const slCharactersWorld: Character[] = [
   }),
   ch({
     id: 'char-sl-liu-zhigang',
+    nationId: 'nation-sl-china',
     name: 'Liu Zhigang',
     nameLocal: '류즈캉',
     importance: 'supporting',
@@ -56,6 +58,7 @@ export const slCharactersWorld: Character[] = [
   }),
   ch({
     id: 'char-sl-christopher-reed',
+    nationId: 'nation-sl-united-states',
     name: 'Christopher Reed',
     importance: 'supporting',
     role: ['hunter', 'national_level_hunter'],
@@ -94,6 +97,7 @@ export const slCharactersWorld: Character[] = [
   }),
   ch({
     id: 'char-sl-hwang-dongsoo',
+    nationId: 'nation-sl-south-korea',
     name: 'Hwang Dongsoo',
     nameLocal: '황동수',
     aliases: [{ it: 'Greed', en: 'Greed' }, { it: 'Hwang Dong-soo', en: 'Hwang Dong-soo' }],
@@ -118,6 +122,7 @@ export const slCharactersWorld: Character[] = [
   }),
   ch({
     id: 'char-sl-goto-ryuji',
+    nationId: 'nation-sl-japan',
     name: 'Goto Ryuji',
     nameLocal: '고토 류지',
     importance: 'major',
@@ -137,6 +142,7 @@ export const slCharactersWorld: Character[] = [
   }),
   ch({
     id: 'char-sl-matsumoto-shigeo',
+    nationId: 'nation-sl-japan',
     name: 'Matsumoto Shigeo',
     importance: 'supporting',
     role: ['association_chairman'],

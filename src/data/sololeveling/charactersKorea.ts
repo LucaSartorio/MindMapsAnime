@@ -17,6 +17,7 @@ import { ch } from './characterHelpers';
 export const slCharactersKorea: Character[] = [
   ch({
     id: 'char-sl-sung-jinwoo',
+    nationId: 'nation-sl-south-korea',
     name: 'Sung Jinwoo',
     nameLocal: '성진우',
     aliases: [{ it: 'Sung Jin-woo', en: 'Sung Jin-woo' }],
@@ -125,6 +126,7 @@ export const slCharactersKorea: Character[] = [
   }),
   ch({
     id: 'char-sl-cha-hae-in',
+    nationId: 'nation-sl-south-korea',
     name: 'Cha Hae-In',
     nameLocal: '차해인',
     aliases: [{ it: 'Cha Haein', en: 'Cha Haein' }],
@@ -216,6 +218,7 @@ export const slCharactersKorea: Character[] = [
   }),
   ch({
     id: 'char-sl-woo-jinchul',
+    nationId: 'nation-sl-south-korea',
     name: 'Woo Jinchul',
     nameLocal: '우진철',
     aliases: [{ it: 'Woo Jin-chul', en: 'Woo Jin-chul' }],
@@ -240,6 +243,7 @@ export const slCharactersKorea: Character[] = [
   }),
   ch({
     id: 'char-sl-go-gunhee',
+    nationId: 'nation-sl-south-korea',
     name: 'Go Gunhee',
     nameLocal: '고건희',
     aliases: [{ it: 'Go Gun-hee', en: 'Go Gun-hee' }],

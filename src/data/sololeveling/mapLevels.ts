@@ -8,7 +8,8 @@ import { SL_DUNGEONS_VIEWBOX, SL_KOREA_VIEWBOX, SL_MAP_VIEWBOX } from './mapCons
  * - `sl-map-korea`: la Corea del Sud, con Seul come area unica e l'isola di Jeju. Nessun distretto.
  * - `sl-map-dungeons`: layout NARRATIVO (non geografico) di dungeon e altri mondi.
  *
- * Le sotto-mappe si raggiungono dal selettore dei livelli (nessun `triggerLocationId`).
+ * La mappa della Corea si apre dal luogo `loc-sl-south-korea` (`triggerLocationId` + `subMapLevelId`); i dungeon
+ * (layout narrativo, nessun punto della Terra li ospita) si raggiungono dal selettore dei livelli.
  */
 export const slMapLevels: MapLevel[] = [
   {
@@ -36,6 +37,7 @@ export const slMapLevels: MapLevel[] = [
       en: 'Schematic map of South Korea, Sung Jinwoo’s country: Seoul as a single area, without districts, and Jeju Island. Indicative, non-canon coastlines; Seoul and Jeju are drawn larger than in reality.',
     },
     parentLevelId: 'sl-map-world',
+    triggerLocationId: 'loc-sl-south-korea',
     backgroundAssetId: 'sl-korea-map',
     width: SL_KOREA_VIEWBOX.width,
     height: SL_KOREA_VIEWBOX.height,
