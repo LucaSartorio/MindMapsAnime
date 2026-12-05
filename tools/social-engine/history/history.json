@@ -7429,6 +7429,84 @@
         }
       ]
     },
+    "guess-character:attackontitan:falco-grice@en": {
+      "renderId": "guess-character:attackontitan:falco-grice@en",
+      "contentId": "guess-character:attackontitan:falco-grice",
+      "template": "guessCharacter",
+      "anime": "attackontitan",
+      "subject": "falco-grice",
+      "locale": "en",
+      "variant": null,
+      "segment": null,
+      "segmentFingerprint": null,
+      "createdAt": "2026-12-05T05:09:57.451Z",
+      "updatedAt": "2026-12-05T05:13:08.685Z",
+      "renderStatus": "rendered",
+      "renderedAt": "2026-12-05T05:13:08.685Z",
+      "outputFile": "tools/social-engine/output/attackontitan_falco-grice_guess-character_en.mp4",
+      "manifestFile": "tools/social-engine/output/attackontitan_falco-grice_guess-character_en.manifest.json",
+      "sourceFile": "0069-attackontitan_falco-grice_guess-character_en.json",
+      "durationSeconds": 21,
+      "attempts": 1,
+      "lastError": null,
+      "artifact": {
+        "name": "animapverse-social-render-47482366759-1",
+        "runId": "47482366759",
+        "runAttempt": "1",
+        "runUrl": "https://github.com/LucaSartorio/MindMapsAnime/actions/runs/47482366759",
+        "video": "videos/attackontitan_falco-grice_guess-character_en.mp4",
+        "manifest": "manifests/attackontitan_falco-grice_guess-character_en.manifest.json",
+        "sha256": "4c16d76e7137b0a306249f11e286d36455f87a9b56217f36b38ac3b57eb95c12",
+        "cover": "covers/attackontitan_falco-grice_guess-character_en.cover.png",
+        "expiresAt": "2027-01-04T05:13:08.685Z"
+      },
+      "social": {
+        "contentType": "guess-character",
+        "animes": [
+          "attackontitan"
+        ],
+        "characters": [
+          "attackontitan:falco-grice"
+        ],
+        "characterNames": [
+          "Falco Grice"
+        ],
+        "part": null,
+        "partCount": null,
+        "hookType": "question",
+        "hookId": "gc-question-1",
+        "hook": "Who visited all these places?",
+        "ctaType": "comment-guess",
+        "cta": "Did you get it right?",
+        "durationSeconds": 21,
+        "selection": {
+          "mode": "coldstart",
+          "score": 91.96,
+          "seed": "feed63:character-journey:jujutsukaisen:kenjaku@en:samples0"
+        },
+        "platformMetadata": {
+          "instagramCaption": "Who visited all these places?\n\n4 places, one Attack on Titan character. Guess before the reveal!\n\nDid you get it right? Tell us how many places it took you 👇\n\nSave it for your next rewatch.\n\n#attackontitan #aot #anime #animemap #AniMapVerse",
+          "tiktokCaption": "Who visited all these places? Did you get it right? Tell us how many places it took you 👇 #attackontitan #aot #anime #animemap #AniMapVerse",
+          "youtubeTitle": "Guess the Attack on Titan Character From the Places They Visited 🧱",
+          "youtubeDescription": "Who visited all these places?\n\n4 places, one Attack on Titan character. Guess before the reveal!\n\nDid you get it right? Tell us how many places it took you 👇\n\nInteractive map: https://animapverse.com/en/attack-on-titan/map\n\n#attackontitan #aot #anime",
+          "facebookCaption": "Who visited all these places?\n\n4 places, one Attack on Titan character. Guess before the reveal!\n\nDid you get it right? Tell us how many places it took you 👇\n\nInteractive map: https://animapverse.com/en/attack-on-titan/map",
+          "hashtags": [
+            "#attackontitan",
+            "#aot",
+            "#anime",
+            "#animemap",
+            "#AniMapVerse"
+          ],
+          "youtube": {
+            "madeForKids": false
+          },
+          "madeForKids": false
+        }
+      },
+      "publicationStatus": "notPublished",
+      "publishedAt": null,
+      "platforms": []
+    },
     "guess-character:attackontitan:gabi-braun@en": {
       "renderId": "guess-character:attackontitan:gabi-braun@en",
       "contentId": "guess-character:attackontitan:gabi-braun",

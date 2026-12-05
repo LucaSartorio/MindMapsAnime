@@ -1,19 +1,8 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-04T06:25:55.745Z",
-  "status": "ready",
+  "generatedAt": "2026-12-05T05:13:09.819Z",
+  "status": "backlog",
   "feedTail": [
-    {
-      "renderId": "character-journey:hunterxhunter:gon-freecss:part-02@en",
-      "contentType": "character-journey",
-      "animes": [
-        "hunterxhunter"
-      ],
-      "characters": [
-        "hunterxhunter:gon-freecss"
-      ],
-      "part": 2
-    },
     {
       "renderId": "guess-character:blackclover:asta@en",
       "contentType": "guess-character",
@@ -70,6 +59,17 @@
         "jujutsukaisen:kenjaku"
       ],
       "part": null
+    },
+    {
+      "renderId": "guess-character:attackontitan:falco-grice@en",
+      "contentType": "guess-character",
+      "animes": [
+        "attackontitan"
+      ],
+      "characters": [
+        "attackontitan:falco-grice"
+      ],
+      "part": null
     }
   ],
   "rules": {
@@ -90,471 +90,28 @@
     "error": null
   },
   "backlog": {
-    "unpublished": [],
+    "unpublished": [
+      {
+        "renderId": "guess-character:attackontitan:falco-grice@en",
+        "contentType": "guess-character",
+        "renderedAt": "2026-12-05T05:13:08.685Z",
+        "missing": [
+          "instagram",
+          "facebook",
+          "tiktok",
+          "youtube"
+        ]
+      }
+    ],
     "unfinished": [],
     "inProgress": []
   },
   "mode": "coldstart",
-  "seed": "feed63:character-journey:jujutsukaisen:kenjaku@en:samples0",
-  "rejected": {
-    "JOURNEY_PART_ORDER": 36
-  },
-  "considered": 726,
-  "trace": {
-    "traceVersion": 1,
-    "mode": "coldstart",
-    "seed": "feed63:character-journey:jujutsukaisen:kenjaku@en:samples0",
-    "analytics": {
-      "coldStart": true,
-      "samples": 0,
-      "contents": 0,
-      "minimumSamples": 8
-    },
-    "recent": [
-      {
-        "renderId": "character-journey:hunterxhunter:gon-freecss:part-02@en",
-        "contentType": "character-journey",
-        "animes": [
-          "hunterxhunter"
-        ],
-        "characters": [
-          "hunterxhunter:gon-freecss"
-        ]
-      },
-      {
-        "renderId": "guess-character:blackclover:asta@en",
-        "contentType": "guess-character",
-        "animes": [
-          "blackclover"
-        ],
-        "characters": [
-          "blackclover:asta"
-        ]
-      },
-      {
-        "renderId": "character-journey:dragonball:goku:part-06@en",
-        "contentType": "character-journey",
-        "animes": [
-          "dragonball"
-        ],
-        "characters": [
-          "dragonball:goku"
-        ]
-      },
-      {
-        "renderId": "character-versus:naruto:sasuke-uchiha-vs-hunterxhunter-kurapika@en",
-        "contentType": "character-versus",
-        "animes": [
-          "naruto",
-          "hunterxhunter"
-        ],
-        "characters": [
-          "naruto:sasuke-uchiha",
-          "hunterxhunter:kurapika"
-        ]
-      },
-      {
-        "renderId": "guess-character:fullmetalalchemist:edward-elric@en",
-        "contentType": "guess-character",
-        "animes": [
-          "fullmetalalchemist"
-        ],
-        "characters": [
-          "fullmetalalchemist:edward-elric"
-        ]
-      },
-      {
-        "renderId": "character-journey:jujutsukaisen:kenjaku@en",
-        "contentType": "character-journey",
-        "animes": [
-          "jujutsukaisen"
-        ],
-        "characters": [
-          "jujutsukaisen:kenjaku"
-        ]
-      }
-    ],
-    "constraints": {
-      "sameAnimeStreak": {
-        "animes": [
-          "jujutsukaisen"
-        ],
-        "length": 1
-      },
-      "forcedAnimeRotation": false,
-      "blockedAnimes": [],
-      "blockedCharacters": [
-        "jujutsukaisen:kenjaku"
-      ],
-      "characterCooldown": [
-        "hunterxhunter:gon-freecss",
-        "blackclover:asta",
-        "dragonball:goku",
-        "naruto:sasuke-uchiha",
-        "hunterxhunter:kurapika",
-        "fullmetalalchemist:edward-elric",
-        "jujutsukaisen:kenjaku"
-      ],
-      "contentTypeStreak": {
-        "contentType": "character-journey",
-        "length": 1
-      }
-    },
-    "hardRulesTriggered": {
-      "JOURNEY_PART_ORDER": 36
-    },
-    "candidates": {
-      "considered": 726,
-      "eligible": 690,
-      "byContentType": {
-        "character-journey": {
-          "considered": 415,
-          "eligible": 379
-        },
-        "guess-character": {
-          "considered": 76,
-          "eligible": 76
-        },
-        "character-versus": {
-          "considered": 235,
-          "eligible": 235
-        }
-      }
-    },
-    "excluded": [
-      {
-        "renderId": "character-journey:blackclover:asta:part-02@en",
-        "contentType": "character-journey",
-        "animes": [
-          "blackclover"
-        ],
-        "characters": [
-          "blackclover:asta"
-        ],
-        "reasons": [
-          "JOURNEY_PART_ORDER"
-        ],
-        "messages": [
-          "sequence: Part 2 before Part 1 (never publish parts out of order)"
-        ],
-        "potentialScore": 62
-      },
-      {
-        "renderId": "character-journey:blackclover:asta:part-03@en",
-        "contentType": "character-journey",
-        "animes": [
-          "blackclover"
-        ],
-        "characters": [
-          "blackclover:asta"
-        ],
-        "reasons": [
-          "JOURNEY_PART_ORDER"
-        ],
-        "messages": [
-          "sequence: Part 3 before Part 2 (never publish parts out of order)"
-        ],
-        "potentialScore": 62
-      },
-      {
-        "renderId": "character-journey:blackclover:noelle-silva:part-02@en",
-        "contentType": "character-journey",
-        "animes": [
-          "blackclover"
-        ],
-        "characters": [
-          "blackclover:noelle-silva"
-        ],
-        "reasons": [
-          "JOURNEY_PART_ORDER"
-        ],
-        "messages": [
-          "sequence: Part 2 before Part 1 (never publish parts out of order)"
-        ],
-        "potentialScore": 62
-      },
-      {
-        "renderId": "character-journey:blackclover:yami-sukehiro:part-02@en",
-        "contentType": "character-journey",
-        "animes": [
-          "blackclover"
-        ],
-        "characters": [
-          "blackclover:yami-sukehiro"
-        ],
-        "reasons": [
-          "JOURNEY_PART_ORDER"
-        ],
-        "messages": [
-          "sequence: Part 2 before Part 1 (never publish parts out of order)"
-        ],
-        "potentialScore": 62
-      },
-      {
-        "renderId": "character-journey:bleach:byakuya-kuchiki:part-02@en",
-        "contentType": "character-journey",
-        "animes": [
-          "bleach"
-        ],
-        "characters": [
-          "bleach:byakuya-kuchiki"
-        ],
-        "reasons": [
-          "JOURNEY_PART_ORDER"
-        ],
-        "messages": [
-          "sequence: Part 2 before Part 1 (never publish parts out of order)"
-        ],
-        "potentialScore": 62
-      },
-      {
-        "renderId": "character-journey:bleach:ichigo-kurosaki:part-02@en",
-        "contentType": "character-journey",
-        "animes": [
-          "bleach"
-        ],
-        "characters": [
-          "bleach:ichigo-kurosaki"
-        ],
-        "reasons": [
-          "JOURNEY_PART_ORDER"
-        ],
-        "messages": [
-          "sequence: Part 2 before Part 1 (never publish parts out of order)"
-        ],
-        "potentialScore": 62
-      },
-      {
-        "renderId": "character-journey:bleach:ichigo-kurosaki:part-03@en",
-        "contentType": "character-journey",
-        "animes": [
-          "bleach"
-        ],
-        "characters": [
-          "bleach:ichigo-kurosaki"
-        ],
-        "reasons": [
-          "JOURNEY_PART_ORDER"
-        ],
-        "messages": [
-          "sequence: Part 3 before Part 2 (never publish parts out of order)"
-        ],
-        "potentialScore": 62
-      },
-      {
-        "renderId": "character-journey:bleach:ichigo-kurosaki:part-04@en",
-        "contentType": "character-journey",
-        "animes": [
-          "bleach"
-        ],
-        "characters": [
-          "bleach:ichigo-kurosaki"
-        ],
-        "reasons": [
-          "JOURNEY_PART_ORDER"
-        ],
-        "messages": [
-          "sequence: Part 4 before Part 3 (never publish parts out of order)"
-        ],
-        "potentialScore": 62
-      },
-      {
-        "renderId": "character-journey:bleach:orihime-inoue:part-02@en",
-        "contentType": "character-journey",
-        "animes": [
-          "bleach"
-        ],
-        "characters": [
-          "bleach:orihime-inoue"
-        ],
-        "reasons": [
-          "JOURNEY_PART_ORDER"
-        ],
-        "messages": [
-          "sequence: Part 2 before Part 1 (never publish parts out of order)"
-        ],
-        "potentialScore": 62
-      },
-      {
-        "renderId": "character-journey:bleach:renji-abarai:part-02@en",
-        "contentType": "character-journey",
-        "animes": [
-          "bleach"
-        ],
-        "characters": [
-          "bleach:renji-abarai"
-        ],
-        "reasons": [
-          "JOURNEY_PART_ORDER"
-        ],
-        "messages": [
-          "sequence: Part 2 before Part 1 (never publish parts out of order)"
-        ],
-        "potentialScore": 62
-      }
-    ],
-    "status": "selected",
-    "selectedId": "guess-character:attackontitan:falco-grice",
-    "renderId": "guess-character:attackontitan:falco-grice@en",
-    "contentType": "guess-character",
-    "animes": [
-      "attackontitan"
-    ],
-    "characters": [
-      "attackontitan:falco-grice"
-    ],
-    "score": 91.96,
-    "base": 79.96,
-    "reasons": [
-      "coldstart: novelty +24.0, jitter +6.0",
-      "+12 main character"
-    ],
-    "ranked": [
-      {
-        "renderId": "guess-character:attackontitan:falco-grice@en",
-        "contentType": "guess-character",
-        "animes": [
-          "attackontitan"
-        ],
-        "score": 91.96,
-        "reasons": [
-          "coldstart: novelty +24.0, jitter +6.0",
-          "+12 main character"
-        ]
-      },
-      {
-        "renderId": "character-versus:dragonball:vegeta-vs-fullmetalalchemist-scar@en",
-        "contentType": "character-versus",
-        "animes": [
-          "dragonball",
-          "fullmetalalchemist"
-        ],
-        "score": 91.9,
-        "reasons": [
-          "coldstart: novelty +24.0, jitter +5.9",
-          "+12 main character"
-        ]
-      },
-      {
-        "renderId": "character-versus:attackontitan:mikasa-ackerman-vs-bleach-rukia-kuchiki@en",
-        "contentType": "character-versus",
-        "animes": [
-          "attackontitan",
-          "bleach"
-        ],
-        "score": 91.88,
-        "reasons": [
-          "coldstart: novelty +24.0, jitter +5.9",
-          "+12 main character"
-        ]
-      },
-      {
-        "renderId": "character-versus:attackontitan:mikasa-ackerman-vs-bleach-ichigo-kurosaki@en",
-        "contentType": "character-versus",
-        "animes": [
-          "attackontitan",
-          "bleach"
-        ],
-        "score": 91.83,
-        "reasons": [
-          "coldstart: novelty +24.0, jitter +5.8",
-          "+12 main character"
-        ]
-      },
-      {
-        "renderId": "character-versus:naruto:obito-uchiha-vs-blackclover-noelle-silva@en",
-        "contentType": "character-versus",
-        "animes": [
-          "naruto",
-          "blackclover"
-        ],
-        "score": 91.49,
-        "reasons": [
-          "coldstart: novelty +23.5, jitter +6.0",
-          "+12 main character"
-        ]
-      },
-      {
-        "renderId": "character-versus:dragonball:piccolo-vs-fullmetalalchemist-alphonse-elric@en",
-        "contentType": "character-versus",
-        "animes": [
-          "dragonball",
-          "fullmetalalchemist"
-        ],
-        "score": 91.49,
-        "reasons": [
-          "coldstart: novelty +24.0, jitter +5.5",
-          "+12 main character"
-        ]
-      }
-    ],
-    "explanation": [
-      "Cold start: 0 scored video(s) < minimumSamples 8 → editorial/variety selection (performance not used yet).",
-      "jujutsukaisen:kenjaku excluded in every format (maxSameCharacterStreak 1).",
-      "Selected guess-character:attackontitan:falco-grice@en (guess-character, attackontitan) — coldstart, score 91.96 among 690 valid candidate(s)."
-    ]
-  },
-  "pick": {
-    "contentId": "guess-character:attackontitan:falco-grice",
-    "renderId": "guess-character:attackontitan:falco-grice@en",
-    "contentType": "guess-character",
-    "animes": [
-      "attackontitan"
-    ],
-    "characters": [
-      "attackontitan:falco-grice"
-    ],
-    "part": null,
-    "partCount": null,
-    "score": 91.96,
-    "reasons": [
-      "coldstart: novelty +24.0, jitter +6.0",
-      "+12 main character"
-    ]
-  },
-  "request": {
-    "template": "guessCharacter",
-    "anime": "attackontitan",
-    "subject": "falco-grice",
-    "locale": "en",
-    "hook": "Who visited all these places?",
-    "hookType": "question",
-    "hookId": "gc-question-1",
-    "cta": "Did you get it right?",
-    "ctaType": "comment-guess",
-    "selection": {
-      "mode": "coldstart",
-      "score": 91.96,
-      "seed": "feed63:character-journey:jujutsukaisen:kenjaku@en:samples0"
-    },
-    "notes": "growth selector (coldstart): coldstart: novelty +24.0, jitter +6.0; +12 main character"
-  },
-  "alternatives": [
-    {
-      "renderId": "character-versus:dragonball:vegeta-vs-fullmetalalchemist-scar@en",
-      "contentType": "character-versus",
-      "score": 91.9
-    },
-    {
-      "renderId": "character-versus:attackontitan:mikasa-ackerman-vs-bleach-rukia-kuchiki@en",
-      "contentType": "character-versus",
-      "score": 91.88
-    },
-    {
-      "renderId": "character-versus:attackontitan:mikasa-ackerman-vs-bleach-ichigo-kurosaki@en",
-      "contentType": "character-versus",
-      "score": 91.83
-    },
-    {
-      "renderId": "character-versus:naruto:obito-uchiha-vs-blackclover-noelle-silva@en",
-      "contentType": "character-versus",
-      "score": 91.49
-    },
-    {
-      "renderId": "character-versus:dragonball:piccolo-vs-fullmetalalchemist-alphonse-elric@en",
-      "contentType": "character-versus",
-      "score": 91.49
-    }
-  ],
-  "eligible": 690
+  "seed": "",
+  "reason": "publish the existing render first: guess-character:attackontitan:falco-grice@en (it counts as today's video; no new content)",
+  "alternatives": [],
+  "rejected": {},
+  "considered": 0,
+  "eligible": 0,
+  "trace": null
 }
