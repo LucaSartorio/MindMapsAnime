@@ -22,8 +22,7 @@ How it works: `docs/ARCHITECTURE.md` › Maps. Shared map code is world-agnostic
 config (`worldMapPrefs`, `WorldConfig.mapMarkers`, `presentLocationTypes`), never `if (world.slug === …)`.
 
 - **Composition**: layer nodes (`__layer-` ids, `pointer-events: none`, negative zIndex — click handlers ignore them),
-  one `MapNode` pin per visible location, `MapClusterNode`. Pins and clusters counter-scale by `1/zoom` (quantized
-  zoom from `useStore`); React Flow wrappers stay `pointer-events:none !important` and only the visible content is
+  one `MapNode` pin per visible location, `MapClusterNode`. Pins and clusters counter-scale by `1/zoom` (see Counter-scale); React Flow wrappers stay `pointer-events:none !important` and only the visible content is
   clickable (the a11y audit clicks it).
 - **Progressive raster**: the prerender preload, the static preview and the React Flow `<img>` use the same
   `srcset`/`sizes` (one request, `worldMapProgressive`); load the full raster only after `decode()` when zoom needs
