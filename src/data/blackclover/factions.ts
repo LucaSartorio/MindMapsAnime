@@ -393,6 +393,10 @@ export const blackcloverFactions: Faction[] = [
       it: 'I difensori del Regno di Heart, ciascuno legato a uno spirito elementale e alla principessa Lolopechka.',
       en: "The Heart Kingdom's defenders, each bound to an elemental spirit and to Princess Lolopechka.",
     },
+    longDescription: {
+      it: "Gli Spirit Guardian sono i difensori d'élite del Regno di Heart, ciascuno legato a uno spirito elementale e alla principessa Lolopechka: Gaja è il fulmine, Floga il fuoco, Potrof la terra, mentre lo spirito dell'acqua Undine è legato a Lolopechka. Entrano in scena con l'alleanza di Heart: Lolopechka offre di addestrare i Cavalieri Magici nella Grande Zona Magica in cambio dell'aiuto di Clover contro Megicula, il diavolo che l'ha maledetta, e i Guardian si dividono i cavalieri (Noelle con Undine, Leopold con Floga, Luck con Gaja, Charmy con Potrof). Con l'invasione di Spade, Vanica Zogratis devasta il regno e porta via Lolopechka: Heart partecipa poi all'Assalto al Regno di Spade accanto a Clover.",
+      en: "The Spirit Guardians are the Heart Kingdom's elite defenders, each bound to an elemental spirit and to Princess Lolopechka: Gaja is lightning, Floga fire and Potrof earth, while the water spirit Undine is bound to Lolopechka. They enter the story with the Heart alliance: Lolopechka offers to train the Magic Knights in the Grand Magic Zone in exchange for Clover's help against Megicula, the devil who cursed her, and the Guardians divide the knights among themselves (Noelle with Undine, Leopold with Floga, Luck with Gaja, Charmy with Potrof). With the Spade invasion Vanica Zogratis devastates the kingdom and carries Lolopechka off; Heart then joins the Spade Kingdom Raid beside Clover.",
+    },
     leaderIds: ['char-bc-lolopechka'],
     characterIds: ['char-bc-lolopechka', 'char-bc-gaja', 'char-bc-floga', 'char-bc-potrof', 'char-bc-undine'],
     locationIds: ['loc-bc-heart-capital', 'loc-bc-grand-magic-zone'],

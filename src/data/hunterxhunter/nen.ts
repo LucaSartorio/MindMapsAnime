@@ -75,6 +75,10 @@ export const hxhNen: Jutsu[] = [
       it: 'Produzione di grandi quantità di aura per aumentare potenza offensiva e difensiva. Estensione del Ten.',
       en: 'Outputting large amounts of aura to boost offensive and defensive power. An extension of Ten.',
     },
+    longDescription: {
+      it: "Il Ren parte dal Ten, che trattiene l'aura intorno al corpo, e ne aumenta deliberatamente la quantità emessa: l'aura diventa più densa e potente, per colpire con più forza o per reggere meglio un colpo. Gon e Killua lo imparano a Torre Celeste da Wing e Zushi, insieme a Ten, Zetsu e Hatsu; su Greed Island Biscuit li fa lavorare sul Ken, che sostiene il Ren su tutto il corpo. Tra gli utilizzatori ci sono Gon, Killua, Hisoka, Biscuit, Zushi e Knuckle.",
+      en: "Ren starts from Ten, which keeps aura around the body, and deliberately increases the amount of aura emitted: the aura becomes denser and more powerful, to hit harder or to withstand a blow better. Gon and Killua learn it at Heavens Arena from Wing and Zushi, together with Ten, Zetsu and Hatsu; on Greed Island Biscuit has them work on Ken, which sustains Ren over the whole body. Its users include Gon, Killua, Hisoka, Biscuit, Zushi and Knuckle.",
+    },
     canonStatus: 'canon',
     referenceStatus: 'verified',
     tags: ['fondamentale'],
