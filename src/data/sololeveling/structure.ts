@@ -13,7 +13,7 @@ export const slStructure: Record<string, FactionExtras> = {
     structure: [
       g(L('Squadra di sorveglianza', 'Surveillance team'), [
         m('woo-jinchul', L('ispettore capo, prima di diventare presidente', 'chief inspector, before becoming chairman')),
-        x('Kang Taeshik', L('ispettore', 'inspector')),
+        m('kang-taeshik', L('ispettore, in segreto un sicario', 'inspector, secretly a hitman')),
       ]),
     ],
   },
@@ -24,7 +24,7 @@ export const slStructure: Record<string, FactionExtras> = {
         m('cha-hae-in', L('vicecapogilda', 'vice guild master')),
       ]),
       g(L("Squadra d'assalto B", 'Strike Team B'), [
-        x('Son Kihoon', L('capo squadra', 'team leader')),
+        m('son-kihoon', L('capo squadra', 'team leader')),
         x('Lee Bora'),
         x('Gina'),
         x('Han Semi'),
@@ -36,7 +36,7 @@ export const slStructure: Record<string, FactionExtras> = {
     structure: [
       g(L('Vertice', 'Leadership'), [m('baek-yoonho', L('capogilda', 'guild master'))]),
       g(L('Reparti e membri', 'Departments and members'), [
-        x('Ahn Sangmin', L('capo del secondo reparto di gestione', 'chief of the 2nd Division Management Department')),
+        m('ahn-sangmin', L('capo del secondo reparto di gestione', 'chief of the 2nd Division Management Department')),
         m('iron', L('Kim Chul, tank di rango A: muore nel Red Gate e diventa un\'ombra', 'Kim Chul, A-rank tank: dies in the Red Gate and becomes a shadow')),
       ]),
     ],
@@ -60,7 +60,7 @@ export const slStructure: Record<string, FactionExtras> = {
     ],
   },
   'faction-sl-draw-sword-guild': {
-    succession: [succ(L('Capogilda', 'Guild master'), [m('goto-ryuji', L('muore nella quarta incursione di Jeju', 'dies in the fourth Jeju raid')), x('Reiji Sugimoto', L('gli succede', 'succeeds him'))])],
+    succession: [succ(L('Capogilda', 'Guild master'), [m('goto-ryuji', L('muore nella quarta incursione di Jeju', 'dies in the fourth Jeju raid')), m('sugimoto-reiji', L('gli succede', 'succeeds him'))])],
   },
   'faction-sl-shadow-army': {
     structure: [
@@ -78,6 +78,7 @@ export const slStructure: Record<string, FactionExtras> = {
         m('tank', L('ombra di un orso di ghiaccio', 'shadow of an ice bear')),
         m('hwang-dongsoo', L('Greed', 'Greed')),
         m('kaisel', L('viverna, usata per volare', 'wyvern, used for flight')),
+        m('kargalgan', L('sciamano degli orchi, ombra di rango S (Fang o Tusk)', 'orc shaman, S-rank-level shadow (Fang or Tusk)')),
       ]),
     ],
   },
@@ -90,8 +91,8 @@ export const slStructure: Record<string, FactionExtras> = {
         m('rakan', L('Re delle Bestie', 'King of Beasts')),
         m('sillad', L('Re del Popolo della Neve', 'King of Snow Folk')),
         m('querehsha', L('Regina degli Insetti', 'Queen of Insects')),
-        x('Tarnak'),
-        x('Yogumunt'),
+        m('tarnak', L('Re degli Umanoidi Mostruosi', 'King of Monstrous Humanoids')),
+        m('yogumunt', L('Re degli Spettri Demoniaci', 'King of Demonic Spectres')),
       ]),
     ],
   },

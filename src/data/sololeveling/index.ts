@@ -9,6 +9,7 @@ import { slCharactersKorea } from './charactersKorea';
 import { slCharactersShadows } from './charactersShadows';
 import { slCharactersWorld } from './charactersWorld';
 import { slCharactersMonarchs } from './charactersMonarchs';
+import { slCharactersSecondary } from './charactersSecondary';
 import { slArcs } from './arcs';
 import { slEventsSeason1 } from './eventsSeason1';
 import { slEventsSeason2 } from './eventsSeason2';
@@ -32,7 +33,7 @@ const events: TimelineEvent[] = applyBattles([...slEventsSeason1, ...slEventsSea
  * Le abilità dichiarano i propri utilizzatori (`jutsu.characterIds`): la scheda del
  * personaggio le riceve in `jutsuIds`, così la relazione è sempre bidirezionale.
  */
-const characters: Character[] = [...slCharactersKorea, ...slCharactersShadows, ...slCharactersWorld, ...slCharactersMonarchs].map((c) => {
+const characters: Character[] = [...slCharactersKorea, ...slCharactersShadows, ...slCharactersWorld, ...slCharactersMonarchs, ...slCharactersSecondary].map((c) => {
   const derived = slAbilities.filter((a) => a.characterIds?.includes(c.id)).map((a) => a.id);
   const jutsuIds = [...new Set([...(c.jutsuIds ?? []), ...derived])];
   return jutsuIds.length ? { ...c, jutsuIds } : c;

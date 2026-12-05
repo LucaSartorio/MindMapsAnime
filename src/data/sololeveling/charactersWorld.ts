@@ -113,6 +113,7 @@ export const slCharactersWorld: Character[] = [
     status: 'deceased',
     enemies: ['char-sl-sung-jinwoo', 'char-sl-yoo-jinho'],
     relationships: [
+      { targetCharacterId: 'char-sl-hwang-dongsuk', label: { it: 'Fratello maggiore, ucciso da Jinwoo', en: 'Older brother, killed by Jinwoo' } },
       { targetCharacterId: 'char-sl-sung-jinwoo', label: { it: 'Cerca vendetta per la morte del fratello; viene ucciso da Jinwoo e ne diventa un\'ombra (Greed)', en: "Seeks revenge for his brother's death; is killed by Jinwoo and becomes his shadow (Greed)" } },
     ],
     shortDescription: {
@@ -136,6 +137,8 @@ export const slCharactersWorld: Character[] = [
     gender: 'male',
     status: 'deceased',
     relationships: [
+      { targetCharacterId: 'char-sl-hoshino-minoru', label: { it: 'Compagno di gruppo che si salva grazie al suo sacrificio', en: 'Group mate who survives thanks to his sacrifice' } },
+      { targetCharacterId: 'char-sl-sugimoto-reiji', label: { it: 'Il suo vice nella gilda Draw Sword, che gli succede', en: 'His vice in the Draw Sword Guild, who succeeds him' } },
       { targetCharacterId: 'char-sl-matsumoto-shigeo', label: { it: "Il presidente dell'Associazione giapponese che manda il suo gruppo a Jeju", en: 'The Japanese Association chairman who sends his group to Jeju' } },
     ],
     shortDescription: {

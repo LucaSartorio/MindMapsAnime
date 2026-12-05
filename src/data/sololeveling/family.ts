@@ -10,11 +10,13 @@ const { p, s } = familyKit('char-sl-');
  * Non sono nell'albero: i matrimoni della linea temporale rivista dell'epilogo (Jinwoo e Cha Hae-In, Jinah e
  * Yoo Jinho), perché `spouses` non distingue una linea temporale rivista e un dato a fonte singola finirebbe nella
  * scheda come fatto acquisito; restano nelle `relationships` dei personaggi, con l'etichetta «linea temporale
- * rivista». Yoo Myunghan, padre di Yoo Jinho, non ha ancora una scheda (batch 10); il figlio Suho appartiene a
- * Ragnarok, fuori dal perimetro.
+ * rivista». Yoo Myunghan è il padre di Yoo Jinho (la madre non è nominata). Il figlio Suho appartiene a Ragnarok, fuori dal
+ * perimetro: la sua parentela con Jinwoo e Cha Hae-In sta solo nelle `relationships` (albero e matrimoni del webtoon
+ * non lo contengono).
  */
 export const slFamily: Record<string, FamilyLinks> = {
   'sung-jinwoo': p(['sung-ilhwan', 'park-kyunghye']),
   'sung-jinah': p(['sung-ilhwan', 'park-kyunghye']),
   'sung-ilhwan': s('park-kyunghye'),
+  'yoo-jinho': p(['yoo-myunghan']),
 };
