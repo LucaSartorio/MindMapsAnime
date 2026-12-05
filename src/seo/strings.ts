@@ -119,7 +119,7 @@ export const SEO_STRINGS: Record<SeoLocale, SeoStrings> = {
     about: {
       title: 'Cos’è AniMapVerse',
       description:
-        'AniMapVerse è un progetto indipendente che trasforma i mondi di anime e manga in mappe interattive e collegate: architettura, fonti e obiettivi del progetto.',
+        'AniMapVerse è un progetto non ufficiale di fan che trasforma i mondi di anime e manga in mappe interattive: cos’è, come sono costruiti i dati e come segnalare un errore.',
     },
     support: {
       title: 'Supporta AniMapVerse',
@@ -213,7 +213,7 @@ export const SEO_STRINGS: Record<SeoLocale, SeoStrings> = {
     about: {
       title: 'About AniMapVerse',
       description:
-        'AniMapVerse is an independent project that turns anime and manga worlds into connected, interactive maps: architecture, sources and goals of the project.',
+        'AniMapVerse is an unofficial fan project that turns anime and manga worlds into interactive maps: what it is, how the data is built and how to report an error.',
     },
     support: {
       title: 'Support AniMapVerse',
@@ -306,7 +306,7 @@ export const SEO_STRINGS: Record<SeoLocale, SeoStrings> = {
     about: {
       title: 'Qué es AniMapVerse',
       description:
-        'AniMapVerse es un proyecto independiente que convierte los mundos de anime y manga en mapas interactivos y conectados: arquitectura, fuentes y objetivos del proyecto.',
+        'Proyecto no oficial de fans que convierte los mundos de anime y manga en mapas interactivos: cómo se construyen los datos y cómo informar de un error.',
     },
     support: {
       title: 'Apoya AniMapVerse',
@@ -399,7 +399,7 @@ export const SEO_STRINGS: Record<SeoLocale, SeoStrings> = {
     about: {
       title: 'Qu\'est-ce qu\'AniMapVerse',
       description:
-        'AniMapVerse est un projet indépendant qui transforme les mondes d\'anime et de manga en cartes interactives et connectées : architecture, sources et objectifs du projet.',
+        'Projet de fans non officiel : les mondes d\'anime et de manga en cartes interactives, comment les données sont construites et comment signaler une erreur.',
     },
     support: {
       title: 'Soutenir AniMapVerse',

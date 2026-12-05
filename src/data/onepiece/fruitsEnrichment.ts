@@ -6,6 +6,10 @@ import type { Localizable } from '@/types';
  * `longDescription`. Fatti del canone (Strong World è il film di Oda, marcato tale).
  */
 export const ONEPIECE_FRUIT_LONG: Record<string, Localizable> = {
+  'fruit-op-nui-nui': {
+    it: "È il frutto del guerriero tontatta Leo, che ne usa il potere nell'arco di Dressrosa, l'arco in cui combatte al fianco del suo popolo nella rivolta contro Doflamingo. Il frutto permette di cucire persone e oggetti a una superficie o fra loro con ago e filo e di scucirli poi a volontà. Leo fa parte del gruppo di combattenti che affiancano Rufy contro la famiglia Donquijote, e il suo frutto è uno dei Paramecia emersi nell'arco.",
+    en: "It is the Devil Fruit of the Tontatta warrior Leo, who uses its power in the Dressrosa arc, the arc where he fights alongside his people in the revolt against Doflamingo. The fruit lets him sew people and objects to a surface or to each other with needle and thread and then undo the stitches at will. Leo is among the fighters who stand with Luffy against the Donquixote family, and his fruit is one of the Paramecia that emerge in the arc.",
+  },
   'fruit-op-numa-numa': {
     it: "Caribou inghiotte nel proprio corpo uomini e tesori, conservandoli come in una palude senza fondo; dopo i due anni lo usa all'Isola degli Uomini-Pesce, a Wano e nel Nuovo Mondo.",
     en: "Caribou swallows men and treasure into his own body, storing them as in a bottomless swamp; after the two years he uses it on Fish-Man Island, in Wano and across the New World.",

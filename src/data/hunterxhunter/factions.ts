@@ -107,6 +107,10 @@ export const hxhFactions: Faction[] = [
       it: 'I quattordici principi di Kakin, in lotta per la successione al trono durante la traversata verso il Continente Oscuro.',
       en: 'The fourteen princes of Kakin, fighting for succession to the throne during the voyage to the Dark Continent.',
     },
+    longDescription: {
+      it: "La famiglia reale di Kakin riunisce il re Nasubi Hui Guo Rou e i suoi figli legittimi, chiamati tutti «principi» a prescindere dal sesso: sono quattordici, numerati per ordine di nascita da Benjamin a Woble. Kakin finanzia la spedizione verso il Continente Oscuro e a bordo della Black Whale si apre una guerra di successione nascosta al pubblico, in cui a ogni principe viene assegnata una Bestia Guardiana di Nen. Attorno ai principi si intrecciano episodi come Kurapika che entra tra le guardie di Woble, la scoperta degli Occhi Scarlatti di Tserriednich, l'esercito di Benjamin, Halkenburg e la sua Bestia di tipo «richiesta», Momoze tra le prime a cadere, fino alla guerra tra le mafie e all'arrivo clandestino della Brigata Fantasma. Il manga è in pausa: l'esito della successione non è ancora noto.",
+      en: "The Kakin royal family brings together King Nasubi Hui Guo Rou and his legitimate children, all called \"princes\" regardless of sex: there are fourteen, numbered by birth order from Benjamin to Woble. Kakin funds the expedition to the Dark Continent, and aboard the Black Whale a succession war hidden from the public begins, in which every prince is assigned a Nen Guardian Spirit Beast. Around the princes revolve episodes such as Kurapika joining Woble's bodyguards, the discovery of Tserriednich's Scarlet Eyes, Benjamin's army, Halkenburg and his \"request\"-type Beast, Momoze among the first to fall, up to the mafia war and the Phantom Troupe's stowaway arrival. The manga is on hiatus: the outcome of the succession is not yet known.",
+    },
     leaderIds: ['char-hxh-nasubi'],
     characterIds: [
       'char-hxh-nasubi', 'char-hxh-benjamin', 'char-hxh-camilla', 'char-hxh-zhang-lei',

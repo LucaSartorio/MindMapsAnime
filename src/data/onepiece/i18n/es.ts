@@ -4095,6 +4095,7 @@ const es: TranslationOverlay = {
   "jutsu[fruit-op-bari-bari].shortDescription": "Crea barreras indestructibles: el poder de Bartolomeo, gladiador y fan rabioso de Luffy en Dressrosa.",
   "jutsu[fruit-op-nui-nui].localizedName": "Fruta Cose Cose",
   "jutsu[fruit-op-nui-nui].shortDescription": "Cose personas y objetos con aguja e hilo invocados: el enano tontatta Leo.",
+  "jutsu[fruit-op-nui-nui].longDescription": "Es la Fruta del Diablo del guerrero tontatta Leo, que usa su poder en el arco de Dressrosa, en el que lucha junto a su pueblo en la revuelta contra Doflamingo. La fruta le permite coser personas y objetos a una superficie o entre sí con aguja e hilo y después deshacer las puntadas a voluntad. Leo es uno de los combatientes que se ponen del lado de Luffy contra la familia Donquixote, y su fruta es una de las Paramecia que aparecen en el arco.",
   "jutsu[fruit-op-giro-giro].localizedName": "Fruta Escudriña Escudriña",
   "jutsu[fruit-op-giro-giro].shortDescription": "Permite ver a través de las paredes y leer los corazones y recuerdos ajenos: Viola (Violet) en Dressrosa.",
   "jutsu[fruit-op-giro-giro].longDescription": "Viola, princesa de Dressrosa, la usa para espiar a Doflamingo y guiar a los aliados durante la batalla por liberar el reino.",
