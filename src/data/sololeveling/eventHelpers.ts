@@ -4,7 +4,7 @@ import type { TimelineEvent } from '@/types';
  * Default comuni agli eventi di Solo Leveling: canone del webtoon (capitoli 1-179 + side story 180-200),
  * `needs_verification` salvo override esplicito. Il webtoon non ha un elenco ufficiale di capitoli per scena:
  * gli `mangaChapters` di un evento sono l'intervallo del suo arco (suddivisione editoriale), mai più precisi
- * di così; gli `animeEpisodes` seguono la stima per arco (S1 ep. 1-12, S2 ep. 13-25) e restano approssimati.
+ * di così; nessun `animeEpisodes`: le fonti danno solo stime per arco, e un riferimento approssimato non si scrive (data-integrity, «Editorial hygiene»).
  * Il retroscena (prima del capitolo 1) non ha capitoli se non dove il webtoon lo mostra in un arco noto.
  */
 export const ev = (

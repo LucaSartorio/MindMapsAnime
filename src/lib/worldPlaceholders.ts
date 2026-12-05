@@ -181,7 +181,8 @@ const WORLD_STYLES: Record<string, WorldPlaceholderStyle> = {
     ability: 'slash',
     emblem: 'crest_star',
     ink: '#e8b647',
-  },  sololeveling: {
+  },
+  sololeveling: {
     character: 'aura',
     ability: 'spark',
     emblem: 'badge',

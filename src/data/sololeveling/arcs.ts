@@ -6,7 +6,8 @@ import type { StoryArc } from '@/types';
  * capitoli sono una convenzione editoriale (S20-S24, stesse liste) e per questo ogni arco è
  * `needs_verification`; il capitolo 61 è condiviso dagli archi 9 e 10 come in tutte le liste e resta tale.
  * Numerazione: capitoli 1-179 = storia principale, 180-200 = side story (vedi manifesto).
- * Episodi dell'anime (A-1 Pictures, S1 ep. 1-12, S2 ep. 13-25): stima editoriale (S22/S24), approssimata;
+ * Episodi dell'anime (A-1 Pictures, S1 ep. 1-12, S2 ep. 13-25): nessun `animeEpisodes` per arco, perché le fonti
+ * (S22/S24) danno solo una stima approssimata;
  * il film «ReAwakening» è un riassunto della S1 e non ha un arco proprio.
  * `saga`: Stagione 1 del webtoon = capitoli 1-110, Stagione 2 = 111-179 (confine dato da una sola fonte
  * editoriale, coerente con le date; vedi ledger), side story = 180-200.
@@ -43,7 +44,6 @@ export const slArcs: StoryArc[] = [
     characterIds: ['char-sl-sung-jinwoo', 'char-sl-lee-joohee', 'char-sl-song-chiyul'],
     locationIds: ['loc-sl-double-dungeon'],
     mangaChapters: ['1-10'],
-    animeEpisodes: ['ep. 1-3'],
     canon: 'canon',
     tags: ['webtoon', 'doppio-dungeon'],
   }),
@@ -64,7 +64,6 @@ export const slArcs: StoryArc[] = [
     },
     characterIds: ['char-sl-sung-jinwoo', 'char-sl-woo-jinchul'],
     mangaChapters: ['11-12'],
-    animeEpisodes: ['ep. 3'],
     canon: 'canon',
     tags: ['webtoon', 'sistema'],
   }),
@@ -85,7 +84,6 @@ export const slArcs: StoryArc[] = [
     },
     characterIds: ['char-sl-sung-jinwoo', 'char-sl-lee-joohee'],
     mangaChapters: ['13-17'],
-    animeEpisodes: ['ep. 3-4'],
     canon: 'canon',
     tags: ['webtoon', 'dungeon'],
   }),
@@ -106,7 +104,6 @@ export const slArcs: StoryArc[] = [
     },
     characterIds: ['char-sl-sung-jinwoo', 'char-sl-hwang-dongsuk', 'char-sl-yoo-jinho', 'char-sl-hwang-dongsoo'],
     mangaChapters: ['18-24'],
-    animeEpisodes: ['ep. 5-6'],
     canon: 'canon',
     tags: ['webtoon', 'dungeon'],
   }),
@@ -123,7 +120,6 @@ export const slArcs: StoryArc[] = [
     },
     characterIds: ['char-sl-sung-jinwoo', 'char-sl-song-chiyul', 'char-sl-lee-joohee', 'char-sl-kang-taeshik'],
     mangaChapters: ['25-34'],
-    animeEpisodes: ['ep. 7-9'],
     canon: 'canon',
     tags: ['webtoon', 'dungeon'],
   }),
@@ -140,7 +136,6 @@ export const slArcs: StoryArc[] = [
     },
     characterIds: ['char-sl-sung-jinwoo', 'char-sl-yoo-jinho'],
     mangaChapters: ['35-37'],
-    animeEpisodes: ['ep. 10'],
     canon: 'canon',
     tags: ['webtoon', 'raid'],
   }),
@@ -157,7 +152,6 @@ export const slArcs: StoryArc[] = [
     },
     characterIds: ['char-sl-sung-jinwoo', 'char-sl-igris'],
     mangaChapters: ['38-45'],
-    animeEpisodes: ['ep. 11-12'],
     canon: 'canon',
     tags: ['webtoon', 'ombre'],
   }),
@@ -175,7 +169,6 @@ export const slArcs: StoryArc[] = [
     characterIds: ['char-sl-sung-jinwoo', 'char-sl-tank'],
     locationIds: ['loc-sl-red-gate'],
     mangaChapters: ['46-55'],
-    animeEpisodes: ['ep. 13-14'],
     canon: 'canon',
     tags: ['webtoon', 'red-gate'],
   }),
@@ -193,7 +186,6 @@ export const slArcs: StoryArc[] = [
     characterIds: ['char-sl-sung-jinwoo'],
     locationIds: ['loc-sl-demon-castle'],
     mangaChapters: ['56-61'],
-    animeEpisodes: ['ep. 15'],
     canon: 'canon',
     tags: ['webtoon', 'castello-del-demone'],
   }),
@@ -210,7 +202,6 @@ export const slArcs: StoryArc[] = [
     },
     characterIds: ['char-sl-sung-jinwoo', 'char-sl-go-gunhee'],
     mangaChapters: ['61-64'],
-    animeEpisodes: ['ep. 16'],
     canon: 'canon',
     tags: ['webtoon', 'rango'],
   }),
@@ -228,7 +219,6 @@ export const slArcs: StoryArc[] = [
     characterIds: ['char-sl-sung-jinwoo', 'char-sl-choi-jongin', 'char-sl-cha-hae-in', 'char-sl-kargalgan'],
     locationIds: ['loc-sl-red-gate'],
     mangaChapters: ['65-75'],
-    animeEpisodes: ['ep. 16-18'],
     canon: 'canon',
     tags: ['webtoon', 'gilda'],
   }),
@@ -246,7 +236,6 @@ export const slArcs: StoryArc[] = [
     characterIds: ['char-sl-sung-jinwoo', 'char-sl-baran', 'char-sl-kaisel', 'char-sl-park-kyunghye'],
     locationIds: ['loc-sl-demon-castle'],
     mangaChapters: ['76-89'],
-    animeEpisodes: ['ep. 18-21'],
     canon: 'canon',
     tags: ['webtoon', 'castello-del-demone', 'monarchi'],
   }),
@@ -271,7 +260,6 @@ export const slArcs: StoryArc[] = [
     locationIds: ['loc-sl-jeju'],
     nationIds: ['nation-sl-south-korea', 'nation-sl-japan'],
     mangaChapters: ['90-107'],
-    animeEpisodes: ['ep. 21-25'],
     canon: 'canon',
     tags: ['webtoon', 'jeju', 're-delle-formiche'],
   }),
@@ -288,7 +276,6 @@ export const slArcs: StoryArc[] = [
     },
     characterIds: ['char-sl-sung-jinwoo'],
     mangaChapters: ['108-110'],
-    animeEpisodes: ['ep. 25'],
     canon: 'canon',
     tags: ['webtoon'],
   }),

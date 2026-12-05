@@ -22,7 +22,7 @@ export const slBattles: Record<string, BattleOutcome> = {
   'evt-sl-ant-king-beru': win(
     ['sung-jinwoo'],
     ['beru'],
-    L('Beru è l\'ombra estratta dal Re delle Formiche, che non ha una scheda propria: lo scontro è contro di lui.', 'Beru is the shadow extracted from the Ant King, who has no page of his own: the fight is against the Ant King.'),
+    L('Lo scontro è contro il Re delle Formiche, la cui ombra, estratta da Jinwoo, diventa Beru.', 'The fight is against the Ant King, whose shadow, extracted by Jinwoo, becomes Beru.'),
   ),
   'evt-sl-legia-king-of-giants-killed': win(['sung-jinwoo'], ['legia']),
   'evt-sl-hwang-dongsoo-becomes-greed': win(['sung-jinwoo'], ['hwang-dongsoo']),
@@ -40,7 +40,7 @@ export const slBattles: Record<string, BattleOutcome> = {
   'evt-sl-rulers-kill-antares': win(
     ['sung-jinwoo'],
     ['antares'],
-    L('Jinwoo da solo non basta: il colpo mortale ad Antares lo infliggono i Sovrani, che non hanno una scheda.', 'Jinwoo cannot do it alone: the killing blow to Antares is dealt by the Rulers, who have no page.'),
+    L('Jinwoo da solo non basta: il colpo mortale ad Antares lo infliggono i Sovrani.', 'Jinwoo cannot do it alone: the killing blow to Antares is dealt by the Rulers.'),
   ),
   'evt-sl-antares-defeated-again': win(['sung-jinwoo'], ['antares']),
 };

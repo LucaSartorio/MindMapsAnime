@@ -259,7 +259,7 @@ export const TAG_LABELS: Record<string, Localizable> = {
   cina: { it: 'Cina', en: 'China', es: 'China', ja: '中国', fr: 'Chine', de: 'China' },
   paese: { it: 'Paese', en: 'Country', es: 'País', ja: '国', fr: 'Pays', de: 'Land' },
   'altro-mondo': { it: 'Altro mondo', en: 'Other world', es: 'Otro mundo', ja: '異界', fr: 'Autre monde', de: 'Andere Welt' },
-  'associazione-hunter': { it: 'Associazione Hunter', en: 'Hunter Association', es: 'Asociación de Cazadores', ja: 'ハンター協会', fr: 'Association des Chasseurs', de: 'Jäger-Verband' },
+  'associazione-hunter': { it: 'Associazione Hunter', en: 'Hunter Association', es: 'Asociación de Cazadores', ja: 'ハンター協会', fr: 'Association des chasseurs', de: 'Jägervereinigung' },
   mare: { it: 'Mare', en: 'Sea', ja: '海', fr: 'Mer', de: 'Meer', es: 'Mar' },
   isole: { it: 'Isole', en: 'Islands', ja: '島々', fr: 'Îles', de: 'Inseln', es: 'Islas' },
   continente: {
