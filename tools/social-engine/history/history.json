@@ -7440,7 +7440,7 @@
       "segment": null,
       "segmentFingerprint": null,
       "createdAt": "2026-12-05T05:09:57.451Z",
-      "updatedAt": "2026-12-05T05:13:08.685Z",
+      "updatedAt": "2026-12-05T05:22:59.659Z",
       "renderStatus": "rendered",
       "renderedAt": "2026-12-05T05:13:08.685Z",
       "outputFile": "tools/social-engine/output/attackontitan_falco-grice_guess-character_en.mp4",
@@ -7503,9 +7503,86 @@
           "madeForKids": false
         }
       },
-      "publicationStatus": "notPublished",
+      "publicationStatus": "scheduled",
       "publishedAt": null,
-      "platforms": []
+      "platforms": [
+        {
+          "platform": "instagram",
+          "provider": "metricool",
+          "status": "scheduled",
+          "scheduledFor": "2026-12-05T09:00:00+01:00",
+          "scheduledAt": "2026-12-05T05:18:07Z",
+          "publishedAt": null,
+          "failedAt": null,
+          "providerPostId": "455069534",
+          "providerPostUuid": "-7659109840538547862",
+          "plannerUrl": "https://app.metricool.com/planner/calendar?blogId=6468337&openWithPostUuid=-7659109840538547862",
+          "publicUrl": null,
+          "lastError": null,
+          "attempts": 1,
+          "receipts": [
+            "attackontitan_falco-grice_guess-character_en.instagram.scheduled.f459388e6611"
+          ],
+          "updatedAt": "2026-12-05T05:22:59.659Z"
+        },
+        {
+          "platform": "facebook",
+          "provider": "metricool",
+          "status": "scheduled",
+          "scheduledFor": "2026-12-05T09:00:00+01:00",
+          "scheduledAt": "2026-12-05T05:18:07Z",
+          "publishedAt": null,
+          "failedAt": null,
+          "providerPostId": "455069556",
+          "providerPostUuid": "1797010389838745297",
+          "plannerUrl": "https://app.metricool.com/planner/calendar?blogId=6468337&openWithPostUuid=1797010389838745297",
+          "publicUrl": null,
+          "lastError": null,
+          "attempts": 1,
+          "receipts": [
+            "attackontitan_falco-grice_guess-character_en.facebook.scheduled.374622ad1348"
+          ],
+          "updatedAt": "2026-12-05T05:22:59.659Z"
+        },
+        {
+          "platform": "tiktok",
+          "provider": "metricool",
+          "status": "scheduled",
+          "scheduledFor": "2026-12-05T09:00:00+01:00",
+          "scheduledAt": "2026-12-05T05:18:07Z",
+          "publishedAt": null,
+          "failedAt": null,
+          "providerPostId": "455069589",
+          "providerPostUuid": "-8205497007973711515",
+          "plannerUrl": "https://app.metricool.com/planner/calendar?blogId=6468337&openWithPostUuid=-8205497007973711515",
+          "publicUrl": null,
+          "lastError": null,
+          "attempts": 1,
+          "receipts": [
+            "attackontitan_falco-grice_guess-character_en.tiktok.scheduled.c3e1dbbc8e1f"
+          ],
+          "updatedAt": "2026-12-05T05:22:59.659Z"
+        },
+        {
+          "platform": "youtube",
+          "provider": "metricool",
+          "status": "scheduled",
+          "scheduledFor": "2026-12-05T09:00:00+01:00",
+          "scheduledAt": "2026-12-05T05:18:07Z",
+          "publishedAt": null,
+          "failedAt": null,
+          "providerPostId": "455069569",
+          "providerPostUuid": "-8842150604699645070",
+          "plannerUrl": "https://app.metricool.com/planner/calendar?blogId=6468337&openWithPostUuid=-8842150604699645070",
+          "publicUrl": null,
+          "lastError": null,
+          "attempts": 1,
+          "receipts": [
+            "attackontitan_falco-grice_guess-character_en.youtube.scheduled.1abbe3a135eb"
+          ],
+          "updatedAt": "2026-12-05T05:22:59.659Z"
+        }
+      ]
     },
     "guess-character:attackontitan:gabi-braun@en": {
       "renderId": "guess-character:attackontitan:gabi-braun@en",

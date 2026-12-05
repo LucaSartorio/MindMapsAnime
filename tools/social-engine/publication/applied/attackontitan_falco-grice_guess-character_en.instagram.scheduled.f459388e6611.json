@@ -1,0 +1,31 @@
+{
+  "receiptId": "attackontitan_falco-grice_guess-character_en.instagram.scheduled.f459388e6611",
+  "outcome": "applied",
+  "transition": {
+    "from": "notScheduled",
+    "to": "scheduled"
+  },
+  "note": null,
+  "appliedAt": "2026-12-05T05:22:59.659Z",
+  "sourceFile": "20261205T051807Z-attackontitan_falco-grice_guess-character_en-instagram-scheduled.json",
+  "run": {
+    "runId": "47483517290",
+    "runAttempt": "1",
+    "runUrl": "https://github.com/LucaSartorio/MindMapsAnime/actions/runs/47483517290",
+    "workflow": "Social publication state"
+  },
+  "receipt": {
+    "receiptVersion": 1,
+    "renderId": "guess-character:attackontitan:falco-grice@en",
+    "platform": "instagram",
+    "provider": "metricool",
+    "status": "scheduled",
+    "scheduledFor": "2026-12-05T09:00:00+01:00",
+    "providerPostId": "455069534",
+    "providerPostUuid": "-7659109840538547862",
+    "plannerUrl": "https://app.metricool.com/planner/calendar?blogId=6468337&openWithPostUuid=-7659109840538547862",
+    "recordedAt": "2026-12-05T05:18:07Z",
+    "recordedBy": "chatgpt-work-publishing-agent",
+    "notes": "AM slot. Exact original CI MP4 retained; SHA256 4c16d76e7137b0a306249f11e286d36455f87a9b56217f36b38ac3b57eb95c12. Original has no audio stream; silent fallback under repository no-reencode contract. No native music configured; TikTok autoAddMusic=false requested but not exposed by readback. No custom thumbnails."
+  }
+}
