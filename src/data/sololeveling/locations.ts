@@ -136,8 +136,8 @@ export const slLocations: Location[] = [
   loc({
     id: 'loc-sl-gates',
     mapLevelId: 'sl-map-world',
-    x: 0,
-    y: 0,
+    x: 760,
+    y: 430,
     name: 'The Gates',
     localizedName: { it: 'I Gate', en: 'The Gates' },
     type: 'dimension',

@@ -16,7 +16,7 @@
   authors: web novel by Daul 2023-2025, webtoon by Daul/JIN/Brix from 2024, protagonist Sung Suho) →
   **`uncertain`** (owner decision 2026-12-05), never feeds `mangaChapters` (separate numbering); film *Beyond the System* (announced 2026-07-03, no content known) → not modelled.
 - id prefix: `sl` (`char-sl-…`, `loc-sl-…`, `evt-sl-…`, `arc-sl-…`, `faction-sl-…`); dataset export `slDataset`
-- last update: 2026-12-05 · next step: batch 4 — places, nations/regions (pins on the batch 2 areas)
+- last update: 2026-12-05 · next step: batch 5 — arcs (22-arc editorial list, spot check of arcs 14-20)
 
 ## Model mapping (discovery, to confirm per batch with sources)
 
@@ -42,7 +42,7 @@
 | 1 | config + skeleton + loader | done | all kinds 0 | (this commit) | `worlds.ts` entry (`coming_soon`, no map levels yet, no `translatedLocales` until the es/fr overlays exist in batch 11); metadata author Chugong, artist DUBU (REDICE STUDIO), publisher D&C Media, 2018-2023 [S1][S3][S12][S29]; `WorldConfig` terms (Skills, Hunter rank, Country, Guilds & Organizations); theme violet/blue original palette; placeholder style `sololeveling` (existing motifs aura/spark/badge, no new shared motif); `src/data/sololeveling/index.ts` (empty `slDataset`) + loader in `registry.ts` |
 | 2 | map levels + generator | done | levels 3 (`sl-map-world` 2000×1125 root · `sl-map-korea` 1000×1000 · `sl-map-dungeons` 1400×1000, both `parentLevelId: sl-map-world`) | (this commit) | original schematic SVGs (CC0, hand-typed coarse coastlines, no third-party geodata) from `scripts/mapgen/sololeveling.py`, deterministic (2 runs byte-identical), 70 / 49 / 72 KB; it/en proper-name labels + "not canon" disclaimers in the image. Areas for batch 4 in generated `boundaryGeometry.ts` (`SL_AREA_GEOMETRY`): world = united-states, china, india, germany, japan, south-korea (small countries enlarged; India outline folds in Bangladesh/Nepal); korea = korea-mainland, seoul, jeju (both enlarged; Seoul pin at or below the polygon centroid, the polygon is close to the DMZ line); dungeons = double-dungeon, demon-castle, red-gate, chaos-world, earth (a NARRATIVE layout: Gate links from Earth are presentation only, no spatial claim). `PINS` empty, `apply_pins` wired. A level with no locations was not exercised in the browser (the world is private) → check in batch 4 |
 | 3 | main characters | done | chars 32 (2 main, 17 major, 12 supporting, 1 minor; all canon); 23 verified / 9 needs_verification | (this commit) | files `charactersKorea/Shadows/World/Monarchs.ts` + `characterHelpers.ts`; `SL_ROLES` (8) + `SL_RANKS` (E→S, National Level) in `config.ts` → `characterRoles`, `characterRank.options`; rank (`ninjaRank`) only where S1/S3 state it (Jinwoo none: his rank changes, described in `rank`); Hangul `nameLocal` for 27 from S3; no `japaneseName` (Japanese-edition names), no first chapter/episode (no source: S2 has titles only), no places/factions/events/family yet. Romanization: Korean order, given names unhyphenated as in the it/es/fr editions and Tapas (Sung Jinwoo, Yoo Jinho, Go Gunhee) except "Cha Hae-In" (edition form); en-wiki hyphenated forms as `aliases`; Park Kyunghye and Sung Ilhwan follow the rule (edition spelling not checked). Greed = Hwang Dongsoo (one entity). Deferred to batch 10: Ragnarok figures (Suho, Esil, …), Tarnak, Yogumunt (thin), Fang (name contested), secondary guild masters and hunters; not modelled: Jima, Norma Selner, Yoo Soohyun, Architect, Ant King, Kamish (unverified mirror only, or not people). Thin (noindex): Choi Jongin, Querehsha; graph orphans: Reed, Siddharth, Goto, Matsumoto |
-| 4 | places, nations/regions | todo | | | country level only unless a reputable source names a city |
+| 4 | places, nations/regions | done | nations 4 (South Korea, Japan, United States, China; all verified); boundaries 14 (world 6 incl. India/Germany without nation, korea 3, dungeons 5 `special_area`); locations 13 (10 verified / 3 needs_verification: Tokyo S-rank Gate, Seoul, Chaos World; Chaos World also `uncertain`); `nationId` on 10 characters | 83d3e6d (data) · ffd12bc (pins) · 5cb55aa (texts, Gate) · (this commit) | `nations.ts`, `boundaries.ts` (geometry only from generated `SL_AREA_GEOMETRY`), `locations.ts`; `sl-map-korea` opened by `loc-sl-south-korea`, `sl-map-dungeons` by the **symbolic** `loc-sl-gates` (owner decision 2026-12-05: a marker of the Gate phenomenon placed in the open Atlantic, not a place). Pins only from the generator (`PINS_BY_LEVEL` + `check_pins`: inside its area ≥ 4 from the edge, clear of drawn labels, ≥ 45 apart; symbolic pins outside every area/land/decoration). Korea HQ of the Association, Seoul districts, Busan, Brazil, Cartenon Temple (name only in S25) not modelled. Public texts made provenance-free (like FMA 11b): 30 entities rewritten; this made 4 pages thin (Siddharth, Legia, Sillad, United States) — not padded, to be enriched by events/factions. Browser check (temporary local `available`, restored): no console errors, pins clickable, Korea and dungeons levels render; needs_verification pins hidden by default (`showUnverified`) |
 | 5 | arcs | todo | | | 22-arc editorial list [S20-S24]: no official division; arcs 9/10 share ch. 61; arcs 14-20 need a spot check |
 | 6 | events | todo | | | |
 | 7 | factions, relations, family | todo | | | |
@@ -88,6 +88,7 @@
 | S30 | ANN press release / Animation Magazine / Rotten Tomatoes (ReAwakening) | press/editorial | film content, runtime 116/120 min | search summaries only (ANN 403) |
 | S31 | misc search summaries (Sportskeeda, GamesRadar, Kakao pages, animeclick.it, Fandom) | mixed | unverified supporting details | search only; nothing `verified` from here |
 | S32 | Beebom / Sportskeeda System explainers | editorial | System, quests, shadow skills | search only |
+| S33 | Sportskeeda, "What is the Korean Hunters Association" | editorial | Association HQ in Seoul (Guro district per another guide) | search summary only (fetch 403); unverified |
 
 Not reachable (no bypass attempted): Fandom wiki (402), Namuwiki, ANN, Crunchyroll, official anime site, Wikiwand,
 SciFi Japan (403), KakaoPage content (client-side app). Rejected: notices.mce.ca.gov "season 3" pages (spam mirrors).
@@ -123,9 +124,20 @@ matter are recorded here.
 | char-sl-sillad | Frost Monarch / king of the snow folk | S1 | unverified | dataset needs_verification |
 | char-sl-igris, char-sl-iron | Kim Chul killed in the Baruka fight, becomes Iron (formerly A-rank tank) | S1, S3 | verified | |
 | (all) | `status: alive` when no death is stated | S1 | inference | shadows with no stated fate → `unknown` |
+| loc-sl-seoul | Seoul as a story place, seat of the Hunters Association | S25, S33 (S1/S3 do not name it) | unverified | dataset needs_verification; corrects the batch 2 plan that took Seoul as given |
+| loc-sl-tokyo-s-rank-gate | the Japan-crisis S-rank Gate (hidden boss Legia) is in Tokyo | S1 ("Tokyo S-Rank Gate"), S25; S3 only "a huge Japanese gate" | unverified | Japan level verified (S1, S3); corrects the note "Tokyo is S25-only" |
+| nation-sl-united-states | International Guild Conference held in the US; no US city named | S23 (S1 names no place) | unverified | not stated in public text |
+| loc-sl-double-dungeon | nearly wipes out Jinwoo's party; survivors Lee Joohee, Song Chiyul | S1, S3 | verified | no Earth position sourced; "Cartenon Temple" name only in S25 → not an entity |
+| loc-sl-demon-castle | built by the Architect; Jinwoo defeats Baran; item that cures his mother | S1, S3 | verified | |
+| loc-sl-red-gate | "Red Gate incident" (Tank); an A-rank winter-forest Red Gate | S1, S3 | verified | S27 mechanics (sealing, time flow) not written: single editorial source |
+| loc-sl-chaos-world | Sirka stranded there, met Cha Hae-In | S1 (Sirka entry) | unverified | possibly sequel-line material → `uncertain` + needs_verification |
+| bnd-sl-india, bnd-sl-germany | home countries of Siddharth Bachchan / Lennart Niermann | S1 | unverified | areas without nation |
 
 ## Open issues
 
+- Not yet checked by hand: double-click on the South Korea / Gate pin switching to its sub-map (Playwright could not trigger it; the modal's "show sub-map" button was not exercised). Recheck in the browser at the publication gate.
+- Thin pages (noindex) to enrich with real facts in batches 5-10: Choi Jongin, Siddharth Bachchan, Legia, Sillad, United States, China.
+- Public texts carry no provenance (sources/ledger only here): keep it that way in every batch.
 - Ragnarok flag decided (owner 2026-12-05): Ragnarok entities (Sung Suho, …) get `canonStatus: 'uncertain'` + a
   ledger row "official sequel by other authors, outside the webtoon perimeter"; their chapters are never written in
   `mangaChapters`. Planned for batch 10.

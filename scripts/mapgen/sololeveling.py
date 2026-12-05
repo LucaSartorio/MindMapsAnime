@@ -58,6 +58,7 @@ PINS_BY_LEVEL: dict[str, dict[str, Pt]] = {
         "loc-sl-tokyo-s-rank-gate": (1811, 358), # costa orientale di Honshu, staccato dal pin del paese
         "loc-sl-united-states": (470, 415),      # Stati Uniti contigui, sotto l'etichetta (nessuna città)
         "loc-sl-china": (1530, 327),             # Cina, sopra l'etichetta, lontano dalla costa
+        "loc-sl-gates": (760, 430),              # SIMBOLICO: oceano aperto (Atlantico), nessuna geografia implicata
     },
     "korea": {
         "loc-sl-jeju": (312, 868),               # a sinistra della montagna di Jeju
@@ -71,11 +72,11 @@ PINS_BY_LEVEL: dict[str, dict[str, Pt]] = {
         "loc-sl-earth": (700, 840),              # sul nodo dei Gate
     },
 }
-PIN_AREA: dict[str, str] = {
+PIN_AREA: dict[str, str | None] = {   # None = pin SIMBOLICO: nessuna area, regole dedicate in `check_pins`
     "loc-sl-south-korea": "south-korea", "loc-sl-japan": "japan", "loc-sl-tokyo-s-rank-gate": "japan",
     "loc-sl-united-states": "united-states", "loc-sl-china": "china", "loc-sl-jeju": "jeju", "loc-sl-seoul": "seoul",
     "loc-sl-double-dungeon": "double-dungeon", "loc-sl-demon-castle": "demon-castle", "loc-sl-red-gate": "red-gate",
-    "loc-sl-chaos-world": "chaos-world", "loc-sl-earth": "earth",
+    "loc-sl-chaos-world": "chaos-world", "loc-sl-earth": "earth", "loc-sl-gates": None,
 }
 PINS: dict[str, Pt] = {pid: pt for level in PINS_BY_LEVEL.values() for pid, pt in level.items()}
 MIN_PIN_GAP = 45.0        # distanza minima tra due pin dello stesso livello (come FMA)
@@ -84,6 +85,11 @@ PIN_DOT_CLEAR = 18.0      # distanza minima tra il pin e un punto-guida (cerchie
 PIN_EDGE_MIN = 4.0        # il pin sta dentro l'area con almeno questo margine dal bordo
 LABEL_BOXES: dict[str, list[tuple[str, float, float, float, float]]] = {}   # livello → (nome, x0, y0, x1, y1)
 LEADER_DOTS: dict[str, list[Pt]] = {}
+SYMBOLIC_FRAME = 40.0     # un pin simbolico sta ad almeno questo margine dal bordo della mappa
+SYMBOLIC_CLEAR = 45.0     # ...e a questa distanza da terre, aree e decorazioni (anelli di Gate, targa, bussola, nota)
+LAND_RINGS: dict[str, list[list[Pt]]] = {}                       # livello → contorni delle terre disegnate
+DECOR_CIRCLES: dict[str, list[tuple[float, float, float]]] = {}  # livello → (cx, cy, r)
+DECOR_BOXES: dict[str, list[tuple[float, float, float, float]]] = {}  # livello → (x0, y0, x1, y1)
 
 
 # =============================================================================
@@ -361,9 +367,11 @@ def build_world() -> Svg:
     gate_symbol(svg, "gt", 60, ACCENT)
     for x, y, k in ((300, 760, 1.0), (1560, 900, 1.3), (880, 880, 0.8), (130, 250, 0.7)):
         svg.add(f'<use href="#gt" transform="translate({x} {y}) scale({k})" opacity="0.28"/>')
+        DECOR_CIRCLES.setdefault("world", []).append((x, y, 60 * k))
 
     lands = [AMERICAS, EURASIA, AFRICA, AUSTRALIA, GREENLAND] + list(ISLANDS.values())
     plane = [rnd(wring(l)) for l in lands]
+    LAND_RINGS["world"] = plane
     for pts in plane:
         svg.add(f'<path d="{poly(pts)}" fill="{LAND}" stroke="{LAND_EDGE}" stroke-width="1.6" stroke-linejoin="round"/>')
     # granulosità sulle terre (stelle di mana)
@@ -390,6 +398,8 @@ def build_world() -> Svg:
     hud_frame(svg)
     svg.add(sys_plaque(300, 966, 470, 112, "Terra", "Mappa schematica · Schematic map"))
     svg.add(compass(1880, 100, 40, ACCENT, DEEP, HIGH))
+    DECOR_BOXES["world"] = [(300 - 235, 966 - 56, 300 + 235, 966 + 56), (1880 - 50, 100 - 60, 1880 + 50, 100 + 50),
+                            (560, 1070, 1880, 1100)]
     svg.add(text(1220, 1090, "Schema indicativo AniMapVerse: contorni e proporzioni non sono canonici; i paesi piccoli sono ingranditi · "
                               "Indicative AniMapVerse schematic: outlines are not canon; small countries are enlarged",
                  size=15, fill="#c9cfdd", family=DISPLAY, italic=True, halo=INK, halo_w=3))
@@ -733,26 +743,48 @@ def _edge_dist(x: float, y: float, ring: list[Pt]) -> float:
     return best
 
 
+LEVEL_SIZE = {"world": (WW, WH), "korea": (KW, KH), "dungeons": (DW, DH)}
+
+
 def check_pins() -> None:
     """Regole dei pin (da chiamare DOPO aver costruito i livelli, che registrano etichette e punti-guida):
     1. ogni luogo ha un pin e ogni pin ha la sua area dichiarata (`PIN_AREA`), sullo stesso livello;
     2. il pin sta dentro i poligoni della SUA area, a ≥ PIN_EDGE_MIN dal bordo;
     3. il pallino sta a ≥ PIN_LABEL_CLEAR dal testo disegnato nell'SVG e a ≥ PIN_DOT_CLEAR dai punti-guida;
-    4. due pin dello stesso livello distano ≥ MIN_PIN_GAP."""
+    4. due pin dello stesso livello distano ≥ MIN_PIN_GAP;
+    5. pin SIMBOLICO (`PIN_AREA[id] is None`, es. i Gate): niente area; dentro la cornice (≥ SYMBOLIC_FRAME dai bordi),
+       fuori da ogni terra e area del livello e a ≥ SYMBOLIC_CLEAR da terre, aree, anelli di Gate decorativi, targa,
+       bussola e nota a piè di mappa (le regole 3 e 4 valgono comunque)."""
     errs: list[str] = []
     if set(PINS) != set(PIN_AREA):
         errs.append(f"PINS e PIN_AREA non coincidono: {sorted(set(PINS) ^ set(PIN_AREA))}")
     for level, pins in PINS_BY_LEVEL.items():
         for pid, (x, y) in pins.items():
             key = PIN_AREA[pid]
-            lv, rings = AREAS[key]
-            if lv != level:
-                errs.append(f"{pid}: l'area {key} è del livello {lv}, il pin è in {level}")
-                continue
-            if not any(pip(x, y, r) for r in rings):
-                errs.append(f"{pid} {(x, y)}: fuori dall'area {key}")
-            elif min(_edge_dist(x, y, r) for r in rings if pip(x, y, r)) < PIN_EDGE_MIN:
-                errs.append(f"{pid} {(x, y)}: a meno di {PIN_EDGE_MIN} dal bordo di {key}")
+            if key is None:
+                w, h = LEVEL_SIZE[level]
+                if not (SYMBOLIC_FRAME <= x <= w - SYMBOLIC_FRAME and SYMBOLIC_FRAME <= y <= h - SYMBOLIC_FRAME):
+                    errs.append(f"{pid} {(x, y)}: fuori dalla cornice (margine {SYMBOLIC_FRAME})")
+                lands = [r for lv, rs in AREAS.values() if lv == level for r in rs] + LAND_RINGS.get(level, [])
+                for r in lands:
+                    if pip(x, y, r) or _edge_dist(x, y, r) < SYMBOLIC_CLEAR:
+                        errs.append(f"{pid} {(x, y)}: a meno di {SYMBOLIC_CLEAR:.0f} da una terra/area")
+                        break
+                for cx, cy, cr in DECOR_CIRCLES.get(level, []):
+                    if math.hypot(x - cx, y - cy) < cr + SYMBOLIC_CLEAR:
+                        errs.append(f"{pid} {(x, y)}: su un anello di Gate decorativo ({cx:.0f}, {cy:.0f})")
+                for x0, y0, x1, y1 in DECOR_BOXES.get(level, []):
+                    if math.hypot(max(x0 - x, 0, x - x1), max(y0 - y, 0, y - y1)) < SYMBOLIC_CLEAR:
+                        errs.append(f"{pid} {(x, y)}: su targa/bussola/nota ({x0:.0f},{y0:.0f},{x1:.0f},{y1:.0f})")
+            else:
+                lv, rings = AREAS[key]
+                if lv != level:
+                    errs.append(f"{pid}: l'area {key} è del livello {lv}, il pin è in {level}")
+                    continue
+                if not any(pip(x, y, r) for r in rings):
+                    errs.append(f"{pid} {(x, y)}: fuori dall'area {key}")
+                elif min(_edge_dist(x, y, r) for r in rings if pip(x, y, r)) < PIN_EDGE_MIN:
+                    errs.append(f"{pid} {(x, y)}: a meno di {PIN_EDGE_MIN} dal bordo di {key}")
             for name, x0, y0, x1, y1 in LABEL_BOXES.get(level, []):
                 d = math.hypot(max(x0 - x, 0, x - x1), max(y0 - y, 0, y - y1))
                 if d < PIN_LABEL_CLEAR:
