@@ -13,8 +13,8 @@
   Shadow" 13 ep. 2025, ≈ ch. 1-110) = webtoon-faithful, used for `animeEpisodes`; anime-original scenes →
   `anime_only`; film *Solo Leveling -ReAwakening-* (2024, compilation of S1 + preview of S2 ep. 1-2) → `movie`;
   web-novel-only details → `novel` (only when a batch needs them); *Solo Leveling: Ragnarok* (official sequel by other
-  authors: web novel by Daul 2023-2025, webtoon by Daul/JIN/Brix from 2024, protagonist Sung Suho) → **flag to
-  decide** (see Open issues); film *Beyond the System* (announced 2026-07-03, no content known) → not modelled.
+  authors: web novel by Daul 2023-2025, webtoon by Daul/JIN/Brix from 2024, protagonist Sung Suho) →
+  **`uncertain`** (owner decision 2026-12-05), never feeds `mangaChapters` (separate numbering); film *Beyond the System* (announced 2026-07-03, no content known) → not modelled.
 - id prefix: `sl` (`char-sl-…`, `loc-sl-…`, `evt-sl-…`, `arc-sl-…`, `faction-sl-…`); dataset export `slDataset`
 - last update: 2026-12-05 · next step: batch 2 — map levels + `scripts/mapgen/sololeveling.py`
 
@@ -109,9 +109,8 @@ matter are recorded here.
 
 ## Open issues
 
-- **Owner decision — Ragnarok flag**: `canonStatus` allows only `canon | anime_only | movie | filler | novel |
-  uncertain`. Recommendation: Ragnarok entities (Sung Suho, …) as `uncertain` + ledger row "official sequel by other
-  authors, outside the webtoon perimeter", `novel` only for content that exists only in Daul's web novel; never feed
-  `mangaChapters` (separate numbering). Not needed before batch 10.
+- Ragnarok flag decided (owner 2026-12-05): Ragnarok entities (Sung Suho, …) get `canonStatus: 'uncertain'` + a
+  ledger row "official sequel by other authors, outside the webtoon perimeter"; their chapters are never written in
+  `mangaChapters`. Planned for batch 10.
 - Spot check of the chapter list (Kakao/Tapas) for numbering 180-200 and arc boundaries 14-20.
 - Character first chapters and Hangul names: unsourced so far.
