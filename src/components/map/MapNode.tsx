@@ -1,6 +1,7 @@
 import { memo } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Handle, Position, useStore, type NodeProps } from '@xyflow/react';
+import { Handle, Position, type NodeProps } from '@xyflow/react';
+import { useMapZoomScaleRef } from './mapZoomScale';
 import { cn } from '@/lib/cn';
 import { LOCATION_TYPE_COLOR, LOCATION_TYPE_ICON } from '@/lib/locationTypes';
 import type { Importance, LocationType } from '@/types';
@@ -45,6 +46,7 @@ function MapNodeBase({ id, data }: NodeProps) {
   const { t } = useTranslation();
   const d = data as MapNodeData;
   const focus = usePinFocus(id);
+  const scaleRef = useMapZoomScaleRef();
   const selected = focus === 'selected';
   // React Flow posiziona il nodo dal suo angolo in alto a sinistra. Per far
   // combaciare il CENTRO del pallino con la coordinata (loc.x, loc.y) — quindi
@@ -64,15 +66,15 @@ function MapNodeBase({ id, data }: NodeProps) {
   // le etichette crescevano insieme allo zoom e si sovrapponevano sempre
   // (avvicinarsi non le separava). Contro-scalando di 1/zoom il fattore si
   // annulla → pin ed etichette restano della stessa dimensione a ogni zoom e
-  // zoomando i pin si allontanano davvero. Lo zoom è quantizzato per limitare i
-  // re-render dei (tanti) nodi durante pinch/scroll.
-  const zoom = useStore((s) => Math.round(s.transform[2] * 50) / 50) || 1;
+  // zoomando i pin si allontanano davvero. Il fattore NON passa da React: il wrapper
+  // si registra in `mapZoomScale.ts`, che ne scrive il `transform` a ogni passo di zoom
+  // quantizzato, quindi un cambio di zoom non ri-renderizza i (tanti) pin.
   // pointer-events-auto ripristina la cliccabilità solo sul contenuto visibile
   // (il wrapper del nodo è pointer-events:none in globals.css → vedi commento).
   return (
     <div
+      ref={scaleRef}
       className="pointer-events-auto origin-top-left"
-      style={{ transform: `scale(${1 / zoom})` }}
     >
     <div
       className={cn(

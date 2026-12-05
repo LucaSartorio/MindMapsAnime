@@ -480,7 +480,10 @@ async function main() {
           await sp.goto(`${BASE}${path}`, { waitUntil: 'load', timeout: 30_000 });
           const previewImg = sp.locator('#root img[fetchpriority="high"]').first();
           const preview = await previewImg.boundingBox({ timeout: 10_000 }).catch(() => null);
-          const imgPath = await previewImg.getAttribute('src', { timeout: 10_000 }).catch(() => null);
+          // `currentSrc`: with reduced previews (F-10) the file painted first is the srcset candidate, not `src`.
+          const imgPath = await previewImg
+            .evaluate((i) => new URL((i as HTMLImageElement).currentSrc || (i as HTMLImageElement).src).pathname, undefined, { timeout: 10_000 })
+            .catch(() => null);
           await staticCtx.close();
 
           const ctx = await browser.newContext(opts);

@@ -1,6 +1,7 @@
 import { memo } from 'react';
 import { cn } from '@/lib/cn';
-import { Handle, Position, useStore, type NodeProps } from '@xyflow/react';
+import { Handle, Position, type NodeProps } from '@xyflow/react';
+import { useMapZoomScaleRef } from './mapZoomScale';
 
 export interface MapClusterNodeData {
   count: number;
@@ -17,13 +18,13 @@ export interface MapClusterNodeData {
  */
 function MapClusterNodeBase({ data }: NodeProps) {
   const d = data as MapClusterNodeData;
+  const scaleRef = useMapZoomScaleRef();
   const size = d.count >= 25 ? 42 : d.count >= 10 ? 34 : 28;
-  // Dimensione costante a schermo (contro-scala 1/zoom), come i pin.
-  const zoom = useStore((s) => Math.round(s.transform[2] * 50) / 50) || 1;
+  // Dimensione costante a schermo (contro-scala 1/zoom, `mapZoomScale.ts`), come i pin.
   return (
     <div
+      ref={scaleRef}
       className="pointer-events-auto origin-top-left"
-      style={{ transform: `scale(${1 / zoom})` }}
     >
       <div
         className={cn(

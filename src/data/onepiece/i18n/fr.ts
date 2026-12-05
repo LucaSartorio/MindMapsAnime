@@ -4092,6 +4092,7 @@ const fr: TranslationOverlay = {
   "jutsu[fruit-op-bari-bari].shortDescription": "Crée des barrières indestructibles : le pouvoir de Bartolomeo, gladiateur et fan enragé de Luffy à Dressrosa.",
   "jutsu[fruit-op-nui-nui].localizedName": "Fruit du Nui Nui",
   "jutsu[fruit-op-nui-nui].shortDescription": "Coud ensemble personnes et objets avec une aiguille et un fil invoqués : le nain Tontatta Leo.",
+  "jutsu[fruit-op-nui-nui].longDescription": "C'est le fruit du démon du guerrier tontatta Leo, qui utilise son pouvoir dans l'arc Dressrosa, où il combat aux côtés de son peuple lors de la révolte contre Doflamingo. Le fruit lui permet de coudre des personnes et des objets à une surface ou entre eux avec une aiguille et du fil, puis de défaire les points à volonté. Leo fait partie des combattants qui se rangent aux côtés de Luffy contre la famille Don Quichotte, et son fruit est l'un des Paramecia qui apparaissent dans l'arc.",
   "jutsu[fruit-op-giro-giro].localizedName": "Fruit du Giro Giro",
   "jutsu[fruit-op-giro-giro].shortDescription": "Permet de voir à travers les murs et de lire le cœur et les souvenirs d'autrui : Viola (Violet) à Dressrosa.",
   "jutsu[fruit-op-giro-giro].longDescription": "Viola, princesse de Dressrosa, s'en sert pour espionner Doflamingo et guider les alliés pendant la bataille pour libérer le royaume.",

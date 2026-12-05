@@ -8,16 +8,9 @@ import { langFromPath, worldOfPath } from './seo/paths';
 import { seoLocaleFor } from './seo/config';
 import type { SupportedLocale } from './types/i18n';
 // Font self-hosted (privacy: nessuna richiesta a Google Fonts CDN → nessun IP
-// trasmesso a terzi). I family name combaciano con tailwind.config.
-import '@fontsource/inter/300.css';
-import '@fontsource/inter/400.css';
-import '@fontsource/inter/500.css';
-import '@fontsource/inter/600.css';
-import '@fontsource/inter/700.css';
-import '@fontsource/cinzel/500.css';
-import '@fontsource/cinzel/700.css';
-import '@fontsource/jetbrains-mono/400.css';
-import '@fontsource/jetbrains-mono/500.css';
+// trasmesso a terzi). I family name combaciano con tailwind.config. Solo i subset latin + latin-ext,
+// CON unicode-range (latin-ext si scarica solo se la pagina ha quei caratteri): vedi scripts/font-faces.mjs.
+import './styles/fonts.generated.css';
 import './styles/globals.css';
 
 /**

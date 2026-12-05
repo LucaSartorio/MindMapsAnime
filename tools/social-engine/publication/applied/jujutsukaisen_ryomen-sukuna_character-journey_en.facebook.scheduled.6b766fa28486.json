@@ -1,0 +1,31 @@
+{
+  "receiptId": "jujutsukaisen_ryomen-sukuna_character-journey_en.facebook.scheduled.6b766fa28486",
+  "outcome": "applied",
+  "transition": {
+    "from": "notScheduled",
+    "to": "scheduled"
+  },
+  "note": null,
+  "appliedAt": "2026-12-05T15:21:14.415Z",
+  "sourceFile": "20261205T151305Z-jujutsukaisen_ryomen-sukuna_character-journey_en-facebook-scheduled.json",
+  "run": {
+    "runId": "47535679677",
+    "runAttempt": "1",
+    "runUrl": "https://github.com/LucaSartorio/MindMapsAnime/actions/runs/47535679677",
+    "workflow": "Social publication state"
+  },
+  "receipt": {
+    "receiptVersion": 1,
+    "renderId": "character-journey:jujutsukaisen:ryomen-sukuna@en",
+    "platform": "facebook",
+    "provider": "metricool",
+    "status": "scheduled",
+    "scheduledFor": "2026-12-05T20:00:00+01:00",
+    "providerPostId": "455478876",
+    "providerPostUuid": "8646595063531522411",
+    "plannerUrl": "https://app.metricool.com/planner/calendar?blogId=6468337&openWithPostUuid=8646595063531522411",
+    "recordedAt": "2026-12-05T15:13:05Z",
+    "recordedBy": "chatgpt-work-publishing-agent",
+    "notes": "PM slot. Exact original CI MP4 retained; SHA256 6f55793ed9d008eb87e004926b42d4027d4db053b5db884d0945c02ca973371b. Original has no audio stream; silent fallback under repository no-reencode contract. No native music configured; TikTok autoAddMusic=false requested but not exposed by readback. Threads independently confirmed operationally; no Threads receipt under current contract."
+  }
+}

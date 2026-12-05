@@ -5,7 +5,7 @@ import { Card } from '@/components/common/Card';
 import { ComingSoonBadge } from './ComingSoonBadge';
 import { useLocaleStore } from '@/store/useLocaleStore';
 import { getLocalizedText } from '@/utils/localization';
-import { resolveWorldLogo } from '@/utils/entityImage';
+import { WORLD_LOGO_SIZES_ATTR, resolveWorldLogo, resolveWorldLogoSize, resolveWorldLogoSrcSet } from '@/utils/entityImage';
 import { loadWorldDataset } from '@/data/registry';
 import { getTagLabel } from '@/lib/tagLabels';
 import { getWorldUrlSlug } from '@/data/worlds';
@@ -28,6 +28,8 @@ function WorldCover({ world, eager }: { world: AnimeWorld; eager?: boolean }) {
   const locale = useLocaleStore((s) => s.locale);
   const { primary, accent } = world.theme;
   const logo = resolveWorldLogo(world.slug);
+  const logoSize = resolveWorldLogoSize(world.slug);
+  const logoSrcSet = resolveWorldLogoSrcSet(world.slug);
   const title = getLocalizedText(world.title, locale);
   return (
     <div className="absolute inset-0">
@@ -54,7 +56,11 @@ function WorldCover({ world, eager }: { world: AnimeWorld; eager?: boolean }) {
         <div className="absolute inset-0 flex items-center justify-center px-7 pt-6 pb-14">
           <img
             src={logo}
+            srcSet={logoSrcSet}
+            sizes={logoSrcSet ? WORLD_LOGO_SIZES_ATTR : undefined}
             alt={`${title} logo`}
+            width={logoSize?.width}
+            height={logoSize?.height}
             loading={eager ? 'eager' : 'lazy'}
             decoding="async"
             style={

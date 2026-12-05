@@ -1921,6 +1921,7 @@ const fr: TranslationOverlay = {
   "jutsu[zan-bl-invaders-must-die].shortDescription": "Le Fullbring de Yukio : sa console crée des mondes virtuels dans lesquels il piège ses adversaires et dont il fixe les règles.",
   "jutsu[zan-bl-time-tells-no-lies].shortDescription": "Le Fullbring de Giriko : sa montre scelle des contrats à durée limitée ; quiconque les rompt subit la punition convenue.",
   "jutsu[zan-bl-dirty-boots].shortDescription": "Le Fullbring de Jackie Tristan : ses bottes la rendent d’autant plus forte qu’elles sont sales.",
+  "jutsu[zan-bl-dirty-boots].longDescription": "C'est le Fullbring de Jackie Tristan, membre de Xcution : en frottant ses bottes l'une contre l'autre, elle les active, et plus elles sont sales, plus ses coups de pied sont puissants. Jackie l'utilise lors de son affrontement avec Renji pendant l'arc du Shinigami remplaçant perdu.",
   "jutsu[zan-bl-hogyoku].shortDescription": "L’orbe créé par Urahara (et, indépendamment, par Aizen) qui dissout la frontière entre shinigami et Hollow et exauce les désirs de ceux qui l’entourent. Caché dans l’âme de Rukia, c’est la pièce manquante du plan d’Aizen.",
   "jutsu[zan-bl-hogyoku].longDescription": "Fusionné dans la poitrine d’Aizen, il le fait évoluer au-delà de toute limite ; mais quand Ichigo le surpasse avec le Mugetsu, le Hôgyoku « décide » de l’abandonner, ce qui permet au sceau d’Urahara de s’activer.",
   "assets[bl-cover-placeholder].notes": "SVG généré localement, pas un contenu officiel de Bleach.",

@@ -491,7 +491,7 @@ export const fr = {
     },
     noAssets: 'Aucune ressource enregistrée.',
     sourceNotice:
-      'Les données narratives sont des ébauches initiales, à vérifier avant publication. Les références à des chapitres/épisodes précis sont marquées « À vérifier » lorsqu’elles ne sont pas confirmées. Les images officielles (logos, captures, scans) ne sont pas incluses : des images SVG de substitution générées localement sont utilisées à la place.',
+      'Les données sont compilées à partir du manga et de l’anime, avec les chapitres et les épisodes cités lorsqu’ils sont connus ; les références pas encore confirmées sont marquées « À vérifier ». Les images officielles (logos, captures, scans) ne sont pas incluses : des illustrations originales générées les remplacent.',
     sourceNoticeShort: 'Note sur les sources.',
     editorialTitle: 'Notes éditoriales',
     editorialList: [
@@ -505,7 +505,7 @@ export const fr = {
     eyebrow: 'À propos',
     title: 'AniMapVerse',
     lead:
-      'Une plateforme frontend générique dédiée aux cartes interactives d’animes et de mangas. Pour chaque œuvre prise en charge, vous pouvez explorer le monde, ses nations, ses villages, ses personnages, ses arcs narratifs et les trajets des protagonistes.',
+      'AniMapVerse est un projet de fans non officiel pour explorer les mondes d’animes et de mangas à travers des cartes interactives, les relations entre personnages, factions et lieux, des arcs narratifs et des chronologies.',
     offersTitle: 'Ce que la plateforme propose',
     offers: [
       'Cartes interactives avec déplacement, zoom, minicarte et trajets.',
@@ -514,11 +514,24 @@ export const fr = {
       'Archives de personnages, clans, factions et arcs.',
       'Recherche globale contextuelle au monde sélectionné.',
     ],
-    architectureTitle: 'Architecture',
-    architectureBody1:
-      'Construit avec React + TypeScript sur Vite, Zustand, React Flow, Tailwind CSS et React Router.',
-    architectureBody2:
-      'Aucun backend : toutes les données vivent dans des fichiers TypeScript locaux, dans src/data/<slug>/. Ajouter un nouvel anime revient à créer un nouveau jeu de données et à l’enregistrer dans registry.ts.',
+    whoTitle: 'Qui est derrière le projet',
+    whoBody:
+      'AniMapVerse a été fondé par {{author}}. C’est un projet de fans indépendant, sans affiliation ni caution des auteurs, éditeurs ou studios des œuvres traitées.',
+    methodTitle: 'Comment les données sont construites',
+    methodItems: [
+      'Chaque monde est construit à partir du manga original et de son adaptation en anime. Les fiches citent les chapitres du manga et les épisodes de l’anime lorsqu’ils sont connus.',
+      'Les éléments portent un statut de canon : canon (manga), anime uniquement, filler, film, roman ou incertain. Ce qui n’existe que dans l’adaptation n’est jamais présenté comme canon du manga.',
+      'Les éléments dont la référence à un chapitre ou à un épisode n’est pas encore confirmée sont marqués « À vérifier ». La carte les masque par défaut et un filtre permet de les afficher.',
+      'Spoilers : les pages et les chronologies couvrent toute l’histoire et peuvent révéler des événements ultérieurs. Sur la carte, le filtre « Moment de l’histoire » n’affiche que ce qui est apparu jusqu’à l’arc choisi.',
+      'Aucune image officielle n’est utilisée (ni logos, ni captures, ni scans). Les portraits, les illustrations de capacités et de lieux sont originaux et générés à partir de descriptions textuelles.',
+    ],
+    correctionsTitle: 'Une erreur ? Comment la signaler',
+    correctionsBody:
+      'Les noms, les faits ou les références aux chapitres et aux épisodes peuvent être erronés ou incomplets. Utilisez le formulaire pour signaler une correction ou proposer une amélioration : le nom et l’adresse e-mail sont facultatifs, et le signalement est envoyé par e-mail au responsable du projet via un service de formulaires (Web3Forms ; voir la politique de confidentialité). Vous pouvez aussi contacter le projet sur ses canaux officiels.',
+    channelsIntro: 'Canaux officiels :',
+    rightsTitle: 'Projet non officiel et droits',
+    rightsBody:
+      'Les titres, personnages, noms et marques associées appartiennent à leurs ayants droit respectifs. AniMapVerse ne reproduit ni images ni textes officiels. Les ayants droit qui souhaitent une correction ou un retrait peuvent utiliser les mêmes canaux de signalement.',
     backToHome: 'Revenir à l’accueil',
   },
   comingSoonPage: {
@@ -870,6 +883,8 @@ export const fr = {
     seeAll: 'Tout voir',
     mainLocations: 'Lieux principaux',
     sourceNote: '{{world}} et ses personnages appartiennent à leurs ayants droit respectifs ({{owners}}). AniMapVerse est un projet de fans indépendant : le contenu provient du jeu de données du projet et les données marquées « à vérifier » peuvent être incomplètes.',
+    reportError: 'Une erreur ? Comment la signaler',
+    sameUsersAbilities: '{{term}} des mêmes utilisateurs',
     mapH1: 'Carte de {{world}} — carte interactive du monde',
     mapLead: 'Carte interactive du monde de {{world}} : lieux, régions, parcours des personnages et chronologie des événements. La recherche (Ctrl+K) permet d’atteindre n’importe quel lieu au clavier.',
     mapLoading: 'Chargement de la carte interactive…',

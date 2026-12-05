@@ -41,6 +41,7 @@
     "test:ci-scope": "node --test scripts/ci-site-scope.test.mjs",
     "test:seo": "tsx --tsconfig scripts/tsconfig.json scripts/test-seo.ts",
     "preview:static": "tsx --tsconfig scripts/tsconfig.json scripts/serve-static.ts",
+    "logos:sizes": "tsx --tsconfig scripts/tsconfig.json scripts/world-logo-sizes.ts",
     "seo:slugs": "tsx --tsconfig scripts/tsconfig.json scripts/sync-slugs.ts",
     "i18n:status": "tsx --tsconfig scripts/tsconfig.json scripts/i18n-overlay.ts status",
     "i18n:index": "tsx --tsconfig scripts/tsconfig.json scripts/sync-translation-index.ts",

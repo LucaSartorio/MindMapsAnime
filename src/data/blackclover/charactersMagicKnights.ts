@@ -150,6 +150,10 @@ export const blackcloverCharactersMagicKnights: Character[] = [
       it: "La guaritrice dell'Alba Dorata: Magia delle Piante per curare, individuare i nemici e proteggere tutta la squadra dietro un fiore.",
       en: "The Golden Dawn's healer: Plant Magic to heal, to locate enemies and to shelter the whole team behind a flower.",
     },
+    longDescription: {
+      it: "Mimosa è una Vermillion: sorella minore di Kirsch, cugina di Noelle e parente di Fuegoleon, Mereoleona e Leopold. Nell'Alba Dorata usa la Magia delle Piante soprattutto per curare e proteggere i compagni. Affianca i Tori Neri nell'Esplorazione del Dungeon al confine di Diamond e, nell'Esame dei Cavalieri Reali, forma con Asta e Zora la squadra che arriva alla finale contro quella di Langris Vaude. Si allena poi nel Regno di Heart, sul terreno dello Spirit Guardian Potrof, e a Elysia con gli elfi; nell'Assalto al Regno di Spade combatte nel settore di Vanica, accanto a Noelle e Nozel. Come Noelle, nutre un debole per Asta.",
+      en: "Mimosa is a Vermillion: Kirsch's younger sister, Noelle's cousin and a relative of Fuegoleon, Mereoleona and Leopold. In the Golden Dawn she uses Plant Magic above all to heal and protect her comrades. She joins the Black Bulls in the Dungeon Exploration on the Diamond border and, in the Royal Knights Selection Exam, forms a team with Asta and Zora that reaches the final against Langris Vaude's. She then trains in the Heart Kingdom, on the ground of the Spirit Guardian Potrof, and at Elysia with the elves; in the Spade Kingdom Raid she fights in the Vanica sector, alongside Noelle and Nozel. Like Noelle, she has a soft spot for Asta.",
+    },
     status: 'alive',
     canonStatus: 'canon',
     referenceStatus: 'verified',
@@ -527,6 +531,10 @@ export const blackcloverCharactersMagicKnights: Character[] = [
     shortDescription: {
       it: "Capitana della Rosa Blu, la compagnia di sole donne: la sua Magia dei Rovi vincola qualunque cosa — tranne i suoi sentimenti per Yami.",
       en: "Captain of the all-women Blue Rose squad: her Briar Magic binds anything — except her feelings for Yami.",
+    },
+    longDescription: {
+      it: "Charlotte Roselei, nobile della casata Roselei, guida la Rosa Blu, la compagnia di sole donne dei Cavalieri Magici; la sua Magia dei Rovi comanda spine e rampicanti per imprigionare gli avversari. Una maledizione ne ha segnato il carattere freddo fin dall'infanzia e si spezza quando si innamora, senza essere ricambiata, di Yami Sukehiro, il capitano dei Tori Neri. Compare tra i capitani all'esame d'ingresso e al Festival dei Premi Stellari nella Capitale Reale, poi nell'assalto dell'Occhio Magico della Notte Bianca, nella Reincarnazione degli Elfi e nell'Assalto al Regno di Spade. Tra le sue cavaliere c'è Sol Marron, che aveva salvato da bambina.",
+      en: "Charlotte Roselei, a noblewoman of House Roselei, leads the Blue Rose, the Magic Knights' all-women squad; her Briar Magic commands thorns and vines to bind her opponents. A curse has shaped her cold demeanour since childhood and breaks when she falls, unrequited, in love with Yami Sukehiro, captain of the Black Bulls. She appears among the captains at the entrance exam and the Star Awards Festival in the Royal Capital, then in the assault by the Eye of the Midnight Sun, the Elf Reincarnation and the Spade Kingdom Raid. Among her knights is Sol Marron, whom she saved as a child.",
     },
     status: 'alive',
     canonStatus: 'canon',

@@ -27,6 +27,9 @@ const worldOf = (w: WorldLike): AnimeWorld => ('world' in w ? w.world : w);
 
 export const homePath = (lang: SeoLocale) => `/${lang}`;
 export const staticPagePath = (lang: SeoLocale, page: StaticPage) => `/${lang}/${page}`;
+/** Ancora della sezione "come segnalare un errore" nella pagina About (stessa pagina, nessun URL nuovo). */
+export const ABOUT_CORRECTIONS_ID = 'corrections';
+export const aboutCorrectionsPath = (lang: SeoLocale) => `${staticPagePath(lang, 'about')}#${ABOUT_CORRECTIONS_ID}`;
 /**
  * Lingua URL effettiva di un mondo: `lang` se il mondo esiste in quella lingua,
  * altrimenti la sua lingua di fallback (`/es` su un mondo non tradotto → `/en`).

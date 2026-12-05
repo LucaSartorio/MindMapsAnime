@@ -6,7 +6,7 @@ import { getLocalizedText } from '@/utils/localization';
 import { useHydrated } from '@/lib/useHydrated';
 import { InteractiveMapView } from '@/routes/lazyPages';
 import type { ResolvedPage } from '@/seo/metadata';
-import { worldMapImage } from '@/seo/images';
+import { worldMapImage, worldMapProgressive } from '@/seo/images';
 import { MapGuide } from './MapGuide';
 
 /**
@@ -51,6 +51,7 @@ function MapStaticPreview({ dataset }: { dataset: WorldDataset }) {
   const { t } = useTranslation();
   const locale = useLocaleStore((s) => s.locale);
   const image = worldMapImage(dataset);
+  const progressive = image ? worldMapProgressive(image) : undefined;
   const world = getLocalizedText(dataset.world.title, locale);
 
   // Stesso rettangolo dell'immagine nella mappa React Flow al primo fotogramma
@@ -61,6 +62,11 @@ function MapStaticPreview({ dataset }: { dataset: WorldDataset }) {
       {image && (
         <img
           src={image.url}
+          // F-10 (LCP): il primo paint usa l'anteprima ridotta adatta al viewport, non il raster completo
+          // (One Piece 738 KB, Black Clover 1,1 MB): lo stesso file è nel preload di `scripts/prerender.ts` e il
+          // raster completo arriva dalla mappa interattiva solo con lo zoom (`WorldMapBackground`).
+          srcSet={progressive?.srcSet}
+          sizes={progressive?.sizes}
           width={image.width}
           height={image.height}
           alt={t('seoPages.mapImageAlt', { world })}
