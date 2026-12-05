@@ -117,7 +117,7 @@ body {
   h2,
   h3,
   h4 {
-    font-family: 'Cinzel', Georgia, serif;
+    font-family: 'Cinzel', 'Cinzel Fallback Georgia', 'Cinzel Fallback Noto', 'Cinzel Fallback DejaVu', Georgia, serif;
     letter-spacing: 0.02em;
   }
 

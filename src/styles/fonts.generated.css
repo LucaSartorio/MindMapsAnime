@@ -161,3 +161,58 @@
   src: url(../../node_modules/@fontsource/jetbrains-mono/files/jetbrains-mono-latin-500-normal.woff2) format('woff2'), url(../../node_modules/@fontsource/jetbrains-mono/files/jetbrains-mono-latin-500-normal.woff) format('woff');
   unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
 }
+/* Metric-adjusted fallbacks of Cinzel (see scripts/font-faces.mjs) */
+@font-face {
+  font-family: 'Cinzel Fallback Georgia';
+  font-weight: 100 599;
+  src: local('Georgia');
+  size-adjust: 125.39%;
+  ascent-override: 77.84%;
+  descent-override: 29.67%;
+  line-gap-override: 0.00%;
+}
+@font-face {
+  font-family: 'Cinzel Fallback Georgia';
+  font-weight: 600 900;
+  src: local('Georgia Bold'), local('Georgia-Bold');
+  size-adjust: 109.34%;
+  ascent-override: 89.26%;
+  descent-override: 34.02%;
+  line-gap-override: 0.00%;
+}
+@font-face {
+  font-family: 'Cinzel Fallback Noto';
+  font-weight: 100 599;
+  src: local('Noto Serif'), local('NotoSerif-Regular');
+  size-adjust: 116.22%;
+  ascent-override: 83.98%;
+  descent-override: 32.01%;
+  line-gap-override: 0.00%;
+}
+@font-face {
+  font-family: 'Cinzel Fallback Noto';
+  font-weight: 600 900;
+  src: local('Noto Serif Bold'), local('NotoSerif-Bold');
+  size-adjust: 110.74%;
+  ascent-override: 88.13%;
+  descent-override: 33.59%;
+  line-gap-override: 0.00%;
+}
+@font-face {
+  font-family: 'Cinzel Fallback DejaVu';
+  font-weight: 100 599;
+  src: local('DejaVu Serif'), local('DejaVuSerif');
+  size-adjust: 109.24%;
+  ascent-override: 89.34%;
+  descent-override: 34.05%;
+  line-gap-override: 0.00%;
+}
+@font-face {
+  font-family: 'Cinzel Fallback DejaVu';
+  font-weight: 600 900;
+  src: local('DejaVu Serif Bold'), local('DejaVuSerif-Bold');
+  size-adjust: 100.36%;
+  ascent-override: 97.25%;
+  descent-override: 37.06%;
+  line-gap-override: 0.00%;
+}

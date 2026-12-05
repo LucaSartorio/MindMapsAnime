@@ -31,6 +31,35 @@ for (const [font, weights] of FONTS) {
     }
   }
 }
+// Metric-adjusted fallbacks for the display font (Cinzel): while Cinzel loads (font-display: swap) the title is drawn
+// in a local serif scaled to Cinzel's average glyph width and vertical metrics, so it wraps on the same lines and the
+// swap does not move the page (CLS measured 2026-12-05: /en/solo-leveling 0.058 mobile / 0.043 desktop, the <h1>
+// grew 75 -> 150 px at the swap). One family per local font, because a face has one set of overrides; a missing
+// local font fails the face and the browser moves to the next family.
+// Metrics: Cinzel, Georgia, Noto Serif from @capsizecss/metrics 4.5.0; DejaVu Serif 2.37 measured with fontTools
+// using capsize's English character weightings (the same method reproduces Cinzel's 559/567 within 1 %).
+// size-adjust = (Cinzel xWidthAvg / upm) / (fallback xWidthAvg / upm); ascent/descent/line-gap = Cinzel's / size-adjust.
+const CINZEL = { 400: { upm: 1000, ascent: 976, descent: -372, lineGap: 0, xWidthAvg: 559 }, 700: { upm: 1000, ascent: 976, descent: -372, lineGap: 0, xWidthAvg: 567 } };
+const FALLBACKS = [
+  ['Cinzel Fallback Georgia', { 400: [["Georgia"], 2048, 913], 700: [["Georgia Bold", 'Georgia-Bold'], 2048, 1062] }],
+  ['Cinzel Fallback Noto', { 400: [['Noto Serif', 'NotoSerif-Regular'], 1000, 481], 700: [['Noto Serif Bold', 'NotoSerif-Bold'], 1000, 512] }],
+  ['Cinzel Fallback DejaVu', { 400: [['DejaVu Serif', 'DejaVuSerif'], 2048, 1048], 700: [['DejaVu Serif Bold', 'DejaVuSerif-Bold'], 2048, 1157] }],
+];
+const pct = (v) => `${(v * 100).toFixed(2)}%`;
+css += '/* Metric-adjusted fallbacks of Cinzel (see scripts/font-faces.mjs) */\n';
+for (const [family, byWeight] of FALLBACKS) {
+  for (const [w, [locals, upm, xWidthAvg]] of Object.entries(byWeight)) {
+    const c = CINZEL[w];
+    const size = c.xWidthAvg / c.upm / (xWidthAvg / upm);
+    css +=
+      `@font-face {\n  font-family: '${family}';\n  font-weight: ${w === '400' ? '100 599' : '600 900'};\n` +
+      `  src: ${locals.map((l) => `local('${l}')`).join(', ')};\n  size-adjust: ${pct(size)};\n` +
+      `  ascent-override: ${pct(c.ascent / c.upm / size)};\n  descent-override: ${pct(Math.abs(c.descent) / c.upm / size)};\n` +
+      `  line-gap-override: ${pct(c.lineGap / c.upm / size)};\n}\n`;
+  }
+}
+// The same family names must follow "Cinzel" in tailwind.config.js (fontFamily.display) and src/styles/globals.css (h1-h4).
+
 if (process.argv.includes('--check')) {
   if (!existsSync(OUT) || readFileSync(OUT, 'utf8') !== css) {
     console.error(`[font-faces] ${OUT} is stale: run node scripts/font-faces.mjs`);
