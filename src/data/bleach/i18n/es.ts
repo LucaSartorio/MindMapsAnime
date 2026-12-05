@@ -1924,6 +1924,7 @@ const es: TranslationOverlay = {
   "jutsu[zan-bl-invaders-must-die].shortDescription": "El Fullbring de Yukio: su consola crea mundos virtuales en los que atrapa a sus adversarios y cuyas reglas decide él.",
   "jutsu[zan-bl-time-tells-no-lies].shortDescription": "El Fullbring de Giriko: su reloj sella contratos con plazo; quien los rompe sufre el castigo acordado.",
   "jutsu[zan-bl-dirty-boots].shortDescription": "El Fullbring de Jackie Tristan: sus botas la hacen más fuerte cuanto más sucias están.",
+  "jutsu[zan-bl-dirty-boots].longDescription": "Es el Fullbring de Jackie Tristan, miembro de Xcution: al frotar las botas entre sí las activa, y cuanto más sucias están, más duras son sus patadas. Jackie lo usa en su enfrentamiento con Renji durante el arco del Shinigami sustituto perdido.",
   "jutsu[zan-bl-hogyoku].shortDescription": "La esfera creada por Urahara (y, por su cuenta, por Aizen) que disuelve el límite entre shinigami y Hollow y cumple los deseos de quienes la rodean. Oculta en el alma de Rukia, es la pieza que le falta al plan de Aizen.",
   "jutsu[zan-bl-hogyoku].longDescription": "Fusionado con el pecho de Aizen, lo hace evolucionar más allá de todo límite; pero cuando Ichigo lo supera con el Mugetsu, el Hōgyoku \"decide\" abandonarlo, permitiendo que se active el sello de Urahara.",
   "assets[bl-cover-placeholder].notes": "SVG generado localmente, no es material oficial de Bleach.",

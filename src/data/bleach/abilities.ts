@@ -486,6 +486,12 @@ export const bleachAbilities: Jutsu[] = [
   ab('dirty-boots', 'Dirty Boots', 'fullbring', ['technique'], ['jackie'], {
     it: "Il Fullbring di Jackie Tristan: i suoi stivali la rendono tanto più forte quanto più sono sporchi.",
     en: "Jackie Tristan's Fullbring: her boots make her stronger the dirtier they get.",
+  }, {
+    longDescription: {
+      it: "È il Fullbring di Jackie Tristan, membro degli Xcution: sfregando gli stivali fra loro li attiva, e più sono sporchi più i suoi calci diventano duri. Jackie lo usa nello scontro con Renji, durante l'arco del Sostituto Perduto.",
+      en: "It is the Fullbring of Jackie Tristan, a member of Xcution: rubbing her boots together activates them, and the dirtier they are the harder her kicks land. Jackie uses it in her clash with Renji during the Lost Substitute arc.",
+    },
+    referenceStatus: 'needs_verification',
   }),
 
   /* ============================== ARTEFATTI ============================== */

@@ -9,6 +9,15 @@ import { useLocaleStore } from '@/store/useLocaleStore';
 import { getLocalizedText } from '@/utils/localization';
 
 type ReportType = 'bug' | 'improvement';
+/**
+ * Pagina da allegare alla segnalazione: su About (dove porta il link "Segnala un errore" delle pagine entità) quella
+ * di provenienza, se c'è; altrove la pagina corrente. Solo nel gestore d'invio, mai durante il render.
+ */
+function reportedPage(): string {
+  const { sourcePage } = useReportStore.getState();
+  return sourcePage && /\/about\/?$/.test(window.location.pathname) ? sourcePage : window.location.href;
+}
+
 type Status = 'idle' | 'submitting' | 'success' | 'error';
 
 /** Categorie generiche dell'app per indirizzare la segnalazione. */
@@ -120,7 +129,7 @@ export function ReportModal() {
       [t('report.fields.worlds')]: worldLabels,
       [t('report.fields.category')]: categoryLabel,
       [t('report.fields.description')]: description.trim(),
-      [t('report.fields.page')]: window.location.href,
+      [t('report.fields.page')]: reportedPage(),
     };
     if (email.trim()) payload.email = email.trim(); // reply-to
 
@@ -134,6 +143,7 @@ export function ReportModal() {
       });
       const data = (await res.json()) as { success?: boolean; message?: string };
       if (res.ok && data.success) {
+        useReportStore.getState().setSourcePage(null);
         setStatus('success');
       } else {
         setStatus('error');

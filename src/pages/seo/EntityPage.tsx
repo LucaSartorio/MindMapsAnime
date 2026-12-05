@@ -77,6 +77,8 @@ const IMAGE_KIND: Partial<Record<SeoCategory, EntityImageKind>> = {
 };
 
 const REL_LIMIT = 80;
+/** Altre abilità degli stessi utilizzatori mostrate in una pagina abilità. */
+const SAME_USERS_LIMIT = 8;
 
 /**
  * Pagina di un'entità (`/{lang}/{world}/{category}/{slug}`): la versione
@@ -163,12 +165,12 @@ export function EntityPage({
 
   const facts: { label: string; value: ReactNode }[] = [];
   const sections: ReactNode[] = [];
-  const addRefs = (key: string, title: string, refs: EntityRef[]) => {
+  const addRefs = (key: string, title: string, refs: EntityRef[], limit = REL_LIMIT) => {
     const withPages = refs.filter((r) => refPath(lang, dataset, r));
     if (withPages.length === 0) return;
     sections.push(
       <Section key={key} id={key} title={title} count={withPages.length}>
-        <RefLinks dataset={dataset} lang={lang} refs={withPages} limit={REL_LIMIT} />
+        <RefLinks dataset={dataset} lang={lang} refs={withPages} limit={limit} />
       </Section>,
     );
   };
@@ -520,6 +522,28 @@ export function EntityPage({
         { label: t('modals.classification'), value: j.classification?.map((c) => getAbilityClassificationLabel(String(c), locale) || humanizeId(String(c))).join(', ') },
       );
       addRefs('users', t('modals.usedBy'), ctx.characters);
+      // Altre abilità degli stessi utilizzatori (da grafo, mai la pagina stessa): prima quelle condivise da più
+      // utilizzatori, poi le più vicine a questa nell'elenco dell'utilizzatore (così le pagine non puntano tutte
+      // alle stesse prime voci), poi l'ordine del dataset. Deterministico, massimo SAME_USERS_LIMIT.
+      const sameUsers = new Map<string, { shared: number; distance: number }>();
+      for (const user of ctx.characters) {
+        const own = getGraphContextForEntity(graph, { type: 'character', id: user.id }).techniques;
+        const at = Math.max(0, own.findIndex((r) => r.id === id));
+        own.forEach((r, i) => {
+          if (r.id === id) return;
+          const prev = sameUsers.get(r.id);
+          const distance = Math.abs(i - at);
+          sameUsers.set(r.id, { shared: (prev?.shared ?? 0) + 1, distance: Math.min(prev?.distance ?? distance, distance) });
+        });
+      }
+      addRefs(
+        'sameUsers',
+        t('seoPages.sameUsersAbilities', { term: abilityTerm }),
+        [...sameUsers.entries()]
+          .sort(([, a], [, b]) => b.shared - a.shared || a.distance - b.distance)
+          .map(([ref]) => ({ type: 'technique' as const, id: ref })),
+        SAME_USERS_LIMIT,
+      );
       addRefs('factions', factionsTerm, ctx.factions);
       break;
     }

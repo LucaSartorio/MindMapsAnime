@@ -118,6 +118,10 @@ export const blackcloverLocations: Location[] = [
       it: "Dove si riuniscono i nove capitani e l'Imperatore Magico: assegnazione delle missioni, classifica delle stelle di merito, decisioni di guerra.",
       en: 'Where the nine captains and the Wizard King meet: mission assignments, the merit-star ranking and decisions of war.',
     },
+    longDescription: {
+      it: "Nel Quartier Generale dei Cavalieri Magici, nella Capitale Reale, si riuniscono l'Imperatore Magico Julius Novachrono e i capitani delle squadre: Yami, William, Nozel, Fuegoleon, Charlotte, Jack, Rill, Dorothy e Kaiser. Nell'arco dell'Occhio Magico della Notte Bianca è il teatro della riunione dei capitani in cui i prigionieri dell'assalto alla Capitale, interrogati con la magia di Marx, rivelano il traditore: Gueldre Poizot, capitano dell'Orca Viola, che tenta di fuggire reso invisibile ma viene fermato da Asta e Rill; al suo posto subentra Kaiser Granvorka.",
+      en: "The Magic Knights Headquarters in the Royal Capital is where Wizard King Julius Novachrono and the squad captains meet: Yami, William, Nozel, Fuegoleon, Charlotte, Jack, Rill, Dorothy and Kaiser. In the Eye of the Midnight Sun arc it is the setting of the captains' meeting in which the prisoners from the raid on the capital, questioned with Marx's magic, name the traitor: Gueldre Poizot, captain of the Purple Orca, who tries to flee invisible but is stopped by Asta and Rill; Kaiser Granvorka takes his place.",
+    },
     nationId: 'nation-bc-clover',
     characterIds: ['char-bc-julius', 'char-bc-yami', 'char-bc-william', 'char-bc-nozel', 'char-bc-fuegoleon', 'char-bc-charlotte', 'char-bc-jack', 'char-bc-rill', 'char-bc-dorothy', 'char-bc-kaiser'],
     arcIds: ['arc-bc-eye-midnight-sun', 'arc-bc-royal-knights-exam', 'arc-bc-heart-kingdom'],

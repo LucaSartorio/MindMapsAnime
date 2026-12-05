@@ -1,30 +1,8 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-04T06:25:55.745Z",
+  "generatedAt": "2026-12-05T15:21:14.484Z",
   "status": "ready",
   "feedTail": [
-    {
-      "renderId": "character-journey:hunterxhunter:gon-freecss:part-02@en",
-      "contentType": "character-journey",
-      "animes": [
-        "hunterxhunter"
-      ],
-      "characters": [
-        "hunterxhunter:gon-freecss"
-      ],
-      "part": 2
-    },
-    {
-      "renderId": "guess-character:blackclover:asta@en",
-      "contentType": "guess-character",
-      "animes": [
-        "blackclover"
-      ],
-      "characters": [
-        "blackclover:asta"
-      ],
-      "part": null
-    },
     {
       "renderId": "character-journey:dragonball:goku:part-06@en",
       "contentType": "character-journey",
@@ -70,6 +48,28 @@
         "jujutsukaisen:kenjaku"
       ],
       "part": null
+    },
+    {
+      "renderId": "guess-character:attackontitan:falco-grice@en",
+      "contentType": "guess-character",
+      "animes": [
+        "attackontitan"
+      ],
+      "characters": [
+        "attackontitan:falco-grice"
+      ],
+      "part": null
+    },
+    {
+      "renderId": "character-journey:jujutsukaisen:ryomen-sukuna@en",
+      "contentType": "character-journey",
+      "animes": [
+        "jujutsukaisen"
+      ],
+      "characters": [
+        "jujutsukaisen:ryomen-sukuna"
+      ],
+      "part": null
     }
   ],
   "rules": {
@@ -95,15 +95,15 @@
     "inProgress": []
   },
   "mode": "coldstart",
-  "seed": "feed63:character-journey:jujutsukaisen:kenjaku@en:samples0",
+  "seed": "feed65:character-journey:jujutsukaisen:ryomen-sukuna@en:samples0",
   "rejected": {
     "JOURNEY_PART_ORDER": 36
   },
-  "considered": 726,
+  "considered": 724,
   "trace": {
     "traceVersion": 1,
     "mode": "coldstart",
-    "seed": "feed63:character-journey:jujutsukaisen:kenjaku@en:samples0",
+    "seed": "feed65:character-journey:jujutsukaisen:ryomen-sukuna@en:samples0",
     "analytics": {
       "coldStart": true,
       "samples": 0,
@@ -111,26 +111,6 @@
       "minimumSamples": 8
     },
     "recent": [
-      {
-        "renderId": "character-journey:hunterxhunter:gon-freecss:part-02@en",
-        "contentType": "character-journey",
-        "animes": [
-          "hunterxhunter"
-        ],
-        "characters": [
-          "hunterxhunter:gon-freecss"
-        ]
-      },
-      {
-        "renderId": "guess-character:blackclover:asta@en",
-        "contentType": "guess-character",
-        "animes": [
-          "blackclover"
-        ],
-        "characters": [
-          "blackclover:asta"
-        ]
-      },
       {
         "renderId": "character-journey:dragonball:goku:part-06@en",
         "contentType": "character-journey",
@@ -172,6 +152,26 @@
         "characters": [
           "jujutsukaisen:kenjaku"
         ]
+      },
+      {
+        "renderId": "guess-character:attackontitan:falco-grice@en",
+        "contentType": "guess-character",
+        "animes": [
+          "attackontitan"
+        ],
+        "characters": [
+          "attackontitan:falco-grice"
+        ]
+      },
+      {
+        "renderId": "character-journey:jujutsukaisen:ryomen-sukuna@en",
+        "contentType": "character-journey",
+        "animes": [
+          "jujutsukaisen"
+        ],
+        "characters": [
+          "jujutsukaisen:ryomen-sukuna"
+        ]
       }
     ],
     "constraints": {
@@ -184,16 +184,16 @@
       "forcedAnimeRotation": false,
       "blockedAnimes": [],
       "blockedCharacters": [
-        "jujutsukaisen:kenjaku"
+        "jujutsukaisen:ryomen-sukuna"
       ],
       "characterCooldown": [
-        "hunterxhunter:gon-freecss",
-        "blackclover:asta",
         "dragonball:goku",
         "naruto:sasuke-uchiha",
         "hunterxhunter:kurapika",
         "fullmetalalchemist:edward-elric",
-        "jujutsukaisen:kenjaku"
+        "jujutsukaisen:kenjaku",
+        "attackontitan:falco-grice",
+        "jujutsukaisen:ryomen-sukuna"
       ],
       "contentTypeStreak": {
         "contentType": "character-journey",
@@ -204,16 +204,16 @@
       "JOURNEY_PART_ORDER": 36
     },
     "candidates": {
-      "considered": 726,
-      "eligible": 690,
+      "considered": 724,
+      "eligible": 688,
       "byContentType": {
         "character-journey": {
-          "considered": 415,
-          "eligible": 379
+          "considered": 414,
+          "eligible": 378
         },
         "guess-character": {
-          "considered": 76,
-          "eligible": 76
+          "considered": 75,
+          "eligible": 75
         },
         "character-versus": {
           "considered": 235,
@@ -394,167 +394,176 @@
       }
     ],
     "status": "selected",
-    "selectedId": "guess-character:attackontitan:falco-grice",
-    "renderId": "guess-character:attackontitan:falco-grice@en",
-    "contentType": "guess-character",
+    "selectedId": "character-versus:dragonball:vegeta-vs-fullmetalalchemist-alphonse-elric",
+    "renderId": "character-versus:dragonball:vegeta-vs-fullmetalalchemist-alphonse-elric@en",
+    "contentType": "character-versus",
     "animes": [
-      "attackontitan"
+      "dragonball",
+      "fullmetalalchemist"
     ],
     "characters": [
-      "attackontitan:falco-grice"
+      "dragonball:vegeta",
+      "fullmetalalchemist:alphonse-elric"
     ],
-    "score": 91.96,
-    "base": 79.96,
+    "score": 92.87,
+    "base": 80.87,
     "reasons": [
-      "coldstart: novelty +24.0, jitter +6.0",
+      "coldstart: novelty +25.0, jitter +5.9",
       "+12 main character"
     ],
     "ranked": [
       {
-        "renderId": "guess-character:attackontitan:falco-grice@en",
-        "contentType": "guess-character",
-        "animes": [
-          "attackontitan"
-        ],
-        "score": 91.96,
-        "reasons": [
-          "coldstart: novelty +24.0, jitter +6.0",
-          "+12 main character"
-        ]
-      },
-      {
-        "renderId": "character-versus:dragonball:vegeta-vs-fullmetalalchemist-scar@en",
+        "renderId": "character-versus:dragonball:vegeta-vs-fullmetalalchemist-alphonse-elric@en",
         "contentType": "character-versus",
         "animes": [
           "dragonball",
           "fullmetalalchemist"
         ],
-        "score": 91.9,
+        "score": 92.87,
         "reasons": [
-          "coldstart: novelty +24.0, jitter +5.9",
+          "coldstart: novelty +25.0, jitter +5.9",
           "+12 main character"
         ]
       },
       {
-        "renderId": "character-versus:attackontitan:mikasa-ackerman-vs-bleach-rukia-kuchiki@en",
-        "contentType": "character-versus",
-        "animes": [
-          "attackontitan",
-          "bleach"
-        ],
-        "score": 91.88,
-        "reasons": [
-          "coldstart: novelty +24.0, jitter +5.9",
-          "+12 main character"
-        ]
-      },
-      {
-        "renderId": "character-versus:attackontitan:mikasa-ackerman-vs-bleach-ichigo-kurosaki@en",
-        "contentType": "character-versus",
-        "animes": [
-          "attackontitan",
-          "bleach"
-        ],
-        "score": 91.83,
-        "reasons": [
-          "coldstart: novelty +24.0, jitter +5.8",
-          "+12 main character"
-        ]
-      },
-      {
-        "renderId": "character-versus:naruto:obito-uchiha-vs-blackclover-noelle-silva@en",
+        "renderId": "character-versus:naruto:naruto-uzumaki-vs-fullmetalalchemist-alphonse-elric@en",
         "contentType": "character-versus",
         "animes": [
           "naruto",
-          "blackclover"
+          "fullmetalalchemist"
         ],
-        "score": 91.49,
+        "score": 92.44,
         "reasons": [
-          "coldstart: novelty +23.5, jitter +6.0",
+          "coldstart: novelty +24.5, jitter +5.9",
           "+12 main character"
         ]
       },
       {
-        "renderId": "character-versus:dragonball:piccolo-vs-fullmetalalchemist-alphonse-elric@en",
+        "renderId": "character-versus:onepiece:monkey-d-luffy-vs-bleach-rukia-kuchiki@en",
+        "contentType": "character-versus",
+        "animes": [
+          "onepiece",
+          "bleach"
+        ],
+        "score": 92.37,
+        "reasons": [
+          "coldstart: novelty +24.5, jitter +5.9",
+          "+12 main character"
+        ]
+      },
+      {
+        "renderId": "character-versus:dragonball:piccolo-vs-fullmetalalchemist-scar@en",
         "contentType": "character-versus",
         "animes": [
           "dragonball",
           "fullmetalalchemist"
         ],
-        "score": 91.49,
+        "score": 92.35,
         "reasons": [
-          "coldstart: novelty +24.0, jitter +5.5",
+          "coldstart: novelty +25.0, jitter +5.4",
+          "+12 main character"
+        ]
+      },
+      {
+        "renderId": "character-versus:onepiece:roronoa-zoro-vs-fullmetalalchemist-alphonse-elric@en",
+        "contentType": "character-versus",
+        "animes": [
+          "onepiece",
+          "fullmetalalchemist"
+        ],
+        "score": 92.31,
+        "reasons": [
+          "coldstart: novelty +24.5, jitter +5.8",
+          "+12 main character"
+        ]
+      },
+      {
+        "renderId": "character-versus:onepiece:monkey-d-luffy-vs-fullmetalalchemist-scar@en",
+        "contentType": "character-versus",
+        "animes": [
+          "onepiece",
+          "fullmetalalchemist"
+        ],
+        "score": 92.2,
+        "reasons": [
+          "coldstart: novelty +24.5, jitter +5.7",
           "+12 main character"
         ]
       }
     ],
     "explanation": [
       "Cold start: 0 scored video(s) < minimumSamples 8 → editorial/variety selection (performance not used yet).",
-      "jujutsukaisen:kenjaku excluded in every format (maxSameCharacterStreak 1).",
-      "Selected guess-character:attackontitan:falco-grice@en (guess-character, attackontitan) — coldstart, score 91.96 among 690 valid candidate(s)."
+      "jujutsukaisen:ryomen-sukuna excluded in every format (maxSameCharacterStreak 1).",
+      "Selected character-versus:dragonball:vegeta-vs-fullmetalalchemist-alphonse-elric@en (character-versus, dragonball + fullmetalalchemist) — coldstart, score 92.87 among 688 valid candidate(s)."
     ]
   },
   "pick": {
-    "contentId": "guess-character:attackontitan:falco-grice",
-    "renderId": "guess-character:attackontitan:falco-grice@en",
-    "contentType": "guess-character",
+    "contentId": "character-versus:dragonball:vegeta-vs-fullmetalalchemist-alphonse-elric",
+    "renderId": "character-versus:dragonball:vegeta-vs-fullmetalalchemist-alphonse-elric@en",
+    "contentType": "character-versus",
     "animes": [
-      "attackontitan"
+      "dragonball",
+      "fullmetalalchemist"
     ],
     "characters": [
-      "attackontitan:falco-grice"
+      "dragonball:vegeta",
+      "fullmetalalchemist:alphonse-elric"
     ],
     "part": null,
     "partCount": null,
-    "score": 91.96,
+    "score": 92.87,
     "reasons": [
-      "coldstart: novelty +24.0, jitter +6.0",
+      "coldstart: novelty +25.0, jitter +5.9",
       "+12 main character"
     ]
   },
   "request": {
-    "template": "guessCharacter",
-    "anime": "attackontitan",
-    "subject": "falco-grice",
+    "template": "characterVersus",
+    "anime": "dragonball",
+    "subject": "vegeta",
+    "opponent": {
+      "anime": "fullmetalalchemist",
+      "subject": "alphonse-elric"
+    },
     "locale": "en",
-    "hook": "Who visited all these places?",
-    "hookType": "question",
-    "hookId": "gc-question-1",
-    "cta": "Did you get it right?",
-    "ctaType": "comment-guess",
+    "hook": "Vegeta vs Alphonse Elric: whose journey is bigger?",
+    "hookType": "versus",
+    "hookId": "cv-versus-2",
+    "cta": "Vegeta or Alphonse Elric? Tell us.",
+    "ctaType": "comment-pick-side",
     "selection": {
       "mode": "coldstart",
-      "score": 91.96,
-      "seed": "feed63:character-journey:jujutsukaisen:kenjaku@en:samples0"
+      "score": 92.87,
+      "seed": "feed65:character-journey:jujutsukaisen:ryomen-sukuna@en:samples0"
     },
-    "notes": "growth selector (coldstart): coldstart: novelty +24.0, jitter +6.0; +12 main character"
+    "notes": "growth selector (coldstart): coldstart: novelty +25.0, jitter +5.9; +12 main character"
   },
   "alternatives": [
     {
-      "renderId": "character-versus:dragonball:vegeta-vs-fullmetalalchemist-scar@en",
+      "renderId": "character-versus:naruto:naruto-uzumaki-vs-fullmetalalchemist-alphonse-elric@en",
       "contentType": "character-versus",
-      "score": 91.9
+      "score": 92.44
     },
     {
-      "renderId": "character-versus:attackontitan:mikasa-ackerman-vs-bleach-rukia-kuchiki@en",
+      "renderId": "character-versus:onepiece:monkey-d-luffy-vs-bleach-rukia-kuchiki@en",
       "contentType": "character-versus",
-      "score": 91.88
+      "score": 92.37
     },
     {
-      "renderId": "character-versus:attackontitan:mikasa-ackerman-vs-bleach-ichigo-kurosaki@en",
+      "renderId": "character-versus:dragonball:piccolo-vs-fullmetalalchemist-scar@en",
       "contentType": "character-versus",
-      "score": 91.83
+      "score": 92.35
     },
     {
-      "renderId": "character-versus:naruto:obito-uchiha-vs-blackclover-noelle-silva@en",
+      "renderId": "character-versus:onepiece:roronoa-zoro-vs-fullmetalalchemist-alphonse-elric@en",
       "contentType": "character-versus",
-      "score": 91.49
+      "score": 92.31
     },
     {
-      "renderId": "character-versus:dragonball:piccolo-vs-fullmetalalchemist-alphonse-elric@en",
+      "renderId": "character-versus:onepiece:monkey-d-luffy-vs-fullmetalalchemist-scar@en",
       "contentType": "character-versus",
-      "score": 91.49
+      "score": 92.2
     }
   ],
-  "eligible": 690
+  "eligible": 688
 }
