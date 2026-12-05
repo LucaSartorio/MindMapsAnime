@@ -31,3 +31,20 @@ export const SL_RANKS: LabeledOption[] = [
   { id: 's', label: { it: 'Rango S', en: 'S-rank', fr: 'Rang S', de: 'S-Rang', es: 'Rango S' } },
   { id: 'national', label: { it: 'Livello nazionale', en: 'National Level', fr: 'Niveau national', de: 'Nationales Niveau', es: 'Nivel nacional' } },
 ];
+
+/**
+ * CATEGORIE del sistema di poteri (`ability.categories` → `jutsu.type`): il Sistema, i poteri
+ * del Monarca delle Ombre, i poteri dei Sovrani, le specialità di singoli personaggi e gli
+ * oggetti magici con un effetto proprio (Kamish's Wrath, Cup of Reincarnation; l'equipaggiamento
+ * comune non è modellato). Non sono categorie: le classi degli Hunter (fonte editoriale unica,
+ * nessun personaggio con nome legato a una classe), statistiche, missioni e inventario del
+ * Sistema, i poteri dei Monarchi (le fonti danno solo i titoli). Nessun secondo facet
+ * (`ability.attribute`).
+ */
+export const SL_ABILITY_CATEGORIES: LabeledOption[] = [
+  { id: 'system', label: { it: 'Il Sistema', en: 'The System', fr: 'Le Système', de: 'Das System', es: 'El Sistema' } },
+  { id: 'shadow_monarch', label: { it: 'Poteri del Monarca delle Ombre', en: 'Shadow Monarch powers', fr: 'Pouvoirs du Monarque des Ombres', de: 'Kräfte des Schattenmonarchen', es: 'Poderes del Monarca de las Sombras' } },
+  { id: 'rulers', label: { it: 'Poteri dei Sovrani', en: "Rulers' powers", fr: 'Pouvoirs des Souverains', de: 'Kräfte der Herrscher', es: 'Poderes de los Gobernantes' } },
+  { id: 'character_skills', label: { it: 'Specialità dei personaggi', en: 'Character specialties', fr: 'Spécialités des personnages', de: 'Spezialitäten der Charaktere', es: 'Especialidades de los personajes' } },
+  { id: 'artifacts', label: { it: 'Oggetti magici', en: 'Magic items', fr: 'Objets magiques', de: 'Magische Gegenstände', es: 'Objetos mágicos' } },
+];

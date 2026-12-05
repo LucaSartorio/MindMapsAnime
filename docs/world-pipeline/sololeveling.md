@@ -16,7 +16,7 @@
   authors: web novel by Daul 2023-2025, webtoon by Daul/JIN/Brix from 2024, protagonist Sung Suho) →
   **`uncertain`** (owner decision 2026-12-05), never feeds `mangaChapters` (separate numbering); film *Beyond the System* (announced 2026-07-03, no content known) → not modelled.
 - id prefix: `sl` (`char-sl-…`, `loc-sl-…`, `evt-sl-…`, `arc-sl-…`, `faction-sl-…`); dataset export `slDataset`
-- last update: 2026-12-05 · next step: batch 9 — power system (abilities)
+- last update: 2026-12-05 · next step: batch 10 — secondary characters, Ragnarok figures (`uncertain`), portraits, routes
 
 ## Model mapping (discovery, to confirm per batch with sources)
 
@@ -47,7 +47,7 @@
 | 6 | events | done | events 59 (all canon; 0 verified / 59 needs_verification); ≥ 1 per arc (A19 8, A13/A15/A17/A20 4); 4 backstory; webtoon coverage 200/200 ch. (100 %), 0 gaps ≥ 5 | (this commit) | `eventHelpers.ts`, `periods.ts` (7 editorial phases, no in-story dates), `eventsSeason1.ts` (29), `eventsSeason2.ts` (30); `mangaChapters` = the arc's range only (no source pins a narrower chapter), 3 backstory events without chapter/arc; `animeEpisodes` arc-level for arcs 1-13. **Caveat**: about a dozen events rest only on S25 (fandom-derived mirror, discovery-grade) — kept as needs_verification, listed in the ledger; first candidates for removal if a check contradicts them. Effects: orphans 0 (chars, locations, arcs), char_no_event 32 → 2 (Baek Yoonho, Iron), loc_no_event 13 → 1, Choi Jongin indexable (31/32); still thin: Siddharth, nations United States and China. Orchestrator aligned two arc texts with the events (Kamish's Wrath not in the conference arc; Final Battle: Ashborn's succession happens earlier, the Rulers kill Antares) |
 | 7 | factions, relations, family | done | factions 11 (8 organization, 1 army, 2 race; 4 verified / 7 needs_verification); structure 9 factions (2 successions); family 3 links; `factionIds` on 28 events; relations added for 7 characters | (this commit) | `factions.ts`, `structure.ts` (`factionKit`), `family.ts` (`familyKit`); `config.featured.factions` (6) in `worlds.ts`. Family = Ilhwan + Park Kyunghye → Jinwoo, Jinah; revised-timeline marriages NOT in the tree (the model cannot carry the single-source caveat: they stay in `relationships` labels). Skipped: Fiend, Fame, Reapers (master's name only), "China Guild Association" (fan label), Asura Guild and Itarim (Ragnarok), US Federal Bureau of Hunters (fan database). Knights Guild kept with no member entity. `evt-sl-red-gate-incident` got Iron and Baek Yoonho (+ one sentence it/en). Effects: factions 11/11 indexable, characters 32/32, char_no_event 0; still thin: nations United States, China |
 | 8 | battles, tournaments, markers | done | battles 10; markers 3 (deaths `morte` 11 tagged / 5 placed · Gate openings `apertura-gate` 7 / 7 · shadow extraction `ombra-estratta` 5 / 4); tournaments none (not in the work) | (this commit) | `battles.ts` (`battleKit` → `applyBattles`), `markerTags.ts` (`withEventTags`), `config.mapMarkers` in `worlds.ts`; sides ⊂ event `characterIds` (no event edited); outcomes from the event texts (all needs_verification); `interrupted` for the Querehsha/Rakan/Sillad fight (Ashborn steps in). Ant King fought through Beru's page (the extracted shadow), Kim Chul's death tagged through Iron; the Rulers deal Antares' killing blow (no page) → Jinwoo's side wins. Skipped: Kasaka, Baruka, Kargalgan, Kang Taeshik, Giants, orcs (no page); Reed and Go Gunhee killings (no fight described, only `morte`); training, invasions without combat. Weakest battle: Hwang Dongsoo. 34/59 events have no place, which caps marker reach. Orchestrator translated one Italian title/text left in English ("Holy Water of Life" → "Acqua Santa della Vita", i18n:audit) |
-| 9 | power system | todo | | | |
+| 9 | power system | done | abilities 18 (all canon; 10 verified / 8 needs_verification); 5 categories; 10/18 indexable | (this commit) | `SL_ABILITY_CATEGORIES` in `config.ts` (system, shadow_monarch, rulers, character_skills, artifacts; labels it/en/fr/de/es, fr/de/es to recheck in batch 11, no ja) → `ability.categories`; no `ability.attribute` (nothing sourced); `abilities.ts` with `characterIds` → derived `character.jutsuIds`; ids `tec-sl-…`. Items: only Kamish's Wrath and the Cup of Reincarnation (own effect + an existing event); Holy Water of Life skipped (name S25-only). Skipped: Hunter classes as categories (no class sourced for Fighter/Assassin/Mage/Ranger; Tank/Healer covered by taunt and healing magic), Monarchs' powers (titles only, no abilities), stats, quests/store/inventory, "Arise" as a skill name, Dagger Rush/Stealth/Dominator's Touch (no fetched source). Thin (noindex): level-up-ability, shadow-preservation, transformation-magic, fire-magic, healing-magic, taunt, kaisel-flight, cup-of-reincarnation — not padded. Art falls back to the world motif `spark` |
 | 10 | routes, secondary chars, portraits | todo | | | |
 | 11 | translations | todo | | | owner asked for it/en/es/fr: overlays + `translatedLocales: ['es','fr']` |
 | 12 | publication gate | todo | | | owner approval required |
@@ -101,6 +101,11 @@
 | S43 | search summaries on the Red Gate arc (Sportskeeda and others) | mixed | White Tiger, Kim Chul, Baek Yoonho | search only |
 | S44 | search summaries on the Scavenger Guild | mixed | Scavenger Guild | search only |
 | S45 | search summaries on the Draw Sword Guild | mixed | Draw Sword Guild | search only |
+| S46 | Beebom, Shadow Exchange explained (beebom.com/solo-leveling-sung-jinwoo-shadow-exchange-ability-explained) | editorial | Shadow Exchange | web fetch |
+| S47 | Beebom, Monarch's Domain explained (beebom.com/solo-leveling-monarchs-domain-explained) | editorial | Monarch's Domain | web fetch |
+| S48 | Beebom, how Jinwoo became the Shadow Monarch (beebom.com/solo-leveling-sung-jinwoo-shadow-monarch) | editorial | Extraction / Preservation / Exchange | web fetch |
+| S49 | Beebom, the System explained (beebom.com/solo-leveling-system-explained) | editorial | System, quests, rewards | web fetch (S32 was search-only) |
+| S50 | search summaries on Shadow Storage, Ruler's Authority, Domain (Sportskeeda, Fandom, Deltia, FandomWire) | mixed | skill names | search only; nothing verified from here |
 
 Not reachable (no bypass attempted): Fandom wiki (402), Namuwiki, ANN, Crunchyroll, official anime site, Wikiwand,
 SciFi Japan (403), KakaoPage content (client-side app). Rejected: notices.mce.ca.gov "season 3" pages (spam mirrors).
@@ -172,6 +177,13 @@ matter are recorded here.
 | faction-sl-rulers | vessels: Andre, Liu, Reed, Siddharth, Go Gunhee, Ilhwan | S1 | unverified | Ashborn not a member (disputed wording) |
 | faction-sl-shadow-army | Bellion Grand Marshal; Igris, Beru marshals | S1 | verified | |
 | (family) | revised-timeline marriages | S1 | unverified | not in the family tree, only in relationship labels |
+| tec-sl-shadow-extraction | Jinwoo extracts shadows from the dead (Iron, Kaisel, Greed, Beru) | S1 (unnamed), S48 (name) | verified | |
+| tec-sl-shadow-preservation | skill name "Preservation" | S48 vs S50 ("Storage") | disputed | dataset needs_verification |
+| tec-sl-shadow-exchange | swap places with a shadow, cooldown | S1 (name only), S46 | unverified | |
+| tec-sl-monarchs-domain | obtained at the Demon Castle | S47 | unverified | numeric bonus not written |
+| tec-sl-rulers-authority | telekinesis; Ilhwan; Jinwoo's use | S1; S50 (Jinwoo) | unverified | |
+| tec-sl-cup-of-reincarnation | who uses it: Jinwoo (S1) vs the Rulers (event text) | S1, S25 | disputed | ability text neutral, only Jinwoo linked |
+| tec-sl-transformation-magic, tec-sl-fire-magic | specialties of Baek Yoonho / Choi Jongin | S1 | unverified | specialty lists only |
 
 ## Open issues
 

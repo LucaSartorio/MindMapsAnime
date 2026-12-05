@@ -24,7 +24,7 @@ import {
   JJK_TECHNIQUE_CATEGORIES,
 } from '@/data/jujutsukaisen/config';
 import { FMA_ABILITY_CATEGORIES, FMA_ROLES } from '@/data/fullmetalalchemist/config';
-import { SL_RANKS, SL_ROLES } from '@/data/sololeveling/config';
+import { SL_ABILITY_CATEGORIES, SL_RANKS, SL_ROLES } from '@/data/sololeveling/config';
 
 /**
  * Registro generico di tutti gli anime/manga supportati o pianificati.
@@ -1267,6 +1267,7 @@ export const animeWorlds: AnimeWorld[] = [
       ability: {
         term: { it: 'Abilità', en: 'Skills', ja: 'スキル', fr: 'Compétences', de: 'Fähigkeiten', es: 'Habilidades' },
         categoryTerm: { it: 'Tipo', en: 'Type', ja: 'タイプ', fr: 'Type', de: 'Typ', es: 'Tipo' },
+        categories: SL_ABILITY_CATEGORIES,
       },
       characterRank: {
         term: { it: 'Rango Hunter', en: 'Hunter rank', ja: 'ハンターランク', fr: 'Rang de chasseur', de: 'Jägerrang', es: 'Rango de cazador' },

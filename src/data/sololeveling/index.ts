@@ -1,4 +1,4 @@
-import type { StoryArc, TimelineEvent, WorldDataset } from '@/types';
+import type { Character, StoryArc, TimelineEvent, WorldDataset } from '@/types';
 import { animeWorlds } from '@/data/worlds';
 import { slAssets } from './assets';
 import { slMapLevels } from './mapLevels';
@@ -21,11 +21,22 @@ import { applyBattles } from '../shared/battleKit';
 import { withEventTags } from '../shared/eventTagKit';
 import { slBattles } from './battles';
 import { slMarkerTags } from './markerTags';
+import { slAbilities } from './abilities';
 
 const soloLeveling = animeWorlds.find((w) => w.slug === 'sololeveling')!;
 
 // Eventi in ordine cronologico della storia (`order`); gli `eventIds` degli archi sono derivati da qui (una sola fonte di verità).
 const events: TimelineEvent[] = applyBattles([...slEventsSeason1, ...slEventsSeason2], slBattles).sort((a, b) => a.order - b.order);
+
+/**
+ * Le abilità dichiarano i propri utilizzatori (`jutsu.characterIds`): la scheda del
+ * personaggio le riceve in `jutsuIds`, così la relazione è sempre bidirezionale.
+ */
+const characters: Character[] = [...slCharactersKorea, ...slCharactersShadows, ...slCharactersWorld, ...slCharactersMonarchs].map((c) => {
+  const derived = slAbilities.filter((a) => a.characterIds?.includes(c.id)).map((a) => a.id);
+  const jutsuIds = [...new Set([...(c.jutsuIds ?? []), ...derived])];
+  return jutsuIds.length ? { ...c, jutsuIds } : c;
+});
 
 const arcs: StoryArc[] = slArcs.map((arc) => ({
   ...arc,
@@ -52,12 +63,12 @@ const slBaseDataset: WorldDataset = {
   nations: slNations,
   boundaries: slBoundaries,
   locations: slLocations,
-  characters: [...slCharactersKorea, ...slCharactersShadows, ...slCharactersWorld, ...slCharactersMonarchs],
+  characters,
   factions: slFactions,
   arcs,
   events,
   routes: [],
-  jutsu: [],
+  jutsu: slAbilities,
   assets: slAssets,
 };
 
