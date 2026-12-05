@@ -339,8 +339,8 @@ export const slArcs: StoryArc[] = [
     period: { it: 'Capp. 140-149', en: 'Ch. 140-149' },
     order: 18,
     description: {
-      it: "Jinwoo va negli Stati Uniti a rappresentare la Corea alla conferenza internazionale delle gilde, dove incontra gli Hunter di livello nazionale: affronta e batte l'americano Thomas Andre, che diventa suo amico e gli cede l'arma Kamish's Wrath, e stringe amicizia con il cinese Liu Zhigang. Sullo sfondo i Monarchi preparano la guerra contro i Sovrani.",
-      en: "Jinwoo travels to the United States to represent Korea at the international guild conference, where he meets the National Level Hunters: he fights and beats the American Thomas Andre, who becomes his friend and gives him the weapon Kamish's Wrath, and befriends the Chinese Liu Zhigang. In the background the Monarchs prepare their war against the Rulers.",
+      it: "Jinwoo va negli Stati Uniti a rappresentare la Corea alla conferenza internazionale delle gilde, dove incontra gli Hunter di livello nazionale: affronta e batte l'americano Thomas Andre, che diventa suo amico, e stringe amicizia con il cinese Liu Zhigang. Sullo sfondo i Monarchi preparano la guerra contro i Sovrani.",
+      en: "Jinwoo travels to the United States to represent Korea at the international guild conference, where he meets the National Level Hunters: he fights and beats the American Thomas Andre, who becomes his friend, and befriends the Chinese Liu Zhigang. In the background the Monarchs prepare their war against the Rulers.",
     },
     characterIds: ['char-sl-sung-jinwoo', 'char-sl-thomas-andre', 'char-sl-liu-zhigang'],
     locationIds: ['loc-sl-united-states'],
@@ -381,8 +381,8 @@ export const slArcs: StoryArc[] = [
     period: { it: 'Capp. 167-177', en: 'Ch. 167-177' },
     order: 20,
     description: {
-      it: "Antares, il Re dei Draghi e il più forte dei Monarchi, invade il mondo degli uomini per far uscire allo scoperto Jinwoo ed è l'ultimo antagonista. Ashborn, il Monarca delle Ombre originale, designa Jinwoo come suo successore e gli trasmette i poteri che gli restano: Jinwoo diventa il nuovo Monarca delle Ombre, mentre nella storia principale Antares viene ucciso dai Sovrani.",
-      en: 'Antares, the King of Dragons and the strongest of the Monarchs, invades the human world to draw Jinwoo out and is the final antagonist. Ashborn, the original Shadow Monarch, names Jinwoo his successor and passes on the powers he has left: Jinwoo becomes the new Shadow Monarch, while in the main story Antares is killed by the Rulers.',
+      it: "Antares, il Re dei Draghi e il più forte dei Monarchi, invade il mondo degli uomini per far uscire allo scoperto Jinwoo ed è l'ultimo antagonista. Jinwoo, ormai il nuovo Monarca delle Ombre scelto da Ashborn, lo trascina nella Dimensione delle Ombre ma da solo non riesce a sconfiggerlo: nella storia principale il colpo finale ad Antares lo danno i Sovrani.",
+      en: 'Antares, the King of Dragons and the strongest of the Monarchs, invades the human world to draw Jinwoo out and is the final antagonist. Jinwoo, now the new Shadow Monarch chosen by Ashborn, drags him into the Shadow Dimension but cannot defeat him alone: in the main story the Rulers deliver the final blow to Antares.',
     },
     characterIds: ['char-sl-sung-jinwoo', 'char-sl-antares', 'char-sl-ashborn'],
     mangaChapters: ['167-177'],

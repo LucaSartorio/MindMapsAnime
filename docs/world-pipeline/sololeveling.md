@@ -16,7 +16,7 @@
   authors: web novel by Daul 2023-2025, webtoon by Daul/JIN/Brix from 2024, protagonist Sung Suho) →
   **`uncertain`** (owner decision 2026-12-05), never feeds `mangaChapters` (separate numbering); film *Beyond the System* (announced 2026-07-03, no content known) → not modelled.
 - id prefix: `sl` (`char-sl-…`, `loc-sl-…`, `evt-sl-…`, `arc-sl-…`, `faction-sl-…`); dataset export `slDataset`
-- last update: 2026-12-05 · next step: batch 6 — timeline events (with `mangaChapters`)
+- last update: 2026-12-05 · next step: batch 7 — factions, relations, family
 
 ## Model mapping (discovery, to confirm per batch with sources)
 
@@ -44,7 +44,7 @@
 | 3 | main characters | done | chars 32 (2 main, 17 major, 12 supporting, 1 minor; all canon); 23 verified / 9 needs_verification | (this commit) | files `charactersKorea/Shadows/World/Monarchs.ts` + `characterHelpers.ts`; `SL_ROLES` (8) + `SL_RANKS` (E→S, National Level) in `config.ts` → `characterRoles`, `characterRank.options`; rank (`ninjaRank`) only where S1/S3 state it (Jinwoo none: his rank changes, described in `rank`); Hangul `nameLocal` for 27 from S3; no `japaneseName` (Japanese-edition names), no first chapter/episode (no source: S2 has titles only), no places/factions/events/family yet. Romanization: Korean order, given names unhyphenated as in the it/es/fr editions and Tapas (Sung Jinwoo, Yoo Jinho, Go Gunhee) except "Cha Hae-In" (edition form); en-wiki hyphenated forms as `aliases`; Park Kyunghye and Sung Ilhwan follow the rule (edition spelling not checked). Greed = Hwang Dongsoo (one entity). Deferred to batch 10: Ragnarok figures (Suho, Esil, …), Tarnak, Yogumunt (thin), Fang (name contested), secondary guild masters and hunters; not modelled: Jima, Norma Selner, Yoo Soohyun, Architect, Ant King, Kamish (unverified mirror only, or not people). Thin (noindex): Choi Jongin, Querehsha; graph orphans: Reed, Siddharth, Goto, Matsumoto |
 | 4 | places, nations/regions | done | nations 4 (South Korea, Japan, United States, China; all verified); boundaries 14 (world 6 incl. India/Germany without nation, korea 3, dungeons 5 `special_area`); locations 13 (10 verified / 3 needs_verification: Tokyo S-rank Gate, Seoul, Chaos World; Chaos World also `uncertain`); `nationId` on 10 characters | 83d3e6d (data) · ffd12bc (pins) · 5cb55aa (texts, Gate) · (this commit) | `nations.ts`, `boundaries.ts` (geometry only from generated `SL_AREA_GEOMETRY`), `locations.ts`; `sl-map-korea` opened by `loc-sl-south-korea`, `sl-map-dungeons` by the **symbolic** `loc-sl-gates` (owner decision 2026-12-05: a marker of the Gate phenomenon placed in the open Atlantic, not a place). Pins only from the generator (`PINS_BY_LEVEL` + `check_pins`: inside its area ≥ 4 from the edge, clear of drawn labels, ≥ 45 apart; symbolic pins outside every area/land/decoration). Korea HQ of the Association, Seoul districts, Busan, Brazil, Cartenon Temple (name only in S25) not modelled. Public texts made provenance-free (like FMA 11b): 30 entities rewritten; this made 4 pages thin (Siddharth, Legia, Sillad, United States) — not padded, to be enriched by events/factions. Browser check (temporary local `available`, restored): no console errors, pins clickable, Korea and dungeons levels render; needs_verification pins hidden by default (`showUnverified`) |
 | 5 | arcs | done | arcs 22 (all canon, all needs_verification; 21 webtoon ch. 1-179 contiguous + side story 180-200); `saga` Season 1 (arcs 1-14, ch. 1-110) / Season 2 (15-21) / side story | (this commit) | `arcs.ts`; editorial 22-arc division (S20-S24, one lineage: arcs 14-20 NOT confirmable — Kakao/Tapas show no chapter titles); ch. 61 kept shared by arcs 9/10 as all lists do; arc 22 named "Side story", not the community label "Academy" (S13 describes side episodes + epilogue); anime episodes for arcs 1-14 from S22/S24 (+ S18/S34/S35: S2 ends at ch. 110 = ep. 25), approximate; no arc for ReAwakening (recap, no story of its own); `eventIds` derived in `index.ts`; links: arc `characterIds`/`locationIds`/`nationIds` + `arcIds` on 7 locations. Effect: characters indexable 28 → 30/32 (Legia, Sillad), loc_no_arc 13 → 6. Kang Taeshik, Kargalgan, the Architect named in arc text only (no entity yet) |
-| 6 | events | todo | | | |
+| 6 | events | done | events 59 (all canon; 0 verified / 59 needs_verification); ≥ 1 per arc (A19 8, A13/A15/A17/A20 4); 4 backstory; webtoon coverage 200/200 ch. (100 %), 0 gaps ≥ 5 | (this commit) | `eventHelpers.ts`, `periods.ts` (7 editorial phases, no in-story dates), `eventsSeason1.ts` (29), `eventsSeason2.ts` (30); `mangaChapters` = the arc's range only (no source pins a narrower chapter), 3 backstory events without chapter/arc; `animeEpisodes` arc-level for arcs 1-13. **Caveat**: about a dozen events rest only on S25 (fandom-derived mirror, discovery-grade) — kept as needs_verification, listed in the ledger; first candidates for removal if a check contradicts them. Effects: orphans 0 (chars, locations, arcs), char_no_event 32 → 2 (Baek Yoonho, Iron), loc_no_event 13 → 1, Choi Jongin indexable (31/32); still thin: Siddharth, nations United States and China. Orchestrator aligned two arc texts with the events (Kamish's Wrath not in the conference arc; Final Battle: Ashborn's succession happens earlier, the Rulers kill Antares) |
 | 7 | factions, relations, family | todo | | | |
 | 8 | battles, tournaments, markers | todo | | | no tournaments |
 | 9 | power system | todo | | | |
@@ -92,6 +92,10 @@
 | S34 | EpicDope, how far Solo Leveling S2 adapted the manhwa (epicdope.com/how-far-did-solo-leveling-season-2-adapt-the-manhwa) | editorial | season 1 of the webtoon ends at ch. 110; anime S2 = ch. 46-110 | web fetch |
 | S35 | The Mary Sue, S2 finale chapter (themarysue.com/?p=883391) | editorial | anime S2 ends at ch. 110 (ep. 13 of S2) | web fetch |
 | S36 | search summaries: Sportskeeda arc/episode pages, Beebom (Retesting Rank), Twinfinite, Fandom arc snippets | mixed | arc contents | search only (Fandom 402, Sportskeeda/esports.gg 403) |
+| S37 | Beebom, "The First S-Rank Gate in Solo Leveling, Explained" (beebom.com/solo-leveling-first-s-rank-gate-explained) | editorial | Kamish, first S-rank Gate | web fetch |
+| S38 | Beebom, "National Level Hunters, Explained" (beebom.com/solo-leveling-national-level-hunters-explained) | editorial | National Level Hunters, Gates ≈ 10 years before | web fetch |
+| S39 | AnimeHunch, "What are Gates & Dungeons in Solo Leveling" | editorial | Gates and dungeons (no year given) | web fetch |
+| S40 | search summaries (TV Tropes, AnimeHunch, Fandom) on when the Gates appeared | mixed | "about ten years ago" | search only |
 
 Not reachable (no bypass attempted): Fandom wiki (402), Namuwiki, ANN, Crunchyroll, official anime site, Wikiwand,
 SciFi Japan (403), KakaoPage content (client-side app). Rejected: notices.mce.ca.gov "season 3" pages (spam mirrors).
@@ -142,6 +146,16 @@ matter are recorded here.
 | arc-sl-hunters-guild-gate | A-rank gate turns into a Red Gate; Choi Jongin, Cha Hae-In | S36 | unverified | search summary only |
 | arc-sl-monarchs-war | Go Gunhee killed; Reed first Rulers' vessel to die; Jinwoo kills three Monarchs | S1, S36 | unverified | some fan pages put Reed's death at the end of arc 18: text follows S1 |
 | arc-sl-d-rank-dungeon | the D-rank dungeon of arc 1 is the Double Dungeon | S1 (order of events) + arc name | inference | |
+| evt-sl-gates-appear | Gates open ≈ 10 years before the story | S38, S40 | unverified | no chapter, no arc |
+| evt-sl-kamish-first-s-rank-gate | first S-rank Gate on the US west coast ≈ 8 years before; Kamish kills 100+ S-rank Hunters; National Level Hunters emerge | S37, S38 | unverified | Siddharth's role "most likely" (S38): text only lists him as National Level |
+| evt-sl-ashborn-revives-jinwoo | Ashborn revives Jinwoo and passes on his powers in the Monarchs War arc | S25 (S1 unspecific) | disputed | arc-sl-final-battle text aligned to it |
+| evt-sl-christopher-reed-killed | Reed dies in the Monarchs War arc | S1 vs S25 (conference arc) | disputed | follows S1 |
+| evt-sl-andre-gives-kamish-wrath | gift after the Monarchs War | S25 vs earlier arc text (conference) | disputed | conference arc text no longer mentions it |
+| evt-sl-giant-escapes-to-china | a Giant is killed in China by Liu Zhigang | S25 | unverified | only China link in the dataset |
+| evt-sl-holy-water-cures-yoo-myunghan, evt-sl-hwang-dongsoo-becomes-greed, evt-sl-jinah-school-attack, evt-sl-cha-hae-in-joins-ahjin, evt-sl-ahjin-guild-founded, evt-sl-seoul-gate-and-shadow-army, evt-sl-no-growth-limit-found, evt-sl-ashborn-black-heart-chaos-world | event details | S25 only | unverified | discovery-grade mirror: candidates for removal if contradicted |
+| evt-sl-jeju-fourth-raid-goto-dies | Goto and Min Byung-gu die; Choi Jongin present | S1, S25 | unverified | Choi only from S25 |
+| evt-sl-time-rewound-cup-of-reincarnation | the Rulers rewind time by 10 years | S1 ("revised timeline"), S25 ("10 years") | unverified | |
+| evt-sl-side-story-* | Giants vs shadow army; Jinwoo and Cha Hae-In | S13 | unverified | generic press-release content |
 
 ## Open issues
 

@@ -10,11 +10,13 @@ import { slCharactersShadows } from './charactersShadows';
 import { slCharactersWorld } from './charactersWorld';
 import { slCharactersMonarchs } from './charactersMonarchs';
 import { slArcs } from './arcs';
+import { slEventsSeason1 } from './eventsSeason1';
+import { slEventsSeason2 } from './eventsSeason2';
 
 const soloLeveling = animeWorlds.find((w) => w.slug === 'sololeveling')!;
 
 // Eventi in ordine cronologico della storia (`order`); gli `eventIds` degli archi sono derivati da qui (una sola fonte di verità).
-const events: TimelineEvent[] = [];
+const events: TimelineEvent[] = [...slEventsSeason1, ...slEventsSeason2].sort((a, b) => a.order - b.order);
 
 const arcs: StoryArc[] = slArcs.map((arc) => ({
   ...arc,
