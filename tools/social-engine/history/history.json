@@ -4688,6 +4688,84 @@
         }
       ]
     },
+    "character-journey:onepiece:nico-robin:part-01@en": {
+      "renderId": "character-journey:onepiece:nico-robin:part-01@en",
+      "contentId": "character-journey:onepiece:nico-robin:part-01",
+      "template": "characterJourney",
+      "anime": "onepiece",
+      "subject": "nico-robin",
+      "locale": "en",
+      "variant": null,
+      "segment": "part-01",
+      "segmentFingerprint": "24b1a248",
+      "createdAt": "2026-12-06T15:05:11.354Z",
+      "updatedAt": "2026-12-06T15:08:23.371Z",
+      "renderStatus": "rendered",
+      "renderedAt": "2026-12-06T15:08:23.371Z",
+      "outputFile": "tools/social-engine/output/onepiece_nico-robin_character-journey_part-01_en.mp4",
+      "manifestFile": "tools/social-engine/output/onepiece_nico-robin_character-journey_part-01_en.manifest.json",
+      "sourceFile": "0072-onepiece_nico-robin_character-journey_part-01_en.json",
+      "durationSeconds": 30,
+      "attempts": 1,
+      "lastError": null,
+      "artifact": {
+        "name": "animapverse-social-render-47664678182-1",
+        "runId": "47664678182",
+        "runAttempt": "1",
+        "runUrl": "https://github.com/LucaSartorio/MindMapsAnime/actions/runs/47664678182",
+        "video": "videos/onepiece_nico-robin_character-journey_part-01_en.mp4",
+        "manifest": "manifests/onepiece_nico-robin_character-journey_part-01_en.manifest.json",
+        "sha256": "f2b1544f9e9c18e7a1d03311fc391f4a3d1d2c2393758fde78ba23c20ee51ba0",
+        "cover": "covers/onepiece_nico-robin_character-journey_part-01_en.cover.png",
+        "expiresAt": "2027-01-05T15:08:23.371Z"
+      },
+      "social": {
+        "contentType": "character-journey",
+        "animes": [
+          "onepiece"
+        ],
+        "characters": [
+          "onepiece:nico-robin"
+        ],
+        "characterNames": [
+          "Nico Robin"
+        ],
+        "part": 1,
+        "partCount": 2,
+        "hookType": "fact",
+        "hookId": "cj-fact-2",
+        "hook": "12 places. 10 story arcs. One journey: Nico Robin.",
+        "ctaType": "follow-next-part",
+        "cta": "Follow for Part 2.",
+        "durationSeconds": 30,
+        "selection": {
+          "mode": "coldstart",
+          "score": 93.24,
+          "seed": "feed66:h6768d49f:samples0"
+        },
+        "platformMetadata": {
+          "instagramCaption": "12 places. 10 story arcs. One journey: Nico Robin.\n\nNico Robin's journey across One Piece — Part 1/2: 12 places on the world map.\n\nFollow for Part 2.\n\nSave it for your next rewatch.\n\n#onepiece #nicorobin #anime #animemap #AniMapVerse",
+          "tiktokCaption": "12 places. 10 story arcs. One journey: Nico Robin. Follow for Part 2. #onepiece #nicorobin #anime #animemap #AniMapVerse",
+          "youtubeTitle": "Every Place Nico Robin Visited 🏴‍☠️ | One Piece Journey Part 1 of 2",
+          "youtubeDescription": "12 places. 10 story arcs. One journey: Nico Robin.\n\nNico Robin's journey across One Piece — Part 1/2: 12 places on the world map.\n\nSubscribe for Part 2.\n\nInteractive map: https://animapverse.com/en/one-piece/characters/nico-robin\n\n#onepiece #nicorobin #anime",
+          "facebookCaption": "12 places. 10 story arcs. One journey: Nico Robin.\n\nNico Robin's journey across One Piece — Part 1/2: 12 places on the world map.\n\nFollow for Part 2.\n\nInteractive map: https://animapverse.com/en/one-piece/characters/nico-robin",
+          "hashtags": [
+            "#onepiece",
+            "#nicorobin",
+            "#anime",
+            "#animemap",
+            "#AniMapVerse"
+          ],
+          "youtube": {
+            "madeForKids": false
+          },
+          "madeForKids": false
+        }
+      },
+      "publicationStatus": "notPublished",
+      "publishedAt": null,
+      "platforms": []
+    },
     "character-versus:attackontitan:mikasa-ackerman-vs-blackclover-noelle-silva@en": {
       "renderId": "character-versus:attackontitan:mikasa-ackerman-vs-blackclover-noelle-silva@en",
       "contentId": "character-versus:attackontitan:mikasa-ackerman-vs-blackclover-noelle-silva",
