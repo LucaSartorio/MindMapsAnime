@@ -74,7 +74,10 @@ export function Tabs({ items, ariaLabel, defaultTabId }: TabsProps) {
         // flex-wrap (non scroll orizzontale): nel pannello stretto tutte le tab
         // restano visibili e raggiungibili su più righe, senza allargare la scheda
         // (una tab a scomparsa in fondo — es. "Galleria" — non si vedeva mai).
-        className="sticky top-0 z-10 -mx-5 mb-4 flex flex-wrap gap-x-1 border-b border-ink-700/60 bg-ink-900/90 px-5 backdrop-blur"
+        // -top-4 annulla il py-4 del corpo scrollabile di <Modal>: `sticky top-0`
+        // si ferma sul bordo del padding, lasciando 16px sopra la tablist in cui
+        // il contenuto scorreva visibile (evidente su mobile). Come -mx-5 ↔ px-5.
+        className="sticky -top-4 z-10 -mx-5 mb-4 flex flex-wrap gap-x-1 border-b border-ink-700/60 bg-ink-900/90 px-5 backdrop-blur"
       >
         {items.map((it) => {
           const selected = it.id === activeItem.id;
