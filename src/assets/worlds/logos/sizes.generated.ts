@@ -13,4 +13,5 @@ export const WORLD_LOGO_SIZES: Record<string, readonly [number, number]> = {
   "jujutsukaisen": [628, 152],
   "naruto": [640, 320],
   "onepiece": [931, 320],
+  "sololeveling": [417, 320],
 };
