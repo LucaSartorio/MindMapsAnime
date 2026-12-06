@@ -1,19 +1,8 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-05T19:26:23.300Z",
-  "status": "ready",
+  "generatedAt": "2026-12-06T05:07:53.006Z",
+  "status": "backlog",
   "feedTail": [
-    {
-      "renderId": "character-journey:dragonball:goku:part-06@en",
-      "contentType": "character-journey",
-      "animes": [
-        "dragonball"
-      ],
-      "characters": [
-        "dragonball:goku"
-      ],
-      "part": 6
-    },
     {
       "renderId": "character-versus:naruto:sasuke-uchiha-vs-hunterxhunter-kurapika@en",
       "contentType": "character-versus",
@@ -70,6 +59,19 @@
         "jujutsukaisen:ryomen-sukuna"
       ],
       "part": null
+    },
+    {
+      "renderId": "character-versus:dragonball:piccolo-vs-fullmetalalchemist-scar@en",
+      "contentType": "character-versus",
+      "animes": [
+        "dragonball",
+        "fullmetalalchemist"
+      ],
+      "characters": [
+        "dragonball:piccolo",
+        "fullmetalalchemist:scar"
+      ],
+      "part": null
     }
   ],
   "rules": {
@@ -90,480 +92,28 @@
     "error": null
   },
   "backlog": {
-    "unpublished": [],
+    "unpublished": [
+      {
+        "renderId": "character-versus:dragonball:piccolo-vs-fullmetalalchemist-scar@en",
+        "contentType": "character-versus",
+        "renderedAt": "2026-12-06T05:07:51.939Z",
+        "missing": [
+          "instagram",
+          "facebook",
+          "tiktok",
+          "youtube"
+        ]
+      }
+    ],
     "unfinished": [],
     "inProgress": []
   },
   "mode": "coldstart",
-  "seed": "feed65:character-journey:jujutsukaisen:ryomen-sukuna@en:samples0",
-  "rejected": {
-    "JOURNEY_PART_ORDER": 36
-  },
-  "considered": 755,
-  "trace": {
-    "traceVersion": 1,
-    "mode": "coldstart",
-    "seed": "feed65:character-journey:jujutsukaisen:ryomen-sukuna@en:samples0",
-    "analytics": {
-      "coldStart": true,
-      "samples": 0,
-      "contents": 0,
-      "minimumSamples": 8
-    },
-    "recent": [
-      {
-        "renderId": "character-journey:dragonball:goku:part-06@en",
-        "contentType": "character-journey",
-        "animes": [
-          "dragonball"
-        ],
-        "characters": [
-          "dragonball:goku"
-        ]
-      },
-      {
-        "renderId": "character-versus:naruto:sasuke-uchiha-vs-hunterxhunter-kurapika@en",
-        "contentType": "character-versus",
-        "animes": [
-          "naruto",
-          "hunterxhunter"
-        ],
-        "characters": [
-          "naruto:sasuke-uchiha",
-          "hunterxhunter:kurapika"
-        ]
-      },
-      {
-        "renderId": "guess-character:fullmetalalchemist:edward-elric@en",
-        "contentType": "guess-character",
-        "animes": [
-          "fullmetalalchemist"
-        ],
-        "characters": [
-          "fullmetalalchemist:edward-elric"
-        ]
-      },
-      {
-        "renderId": "character-journey:jujutsukaisen:kenjaku@en",
-        "contentType": "character-journey",
-        "animes": [
-          "jujutsukaisen"
-        ],
-        "characters": [
-          "jujutsukaisen:kenjaku"
-        ]
-      },
-      {
-        "renderId": "guess-character:attackontitan:falco-grice@en",
-        "contentType": "guess-character",
-        "animes": [
-          "attackontitan"
-        ],
-        "characters": [
-          "attackontitan:falco-grice"
-        ]
-      },
-      {
-        "renderId": "character-journey:jujutsukaisen:ryomen-sukuna@en",
-        "contentType": "character-journey",
-        "animes": [
-          "jujutsukaisen"
-        ],
-        "characters": [
-          "jujutsukaisen:ryomen-sukuna"
-        ]
-      }
-    ],
-    "constraints": {
-      "sameAnimeStreak": {
-        "animes": [
-          "jujutsukaisen"
-        ],
-        "length": 1
-      },
-      "forcedAnimeRotation": false,
-      "blockedAnimes": [],
-      "blockedCharacters": [
-        "jujutsukaisen:ryomen-sukuna"
-      ],
-      "characterCooldown": [
-        "dragonball:goku",
-        "naruto:sasuke-uchiha",
-        "hunterxhunter:kurapika",
-        "fullmetalalchemist:edward-elric",
-        "jujutsukaisen:kenjaku",
-        "attackontitan:falco-grice",
-        "jujutsukaisen:ryomen-sukuna"
-      ],
-      "contentTypeStreak": {
-        "contentType": "character-journey",
-        "length": 1
-      }
-    },
-    "hardRulesTriggered": {
-      "JOURNEY_PART_ORDER": 36
-    },
-    "candidates": {
-      "considered": 755,
-      "eligible": 719,
-      "byContentType": {
-        "character-journey": {
-          "considered": 420,
-          "eligible": 384
-        },
-        "guess-character": {
-          "considered": 76,
-          "eligible": 76
-        },
-        "character-versus": {
-          "considered": 259,
-          "eligible": 259
-        }
-      }
-    },
-    "excluded": [
-      {
-        "renderId": "character-journey:blackclover:asta:part-02@en",
-        "contentType": "character-journey",
-        "animes": [
-          "blackclover"
-        ],
-        "characters": [
-          "blackclover:asta"
-        ],
-        "reasons": [
-          "JOURNEY_PART_ORDER"
-        ],
-        "messages": [
-          "sequence: Part 2 before Part 1 (never publish parts out of order)"
-        ],
-        "potentialScore": 62
-      },
-      {
-        "renderId": "character-journey:blackclover:asta:part-03@en",
-        "contentType": "character-journey",
-        "animes": [
-          "blackclover"
-        ],
-        "characters": [
-          "blackclover:asta"
-        ],
-        "reasons": [
-          "JOURNEY_PART_ORDER"
-        ],
-        "messages": [
-          "sequence: Part 3 before Part 2 (never publish parts out of order)"
-        ],
-        "potentialScore": 62
-      },
-      {
-        "renderId": "character-journey:blackclover:noelle-silva:part-02@en",
-        "contentType": "character-journey",
-        "animes": [
-          "blackclover"
-        ],
-        "characters": [
-          "blackclover:noelle-silva"
-        ],
-        "reasons": [
-          "JOURNEY_PART_ORDER"
-        ],
-        "messages": [
-          "sequence: Part 2 before Part 1 (never publish parts out of order)"
-        ],
-        "potentialScore": 62
-      },
-      {
-        "renderId": "character-journey:blackclover:yami-sukehiro:part-02@en",
-        "contentType": "character-journey",
-        "animes": [
-          "blackclover"
-        ],
-        "characters": [
-          "blackclover:yami-sukehiro"
-        ],
-        "reasons": [
-          "JOURNEY_PART_ORDER"
-        ],
-        "messages": [
-          "sequence: Part 2 before Part 1 (never publish parts out of order)"
-        ],
-        "potentialScore": 62
-      },
-      {
-        "renderId": "character-journey:bleach:byakuya-kuchiki:part-02@en",
-        "contentType": "character-journey",
-        "animes": [
-          "bleach"
-        ],
-        "characters": [
-          "bleach:byakuya-kuchiki"
-        ],
-        "reasons": [
-          "JOURNEY_PART_ORDER"
-        ],
-        "messages": [
-          "sequence: Part 2 before Part 1 (never publish parts out of order)"
-        ],
-        "potentialScore": 62
-      },
-      {
-        "renderId": "character-journey:bleach:ichigo-kurosaki:part-02@en",
-        "contentType": "character-journey",
-        "animes": [
-          "bleach"
-        ],
-        "characters": [
-          "bleach:ichigo-kurosaki"
-        ],
-        "reasons": [
-          "JOURNEY_PART_ORDER"
-        ],
-        "messages": [
-          "sequence: Part 2 before Part 1 (never publish parts out of order)"
-        ],
-        "potentialScore": 62
-      },
-      {
-        "renderId": "character-journey:bleach:ichigo-kurosaki:part-03@en",
-        "contentType": "character-journey",
-        "animes": [
-          "bleach"
-        ],
-        "characters": [
-          "bleach:ichigo-kurosaki"
-        ],
-        "reasons": [
-          "JOURNEY_PART_ORDER"
-        ],
-        "messages": [
-          "sequence: Part 3 before Part 2 (never publish parts out of order)"
-        ],
-        "potentialScore": 62
-      },
-      {
-        "renderId": "character-journey:bleach:ichigo-kurosaki:part-04@en",
-        "contentType": "character-journey",
-        "animes": [
-          "bleach"
-        ],
-        "characters": [
-          "bleach:ichigo-kurosaki"
-        ],
-        "reasons": [
-          "JOURNEY_PART_ORDER"
-        ],
-        "messages": [
-          "sequence: Part 4 before Part 3 (never publish parts out of order)"
-        ],
-        "potentialScore": 62
-      },
-      {
-        "renderId": "character-journey:bleach:orihime-inoue:part-02@en",
-        "contentType": "character-journey",
-        "animes": [
-          "bleach"
-        ],
-        "characters": [
-          "bleach:orihime-inoue"
-        ],
-        "reasons": [
-          "JOURNEY_PART_ORDER"
-        ],
-        "messages": [
-          "sequence: Part 2 before Part 1 (never publish parts out of order)"
-        ],
-        "potentialScore": 62
-      },
-      {
-        "renderId": "character-journey:bleach:renji-abarai:part-02@en",
-        "contentType": "character-journey",
-        "animes": [
-          "bleach"
-        ],
-        "characters": [
-          "bleach:renji-abarai"
-        ],
-        "reasons": [
-          "JOURNEY_PART_ORDER"
-        ],
-        "messages": [
-          "sequence: Part 2 before Part 1 (never publish parts out of order)"
-        ],
-        "potentialScore": 62
-      }
-    ],
-    "status": "selected",
-    "selectedId": "character-versus:dragonball:piccolo-vs-fullmetalalchemist-scar",
-    "renderId": "character-versus:dragonball:piccolo-vs-fullmetalalchemist-scar@en",
-    "contentType": "character-versus",
-    "animes": [
-      "dragonball",
-      "fullmetalalchemist"
-    ],
-    "characters": [
-      "dragonball:piccolo",
-      "fullmetalalchemist:scar"
-    ],
-    "score": 92.88,
-    "base": 80.88,
-    "reasons": [
-      "coldstart: novelty +25.0, jitter +5.9",
-      "+12 main character"
-    ],
-    "ranked": [
-      {
-        "renderId": "character-versus:dragonball:piccolo-vs-fullmetalalchemist-scar@en",
-        "contentType": "character-versus",
-        "animes": [
-          "dragonball",
-          "fullmetalalchemist"
-        ],
-        "score": 92.88,
-        "reasons": [
-          "coldstart: novelty +25.0, jitter +5.9",
-          "+12 main character"
-        ]
-      },
-      {
-        "renderId": "character-versus:dragonball:vegeta-vs-sololeveling-sung-jinwoo@en",
-        "contentType": "character-versus",
-        "animes": [
-          "dragonball",
-          "sololeveling"
-        ],
-        "score": 92.81,
-        "reasons": [
-          "coldstart: novelty +25.0, jitter +5.8",
-          "+12 main character"
-        ]
-      },
-      {
-        "renderId": "character-versus:dragonball:vegeta-vs-fullmetalalchemist-scar@en",
-        "contentType": "character-versus",
-        "animes": [
-          "dragonball",
-          "fullmetalalchemist"
-        ],
-        "score": 92.78,
-        "reasons": [
-          "coldstart: novelty +25.0, jitter +5.8",
-          "+12 main character"
-        ]
-      },
-      {
-        "renderId": "character-versus:dragonball:vegeta-vs-fullmetalalchemist-alphonse-elric@en",
-        "contentType": "character-versus",
-        "animes": [
-          "dragonball",
-          "fullmetalalchemist"
-        ],
-        "score": 92.34,
-        "reasons": [
-          "coldstart: novelty +25.0, jitter +5.3",
-          "+12 main character"
-        ]
-      },
-      {
-        "renderId": "character-versus:onepiece:roronoa-zoro-vs-bleach-rukia-kuchiki@en",
-        "contentType": "character-versus",
-        "animes": [
-          "onepiece",
-          "bleach"
-        ],
-        "score": 92.31,
-        "reasons": [
-          "coldstart: novelty +24.5, jitter +5.8",
-          "+12 main character"
-        ]
-      },
-      {
-        "renderId": "character-versus:attackontitan:reiner-braun-vs-fullmetalalchemist-alphonse-elric@en",
-        "contentType": "character-versus",
-        "animes": [
-          "attackontitan",
-          "fullmetalalchemist"
-        ],
-        "score": 92,
-        "reasons": [
-          "coldstart: novelty +24.0, jitter +6.0",
-          "+12 main character"
-        ]
-      }
-    ],
-    "explanation": [
-      "Cold start: 0 scored video(s) < minimumSamples 8 → editorial/variety selection (performance not used yet).",
-      "jujutsukaisen:ryomen-sukuna excluded in every format (maxSameCharacterStreak 1).",
-      "Selected character-versus:dragonball:piccolo-vs-fullmetalalchemist-scar@en (character-versus, dragonball + fullmetalalchemist) — coldstart, score 92.88 among 719 valid candidate(s)."
-    ]
-  },
-  "pick": {
-    "contentId": "character-versus:dragonball:piccolo-vs-fullmetalalchemist-scar",
-    "renderId": "character-versus:dragonball:piccolo-vs-fullmetalalchemist-scar@en",
-    "contentType": "character-versus",
-    "animes": [
-      "dragonball",
-      "fullmetalalchemist"
-    ],
-    "characters": [
-      "dragonball:piccolo",
-      "fullmetalalchemist:scar"
-    ],
-    "part": null,
-    "partCount": null,
-    "score": 92.88,
-    "reasons": [
-      "coldstart: novelty +25.0, jitter +5.9",
-      "+12 main character"
-    ]
-  },
-  "request": {
-    "template": "characterVersus",
-    "anime": "dragonball",
-    "subject": "piccolo",
-    "opponent": {
-      "anime": "fullmetalalchemist",
-      "subject": "scar"
-    },
-    "locale": "en",
-    "hook": "Piccolo vs Scar: whose journey is bigger?",
-    "hookType": "versus",
-    "hookId": "cv-versus-2",
-    "cta": "Piccolo or Scar? Tell us.",
-    "ctaType": "comment-pick-side",
-    "selection": {
-      "mode": "coldstart",
-      "score": 92.88,
-      "seed": "feed65:character-journey:jujutsukaisen:ryomen-sukuna@en:samples0"
-    },
-    "notes": "growth selector (coldstart): coldstart: novelty +25.0, jitter +5.9; +12 main character"
-  },
-  "alternatives": [
-    {
-      "renderId": "character-versus:dragonball:vegeta-vs-sololeveling-sung-jinwoo@en",
-      "contentType": "character-versus",
-      "score": 92.81
-    },
-    {
-      "renderId": "character-versus:dragonball:vegeta-vs-fullmetalalchemist-scar@en",
-      "contentType": "character-versus",
-      "score": 92.78
-    },
-    {
-      "renderId": "character-versus:dragonball:vegeta-vs-fullmetalalchemist-alphonse-elric@en",
-      "contentType": "character-versus",
-      "score": 92.34
-    },
-    {
-      "renderId": "character-versus:onepiece:roronoa-zoro-vs-bleach-rukia-kuchiki@en",
-      "contentType": "character-versus",
-      "score": 92.31
-    },
-    {
-      "renderId": "character-versus:attackontitan:reiner-braun-vs-fullmetalalchemist-alphonse-elric@en",
-      "contentType": "character-versus",
-      "score": 92
-    }
-  ],
-  "eligible": 719
+  "seed": "",
+  "reason": "publish the existing render first: character-versus:dragonball:piccolo-vs-fullmetalalchemist-scar@en (it counts as today's video; no new content)",
+  "alternatives": [],
+  "rejected": {},
+  "considered": 0,
+  "eligible": 0,
+  "trace": null
 }

@@ -5814,6 +5814,90 @@
         }
       ]
     },
+    "character-versus:dragonball:piccolo-vs-fullmetalalchemist-scar@en": {
+      "renderId": "character-versus:dragonball:piccolo-vs-fullmetalalchemist-scar@en",
+      "contentId": "character-versus:dragonball:piccolo-vs-fullmetalalchemist-scar",
+      "template": "characterVersus",
+      "anime": "dragonball",
+      "subject": "piccolo-vs-fullmetalalchemist-scar",
+      "locale": "en",
+      "variant": null,
+      "segment": null,
+      "segmentFingerprint": null,
+      "createdAt": "2026-12-06T05:05:44.774Z",
+      "updatedAt": "2026-12-06T05:07:51.939Z",
+      "renderStatus": "rendered",
+      "renderedAt": "2026-12-06T05:07:51.939Z",
+      "outputFile": "tools/social-engine/output/dragonball_piccolo-vs-fullmetalalchemist-scar_character-versus_en.mp4",
+      "manifestFile": "tools/social-engine/output/dragonball_piccolo-vs-fullmetalalchemist-scar_character-versus_en.manifest.json",
+      "sourceFile": "0071-dragonball_piccolo_vs_fullmetalalchemist_scar_character-versus_en.json",
+      "durationSeconds": 22,
+      "attempts": 1,
+      "lastError": null,
+      "artifact": {
+        "name": "animapverse-social-render-47611332902-1",
+        "runId": "47611332902",
+        "runAttempt": "1",
+        "runUrl": "https://github.com/LucaSartorio/MindMapsAnime/actions/runs/47611332902",
+        "video": "videos/dragonball_piccolo-vs-fullmetalalchemist-scar_character-versus_en.mp4",
+        "manifest": "manifests/dragonball_piccolo-vs-fullmetalalchemist-scar_character-versus_en.manifest.json",
+        "sha256": "56bb132dfa40f7ccf82df9adc69f5e01ec6fe90af35bf3e81cea8e6ce33ea818",
+        "cover": "covers/dragonball_piccolo-vs-fullmetalalchemist-scar_character-versus_en.cover.png",
+        "expiresAt": "2027-01-05T05:07:51.939Z"
+      },
+      "social": {
+        "contentType": "character-versus",
+        "animes": [
+          "dragonball",
+          "fullmetalalchemist"
+        ],
+        "characters": [
+          "dragonball:piccolo",
+          "fullmetalalchemist:scar"
+        ],
+        "characterNames": [
+          "Piccolo",
+          "Scar"
+        ],
+        "part": null,
+        "partCount": null,
+        "hookType": "versus",
+        "hookId": "cv-versus-2",
+        "hook": "Piccolo vs Scar: whose journey is bigger?",
+        "ctaType": "comment-pick-side",
+        "cta": "Piccolo or Scar? Tell us.",
+        "durationSeconds": 22,
+        "selection": {
+          "mode": "coldstart",
+          "score": 92.88,
+          "seed": "feed65:character-journey:jujutsukaisen:ryomen-sukuna@en:samples0"
+        },
+        "platformMetadata": {
+          "instagramCaption": "Piccolo vs Scar: whose journey is bigger?\n\nPiccolo (Dragon Ball) vs Scar (Fullmetal Alchemist): every place on the map, one winner.\n\nPiccolo or Scar? Pick a side 👇\n\nSave it for your next rewatch.\n\n#dragonball #dbz #fullmetalalchemist #piccolo #scar #anime #animemap #AniMapVerse",
+          "tiktokCaption": "Piccolo vs Scar: whose journey is bigger? Piccolo or Scar? Pick a side 👇 #dragonball #dbz #fullmetalalchemist #piccolo #scar",
+          "youtubeTitle": "Piccolo vs Scar: Who Travelled More? 🐉",
+          "youtubeDescription": "Piccolo vs Scar: whose journey is bigger?\n\nPiccolo (Dragon Ball) vs Scar (Fullmetal Alchemist): every place on the map, one winner.\n\nPiccolo or Scar? Pick a side 👇\n\nInteractive map: https://animapverse.com\n\n#dragonball #dbz #fullmetalalchemist",
+          "facebookCaption": "Piccolo vs Scar: whose journey is bigger?\n\nPiccolo (Dragon Ball) vs Scar (Fullmetal Alchemist): every place on the map, one winner.\n\nPiccolo or Scar? Pick a side 👇\n\nInteractive map: https://animapverse.com",
+          "hashtags": [
+            "#dragonball",
+            "#dbz",
+            "#fullmetalalchemist",
+            "#piccolo",
+            "#scar",
+            "#anime",
+            "#animemap",
+            "#AniMapVerse"
+          ],
+          "youtube": {
+            "madeForKids": false
+          },
+          "madeForKids": false
+        }
+      },
+      "publicationStatus": "notPublished",
+      "publishedAt": null,
+      "platforms": []
+    },
     "character-versus:hunterxhunter:gon-freecss-vs-blackclover-yami-sukehiro@en": {
       "renderId": "character-versus:hunterxhunter:gon-freecss-vs-blackclover-yami-sukehiro@en",
       "contentId": "character-versus:hunterxhunter:gon-freecss-vs-blackclover-yami-sukehiro",
