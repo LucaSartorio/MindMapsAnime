@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-05T19:26:23.300Z",
+  "generatedAt": "2026-12-06T05:20:24.657Z",
   "locales": [
     "en",
     "it"
@@ -27563,13 +27563,30 @@
             "placesA": 11,
             "placesB": 4
           },
-          "renderedLocales": [],
-          "scheduledLocales": [],
+          "renderedLocales": [
+            "en"
+          ],
+          "scheduledLocales": [
+            "en"
+          ],
           "publishedLocales": [],
           "queuedLocales": [],
-          "renderedBefore": false,
+          "renderedBefore": true,
           "publishedBefore": false,
-          "publication": [],
+          "publication": [
+            {
+              "renderId": "character-versus:dragonball:piccolo-vs-fullmetalalchemist-scar@en",
+              "locale": "en",
+              "variant": null,
+              "status": "scheduled",
+              "platforms": {
+                "instagram": "scheduled",
+                "facebook": "scheduled",
+                "tiktok": "scheduled",
+                "youtube": "scheduled"
+              }
+            }
+          ],
           "request": {
             "subject": "piccolo",
             "opponent": {
@@ -30851,10 +30868,10 @@
       "metricool"
     ],
     "summary": {
-      "rendered": 70,
+      "rendered": 71,
       "unavailable": 5,
       "notPublished": 5,
-      "scheduled": 59,
+      "scheduled": 60,
       "partiallyPublished": 3,
       "published": 3,
       "failed": 0
