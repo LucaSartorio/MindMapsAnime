@@ -1,0 +1,22 @@
+{
+  "$schema": "../../schemas/social-content.schema.json",
+  "template": "characterVersus",
+  "anime": "dragonball",
+  "subject": "piccolo",
+  "opponent": {
+    "anime": "fullmetalalchemist",
+    "subject": "scar"
+  },
+  "locale": "en",
+  "hook": "Piccolo vs Scar: whose journey is bigger?",
+  "hookType": "versus",
+  "hookId": "cv-versus-2",
+  "cta": "Piccolo or Scar? Tell us.",
+  "ctaType": "comment-pick-side",
+  "selection": {
+    "mode": "coldstart",
+    "score": 92.88,
+    "seed": "feed65:character-journey:jujutsukaisen:ryomen-sukuna@en:samples0"
+  },
+  "notes": "growth selector (coldstart): coldstart: novelty +25.0, jitter +5.9; +12 main character"
+}
