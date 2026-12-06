@@ -1,0 +1,31 @@
+{
+  "receiptId": "onepiece_nico-robin_character-journey_part-01_en.tiktok.scheduled.45b09a80f959",
+  "outcome": "applied",
+  "transition": {
+    "from": "notScheduled",
+    "to": "scheduled"
+  },
+  "note": null,
+  "appliedAt": "2026-12-06T15:18:03.647Z",
+  "sourceFile": "20261206T151324Z-onepiece_nico-robin_character-journey_part-01_en-tiktok-scheduled.json",
+  "run": {
+    "runId": "47666029395",
+    "runAttempt": "1",
+    "runUrl": "https://github.com/LucaSartorio/MindMapsAnime/actions/runs/47666029395",
+    "workflow": "Social publication state"
+  },
+  "receipt": {
+    "receiptVersion": 1,
+    "renderId": "character-journey:onepiece:nico-robin:part-01@en",
+    "platform": "tiktok",
+    "provider": "metricool",
+    "status": "scheduled",
+    "scheduledFor": "2026-12-06T20:00:00+01:00",
+    "providerPostId": "456488450",
+    "providerPostUuid": "-4465952177002363376",
+    "plannerUrl": "https://app.metricool.com/planner/calendar?blogId=6468337&openWithPostUuid=-4465952177002363376",
+    "recordedAt": "2026-12-06T15:13:24Z",
+    "recordedBy": "chatgpt-work-publishing-agent",
+    "notes": "PM slot. Exact original CI MP4 retained; SHA256 f2b1544f9e9c18e7a1d03311fc391f4a3d1d2c2393758fde78ba23c20ee51ba0. Original has no audio stream; silent fallback under repository no-reencode contract. No native music configured; TikTok autoAddMusic=false requested but not exposed by readback. Threads independently confirmed operationally; no Threads receipt under current contract."
+  }
+}

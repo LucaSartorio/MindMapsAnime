@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-06T15:08:24.594Z",
+  "generatedAt": "2026-12-06T15:18:03.677Z",
   "locales": [
     "en",
     "it"
@@ -5363,7 +5363,9 @@
           "renderedLocales": [
             "en"
           ],
-          "scheduledLocales": [],
+          "scheduledLocales": [
+            "en"
+          ],
           "publishedLocales": [],
           "queuedLocales": [],
           "renderedBefore": true,
@@ -5373,12 +5375,12 @@
               "renderId": "character-journey:onepiece:nico-robin:part-01@en",
               "locale": "en",
               "variant": null,
-              "status": "notPublished",
+              "status": "scheduled",
               "platforms": {
-                "instagram": "notScheduled",
-                "facebook": "notScheduled",
-                "tiktok": "notScheduled",
-                "youtube": "notScheduled"
+                "instagram": "scheduled",
+                "facebook": "scheduled",
+                "tiktok": "scheduled",
+                "youtube": "scheduled"
               }
             }
           ]
@@ -30885,66 +30887,13 @@
     "summary": {
       "rendered": 72,
       "unavailable": 5,
-      "notPublished": 6,
-      "scheduled": 60,
+      "notPublished": 5,
+      "scheduled": 61,
       "partiallyPublished": 3,
       "published": 3,
       "failed": 0
     },
-    "ready": [
-      {
-        "renderId": "character-journey:onepiece:nico-robin:part-01@en",
-        "contentId": "character-journey:onepiece:nico-robin:part-01",
-        "anime": "onepiece",
-        "subject": "nico-robin",
-        "subjectName": "Nico Robin",
-        "locale": "en",
-        "variant": null,
-        "segment": "part-01",
-        "partNumber": 1,
-        "partCount": 2,
-        "renderedAt": "2026-12-06T15:08:23.371Z",
-        "durationSeconds": 30,
-        "publicationStatus": "notPublished",
-        "platforms": {
-          "instagram": "notScheduled",
-          "facebook": "notScheduled",
-          "tiktok": "notScheduled",
-          "youtube": "notScheduled"
-        },
-        "artifact": {
-          "name": "animapverse-social-render-47664678182-1",
-          "runId": "47664678182",
-          "runAttempt": "1",
-          "runUrl": "https://github.com/LucaSartorio/MindMapsAnime/actions/runs/47664678182",
-          "video": "videos/onepiece_nico-robin_character-journey_part-01_en.mp4",
-          "manifest": "manifests/onepiece_nico-robin_character-journey_part-01_en.manifest.json",
-          "sha256": "f2b1544f9e9c18e7a1d03311fc391f4a3d1d2c2393758fde78ba23c20ee51ba0",
-          "cover": "covers/onepiece_nico-robin_character-journey_part-01_en.cover.png",
-          "expiresAt": "2027-01-05T15:08:23.371Z"
-        },
-        "contentType": "character-journey",
-        "platformMetadata": {
-          "instagramCaption": "12 places. 10 story arcs. One journey: Nico Robin.\n\nNico Robin's journey across One Piece — Part 1/2: 12 places on the world map.\n\nFollow for Part 2.\n\nSave it for your next rewatch.\n\n#onepiece #nicorobin #anime #animemap #AniMapVerse",
-          "tiktokCaption": "12 places. 10 story arcs. One journey: Nico Robin. Follow for Part 2. #onepiece #nicorobin #anime #animemap #AniMapVerse",
-          "youtubeTitle": "Every Place Nico Robin Visited 🏴‍☠️ | One Piece Journey Part 1 of 2",
-          "youtubeDescription": "12 places. 10 story arcs. One journey: Nico Robin.\n\nNico Robin's journey across One Piece — Part 1/2: 12 places on the world map.\n\nSubscribe for Part 2.\n\nInteractive map: https://animapverse.com/en/one-piece/characters/nico-robin\n\n#onepiece #nicorobin #anime",
-          "facebookCaption": "12 places. 10 story arcs. One journey: Nico Robin.\n\nNico Robin's journey across One Piece — Part 1/2: 12 places on the world map.\n\nFollow for Part 2.\n\nInteractive map: https://animapverse.com/en/one-piece/characters/nico-robin",
-          "hashtags": [
-            "#onepiece",
-            "#nicorobin",
-            "#anime",
-            "#animemap",
-            "#AniMapVerse"
-          ],
-          "youtube": {
-            "madeForKids": false
-          },
-          "madeForKids": false
-        },
-        "waitFor": {}
-      }
-    ],
+    "ready": [],
     "unavailable": [
       {
         "renderId": "character-journey:naruto:itachi-uchiha@it",
