@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-06T05:07:53.006Z",
-  "status": "backlog",
+  "generatedAt": "2026-12-06T05:20:24.657Z",
+  "status": "ready",
   "feedTail": [
     {
       "renderId": "character-versus:naruto:sasuke-uchiha-vs-hunterxhunter-kurapika@en",
@@ -92,28 +92,500 @@
     "error": null
   },
   "backlog": {
-    "unpublished": [
-      {
-        "renderId": "character-versus:dragonball:piccolo-vs-fullmetalalchemist-scar@en",
-        "contentType": "character-versus",
-        "renderedAt": "2026-12-06T05:07:51.939Z",
-        "missing": [
-          "instagram",
-          "facebook",
-          "tiktok",
-          "youtube"
-        ]
-      }
-    ],
+    "unpublished": [],
     "unfinished": [],
     "inProgress": []
   },
   "mode": "coldstart",
-  "seed": "",
-  "reason": "publish the existing render first: character-versus:dragonball:piccolo-vs-fullmetalalchemist-scar@en (it counts as today's video; no new content)",
-  "alternatives": [],
-  "rejected": {},
-  "considered": 0,
-  "eligible": 0,
-  "trace": null
+  "seed": "feed66:h6768d49f:samples0",
+  "rejected": {
+    "JOURNEY_PART_ORDER": 36,
+    "MAX_SAME_CHARACTER_STREAK": 45
+  },
+  "considered": 754,
+  "trace": {
+    "traceVersion": 1,
+    "mode": "coldstart",
+    "seed": "feed66:h6768d49f:samples0",
+    "analytics": {
+      "coldStart": true,
+      "samples": 0,
+      "contents": 0,
+      "minimumSamples": 8
+    },
+    "recent": [
+      {
+        "renderId": "character-versus:naruto:sasuke-uchiha-vs-hunterxhunter-kurapika@en",
+        "contentType": "character-versus",
+        "animes": [
+          "naruto",
+          "hunterxhunter"
+        ],
+        "characters": [
+          "naruto:sasuke-uchiha",
+          "hunterxhunter:kurapika"
+        ]
+      },
+      {
+        "renderId": "guess-character:fullmetalalchemist:edward-elric@en",
+        "contentType": "guess-character",
+        "animes": [
+          "fullmetalalchemist"
+        ],
+        "characters": [
+          "fullmetalalchemist:edward-elric"
+        ]
+      },
+      {
+        "renderId": "character-journey:jujutsukaisen:kenjaku@en",
+        "contentType": "character-journey",
+        "animes": [
+          "jujutsukaisen"
+        ],
+        "characters": [
+          "jujutsukaisen:kenjaku"
+        ]
+      },
+      {
+        "renderId": "guess-character:attackontitan:falco-grice@en",
+        "contentType": "guess-character",
+        "animes": [
+          "attackontitan"
+        ],
+        "characters": [
+          "attackontitan:falco-grice"
+        ]
+      },
+      {
+        "renderId": "character-journey:jujutsukaisen:ryomen-sukuna@en",
+        "contentType": "character-journey",
+        "animes": [
+          "jujutsukaisen"
+        ],
+        "characters": [
+          "jujutsukaisen:ryomen-sukuna"
+        ]
+      },
+      {
+        "renderId": "character-versus:dragonball:piccolo-vs-fullmetalalchemist-scar@en",
+        "contentType": "character-versus",
+        "animes": [
+          "dragonball",
+          "fullmetalalchemist"
+        ],
+        "characters": [
+          "dragonball:piccolo",
+          "fullmetalalchemist:scar"
+        ]
+      }
+    ],
+    "constraints": {
+      "sameAnimeStreak": {
+        "animes": [
+          "dragonball",
+          "fullmetalalchemist"
+        ],
+        "length": 1
+      },
+      "forcedAnimeRotation": false,
+      "blockedAnimes": [],
+      "blockedCharacters": [
+        "dragonball:piccolo",
+        "fullmetalalchemist:scar"
+      ],
+      "characterCooldown": [
+        "naruto:sasuke-uchiha",
+        "hunterxhunter:kurapika",
+        "fullmetalalchemist:edward-elric",
+        "jujutsukaisen:kenjaku",
+        "attackontitan:falco-grice",
+        "jujutsukaisen:ryomen-sukuna",
+        "dragonball:piccolo",
+        "fullmetalalchemist:scar"
+      ],
+      "contentTypeStreak": {
+        "contentType": "character-versus",
+        "length": 1
+      }
+    },
+    "hardRulesTriggered": {
+      "JOURNEY_PART_ORDER": 36,
+      "MAX_SAME_CHARACTER_STREAK": 45
+    },
+    "candidates": {
+      "considered": 754,
+      "eligible": 674,
+      "byContentType": {
+        "character-journey": {
+          "considered": 420,
+          "eligible": 382
+        },
+        "guess-character": {
+          "considered": 76,
+          "eligible": 74
+        },
+        "character-versus": {
+          "considered": 258,
+          "eligible": 218
+        }
+      }
+    },
+    "excluded": [
+      {
+        "renderId": "character-journey:dragonball:piccolo:part-01@en",
+        "contentType": "character-journey",
+        "animes": [
+          "dragonball"
+        ],
+        "characters": [
+          "dragonball:piccolo"
+        ],
+        "reasons": [
+          "MAX_SAME_CHARACTER_STREAK"
+        ],
+        "messages": [
+          "character streak: dragonball:piccolo is in the last 1 item(s) (max 1)"
+        ],
+        "potentialScore": 62
+      },
+      {
+        "renderId": "character-journey:dragonball:piccolo:part-02@en",
+        "contentType": "character-journey",
+        "animes": [
+          "dragonball"
+        ],
+        "characters": [
+          "dragonball:piccolo"
+        ],
+        "reasons": [
+          "JOURNEY_PART_ORDER",
+          "MAX_SAME_CHARACTER_STREAK"
+        ],
+        "messages": [
+          "sequence: Part 2 before Part 1 (never publish parts out of order)",
+          "character streak: dragonball:piccolo is in the last 1 item(s) (max 1)"
+        ],
+        "potentialScore": 62
+      },
+      {
+        "renderId": "character-versus:attackontitan:armin-arlert-vs-fullmetalalchemist-scar@en",
+        "contentType": "character-versus",
+        "animes": [
+          "attackontitan",
+          "fullmetalalchemist"
+        ],
+        "characters": [
+          "attackontitan:armin-arlert",
+          "fullmetalalchemist:scar"
+        ],
+        "reasons": [
+          "MAX_SAME_CHARACTER_STREAK"
+        ],
+        "messages": [
+          "character streak: fullmetalalchemist:scar is in the last 1 item(s) (max 1)"
+        ],
+        "potentialScore": 62
+      },
+      {
+        "renderId": "character-versus:attackontitan:mikasa-ackerman-vs-fullmetalalchemist-scar@en",
+        "contentType": "character-versus",
+        "animes": [
+          "attackontitan",
+          "fullmetalalchemist"
+        ],
+        "characters": [
+          "attackontitan:mikasa-ackerman",
+          "fullmetalalchemist:scar"
+        ],
+        "reasons": [
+          "MAX_SAME_CHARACTER_STREAK"
+        ],
+        "messages": [
+          "character streak: fullmetalalchemist:scar is in the last 1 item(s) (max 1)"
+        ],
+        "potentialScore": 62
+      },
+      {
+        "renderId": "character-versus:attackontitan:reiner-braun-vs-fullmetalalchemist-scar@en",
+        "contentType": "character-versus",
+        "animes": [
+          "attackontitan",
+          "fullmetalalchemist"
+        ],
+        "characters": [
+          "attackontitan:reiner-braun",
+          "fullmetalalchemist:scar"
+        ],
+        "reasons": [
+          "MAX_SAME_CHARACTER_STREAK"
+        ],
+        "messages": [
+          "character streak: fullmetalalchemist:scar is in the last 1 item(s) (max 1)"
+        ],
+        "potentialScore": 62
+      },
+      {
+        "renderId": "character-versus:bleach:ichigo-kurosaki-vs-fullmetalalchemist-scar@en",
+        "contentType": "character-versus",
+        "animes": [
+          "bleach",
+          "fullmetalalchemist"
+        ],
+        "characters": [
+          "bleach:ichigo-kurosaki",
+          "fullmetalalchemist:scar"
+        ],
+        "reasons": [
+          "MAX_SAME_CHARACTER_STREAK"
+        ],
+        "messages": [
+          "character streak: fullmetalalchemist:scar is in the last 1 item(s) (max 1)"
+        ],
+        "potentialScore": 62
+      },
+      {
+        "renderId": "character-versus:bleach:rukia-kuchiki-vs-fullmetalalchemist-scar@en",
+        "contentType": "character-versus",
+        "animes": [
+          "bleach",
+          "fullmetalalchemist"
+        ],
+        "characters": [
+          "bleach:rukia-kuchiki",
+          "fullmetalalchemist:scar"
+        ],
+        "reasons": [
+          "MAX_SAME_CHARACTER_STREAK"
+        ],
+        "messages": [
+          "character streak: fullmetalalchemist:scar is in the last 1 item(s) (max 1)"
+        ],
+        "potentialScore": 62
+      },
+      {
+        "renderId": "character-versus:bleach:yasutora-chad-sado-vs-fullmetalalchemist-scar@en",
+        "contentType": "character-versus",
+        "animes": [
+          "bleach",
+          "fullmetalalchemist"
+        ],
+        "characters": [
+          "bleach:yasutora-chad-sado",
+          "fullmetalalchemist:scar"
+        ],
+        "reasons": [
+          "MAX_SAME_CHARACTER_STREAK"
+        ],
+        "messages": [
+          "character streak: fullmetalalchemist:scar is in the last 1 item(s) (max 1)"
+        ],
+        "potentialScore": 62
+      },
+      {
+        "renderId": "character-versus:dragonball:goku-vs-fullmetalalchemist-scar@en",
+        "contentType": "character-versus",
+        "animes": [
+          "dragonball",
+          "fullmetalalchemist"
+        ],
+        "characters": [
+          "dragonball:goku",
+          "fullmetalalchemist:scar"
+        ],
+        "reasons": [
+          "MAX_SAME_CHARACTER_STREAK"
+        ],
+        "messages": [
+          "character streak: fullmetalalchemist:scar is in the last 1 item(s) (max 1)"
+        ],
+        "potentialScore": 62
+      },
+      {
+        "renderId": "character-versus:dragonball:piccolo-vs-attackontitan-armin-arlert@en",
+        "contentType": "character-versus",
+        "animes": [
+          "dragonball",
+          "attackontitan"
+        ],
+        "characters": [
+          "dragonball:piccolo",
+          "attackontitan:armin-arlert"
+        ],
+        "reasons": [
+          "MAX_SAME_CHARACTER_STREAK"
+        ],
+        "messages": [
+          "character streak: dragonball:piccolo is in the last 1 item(s) (max 1)"
+        ],
+        "potentialScore": 62
+      }
+    ],
+    "status": "selected",
+    "selectedId": "character-journey:onepiece:nico-robin:part-01",
+    "renderId": "character-journey:onepiece:nico-robin:part-01@en",
+    "contentType": "character-journey",
+    "animes": [
+      "onepiece"
+    ],
+    "characters": [
+      "onepiece:nico-robin"
+    ],
+    "score": 93.24,
+    "base": 77.24,
+    "reasons": [
+      "coldstart: novelty +22.0, jitter +5.2",
+      "+12 main character",
+      "+4 format below its target share (40% < 50%)"
+    ],
+    "ranked": [
+      {
+        "renderId": "character-journey:onepiece:nico-robin:part-01@en",
+        "contentType": "character-journey",
+        "animes": [
+          "onepiece"
+        ],
+        "score": 93.24,
+        "reasons": [
+          "coldstart: novelty +22.0, jitter +5.2",
+          "+12 main character",
+          "+4 format below its target share (40% < 50%)"
+        ]
+      },
+      {
+        "renderId": "character-journey:bleach:ichigo-kurosaki:part-01@en",
+        "contentType": "character-journey",
+        "animes": [
+          "bleach"
+        ],
+        "score": 93.01,
+        "reasons": [
+          "coldstart: novelty +21.5, jitter +5.5",
+          "+12 main character",
+          "+4 format below its target share (40% < 50%)"
+        ]
+      },
+      {
+        "renderId": "character-journey:hunterxhunter:leorio-paradinight@en",
+        "contentType": "character-journey",
+        "animes": [
+          "hunterxhunter"
+        ],
+        "score": 92.91,
+        "reasons": [
+          "coldstart: novelty +21.0, jitter +5.9",
+          "+12 main character",
+          "+4 format below its target share (40% < 50%)"
+        ]
+      },
+      {
+        "renderId": "character-journey:attackontitan:historia-reiss@en",
+        "contentType": "character-journey",
+        "animes": [
+          "attackontitan"
+        ],
+        "score": 92.81,
+        "reasons": [
+          "coldstart: novelty +21.0, jitter +5.8",
+          "+12 main character",
+          "+4 format below its target share (40% < 50%)"
+        ]
+      },
+      {
+        "renderId": "character-journey:attackontitan:eren-yeager@en",
+        "contentType": "character-journey",
+        "animes": [
+          "attackontitan"
+        ],
+        "score": 92.76,
+        "reasons": [
+          "coldstart: novelty +21.0, jitter +5.8",
+          "+12 main character",
+          "+4 format below its target share (40% < 50%)"
+        ]
+      },
+      {
+        "renderId": "character-journey:bleach:yasutora-chad-sado:part-01@en",
+        "contentType": "character-journey",
+        "animes": [
+          "bleach"
+        ],
+        "score": 92.44,
+        "reasons": [
+          "coldstart: novelty +21.5, jitter +4.9",
+          "+12 main character",
+          "+4 format below its target share (40% < 50%)"
+        ]
+      }
+    ],
+    "explanation": [
+      "Cold start: 0 scored video(s) < minimumSamples 8 → editorial/variety selection (performance not used yet).",
+      "dragonball:piccolo, fullmetalalchemist:scar excluded in every format (maxSameCharacterStreak 1).",
+      "Selected character-journey:onepiece:nico-robin:part-01@en (character-journey, onepiece) — coldstart, score 93.24 among 674 valid candidate(s)."
+    ]
+  },
+  "pick": {
+    "contentId": "character-journey:onepiece:nico-robin:part-01",
+    "renderId": "character-journey:onepiece:nico-robin:part-01@en",
+    "contentType": "character-journey",
+    "animes": [
+      "onepiece"
+    ],
+    "characters": [
+      "onepiece:nico-robin"
+    ],
+    "part": 1,
+    "partCount": 2,
+    "score": 93.24,
+    "reasons": [
+      "coldstart: novelty +22.0, jitter +5.2",
+      "+12 main character",
+      "+4 format below its target share (40% < 50%)"
+    ]
+  },
+  "request": {
+    "template": "characterJourney",
+    "anime": "onepiece",
+    "subject": "nico-robin",
+    "segment": "part-01",
+    "locale": "en",
+    "hook": "12 places. 10 story arcs. One journey: Nico Robin.",
+    "hookType": "fact",
+    "hookId": "cj-fact-2",
+    "cta": "Follow for Part 2.",
+    "ctaType": "follow-next-part",
+    "selection": {
+      "mode": "coldstart",
+      "score": 93.24,
+      "seed": "feed66:h6768d49f:samples0"
+    },
+    "notes": "growth selector (coldstart): coldstart: novelty +22.0, jitter +5.2; +12 main character; +4 format below its target share (40% < 50%)"
+  },
+  "alternatives": [
+    {
+      "renderId": "character-journey:bleach:ichigo-kurosaki:part-01@en",
+      "contentType": "character-journey",
+      "score": 93.01
+    },
+    {
+      "renderId": "character-journey:hunterxhunter:leorio-paradinight@en",
+      "contentType": "character-journey",
+      "score": 92.91
+    },
+    {
+      "renderId": "character-journey:attackontitan:historia-reiss@en",
+      "contentType": "character-journey",
+      "score": 92.81
+    },
+    {
+      "renderId": "character-journey:attackontitan:eren-yeager@en",
+      "contentType": "character-journey",
+      "score": 92.76
+    },
+    {
+      "renderId": "character-journey:bleach:yasutora-chad-sado:part-01@en",
+      "contentType": "character-journey",
+      "score": 92.44
+    }
+  ],
+  "eligible": 674
 }

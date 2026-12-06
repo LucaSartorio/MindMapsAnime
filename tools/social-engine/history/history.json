@@ -5825,7 +5825,7 @@
       "segment": null,
       "segmentFingerprint": null,
       "createdAt": "2026-12-06T05:05:44.774Z",
-      "updatedAt": "2026-12-06T05:07:51.939Z",
+      "updatedAt": "2026-12-06T05:20:24.630Z",
       "renderStatus": "rendered",
       "renderedAt": "2026-12-06T05:07:51.939Z",
       "outputFile": "tools/social-engine/output/dragonball_piccolo-vs-fullmetalalchemist-scar_character-versus_en.mp4",
@@ -5894,9 +5894,86 @@
           "madeForKids": false
         }
       },
-      "publicationStatus": "notPublished",
+      "publicationStatus": "scheduled",
       "publishedAt": null,
-      "platforms": []
+      "platforms": [
+        {
+          "platform": "instagram",
+          "provider": "metricool",
+          "status": "scheduled",
+          "scheduledFor": "2026-12-06T09:00:00+01:00",
+          "scheduledAt": "2026-12-06T05:13:00Z",
+          "publishedAt": null,
+          "failedAt": null,
+          "providerPostId": "456065637",
+          "providerPostUuid": "604564734344970281",
+          "plannerUrl": "https://app.metricool.com/planner/calendar?blogId=6468337&openWithPostUuid=604564734344970281",
+          "publicUrl": null,
+          "lastError": null,
+          "attempts": 1,
+          "receipts": [
+            "dragonball_piccolo-vs-fullmetalalchemist-scar_character-versus_en.instagram.scheduled.6d44f43dd2d3"
+          ],
+          "updatedAt": "2026-12-06T05:20:24.630Z"
+        },
+        {
+          "platform": "facebook",
+          "provider": "metricool",
+          "status": "scheduled",
+          "scheduledFor": "2026-12-06T09:00:00+01:00",
+          "scheduledAt": "2026-12-06T05:13:00Z",
+          "publishedAt": null,
+          "failedAt": null,
+          "providerPostId": "456065656",
+          "providerPostUuid": "-7499374175843106020",
+          "plannerUrl": "https://app.metricool.com/planner/calendar?blogId=6468337&openWithPostUuid=-7499374175843106020",
+          "publicUrl": null,
+          "lastError": null,
+          "attempts": 1,
+          "receipts": [
+            "dragonball_piccolo-vs-fullmetalalchemist-scar_character-versus_en.facebook.scheduled.810fd9c7d762"
+          ],
+          "updatedAt": "2026-12-06T05:20:24.630Z"
+        },
+        {
+          "platform": "tiktok",
+          "provider": "metricool",
+          "status": "scheduled",
+          "scheduledFor": "2026-12-06T09:00:00+01:00",
+          "scheduledAt": "2026-12-06T05:13:00Z",
+          "publishedAt": null,
+          "failedAt": null,
+          "providerPostId": "456065691",
+          "providerPostUuid": "-1860782107004746403",
+          "plannerUrl": "https://app.metricool.com/planner/calendar?blogId=6468337&openWithPostUuid=-1860782107004746403",
+          "publicUrl": null,
+          "lastError": null,
+          "attempts": 1,
+          "receipts": [
+            "dragonball_piccolo-vs-fullmetalalchemist-scar_character-versus_en.tiktok.scheduled.5bb667b3d4a3"
+          ],
+          "updatedAt": "2026-12-06T05:20:24.630Z"
+        },
+        {
+          "platform": "youtube",
+          "provider": "metricool",
+          "status": "scheduled",
+          "scheduledFor": "2026-12-06T09:00:00+01:00",
+          "scheduledAt": "2026-12-06T05:13:00Z",
+          "publishedAt": null,
+          "failedAt": null,
+          "providerPostId": "456065674",
+          "providerPostUuid": "2714061074294198005",
+          "plannerUrl": "https://app.metricool.com/planner/calendar?blogId=6468337&openWithPostUuid=2714061074294198005",
+          "publicUrl": null,
+          "lastError": null,
+          "attempts": 1,
+          "receipts": [
+            "dragonball_piccolo-vs-fullmetalalchemist-scar_character-versus_en.youtube.scheduled.1e5644ccf2c3"
+          ],
+          "updatedAt": "2026-12-06T05:20:24.630Z"
+        }
+      ]
     },
     "character-versus:hunterxhunter:gon-freecss-vs-blackclover-yami-sukehiro@en": {
       "renderId": "character-versus:hunterxhunter:gon-freecss-vs-blackclover-yami-sukehiro@en",
