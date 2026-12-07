@@ -1,0 +1,22 @@
+{
+  "$schema": "../../schemas/social-content.schema.json",
+  "template": "characterVersus",
+  "anime": "naruto",
+  "subject": "obito-uchiha",
+  "opponent": {
+    "anime": "attackontitan",
+    "subject": "armin-arlert"
+  },
+  "locale": "en",
+  "hook": "Pick your side before the reveal: Obito Uchiha or Armin Arlert?",
+  "hookType": "challenge",
+  "hookId": "cv-challenge-1",
+  "cta": "Follow for the next match-up.",
+  "ctaType": "follow-for-more",
+  "selection": {
+    "mode": "coldstart",
+    "score": 92.43,
+    "seed": "feed67:character-journey:onepiece:nico-robin:part-01@en:samples0"
+  },
+  "notes": "growth selector (coldstart): coldstart: novelty +24.5, jitter +5.9; +12 main character"
+}
