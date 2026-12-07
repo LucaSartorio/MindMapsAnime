@@ -122,7 +122,9 @@ Part N − 1 is scheduled/published there, unless a human asks.
 4. The manifest (`renderId` must match again) gives the caption facts: `publication.title`
    (e.g. "Goku · Character Journey · Part 1 of 5"), hook, CTA, page URL, series facts.
 
-Never re-render, edit or re-encode the video; never commit it, the zip or a thumbnail.
+Never re-render, edit or re-encode the original video; never commit it, the zip or a thumbnail.
+
+**Approved audio-only distribution derivative (AniMapVerse Media Engine).** The original CI artifact and manifest remain immutable and authoritative. A publishing agent may distribute a separate MP4 with a generated English narration (Kokoro ONNX, am_fenrir) only after verifying the original SHA-256 against the render manifest and the following evidence: the request identifies the exact renderId, original Drive file and source SHA-256; the worker report confirms SUCCESS, matching source and output IDs, source and derivative SHA-256, unchanged encoded video stream (stream hash comparison), matching resolution and duration (within 0.25 seconds), and an AAC audio stream. Use stream copy for the video; do not re-encode, crop, edit frames, regenerate or overwrite the original. Preserve both assets, request and report privately; record their mapping in the operational registry. Distribute the same verified derivative on all target platforms; the renderId, metadata, deduplication rules and receipt schema remain unchanged. No fallback to an unverified derivative or silent video; report the blocked slot if evidence is missing. This exception does not authorize sponsorship content, additional music, changes to the selector, or changes to the CI-generated artifacts.
 
 ## 4. Avoiding duplicates (BEFORE calling Metricool)
 
