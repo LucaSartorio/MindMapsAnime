@@ -311,6 +311,85 @@
         }
       ]
     },
+    "character-journey:dragonball:beerus@en": {
+      "renderId": "character-journey:dragonball:beerus@en",
+      "contentId": "character-journey:dragonball:beerus",
+      "template": "characterJourney",
+      "anime": "dragonball",
+      "subject": "beerus",
+      "locale": "en",
+      "variant": null,
+      "segment": null,
+      "segmentFingerprint": null,
+      "createdAt": "2026-12-07T15:08:33.018Z",
+      "updatedAt": "2026-12-07T15:10:42.799Z",
+      "renderStatus": "rendered",
+      "renderedAt": "2026-12-07T15:10:42.799Z",
+      "outputFile": "tools/social-engine/output/dragonball_beerus_character-journey_en.mp4",
+      "manifestFile": "tools/social-engine/output/dragonball_beerus_character-journey_en.manifest.json",
+      "sourceFile": "0074-dragonball_beerus_character-journey_en.json",
+      "durationSeconds": 24,
+      "attempts": 1,
+      "lastError": null,
+      "artifact": {
+        "name": "animapverse-social-render-47850210758-1",
+        "runId": "47850210758",
+        "runAttempt": "1",
+        "runUrl": "https://github.com/LucaSartorio/MindMapsAnime/actions/runs/47850210758",
+        "video": "videos/dragonball_beerus_character-journey_en.mp4",
+        "manifest": "manifests/dragonball_beerus_character-journey_en.manifest.json",
+        "sha256": "8563972a93f9585a15caee6edd81f37cbc8058c182bef56fd5d68d7abd37ef13",
+        "cover": "covers/dragonball_beerus_character-journey_en.cover.png",
+        "expiresAt": "2027-01-06T15:10:42.799Z"
+      },
+      "social": {
+        "contentType": "character-journey",
+        "animes": [
+          "dragonball"
+        ],
+        "characters": [
+          "dragonball:beerus"
+        ],
+        "characterNames": [
+          "Beerus"
+        ],
+        "part": null,
+        "partCount": null,
+        "hookType": "question",
+        "hookId": "cj-question-1",
+        "hook": "Can you name every place Beerus visited?",
+        "ctaType": "comment-next-journey",
+        "cta": "Which journey should we map next?",
+        "durationSeconds": 24,
+        "selection": {
+          "mode": "coldstart",
+          "score": 92.85,
+          "seed": "feed68:h3e3bc0d3:samples0"
+        },
+        "platformMetadata": {
+          "instagramCaption": "Can you name every place Beerus visited?\n\nBeerus's journey across Dragon Ball: 3 places on the world map.\n\nWhich journey should we map next? 👇\n\nSave it for your next rewatch.\n\n#dragonball #dbz #beerus #anime #animemap #AniMapVerse",
+          "tiktokCaption": "Can you name every place Beerus visited? Which journey should we map next? 👇 #dragonball #dbz #beerus #anime #animemap",
+          "youtubeTitle": "Every Place Beerus Visited 🐉 | Dragon Ball Journey",
+          "youtubeDescription": "Can you name every place Beerus visited?\n\nBeerus's journey across Dragon Ball: 3 places on the world map.\n\nWhich journey should we map next? 👇\n\nInteractive map: https://animapverse.com/en/dragon-ball/characters/beerus\n\n#dragonball #dbz #beerus",
+          "facebookCaption": "Can you name every place Beerus visited?\n\nBeerus's journey across Dragon Ball: 3 places on the world map.\n\nWhich journey should we map next? 👇\n\nInteractive map: https://animapverse.com/en/dragon-ball/characters/beerus",
+          "hashtags": [
+            "#dragonball",
+            "#dbz",
+            "#beerus",
+            "#anime",
+            "#animemap",
+            "#AniMapVerse"
+          ],
+          "youtube": {
+            "madeForKids": false
+          },
+          "madeForKids": false
+        }
+      },
+      "publicationStatus": "notPublished",
+      "publishedAt": null,
+      "platforms": []
+    },
     "character-journey:dragonball:goku:part-01@en": {
       "renderId": "character-journey:dragonball:goku:part-01@en",
       "contentId": "character-journey:dragonball:goku:part-01",
