@@ -6626,7 +6626,7 @@
       "segment": null,
       "segmentFingerprint": null,
       "createdAt": "2026-12-07T05:10:00.261Z",
-      "updatedAt": "2026-12-07T05:11:13.965Z",
+      "updatedAt": "2026-12-07T05:21:30.947Z",
       "renderStatus": "rendered",
       "renderedAt": "2026-12-07T05:11:13.965Z",
       "outputFile": "tools/social-engine/output/naruto_obito-uchiha-vs-attackontitan-armin-arlert_character-versus_en.mp4",
@@ -6696,9 +6696,86 @@
           "madeForKids": false
         }
       },
-      "publicationStatus": "notPublished",
+      "publicationStatus": "scheduled",
       "publishedAt": null,
-      "platforms": []
+      "platforms": [
+        {
+          "platform": "instagram",
+          "provider": "metricool",
+          "status": "scheduled",
+          "scheduledFor": "2026-12-07T09:00:00+01:00",
+          "scheduledAt": "2026-12-07T05:16:50Z",
+          "publishedAt": null,
+          "failedAt": null,
+          "providerPostId": "457215212",
+          "providerPostUuid": "2611985867956962619",
+          "plannerUrl": "https://app.metricool.com/planner/calendar?blogId=6468337&openWithPostUuid=2611985867956962619",
+          "publicUrl": null,
+          "lastError": null,
+          "attempts": 1,
+          "receipts": [
+            "naruto_obito-uchiha-vs-attackontitan-armin-arlert_character-versus_en.instagram.scheduled.41c65fb21590"
+          ],
+          "updatedAt": "2026-12-07T05:21:30.947Z"
+        },
+        {
+          "platform": "facebook",
+          "provider": "metricool",
+          "status": "scheduled",
+          "scheduledFor": "2026-12-07T09:00:00+01:00",
+          "scheduledAt": "2026-12-07T05:16:50Z",
+          "publishedAt": null,
+          "failedAt": null,
+          "providerPostId": "457215234",
+          "providerPostUuid": "-4417753672495510149",
+          "plannerUrl": "https://app.metricool.com/planner/calendar?blogId=6468337&openWithPostUuid=-4417753672495510149",
+          "publicUrl": null,
+          "lastError": null,
+          "attempts": 1,
+          "receipts": [
+            "naruto_obito-uchiha-vs-attackontitan-armin-arlert_character-versus_en.facebook.scheduled.d57acaad590b"
+          ],
+          "updatedAt": "2026-12-07T05:21:30.947Z"
+        },
+        {
+          "platform": "tiktok",
+          "provider": "metricool",
+          "status": "scheduled",
+          "scheduledFor": "2026-12-07T09:00:00+01:00",
+          "scheduledAt": "2026-12-07T05:16:50Z",
+          "publishedAt": null,
+          "failedAt": null,
+          "providerPostId": "457215288",
+          "providerPostUuid": "8062640910650196503",
+          "plannerUrl": "https://app.metricool.com/planner/calendar?blogId=6468337&openWithPostUuid=8062640910650196503",
+          "publicUrl": null,
+          "lastError": null,
+          "attempts": 1,
+          "receipts": [
+            "naruto_obito-uchiha-vs-attackontitan-armin-arlert_character-versus_en.tiktok.scheduled.0d93e010d9ca"
+          ],
+          "updatedAt": "2026-12-07T05:21:30.947Z"
+        },
+        {
+          "platform": "youtube",
+          "provider": "metricool",
+          "status": "scheduled",
+          "scheduledFor": "2026-12-07T09:00:00+01:00",
+          "scheduledAt": "2026-12-07T05:16:50Z",
+          "publishedAt": null,
+          "failedAt": null,
+          "providerPostId": "457215258",
+          "providerPostUuid": "-177759237325371174",
+          "plannerUrl": "https://app.metricool.com/planner/calendar?blogId=6468337&openWithPostUuid=-177759237325371174",
+          "publicUrl": null,
+          "lastError": null,
+          "attempts": 1,
+          "receipts": [
+            "naruto_obito-uchiha-vs-attackontitan-armin-arlert_character-versus_en.youtube.scheduled.18dd8d91d0f9"
+          ],
+          "updatedAt": "2026-12-07T05:21:30.947Z"
+        }
+      ]
     },
     "character-versus:naruto:obito-uchiha-vs-bleach-yasutora-chad-sado@en": {
       "renderId": "character-versus:naruto:obito-uchiha-vs-bleach-yasutora-chad-sado@en",

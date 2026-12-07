@@ -1,0 +1,31 @@
+{
+  "receiptId": "naruto_obito-uchiha-vs-attackontitan-armin-arlert_character-versus_en.tiktok.scheduled.0d93e010d9ca",
+  "outcome": "applied",
+  "transition": {
+    "from": "notScheduled",
+    "to": "scheduled"
+  },
+  "note": null,
+  "appliedAt": "2026-12-07T05:21:30.947Z",
+  "sourceFile": "20261207T051650Z-naruto_obito-uchiha_vs_attackontitan_armin-arlert_character-versus_en-tiktok-scheduled.json",
+  "run": {
+    "runId": "47755646679",
+    "runAttempt": "1",
+    "runUrl": "https://github.com/LucaSartorio/MindMapsAnime/actions/runs/47755646679",
+    "workflow": "Social publication state"
+  },
+  "receipt": {
+    "receiptVersion": 1,
+    "renderId": "character-versus:naruto:obito-uchiha-vs-attackontitan-armin-arlert@en",
+    "platform": "tiktok",
+    "provider": "metricool",
+    "status": "scheduled",
+    "scheduledFor": "2026-12-07T09:00:00+01:00",
+    "providerPostId": "457215288",
+    "providerPostUuid": "8062640910650196503",
+    "plannerUrl": "https://app.metricool.com/planner/calendar?blogId=6468337&openWithPostUuid=8062640910650196503",
+    "recordedAt": "2026-12-07T05:16:50Z",
+    "recordedBy": "chatgpt-work-publishing-agent",
+    "notes": "AM slot. Exact original CI MP4 retained; SHA256 b181c910a49b6b6d7c651886b6825c9e18b5c10fefb3fa90daa92c32606e1677. Original has no audio stream; silent fallback under repository no-reencode contract. No native music configured; TikTok autoAddMusic=false requested but not exposed by readback. Threads independently confirmed operationally; no Threads receipt under current contract."
+  }
+}

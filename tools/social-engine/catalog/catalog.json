@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-07T05:11:14.820Z",
+  "generatedAt": "2026-12-07T05:21:30.967Z",
   "locales": [
     "en",
     "it"
@@ -21312,7 +21312,9 @@
           "renderedLocales": [
             "en"
           ],
-          "scheduledLocales": [],
+          "scheduledLocales": [
+            "en"
+          ],
           "publishedLocales": [],
           "queuedLocales": [],
           "renderedBefore": true,
@@ -21322,12 +21324,12 @@
               "renderId": "character-versus:naruto:obito-uchiha-vs-attackontitan-armin-arlert@en",
               "locale": "en",
               "variant": null,
-              "status": "notPublished",
+              "status": "scheduled",
               "platforms": {
-                "instagram": "notScheduled",
-                "facebook": "notScheduled",
-                "tiktok": "notScheduled",
-                "youtube": "notScheduled"
+                "instagram": "scheduled",
+                "facebook": "scheduled",
+                "tiktok": "scheduled",
+                "youtube": "scheduled"
               }
             }
           ],
@@ -30902,70 +30904,13 @@
     "summary": {
       "rendered": 73,
       "unavailable": 5,
-      "notPublished": 6,
-      "scheduled": 61,
+      "notPublished": 5,
+      "scheduled": 62,
       "partiallyPublished": 3,
       "published": 3,
       "failed": 0
     },
-    "ready": [
-      {
-        "renderId": "character-versus:naruto:obito-uchiha-vs-attackontitan-armin-arlert@en",
-        "contentId": "character-versus:naruto:obito-uchiha-vs-attackontitan-armin-arlert",
-        "anime": "naruto",
-        "subject": "obito-uchiha-vs-attackontitan-armin-arlert",
-        "subjectName": "Obito Uchiha vs Armin Arlert",
-        "locale": "en",
-        "variant": null,
-        "segment": null,
-        "partNumber": null,
-        "partCount": null,
-        "renderedAt": "2026-12-07T05:11:13.965Z",
-        "durationSeconds": 22,
-        "publicationStatus": "notPublished",
-        "platforms": {
-          "instagram": "notScheduled",
-          "facebook": "notScheduled",
-          "tiktok": "notScheduled",
-          "youtube": "notScheduled"
-        },
-        "artifact": {
-          "name": "animapverse-social-render-47754212772-1",
-          "runId": "47754212772",
-          "runAttempt": "1",
-          "runUrl": "https://github.com/LucaSartorio/MindMapsAnime/actions/runs/47754212772",
-          "video": "videos/naruto_obito-uchiha-vs-attackontitan-armin-arlert_character-versus_en.mp4",
-          "manifest": "manifests/naruto_obito-uchiha-vs-attackontitan-armin-arlert_character-versus_en.manifest.json",
-          "sha256": "b181c910a49b6b6d7c651886b6825c9e18b5c10fefb3fa90daa92c32606e1677",
-          "cover": "covers/naruto_obito-uchiha-vs-attackontitan-armin-arlert_character-versus_en.cover.png",
-          "expiresAt": "2027-01-06T05:11:13.965Z"
-        },
-        "contentType": "character-versus",
-        "platformMetadata": {
-          "instagramCaption": "Pick your side before the reveal: Obito Uchiha or Armin Arlert?\n\nObito Uchiha (Naruto) vs Armin Arlert (Attack on Titan): every place on the map, one winner.\n\nFollow for more anime journeys.\n\nSave it for your next rewatch.\n\n#naruto #narutoshippuden #attackontitan #aot #obitouchiha #arminarlert #anime #animemap",
-          "tiktokCaption": "Pick your side before the reveal: Obito Uchiha or Armin Arlert? Follow for more anime journeys. #naruto #narutoshippuden #attackontitan #aot #obitouchiha",
-          "youtubeTitle": "Obito Uchiha vs Armin Arlert: Who Travelled More? 🍥",
-          "youtubeDescription": "Pick your side before the reveal: Obito Uchiha or Armin Arlert?\n\nObito Uchiha (Naruto) vs Armin Arlert (Attack on Titan): every place on the map, one winner.\n\nSubscribe for more anime journeys.\n\nInteractive map: https://animapverse.com\n\n#naruto #narutoshippuden #attackontitan",
-          "facebookCaption": "Pick your side before the reveal: Obito Uchiha or Armin Arlert?\n\nObito Uchiha (Naruto) vs Armin Arlert (Attack on Titan): every place on the map, one winner.\n\nFollow for more anime journeys.\n\nInteractive map: https://animapverse.com",
-          "hashtags": [
-            "#naruto",
-            "#narutoshippuden",
-            "#attackontitan",
-            "#aot",
-            "#obitouchiha",
-            "#arminarlert",
-            "#anime",
-            "#animemap",
-            "#AniMapVerse"
-          ],
-          "youtube": {
-            "madeForKids": false
-          },
-          "madeForKids": false
-        },
-        "waitFor": {}
-      }
-    ],
+    "ready": [],
     "unavailable": [
       {
         "renderId": "character-journey:naruto:itachi-uchiha@it",
