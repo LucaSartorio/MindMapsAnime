@@ -1,0 +1,31 @@
+{
+  "receiptId": "dragonball_beerus_character-journey_en.tiktok.scheduled.ea91498fe340",
+  "outcome": "applied",
+  "transition": {
+    "from": "notScheduled",
+    "to": "scheduled"
+  },
+  "note": null,
+  "appliedAt": "2026-12-07T15:24:18.337Z",
+  "sourceFile": "20261207T151539Z-dragonball_beerus_character-journey_en-tiktok-scheduled.json",
+  "run": {
+    "runId": "47853571380",
+    "runAttempt": "1",
+    "runUrl": "https://github.com/LucaSartorio/MindMapsAnime/actions/runs/47853571380",
+    "workflow": "Social publication state"
+  },
+  "receipt": {
+    "receiptVersion": 1,
+    "renderId": "character-journey:dragonball:beerus@en",
+    "platform": "tiktok",
+    "provider": "metricool",
+    "status": "scheduled",
+    "scheduledFor": "2026-12-07T20:00:00+01:00",
+    "providerPostId": "457909797",
+    "providerPostUuid": "-779959765005482574",
+    "plannerUrl": "https://app.metricool.com/planner/calendar?blogId=6468337&openWithPostUuid=-779959765005482574",
+    "recordedAt": "2026-12-07T15:15:39Z",
+    "recordedBy": "chatgpt-work-publishing-agent",
+    "notes": "PM slot. Exact original CI MP4 SHA256 8563972a93f9585a15caee6edd81f37cbc8058c182bef56fd5d68d7abd37ef13; no audio stream. Explicit user fallback: narration worker/request/report evidence unavailable, no derivative or native music used. TikTok autoAddMusic=false requested but omitted in readback. Threads independently confirmed operationally, outside current four-platform receipt contract."
+  }
+}

@@ -322,7 +322,7 @@
       "segment": null,
       "segmentFingerprint": null,
       "createdAt": "2026-12-07T15:08:33.018Z",
-      "updatedAt": "2026-12-07T15:10:42.799Z",
+      "updatedAt": "2026-12-07T15:24:18.337Z",
       "renderStatus": "rendered",
       "renderedAt": "2026-12-07T15:10:42.799Z",
       "outputFile": "tools/social-engine/output/dragonball_beerus_character-journey_en.mp4",
@@ -386,9 +386,86 @@
           "madeForKids": false
         }
       },
-      "publicationStatus": "notPublished",
+      "publicationStatus": "scheduled",
       "publishedAt": null,
-      "platforms": []
+      "platforms": [
+        {
+          "platform": "instagram",
+          "provider": "metricool",
+          "status": "scheduled",
+          "scheduledFor": "2026-12-07T20:00:00+01:00",
+          "scheduledAt": "2026-12-07T15:15:39Z",
+          "publishedAt": null,
+          "failedAt": null,
+          "providerPostId": "457909576",
+          "providerPostUuid": "-7542989262208480145",
+          "plannerUrl": "https://app.metricool.com/planner/calendar?blogId=6468337&openWithPostUuid=-7542989262208480145",
+          "publicUrl": null,
+          "lastError": null,
+          "attempts": 1,
+          "receipts": [
+            "dragonball_beerus_character-journey_en.instagram.scheduled.3b1a1c980a3a"
+          ],
+          "updatedAt": "2026-12-07T15:24:18.337Z"
+        },
+        {
+          "platform": "facebook",
+          "provider": "metricool",
+          "status": "scheduled",
+          "scheduledFor": "2026-12-07T20:00:00+01:00",
+          "scheduledAt": "2026-12-07T15:15:39Z",
+          "publishedAt": null,
+          "failedAt": null,
+          "providerPostId": "457909645",
+          "providerPostUuid": "3539749260518510214",
+          "plannerUrl": "https://app.metricool.com/planner/calendar?blogId=6468337&openWithPostUuid=3539749260518510214",
+          "publicUrl": null,
+          "lastError": null,
+          "attempts": 1,
+          "receipts": [
+            "dragonball_beerus_character-journey_en.facebook.scheduled.d428b40c6030"
+          ],
+          "updatedAt": "2026-12-07T15:24:18.337Z"
+        },
+        {
+          "platform": "tiktok",
+          "provider": "metricool",
+          "status": "scheduled",
+          "scheduledFor": "2026-12-07T20:00:00+01:00",
+          "scheduledAt": "2026-12-07T15:15:39Z",
+          "publishedAt": null,
+          "failedAt": null,
+          "providerPostId": "457909797",
+          "providerPostUuid": "-779959765005482574",
+          "plannerUrl": "https://app.metricool.com/planner/calendar?blogId=6468337&openWithPostUuid=-779959765005482574",
+          "publicUrl": null,
+          "lastError": null,
+          "attempts": 1,
+          "receipts": [
+            "dragonball_beerus_character-journey_en.tiktok.scheduled.ea91498fe340"
+          ],
+          "updatedAt": "2026-12-07T15:24:18.337Z"
+        },
+        {
+          "platform": "youtube",
+          "provider": "metricool",
+          "status": "scheduled",
+          "scheduledFor": "2026-12-07T20:00:00+01:00",
+          "scheduledAt": "2026-12-07T15:15:39Z",
+          "publishedAt": null,
+          "failedAt": null,
+          "providerPostId": "457909733",
+          "providerPostUuid": "8530096271886602012",
+          "plannerUrl": "https://app.metricool.com/planner/calendar?blogId=6468337&openWithPostUuid=8530096271886602012",
+          "publicUrl": null,
+          "lastError": null,
+          "attempts": 1,
+          "receipts": [
+            "dragonball_beerus_character-journey_en.youtube.scheduled.69220da74934"
+          ],
+          "updatedAt": "2026-12-07T15:24:18.337Z"
+        }
+      ]
     },
     "character-journey:dragonball:goku:part-01@en": {
       "renderId": "character-journey:dragonball:goku:part-01@en",
