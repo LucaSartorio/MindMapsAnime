@@ -1,0 +1,18 @@
+{
+  "$schema": "../../schemas/social-content.schema.json",
+  "template": "characterJourney",
+  "anime": "dragonball",
+  "subject": "beerus",
+  "locale": "en",
+  "hook": "Can you name every place Beerus visited?",
+  "hookType": "question",
+  "hookId": "cj-question-1",
+  "cta": "Which journey should we map next?",
+  "ctaType": "comment-next-journey",
+  "selection": {
+    "mode": "coldstart",
+    "score": 92.85,
+    "seed": "feed68:h3e3bc0d3:samples0"
+  },
+  "notes": "growth selector (coldstart): coldstart: novelty +21.0, jitter +5.9; +12 main character; +4 format below its target share (40% < 50%)"
+}
