@@ -6615,6 +6615,91 @@
         }
       ]
     },
+    "character-versus:naruto:obito-uchiha-vs-attackontitan-armin-arlert@en": {
+      "renderId": "character-versus:naruto:obito-uchiha-vs-attackontitan-armin-arlert@en",
+      "contentId": "character-versus:naruto:obito-uchiha-vs-attackontitan-armin-arlert",
+      "template": "characterVersus",
+      "anime": "naruto",
+      "subject": "obito-uchiha-vs-attackontitan-armin-arlert",
+      "locale": "en",
+      "variant": null,
+      "segment": null,
+      "segmentFingerprint": null,
+      "createdAt": "2026-12-07T05:10:00.261Z",
+      "updatedAt": "2026-12-07T05:11:13.965Z",
+      "renderStatus": "rendered",
+      "renderedAt": "2026-12-07T05:11:13.965Z",
+      "outputFile": "tools/social-engine/output/naruto_obito-uchiha-vs-attackontitan-armin-arlert_character-versus_en.mp4",
+      "manifestFile": "tools/social-engine/output/naruto_obito-uchiha-vs-attackontitan-armin-arlert_character-versus_en.manifest.json",
+      "sourceFile": "0073-naruto_obito-uchiha_vs_attackontitan_armin-arlert_character-versus_en.json",
+      "durationSeconds": 22,
+      "attempts": 1,
+      "lastError": null,
+      "artifact": {
+        "name": "animapverse-social-render-47754212772-1",
+        "runId": "47754212772",
+        "runAttempt": "1",
+        "runUrl": "https://github.com/LucaSartorio/MindMapsAnime/actions/runs/47754212772",
+        "video": "videos/naruto_obito-uchiha-vs-attackontitan-armin-arlert_character-versus_en.mp4",
+        "manifest": "manifests/naruto_obito-uchiha-vs-attackontitan-armin-arlert_character-versus_en.manifest.json",
+        "sha256": "b181c910a49b6b6d7c651886b6825c9e18b5c10fefb3fa90daa92c32606e1677",
+        "cover": "covers/naruto_obito-uchiha-vs-attackontitan-armin-arlert_character-versus_en.cover.png",
+        "expiresAt": "2027-01-06T05:11:13.965Z"
+      },
+      "social": {
+        "contentType": "character-versus",
+        "animes": [
+          "naruto",
+          "attackontitan"
+        ],
+        "characters": [
+          "naruto:obito-uchiha",
+          "attackontitan:armin-arlert"
+        ],
+        "characterNames": [
+          "Obito Uchiha",
+          "Armin Arlert"
+        ],
+        "part": null,
+        "partCount": null,
+        "hookType": "challenge",
+        "hookId": "cv-challenge-1",
+        "hook": "Pick your side before the reveal: Obito Uchiha or Armin Arlert?",
+        "ctaType": "follow-for-more",
+        "cta": "Follow for the next match-up.",
+        "durationSeconds": 22,
+        "selection": {
+          "mode": "coldstart",
+          "score": 92.43,
+          "seed": "feed67:character-journey:onepiece:nico-robin:part-01@en:samples0"
+        },
+        "platformMetadata": {
+          "instagramCaption": "Pick your side before the reveal: Obito Uchiha or Armin Arlert?\n\nObito Uchiha (Naruto) vs Armin Arlert (Attack on Titan): every place on the map, one winner.\n\nFollow for more anime journeys.\n\nSave it for your next rewatch.\n\n#naruto #narutoshippuden #attackontitan #aot #obitouchiha #arminarlert #anime #animemap",
+          "tiktokCaption": "Pick your side before the reveal: Obito Uchiha or Armin Arlert? Follow for more anime journeys. #naruto #narutoshippuden #attackontitan #aot #obitouchiha",
+          "youtubeTitle": "Obito Uchiha vs Armin Arlert: Who Travelled More? 🍥",
+          "youtubeDescription": "Pick your side before the reveal: Obito Uchiha or Armin Arlert?\n\nObito Uchiha (Naruto) vs Armin Arlert (Attack on Titan): every place on the map, one winner.\n\nSubscribe for more anime journeys.\n\nInteractive map: https://animapverse.com\n\n#naruto #narutoshippuden #attackontitan",
+          "facebookCaption": "Pick your side before the reveal: Obito Uchiha or Armin Arlert?\n\nObito Uchiha (Naruto) vs Armin Arlert (Attack on Titan): every place on the map, one winner.\n\nFollow for more anime journeys.\n\nInteractive map: https://animapverse.com",
+          "hashtags": [
+            "#naruto",
+            "#narutoshippuden",
+            "#attackontitan",
+            "#aot",
+            "#obitouchiha",
+            "#arminarlert",
+            "#anime",
+            "#animemap",
+            "#AniMapVerse"
+          ],
+          "youtube": {
+            "madeForKids": false
+          },
+          "madeForKids": false
+        }
+      },
+      "publicationStatus": "notPublished",
+      "publishedAt": null,
+      "platforms": []
+    },
     "character-versus:naruto:obito-uchiha-vs-bleach-yasutora-chad-sado@en": {
       "renderId": "character-versus:naruto:obito-uchiha-vs-bleach-yasutora-chad-sado@en",
       "contentId": "character-versus:naruto:obito-uchiha-vs-bleach-yasutora-chad-sado",
