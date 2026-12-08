@@ -5010,7 +5010,7 @@
       "segment": null,
       "segmentFingerprint": null,
       "createdAt": "2026-12-08T15:09:37.249Z",
-      "updatedAt": "2026-12-08T15:11:56.626Z",
+      "updatedAt": "2026-12-08T16:30:00.501Z",
       "renderStatus": "rendered",
       "renderedAt": "2026-12-08T15:11:56.626Z",
       "outputFile": "tools/social-engine/output/sololeveling_cha-hae-in_character-journey_en.mp4",
@@ -5073,9 +5073,86 @@
           "madeForKids": false
         }
       },
-      "publicationStatus": "notPublished",
+      "publicationStatus": "scheduled",
       "publishedAt": null,
-      "platforms": []
+      "platforms": [
+        {
+          "platform": "instagram",
+          "provider": "metricool",
+          "status": "scheduled",
+          "scheduledFor": "2026-12-08T20:00:00+01:00",
+          "scheduledAt": "2026-12-08T16:24:24Z",
+          "publishedAt": null,
+          "failedAt": null,
+          "providerPostId": "459562799",
+          "providerPostUuid": "-8751529816316885500",
+          "plannerUrl": "https://app.metricool.com/planner/calendar?blogId=6468337&openWithPostUuid=-8751529816316885500",
+          "publicUrl": null,
+          "lastError": null,
+          "attempts": 1,
+          "receipts": [
+            "sololeveling_cha-hae-in_character-journey_en.instagram.scheduled.bde707e8d387"
+          ],
+          "updatedAt": "2026-12-08T16:30:00.501Z"
+        },
+        {
+          "platform": "facebook",
+          "provider": "metricool",
+          "status": "scheduled",
+          "scheduledFor": "2026-12-08T20:00:00+01:00",
+          "scheduledAt": "2026-12-08T16:24:24Z",
+          "publishedAt": null,
+          "failedAt": null,
+          "providerPostId": "459562855",
+          "providerPostUuid": "1041373951561843376",
+          "plannerUrl": "https://app.metricool.com/planner/calendar?blogId=6468337&openWithPostUuid=1041373951561843376",
+          "publicUrl": null,
+          "lastError": null,
+          "attempts": 1,
+          "receipts": [
+            "sololeveling_cha-hae-in_character-journey_en.facebook.scheduled.221ebd005964"
+          ],
+          "updatedAt": "2026-12-08T16:30:00.501Z"
+        },
+        {
+          "platform": "tiktok",
+          "provider": "metricool",
+          "status": "scheduled",
+          "scheduledFor": "2026-12-08T20:00:00+01:00",
+          "scheduledAt": "2026-12-08T16:24:24Z",
+          "publishedAt": null,
+          "failedAt": null,
+          "providerPostId": "459562967",
+          "providerPostUuid": "3922968167274008228",
+          "plannerUrl": "https://app.metricool.com/planner/calendar?blogId=6468337&openWithPostUuid=3922968167274008228",
+          "publicUrl": null,
+          "lastError": null,
+          "attempts": 1,
+          "receipts": [
+            "sololeveling_cha-hae-in_character-journey_en.tiktok.scheduled.0ef9e48d4a13"
+          ],
+          "updatedAt": "2026-12-08T16:30:00.501Z"
+        },
+        {
+          "platform": "youtube",
+          "provider": "metricool",
+          "status": "scheduled",
+          "scheduledFor": "2026-12-08T20:00:00+01:00",
+          "scheduledAt": "2026-12-08T16:24:24Z",
+          "publishedAt": null,
+          "failedAt": null,
+          "providerPostId": "459562920",
+          "providerPostUuid": "-7680013326092972161",
+          "plannerUrl": "https://app.metricool.com/planner/calendar?blogId=6468337&openWithPostUuid=-7680013326092972161",
+          "publicUrl": null,
+          "lastError": null,
+          "attempts": 1,
+          "receipts": [
+            "sololeveling_cha-hae-in_character-journey_en.youtube.scheduled.326c4df16827"
+          ],
+          "updatedAt": "2026-12-08T16:30:00.501Z"
+        }
+      ]
     },
     "character-versus:attackontitan:mikasa-ackerman-vs-blackclover-noelle-silva@en": {
       "renderId": "character-versus:attackontitan:mikasa-ackerman-vs-blackclover-noelle-silva@en",
