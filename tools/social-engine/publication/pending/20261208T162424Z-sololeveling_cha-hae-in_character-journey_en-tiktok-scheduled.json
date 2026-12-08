@@ -1,0 +1,14 @@
+{
+  "receiptVersion": 1,
+  "renderId": "character-journey:sololeveling:cha-hae-in@en",
+  "platform": "tiktok",
+  "provider": "metricool",
+  "status": "scheduled",
+  "scheduledFor": "2026-12-08T20:00:00+01:00",
+  "providerPostId": "459562967",
+  "providerPostUuid": "3922968167274008228",
+  "plannerUrl": "https://app.metricool.com/planner/calendar?blogId=6468337&openWithPostUuid=3922968167274008228",
+  "recordedAt": "2026-12-08T16:24:24Z",
+  "recordedBy": "chatgpt-work-publishing-agent",
+  "notes": "PM slot. Verified Fenrir derivative SHA256 5cabff68c5320bc9f858a18976a24f4713a87356801d427b7af9f406a296150f; source CI SHA256 237f577dea78e8911f7c66162a8cd21bf3c53f83ea20dc909e3a0572dae6a7d3. Worker SUCCESS/PASS, am_fenrir AAC; original video stream unchanged, 24 s. Same derivative on five providers; no native music. IG/FB covers confirmed. TikTok autoAddMusic=false requested but not exposed. Threads operationally confirmed outside four-platform receipt contract."
+}
