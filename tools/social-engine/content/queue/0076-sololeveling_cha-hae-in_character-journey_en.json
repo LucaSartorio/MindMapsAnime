@@ -1,0 +1,18 @@
+{
+  "$schema": "../../schemas/social-content.schema.json",
+  "template": "characterJourney",
+  "anime": "sololeveling",
+  "subject": "cha-hae-in",
+  "locale": "en",
+  "hook": "Cha Hae-In visited 2 places across Solo Leveling.",
+  "hookType": "fact",
+  "hookId": "cj-fact-1",
+  "cta": "See every place on AniMapVerse.",
+  "ctaType": "site-visit",
+  "selection": {
+    "mode": "coldstart",
+    "score": 94.85,
+    "seed": "feed70:hf45f2a55:samples0"
+  },
+  "notes": "growth selector (coldstart): coldstart: novelty +23.0, jitter +5.8; +12 main character; +4 format below its target share (40% < 50%)"
+}
