@@ -5975,7 +5975,7 @@
       "segment": null,
       "segmentFingerprint": null,
       "createdAt": "2026-12-08T05:09:11.537Z",
-      "updatedAt": "2026-12-08T05:10:34.440Z",
+      "updatedAt": "2026-12-08T06:29:48.517Z",
       "renderStatus": "rendered",
       "renderedAt": "2026-12-08T05:10:34.440Z",
       "outputFile": "tools/social-engine/output/bleach_yasutora-chad-sado-vs-blackclover-yami-sukehiro_character-versus_en.mp4",
@@ -6043,9 +6043,86 @@
           "madeForKids": false
         }
       },
-      "publicationStatus": "notPublished",
+      "publicationStatus": "scheduled",
       "publishedAt": null,
-      "platforms": []
+      "platforms": [
+        {
+          "platform": "instagram",
+          "provider": "metricool",
+          "status": "scheduled",
+          "scheduledFor": "2026-12-08T09:00:00+01:00",
+          "scheduledAt": "2026-12-08T06:24:55Z",
+          "publishedAt": null,
+          "failedAt": null,
+          "providerPostId": "458895547",
+          "providerPostUuid": "7977471466511748119",
+          "plannerUrl": "https://app.metricool.com/planner/calendar?blogId=6468337&openWithPostUuid=7977471466511748119",
+          "publicUrl": null,
+          "lastError": null,
+          "attempts": 1,
+          "receipts": [
+            "bleach_yasutora-chad-sado-vs-blackclover-yami-sukehiro_character-versus_en.instagram.scheduled.f15427734886"
+          ],
+          "updatedAt": "2026-12-08T06:29:48.517Z"
+        },
+        {
+          "platform": "facebook",
+          "provider": "metricool",
+          "status": "scheduled",
+          "scheduledFor": "2026-12-08T09:00:00+01:00",
+          "scheduledAt": "2026-12-08T06:24:55Z",
+          "publishedAt": null,
+          "failedAt": null,
+          "providerPostId": "458895587",
+          "providerPostUuid": "3718420115417415716",
+          "plannerUrl": "https://app.metricool.com/planner/calendar?blogId=6468337&openWithPostUuid=3718420115417415716",
+          "publicUrl": null,
+          "lastError": null,
+          "attempts": 1,
+          "receipts": [
+            "bleach_yasutora-chad-sado-vs-blackclover-yami-sukehiro_character-versus_en.facebook.scheduled.e269bb553cb8"
+          ],
+          "updatedAt": "2026-12-08T06:29:48.517Z"
+        },
+        {
+          "platform": "tiktok",
+          "provider": "metricool",
+          "status": "scheduled",
+          "scheduledFor": "2026-12-08T09:00:00+01:00",
+          "scheduledAt": "2026-12-08T06:24:55Z",
+          "publishedAt": null,
+          "failedAt": null,
+          "providerPostId": "458895641",
+          "providerPostUuid": "-7910974459937667794",
+          "plannerUrl": "https://app.metricool.com/planner/calendar?blogId=6468337&openWithPostUuid=-7910974459937667794",
+          "publicUrl": null,
+          "lastError": null,
+          "attempts": 1,
+          "receipts": [
+            "bleach_yasutora-chad-sado-vs-blackclover-yami-sukehiro_character-versus_en.tiktok.scheduled.3295b415d12f"
+          ],
+          "updatedAt": "2026-12-08T06:29:48.517Z"
+        },
+        {
+          "platform": "youtube",
+          "provider": "metricool",
+          "status": "scheduled",
+          "scheduledFor": "2026-12-08T09:00:00+01:00",
+          "scheduledAt": "2026-12-08T06:24:55Z",
+          "publishedAt": null,
+          "failedAt": null,
+          "providerPostId": "458895610",
+          "providerPostUuid": "959545628168046587",
+          "plannerUrl": "https://app.metricool.com/planner/calendar?blogId=6468337&openWithPostUuid=959545628168046587",
+          "publicUrl": null,
+          "lastError": null,
+          "attempts": 1,
+          "receipts": [
+            "bleach_yasutora-chad-sado-vs-blackclover-yami-sukehiro_character-versus_en.youtube.scheduled.8e6f4983743e"
+          ],
+          "updatedAt": "2026-12-08T06:29:48.517Z"
+        }
+      ]
     },
     "character-versus:dragonball:piccolo-vs-bleach-ichigo-kurosaki@en": {
       "renderId": "character-versus:dragonball:piccolo-vs-bleach-ichigo-kurosaki@en",

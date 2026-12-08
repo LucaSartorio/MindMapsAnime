@@ -1,0 +1,31 @@
+{
+  "receiptId": "bleach_yasutora-chad-sado-vs-blackclover-yami-sukehiro_character-versus_en.instagram.scheduled.f15427734886",
+  "outcome": "applied",
+  "transition": {
+    "from": "notScheduled",
+    "to": "scheduled"
+  },
+  "note": null,
+  "appliedAt": "2026-12-08T06:29:48.517Z",
+  "sourceFile": "20261208T062455Z-bleach_yasutora-chad-sado_vs_blackclover_yami-sukehiro_character-versus_en-instagram-scheduled.json",
+  "run": {
+    "runId": "48002655041",
+    "runAttempt": "1",
+    "runUrl": "https://github.com/LucaSartorio/MindMapsAnime/actions/runs/48002655041",
+    "workflow": "Social publication state"
+  },
+  "receipt": {
+    "receiptVersion": 1,
+    "renderId": "character-versus:bleach:yasutora-chad-sado-vs-blackclover-yami-sukehiro@en",
+    "platform": "instagram",
+    "provider": "metricool",
+    "status": "scheduled",
+    "scheduledFor": "2026-12-08T09:00:00+01:00",
+    "providerPostId": "458895547",
+    "providerPostUuid": "7977471466511748119",
+    "plannerUrl": "https://app.metricool.com/planner/calendar?blogId=6468337&openWithPostUuid=7977471466511748119",
+    "recordedAt": "2026-12-08T06:24:55Z",
+    "recordedBy": "chatgpt-work-publishing-agent",
+    "notes": "AM slot. Verified Fenrir derivative SHA256 eb388550dc0f8b36c38c81b28a3815ca497f8cf2d4fff14d3d50ee677d2d64da; source CI SHA256 4a270e051375f0c17e42698a4008058eebcff6cb45eb668da3cab17314c73400. Worker SUCCESS/PASS, am_fenrir AAC; original video stream unchanged, 22 s. Same derivative on five providers; no native music. IG/FB covers confirmed. TikTok autoAddMusic=false requested but not exposed. Threads operationally confirmed outside four-platform receipt contract."
+  }
+}
