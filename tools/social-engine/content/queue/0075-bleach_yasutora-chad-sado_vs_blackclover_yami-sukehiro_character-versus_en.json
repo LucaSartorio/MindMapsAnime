@@ -1,0 +1,22 @@
+{
+  "$schema": "../../schemas/social-content.schema.json",
+  "template": "characterVersus",
+  "anime": "bleach",
+  "subject": "yasutora-chad-sado",
+  "opponent": {
+    "anime": "blackclover",
+    "subject": "yami-sukehiro"
+  },
+  "locale": "en",
+  "hook": "Yasutora \"Chad\" Sado or Yami Sukehiro: who explored more of their world?",
+  "hookType": "curiosity",
+  "hookId": "cv-curiosity-1",
+  "cta": "Who should compete next?",
+  "ctaType": "comment-next-matchup",
+  "selection": {
+    "mode": "coldstart",
+    "score": 91.89,
+    "seed": "feed69:character-journey:dragonball:beerus@en:samples0"
+  },
+  "notes": "growth selector (coldstart): coldstart: novelty +24.0, jitter +5.9; +12 main character"
+}
