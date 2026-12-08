@@ -4999,6 +4999,84 @@
         }
       ]
     },
+    "character-journey:sololeveling:cha-hae-in@en": {
+      "renderId": "character-journey:sololeveling:cha-hae-in@en",
+      "contentId": "character-journey:sololeveling:cha-hae-in",
+      "template": "characterJourney",
+      "anime": "sololeveling",
+      "subject": "cha-hae-in",
+      "locale": "en",
+      "variant": null,
+      "segment": null,
+      "segmentFingerprint": null,
+      "createdAt": "2026-12-08T15:09:37.249Z",
+      "updatedAt": "2026-12-08T15:11:56.626Z",
+      "renderStatus": "rendered",
+      "renderedAt": "2026-12-08T15:11:56.626Z",
+      "outputFile": "tools/social-engine/output/sololeveling_cha-hae-in_character-journey_en.mp4",
+      "manifestFile": "tools/social-engine/output/sololeveling_cha-hae-in_character-journey_en.manifest.json",
+      "sourceFile": "0076-sololeveling_cha-hae-in_character-journey_en.json",
+      "durationSeconds": 24,
+      "attempts": 1,
+      "lastError": null,
+      "artifact": {
+        "name": "animapverse-social-render-48090001966-1",
+        "runId": "48090001966",
+        "runAttempt": "1",
+        "runUrl": "https://github.com/LucaSartorio/MindMapsAnime/actions/runs/48090001966",
+        "video": "videos/sololeveling_cha-hae-in_character-journey_en.mp4",
+        "manifest": "manifests/sololeveling_cha-hae-in_character-journey_en.manifest.json",
+        "sha256": "237f577dea78e8911f7c66162a8cd21bf3c53f83ea20dc909e3a0572dae6a7d3",
+        "cover": "covers/sololeveling_cha-hae-in_character-journey_en.cover.png",
+        "expiresAt": "2027-01-07T15:11:56.626Z"
+      },
+      "social": {
+        "contentType": "character-journey",
+        "animes": [
+          "sololeveling"
+        ],
+        "characters": [
+          "sololeveling:cha-hae-in"
+        ],
+        "characterNames": [
+          "Cha Hae-In"
+        ],
+        "part": null,
+        "partCount": null,
+        "hookType": "fact",
+        "hookId": "cj-fact-1",
+        "hook": "Cha Hae-In visited 2 places across Solo Leveling.",
+        "ctaType": "site-visit",
+        "cta": "See every place on AniMapVerse.",
+        "durationSeconds": 24,
+        "selection": {
+          "mode": "coldstart",
+          "score": 94.85,
+          "seed": "feed70:hf45f2a55:samples0"
+        },
+        "platformMetadata": {
+          "instagramCaption": "Cha Hae-In visited 2 places across Solo Leveling.\n\nCha Hae-In's journey across Solo Leveling: 2 places on the world map.\n\nEvery place, on the interactive map: https://animapverse.com/en/solo-leveling/characters/cha-hae-in\n\nSave it for your next rewatch.\n\n#sololeveling #chahaein #anime #animemap #AniMapVerse",
+          "tiktokCaption": "Cha Hae-In visited 2 places across Solo Leveling. Every place, on the interactive map: https://animapverse.com/en/solo-leveling/characters/cha-hae-in #sololeveling #chahaein #anime #animemap #AniMapVerse",
+          "youtubeTitle": "Every Place Cha Hae-In Visited 🗺️ | Solo Leveling Journey",
+          "youtubeDescription": "Cha Hae-In visited 2 places across Solo Leveling.\n\nCha Hae-In's journey across Solo Leveling: 2 places on the world map.\n\nEvery place, on the interactive map: https://animapverse.com/en/solo-leveling/characters/cha-hae-in\n\nInteractive map: https://animapverse.com/en/solo-leveling/characters/cha-hae-in\n\n#sololeveling #chahaein #anime",
+          "facebookCaption": "Cha Hae-In visited 2 places across Solo Leveling.\n\nCha Hae-In's journey across Solo Leveling: 2 places on the world map.\n\nEvery place, on the interactive map: https://animapverse.com/en/solo-leveling/characters/cha-hae-in\n\nInteractive map: https://animapverse.com/en/solo-leveling/characters/cha-hae-in",
+          "hashtags": [
+            "#sololeveling",
+            "#chahaein",
+            "#anime",
+            "#animemap",
+            "#AniMapVerse"
+          ],
+          "youtube": {
+            "madeForKids": false
+          },
+          "madeForKids": false
+        }
+      },
+      "publicationStatus": "notPublished",
+      "publishedAt": null,
+      "platforms": []
+    },
     "character-versus:attackontitan:mikasa-ackerman-vs-blackclover-noelle-silva@en": {
       "renderId": "character-versus:attackontitan:mikasa-ackerman-vs-blackclover-noelle-silva@en",
       "contentId": "character-versus:attackontitan:mikasa-ackerman-vs-blackclover-noelle-silva",

@@ -1,19 +1,8 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-08T06:29:48.546Z",
-  "status": "ready",
+  "generatedAt": "2026-12-08T15:11:57.506Z",
+  "status": "backlog",
   "feedTail": [
-    {
-      "renderId": "character-journey:jujutsukaisen:ryomen-sukuna@en",
-      "contentType": "character-journey",
-      "animes": [
-        "jujutsukaisen"
-      ],
-      "characters": [
-        "jujutsukaisen:ryomen-sukuna"
-      ],
-      "part": null
-    },
     {
       "renderId": "character-versus:dragonball:piccolo-vs-fullmetalalchemist-scar@en",
       "contentType": "character-versus",
@@ -74,6 +63,17 @@
         "blackclover:yami-sukehiro"
       ],
       "part": null
+    },
+    {
+      "renderId": "character-journey:sololeveling:cha-hae-in@en",
+      "contentType": "character-journey",
+      "animes": [
+        "sololeveling"
+      ],
+      "characters": [
+        "sololeveling:cha-hae-in"
+      ],
+      "part": null
     }
   ],
   "rules": {
@@ -94,499 +94,28 @@
     "error": null
   },
   "backlog": {
-    "unpublished": [],
+    "unpublished": [
+      {
+        "renderId": "character-journey:sololeveling:cha-hae-in@en",
+        "contentType": "character-journey",
+        "renderedAt": "2026-12-08T15:11:56.626Z",
+        "missing": [
+          "instagram",
+          "facebook",
+          "tiktok",
+          "youtube"
+        ]
+      }
+    ],
     "unfinished": [],
     "inProgress": []
   },
   "mode": "coldstart",
-  "seed": "feed70:hf45f2a55:samples0",
-  "rejected": {
-    "JOURNEY_PART_ORDER": 35,
-    "MAX_SAME_CHARACTER_STREAK": 42
-  },
-  "considered": 750,
-  "trace": {
-    "traceVersion": 1,
-    "mode": "coldstart",
-    "seed": "feed70:hf45f2a55:samples0",
-    "analytics": {
-      "coldStart": true,
-      "samples": 0,
-      "contents": 0,
-      "minimumSamples": 8
-    },
-    "recent": [
-      {
-        "renderId": "character-journey:jujutsukaisen:ryomen-sukuna@en",
-        "contentType": "character-journey",
-        "animes": [
-          "jujutsukaisen"
-        ],
-        "characters": [
-          "jujutsukaisen:ryomen-sukuna"
-        ]
-      },
-      {
-        "renderId": "character-versus:dragonball:piccolo-vs-fullmetalalchemist-scar@en",
-        "contentType": "character-versus",
-        "animes": [
-          "dragonball",
-          "fullmetalalchemist"
-        ],
-        "characters": [
-          "dragonball:piccolo",
-          "fullmetalalchemist:scar"
-        ]
-      },
-      {
-        "renderId": "character-journey:onepiece:nico-robin:part-01@en",
-        "contentType": "character-journey",
-        "animes": [
-          "onepiece"
-        ],
-        "characters": [
-          "onepiece:nico-robin"
-        ]
-      },
-      {
-        "renderId": "character-versus:naruto:obito-uchiha-vs-attackontitan-armin-arlert@en",
-        "contentType": "character-versus",
-        "animes": [
-          "naruto",
-          "attackontitan"
-        ],
-        "characters": [
-          "naruto:obito-uchiha",
-          "attackontitan:armin-arlert"
-        ]
-      },
-      {
-        "renderId": "character-journey:dragonball:beerus@en",
-        "contentType": "character-journey",
-        "animes": [
-          "dragonball"
-        ],
-        "characters": [
-          "dragonball:beerus"
-        ]
-      },
-      {
-        "renderId": "character-versus:bleach:yasutora-chad-sado-vs-blackclover-yami-sukehiro@en",
-        "contentType": "character-versus",
-        "animes": [
-          "bleach",
-          "blackclover"
-        ],
-        "characters": [
-          "bleach:yasutora-chad-sado",
-          "blackclover:yami-sukehiro"
-        ]
-      }
-    ],
-    "constraints": {
-      "sameAnimeStreak": {
-        "animes": [
-          "bleach",
-          "blackclover"
-        ],
-        "length": 1
-      },
-      "forcedAnimeRotation": false,
-      "blockedAnimes": [],
-      "blockedCharacters": [
-        "bleach:yasutora-chad-sado",
-        "blackclover:yami-sukehiro"
-      ],
-      "characterCooldown": [
-        "jujutsukaisen:ryomen-sukuna",
-        "dragonball:piccolo",
-        "fullmetalalchemist:scar",
-        "onepiece:nico-robin",
-        "naruto:obito-uchiha",
-        "attackontitan:armin-arlert",
-        "dragonball:beerus",
-        "bleach:yasutora-chad-sado",
-        "blackclover:yami-sukehiro"
-      ],
-      "contentTypeStreak": {
-        "contentType": "character-versus",
-        "length": 1
-      }
-    },
-    "hardRulesTriggered": {
-      "JOURNEY_PART_ORDER": 35,
-      "MAX_SAME_CHARACTER_STREAK": 42
-    },
-    "candidates": {
-      "considered": 750,
-      "eligible": 675,
-      "byContentType": {
-        "character-journey": {
-          "considered": 418,
-          "eligible": 381
-        },
-        "guess-character": {
-          "considered": 76,
-          "eligible": 74
-        },
-        "character-versus": {
-          "considered": 256,
-          "eligible": 220
-        }
-      }
-    },
-    "excluded": [
-      {
-        "renderId": "character-journey:blackclover:yami-sukehiro:part-01@en",
-        "contentType": "character-journey",
-        "animes": [
-          "blackclover"
-        ],
-        "characters": [
-          "blackclover:yami-sukehiro"
-        ],
-        "reasons": [
-          "MAX_SAME_CHARACTER_STREAK"
-        ],
-        "messages": [
-          "character streak: blackclover:yami-sukehiro is in the last 1 item(s) (max 1)"
-        ],
-        "potentialScore": 62
-      },
-      {
-        "renderId": "character-journey:blackclover:yami-sukehiro:part-02@en",
-        "contentType": "character-journey",
-        "animes": [
-          "blackclover"
-        ],
-        "characters": [
-          "blackclover:yami-sukehiro"
-        ],
-        "reasons": [
-          "JOURNEY_PART_ORDER",
-          "MAX_SAME_CHARACTER_STREAK"
-        ],
-        "messages": [
-          "sequence: Part 2 before Part 1 (never publish parts out of order)",
-          "character streak: blackclover:yami-sukehiro is in the last 1 item(s) (max 1)"
-        ],
-        "potentialScore": 62
-      },
-      {
-        "renderId": "character-journey:bleach:yasutora-chad-sado:part-01@en",
-        "contentType": "character-journey",
-        "animes": [
-          "bleach"
-        ],
-        "characters": [
-          "bleach:yasutora-chad-sado"
-        ],
-        "reasons": [
-          "MAX_SAME_CHARACTER_STREAK"
-        ],
-        "messages": [
-          "character streak: bleach:yasutora-chad-sado is in the last 1 item(s) (max 1)"
-        ],
-        "potentialScore": 62
-      },
-      {
-        "renderId": "character-journey:bleach:yasutora-chad-sado:part-02@en",
-        "contentType": "character-journey",
-        "animes": [
-          "bleach"
-        ],
-        "characters": [
-          "bleach:yasutora-chad-sado"
-        ],
-        "reasons": [
-          "JOURNEY_PART_ORDER",
-          "MAX_SAME_CHARACTER_STREAK"
-        ],
-        "messages": [
-          "sequence: Part 2 before Part 1 (never publish parts out of order)",
-          "character streak: bleach:yasutora-chad-sado is in the last 1 item(s) (max 1)"
-        ],
-        "potentialScore": 62
-      },
-      {
-        "renderId": "character-versus:attackontitan:armin-arlert-vs-blackclover-yami-sukehiro@en",
-        "contentType": "character-versus",
-        "animes": [
-          "attackontitan",
-          "blackclover"
-        ],
-        "characters": [
-          "attackontitan:armin-arlert",
-          "blackclover:yami-sukehiro"
-        ],
-        "reasons": [
-          "MAX_SAME_CHARACTER_STREAK"
-        ],
-        "messages": [
-          "character streak: blackclover:yami-sukehiro is in the last 1 item(s) (max 1)"
-        ],
-        "potentialScore": 62
-      },
-      {
-        "renderId": "character-versus:attackontitan:armin-arlert-vs-bleach-yasutora-chad-sado@en",
-        "contentType": "character-versus",
-        "animes": [
-          "attackontitan",
-          "bleach"
-        ],
-        "characters": [
-          "attackontitan:armin-arlert",
-          "bleach:yasutora-chad-sado"
-        ],
-        "reasons": [
-          "MAX_SAME_CHARACTER_STREAK"
-        ],
-        "messages": [
-          "character streak: bleach:yasutora-chad-sado is in the last 1 item(s) (max 1)"
-        ],
-        "potentialScore": 62
-      },
-      {
-        "renderId": "character-versus:attackontitan:mikasa-ackerman-vs-blackclover-yami-sukehiro@en",
-        "contentType": "character-versus",
-        "animes": [
-          "attackontitan",
-          "blackclover"
-        ],
-        "characters": [
-          "attackontitan:mikasa-ackerman",
-          "blackclover:yami-sukehiro"
-        ],
-        "reasons": [
-          "MAX_SAME_CHARACTER_STREAK"
-        ],
-        "messages": [
-          "character streak: blackclover:yami-sukehiro is in the last 1 item(s) (max 1)"
-        ],
-        "potentialScore": 62
-      },
-      {
-        "renderId": "character-versus:attackontitan:mikasa-ackerman-vs-bleach-yasutora-chad-sado@en",
-        "contentType": "character-versus",
-        "animes": [
-          "attackontitan",
-          "bleach"
-        ],
-        "characters": [
-          "attackontitan:mikasa-ackerman",
-          "bleach:yasutora-chad-sado"
-        ],
-        "reasons": [
-          "MAX_SAME_CHARACTER_STREAK"
-        ],
-        "messages": [
-          "character streak: bleach:yasutora-chad-sado is in the last 1 item(s) (max 1)"
-        ],
-        "potentialScore": 62
-      },
-      {
-        "renderId": "character-versus:attackontitan:reiner-braun-vs-bleach-yasutora-chad-sado@en",
-        "contentType": "character-versus",
-        "animes": [
-          "attackontitan",
-          "bleach"
-        ],
-        "characters": [
-          "attackontitan:reiner-braun",
-          "bleach:yasutora-chad-sado"
-        ],
-        "reasons": [
-          "MAX_SAME_CHARACTER_STREAK"
-        ],
-        "messages": [
-          "character streak: bleach:yasutora-chad-sado is in the last 1 item(s) (max 1)"
-        ],
-        "potentialScore": 62
-      },
-      {
-        "renderId": "character-versus:blackclover:yami-sukehiro-vs-sololeveling-sung-jinwoo@en",
-        "contentType": "character-versus",
-        "animes": [
-          "blackclover",
-          "sololeveling"
-        ],
-        "characters": [
-          "blackclover:yami-sukehiro",
-          "sololeveling:sung-jinwoo"
-        ],
-        "reasons": [
-          "MAX_SAME_CHARACTER_STREAK"
-        ],
-        "messages": [
-          "character streak: blackclover:yami-sukehiro is in the last 1 item(s) (max 1)"
-        ],
-        "potentialScore": 62
-      }
-    ],
-    "status": "selected",
-    "selectedId": "character-journey:sololeveling:cha-hae-in",
-    "renderId": "character-journey:sololeveling:cha-hae-in@en",
-    "contentType": "character-journey",
-    "animes": [
-      "sololeveling"
-    ],
-    "characters": [
-      "sololeveling:cha-hae-in"
-    ],
-    "score": 94.85,
-    "base": 78.85,
-    "reasons": [
-      "coldstart: novelty +23.0, jitter +5.8",
-      "+12 main character",
-      "+4 format below its target share (40% < 50%)"
-    ],
-    "ranked": [
-      {
-        "renderId": "character-journey:sololeveling:cha-hae-in@en",
-        "contentType": "character-journey",
-        "animes": [
-          "sololeveling"
-        ],
-        "score": 94.85,
-        "reasons": [
-          "coldstart: novelty +23.0, jitter +5.8",
-          "+12 main character",
-          "+4 format below its target share (40% < 50%)"
-        ]
-      },
-      {
-        "renderId": "character-journey:fullmetalalchemist:alphonse-elric:part-01@en",
-        "contentType": "character-journey",
-        "animes": [
-          "fullmetalalchemist"
-        ],
-        "score": 92.74,
-        "reasons": [
-          "coldstart: novelty +21.0, jitter +5.7",
-          "+12 main character",
-          "+4 format below its target share (40% < 50%)"
-        ]
-      },
-      {
-        "renderId": "character-journey:dragonball:baby@en",
-        "contentType": "character-journey",
-        "animes": [
-          "dragonball"
-        ],
-        "score": 92.44,
-        "reasons": [
-          "coldstart: novelty +20.5, jitter +5.9",
-          "+12 main character",
-          "+4 format below its target share (40% < 50%)"
-        ]
-      },
-      {
-        "renderId": "guess-character:sololeveling:sung-jinwoo@en",
-        "contentType": "guess-character",
-        "animes": [
-          "sololeveling"
-        ],
-        "score": 92.43,
-        "reasons": [
-          "coldstart: novelty +26.5, jitter +3.9",
-          "+12 main character"
-        ]
-      },
-      {
-        "renderId": "character-journey:attackontitan:bertolt-hoover@en",
-        "contentType": "character-journey",
-        "animes": [
-          "attackontitan"
-        ],
-        "score": 92.26,
-        "reasons": [
-          "coldstart: novelty +20.5, jitter +5.8",
-          "+12 main character",
-          "+4 format below its target share (40% < 50%)"
-        ]
-      },
-      {
-        "renderId": "character-journey:onepiece:jinbe@en",
-        "contentType": "character-journey",
-        "animes": [
-          "onepiece"
-        ],
-        "score": 92.19,
-        "reasons": [
-          "coldstart: novelty +21.0, jitter +5.2",
-          "+12 main character",
-          "+4 format below its target share (40% < 50%)"
-        ]
-      }
-    ],
-    "explanation": [
-      "Cold start: 0 scored video(s) < minimumSamples 8 → editorial/variety selection (performance not used yet).",
-      "bleach:yasutora-chad-sado, blackclover:yami-sukehiro excluded in every format (maxSameCharacterStreak 1).",
-      "Selected character-journey:sololeveling:cha-hae-in@en (character-journey, sololeveling) — coldstart, score 94.85 among 675 valid candidate(s)."
-    ]
-  },
-  "pick": {
-    "contentId": "character-journey:sololeveling:cha-hae-in",
-    "renderId": "character-journey:sololeveling:cha-hae-in@en",
-    "contentType": "character-journey",
-    "animes": [
-      "sololeveling"
-    ],
-    "characters": [
-      "sololeveling:cha-hae-in"
-    ],
-    "part": null,
-    "partCount": null,
-    "score": 94.85,
-    "reasons": [
-      "coldstart: novelty +23.0, jitter +5.8",
-      "+12 main character",
-      "+4 format below its target share (40% < 50%)"
-    ]
-  },
-  "request": {
-    "template": "characterJourney",
-    "anime": "sololeveling",
-    "subject": "cha-hae-in",
-    "locale": "en",
-    "hook": "Cha Hae-In visited 2 places across Solo Leveling.",
-    "hookType": "fact",
-    "hookId": "cj-fact-1",
-    "cta": "See every place on AniMapVerse.",
-    "ctaType": "site-visit",
-    "selection": {
-      "mode": "coldstart",
-      "score": 94.85,
-      "seed": "feed70:hf45f2a55:samples0"
-    },
-    "notes": "growth selector (coldstart): coldstart: novelty +23.0, jitter +5.8; +12 main character; +4 format below its target share (40% < 50%)"
-  },
-  "alternatives": [
-    {
-      "renderId": "character-journey:fullmetalalchemist:alphonse-elric:part-01@en",
-      "contentType": "character-journey",
-      "score": 92.74
-    },
-    {
-      "renderId": "character-journey:dragonball:baby@en",
-      "contentType": "character-journey",
-      "score": 92.44
-    },
-    {
-      "renderId": "guess-character:sololeveling:sung-jinwoo@en",
-      "contentType": "guess-character",
-      "score": 92.43
-    },
-    {
-      "renderId": "character-journey:attackontitan:bertolt-hoover@en",
-      "contentType": "character-journey",
-      "score": 92.26
-    },
-    {
-      "renderId": "character-journey:onepiece:jinbe@en",
-      "contentType": "character-journey",
-      "score": 92.19
-    }
-  ],
-  "eligible": 675
+  "seed": "",
+  "reason": "publish the existing render first: character-journey:sololeveling:cha-hae-in@en (it counts as today's video; no new content)",
+  "alternatives": [],
+  "rejected": {},
+  "considered": 0,
+  "eligible": 0,
+  "trace": null
 }
