@@ -1,19 +1,8 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-07T15:24:18.367Z",
-  "status": "ready",
+  "generatedAt": "2026-12-08T05:10:35.352Z",
+  "status": "backlog",
   "feedTail": [
-    {
-      "renderId": "guess-character:attackontitan:falco-grice@en",
-      "contentType": "guess-character",
-      "animes": [
-        "attackontitan"
-      ],
-      "characters": [
-        "attackontitan:falco-grice"
-      ],
-      "part": null
-    },
     {
       "renderId": "character-journey:jujutsukaisen:ryomen-sukuna@en",
       "contentType": "character-journey",
@@ -72,6 +61,19 @@
         "dragonball:beerus"
       ],
       "part": null
+    },
+    {
+      "renderId": "character-versus:bleach:yasutora-chad-sado-vs-blackclover-yami-sukehiro@en",
+      "contentType": "character-versus",
+      "animes": [
+        "bleach",
+        "blackclover"
+      ],
+      "characters": [
+        "bleach:yasutora-chad-sado",
+        "blackclover:yami-sukehiro"
+      ],
+      "part": null
     }
   ],
   "rules": {
@@ -92,483 +94,28 @@
     "error": null
   },
   "backlog": {
-    "unpublished": [],
+    "unpublished": [
+      {
+        "renderId": "character-versus:bleach:yasutora-chad-sado-vs-blackclover-yami-sukehiro@en",
+        "contentType": "character-versus",
+        "renderedAt": "2026-12-08T05:10:34.440Z",
+        "missing": [
+          "instagram",
+          "facebook",
+          "tiktok",
+          "youtube"
+        ]
+      }
+    ],
     "unfinished": [],
     "inProgress": []
   },
   "mode": "coldstart",
-  "seed": "feed69:character-journey:dragonball:beerus@en:samples0",
-  "rejected": {
-    "JOURNEY_PART_ORDER": 35
-  },
-  "considered": 751,
-  "trace": {
-    "traceVersion": 1,
-    "mode": "coldstart",
-    "seed": "feed69:character-journey:dragonball:beerus@en:samples0",
-    "analytics": {
-      "coldStart": true,
-      "samples": 0,
-      "contents": 0,
-      "minimumSamples": 8
-    },
-    "recent": [
-      {
-        "renderId": "guess-character:attackontitan:falco-grice@en",
-        "contentType": "guess-character",
-        "animes": [
-          "attackontitan"
-        ],
-        "characters": [
-          "attackontitan:falco-grice"
-        ]
-      },
-      {
-        "renderId": "character-journey:jujutsukaisen:ryomen-sukuna@en",
-        "contentType": "character-journey",
-        "animes": [
-          "jujutsukaisen"
-        ],
-        "characters": [
-          "jujutsukaisen:ryomen-sukuna"
-        ]
-      },
-      {
-        "renderId": "character-versus:dragonball:piccolo-vs-fullmetalalchemist-scar@en",
-        "contentType": "character-versus",
-        "animes": [
-          "dragonball",
-          "fullmetalalchemist"
-        ],
-        "characters": [
-          "dragonball:piccolo",
-          "fullmetalalchemist:scar"
-        ]
-      },
-      {
-        "renderId": "character-journey:onepiece:nico-robin:part-01@en",
-        "contentType": "character-journey",
-        "animes": [
-          "onepiece"
-        ],
-        "characters": [
-          "onepiece:nico-robin"
-        ]
-      },
-      {
-        "renderId": "character-versus:naruto:obito-uchiha-vs-attackontitan-armin-arlert@en",
-        "contentType": "character-versus",
-        "animes": [
-          "naruto",
-          "attackontitan"
-        ],
-        "characters": [
-          "naruto:obito-uchiha",
-          "attackontitan:armin-arlert"
-        ]
-      },
-      {
-        "renderId": "character-journey:dragonball:beerus@en",
-        "contentType": "character-journey",
-        "animes": [
-          "dragonball"
-        ],
-        "characters": [
-          "dragonball:beerus"
-        ]
-      }
-    ],
-    "constraints": {
-      "sameAnimeStreak": {
-        "animes": [
-          "dragonball"
-        ],
-        "length": 1
-      },
-      "forcedAnimeRotation": false,
-      "blockedAnimes": [],
-      "blockedCharacters": [
-        "dragonball:beerus"
-      ],
-      "characterCooldown": [
-        "attackontitan:falco-grice",
-        "jujutsukaisen:ryomen-sukuna",
-        "dragonball:piccolo",
-        "fullmetalalchemist:scar",
-        "onepiece:nico-robin",
-        "naruto:obito-uchiha",
-        "attackontitan:armin-arlert",
-        "dragonball:beerus"
-      ],
-      "contentTypeStreak": {
-        "contentType": "character-journey",
-        "length": 1
-      }
-    },
-    "hardRulesTriggered": {
-      "JOURNEY_PART_ORDER": 35
-    },
-    "candidates": {
-      "considered": 751,
-      "eligible": 716,
-      "byContentType": {
-        "character-journey": {
-          "considered": 418,
-          "eligible": 383
-        },
-        "guess-character": {
-          "considered": 76,
-          "eligible": 76
-        },
-        "character-versus": {
-          "considered": 257,
-          "eligible": 257
-        }
-      }
-    },
-    "excluded": [
-      {
-        "renderId": "character-journey:blackclover:asta:part-02@en",
-        "contentType": "character-journey",
-        "animes": [
-          "blackclover"
-        ],
-        "characters": [
-          "blackclover:asta"
-        ],
-        "reasons": [
-          "JOURNEY_PART_ORDER"
-        ],
-        "messages": [
-          "sequence: Part 2 before Part 1 (never publish parts out of order)"
-        ],
-        "potentialScore": 62
-      },
-      {
-        "renderId": "character-journey:blackclover:asta:part-03@en",
-        "contentType": "character-journey",
-        "animes": [
-          "blackclover"
-        ],
-        "characters": [
-          "blackclover:asta"
-        ],
-        "reasons": [
-          "JOURNEY_PART_ORDER"
-        ],
-        "messages": [
-          "sequence: Part 3 before Part 2 (never publish parts out of order)"
-        ],
-        "potentialScore": 62
-      },
-      {
-        "renderId": "character-journey:blackclover:noelle-silva:part-02@en",
-        "contentType": "character-journey",
-        "animes": [
-          "blackclover"
-        ],
-        "characters": [
-          "blackclover:noelle-silva"
-        ],
-        "reasons": [
-          "JOURNEY_PART_ORDER"
-        ],
-        "messages": [
-          "sequence: Part 2 before Part 1 (never publish parts out of order)"
-        ],
-        "potentialScore": 62
-      },
-      {
-        "renderId": "character-journey:blackclover:yami-sukehiro:part-02@en",
-        "contentType": "character-journey",
-        "animes": [
-          "blackclover"
-        ],
-        "characters": [
-          "blackclover:yami-sukehiro"
-        ],
-        "reasons": [
-          "JOURNEY_PART_ORDER"
-        ],
-        "messages": [
-          "sequence: Part 2 before Part 1 (never publish parts out of order)"
-        ],
-        "potentialScore": 62
-      },
-      {
-        "renderId": "character-journey:bleach:byakuya-kuchiki:part-02@en",
-        "contentType": "character-journey",
-        "animes": [
-          "bleach"
-        ],
-        "characters": [
-          "bleach:byakuya-kuchiki"
-        ],
-        "reasons": [
-          "JOURNEY_PART_ORDER"
-        ],
-        "messages": [
-          "sequence: Part 2 before Part 1 (never publish parts out of order)"
-        ],
-        "potentialScore": 62
-      },
-      {
-        "renderId": "character-journey:bleach:ichigo-kurosaki:part-02@en",
-        "contentType": "character-journey",
-        "animes": [
-          "bleach"
-        ],
-        "characters": [
-          "bleach:ichigo-kurosaki"
-        ],
-        "reasons": [
-          "JOURNEY_PART_ORDER"
-        ],
-        "messages": [
-          "sequence: Part 2 before Part 1 (never publish parts out of order)"
-        ],
-        "potentialScore": 62
-      },
-      {
-        "renderId": "character-journey:bleach:ichigo-kurosaki:part-03@en",
-        "contentType": "character-journey",
-        "animes": [
-          "bleach"
-        ],
-        "characters": [
-          "bleach:ichigo-kurosaki"
-        ],
-        "reasons": [
-          "JOURNEY_PART_ORDER"
-        ],
-        "messages": [
-          "sequence: Part 3 before Part 2 (never publish parts out of order)"
-        ],
-        "potentialScore": 62
-      },
-      {
-        "renderId": "character-journey:bleach:ichigo-kurosaki:part-04@en",
-        "contentType": "character-journey",
-        "animes": [
-          "bleach"
-        ],
-        "characters": [
-          "bleach:ichigo-kurosaki"
-        ],
-        "reasons": [
-          "JOURNEY_PART_ORDER"
-        ],
-        "messages": [
-          "sequence: Part 4 before Part 3 (never publish parts out of order)"
-        ],
-        "potentialScore": 62
-      },
-      {
-        "renderId": "character-journey:bleach:orihime-inoue:part-02@en",
-        "contentType": "character-journey",
-        "animes": [
-          "bleach"
-        ],
-        "characters": [
-          "bleach:orihime-inoue"
-        ],
-        "reasons": [
-          "JOURNEY_PART_ORDER"
-        ],
-        "messages": [
-          "sequence: Part 2 before Part 1 (never publish parts out of order)"
-        ],
-        "potentialScore": 62
-      },
-      {
-        "renderId": "character-journey:bleach:renji-abarai:part-02@en",
-        "contentType": "character-journey",
-        "animes": [
-          "bleach"
-        ],
-        "characters": [
-          "bleach:renji-abarai"
-        ],
-        "reasons": [
-          "JOURNEY_PART_ORDER"
-        ],
-        "messages": [
-          "sequence: Part 2 before Part 1 (never publish parts out of order)"
-        ],
-        "potentialScore": 62
-      }
-    ],
-    "status": "selected",
-    "selectedId": "character-versus:bleach:yasutora-chad-sado-vs-blackclover-yami-sukehiro",
-    "renderId": "character-versus:bleach:yasutora-chad-sado-vs-blackclover-yami-sukehiro@en",
-    "contentType": "character-versus",
-    "animes": [
-      "bleach",
-      "blackclover"
-    ],
-    "characters": [
-      "bleach:yasutora-chad-sado",
-      "blackclover:yami-sukehiro"
-    ],
-    "score": 91.89,
-    "base": 79.89,
-    "reasons": [
-      "coldstart: novelty +24.0, jitter +5.9",
-      "+12 main character"
-    ],
-    "ranked": [
-      {
-        "renderId": "character-versus:bleach:yasutora-chad-sado-vs-blackclover-yami-sukehiro@en",
-        "contentType": "character-versus",
-        "animes": [
-          "bleach",
-          "blackclover"
-        ],
-        "score": 91.89,
-        "reasons": [
-          "coldstart: novelty +24.0, jitter +5.9",
-          "+12 main character"
-        ]
-      },
-      {
-        "renderId": "character-versus:hunterxhunter:kurapika-vs-blackclover-yami-sukehiro@en",
-        "contentType": "character-versus",
-        "animes": [
-          "hunterxhunter",
-          "blackclover"
-        ],
-        "score": 91.83,
-        "reasons": [
-          "coldstart: novelty +24.0, jitter +5.8",
-          "+12 main character"
-        ]
-      },
-      {
-        "renderId": "character-versus:fullmetalalchemist:edward-elric-vs-blackclover-noelle-silva@en",
-        "contentType": "character-versus",
-        "animes": [
-          "fullmetalalchemist",
-          "blackclover"
-        ],
-        "score": 91.82,
-        "reasons": [
-          "coldstart: novelty +24.0, jitter +5.8",
-          "+12 main character"
-        ]
-      },
-      {
-        "renderId": "character-versus:onepiece:sanji-vs-bleach-rukia-kuchiki@en",
-        "contentType": "character-versus",
-        "animes": [
-          "onepiece",
-          "bleach"
-        ],
-        "score": 91.78,
-        "reasons": [
-          "coldstart: novelty +24.0, jitter +5.8",
-          "+12 main character"
-        ]
-      },
-      {
-        "renderId": "character-versus:hunterxhunter:gon-freecss-vs-bleach-yasutora-chad-sado@en",
-        "contentType": "character-versus",
-        "animes": [
-          "hunterxhunter",
-          "bleach"
-        ],
-        "score": 91.77,
-        "reasons": [
-          "coldstart: novelty +24.0, jitter +5.8",
-          "+12 main character"
-        ]
-      },
-      {
-        "renderId": "character-versus:onepiece:sanji-vs-blackclover-noelle-silva@en",
-        "contentType": "character-versus",
-        "animes": [
-          "onepiece",
-          "blackclover"
-        ],
-        "score": 91.76,
-        "reasons": [
-          "coldstart: novelty +24.0, jitter +5.8",
-          "+12 main character"
-        ]
-      }
-    ],
-    "explanation": [
-      "Cold start: 0 scored video(s) < minimumSamples 8 → editorial/variety selection (performance not used yet).",
-      "dragonball:beerus excluded in every format (maxSameCharacterStreak 1).",
-      "Selected character-versus:bleach:yasutora-chad-sado-vs-blackclover-yami-sukehiro@en (character-versus, bleach + blackclover) — coldstart, score 91.89 among 716 valid candidate(s)."
-    ]
-  },
-  "pick": {
-    "contentId": "character-versus:bleach:yasutora-chad-sado-vs-blackclover-yami-sukehiro",
-    "renderId": "character-versus:bleach:yasutora-chad-sado-vs-blackclover-yami-sukehiro@en",
-    "contentType": "character-versus",
-    "animes": [
-      "bleach",
-      "blackclover"
-    ],
-    "characters": [
-      "bleach:yasutora-chad-sado",
-      "blackclover:yami-sukehiro"
-    ],
-    "part": null,
-    "partCount": null,
-    "score": 91.89,
-    "reasons": [
-      "coldstart: novelty +24.0, jitter +5.9",
-      "+12 main character"
-    ]
-  },
-  "request": {
-    "template": "characterVersus",
-    "anime": "bleach",
-    "subject": "yasutora-chad-sado",
-    "opponent": {
-      "anime": "blackclover",
-      "subject": "yami-sukehiro"
-    },
-    "locale": "en",
-    "hook": "Yasutora \"Chad\" Sado or Yami Sukehiro: who explored more of their world?",
-    "hookType": "curiosity",
-    "hookId": "cv-curiosity-1",
-    "cta": "Who should compete next?",
-    "ctaType": "comment-next-matchup",
-    "selection": {
-      "mode": "coldstart",
-      "score": 91.89,
-      "seed": "feed69:character-journey:dragonball:beerus@en:samples0"
-    },
-    "notes": "growth selector (coldstart): coldstart: novelty +24.0, jitter +5.9; +12 main character"
-  },
-  "alternatives": [
-    {
-      "renderId": "character-versus:hunterxhunter:kurapika-vs-blackclover-yami-sukehiro@en",
-      "contentType": "character-versus",
-      "score": 91.83
-    },
-    {
-      "renderId": "character-versus:fullmetalalchemist:edward-elric-vs-blackclover-noelle-silva@en",
-      "contentType": "character-versus",
-      "score": 91.82
-    },
-    {
-      "renderId": "character-versus:onepiece:sanji-vs-bleach-rukia-kuchiki@en",
-      "contentType": "character-versus",
-      "score": 91.78
-    },
-    {
-      "renderId": "character-versus:hunterxhunter:gon-freecss-vs-bleach-yasutora-chad-sado@en",
-      "contentType": "character-versus",
-      "score": 91.77
-    },
-    {
-      "renderId": "character-versus:onepiece:sanji-vs-blackclover-noelle-silva@en",
-      "contentType": "character-versus",
-      "score": 91.76
-    }
-  ],
-  "eligible": 716
+  "seed": "",
+  "reason": "publish the existing render first: character-versus:bleach:yasutora-chad-sado-vs-blackclover-yami-sukehiro@en (it counts as today's video; no new content)",
+  "alternatives": [],
+  "rejected": {},
+  "considered": 0,
+  "eligible": 0,
+  "trace": null
 }

@@ -5964,6 +5964,89 @@
         }
       ]
     },
+    "character-versus:bleach:yasutora-chad-sado-vs-blackclover-yami-sukehiro@en": {
+      "renderId": "character-versus:bleach:yasutora-chad-sado-vs-blackclover-yami-sukehiro@en",
+      "contentId": "character-versus:bleach:yasutora-chad-sado-vs-blackclover-yami-sukehiro",
+      "template": "characterVersus",
+      "anime": "bleach",
+      "subject": "yasutora-chad-sado-vs-blackclover-yami-sukehiro",
+      "locale": "en",
+      "variant": null,
+      "segment": null,
+      "segmentFingerprint": null,
+      "createdAt": "2026-12-08T05:09:11.537Z",
+      "updatedAt": "2026-12-08T05:10:34.440Z",
+      "renderStatus": "rendered",
+      "renderedAt": "2026-12-08T05:10:34.440Z",
+      "outputFile": "tools/social-engine/output/bleach_yasutora-chad-sado-vs-blackclover-yami-sukehiro_character-versus_en.mp4",
+      "manifestFile": "tools/social-engine/output/bleach_yasutora-chad-sado-vs-blackclover-yami-sukehiro_character-versus_en.manifest.json",
+      "sourceFile": "0075-bleach_yasutora-chad-sado_vs_blackclover_yami-sukehiro_character-versus_en.json",
+      "durationSeconds": 22,
+      "attempts": 1,
+      "lastError": null,
+      "artifact": {
+        "name": "animapverse-social-render-47991931276-1",
+        "runId": "47991931276",
+        "runAttempt": "1",
+        "runUrl": "https://github.com/LucaSartorio/MindMapsAnime/actions/runs/47991931276",
+        "video": "videos/bleach_yasutora-chad-sado-vs-blackclover-yami-sukehiro_character-versus_en.mp4",
+        "manifest": "manifests/bleach_yasutora-chad-sado-vs-blackclover-yami-sukehiro_character-versus_en.manifest.json",
+        "sha256": "4a270e051375f0c17e42698a4008058eebcff6cb45eb668da3cab17314c73400",
+        "cover": "covers/bleach_yasutora-chad-sado-vs-blackclover-yami-sukehiro_character-versus_en.cover.png",
+        "expiresAt": "2027-01-07T05:10:34.440Z"
+      },
+      "social": {
+        "contentType": "character-versus",
+        "animes": [
+          "bleach",
+          "blackclover"
+        ],
+        "characters": [
+          "bleach:yasutora-chad-sado",
+          "blackclover:yami-sukehiro"
+        ],
+        "characterNames": [
+          "Yasutora \"Chad\" Sado",
+          "Yami Sukehiro"
+        ],
+        "part": null,
+        "partCount": null,
+        "hookType": "curiosity",
+        "hookId": "cv-curiosity-1",
+        "hook": "Yasutora \"Chad\" Sado or Yami Sukehiro: who explored more of their world?",
+        "ctaType": "comment-next-matchup",
+        "cta": "Who should compete next?",
+        "durationSeconds": 22,
+        "selection": {
+          "mode": "coldstart",
+          "score": 91.89,
+          "seed": "feed69:character-journey:dragonball:beerus@en:samples0"
+        },
+        "platformMetadata": {
+          "instagramCaption": "Yasutora \"Chad\" Sado or Yami Sukehiro: who explored more of their world?\n\nYasutora \"Chad\" Sado (Bleach) vs Yami Sukehiro (Black Clover): every place on the map, one winner.\n\nWho should compete next? Drop a match-up 👇\n\nSave it for your next rewatch.\n\n#bleach #blackclover #yasutorachadsado #yamisukehiro #anime #animemap #AniMapVerse",
+          "tiktokCaption": "Yasutora \"Chad\" Sado or Yami Sukehiro: who explored more of their world? Who should compete next? Drop a match-up 👇 #bleach #blackclover #yasutorachadsado #yamisukehiro #anime",
+          "youtubeTitle": "Yasutora \"Chad\" Sado vs Yami Sukehiro: Who Travelled More? ⚔️",
+          "youtubeDescription": "Yasutora \"Chad\" Sado or Yami Sukehiro: who explored more of their world?\n\nYasutora \"Chad\" Sado (Bleach) vs Yami Sukehiro (Black Clover): every place on the map, one winner.\n\nWho should compete next? Drop a match-up 👇\n\nInteractive map: https://animapverse.com\n\n#bleach #blackclover #yasutorachadsado",
+          "facebookCaption": "Yasutora \"Chad\" Sado or Yami Sukehiro: who explored more of their world?\n\nYasutora \"Chad\" Sado (Bleach) vs Yami Sukehiro (Black Clover): every place on the map, one winner.\n\nWho should compete next? Drop a match-up 👇\n\nInteractive map: https://animapverse.com",
+          "hashtags": [
+            "#bleach",
+            "#blackclover",
+            "#yasutorachadsado",
+            "#yamisukehiro",
+            "#anime",
+            "#animemap",
+            "#AniMapVerse"
+          ],
+          "youtube": {
+            "madeForKids": false
+          },
+          "madeForKids": false
+        }
+      },
+      "publicationStatus": "notPublished",
+      "publishedAt": null,
+      "platforms": []
+    },
     "character-versus:dragonball:piccolo-vs-bleach-ichigo-kurosaki@en": {
       "renderId": "character-versus:dragonball:piccolo-vs-bleach-ichigo-kurosaki@en",
       "contentId": "character-versus:dragonball:piccolo-vs-bleach-ichigo-kurosaki",

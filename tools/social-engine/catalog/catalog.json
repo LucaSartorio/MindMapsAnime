@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-07T15:24:18.367Z",
+  "generatedAt": "2026-12-08T05:10:35.352Z",
   "locales": [
     "en",
     "it"
@@ -30281,13 +30281,28 @@
             "placesA": 8,
             "placesB": 8
           },
-          "renderedLocales": [],
+          "renderedLocales": [
+            "en"
+          ],
           "scheduledLocales": [],
           "publishedLocales": [],
           "queuedLocales": [],
-          "renderedBefore": false,
+          "renderedBefore": true,
           "publishedBefore": false,
-          "publication": [],
+          "publication": [
+            {
+              "renderId": "character-versus:bleach:yasutora-chad-sado-vs-blackclover-yami-sukehiro@en",
+              "locale": "en",
+              "variant": null,
+              "status": "notPublished",
+              "platforms": {
+                "instagram": "notScheduled",
+                "facebook": "notScheduled",
+                "tiktok": "notScheduled",
+                "youtube": "notScheduled"
+              }
+            }
+          ],
           "request": {
             "subject": "yasutora-chad-sado",
             "opponent": {
@@ -30919,15 +30934,70 @@
       "metricool"
     ],
     "summary": {
-      "rendered": 74,
+      "rendered": 75,
       "unavailable": 5,
-      "notPublished": 5,
+      "notPublished": 6,
       "scheduled": 63,
       "partiallyPublished": 3,
       "published": 3,
       "failed": 0
     },
-    "ready": [],
+    "ready": [
+      {
+        "renderId": "character-versus:bleach:yasutora-chad-sado-vs-blackclover-yami-sukehiro@en",
+        "contentId": "character-versus:bleach:yasutora-chad-sado-vs-blackclover-yami-sukehiro",
+        "anime": "bleach",
+        "subject": "yasutora-chad-sado-vs-blackclover-yami-sukehiro",
+        "subjectName": "Yasutora \"Chad\" Sado vs Yami Sukehiro",
+        "locale": "en",
+        "variant": null,
+        "segment": null,
+        "partNumber": null,
+        "partCount": null,
+        "renderedAt": "2026-12-08T05:10:34.440Z",
+        "durationSeconds": 22,
+        "publicationStatus": "notPublished",
+        "platforms": {
+          "instagram": "notScheduled",
+          "facebook": "notScheduled",
+          "tiktok": "notScheduled",
+          "youtube": "notScheduled"
+        },
+        "artifact": {
+          "name": "animapverse-social-render-47991931276-1",
+          "runId": "47991931276",
+          "runAttempt": "1",
+          "runUrl": "https://github.com/LucaSartorio/MindMapsAnime/actions/runs/47991931276",
+          "video": "videos/bleach_yasutora-chad-sado-vs-blackclover-yami-sukehiro_character-versus_en.mp4",
+          "manifest": "manifests/bleach_yasutora-chad-sado-vs-blackclover-yami-sukehiro_character-versus_en.manifest.json",
+          "sha256": "4a270e051375f0c17e42698a4008058eebcff6cb45eb668da3cab17314c73400",
+          "cover": "covers/bleach_yasutora-chad-sado-vs-blackclover-yami-sukehiro_character-versus_en.cover.png",
+          "expiresAt": "2027-01-07T05:10:34.440Z"
+        },
+        "contentType": "character-versus",
+        "platformMetadata": {
+          "instagramCaption": "Yasutora \"Chad\" Sado or Yami Sukehiro: who explored more of their world?\n\nYasutora \"Chad\" Sado (Bleach) vs Yami Sukehiro (Black Clover): every place on the map, one winner.\n\nWho should compete next? Drop a match-up 👇\n\nSave it for your next rewatch.\n\n#bleach #blackclover #yasutorachadsado #yamisukehiro #anime #animemap #AniMapVerse",
+          "tiktokCaption": "Yasutora \"Chad\" Sado or Yami Sukehiro: who explored more of their world? Who should compete next? Drop a match-up 👇 #bleach #blackclover #yasutorachadsado #yamisukehiro #anime",
+          "youtubeTitle": "Yasutora \"Chad\" Sado vs Yami Sukehiro: Who Travelled More? ⚔️",
+          "youtubeDescription": "Yasutora \"Chad\" Sado or Yami Sukehiro: who explored more of their world?\n\nYasutora \"Chad\" Sado (Bleach) vs Yami Sukehiro (Black Clover): every place on the map, one winner.\n\nWho should compete next? Drop a match-up 👇\n\nInteractive map: https://animapverse.com\n\n#bleach #blackclover #yasutorachadsado",
+          "facebookCaption": "Yasutora \"Chad\" Sado or Yami Sukehiro: who explored more of their world?\n\nYasutora \"Chad\" Sado (Bleach) vs Yami Sukehiro (Black Clover): every place on the map, one winner.\n\nWho should compete next? Drop a match-up 👇\n\nInteractive map: https://animapverse.com",
+          "hashtags": [
+            "#bleach",
+            "#blackclover",
+            "#yasutorachadsado",
+            "#yamisukehiro",
+            "#anime",
+            "#animemap",
+            "#AniMapVerse"
+          ],
+          "youtube": {
+            "madeForKids": false
+          },
+          "madeForKids": false
+        },
+        "waitFor": {}
+      }
+    ],
     "unavailable": [
       {
         "renderId": "character-journey:naruto:itachi-uchiha@it",
