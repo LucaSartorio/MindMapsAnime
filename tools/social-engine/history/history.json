@@ -3614,6 +3614,84 @@
         }
       ]
     },
+    "character-journey:onepiece:jinbe@en": {
+      "renderId": "character-journey:onepiece:jinbe@en",
+      "contentId": "character-journey:onepiece:jinbe",
+      "template": "characterJourney",
+      "anime": "onepiece",
+      "subject": "jinbe",
+      "locale": "en",
+      "variant": null,
+      "segment": null,
+      "segmentFingerprint": null,
+      "createdAt": "2026-12-09T15:07:47.130Z",
+      "updatedAt": "2026-12-09T15:11:22.609Z",
+      "renderStatus": "rendered",
+      "renderedAt": "2026-12-09T15:11:22.609Z",
+      "outputFile": "tools/social-engine/output/onepiece_jinbe_character-journey_en.mp4",
+      "manifestFile": "tools/social-engine/output/onepiece_jinbe_character-journey_en.manifest.json",
+      "sourceFile": "0078-onepiece_jinbe_character-journey_en.json",
+      "durationSeconds": 33,
+      "attempts": 1,
+      "lastError": null,
+      "artifact": {
+        "name": "animapverse-social-render-48332285786-1",
+        "runId": "48332285786",
+        "runAttempt": "1",
+        "runUrl": "https://github.com/LucaSartorio/MindMapsAnime/actions/runs/48332285786",
+        "video": "videos/onepiece_jinbe_character-journey_en.mp4",
+        "manifest": "manifests/onepiece_jinbe_character-journey_en.manifest.json",
+        "sha256": "e25362bf4ca242ccc644b8cb088473f251b5dcfd5ecc56c225f1efc71e4ecdf7",
+        "cover": "covers/onepiece_jinbe_character-journey_en.cover.png",
+        "expiresAt": "2027-01-08T15:11:22.609Z"
+      },
+      "social": {
+        "contentType": "character-journey",
+        "animes": [
+          "onepiece"
+        ],
+        "characters": [
+          "onepiece:jinbe"
+        ],
+        "characterNames": [
+          "Jinbe"
+        ],
+        "part": null,
+        "partCount": null,
+        "hookType": "question",
+        "hookId": "cj-question-3",
+        "hook": "How well do you know where Jinbe has been?",
+        "ctaType": "comment-missed-location",
+        "cta": "Which location did we miss?",
+        "durationSeconds": 33,
+        "selection": {
+          "mode": "coldstart",
+          "score": 91.93,
+          "seed": "feed72:guess-character:bleach:uryu-ishida@en:samples0"
+        },
+        "platformMetadata": {
+          "instagramCaption": "How well do you know where Jinbe has been?\n\nJinbe's journey across One Piece: 7 places on the world map.\n\nWhich location did we miss? 👇\n\nSave it for your next rewatch.\n\n#onepiece #jinbe #anime #animemap #AniMapVerse",
+          "tiktokCaption": "How well do you know where Jinbe has been? Which location did we miss? 👇 #onepiece #jinbe #anime #animemap #AniMapVerse",
+          "youtubeTitle": "Every Place Jinbe Visited 🏴‍☠️ | One Piece Journey",
+          "youtubeDescription": "How well do you know where Jinbe has been?\n\nJinbe's journey across One Piece: 7 places on the world map.\n\nWhich location did we miss? 👇\n\nInteractive map: https://animapverse.com/en/one-piece/characters/jinbe\n\n#onepiece #jinbe #anime",
+          "facebookCaption": "How well do you know where Jinbe has been?\n\nJinbe's journey across One Piece: 7 places on the world map.\n\nWhich location did we miss? 👇\n\nInteractive map: https://animapverse.com/en/one-piece/characters/jinbe",
+          "hashtags": [
+            "#onepiece",
+            "#jinbe",
+            "#anime",
+            "#animemap",
+            "#AniMapVerse"
+          ],
+          "youtube": {
+            "madeForKids": false
+          },
+          "madeForKids": false
+        }
+      },
+      "publicationStatus": "notPublished",
+      "publishedAt": null,
+      "platforms": []
+    },
     "character-journey:onepiece:monkey-d-luffy:part-01@en": {
       "renderId": "character-journey:onepiece:monkey-d-luffy:part-01@en",
       "contentId": "character-journey:onepiece:monkey-d-luffy:part-01",

@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-09T06:25:58.239Z",
+  "generatedAt": "2026-12-09T15:11:23.865Z",
   "locales": [
     "en",
     "it"
@@ -5654,13 +5654,28 @@
             "arcs": 6,
             "journeyArcs": 6
           },
-          "renderedLocales": [],
+          "renderedLocales": [
+            "en"
+          ],
           "scheduledLocales": [],
           "publishedLocales": [],
           "queuedLocales": [],
-          "renderedBefore": false,
+          "renderedBefore": true,
           "publishedBefore": false,
-          "publication": []
+          "publication": [
+            {
+              "renderId": "character-journey:onepiece:jinbe@en",
+              "locale": "en",
+              "variant": null,
+              "status": "notPublished",
+              "platforms": {
+                "instagram": "notScheduled",
+                "facebook": "notScheduled",
+                "tiktok": "notScheduled",
+                "youtube": "notScheduled"
+              }
+            }
+          ]
         },
         {
           "id": "character-journey:onepiece:silvers-rayleigh",
@@ -30970,15 +30985,68 @@
       "metricool"
     ],
     "summary": {
-      "rendered": 77,
+      "rendered": 78,
       "unavailable": 5,
-      "notPublished": 5,
+      "notPublished": 6,
       "scheduled": 66,
       "partiallyPublished": 3,
       "published": 3,
       "failed": 0
     },
-    "ready": [],
+    "ready": [
+      {
+        "renderId": "character-journey:onepiece:jinbe@en",
+        "contentId": "character-journey:onepiece:jinbe",
+        "anime": "onepiece",
+        "subject": "jinbe",
+        "subjectName": "Jinbe",
+        "locale": "en",
+        "variant": null,
+        "segment": null,
+        "partNumber": null,
+        "partCount": null,
+        "renderedAt": "2026-12-09T15:11:22.609Z",
+        "durationSeconds": 33,
+        "publicationStatus": "notPublished",
+        "platforms": {
+          "instagram": "notScheduled",
+          "facebook": "notScheduled",
+          "tiktok": "notScheduled",
+          "youtube": "notScheduled"
+        },
+        "artifact": {
+          "name": "animapverse-social-render-48332285786-1",
+          "runId": "48332285786",
+          "runAttempt": "1",
+          "runUrl": "https://github.com/LucaSartorio/MindMapsAnime/actions/runs/48332285786",
+          "video": "videos/onepiece_jinbe_character-journey_en.mp4",
+          "manifest": "manifests/onepiece_jinbe_character-journey_en.manifest.json",
+          "sha256": "e25362bf4ca242ccc644b8cb088473f251b5dcfd5ecc56c225f1efc71e4ecdf7",
+          "cover": "covers/onepiece_jinbe_character-journey_en.cover.png",
+          "expiresAt": "2027-01-08T15:11:22.609Z"
+        },
+        "contentType": "character-journey",
+        "platformMetadata": {
+          "instagramCaption": "How well do you know where Jinbe has been?\n\nJinbe's journey across One Piece: 7 places on the world map.\n\nWhich location did we miss? 👇\n\nSave it for your next rewatch.\n\n#onepiece #jinbe #anime #animemap #AniMapVerse",
+          "tiktokCaption": "How well do you know where Jinbe has been? Which location did we miss? 👇 #onepiece #jinbe #anime #animemap #AniMapVerse",
+          "youtubeTitle": "Every Place Jinbe Visited 🏴‍☠️ | One Piece Journey",
+          "youtubeDescription": "How well do you know where Jinbe has been?\n\nJinbe's journey across One Piece: 7 places on the world map.\n\nWhich location did we miss? 👇\n\nInteractive map: https://animapverse.com/en/one-piece/characters/jinbe\n\n#onepiece #jinbe #anime",
+          "facebookCaption": "How well do you know where Jinbe has been?\n\nJinbe's journey across One Piece: 7 places on the world map.\n\nWhich location did we miss? 👇\n\nInteractive map: https://animapverse.com/en/one-piece/characters/jinbe",
+          "hashtags": [
+            "#onepiece",
+            "#jinbe",
+            "#anime",
+            "#animemap",
+            "#AniMapVerse"
+          ],
+          "youtube": {
+            "madeForKids": false
+          },
+          "madeForKids": false
+        },
+        "waitFor": {}
+      }
+    ],
     "unavailable": [
       {
         "renderId": "character-journey:naruto:itachi-uchiha@it",
