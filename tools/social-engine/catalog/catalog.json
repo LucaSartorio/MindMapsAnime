@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-08T16:30:00.530Z",
+  "generatedAt": "2026-12-09T05:06:51.125Z",
   "locales": [
     "en",
     "it"
@@ -19208,13 +19208,28 @@
             "places": 5,
             "clues": 5
           },
-          "renderedLocales": [],
+          "renderedLocales": [
+            "en"
+          ],
           "scheduledLocales": [],
           "publishedLocales": [],
           "queuedLocales": [],
-          "renderedBefore": false,
+          "renderedBefore": true,
           "publishedBefore": false,
-          "publication": []
+          "publication": [
+            {
+              "renderId": "guess-character:bleach:uryu-ishida@en",
+              "locale": "en",
+              "variant": null,
+              "status": "notPublished",
+              "platforms": {
+                "instagram": "notScheduled",
+                "facebook": "notScheduled",
+                "tiktok": "notScheduled",
+                "youtube": "notScheduled"
+              }
+            }
+          ]
         },
         {
           "id": "guess-character:bleach:yasutora-chad-sado",
@@ -30953,15 +30968,67 @@
       "metricool"
     ],
     "summary": {
-      "rendered": 76,
+      "rendered": 77,
       "unavailable": 5,
-      "notPublished": 5,
+      "notPublished": 6,
       "scheduled": 65,
       "partiallyPublished": 3,
       "published": 3,
       "failed": 0
     },
-    "ready": [],
+    "ready": [
+      {
+        "renderId": "guess-character:bleach:uryu-ishida@en",
+        "contentId": "guess-character:bleach:uryu-ishida",
+        "anime": "bleach",
+        "subject": "uryu-ishida",
+        "subjectName": "Uryū Ishida",
+        "locale": "en",
+        "variant": null,
+        "segment": null,
+        "partNumber": null,
+        "partCount": null,
+        "renderedAt": "2026-12-09T05:06:50.238Z",
+        "durationSeconds": 24,
+        "publicationStatus": "notPublished",
+        "platforms": {
+          "instagram": "notScheduled",
+          "facebook": "notScheduled",
+          "tiktok": "notScheduled",
+          "youtube": "notScheduled"
+        },
+        "artifact": {
+          "name": "animapverse-social-render-48233171474-1",
+          "runId": "48233171474",
+          "runAttempt": "1",
+          "runUrl": "https://github.com/LucaSartorio/MindMapsAnime/actions/runs/48233171474",
+          "video": "videos/bleach_uryu-ishida_guess-character_en.mp4",
+          "manifest": "manifests/bleach_uryu-ishida_guess-character_en.manifest.json",
+          "sha256": "222fcdc92e2123d751834a37843e1c10f33651be14297b2bd7df4672031c878d",
+          "cover": "covers/bleach_uryu-ishida_guess-character_en.cover.png",
+          "expiresAt": "2027-01-08T05:06:50.238Z"
+        },
+        "contentType": "guess-character",
+        "platformMetadata": {
+          "instagramCaption": "Only real Bleach fans get this before the last place.\n\n5 places, one Bleach character. Guess before the reveal!\n\nDid you get it right? Tell us how many places it took you 👇\n\nSave it for your next rewatch.\n\n#bleach #anime #animemap #AniMapVerse",
+          "tiktokCaption": "Only real Bleach fans get this before the last place. Did you get it right? Tell us how many places it took you 👇 #bleach #anime #animemap #AniMapVerse",
+          "youtubeTitle": "Guess the Bleach Character From the Places They Visited ⚔️",
+          "youtubeDescription": "Only real Bleach fans get this before the last place.\n\n5 places, one Bleach character. Guess before the reveal!\n\nDid you get it right? Tell us how many places it took you 👇\n\nInteractive map: https://animapverse.com/en/bleach/map\n\n#bleach #anime #animemap",
+          "facebookCaption": "Only real Bleach fans get this before the last place.\n\n5 places, one Bleach character. Guess before the reveal!\n\nDid you get it right? Tell us how many places it took you 👇\n\nInteractive map: https://animapverse.com/en/bleach/map",
+          "hashtags": [
+            "#bleach",
+            "#anime",
+            "#animemap",
+            "#AniMapVerse"
+          ],
+          "youtube": {
+            "madeForKids": false
+          },
+          "madeForKids": false
+        },
+        "waitFor": {}
+      }
+    ],
     "unavailable": [
       {
         "renderId": "character-journey:naruto:itachi-uchiha@it",
