@@ -1,0 +1,14 @@
+{
+  "receiptVersion": 1,
+  "renderId": "character-journey:onepiece:jinbe@en",
+  "platform": "facebook",
+  "provider": "metricool",
+  "status": "scheduled",
+  "scheduledFor": "2026-12-09T20:00:00+01:00",
+  "providerPostId": "461110682",
+  "providerPostUuid": "-4101737740016795224",
+  "plannerUrl": "https://app.metricool.com/planner/calendar?blogId=6468337&openWithPostUuid=-4101737740016795224",
+  "recordedAt": "2026-12-09T17:23:38+01:00",
+  "recordedBy": "chatgpt-work-publishing-agent",
+  "notes": "Verified audio-only derivative: source_sha256=e25362bf4ca242ccc644b8cb088473f251b5dcfd5ecc56c225f1efc71e4ecdf7; distribution_sha256=b1af87bb2f0b126b4e92d7352c338b519af4f8436e11e861e260e7258fc50cce; am_fenrir AAC, 33s, encoded video unchanged; worker SUCCESS/PASS; no native music."
+}
