@@ -3625,7 +3625,7 @@
       "segment": null,
       "segmentFingerprint": null,
       "createdAt": "2026-12-09T15:07:47.130Z",
-      "updatedAt": "2026-12-09T15:11:22.609Z",
+      "updatedAt": "2026-12-09T16:28:38.205Z",
       "renderStatus": "rendered",
       "renderedAt": "2026-12-09T15:11:22.609Z",
       "outputFile": "tools/social-engine/output/onepiece_jinbe_character-journey_en.mp4",
@@ -3688,9 +3688,86 @@
           "madeForKids": false
         }
       },
-      "publicationStatus": "notPublished",
+      "publicationStatus": "scheduled",
       "publishedAt": null,
-      "platforms": []
+      "platforms": [
+        {
+          "platform": "instagram",
+          "provider": "metricool",
+          "status": "scheduled",
+          "scheduledFor": "2026-12-09T20:00:00+01:00",
+          "scheduledAt": "2026-12-09T17:23:38+01:00",
+          "publishedAt": null,
+          "failedAt": null,
+          "providerPostId": "461110564",
+          "providerPostUuid": "4457917136722543404",
+          "plannerUrl": "https://app.metricool.com/planner/calendar?blogId=6468337&openWithPostUuid=4457917136722543404",
+          "publicUrl": null,
+          "lastError": null,
+          "attempts": 1,
+          "receipts": [
+            "onepiece_jinbe_character-journey_en.instagram.scheduled.7b0e9bf946ea"
+          ],
+          "updatedAt": "2026-12-09T16:28:38.205Z"
+        },
+        {
+          "platform": "facebook",
+          "provider": "metricool",
+          "status": "scheduled",
+          "scheduledFor": "2026-12-09T20:00:00+01:00",
+          "scheduledAt": "2026-12-09T17:23:38+01:00",
+          "publishedAt": null,
+          "failedAt": null,
+          "providerPostId": "461110682",
+          "providerPostUuid": "-4101737740016795224",
+          "plannerUrl": "https://app.metricool.com/planner/calendar?blogId=6468337&openWithPostUuid=-4101737740016795224",
+          "publicUrl": null,
+          "lastError": null,
+          "attempts": 1,
+          "receipts": [
+            "onepiece_jinbe_character-journey_en.facebook.scheduled.5f1fb7b399cc"
+          ],
+          "updatedAt": "2026-12-09T16:28:38.205Z"
+        },
+        {
+          "platform": "tiktok",
+          "provider": "metricool",
+          "status": "scheduled",
+          "scheduledFor": "2026-12-09T20:00:00+01:00",
+          "scheduledAt": "2026-12-09T17:23:38+01:00",
+          "publishedAt": null,
+          "failedAt": null,
+          "providerPostId": "461110933",
+          "providerPostUuid": "2894089644677679910",
+          "plannerUrl": "https://app.metricool.com/planner/calendar?blogId=6468337&openWithPostUuid=2894089644677679910",
+          "publicUrl": null,
+          "lastError": null,
+          "attempts": 1,
+          "receipts": [
+            "onepiece_jinbe_character-journey_en.tiktok.scheduled.99658aa50826"
+          ],
+          "updatedAt": "2026-12-09T16:28:38.205Z"
+        },
+        {
+          "platform": "youtube",
+          "provider": "metricool",
+          "status": "scheduled",
+          "scheduledFor": "2026-12-09T20:00:00+01:00",
+          "scheduledAt": "2026-12-09T17:23:38+01:00",
+          "publishedAt": null,
+          "failedAt": null,
+          "providerPostId": "461110804",
+          "providerPostUuid": "-5744566723852746008",
+          "plannerUrl": "https://app.metricool.com/planner/calendar?blogId=6468337&openWithPostUuid=-5744566723852746008",
+          "publicUrl": null,
+          "lastError": null,
+          "attempts": 1,
+          "receipts": [
+            "onepiece_jinbe_character-journey_en.youtube.scheduled.a72837d25bb2"
+          ],
+          "updatedAt": "2026-12-09T16:28:38.205Z"
+        }
+      ]
     },
     "character-journey:onepiece:monkey-d-luffy:part-01@en": {
       "renderId": "character-journey:onepiece:monkey-d-luffy:part-01@en",
