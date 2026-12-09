@@ -1,0 +1,14 @@
+{
+  "receiptVersion": 1,
+  "renderId": "guess-character:bleach:uryu-ishida@en",
+  "platform": "youtube",
+  "provider": "metricool",
+  "status": "scheduled",
+  "scheduledFor": "2026-12-09T09:00:00+01:00",
+  "providerPostId": "460373663",
+  "providerPostUuid": "4579457515664392447",
+  "plannerUrl": "https://app.metricool.com/planner/calendar?blogId=6468337&openWithPostUuid=4579457515664392447",
+  "recordedAt": "2026-12-09T06:18:12Z",
+  "recordedBy": "chatgpt-work-publishing-agent",
+  "notes": "AM slot. Verified Fenrir derivative SHA256 9b67615e75fb83e858440a39898d15660201ba2cb7605dbea90b132612cca79f; source CI SHA256 222fcdc92e2123d751834a37843e1c10f33651be14297b2bd7df4672031c878d. Worker SUCCESS/PASS, am_fenrir AAC; original video stream unchanged, 24 s. Same derivative on five providers; no native music. Quiz answer not spoken. IG/FB covers confirmed. TikTok autoAddMusic=false requested but not exposed. Threads operationally confirmed outside four-platform receipt contract."
+}
