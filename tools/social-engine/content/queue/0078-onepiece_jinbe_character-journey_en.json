@@ -1,0 +1,18 @@
+{
+  "$schema": "../../schemas/social-content.schema.json",
+  "template": "characterJourney",
+  "anime": "onepiece",
+  "subject": "jinbe",
+  "locale": "en",
+  "hook": "How well do you know where Jinbe has been?",
+  "hookType": "question",
+  "hookId": "cj-question-3",
+  "cta": "Which location did we miss?",
+  "ctaType": "comment-missed-location",
+  "selection": {
+    "mode": "coldstart",
+    "score": 91.93,
+    "seed": "feed72:guess-character:bleach:uryu-ishida@en:samples0"
+  },
+  "notes": "growth selector (coldstart): coldstart: novelty +22.0, jitter +5.9; +12 main character; +2 format below its target share (45% < 50%)"
+}
