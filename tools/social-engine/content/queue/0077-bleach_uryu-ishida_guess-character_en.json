@@ -1,0 +1,18 @@
+{
+  "$schema": "../../schemas/social-content.schema.json",
+  "template": "guessCharacter",
+  "anime": "bleach",
+  "subject": "uryu-ishida",
+  "locale": "en",
+  "hook": "Only real Bleach fans get this before the last place.",
+  "hookType": "challenge",
+  "hookId": "gc-challenge-2",
+  "cta": "How many places did you recognize?",
+  "ctaType": "comment-guess",
+  "selection": {
+    "mode": "coldstart",
+    "score": 91.95,
+    "seed": "feed71:character-journey:sololeveling:cha-hae-in@en:samples0"
+  },
+  "notes": "growth selector (coldstart): coldstart: novelty +24.5, jitter +5.5; +12 main character"
+}
