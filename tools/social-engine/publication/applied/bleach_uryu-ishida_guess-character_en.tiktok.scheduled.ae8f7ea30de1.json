@@ -1,0 +1,31 @@
+{
+  "receiptId": "bleach_uryu-ishida_guess-character_en.tiktok.scheduled.ae8f7ea30de1",
+  "outcome": "applied",
+  "transition": {
+    "from": "notScheduled",
+    "to": "scheduled"
+  },
+  "note": null,
+  "appliedAt": "2026-12-09T06:25:58.220Z",
+  "sourceFile": "20261209T061812Z-bleach_uryu-ishida_guess-character_en-tiktok-scheduled.json",
+  "run": {
+    "runId": "48243665062",
+    "runAttempt": "1",
+    "runUrl": "https://github.com/LucaSartorio/MindMapsAnime/actions/runs/48243665062",
+    "workflow": "Social publication state"
+  },
+  "receipt": {
+    "receiptVersion": 1,
+    "renderId": "guess-character:bleach:uryu-ishida@en",
+    "platform": "tiktok",
+    "provider": "metricool",
+    "status": "scheduled",
+    "scheduledFor": "2026-12-09T09:00:00+01:00",
+    "providerPostId": "460373689",
+    "providerPostUuid": "4892310998342910471",
+    "plannerUrl": "https://app.metricool.com/planner/calendar?blogId=6468337&openWithPostUuid=4892310998342910471",
+    "recordedAt": "2026-12-09T06:18:12Z",
+    "recordedBy": "chatgpt-work-publishing-agent",
+    "notes": "AM slot. Verified Fenrir derivative SHA256 9b67615e75fb83e858440a39898d15660201ba2cb7605dbea90b132612cca79f; source CI SHA256 222fcdc92e2123d751834a37843e1c10f33651be14297b2bd7df4672031c878d. Worker SUCCESS/PASS, am_fenrir AAC; original video stream unchanged, 24 s. Same derivative on five providers; no native music. Quiz answer not spoken. IG/FB covers confirmed. TikTok autoAddMusic=false requested but not exposed. Threads operationally confirmed outside four-platform receipt contract."
+  }
+}

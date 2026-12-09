@@ -10247,7 +10247,7 @@
       "segment": null,
       "segmentFingerprint": null,
       "createdAt": "2026-12-09T05:04:29.785Z",
-      "updatedAt": "2026-12-09T05:06:50.238Z",
+      "updatedAt": "2026-12-09T06:25:58.220Z",
       "renderStatus": "rendered",
       "renderedAt": "2026-12-09T05:06:50.238Z",
       "outputFile": "tools/social-engine/output/bleach_uryu-ishida_guess-character_en.mp4",
@@ -10309,9 +10309,86 @@
           "madeForKids": false
         }
       },
-      "publicationStatus": "notPublished",
+      "publicationStatus": "scheduled",
       "publishedAt": null,
-      "platforms": []
+      "platforms": [
+        {
+          "platform": "instagram",
+          "provider": "metricool",
+          "status": "scheduled",
+          "scheduledFor": "2026-12-09T09:00:00+01:00",
+          "scheduledAt": "2026-12-09T06:18:12Z",
+          "publishedAt": null,
+          "failedAt": null,
+          "providerPostId": "460373632",
+          "providerPostUuid": "-4877685813041150915",
+          "plannerUrl": "https://app.metricool.com/planner/calendar?blogId=6468337&openWithPostUuid=-4877685813041150915",
+          "publicUrl": null,
+          "lastError": null,
+          "attempts": 1,
+          "receipts": [
+            "bleach_uryu-ishida_guess-character_en.instagram.scheduled.6b8e489ba37e"
+          ],
+          "updatedAt": "2026-12-09T06:25:58.220Z"
+        },
+        {
+          "platform": "facebook",
+          "provider": "metricool",
+          "status": "scheduled",
+          "scheduledFor": "2026-12-09T09:00:00+01:00",
+          "scheduledAt": "2026-12-09T06:18:12Z",
+          "publishedAt": null,
+          "failedAt": null,
+          "providerPostId": "460373647",
+          "providerPostUuid": "8573256576350372660",
+          "plannerUrl": "https://app.metricool.com/planner/calendar?blogId=6468337&openWithPostUuid=8573256576350372660",
+          "publicUrl": null,
+          "lastError": null,
+          "attempts": 1,
+          "receipts": [
+            "bleach_uryu-ishida_guess-character_en.facebook.scheduled.ab7c013cf788"
+          ],
+          "updatedAt": "2026-12-09T06:25:58.220Z"
+        },
+        {
+          "platform": "tiktok",
+          "provider": "metricool",
+          "status": "scheduled",
+          "scheduledFor": "2026-12-09T09:00:00+01:00",
+          "scheduledAt": "2026-12-09T06:18:12Z",
+          "publishedAt": null,
+          "failedAt": null,
+          "providerPostId": "460373689",
+          "providerPostUuid": "4892310998342910471",
+          "plannerUrl": "https://app.metricool.com/planner/calendar?blogId=6468337&openWithPostUuid=4892310998342910471",
+          "publicUrl": null,
+          "lastError": null,
+          "attempts": 1,
+          "receipts": [
+            "bleach_uryu-ishida_guess-character_en.tiktok.scheduled.ae8f7ea30de1"
+          ],
+          "updatedAt": "2026-12-09T06:25:58.220Z"
+        },
+        {
+          "platform": "youtube",
+          "provider": "metricool",
+          "status": "scheduled",
+          "scheduledFor": "2026-12-09T09:00:00+01:00",
+          "scheduledAt": "2026-12-09T06:18:12Z",
+          "publishedAt": null,
+          "failedAt": null,
+          "providerPostId": "460373663",
+          "providerPostUuid": "4579457515664392447",
+          "plannerUrl": "https://app.metricool.com/planner/calendar?blogId=6468337&openWithPostUuid=4579457515664392447",
+          "publicUrl": null,
+          "lastError": null,
+          "attempts": 1,
+          "receipts": [
+            "bleach_uryu-ishida_guess-character_en.youtube.scheduled.1bf5d6233975"
+          ],
+          "updatedAt": "2026-12-09T06:25:58.220Z"
+        }
+      ]
     },
     "guess-character:bleach:yhwach@en": {
       "renderId": "guess-character:bleach:yhwach@en",
