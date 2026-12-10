@@ -1,0 +1,31 @@
+{
+  "receiptId": "onepiece_nico-robin_character-journey_part-02_en.youtube.scheduled.0700e979a8cc",
+  "outcome": "applied",
+  "transition": {
+    "from": "notScheduled",
+    "to": "scheduled"
+  },
+  "note": null,
+  "appliedAt": "2026-12-10T16:35:00.581Z",
+  "sourceFile": "20261210T162652Z-onepiece_nico-robin_character-journey_part-02_en-youtube-scheduled.json",
+  "run": {
+    "runId": "48594462685",
+    "runAttempt": "1",
+    "runUrl": "https://github.com/LucaSartorio/MindMapsAnime/actions/runs/48594462685",
+    "workflow": "Social publication state"
+  },
+  "receipt": {
+    "receiptVersion": 1,
+    "renderId": "character-journey:onepiece:nico-robin:part-02@en",
+    "platform": "youtube",
+    "provider": "metricool",
+    "status": "scheduled",
+    "scheduledFor": "2026-12-10T20:00:00+01:00",
+    "providerPostId": "462672021",
+    "providerPostUuid": "-2168517437666145252",
+    "plannerUrl": "https://app.metricool.com/planner/calendar?blogId=6468337&openWithPostUuid=-2168517437666145252",
+    "recordedAt": "2026-12-10T17:26:52+01:00",
+    "recordedBy": "chatgpt-work-publishing-agent",
+    "notes": "Verified audio-only derivative: source_sha256=872519cdb111d7abdf972c11c17b576dcd52590b5bdfb30f43ce6c660960febf; distribution_sha256=f0f1e87edd25fbd67b132ce03fb74343aac3883f202fc42f707aec03e8d8d4c3; am_fenrir AAC, 30s, encoded video unchanged; worker SUCCESS/PASS; no native music."
+  }
+}
