@@ -42,6 +42,10 @@ export const narutoLocationsBatch2: Location[] = [
       it: 'Istituto del villaggio per i bambini rimasti orfani — molti dalla guerra. Vi crebbero figure come Kabuto prima del reclutamento nella Radice.',
       en: 'The village institute for orphaned children — many from the war. Figures such as Kabuto grew up here before being recruited by Root.',
     },
+    longDescription: {
+      it: "Kabuto, rimasto orfano durante la guerra, viene cresciuto da Nono Yakushi, che si prende cura dei bambini senza famiglia; solo più tardi la Radice di Danzō lo recluta come spia.",
+      en: "Kabuto, orphaned during the war, is raised by Nono Yakushi, who looks after children without families; only later does Danzō's Root recruit him as a spy.",
+    },
     characterIds: ['char-kabuto'],
     importance: 'minor',
     canonStatus: 'canon',
@@ -61,6 +65,10 @@ export const narutoLocationsBatch2: Location[] = [
     shortDescription: {
       it: 'Roccaforte reale del Paese della Neve, governato dalla famiglia Kazahana. Dopo la liberazione da parte di Koyuki diventa il prospero Paese della Primavera.',
       en: 'Royal stronghold of the Land of Snow, ruled by the Kazahana family. After Koyuki\'s liberation it becomes the prosperous Land of Spring.',
+    },
+    longDescription: {
+      it: "Nel film il castello è in mano a Dotō Kazahana, zio della principessa Koyuki, che ha usurpato il potere; il Team 7 scorta Koyuki e lo affronta.",
+      en: "In the film the castle is held by Dotō Kazahana, uncle of Princess Koyuki, who has usurped power; Team 7 escorts Koyuki and confronts him.",
     },
     characterIds: ['char-koyuki'],
     importance: 'minor',

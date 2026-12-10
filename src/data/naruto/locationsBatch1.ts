@@ -111,6 +111,10 @@ export const narutoLocationsBatch1: Location[] = [
       it: 'Prigione di massima sicurezza nota come "Prigione di Sangue", sigillata da una potente barriera. Teatro del film in cui Naruto vi è rinchiuso ingiustamente.',
       en: 'A maximum-security prison known as the "Blood Prison", sealed by a powerful barrier. Setting of the film in which Naruto is unjustly imprisoned.',
     },
+    longDescription: {
+      it: "Il film ruota attorno a questa prigione e al suo direttore Mui, che ne è l'antagonista.",
+      en: "The film revolves around this prison and its warden Mui, who is the antagonist.",
+    },
     characterIds: ['char-naruto'],
     importance: 'minor',
     canonStatus: 'movie',
