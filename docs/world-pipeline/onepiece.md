@@ -2,13 +2,14 @@
 
 - slug: `onepiece` · urlSlug: `one-piece` · status in worlds.ts: available · translatedLocales: es, fr
 - canon perimeter: manga (ch. 1-1140+); anime-only → `canonStatus` 'anime_only', films → 'movie'
-- last update: 2026-12-10 · next step: batch E2 — characters tied to no place + thin characters
+- last update: 2026-12-10 · next step: batch E3 — ships, Sea Kings, orphan devil fruits/concepts, film characters
 
 ## Enrichment batches
 
 | # | Batch | Status | Counts | Commit | Notes |
 |---|---|---|---|---|---|
 | E1 | 21 thin `secondary` locations (sub-places of Skypiea, Alabasta, Dressrosa, Impel Down, Mary Geoise, Egghead, Elbaf, God Valley, Germa, Water Seven, Thriller Bark, Fish-Man Island, Loadstar) | done | thin locations 193 → 172; 0 secondary thin | see git log | canon `longDescription` + location-side `arcIds`/`eventIds`/characters; no new entities |
+| E2 | 9 thin characters + 8 Supernova/Marine/Blackbeard characters tied to no place; 6 thin Supernova crews + Galley-La | done | thin chars 9 → 0; char_no_place 19 → 11; thin factions 10 → 4 | see git log | canon locationIds/arcIds + long descriptions; unverifiable details removed in review (Stelly at Reverie, Yamakaji with Akainu, Miss Monday after Crocodile, Wicca crew) |
 
 Baseline (data:coverage, 2026-12-10, before E1): locations noindex 193/330, characters 9/418, factions 10/83,
 abilities 6/125; char_no_place 19; event_no_place 1; manga chapter coverage 941/1140 (83 %, 18 gaps ≥ 5).

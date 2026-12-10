@@ -48,6 +48,7 @@ export const onepieceCharactersSupernovas: Character[] = [
     gender: 'male',
     nationId: 'nation-op-south-blue',
     factionIds: ['faction-op-kid-pirates'],
+    locationIds: ['loc-op-sabaody', 'loc-op-wano'],
     firstMangaAppearance: SN_DEBUT.manga,
     firstAnimeAppearance: SN_DEBUT.anime,
     shortDescription: {
@@ -73,6 +74,7 @@ export const onepieceCharactersSupernovas: Character[] = [
     gender: 'male',
     nationId: 'nation-op-north-blue',
     factionIds: ['faction-op-hawkins-pirates'],
+    locationIds: ['loc-op-sabaody', 'loc-op-wano'],
     firstMangaAppearance: SN_DEBUT.manga,
     firstAnimeAppearance: SN_DEBUT.anime,
     shortDescription: {
@@ -98,6 +100,7 @@ export const onepieceCharactersSupernovas: Character[] = [
     gender: 'male',
     nationId: 'nation-op-north-blue',
     factionIds: ['faction-op-drake-pirates', 'faction-op-sword'],
+    locationIds: ['loc-op-sabaody', 'loc-op-wano'],
     firstMangaAppearance: SN_DEBUT.manga,
     firstAnimeAppearance: SN_DEBUT.anime,
     shortDescription: {
@@ -122,6 +125,7 @@ export const onepieceCharactersSupernovas: Character[] = [
     role: ['neutral'],
     gender: 'male',
     factionIds: ['faction-op-on-air-pirates'],
+    locationIds: ['loc-op-sabaody', 'loc-op-wano'],
     firstMangaAppearance: SN_DEBUT.manga,
     firstAnimeAppearance: SN_DEBUT.anime,
     shortDescription: {
@@ -171,6 +175,7 @@ export const onepieceCharactersSupernovas: Character[] = [
     role: ['neutral'],
     gender: 'male',
     factionIds: ['faction-op-fallen-monk-pirates'],
+    locationIds: ['loc-op-sabaody'],
     firstMangaAppearance: SN_DEBUT.manga,
     firstAnimeAppearance: SN_DEBUT.anime,
     shortDescription: {

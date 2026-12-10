@@ -11,7 +11,7 @@ interface Seed {
   factionIds?: string[]; locationIds?: string[]; arcIds?: string[];
   allies?: string[]; enemies?: string[]; family?: string[];
   relationships?: CharacterRelationship[];
-  fm?: string; fa?: string; it: string; en: string; tags: string[];
+  fm?: string; fa?: string; it: string; en: string; lit?: string; len?: string; tags: string[];
 }
 const C = (s: Seed): Character => ({
   id: s.id, worldId: 'world-onepiece', name: s.name,
@@ -27,6 +27,7 @@ const C = (s: Seed): Character => ({
   ...(s.fm ? { firstMangaAppearance: s.fm } : {}),
   ...(s.fa ? { firstAnimeAppearance: s.fa } : {}),
   shortDescription: { it: s.it, en: s.en },
+  ...(s.lit && s.len ? { longDescription: { it: s.lit, en: s.len } } : {}),
   status: s.status, canonStatus: 'canon', referenceStatus: 'verified', tags: s.tags,
 });
 
@@ -76,6 +77,8 @@ export const onepieceCharactersExtra10: Character[] = [
     fm: '713', fa: '648',
     it: "Esploratrice dei Tontatta dell’Esercito di Liberazione, fedele luogotenente di Leo.",
     en: "A Tontatta scout of the Liberation Army, Leo's loyal lieutenant.",
+    lit: "Wicca è una Tontatta, appartenente al piccolo popolo che vive nel regno sotto Green Bit, e serve come esploratrice. Durante la rivolta contro Doflamingo a Dressrosa agisce al fianco di Leo e incrocia la strada dei Cappello di Paglia; dopo la battaglia i Tontatta guidati da Leo entrano nella Grande Flotta di Cappello di Paglia come Pirati Tontatta.",
+    len: "Wicca is a Tontatta, one of the tiny people who live in the kingdom beneath Green Bit, serving as a scout. During the revolt against Doflamingo on Dressrosa she acts alongside Leo and crosses paths with the Straw Hats; after the battle the Tontatta led by Leo join the Straw Hat Grand Fleet as the Tontatta Pirates.",
     tags: ['tontatta', 'dressrosa'] }),
   C({ id: 'char-op-bian', name: 'Bian', importance: 'background', role: ['ally'], gender: 'female', status: 'alive',
     factionIds: ['faction-op-race-tontatta'], locationIds: ['loc-op-dressrosa'], arcIds: ['arc-op-dressrosa'],
@@ -99,6 +102,8 @@ export const onepieceCharactersExtra10: Character[] = [
     fm: '552', fa: '461',
     it: "Viceammiraglio della Marina dal volto sfregiato, in prima linea alla Guerra al Vertice.",
     en: "A scar-faced Marine vice admiral, on the front line at the Summit War.",
+    lit: "Doberman è un viceammiraglio della Marina, riconoscibile dalle cicatrici che gli segnano il volto. Alla Guerra al Vertice di Marineford è tra i viceammiragli schierati contro i Pirati di Barbabianca e i loro alleati, sotto il comando dell'Ammiraglio in capo Sengoku.",
+    len: "Doberman is a Marine vice admiral, recognizable by the scars that mark his face. At the Summit War of Marineford he is among the vice admirals deployed against the Whitebeard Pirates and their allies, under the command of Fleet Admiral Sengoku.",
     tags: ['marina', 'marineford'] }),
   C({ id: 'char-op-dalmatian', name: 'Dalmatian', importance: 'background', role: ['neutral'], gender: 'male', status: 'alive',
     factionIds: ['faction-op-marines'], locationIds: ['loc-op-marineford'], arcIds: ['arc-op-marineford'],
@@ -120,6 +125,8 @@ export const onepieceCharactersExtra10: Character[] = [
     fm: '552', fa: '461',
     it: "Viceammiraglio dal sigaro perenne, comandante di una nave alla Guerra al Vertice.",
     en: "A perpetually cigar-smoking vice admiral, a ship commander at the Summit War.",
+    lit: "Yamakaji è un viceammiraglio della Marina che porta il cappotto sulle spalle e tiene quasi sempre un sigaro in bocca. Alla Guerra al Vertice di Marineford è tra gli alti ufficiali schierati contro i Pirati di Barbabianca e i loro alleati.",
+    len: "Yamakaji is a Marine vice admiral who wears his coat draped over his shoulders and almost always keeps a cigar in his mouth. At the Summit War of Marineford he is among the senior officers deployed against the Whitebeard Pirates and their allies.",
     tags: ['marina', 'marineford'] }),
 
   /* ---------------------- Wano / Totland / Blue ---------------------- */
@@ -136,13 +143,17 @@ export const onepieceCharactersExtra10: Character[] = [
     fm: '847', fa: '813',
     it: "Membro dei Pirati Fire Tank di Capone Bege, gangster sbruffone fedele al suo «Padre».",
     en: "A member of Capone Bege's Fire Tank Pirates, a brash gangster loyal to his 'Father'.",
+    lit: "Gotti è un membro della ciurma-mafia dei Pirati Fire Tank e, come gli altri uomini di Capone Bege, riconosce nel capo il proprio «Padre». Compare a Whole Cake Island insieme a Vito, durante l'operazione con cui la famiglia di Bege entra nel territorio di Big Mom.",
+    len: "Gotti is a member of the Fire Tank Pirates' mafia-style crew and, like Capone Bege's other men, regards the boss as his 'Father'. He appears on Whole Cake Island alongside Vito, during the operation in which Bege's family enters Big Mom's territory.",
     tags: ['whole-cake', 'fire-tank'] }),
   C({ id: 'char-op-stelly', name: 'Sterry', aliases: ['Stelly'], importance: 'background', role: ['antagonist'], gender: 'male', status: 'alive',
-    locationIds: ['loc-op-goa-kingdom'], family: ['char-op-sabo'],
+    locationIds: ['loc-op-goa-kingdom'], arcIds: ['arc-op-reverie'], family: ['char-op-sabo'],
     relationships: [{ targetCharacterId: 'char-op-sabo', label: { it: 'Fratello adottivo (rivelato alla Reverie)', en: 'Adoptive brother (revealed at the Reverie)' } }],
     fm: '588', fa: '498',
     it: "Re del Regno di Goa, viziato e crudele fratello adottivo di Sabo; partecipa alla Reverie tra i sovrani.",
     en: "King of the Goa Kingdom, the spoiled and cruel adoptive brother of Sabo; he attends the Reverie among the rulers.",
+    lit: "Sterry, o Stelly, è il sovrano del Regno di Goa, il paese d'origine di Rufy, Ace e Sabo. Fratello adottivo di Sabo, viene mostrato tra i re e le regine che raggiungono Mary Geoise per la Reverie.",
+    len: "Sterry, also rendered Stelly, is the ruler of the Goa Kingdom, the homeland of Luffy, Ace and Sabo. Sabo's adoptive brother, he is shown among the kings and queens who travel to Mary Geoise for the Reverie.",
     tags: ['goa', 'reverie', 'sabo'] }),
   C({ id: 'char-op-sham-buchi', name: 'Sham e Buchi', aliases: ['Nyaban Brothers'], importance: 'background', role: ['antagonist'], gender: 'male', status: 'alive',
     factionIds: ['faction-op-black-cat-pirates'], locationIds: ['loc-op-syrup-village'], arcIds: ['arc-op-syrup-village'],
