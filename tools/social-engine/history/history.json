@@ -10710,7 +10710,7 @@
       "segment": null,
       "segmentFingerprint": null,
       "createdAt": "2026-12-10T05:07:42.943Z",
-      "updatedAt": "2026-12-10T05:10:25.221Z",
+      "updatedAt": "2026-12-10T06:25:26.801Z",
       "renderStatus": "rendered",
       "renderedAt": "2026-12-10T05:10:25.221Z",
       "outputFile": "tools/social-engine/output/dragonball_majin-buu_guess-character_en.mp4",
@@ -10773,9 +10773,86 @@
           "madeForKids": false
         }
       },
-      "publicationStatus": "notPublished",
+      "publicationStatus": "scheduled",
       "publishedAt": null,
-      "platforms": []
+      "platforms": [
+        {
+          "platform": "instagram",
+          "provider": "metricool",
+          "status": "scheduled",
+          "scheduledFor": "2026-12-10T09:00:00+01:00",
+          "scheduledAt": "2026-12-10T07:20:57+01:00",
+          "publishedAt": null,
+          "failedAt": null,
+          "providerPostId": "461931259",
+          "providerPostUuid": "9100824606673357076",
+          "plannerUrl": "https://app.metricool.com/planner/calendar?blogId=6468337&openWithPostUuid=9100824606673357076",
+          "publicUrl": null,
+          "lastError": null,
+          "attempts": 1,
+          "receipts": [
+            "dragonball_majin-buu_guess-character_en.instagram.scheduled.37bff946dfda"
+          ],
+          "updatedAt": "2026-12-10T06:25:26.801Z"
+        },
+        {
+          "platform": "facebook",
+          "provider": "metricool",
+          "status": "scheduled",
+          "scheduledFor": "2026-12-10T09:00:00+01:00",
+          "scheduledAt": "2026-12-10T07:20:57+01:00",
+          "publishedAt": null,
+          "failedAt": null,
+          "providerPostId": "461931284",
+          "providerPostUuid": "5058373064328824609",
+          "plannerUrl": "https://app.metricool.com/planner/calendar?blogId=6468337&openWithPostUuid=5058373064328824609",
+          "publicUrl": null,
+          "lastError": null,
+          "attempts": 1,
+          "receipts": [
+            "dragonball_majin-buu_guess-character_en.facebook.scheduled.a280ef709b5f"
+          ],
+          "updatedAt": "2026-12-10T06:25:26.801Z"
+        },
+        {
+          "platform": "tiktok",
+          "provider": "metricool",
+          "status": "scheduled",
+          "scheduledFor": "2026-12-10T09:00:00+01:00",
+          "scheduledAt": "2026-12-10T07:20:57+01:00",
+          "publishedAt": null,
+          "failedAt": null,
+          "providerPostId": "461931348",
+          "providerPostUuid": "-7521168641467462776",
+          "plannerUrl": "https://app.metricool.com/planner/calendar?blogId=6468337&openWithPostUuid=-7521168641467462776",
+          "publicUrl": null,
+          "lastError": null,
+          "attempts": 1,
+          "receipts": [
+            "dragonball_majin-buu_guess-character_en.tiktok.scheduled.3a67608e3a33"
+          ],
+          "updatedAt": "2026-12-10T06:25:26.801Z"
+        },
+        {
+          "platform": "youtube",
+          "provider": "metricool",
+          "status": "scheduled",
+          "scheduledFor": "2026-12-10T09:00:00+01:00",
+          "scheduledAt": "2026-12-10T07:20:57+01:00",
+          "publishedAt": null,
+          "failedAt": null,
+          "providerPostId": "461931315",
+          "providerPostUuid": "-3419542418253330394",
+          "plannerUrl": "https://app.metricool.com/planner/calendar?blogId=6468337&openWithPostUuid=-3419542418253330394",
+          "publicUrl": null,
+          "lastError": null,
+          "attempts": 1,
+          "receipts": [
+            "dragonball_majin-buu_guess-character_en.youtube.scheduled.6a48b6921661"
+          ],
+          "updatedAt": "2026-12-10T06:25:26.801Z"
+        }
+      ]
     },
     "guess-character:fullmetalalchemist:edward-elric@en": {
       "renderId": "guess-character:fullmetalalchemist:edward-elric@en",
