@@ -526,6 +526,10 @@ export const onepieceLocationsExtra: Location[] = [
     x: 874,
     y: 516,
     shortDescription: { it: "L'ultima isola del Nuovo Mondo prima dell'ultimo tratto verso Laugh Tale.", en: 'The last island of the New World before the final stretch toward Laugh Tale.' },
+    longDescription: {
+      it: "È l'ultima isola raggiungibile seguendo i Log Pose: oltre di essa la rotta verso Laugh Tale non si lascia più registrare, e per trovare l'isola finale servono le coordinate scolpite nei quattro Road Poneglyph.",
+      en: 'It is the last island reachable by following the Log Pose: beyond it the route to Laugh Tale can no longer be recorded, and finding the final island requires the coordinates carved on the four Road Poneglyphs.',
+    },
     nationId: 'nation-op-grand-line-new-world',
     importance: 'secondary',
     canonStatus: 'canon',

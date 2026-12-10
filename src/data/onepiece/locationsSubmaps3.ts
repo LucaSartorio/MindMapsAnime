@@ -37,10 +37,16 @@ export const onepieceLocationsSubmaps3: Location[] = [
     x: 800,
     y: 400,
     shortDescription: {
-      it: "La cittadella-frontiera a forma di uovo di Egghead, dove vivono gli abitanti e dove si apre il porto verso l'esterno.",
-      en: "Egghead's egg-shaped frontier town, where the inhabitants live and the port to the outside opens.",
+      it: "Il livello-fabbrica di Egghead, una città futuristica piena delle invenzioni di Vegapunk.",
+      en: "Egghead's factory level, a futuristic city filled with Vegapunk's inventions.",
+    },
+    longDescription: {
+      it: "Accanto al Labophase, dove lavorano Vegapunk e i suoi Satelliti, il Fabriophase è la parte dell'isola dedicata alla produzione: un paesaggio di macchinari e invenzioni scartate.",
+      en: "Alongside the Labophase, where Vegapunk and his Satellites work, the Fabriophase is the part of the island devoted to production: a landscape of machinery and discarded inventions.",
     },
     nationId: 'nation-op-grand-line-new-world',
+    arcIds: ['arc-op-egghead'],
+    animeEpisodes: ['1094-1095'],
     importance: 'secondary',
     canonStatus: 'canon',
     referenceStatus: 'needs_verification',

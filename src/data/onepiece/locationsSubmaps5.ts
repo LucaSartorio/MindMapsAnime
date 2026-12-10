@@ -11,6 +11,7 @@ const L = (
   sit: string, sen: string, nation: string,
   importance: Location['importance'], tags: string[],
   characterIds?: string[],
+  extra?: Partial<Location>,
 ): Location => ({
   id, worldId: 'world-onepiece', mapLevelId: level,
   name: nen, localizedName: { it: nit, en: nen },
@@ -19,6 +20,7 @@ const L = (
   nationId: nation,
   ...(characterIds ? { characterIds } : {}),
   importance, canonStatus: 'canon', referenceStatus: 'needs_verification', tags,
+  ...extra,
 });
 
 const RL = 'nation-op-red-line';
@@ -32,15 +34,36 @@ export const onepieceLocationsSubmaps5: Location[] = [
   L('op-map-mary-geoise', 'loc-op-mg-pangea', 'Castello di Pangea', 'Pangaea Castle', 'city', 600, 270,
     "Il castello al centro della Terra Santa, sede dei Cinque Astri di Saggezza e cuore del potere del Governo Mondiale.",
     "The castle at the center of the Holy Land, seat of the Five Elders and the heart of the World Government's power.",
-    RL, 'secondary', ['mary-geoise', 'governo-mondiale'], ['char-op-saturn']),
+    RL, 'secondary', ['mary-geoise', 'governo-mondiale'], ['char-op-saturn'], {
+    arcIds: ['arc-op-reverie'],
+    eventIds: ['evt-op-reverie'],
+    longDescription: {
+      it: "Il castello che domina Mary Geoise, sulla cima della Red Line. Ospita i Cinque Astri di Saggezza, custodisce la sala del Trono Vuoto e ogni quattro anni fa da cornice alla Reverie, l'assemblea dei sovrani del mondo: è il luogo dove il Governo Mondiale prende le sue decisioni più segrete.",
+      en: "The castle that dominates Mary Geoise, at the top of the Red Line. It houses the Five Elders, holds the chamber of the Empty Throne and every four years hosts the Reverie, the assembly of the world's sovereigns: the place where the World Government takes its most secret decisions.",
+    },
+  }),
   L('op-map-mary-geoise', 'loc-op-mg-empty-throne', 'Trono Vuoto', 'Empty Throne', 'sacred_place', 600, 170,
     "Il trono che nessuno dovrebbe occupare, simbolo del giuramento dei venti regni: in realtà vi siede in segreto Imu.",
     "The throne no one is supposed to occupy, symbol of the twenty kingdoms' oath: in truth Imu secretly sits upon it.",
-    RL, 'secondary', ['mary-geoise', 'imu'], ['char-op-imu']),
+    RL, 'secondary', ['mary-geoise', 'imu'], ['char-op-imu'], {
+    arcIds: ['arc-op-reverie'],
+    eventIds: ['evt-op-reverie'],
+    longDescription: {
+      it: "Ufficialmente nessuno può sedere sul Trono Vuoto, che i Cinque Astri di Saggezza venerano come simbolo dell'alleanza dei venti regni. Nei capitoli della Reverie (905-908) si scopre invece che vi siede Imu, il sovrano segreto che sta sopra gli stessi Cinque Astri.",
+      en: "Officially no one may sit on the Empty Throne, which the Five Elders revere as the symbol of the alliance of the twenty kingdoms. In the Reverie chapters (905-908) it turns out that Imu sits on it: the secret ruler who stands above the Five Elders themselves.",
+    },
+  }),
   L('op-map-mary-geoise', 'loc-op-mg-reverie-hall', 'Sala della Reverie', 'Reverie Hall', 'city', 420, 360,
     "Il salone dove ogni quattro anni i re del mondo si riuniscono in consiglio durante la Reverie (Levely).",
     "The hall where every four years the world's kings gather in council during the Reverie (Levely).",
-    RL, 'secondary', ['mary-geoise', 'reverie'], ['char-op-cobra']),
+    RL, 'secondary', ['mary-geoise', 'reverie'], ['char-op-cobra'], {
+    arcIds: ['arc-op-reverie'],
+    eventIds: ['evt-op-reverie'],
+    longDescription: {
+      it: "Il salone dove, ogni quattro anni, i sovrani degli stati affiliati al Governo Mondiale si riuniscono per la Reverie. Tra loro c'è Nefertari Cobra, re di Alabasta, che vi partecipa insieme alla figlia Vivi: l'assemblea è anche l'occasione in cui emergono i segreti più pericolosi del mondo (capitoli 905-908).",
+      en: "The hall where, every four years, the sovereigns of the nations affiliated with the World Government gather for the Reverie. Among them is Nefertari Cobra, king of Alabasta, who attends with his daughter Vivi: the assembly is also where the world's most dangerous secrets come to light (chapters 905-908).",
+    },
+  }),
   L('op-map-mary-geoise', 'loc-op-mg-slaves', 'Quartiere degli Schiavi', 'Slave Quarters', 'hideout', 800, 400,
     "Le segrete dove i Nobili Mondiali tengono gli schiavi: qui Fisher Tiger fece irruzione per liberarli, scuotendo il mondo.",
     "The dungeons where the World Nobles keep slaves: here Fisher Tiger broke in to free them, shaking the world.",
@@ -48,7 +71,13 @@ export const onepieceLocationsSubmaps5: Location[] = [
   L('op-map-mary-geoise', 'loc-op-mg-national-treasure', 'Camera del Tesoro Nazionale', 'National Treasure Room', 'sacred_place', 380, 210,
     "La camera segreta sotto Pangea Castle che custodisce un enorme cappello di paglia, il «Tesoro Nazionale» legato a Joy Boy.",
     "The secret chamber beneath Pangaea Castle holding a giant straw hat, the 'National Treasure' tied to Joy Boy.",
-    RL, 'secondary', ['mary-geoise', 'joy-boy'], ['char-op-imu']),
+    RL, 'secondary', ['mary-geoise', 'joy-boy'], ['char-op-imu'], {
+    arcIds: ['arc-op-reverie'],
+    longDescription: {
+      it: "Alla fine del capitolo 906 una figura apre una camera ghiacciata nelle profondità di Mary Geoise e mostra un unico, enorme cappello di paglia. Cosa sia quel cappello e se sia davvero il «Tesoro Nazionale» custodito dal Governo Mondiale, e quale legame abbia con Joy Boy, non è stato confermato.",
+      en: "At the end of chapter 906 a lone figure opens a frozen chamber deep within Mary Geoise and reveals a single, enormous straw hat. What that hat is, whether it is really the 'National Treasure' guarded by the World Government, and what bond it has with Joy Boy, has not been confirmed.",
+    },
+  }),
   L('op-map-mary-geoise', 'loc-op-mg-red-port', 'Porto Rosso', 'Red Port', 'landmark', 600, 700,
     "L'unico approdo della Terra Santa ai piedi della Red Line, dove sbarcano i re e i loro seguiti per la Reverie.",
     "The Holy Land's only landing at the foot of the Red Line, where kings and their retinues disembark for the Reverie.",
@@ -146,7 +175,12 @@ export const onepieceLocationsSubmaps5: Location[] = [
   L('op-map-elbaf', 'loc-op-eb-village', 'Villaggio dei Giganti', 'Giants\' Village', 'city', 620, 330,
     "Il villaggio dei guerrieri di Elbaf, nazione di giganti orgogliosi che risolvono le dispute con duelli d'onore.",
     "The warriors' village of Elbaf, a nation of proud giants who settle disputes with duels of honor.",
-    NW, 'secondary', ['elbaf', 'giganti']),
+    NW, 'secondary', ['elbaf', 'giganti'], undefined, {
+    longDescription: {
+      it: "Elbaf è la terra dei guerrieri giganti, di cui sono originari Dorry e Brogy, i duellanti di Little Garden. I suoi abitanti disprezzano la viltà e risolvono le dispute con duelli d'onore. Usopp sogna di raggiungere Elbaf e diventare un vero guerriero del mare, e l'arco di Elbaf (dal capitolo 1126) porta finalmente la ciurma di Rufy in questa terra.",
+      en: "Elbaf is the land of the giant warriors, the home of Dorry and Brogy, the duelists of Little Garden. Its people despise cowardice and settle disputes with duels of honor. Usopp dreams of reaching Elbaf and becoming a true warrior of the sea, and the Elbaf arc (from chapter 1126) finally brings Luffy's crew to this land.",
+    },
+  }),
   L('op-map-elbaf', 'loc-op-eb-sacred-tree', 'Albero Sacro di Elbaf', 'Sacred Tree of Elbaf', 'sacred_place', 380, 300,
     "Il colossale albero venerato dai giganti come dimora del loro dio guerriero, cuore spirituale del regno.",
     "The colossal tree revered by the giants as the home of their warrior god, the spiritual heart of the realm.",
@@ -168,7 +202,13 @@ export const onepieceLocationsSubmaps5: Location[] = [
   L('op-map-god-valley', 'loc-op-gv-hunt', 'Terreno di Caccia', 'Hunting Ground', 'battlefield', 600, 330,
     "Il campo dove i Draghi Celesti tenevano la loro crudele caccia all'uomo, scenario dell'incidente di 38 anni fa.",
     "The field where the Celestial Dragons held their cruel human hunt, the setting of the incident 38 years ago.",
-    WB, 'secondary', ['god-valley', 'draghi-celesti']),
+    WB, 'secondary', ['god-valley', 'draghi-celesti'], undefined, {
+    arcIds: ['arc-op-god-valley'],
+    longDescription: {
+      it: "Scenario dei flashback su God Valley (capitoli 1095-1096): 38 anni fa i Draghi Celesti si riunirono sull'isola, mentre la Marina segnalava l'arrivo dei Pirati di Rocks e Garp si preparava allo scontro che avrebbe cancellato l'isola dalle mappe. La geografia interna di God Valley non è mai stata mostrata nel dettaglio, quindi la collocazione esatta di questo luogo resta incerta.",
+      en: "Setting of the God Valley flashbacks (chapters 1095-1096): 38 years ago the Celestial Dragons gathered on the island, while the Marines reported the arrival of the Rocks Pirates and Garp prepared for the clash that would erase the island from the maps. God Valley's internal geography has never been shown in detail, so the exact position of this place remains uncertain.",
+    },
+  }),
   L('op-map-god-valley', 'loc-op-gv-village', 'Villaggio dei Nativi', 'Natives\' Village', 'village', 360, 470,
     "Il villaggio degli abitanti dell'isola, prede designate del gioco dei Nobili Mondiali, salvati nel caos della battaglia.",
     "The village of the island's inhabitants, the designated prey of the World Nobles' game, saved amid the battle's chaos.",
@@ -186,7 +226,14 @@ export const onepieceLocationsSubmaps5: Location[] = [
   L('op-map-germa-kingdom', 'loc-op-gk-castle', 'Castello dei Vinsmoke', 'Vinsmoke Castle', 'city', 600, 300,
     "La reggia mobile del Germa 66, da cui il re Judge comanda l'esercito di soldati clonati del regno-nazione militare.",
     "The mobile palace of Germa 66, from which King Judge commands the cloned-soldier army of the militarist nation-kingdom.",
-    NW, 'secondary', ['germa', 'vinsmoke'], ['char-op-judge']),
+    NW, 'secondary', ['germa', 'vinsmoke'], ['char-op-judge', 'char-op-sanji'], {
+    arcIds: ['arc-op-whole-cake'],
+    eventIds: ['evt-op-wci-vinsmoke'],
+    longDescription: {
+      it: "La reggia dei Vinsmoke, da cui re Judge governa il Germa 66. Nei flashback dell'arco di Whole Cake è la casa in cui Sanji è cresciuto, considerato un fallimento dal padre perché privo delle doti da guerriero dei fratelli, e da cui è riuscito a fuggire per diventare cuoco.",
+      en: "The Vinsmoke palace, from which King Judge governs Germa 66. In the flashbacks of the Whole Cake arc it is the house where Sanji grew up, regarded as a failure by his father for lacking his siblings' warrior gifts, and from which he managed to escape to become a cook.",
+    },
+  }),
   L('op-map-germa-kingdom', 'loc-op-gk-snail-ships', 'Navi-Lumaca del Germa', 'Germa Snail-Ships', 'landmark', 330, 430,
     "Le gigantesche navi a forma di lumaca che compongono il regno itinerante del Germa, capaci di muoversi sul mare.",
     "The giant snail-shaped ships that make up the roving Germa kingdom, able to travel across the sea.",
