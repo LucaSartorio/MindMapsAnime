@@ -1,0 +1,14 @@
+{
+  "receiptVersion": 1,
+  "renderId": "guess-character:dragonball:majin-buu@en",
+  "platform": "tiktok",
+  "provider": "metricool",
+  "status": "scheduled",
+  "scheduledFor": "2026-12-10T09:00:00+01:00",
+  "providerPostId": "461931348",
+  "providerPostUuid": "-7521168641467462776",
+  "plannerUrl": "https://app.metricool.com/planner/calendar?blogId=6468337&openWithPostUuid=-7521168641467462776",
+  "recordedAt": "2026-12-10T07:20:57+01:00",
+  "recordedBy": "chatgpt-work-publishing-agent",
+  "notes": "Verified audio-only derivative: source_sha256=22bc4605428d57da83dcd101b864a2c540885e68449e3ee6bcaf4d7e0fffaa79; distribution_sha256=1f8211a111bca41809f473d025fc973b5967e7ac6f39bb748d6996edb1ef11f3; am_fenrir AAC, 24s, encoded video unchanged; worker SUCCESS/PASS; no native music. autoAddMusic=false requested; not exposed in readback."
+}
