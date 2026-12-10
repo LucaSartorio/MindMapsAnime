@@ -5154,6 +5154,84 @@
         }
       ]
     },
+    "character-journey:onepiece:nico-robin:part-02@en": {
+      "renderId": "character-journey:onepiece:nico-robin:part-02@en",
+      "contentId": "character-journey:onepiece:nico-robin:part-02",
+      "template": "characterJourney",
+      "anime": "onepiece",
+      "subject": "nico-robin",
+      "locale": "en",
+      "variant": null,
+      "segment": "part-02",
+      "segmentFingerprint": "db3532bf",
+      "createdAt": "2026-12-10T15:05:32.817Z",
+      "updatedAt": "2026-12-10T15:08:23.277Z",
+      "renderStatus": "rendered",
+      "renderedAt": "2026-12-10T15:08:23.277Z",
+      "outputFile": "tools/social-engine/output/onepiece_nico-robin_character-journey_part-02_en.mp4",
+      "manifestFile": "tools/social-engine/output/onepiece_nico-robin_character-journey_part-02_en.manifest.json",
+      "sourceFile": "0080-onepiece_nico-robin_character-journey_part-02_en.json",
+      "durationSeconds": 30,
+      "attempts": 1,
+      "lastError": null,
+      "artifact": {
+        "name": "animapverse-social-render-48575781544-1",
+        "runId": "48575781544",
+        "runAttempt": "1",
+        "runUrl": "https://github.com/LucaSartorio/MindMapsAnime/actions/runs/48575781544",
+        "video": "videos/onepiece_nico-robin_character-journey_part-02_en.mp4",
+        "manifest": "manifests/onepiece_nico-robin_character-journey_part-02_en.manifest.json",
+        "sha256": "872519cdb111d7abdf972c11c17b576dcd52590b5bdfb30f43ce6c660960febf",
+        "cover": "covers/onepiece_nico-robin_character-journey_part-02_en.cover.png",
+        "expiresAt": "2027-01-09T15:08:23.277Z"
+      },
+      "social": {
+        "contentType": "character-journey",
+        "animes": [
+          "onepiece"
+        ],
+        "characters": [
+          "onepiece:nico-robin"
+        ],
+        "characterNames": [
+          "Nico Robin"
+        ],
+        "part": 2,
+        "partCount": 2,
+        "hookType": "fact",
+        "hookId": "cj-last-fact-1",
+        "hook": "The final stretch of Nico Robin's journey — Part 2 of 2.",
+        "ctaType": "comment-next-journey",
+        "cta": "Which journey should we map next?",
+        "durationSeconds": 30,
+        "selection": {
+          "mode": "coldstart",
+          "score": 100.96,
+          "seed": "feed74:guess-character:dragonball:majin-buu@en:samples0"
+        },
+        "platformMetadata": {
+          "instagramCaption": "The final stretch of Nico Robin's journey — Part 2 of 2.\n\nNico Robin's journey across One Piece — Part 2/2: 12 places on the world map.\n\nWhich journey should we map next? 👇\n\nSave it for your next rewatch.\n\n#onepiece #nicorobin #anime #animemap #AniMapVerse",
+          "tiktokCaption": "The final stretch of Nico Robin's journey — Part 2 of 2. Which journey should we map next? 👇 #onepiece #nicorobin #anime #animemap #AniMapVerse",
+          "youtubeTitle": "Every Place Nico Robin Visited 🏴‍☠️ | One Piece Journey Part 2 of 2",
+          "youtubeDescription": "The final stretch of Nico Robin's journey — Part 2 of 2.\n\nNico Robin's journey across One Piece — Part 2/2: 12 places on the world map.\n\nWhich journey should we map next? 👇\n\nInteractive map: https://animapverse.com/en/one-piece/characters/nico-robin\n\n#onepiece #nicorobin #anime",
+          "facebookCaption": "The final stretch of Nico Robin's journey — Part 2 of 2.\n\nNico Robin's journey across One Piece — Part 2/2: 12 places on the world map.\n\nWhich journey should we map next? 👇\n\nInteractive map: https://animapverse.com/en/one-piece/characters/nico-robin",
+          "hashtags": [
+            "#onepiece",
+            "#nicorobin",
+            "#anime",
+            "#animemap",
+            "#AniMapVerse"
+          ],
+          "youtube": {
+            "madeForKids": false
+          },
+          "madeForKids": false
+        }
+      },
+      "publicationStatus": "notPublished",
+      "publishedAt": null,
+      "platforms": []
+    },
     "character-journey:sololeveling:cha-hae-in@en": {
       "renderId": "character-journey:sololeveling:cha-hae-in@en",
       "contentId": "character-journey:sololeveling:cha-hae-in",
