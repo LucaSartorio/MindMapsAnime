@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-10T16:35:00.602Z",
+  "generatedAt": "2026-12-10T18:34:25.368Z",
   "locales": [
     "en",
     "it"
@@ -116,7 +116,7 @@
             "firstArc": "Prologue · Land of Waves",
             "lastArc": "Tenchi Bridge Reconnaissance",
             "segmentationVersion": 1,
-            "fingerprint": "aadfdbe7"
+            "fingerprint": "a4acb441"
           },
           "displayName": {
             "en": "Naruto Uzumaki",
@@ -203,7 +203,7 @@
             "firstArc": "Akatsuki Suppression Mission",
             "lastArc": "Kakashi Hokage / Blank Period",
             "segmentationVersion": 1,
-            "fingerprint": "be5a7e3e"
+            "fingerprint": "d2fda8fd"
           },
           "displayName": {
             "en": "Naruto Uzumaki",
@@ -327,7 +327,7 @@
               "arc-fourth-war-climax",
               "arc-kaguya-final",
               "arc-final-battle",
-              "arc-momoshiki"
+              "arc-post-war"
             ],
             "arcTitles": {
               "en": [
@@ -335,20 +335,20 @@
                 "Fourth Shinobi World War · Climax",
                 "Kaguya Otsutsuki Strikes",
                 "Naruto and Sasuke Final Battle",
-                "Chūnin Exams & Momoshiki Attack"
+                "Kakashi Hokage / Blank Period"
               ],
               "it": [
                 "Il Summit dei Cinque Kage",
                 "Quarta Grande Guerra Ninja · Apice",
                 "L'Attacco di Kaguya Ōtsutsuki",
                 "La Battaglia Finale tra Naruto e Sasuke",
-                "Esame Chūnin e Attacco di Momoshiki"
+                "Kakashi Hokage / Periodo Vuoto"
               ]
             },
             "firstArc": "Five Kage Summit",
-            "lastArc": "Chūnin Exams & Momoshiki Attack",
+            "lastArc": "Kakashi Hokage / Blank Period",
             "segmentationVersion": 1,
-            "fingerprint": "026db944"
+            "fingerprint": "0b83101b"
           },
           "displayName": {
             "en": "Sasuke Uchiha",
@@ -838,10 +838,10 @@
           "recommendedDurationSeconds": 24,
           "facts": {
             "importance": "major",
-            "places": 2,
-            "animatedStops": 2,
-            "arcs": 0,
-            "journeyArcs": 0
+            "places": 3,
+            "animatedStops": 3,
+            "arcs": 1,
+            "journeyArcs": 1
           },
           "renderedLocales": [
             "en"
@@ -2334,13 +2334,13 @@
             "en",
             "it"
           ],
-          "recommendedDurationSeconds": 25,
+          "recommendedDurationSeconds": 27,
           "facts": {
             "importance": "major",
-            "places": 4,
-            "animatedStops": 4,
-            "arcs": 4,
-            "journeyArcs": 4
+            "places": 5,
+            "animatedStops": 5,
+            "arcs": 5,
+            "journeyArcs": 5
           },
           "renderedLocales": [],
           "scheduledLocales": [],
@@ -17146,7 +17146,7 @@
           "recommendedDurationSeconds": 26,
           "facts": {
             "importance": "main",
-            "places": 10,
+            "places": 9,
             "clues": 6
           },
           "renderedLocales": [
@@ -20196,7 +20196,7 @@
             "opponentImportance": "main",
             "opponentAnime": "hunterxhunter",
             "opponentSubject": "gon-freecss",
-            "placesA": 10,
+            "placesA": 9,
             "placesB": 9
           },
           "renderedLocales": [],
@@ -20234,7 +20234,7 @@
             "opponentImportance": "main",
             "opponentAnime": "hunterxhunter",
             "opponentSubject": "killua-zoldyck",
-            "placesA": 10,
+            "placesA": 9,
             "placesB": 8
           },
           "renderedLocales": [],
@@ -20272,7 +20272,7 @@
             "opponentImportance": "main",
             "opponentAnime": "hunterxhunter",
             "opponentSubject": "kurapika",
-            "placesA": 10,
+            "placesA": 9,
             "placesB": 4
           },
           "renderedLocales": [
@@ -20327,7 +20327,7 @@
             "opponentImportance": "main",
             "opponentAnime": "onepiece",
             "opponentSubject": "monkey-d-luffy",
-            "placesA": 10,
+            "placesA": 9,
             "placesB": 31
           },
           "renderedLocales": [],
@@ -20365,7 +20365,7 @@
             "opponentImportance": "main",
             "opponentAnime": "onepiece",
             "opponentSubject": "roronoa-zoro",
-            "placesA": 10,
+            "placesA": 9,
             "placesB": 20
           },
           "renderedLocales": [],
@@ -20403,7 +20403,7 @@
             "opponentImportance": "main",
             "opponentAnime": "onepiece",
             "opponentSubject": "sanji",
-            "placesA": 10,
+            "placesA": 9,
             "placesB": 18
           },
           "renderedLocales": [],
@@ -20441,7 +20441,7 @@
             "opponentImportance": "main",
             "opponentAnime": "dragonball",
             "opponentSubject": "goku",
-            "placesA": 10,
+            "placesA": 9,
             "placesB": 17
           },
           "renderedLocales": [],
@@ -20479,7 +20479,7 @@
             "opponentImportance": "main",
             "opponentAnime": "dragonball",
             "opponentSubject": "piccolo",
-            "placesA": 10,
+            "placesA": 9,
             "placesB": 11
           },
           "renderedLocales": [],
@@ -20517,7 +20517,7 @@
             "opponentImportance": "main",
             "opponentAnime": "dragonball",
             "opponentSubject": "vegeta",
-            "placesA": 10,
+            "placesA": 9,
             "placesB": 10
           },
           "renderedLocales": [],
@@ -20555,7 +20555,7 @@
             "opponentImportance": "main",
             "opponentAnime": "attackontitan",
             "opponentSubject": "armin-arlert",
-            "placesA": 10,
+            "placesA": 9,
             "placesB": 5
           },
           "renderedLocales": [],
@@ -20593,7 +20593,7 @@
             "opponentImportance": "main",
             "opponentAnime": "attackontitan",
             "opponentSubject": "mikasa-ackerman",
-            "placesA": 10,
+            "placesA": 9,
             "placesB": 5
           },
           "renderedLocales": [],
@@ -20631,7 +20631,7 @@
             "opponentImportance": "main",
             "opponentAnime": "attackontitan",
             "opponentSubject": "reiner-braun",
-            "placesA": 10,
+            "placesA": 9,
             "placesB": 5
           },
           "renderedLocales": [],
@@ -20669,7 +20669,7 @@
             "opponentImportance": "main",
             "opponentAnime": "bleach",
             "opponentSubject": "rukia-kuchiki",
-            "placesA": 10,
+            "placesA": 9,
             "placesB": 11
           },
           "renderedLocales": [],
@@ -20707,7 +20707,7 @@
             "opponentImportance": "main",
             "opponentAnime": "bleach",
             "opponentSubject": "ichigo-kurosaki",
-            "placesA": 10,
+            "placesA": 9,
             "placesB": 10
           },
           "renderedLocales": [],
@@ -20745,7 +20745,7 @@
             "opponentImportance": "main",
             "opponentAnime": "bleach",
             "opponentSubject": "yasutora-chad-sado",
-            "placesA": 10,
+            "placesA": 9,
             "placesB": 8
           },
           "renderedLocales": [],
@@ -20783,7 +20783,7 @@
             "opponentImportance": "main",
             "opponentAnime": "fullmetalalchemist",
             "opponentSubject": "edward-elric",
-            "placesA": 10,
+            "placesA": 9,
             "placesB": 10
           },
           "renderedLocales": [],
@@ -20821,7 +20821,7 @@
             "opponentImportance": "main",
             "opponentAnime": "fullmetalalchemist",
             "opponentSubject": "alphonse-elric",
-            "placesA": 10,
+            "placesA": 9,
             "placesB": 9
           },
           "renderedLocales": [],
@@ -20859,7 +20859,7 @@
             "opponentImportance": "major",
             "opponentAnime": "fullmetalalchemist",
             "opponentSubject": "scar",
-            "placesA": 10,
+            "placesA": 9,
             "placesB": 4
           },
           "renderedLocales": [],
@@ -20897,7 +20897,7 @@
             "opponentImportance": "main",
             "opponentAnime": "blackclover",
             "opponentSubject": "asta",
-            "placesA": 10,
+            "placesA": 9,
             "placesB": 13
           },
           "renderedLocales": [],
@@ -20935,7 +20935,7 @@
             "opponentImportance": "main",
             "opponentAnime": "blackclover",
             "opponentSubject": "noelle-silva",
-            "placesA": 10,
+            "placesA": 9,
             "placesB": 9
           },
           "renderedLocales": [],
@@ -20973,7 +20973,7 @@
             "opponentImportance": "main",
             "opponentAnime": "blackclover",
             "opponentSubject": "yami-sukehiro",
-            "placesA": 10,
+            "placesA": 9,
             "placesB": 8
           },
           "renderedLocales": [],
@@ -21011,7 +21011,7 @@
             "opponentImportance": "main",
             "opponentAnime": "sololeveling",
             "opponentSubject": "sung-jinwoo",
-            "placesA": 10,
+            "placesA": 9,
             "placesB": 4
           },
           "renderedLocales": [],

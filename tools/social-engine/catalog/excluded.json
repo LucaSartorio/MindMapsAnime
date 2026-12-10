@@ -1,11 +1,11 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-10T16:35:00.602Z",
+  "generatedAt": "2026-12-10T18:34:25.368Z",
   "templates": {
     "characterJourney": {
       "byReason": {
-        "single_location": 553,
-        "no_journey_data": 605
+        "single_location": 556,
+        "no_journey_data": 602
       },
       "items": [
         {
@@ -41,7 +41,7 @@
           "subject": "ino-yamanaka",
           "subjectId": "char-ino",
           "displayName": "Ino Yamanaka",
-          "reason": "no_journey_data"
+          "reason": "single_location"
         },
         {
           "anime": "naruto",
@@ -132,14 +132,14 @@
           "subject": "inoichi-yamanaka",
           "subjectId": "char-inoichi",
           "displayName": "Inoichi Yamanaka",
-          "reason": "no_journey_data"
+          "reason": "single_location"
         },
         {
           "anime": "naruto",
           "subject": "shikaku-nara",
           "subjectId": "char-shikaku",
           "displayName": "Shikaku Nara",
-          "reason": "no_journey_data"
+          "reason": "single_location"
         },
         {
           "anime": "naruto",
@@ -8144,7 +8144,7 @@
           "subjectId": "char-kushina",
           "displayName": "Kushina Uzumaki",
           "reason": "not_guessable",
-          "detail": "2 spoiler-free places"
+          "detail": "3 spoiler-free places"
         },
         {
           "anime": "naruto",
