@@ -12,6 +12,7 @@ const L = (
   sit: string, sen: string, nation: string,
   importance: Location['importance'], tags: string[],
   characterIds?: string[],
+  extra?: Partial<Location>,
 ): Location => ({
   id, worldId: 'world-onepiece', mapLevelId: level,
   name: nen, localizedName: { it: nit, en: nen },
@@ -20,6 +21,7 @@ const L = (
   nationId: nation,
   ...(characterIds ? { characterIds } : {}),
   importance, canonStatus: 'canon', referenceStatus: 'needs_verification', tags,
+  ...extra,
 });
 
 const PAR = 'nation-op-grand-line-paradise';
@@ -35,7 +37,14 @@ export const onepieceLocationsSubmapsExtra: Location[] = [
   L('op-map-alabasta', 'loc-op-al-rain-dinners', 'Rain Dinners', 'Rain Dinners', 'hideout', 360, 285,
     "Il casinò di Rainbase, quartier generale segreto di Crocodile e della Baroque Works, con la sua gabbia-trappola sull'acqua.",
     "Rainbase's casino, the secret headquarters of Crocodile and Baroque Works, with its water-cage trap.",
-    PAR, 'secondary', ['alabasta', 'crocodile', 'baroque-works'], ['char-op-crocodile']),
+    PAR, 'secondary', ['alabasta', 'crocodile', 'baroque-works'], ['char-op-crocodile'], {
+    arcIds: ['arc-op-alabasta'],
+    eventIds: ['evt-op-al-rainbase'],
+    longDescription: {
+      it: "Il casinò di Rainbase, dove Crocodile si fa passare per un benefattore della città mentre dirige in segreto la Baroque Works. Qui Rufy lo affronta per la prima volta e ne esce sconfitto, intrappolato in una gabbia che si riempie d'acqua: la trappola scatta nel cuore del suo covo.",
+      en: "Rainbase's casino, where Crocodile poses as a benefactor of the town while secretly running Baroque Works. Here Luffy faces him for the first time and is beaten, trapped in a cage that fills with water: the trap springs in the very heart of his lair.",
+    },
+  }),
   L('op-map-alabasta', 'loc-op-al-sandora', 'Fiume Sandora', 'Sandora River', 'landmark', 540, 430,
     "Il grande fiume di Alabasta che attraversa il deserto, popolato dai voraci Sandora Catfish.",
     "Alabasta's great river crossing the desert, home to the voracious Sandora Catfish.",
@@ -51,7 +60,13 @@ export const onepieceLocationsSubmapsExtra: Location[] = [
   L('op-map-alabasta', 'loc-op-al-tomb', 'Tomba Reale (Poneglyph)', 'Royal Tomb (Poneglyph)', 'ruins', 660, 250,
     "La cripta sotto il palazzo di Alubarna che custodisce il Poneglyph con l'indizio sull'arma ancestrale Pluton.",
     "The crypt beneath the Alubarna palace holding the Poneglyph with the clue to the ancient weapon Pluton.",
-    PAR, 'secondary', ['alabasta', 'poneglyph', 'pluton'], ['char-op-robin']),
+    PAR, 'secondary', ['alabasta', 'poneglyph', 'pluton'], ['char-op-robin', 'char-op-crocodile'], {
+    arcIds: ['arc-op-alabasta'],
+    longDescription: {
+      it: "Il Poneglyph di Alabasta, custodito nella cripta sotto il palazzo reale di Alubarna, è ciò che Crocodile cerca davvero: sperando di scoprire dove si trovi l'arma ancestrale Pluton, ha portato nel regno Nico Robin, l'unica in grado di leggerlo, e ha pianificato il colpo di Stato per impadronirsi del palazzo.",
+      en: "Alabasta's Poneglyph, kept in the crypt beneath the royal palace of Alubarna, is what Crocodile is really after: hoping to learn where the Ancient Weapon Pluton lies, he brought Nico Robin, the only one able to read it, to the kingdom and plotted the coup to seize the palace.",
+    },
+  }),
 
   /* ============================== Skypiea ============================== */
   L('op-map-skypiea', 'loc-op-sky-giant-jack', 'Giant Jack', 'Giant Jack', 'landmark', 820, 200,
@@ -79,7 +94,14 @@ export const onepieceLocationsSubmapsExtra: Location[] = [
   L('op-map-dressrosa', 'loc-op-dr-smile-factory', 'Fabbrica di SMILE', 'SMILE Factory', 'hideout', 770, 500,
     "La fabbrica clandestina sotto Dressrosa dove i nani Tontatta sono schiavizzati per produrre i Frutti SMILE destinati a Kaido.",
     "The clandestine factory beneath Dressrosa where the Tontatta dwarves are enslaved to make the SMILE Fruits for Kaido.",
-    NW, 'secondary', ['dressrosa', 'smile', 'tontatta'], ['char-op-doflamingo']),
+    NW, 'secondary', ['dressrosa', 'smile', 'tontatta'], ['char-op-doflamingo'], {
+    arcIds: ['arc-op-dressrosa'],
+    eventIds: ['evt-op-dr-tontatta'],
+    longDescription: {
+      it: "La fabbrica segreta in cui Doflamingo produce i Frutti SMILE, frutti del diavolo artificiali venduti a Kaido, sfruttando i nani Tontatta tenuti in schiavitù. Distruggerla fa parte del piano di Law per spezzare l'alleanza tra Doflamingo e Kaido e rende la fabbrica uno dei bersagli dell'insurrezione contro il re.",
+      en: "The secret factory where Doflamingo produces the SMILE Fruits, artificial Devil Fruits sold to Kaido, using the enslaved Tontatta dwarves. Destroying it is part of Law's plan to break the alliance between Doflamingo and Kaido, which makes the factory one of the targets of the uprising against the king.",
+    },
+  }),
   L('op-map-dressrosa', 'loc-op-dr-tontatta', 'Regno Tontatta', 'Tontatta Kingdom', 'village', 420, 700,
     "Il regno sotterraneo dei nani Tontatta, nascosto sotto le radici di Dressrosa, alleato della ciurma contro Doflamingo.",
     "The underground kingdom of the Tontatta dwarves, hidden beneath Dressrosa's roots, allied with the crew against Doflamingo.",
@@ -207,7 +229,13 @@ export const onepieceLocationsSubmapsExtra: Location[] = [
   L('op-map-fishman-island', 'loc-op-fm-sunlight-tree', "Albero Solare Eve", 'Sunlight Tree Eve', 'sacred_place', 390, 96,
     "Il gigantesco albero alla radice della Red Line che incanala la luce del sole fin nel regno sottomarino, dandogli vita.",
     "The giant tree at the root of the Red Line that channels sunlight down into the underwater kingdom, giving it life.",
-    RL, 'secondary', ['fish-man-island', 'eve', 'red-line']),
+    RL, 'secondary', ['fish-man-island', 'eve', 'red-line'], undefined, {
+    arcIds: ['arc-op-fishman-island'],
+    longDescription: {
+      it: "Eve è l'albero che permette a un regno sul fondo del mare, a circa 10.000 metri di profondità, di avere una luce simile a quella del giorno: le sue radici portano fin laggiù la luce del sole. Gli abitanti dell'Isola degli Uomini-Pesce lo considerano una presenza sacra da cui dipende la vita stessa dell'isola.",
+      en: "Eve is the tree that lets a kingdom on the sea floor, some 10,000 meters down, enjoy a light like daylight: its roots carry the sunlight all the way down. The people of Fish-Man Island regard it as a sacred presence on which the island's very life depends.",
+    },
+  }),
   L('op-map-fishman-island', 'loc-op-fm-gyoverly', 'Gyoverly Hills', 'Gyoverly Hills', 'city', 760, 360,
     "Il quartiere benestante dell'isola, dimora dei nobili uomini-pesce e dei mercanti più ricchi.",
     "The island's affluent district, home to noble fish-men and the wealthiest merchants.",

@@ -94,7 +94,7 @@ export const onepieceFactionsExtra2: Faction[] = [
   F({ id: 'faction-op-sea-kings', type: 'race', name: 'Sea Kings', nit: 'Re del Mare', nen: 'Sea Kings',
     it: "Mostri marini colossali che infestano gli oceani; obbediscono solo all’arma ancestrale Poseidon.",
     en: "Colossal sea monsters that infest the oceans; they obey only the Ancient Weapon Poseidon.",
-    characterIds: ['char-op-shirahoshi'], tags: ['creatura', 'mare', 'poseidon'] }),
+    characterIds: ['char-op-shirahoshi'], locationIds: ['loc-op-calm-belt-paradise'], arcIds: ['arc-op-fishman-island'], tags: ['creatura', 'mare', 'poseidon'] }),
 
   /* ---------------------- Concetti-chiave della lore ---------------------- */
   F({ id: 'faction-op-celestial-dragons', type: 'organization', name: 'Celestial Dragons', nit: 'Draghi Celesti (Nobili Mondiali)', nen: 'Celestial Dragons',
@@ -142,9 +142,14 @@ export const onepieceFactionsExtra2: Faction[] = [
   F({ id: 'faction-op-ship-red-force', type: 'vessel', name: 'Red Force', nit: 'Red Force (nave)', nen: 'Red Force (ship)',
     it: "La nave dell’Imperatore Shanks il Rosso.",
     en: "The ship of the Emperor Red-Haired Shanks.",
-    leaderIds: ['char-op-shanks'], characterIds: ['char-op-shanks', 'char-op-benn-beckman'], tags: ['nave', 'rosso'] }),
+    lit: "Red Force è la nave dei Pirati del Rosso, con cui l'Imperatore Shanks e i suoi uomini, tra cui il vice Benn Beckman, il cecchino Yasopp e Lucky Roux, solcano i mari. Shanks e la sua ciurma raggiungono Marineford per porre fine alla Guerra al Vertice.",
+    len: "Red Force is the ship of the Red-Haired Pirates, on which the Emperor Shanks and his men, among them first mate Benn Beckman, the sniper Yasopp and Lucky Roux, sail the seas. Shanks and his crew reach Marineford to put an end to the Summit War.",
+    leaderIds: ['char-op-shanks'], characterIds: ['char-op-shanks', 'char-op-benn-beckman', 'char-op-yasopp', 'char-op-lucky-roux'],
+    locationIds: ['loc-op-marineford'], arcIds: ['arc-op-marineford'], tags: ['nave', 'rosso'] }),
   F({ id: 'faction-op-ship-polar-tang', type: 'vessel', name: 'Polar Tang', nit: 'Polar Tang (sottomarino)', nen: 'Polar Tang (submarine)',
     it: "Il sottomarino giallo dei Pirati di Heart di Trafalgar Law.",
     en: "The yellow submarine of Trafalgar Law's Heart Pirates.",
-    leaderIds: ['char-op-law'], characterIds: ['char-op-law', 'char-op-bepo'], tags: ['nave', 'heart'] }),
+    lit: "Il Polar Tang è il sottomarino giallo su cui viaggia la ciurma di Trafalgar Law: oltre al capitano ne fanno parte il mink Bepo, Shachi e Penguin, già presenti con lui a Sabaody. Con questo mezzo i Pirati di Heart si spostano sotto la superficie dei mari.",
+    len: "The Polar Tang is the yellow submarine on which Trafalgar Law's crew travels: besides the captain it carries the mink Bepo, Shachi and Penguin, who were with him at Sabaody. With it the Heart Pirates move beneath the surface of the seas.",
+    leaderIds: ['char-op-law'], characterIds: ['char-op-law', 'char-op-bepo', 'char-op-shachi', 'char-op-penguin'], tags: ['nave', 'heart'] }),
 ];

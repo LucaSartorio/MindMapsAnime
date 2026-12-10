@@ -11,6 +11,7 @@ const L = (
   sit: string, sen: string, nation: string,
   importance: Location['importance'], tags: string[],
   characterIds?: string[],
+  extra?: Partial<Location>,
 ): Location => ({
   id, worldId: 'world-onepiece', mapLevelId: level,
   name: nen, localizedName: { it: nit, en: nen },
@@ -19,6 +20,7 @@ const L = (
   nationId: nation,
   ...(characterIds ? { characterIds } : {}),
   importance, canonStatus: 'canon', referenceStatus: 'needs_verification', tags,
+  ...extra,
 });
 
 const CB = 'nation-op-calm-belt';
@@ -46,7 +48,14 @@ export const onepieceLocationsSubmaps4: Location[] = [
   L('op-map-impel-down', 'loc-op-id-l4', 'Livello 4 — Inferno Infuocato', 'Level 4 — Blazing Hell', 'battlefield', 600, 465,
     "Il quarto livello, dominato da caldaie e sangue bollente, regno del direttore Magellan e del suo Frutto Veleno.",
     "The fourth level, ruled by cauldrons and boiling blood, the domain of Warden Magellan and his Venom Fruit.",
-    CB, 'secondary', ['impel-down', 'magellan'], ['char-op-magellan']),
+    CB, 'secondary', ['impel-down', 'magellan'], ['char-op-magellan'], {
+    arcIds: ['arc-op-impel-down'],
+    eventIds: ['evt-op-fight-luffy-magellan', 'evt-op-id-magellan'],
+    longDescription: {
+      it: "È il livello del direttore Magellan: un inferno di calderoni e sangue ribollente. Qui Rufy, in cerca di Ace, si scontra con Magellan e con il suo potere del Frutto Doku Doku, e ne esce gravemente avvelenato: da questo veleno lo salverà Ivankov.",
+      en: "This is Warden Magellan's level: an inferno of cauldrons and boiling blood. Here Luffy, on his way to rescue Ace, clashes with Magellan and the power of his Venom-Venom Fruit, and comes away gravely poisoned: Ivankov will be the one to save him from it.",
+    },
+  }),
   L('op-map-impel-down', 'loc-op-id-l5', 'Livello 5 — Inferno Gelido', 'Level 5 — Freezing Hell', 'battlefield', 600, 560,
     "Il quinto livello, una distesa ghiacciata dove i prigionieri congelano e i lupi affamati danno la caccia.",
     "The fifth level, a frozen wasteland where prisoners freeze and starving wolves hunt them down.",
@@ -54,7 +63,14 @@ export const onepieceLocationsSubmaps4: Location[] = [
   L('op-map-impel-down', 'loc-op-id-newkama', 'Livello 5.5 — Newkama Land', 'Level 5.5 — Newkama Land', 'hideout', 838, 632,
     "Il paradiso segreto degli okama scavato da Ivankov sotto il Livello 5, dove Rufy viene curato dal veleno.",
     "The okama's secret paradise carved by Ivankov below Level 5, where Luffy is cured of the poison.",
-    CB, 'secondary', ['impel-down', 'okama', 'ivankov'], ['char-op-ivankov']),
+    CB, 'secondary', ['impel-down', 'okama', 'ivankov'], ['char-op-ivankov'], {
+    arcIds: ['arc-op-impel-down'],
+    eventIds: ['evt-op-id-ivankov-cure'],
+    longDescription: {
+      it: "Un rifugio nascosto tra il Livello 5 e il Livello 6, creato da Emporio Ivankov e popolato dai suoi okama. Qui Ivankov cura l'avvelenamento di Rufy con i propri ormoni, rimettendolo in piedi per proseguire la discesa verso Ace.",
+      en: "A hidden refuge between Level 5 and Level 6, created by Emporio Ivankov and home to his okama. Here Ivankov treats Luffy's poisoning with his own hormones, getting him back on his feet to carry on toward Ace.",
+    },
+  }),
   L('op-map-impel-down', 'loc-op-id-l6', 'Livello 6 — Inferno Eterno', 'Level 6 — Eternal Hell', 'hideout', 600, 705,
     "Il livello più profondo, dove sono sepolti vivi i criminali più pericolosi del mondo, dimenticati dalla storia. Qui Barbanera recluta i suoi mostri.",
     "The deepest level, where the world's most dangerous criminals are buried alive and erased from history. Here Blackbeard recruits his monsters.",
@@ -98,7 +114,13 @@ export const onepieceLocationsSubmaps4: Location[] = [
   L('op-map-water-seven', 'loc-op-ws-iceburg-mansion', 'Villa di Iceburg', "Iceburg's Mansion", 'city', 600, 200,
     "La residenza del sindaco, assaltata di notte dalla CP9 a caccia dei progetti di Pluton (Iceburg ne custodiva solo una copia falsa).",
     "The mayor's residence, raided at night by CP9 hunting the Pluton blueprints (Iceburg held only a decoy copy).",
-    PAR, 'secondary', ['water-seven', 'pluton'], ['char-op-iceburg']),
+    PAR, 'secondary', ['water-seven', 'pluton'], ['char-op-iceburg'], {
+    arcIds: ['arc-op-water-seven'],
+    longDescription: {
+      it: "La villa di Iceburg, sindaco di Water Seven e presidente della Galley-La. Qui Iceburg viene ferito nell'attacco notturno degli agenti della CP9, venuti a prendere i piani dell'arma ancestrale Pluton: la copia che custodiva era soltanto un'esca.",
+      en: "The home of Iceburg, mayor of Water Seven and president of Galley-La. Here he is wounded in the night attack by CP9 agents who came for the plans of the Ancient Weapon Pluton: the copy he kept was only a decoy.",
+    },
+  }),
   L('op-map-water-seven', 'loc-op-ws-franky-house', 'Scrap Island (Franky House)', 'Scrap Island (Franky House)', 'hideout', 900, 640,
     "L'isola dei rottami, covo di Franky e degli Smettighoul, devastata da Rufy e Zoro quando la assaltano per recuperare il denaro rubato a Usop.",
     "The scrap island, lair of Franky and the Franky Family, wrecked by Luffy and Zoro when they stormed it to recover Usopp's stolen money.",
@@ -132,7 +154,13 @@ export const onepieceLocationsSubmaps4: Location[] = [
   L('op-map-thriller-bark', 'loc-op-tb-throne', 'Sala del Trono di Moria', "Moria's Throne Room", 'hideout', 640, 150,
     "La sala in cima al galeone dove Gekko Moria comanda il suo esercito di zombie e tiene le ombre rubate.",
     "The hall atop the galleon where Gecko Moria commands his zombie army and keeps the stolen shadows.",
-    PAR, 'secondary', ['thriller-bark', 'moria'], ['char-op-moria']),
+    PAR, 'secondary', ['thriller-bark', 'moria'], ['char-op-moria'], {
+    arcIds: ['arc-op-thriller-bark'],
+    longDescription: {
+      it: "Il trono da cui Gecko Moria, Signore della Guerra del mare, comanda Thriller Bark. Con il potere del Frutto Kage Kage strappa le ombre ai pirati di passaggio e le infonde nei cadaveri per formare il suo esercito di zombie; è a lui che la ciurma di Rufy deve infine sottrarre le ombre perdute.",
+      en: "The throne from which Gecko Moria, Warlord of the Sea, rules Thriller Bark. With the power of the Shadow-Shadow Fruit he rips the shadows from passing pirates and infuses them into corpses to build his zombie army; it is from him that Luffy's crew must finally win back its lost shadows.",
+    },
+  }),
   L('op-map-thriller-bark', 'loc-op-tb-brook-room', 'Salone di Brook', "Brook's Hall", 'landmark', 856, 300,
     "Il salone dove lo scheletro musicista Brook, privato dell'ombra da Moria, lotta per riprenderla dopo cinquant'anni alla deriva.",
     "The hall where the skeleton musician Brook, robbed of his shadow by Moria, fights to win it back after fifty years adrift.",

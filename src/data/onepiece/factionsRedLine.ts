@@ -36,6 +36,7 @@ export const onepieceFactionsRedLine: Faction[] = [
     leaderIds: ['char-op-blackbeard'],
     characterIds: ['char-op-blackbeard'],
     locationIds: ['loc-op-marineford', 'loc-op-impel-down'],
+    jutsuIds: ['fruit-op-uma-uma-pegasus'],
     canonStatus: 'canon',
     referenceStatus: 'verified',
     tags: ['ciurma', 'imperatori'],
