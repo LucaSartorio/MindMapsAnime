@@ -15,6 +15,7 @@ export const onepieceFactionsParadise2: Faction[] = [
     leaderIds: ['char-op-spandam'],
     characterIds: ['char-op-lucci', 'char-op-kaku', 'char-op-blueno', 'char-op-spandam'],
     locationIds: ['loc-op-enies-lobby', 'loc-op-water-seven'],
+    jutsuIds: ['fruit-op-zou-zou'],
     canonStatus: 'canon',
     referenceStatus: 'verified',
     tags: ['governo-mondiale', 'spie', 'rokushiki'],

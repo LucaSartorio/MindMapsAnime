@@ -206,6 +206,30 @@ export const ONEPIECE_FRUIT_LONG: Record<string, Localizable> = {
     it: "Baby 5 si trasforma in qualsiasi arma pur di sentirsi utile; a Dressrosa si innamora di Sai dei Pirati della Happo Navy e lascia la famiglia Donquijote.",
     en: "Baby 5 turns into any weapon in order to feel needed; in Dressrosa she falls in love with Sai of the Happo Navy and leaves the Donquixote Family.",
   },
+  'fruit-op-sabi-sabi': {
+    it: "Shu è uno dei capitani della Marina presenti a Enies Lobby durante il Buster Call. Il frutto gli permette di arrugginire e ridurre in polvere il metallo che tocca, un potere temibile contro armi e armature.",
+    en: "Shu is one of the Marine captains present at Enies Lobby during the Buster Call. The fruit lets him rust and crumble any metal he touches, a fearsome power against weapons and armor.",
+  },
+  'fruit-op-beri-beri': {
+    it: "Very Good è uno dei capitani della Marina presenti a Enies Lobby durante il Buster Call. Il frutto scompone il suo corpo in tante sfere simili a bacche, che può separare e ricomporre a piacimento.",
+    en: "Very Good is one of the Marine captains present at Enies Lobby during the Buster Call. The fruit breaks his body into many berry-like spheres, which he can split apart and put back together at will.",
+  },
+  'fruit-op-shari-shari': {
+    it: "Sharinguru è uno dei capitani della Marina presenti a Enies Lobby durante il Buster Call. Il frutto trasforma le sue membra in ruote che girano su sé stesse, sfruttate come arma in combattimento.",
+    en: "Sharinguru is one of the Marine captains present at Enies Lobby during the Buster Call. The fruit turns his limbs into wheels that spin on themselves, used as weapons in combat.",
+  },
+  'fruit-op-zou-zou': {
+    it: "A mangiarlo è Funkfreed, la spada di Spandam: il frutto la rende viva e le permette di assumere l'aspetto di un elefante, in forma ibrida o completa. Spandam la porta con sé come arma e animale da compagnia durante la vicenda di Enies Lobby.",
+    en: "It was eaten by Funkfreed, Spandam's sword: the fruit brings it to life and lets it take the shape of an elephant, in hybrid or full form. Spandam carries it as a weapon and companion during the events of Enies Lobby.",
+  },
+  'fruit-op-sara-sara-axolotl': {
+    it: "A mangiarlo è Smiley, lo slime di gas velenoso creato da Caesar Clown a Punk Hazard: il frutto gli dà la capacità di trasformarsi in un axolotl, oltre al suo corpo gassoso.",
+    en: "It was eaten by Smiley, the poison-gas slime created by Caesar Clown on Punk Hazard: the fruit gives it the ability to turn into an axolotl, in addition to its gaseous body.",
+  },
+  'fruit-op-uma-uma-pegasus': {
+    it: "A mangiarlo è Stronger, il cavallo di Doc Q che fa parte dei Pirati di Barbanera: il frutto lo trasforma in un Pegaso alato, capace di volare e di trasportare i compagni.",
+    en: "It was eaten by Stronger, Doc Q's horse and a member of the Blackbeard Pirates: the fruit turns him into a winged Pegasus, able to fly and carry his crewmates.",
+  },
 };
 
 /** Testi aggiuntivi per i luoghi principali rimasti con una riga. */
