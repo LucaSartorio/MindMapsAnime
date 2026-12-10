@@ -1,0 +1,18 @@
+{
+  "$schema": "../../schemas/social-content.schema.json",
+  "template": "guessCharacter",
+  "anime": "dragonball",
+  "subject": "majin-buu",
+  "locale": "en",
+  "hook": "5 places. One Dragon Ball character. Who is it?",
+  "hookType": "curiosity",
+  "hookId": "gc-curiosity-1",
+  "cta": "Follow for the next one.",
+  "ctaType": "follow-for-more",
+  "selection": {
+    "mode": "coldstart",
+    "score": 91.85,
+    "seed": "feed73:character-journey:onepiece:jinbe@en:samples0"
+  },
+  "notes": "growth selector (coldstart): coldstart: novelty +24.0, jitter +5.9; +12 main character"
+}
