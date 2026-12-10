@@ -315,6 +315,54 @@ export const NARUTO_CHARACTER_LONG: Record<string, Localizable> = {
     it: "Jinchūriki dell'Un Coda Shukaku, figlio di Rasa e fratello minore di Temari e Kankurō. Cresciuto isolato e temuto, è un avversario letale agli Esami Chūnin, finché Naruto lo sconfigge e gli mostra che il legame con gli altri può dare un senso alla vita. Diventa Quinto Kazekage; Deidara e Sasori lo rapiscono per l'Akatsuki e l'estrazione di Shukaku lo uccide, ma Chiyo lo riporta in vita con il proprio sacrificio. Nella Quarta Guerra guida la Quarta Divisione dell'Alleanza e ne unisce le truppe con il suo discorso; a fine manga è ancora Kazekage.",
     en: "Shukaku's jinchūriki, son of Rasa and younger brother of Temari and Kankurō. Raised isolated and feared, he is a deadly opponent in the Chūnin Exams until Naruto defeats him and shows him that bonds with others can give life meaning. He becomes the Fifth Kazekage; Deidara and Sasori kidnap him for the Akatsuki and the extraction of Shukaku kills him, but Chiyo brings him back at the cost of her own life. In the Fourth War he leads the Alliance's Fourth Division and rallies its troops with his speech; at the manga's end he is still Kazekage.",
   },
+  'char-shukaku': {
+    it: "Il Tanuki a una coda, il più debole dei nove bijū ma padrone della sabbia, che usa per attaccare e per formare uno scudo automatico attorno al suo ospite. È sigillato in Gaara fin dalla sua nascita e lo tormenta con l'insonnia e con impulsi violenti, fino all'attacco a Konoha durante gli Esami Chūnin. Akatsuki lo estrae da Gaara per il piano di sigillare i bijū.",
+    en: "The One-Tailed Tanuki, the weakest of the nine bijū but a master of sand, which it uses both to attack and to form an automatic shield around its host. It has been sealed in Gaara since birth and torments him with insomnia and violent urges, up to the attack on Konoha during the Chūnin Exams. Akatsuki extracts it from Gaara for the plan to seal away the bijū.",
+  },
+  'char-son-goku': {
+    it: "Il Re Scimmia a quattro code, un enorme primate dal pelo rosso che combina Fuoco e Terra nello Stile della Lava. Il suo jinchūriki è Rōshi di Iwagakure. Fa parte dei nove bijū che Hagoromo Ōtsutsuki ricavò dal Decacoda.",
+    en: "The Four-Tailed Monkey King, a huge red-furred primate that combines Fire and Earth into Lava Release. Its jinchūriki is Rōshi of Iwagakure. It is one of the nine bijū that Hagoromo Ōtsutsuki made from the Ten-Tails.",
+  },
+  'char-boruto': {
+    it: "Il figlio di Naruto e Hinata, cresciuto all'ombra del padre Hokage e spesso deluso dalla sua assenza: il suo carattere ribelle nasce da qui. Il suo percorso cambia quando affronta Momoshiki Ōtsutsuki durante gli Esami Chūnin e riceve il Karma. Con Sarada e Mitsuki forma il Team Konohamaru, e Sasuke gli fa da maestro. Più tardi si lega a Kawaki, il ragazzo accolto in casa da Naruto, in un rapporto di rivalità e fratellanza.",
+    en: "Naruto and Hinata's son, who grows up in the shadow of his Hokage father and is often let down by his absence: his rebellious streak starts there. His path changes when he faces Momoshiki Ōtsutsuki during the Chūnin Exams and is marked with Karma. He forms Team Konohamaru with Sarada and Mitsuki, with Sasuke as his teacher. Later he bonds with Kawaki, the boy taken in by Naruto, in a mix of rivalry and brotherhood.",
+  },
+  'char-sarada': {
+    it: "La figlia di Sasuke e Sakura, nata e cresciuta a Konoha mentre il padre è lontano per le sue missioni. Sogna di diventare Hokage e dal padre eredita lo Sharingan. Forma il Team Konohamaru con Boruto e Mitsuki, e il suo legame con Sasuke e Sakura è uno dei fili conduttori della sua storia.",
+    en: "Sasuke and Sakura's daughter, born and raised in Konoha while her father is away on his missions. She dreams of becoming Hokage and inherits the Sharingan from her father. She forms Team Konohamaru with Boruto and Mitsuki, and her bond with Sasuke and Sakura is one of the threads of her story.",
+  },
+  'char-mitsuki': {
+    it: "Il figlio sintetico di Orochimaru, creato dai suoi esperimenti e cresciuto lontano dal villaggio. Arriva a Konoha, entra all'Accademia e diventa il compagno di Boruto e Sarada nel Team Konohamaru. Calmo e curioso, è un Eremita delle Serpi legato alla Caverna di Ryūchi. Nella sua storia cerca un senso alla propria esistenza accanto agli amici.",
+    en: "Orochimaru's synthetic child, created by his experiments and raised away from the village. He arrives in Konoha, joins the Academy and becomes Boruto and Sarada's teammate in Team Konohamaru. Calm and curious, he is a Snake Sage tied to Ryūchi Cave. Through his story he looks for the meaning of his own existence alongside his friends.",
+  },
+  'char-momoshiki': {
+    it: "Un Ōtsutsuki che arriva sulla Terra insieme a Kinshiki per consumare il chakra di Naruto. Può assorbire le tecniche nemiche e usarle contro l'avversario. Marchia Boruto con il Karma prima di cadere, e il Karma resta il segno del suo passaggio. Per fermarlo si uniscono Naruto, Sasuke, i Kage e Boruto.",
+    en: "An Ōtsutsuki who comes to Earth with Kinshiki to consume Naruto's chakra. He can absorb enemy techniques and use them against their user. He brands Boruto with Karma before falling, and Karma remains the mark of his passage. Naruto, Sasuke, the Kage and Boruto join forces to stop him.",
+  },
+  'char-kawaki': {
+    it: "Un orfano cresciuto dall'organizzazione Kara con un unico scopo: servire da contenitore a Isshiki Ōtsutsuki. In seguito viene accolto da Naruto nella sua famiglia e a Konoha. Porta il Karma, come Boruto, e con lui nasce un rapporto fatto di rivalità e fratellanza.",
+    en: "An orphan raised by the Kara organisation for a single purpose: to serve as a vessel for Isshiki Ōtsutsuki. He is later taken in by Naruto, in his family and in Konoha. He carries Karma, like Boruto, and the two build a bond of rivalry and brotherhood.",
+  },
+  'char-toneri': {
+    it: "L'ultimo discendente del ramo di Hamura Ōtsutsuki, che vive sulla Luna e possiede il Tenseigan. Nel film The Last progetta di far precipitare la Luna sulla Terra e rapisce Hanabi Hyūga per ottenerne il Byakugan, con la fissazione di fare di Hinata la sua sposa. Naruto, Hinata e gli altri ninja di Konoha si oppongono ai suoi piani.",
+    en: "The last descendant of Hamura Ōtsutsuki's branch, who lives on the Moon and wields the Tenseigan. In the film The Last he plans to drop the Moon onto the Earth and abducts Hanabi Hyūga to obtain her Byakugan, fixated on making Hinata his bride. Naruto, Hinata and the other Konoha ninja oppose his plans.",
+  },
+  'char-isshiki': {
+    it: "Un Ōtsutsuki che, per sopravvivere, si impianta nel corpo del monaco Jigen. È la mente dietro Kara: l'organizzazione prepara il Decacoda come un albero sacro, il Dio Albero, per ottenere il Frutto del Chakra. Per prolungare la propria vita cerca un nuovo contenitore adatto, e per questo è legato a Kawaki.",
+    en: "An Ōtsutsuki who, to survive, implants himself in the monk Jigen. He is the mastermind behind Kara: the organisation cultivates a Ten-Tails as a sacred tree, the God Tree, to obtain the Chakra Fruit. To prolong his life he looks for a new suitable vessel, which is why he is tied to Kawaki.",
+  },
+  'char-shibuki': {
+    it: "Personaggio originale dell'anime, a capo del Villaggio della Cascata. Custodisce l'Acqua dell'Eroe, la sorgente sacra il cui potere amplifica enormemente il chakra di chi la beve, ma al prezzo della sua vita. Il suo ruolo ruota attorno alla protezione di questa sorgente.",
+    en: "An anime-original character, leader of the Hidden Waterfall Village. He guards the Hero Water, the sacred spring whose power hugely amplifies the chakra of whoever drinks from it, at the cost of that person's life. His role revolves around protecting this spring.",
+  },
+  'char-namida': {
+    it: "Kunoichi del Team 15 nell'era Boruto. La sua tecnica Stile del Suono: Onda del Pianto trasforma il suo pianto in un'onda sonora che stordisce chi la affronta. Emotiva e timida, è molto legata alla compagna di squadra Wasabi.",
+    en: "A kunoichi of Team 15 in the Boruto era. Her Sound Style: Wailing Wave technique turns her crying into a sound wave that stuns whoever faces her. Emotional and shy, she is very close to her teammate Wasabi.",
+  },
+  'char-yota': {
+    it: "Compare solo nell'anime di Shippuden. Il suo kekkei genkai, lo Stile Scaglia Inversa, gli permette di controllare pioggia, vento e neve; per questo diversi villaggi nascosti lo inseguono. La sua storia è segnata dalle manipolazioni di chi lo circonda.",
+    en: "He appears only in the Shippuden anime. His kekkei genkai, Reverse Scale Release, lets him control rain, wind and snow, which is why several hidden villages hunt him. His story is marked by the manipulation of those around him.",
+  },
 };
 
 export const NARUTO_JUTSU_LONG: Record<string, Localizable> = {
