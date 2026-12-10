@@ -558,6 +558,7 @@ export const narutoCharactersBatch2: Character[] = [
     },
     abilities: ['Scent Tracking', 'Summoning Communication'],
     allies: ['char-kakashi'],
+    locationIds: ['loc-konoha'],
     status: 'alive',
     canonStatus: 'canon',
     referenceStatus: 'verified',

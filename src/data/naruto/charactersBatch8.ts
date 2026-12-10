@@ -53,6 +53,10 @@ export const narutoCharactersBatch8: Character[] = [
     japaneseName: 'マツリ',
     gender: 'female',
     enemies: ['char-konohamaru'],
+    relationships: [
+      { targetCharacterId: 'char-moegi', label: { it: 'Modellata su di lei', en: 'Modelled on her' } },
+      { targetCharacterId: 'char-hidari', label: { it: 'Altro Shinju', en: 'Fellow Shinju' } },
+    ],
     shortDescription: {
       it: "Una dei Shinju più recenti di Two Blue Vortex, modellata su Moegi, la compagna di squadra di Konohamaru che il suo Albero Divino ha assorbito. Usa il legame con lei per mettere alle strette Konohamaru.",
       en: "One of the newest Shinju of Two Blue Vortex, modelled on Moegi, Konohamaru's teammate whom her God Tree absorbed. She uses that bond to corner Konohamaru.",
