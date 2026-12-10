@@ -1,0 +1,19 @@
+{
+  "$schema": "../../schemas/social-content.schema.json",
+  "template": "characterJourney",
+  "anime": "onepiece",
+  "subject": "nico-robin",
+  "segment": "part-02",
+  "locale": "en",
+  "hook": "The final stretch of Nico Robin's journey — Part 2 of 2.",
+  "hookType": "fact",
+  "hookId": "cj-last-fact-1",
+  "cta": "Which journey should we map next?",
+  "ctaType": "comment-next-journey",
+  "selection": {
+    "mode": "coldstart",
+    "score": 100.96,
+    "seed": "feed74:guess-character:dragonball:majin-buu@en:samples0"
+  },
+  "notes": "growth selector (coldstart): coldstart: novelty +21.5, jitter +1.5; +12 main character; +14 continues a started series (Part 2 promised)"
+}
