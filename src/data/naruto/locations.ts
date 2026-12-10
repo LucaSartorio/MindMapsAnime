@@ -605,6 +605,7 @@ export const narutoLocations: Location[] = [
     type: 'cave',
     x: 535,
     y: 540,
+    nationId: 'nation-rivers',
     boundaryId: 'boundary-rivers',
     shortDescription: {
       it: 'Nascondiglio nel Paese dei Fiumi usato per sigillare i bijū.',
@@ -728,6 +729,7 @@ export const narutoLocations: Location[] = [
     type: 'nation',
     x: 837,
     y: 357,
+    nationId: 'nation-frost',
     boundaryId: 'boundary-frost',
     shortDescription: {
       it: 'Piccola nazione settentrionale dal clima rigido, fra Fulmine e Acqua Calda.',
@@ -747,6 +749,7 @@ export const narutoLocations: Location[] = [
     type: 'nation',
     x: 1010,
     y: 690,
+    nationId: 'nation-tea',
     boundaryId: 'boundary-tea',
     shortDescription: {
       it: 'Nazione costiera famosa per le piantagioni di tè (arco anime).',
@@ -766,6 +769,7 @@ export const narutoLocations: Location[] = [
     type: 'nation',
     x: 281,
     y: 512,
+    nationId: 'nation-birds',
     boundaryId: 'boundary-birds',
     shortDescription: {
       it: 'Piccola nazione settentrionale, teatro di un arco filler.',
@@ -804,6 +808,7 @@ export const narutoLocations: Location[] = [
     type: 'nation',
     x: 950,
     y: 838,
+    nationId: 'nation-mountains',
     boundaryId: 'boundary-mountains',
     shortDescription: {
       it: 'Nazione meridionale rocciosa.',
@@ -823,6 +828,7 @@ export const narutoLocations: Location[] = [
     type: 'region',
     x: 690,
     y: 470,
+    nationId: 'nation-forests',
     boundaryId: 'boundary-forests',
     shortDescription: {
       it: 'Regione boschiva del Paese del Fuoco.',
@@ -861,6 +867,7 @@ export const narutoLocations: Location[] = [
     type: 'nation',
     x: 1147,
     y: 745,
+    nationId: 'nation-sea',
     boundaryId: 'boundary-sea',
     shortDescription: {
       it: 'Arcipelago a sud-est, scenario di un arco filler.',
@@ -880,6 +887,7 @@ export const narutoLocations: Location[] = [
     type: 'nation',
     x: 1360,
     y: 92,
+    nationId: 'nation-claws',
     boundaryId: 'boundary-claws',
     shortDescription: {
       it: 'Nazione insulare a nord-est (arco filler).',
@@ -899,6 +907,7 @@ export const narutoLocations: Location[] = [
     type: 'nation',
     x: 880,
     y: 560,
+    nationId: 'nation-fangs',
     boundaryId: 'boundary-fangs',
     shortDescription: {
       it: 'Nazione legata all\'arco di Hidan e Kakuzu (anime).',
@@ -918,11 +927,19 @@ export const narutoLocations: Location[] = [
     type: 'nation',
     x: 760,
     y: 300,
+    nationId: 'nation-ricefields',
     boundaryId: 'boundary-ricefields',
     shortDescription: {
       it: 'Antico nome della regione poi nota come Paese del Suono.',
       en: 'Former name of the region later known as the Land of Sound.',
     },
+    longDescription: {
+      it: "È la regione in cui Orochimaru fonda Otogakure, base sua e dei Quattro del Suono. I genin del villaggio, fra cui Dosu, Zaku e Kin, entrano agli Esami Chūnin di Konoha come parte del piano d'invasione concordato con Suna. Più avanti la regione è conosciuta come Paese del Suono.",
+      en: "This is the region where Orochimaru founds Otogakure, the base of his Sound Four. The village's genin, among them Dosu, Zaku and Kin, enter Konoha's Chūnin Exams as part of the invasion plan agreed with Suna. The region is later known as the Land of Sound.",
+    },
+    characterIds: ['char-orochimaru', 'char-dosu', 'char-zaku', 'char-kin'],
+    clanIds: ['faction-sound-village', 'faction-sound-four'],
+    arcIds: ['arc-chunin-exams', 'arc-konoha-crush'],
     importance: 'minor',
     canonStatus: 'canon',
     referenceStatus: 'verified',
@@ -1213,6 +1230,10 @@ export const narutoLocations: Location[] = [
       it: 'Negozio di fiori gestito dal clan Yamanaka.',
       en: 'Flower shop run by the Yamanaka clan.',
     },
+    longDescription: {
+      it: "Bottega di famiglia dei Yamanaka: il clan la gestisce accanto al lavoro da shinobi, con Inoichi a capo della famiglia e la figlia Ino che dà una mano al banco.",
+      en: "The Yamanaka family's own shop: the clan runs it alongside their shinobi duties, with Inoichi at the head of the family and his daughter Ino lending a hand at the counter.",
+    },
     clanIds: ['clan-yamanaka'],
     characterIds: ['char-ino', 'char-inoichi'],
     importance: 'minor',
@@ -1273,6 +1294,8 @@ export const narutoLocations: Location[] = [
       it: 'Luogo di sepoltura dei ninja del villaggio, accanto alla Pietra Commemorativa.',
       en: 'Burial ground for the village ninja, beside the Memorial Stone.',
     },
+    characterIds: ['char-hiruzen', 'char-asuma'],
+    arcIds: ['arc-konoha-crush'],
     importance: 'minor',
     canonStatus: 'canon',
     referenceStatus: 'verified',
@@ -1314,6 +1337,12 @@ export const narutoLocations: Location[] = [
       it: 'Sala dove i team ricevono gli incarichi, accanto alla residenza dell\'Hokage.',
       en: 'Room where teams receive assignments, next to the Hokage residence.',
     },
+    longDescription: {
+      it: "Qui l'Hokage e il personale di turno assegnano gli incarichi a squadre e singoli ninja secondo il rango. È il luogo in cui il Team 7 riceve le prime missioni di rango D e dove il costruttore di ponti Tazuna gli affida l'incarico nel Paese delle Onde.",
+      en: "Here the Hokage and the staff on duty hand out assignments to teams and individual ninja according to rank. It is where Team 7 gets its first D-rank missions and where the bridge builder Tazuna entrusts it with the job in the Land of Waves.",
+    },
+    characterIds: ['char-hiruzen', 'char-iruka', 'char-tazuna'],
+    arcIds: ['arc-prologue'],
     importance: 'minor',
     canonStatus: 'canon',
     referenceStatus: 'needs_verification',
@@ -1513,6 +1542,11 @@ export const narutoLocations: Location[] = [
       it: 'Accademia tristemente nota per le prove letali della "Bloody Mist".',
       en: 'Academy infamous for the lethal "Bloody Mist" graduation trials.',
     },
+    longDescription: {
+      it: "Al tempo della Nebbia Insanguinata, sotto il Quarto Mizukage Yagura, la prova finale costringeva gli allievi a uccidersi fra loro. La pratica finisce quando Mei Terumi diventa Mizukage e il villaggio cambia rotta.",
+      en: "In the era of the Bloody Mist, under the Fourth Mizukage Yagura, the final exam forced students to kill one another. The practice ends when Mei Terumi becomes Mizukage and the village changes course.",
+    },
+    characterIds: ['char-yagura', 'char-mei'],
     importance: 'secondary',
     canonStatus: 'canon',
     referenceStatus: 'verified',
@@ -2012,6 +2046,13 @@ export const narutoLocations: Location[] = [
       it: 'Vortici naturali che proteggevano l\'isola e davano il nome al villaggio.',
       en: 'Natural whirlpools that protected the island and named the village.',
     },
+    longDescription: {
+      it: "L'isola degli Uzumaki era circondata da gorghi marini, da cui Uzushiogakure prende il nome, e questi vortici la difendevano. Dal clan Uzumaki, maestro delle arti del sigillo, viene Kushina, la madre di Naruto, che finisce a Konoha mentre il villaggio d'origine è in guerra.",
+      en: "The Uzumaki island was ringed by great whirlpools, which give Uzushiogakure its name and defended it. From the Uzumaki clan, masters of sealing arts, comes Kushina, Naruto's mother, who ends up in Konoha while her home village is at war.",
+    },
+    characterIds: ['char-kushina'],
+    clanIds: ['clan-uzumaki'],
+    arcIds: ['arc-pre-series'],
     importance: 'minor',
     canonStatus: 'canon',
     referenceStatus: 'verified',
