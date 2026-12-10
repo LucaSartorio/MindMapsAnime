@@ -631,6 +631,7 @@ export const narutoEvents: TimelineEvent[] = [
   },
   {
     id: 'ev-naruto-sage-mode',
+    arcId: 'arc-pain-assault',
     worldId: 'world-naruto',
     title: { it: 'Naruto completa l\'allenamento Sage', en: 'Naruto completes his Sage training' },
     description: {
@@ -720,6 +721,7 @@ export const narutoEvents: TimelineEvent[] = [
   },
   {
     id: 'ev-naruto-meets-kushina',
+    arcId: 'arc-fourth-war-countdown',
     worldId: 'world-naruto',
     title: { it: 'Naruto incontra Kushina', en: 'Naruto meets Kushina' },
     description: {
@@ -1047,6 +1049,7 @@ export const narutoEvents: TimelineEvent[] = [
     },
     period: { it: 'Dopoguerra', en: 'Post-war' },
     arcId: 'arc-post-war',
+    locationId: 'loc-konoha',
     mangaChapters: ['699-700'],
     animeEpisodes: ['Shippuden ep. 479-480'],
     characterIds: ['char-sasuke'],
@@ -1142,6 +1145,7 @@ export const narutoEvents: TimelineEvent[] = [
     },
     period: { it: 'Naruto Parte I', en: 'Naruto Part I' },
     arcId: 'arc-search-tsunade',
+    locationId: 'loc-tanzaku-town',
     mangaChapters: ['150-160'],
     animeEpisodes: ['ep. 88-92'],
     characterIds: ['char-naruto', 'char-jiraiya'],
@@ -1168,6 +1172,7 @@ export const narutoEvents: TimelineEvent[] = [
   },
   {
     id: 'ev-shippuden-team7-reunion',
+    arcId: 'arc-kazekage-rescue',
     worldId: 'world-naruto',
     title: { it: 'Team 7 si rincontra (Shippuden)', en: 'Team 7 reunites (Shippuden)' },
     description: {
