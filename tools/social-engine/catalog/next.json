@@ -1,21 +1,8 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-09T16:28:38.249Z",
-  "status": "ready",
+  "generatedAt": "2026-12-10T05:10:26.384Z",
+  "status": "backlog",
   "feedTail": [
-    {
-      "renderId": "character-versus:naruto:obito-uchiha-vs-attackontitan-armin-arlert@en",
-      "contentType": "character-versus",
-      "animes": [
-        "naruto",
-        "attackontitan"
-      ],
-      "characters": [
-        "naruto:obito-uchiha",
-        "attackontitan:armin-arlert"
-      ],
-      "part": null
-    },
     {
       "renderId": "character-journey:dragonball:beerus@en",
       "contentType": "character-journey",
@@ -72,6 +59,17 @@
         "onepiece:jinbe"
       ],
       "part": null
+    },
+    {
+      "renderId": "guess-character:dragonball:majin-buu@en",
+      "contentType": "guess-character",
+      "animes": [
+        "dragonball"
+      ],
+      "characters": [
+        "dragonball:majin-buu"
+      ],
+      "part": null
     }
   ],
   "rules": {
@@ -92,476 +90,28 @@
     "error": null
   },
   "backlog": {
-    "unpublished": [],
+    "unpublished": [
+      {
+        "renderId": "guess-character:dragonball:majin-buu@en",
+        "contentType": "guess-character",
+        "renderedAt": "2026-12-10T05:10:25.221Z",
+        "missing": [
+          "instagram",
+          "facebook",
+          "tiktok",
+          "youtube"
+        ]
+      }
+    ],
     "unfinished": [],
     "inProgress": []
   },
   "mode": "coldstart",
-  "seed": "feed73:character-journey:onepiece:jinbe@en:samples0",
-  "rejected": {
-    "JOURNEY_PART_ORDER": 35,
-    "MAX_SAME_CHARACTER_STREAK": 1
-  },
-  "considered": 747,
-  "trace": {
-    "traceVersion": 1,
-    "mode": "coldstart",
-    "seed": "feed73:character-journey:onepiece:jinbe@en:samples0",
-    "analytics": {
-      "coldStart": true,
-      "samples": 0,
-      "contents": 0,
-      "minimumSamples": 8
-    },
-    "recent": [
-      {
-        "renderId": "character-versus:naruto:obito-uchiha-vs-attackontitan-armin-arlert@en",
-        "contentType": "character-versus",
-        "animes": [
-          "naruto",
-          "attackontitan"
-        ],
-        "characters": [
-          "naruto:obito-uchiha",
-          "attackontitan:armin-arlert"
-        ]
-      },
-      {
-        "renderId": "character-journey:dragonball:beerus@en",
-        "contentType": "character-journey",
-        "animes": [
-          "dragonball"
-        ],
-        "characters": [
-          "dragonball:beerus"
-        ]
-      },
-      {
-        "renderId": "character-versus:bleach:yasutora-chad-sado-vs-blackclover-yami-sukehiro@en",
-        "contentType": "character-versus",
-        "animes": [
-          "bleach",
-          "blackclover"
-        ],
-        "characters": [
-          "bleach:yasutora-chad-sado",
-          "blackclover:yami-sukehiro"
-        ]
-      },
-      {
-        "renderId": "character-journey:sololeveling:cha-hae-in@en",
-        "contentType": "character-journey",
-        "animes": [
-          "sololeveling"
-        ],
-        "characters": [
-          "sololeveling:cha-hae-in"
-        ]
-      },
-      {
-        "renderId": "guess-character:bleach:uryu-ishida@en",
-        "contentType": "guess-character",
-        "animes": [
-          "bleach"
-        ],
-        "characters": [
-          "bleach:uryu-ishida"
-        ]
-      },
-      {
-        "renderId": "character-journey:onepiece:jinbe@en",
-        "contentType": "character-journey",
-        "animes": [
-          "onepiece"
-        ],
-        "characters": [
-          "onepiece:jinbe"
-        ]
-      }
-    ],
-    "constraints": {
-      "sameAnimeStreak": {
-        "animes": [
-          "onepiece"
-        ],
-        "length": 1
-      },
-      "forcedAnimeRotation": false,
-      "blockedAnimes": [],
-      "blockedCharacters": [
-        "onepiece:jinbe"
-      ],
-      "characterCooldown": [
-        "naruto:obito-uchiha",
-        "attackontitan:armin-arlert",
-        "dragonball:beerus",
-        "bleach:yasutora-chad-sado",
-        "blackclover:yami-sukehiro",
-        "sololeveling:cha-hae-in",
-        "bleach:uryu-ishida",
-        "onepiece:jinbe"
-      ],
-      "contentTypeStreak": {
-        "contentType": "character-journey",
-        "length": 1
-      }
-    },
-    "hardRulesTriggered": {
-      "JOURNEY_PART_ORDER": 35,
-      "MAX_SAME_CHARACTER_STREAK": 1
-    },
-    "candidates": {
-      "considered": 747,
-      "eligible": 711,
-      "byContentType": {
-        "character-journey": {
-          "considered": 416,
-          "eligible": 381
-        },
-        "guess-character": {
-          "considered": 75,
-          "eligible": 74
-        },
-        "character-versus": {
-          "considered": 256,
-          "eligible": 256
-        }
-      }
-    },
-    "excluded": [
-      {
-        "renderId": "guess-character:onepiece:jinbe@en",
-        "contentType": "guess-character",
-        "animes": [
-          "onepiece"
-        ],
-        "characters": [
-          "onepiece:jinbe"
-        ],
-        "reasons": [
-          "MAX_SAME_CHARACTER_STREAK"
-        ],
-        "messages": [
-          "character streak: onepiece:jinbe is in the last 1 item(s) (max 1)"
-        ],
-        "potentialScore": 62
-      },
-      {
-        "renderId": "character-journey:blackclover:asta:part-02@en",
-        "contentType": "character-journey",
-        "animes": [
-          "blackclover"
-        ],
-        "characters": [
-          "blackclover:asta"
-        ],
-        "reasons": [
-          "JOURNEY_PART_ORDER"
-        ],
-        "messages": [
-          "sequence: Part 2 before Part 1 (never publish parts out of order)"
-        ],
-        "potentialScore": 62
-      },
-      {
-        "renderId": "character-journey:blackclover:asta:part-03@en",
-        "contentType": "character-journey",
-        "animes": [
-          "blackclover"
-        ],
-        "characters": [
-          "blackclover:asta"
-        ],
-        "reasons": [
-          "JOURNEY_PART_ORDER"
-        ],
-        "messages": [
-          "sequence: Part 3 before Part 2 (never publish parts out of order)"
-        ],
-        "potentialScore": 62
-      },
-      {
-        "renderId": "character-journey:blackclover:noelle-silva:part-02@en",
-        "contentType": "character-journey",
-        "animes": [
-          "blackclover"
-        ],
-        "characters": [
-          "blackclover:noelle-silva"
-        ],
-        "reasons": [
-          "JOURNEY_PART_ORDER"
-        ],
-        "messages": [
-          "sequence: Part 2 before Part 1 (never publish parts out of order)"
-        ],
-        "potentialScore": 62
-      },
-      {
-        "renderId": "character-journey:blackclover:yami-sukehiro:part-02@en",
-        "contentType": "character-journey",
-        "animes": [
-          "blackclover"
-        ],
-        "characters": [
-          "blackclover:yami-sukehiro"
-        ],
-        "reasons": [
-          "JOURNEY_PART_ORDER"
-        ],
-        "messages": [
-          "sequence: Part 2 before Part 1 (never publish parts out of order)"
-        ],
-        "potentialScore": 62
-      },
-      {
-        "renderId": "character-journey:bleach:byakuya-kuchiki:part-02@en",
-        "contentType": "character-journey",
-        "animes": [
-          "bleach"
-        ],
-        "characters": [
-          "bleach:byakuya-kuchiki"
-        ],
-        "reasons": [
-          "JOURNEY_PART_ORDER"
-        ],
-        "messages": [
-          "sequence: Part 2 before Part 1 (never publish parts out of order)"
-        ],
-        "potentialScore": 62
-      },
-      {
-        "renderId": "character-journey:bleach:ichigo-kurosaki:part-02@en",
-        "contentType": "character-journey",
-        "animes": [
-          "bleach"
-        ],
-        "characters": [
-          "bleach:ichigo-kurosaki"
-        ],
-        "reasons": [
-          "JOURNEY_PART_ORDER"
-        ],
-        "messages": [
-          "sequence: Part 2 before Part 1 (never publish parts out of order)"
-        ],
-        "potentialScore": 62
-      },
-      {
-        "renderId": "character-journey:bleach:ichigo-kurosaki:part-03@en",
-        "contentType": "character-journey",
-        "animes": [
-          "bleach"
-        ],
-        "characters": [
-          "bleach:ichigo-kurosaki"
-        ],
-        "reasons": [
-          "JOURNEY_PART_ORDER"
-        ],
-        "messages": [
-          "sequence: Part 3 before Part 2 (never publish parts out of order)"
-        ],
-        "potentialScore": 62
-      },
-      {
-        "renderId": "character-journey:bleach:ichigo-kurosaki:part-04@en",
-        "contentType": "character-journey",
-        "animes": [
-          "bleach"
-        ],
-        "characters": [
-          "bleach:ichigo-kurosaki"
-        ],
-        "reasons": [
-          "JOURNEY_PART_ORDER"
-        ],
-        "messages": [
-          "sequence: Part 4 before Part 3 (never publish parts out of order)"
-        ],
-        "potentialScore": 62
-      },
-      {
-        "renderId": "character-journey:bleach:orihime-inoue:part-02@en",
-        "contentType": "character-journey",
-        "animes": [
-          "bleach"
-        ],
-        "characters": [
-          "bleach:orihime-inoue"
-        ],
-        "reasons": [
-          "JOURNEY_PART_ORDER"
-        ],
-        "messages": [
-          "sequence: Part 2 before Part 1 (never publish parts out of order)"
-        ],
-        "potentialScore": 62
-      }
-    ],
-    "status": "selected",
-    "selectedId": "guess-character:dragonball:majin-buu",
-    "renderId": "guess-character:dragonball:majin-buu@en",
-    "contentType": "guess-character",
-    "animes": [
-      "dragonball"
-    ],
-    "characters": [
-      "dragonball:majin-buu"
-    ],
-    "score": 91.85,
-    "base": 79.85,
-    "reasons": [
-      "coldstart: novelty +24.0, jitter +5.9",
-      "+12 main character"
-    ],
-    "ranked": [
-      {
-        "renderId": "guess-character:dragonball:majin-buu@en",
-        "contentType": "guess-character",
-        "animes": [
-          "dragonball"
-        ],
-        "score": 91.85,
-        "reasons": [
-          "coldstart: novelty +24.0, jitter +5.9",
-          "+12 main character"
-        ]
-      },
-      {
-        "renderId": "character-versus:hunterxhunter:gon-freecss-vs-attackontitan-mikasa-ackerman@en",
-        "contentType": "character-versus",
-        "animes": [
-          "hunterxhunter",
-          "attackontitan"
-        ],
-        "score": 91.79,
-        "reasons": [
-          "coldstart: novelty +24.0, jitter +5.8",
-          "+12 main character"
-        ]
-      },
-      {
-        "renderId": "character-versus:attackontitan:reiner-braun-vs-fullmetalalchemist-edward-elric@en",
-        "contentType": "character-versus",
-        "animes": [
-          "attackontitan",
-          "fullmetalalchemist"
-        ],
-        "score": 91.68,
-        "reasons": [
-          "coldstart: novelty +24.0, jitter +5.7",
-          "+12 main character"
-        ]
-      },
-      {
-        "renderId": "character-versus:dragonball:piccolo-vs-sololeveling-sung-jinwoo@en",
-        "contentType": "character-versus",
-        "animes": [
-          "dragonball",
-          "sololeveling"
-        ],
-        "score": 91.51,
-        "reasons": [
-          "coldstart: novelty +24.0, jitter +5.5",
-          "+12 main character"
-        ]
-      },
-      {
-        "renderId": "character-versus:naruto:sasuke-uchiha-vs-attackontitan-reiner-braun@en",
-        "contentType": "character-versus",
-        "animes": [
-          "naruto",
-          "attackontitan"
-        ],
-        "score": 91.5,
-        "reasons": [
-          "coldstart: novelty +24.0, jitter +5.5",
-          "+12 main character"
-        ]
-      },
-      {
-        "renderId": "character-versus:hunterxhunter:killua-zoldyck-vs-dragonball-piccolo@en",
-        "contentType": "character-versus",
-        "animes": [
-          "hunterxhunter",
-          "dragonball"
-        ],
-        "score": 91.47,
-        "reasons": [
-          "coldstart: novelty +24.0, jitter +5.5",
-          "+12 main character"
-        ]
-      }
-    ],
-    "explanation": [
-      "Cold start: 0 scored video(s) < minimumSamples 8 → editorial/variety selection (performance not used yet).",
-      "onepiece:jinbe excluded in every format (maxSameCharacterStreak 1).",
-      "Selected guess-character:dragonball:majin-buu@en (guess-character, dragonball) — coldstart, score 91.85 among 711 valid candidate(s)."
-    ]
-  },
-  "pick": {
-    "contentId": "guess-character:dragonball:majin-buu",
-    "renderId": "guess-character:dragonball:majin-buu@en",
-    "contentType": "guess-character",
-    "animes": [
-      "dragonball"
-    ],
-    "characters": [
-      "dragonball:majin-buu"
-    ],
-    "part": null,
-    "partCount": null,
-    "score": 91.85,
-    "reasons": [
-      "coldstart: novelty +24.0, jitter +5.9",
-      "+12 main character"
-    ]
-  },
-  "request": {
-    "template": "guessCharacter",
-    "anime": "dragonball",
-    "subject": "majin-buu",
-    "locale": "en",
-    "hook": "5 places. One Dragon Ball character. Who is it?",
-    "hookType": "curiosity",
-    "hookId": "gc-curiosity-1",
-    "cta": "Follow for the next one.",
-    "ctaType": "follow-for-more",
-    "selection": {
-      "mode": "coldstart",
-      "score": 91.85,
-      "seed": "feed73:character-journey:onepiece:jinbe@en:samples0"
-    },
-    "notes": "growth selector (coldstart): coldstart: novelty +24.0, jitter +5.9; +12 main character"
-  },
-  "alternatives": [
-    {
-      "renderId": "character-versus:hunterxhunter:gon-freecss-vs-attackontitan-mikasa-ackerman@en",
-      "contentType": "character-versus",
-      "score": 91.79
-    },
-    {
-      "renderId": "character-versus:attackontitan:reiner-braun-vs-fullmetalalchemist-edward-elric@en",
-      "contentType": "character-versus",
-      "score": 91.68
-    },
-    {
-      "renderId": "character-versus:dragonball:piccolo-vs-sololeveling-sung-jinwoo@en",
-      "contentType": "character-versus",
-      "score": 91.51
-    },
-    {
-      "renderId": "character-versus:naruto:sasuke-uchiha-vs-attackontitan-reiner-braun@en",
-      "contentType": "character-versus",
-      "score": 91.5
-    },
-    {
-      "renderId": "character-versus:hunterxhunter:killua-zoldyck-vs-dragonball-piccolo@en",
-      "contentType": "character-versus",
-      "score": 91.47
-    }
-  ],
-  "eligible": 711
+  "seed": "",
+  "reason": "publish the existing render first: guess-character:dragonball:majin-buu@en (it counts as today's video; no new content)",
+  "alternatives": [],
+  "rejected": {},
+  "considered": 0,
+  "eligible": 0,
+  "trace": null
 }

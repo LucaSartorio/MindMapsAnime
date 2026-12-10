@@ -10699,6 +10699,84 @@
         }
       ]
     },
+    "guess-character:dragonball:majin-buu@en": {
+      "renderId": "guess-character:dragonball:majin-buu@en",
+      "contentId": "guess-character:dragonball:majin-buu",
+      "template": "guessCharacter",
+      "anime": "dragonball",
+      "subject": "majin-buu",
+      "locale": "en",
+      "variant": null,
+      "segment": null,
+      "segmentFingerprint": null,
+      "createdAt": "2026-12-10T05:07:42.943Z",
+      "updatedAt": "2026-12-10T05:10:25.221Z",
+      "renderStatus": "rendered",
+      "renderedAt": "2026-12-10T05:10:25.221Z",
+      "outputFile": "tools/social-engine/output/dragonball_majin-buu_guess-character_en.mp4",
+      "manifestFile": "tools/social-engine/output/dragonball_majin-buu_guess-character_en.manifest.json",
+      "sourceFile": "0079-dragonball_majin-buu_guess-character_en.json",
+      "durationSeconds": 24,
+      "attempts": 1,
+      "lastError": null,
+      "artifact": {
+        "name": "animapverse-social-render-48477085821-1",
+        "runId": "48477085821",
+        "runAttempt": "1",
+        "runUrl": "https://github.com/LucaSartorio/MindMapsAnime/actions/runs/48477085821",
+        "video": "videos/dragonball_majin-buu_guess-character_en.mp4",
+        "manifest": "manifests/dragonball_majin-buu_guess-character_en.manifest.json",
+        "sha256": "22bc4605428d57da83dcd101b864a2c540885e68449e3ee6bcaf4d7e0fffaa79",
+        "cover": "covers/dragonball_majin-buu_guess-character_en.cover.png",
+        "expiresAt": "2027-01-09T05:10:25.221Z"
+      },
+      "social": {
+        "contentType": "guess-character",
+        "animes": [
+          "dragonball"
+        ],
+        "characters": [
+          "dragonball:majin-buu"
+        ],
+        "characterNames": [
+          "Majin Buu"
+        ],
+        "part": null,
+        "partCount": null,
+        "hookType": "curiosity",
+        "hookId": "gc-curiosity-1",
+        "hook": "5 places. One Dragon Ball character. Who is it?",
+        "ctaType": "follow-for-more",
+        "cta": "Follow for the next one.",
+        "durationSeconds": 24,
+        "selection": {
+          "mode": "coldstart",
+          "score": 91.85,
+          "seed": "feed73:character-journey:onepiece:jinbe@en:samples0"
+        },
+        "platformMetadata": {
+          "instagramCaption": "5 places. One Dragon Ball character. Who is it?\n\n5 places, one Dragon Ball character. Guess before the reveal!\n\nFollow for more anime journeys.\n\nSave it for your next rewatch.\n\n#dragonball #dbz #anime #animemap #AniMapVerse",
+          "tiktokCaption": "5 places. One Dragon Ball character. Who is it? Follow for more anime journeys. #dragonball #dbz #anime #animemap #AniMapVerse",
+          "youtubeTitle": "Guess the Dragon Ball Character From the Places They Visited 🐉",
+          "youtubeDescription": "5 places. One Dragon Ball character. Who is it?\n\n5 places, one Dragon Ball character. Guess before the reveal!\n\nSubscribe for more anime journeys.\n\nInteractive map: https://animapverse.com/en/dragon-ball/map\n\n#dragonball #dbz #anime",
+          "facebookCaption": "5 places. One Dragon Ball character. Who is it?\n\n5 places, one Dragon Ball character. Guess before the reveal!\n\nFollow for more anime journeys.\n\nInteractive map: https://animapverse.com/en/dragon-ball/map",
+          "hashtags": [
+            "#dragonball",
+            "#dbz",
+            "#anime",
+            "#animemap",
+            "#AniMapVerse"
+          ],
+          "youtube": {
+            "madeForKids": false
+          },
+          "madeForKids": false
+        }
+      },
+      "publicationStatus": "notPublished",
+      "publishedAt": null,
+      "platforms": []
+    },
     "guess-character:fullmetalalchemist:edward-elric@en": {
       "renderId": "guess-character:fullmetalalchemist:edward-elric@en",
       "contentId": "guess-character:fullmetalalchemist:edward-elric",

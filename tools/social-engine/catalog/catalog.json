@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-09T16:28:38.249Z",
+  "generatedAt": "2026-12-10T05:10:26.384Z",
   "locales": [
     "en",
     "it"
@@ -18544,13 +18544,28 @@
             "places": 6,
             "clues": 5
           },
-          "renderedLocales": [],
+          "renderedLocales": [
+            "en"
+          ],
           "scheduledLocales": [],
           "publishedLocales": [],
           "queuedLocales": [],
-          "renderedBefore": false,
+          "renderedBefore": true,
           "publishedBefore": false,
-          "publication": []
+          "publication": [
+            {
+              "renderId": "guess-character:dragonball:majin-buu@en",
+              "locale": "en",
+              "variant": null,
+              "status": "notPublished",
+              "platforms": {
+                "instagram": "notScheduled",
+                "facebook": "notScheduled",
+                "tiktok": "notScheduled",
+                "youtube": "notScheduled"
+              }
+            }
+          ]
         },
         {
           "id": "guess-character:dragonball:android-17",
@@ -30987,15 +31002,68 @@
       "metricool"
     ],
     "summary": {
-      "rendered": 78,
+      "rendered": 79,
       "unavailable": 5,
-      "notPublished": 5,
+      "notPublished": 6,
       "scheduled": 67,
       "partiallyPublished": 3,
       "published": 3,
       "failed": 0
     },
-    "ready": [],
+    "ready": [
+      {
+        "renderId": "guess-character:dragonball:majin-buu@en",
+        "contentId": "guess-character:dragonball:majin-buu",
+        "anime": "dragonball",
+        "subject": "majin-buu",
+        "subjectName": "Majin Buu",
+        "locale": "en",
+        "variant": null,
+        "segment": null,
+        "partNumber": null,
+        "partCount": null,
+        "renderedAt": "2026-12-10T05:10:25.221Z",
+        "durationSeconds": 24,
+        "publicationStatus": "notPublished",
+        "platforms": {
+          "instagram": "notScheduled",
+          "facebook": "notScheduled",
+          "tiktok": "notScheduled",
+          "youtube": "notScheduled"
+        },
+        "artifact": {
+          "name": "animapverse-social-render-48477085821-1",
+          "runId": "48477085821",
+          "runAttempt": "1",
+          "runUrl": "https://github.com/LucaSartorio/MindMapsAnime/actions/runs/48477085821",
+          "video": "videos/dragonball_majin-buu_guess-character_en.mp4",
+          "manifest": "manifests/dragonball_majin-buu_guess-character_en.manifest.json",
+          "sha256": "22bc4605428d57da83dcd101b864a2c540885e68449e3ee6bcaf4d7e0fffaa79",
+          "cover": "covers/dragonball_majin-buu_guess-character_en.cover.png",
+          "expiresAt": "2027-01-09T05:10:25.221Z"
+        },
+        "contentType": "guess-character",
+        "platformMetadata": {
+          "instagramCaption": "5 places. One Dragon Ball character. Who is it?\n\n5 places, one Dragon Ball character. Guess before the reveal!\n\nFollow for more anime journeys.\n\nSave it for your next rewatch.\n\n#dragonball #dbz #anime #animemap #AniMapVerse",
+          "tiktokCaption": "5 places. One Dragon Ball character. Who is it? Follow for more anime journeys. #dragonball #dbz #anime #animemap #AniMapVerse",
+          "youtubeTitle": "Guess the Dragon Ball Character From the Places They Visited 🐉",
+          "youtubeDescription": "5 places. One Dragon Ball character. Who is it?\n\n5 places, one Dragon Ball character. Guess before the reveal!\n\nSubscribe for more anime journeys.\n\nInteractive map: https://animapverse.com/en/dragon-ball/map\n\n#dragonball #dbz #anime",
+          "facebookCaption": "5 places. One Dragon Ball character. Who is it?\n\n5 places, one Dragon Ball character. Guess before the reveal!\n\nFollow for more anime journeys.\n\nInteractive map: https://animapverse.com/en/dragon-ball/map",
+          "hashtags": [
+            "#dragonball",
+            "#dbz",
+            "#anime",
+            "#animemap",
+            "#AniMapVerse"
+          ],
+          "youtube": {
+            "madeForKids": false
+          },
+          "madeForKids": false
+        },
+        "waitFor": {}
+      }
+    ],
     "unavailable": [
       {
         "renderId": "character-journey:naruto:itachi-uchiha@it",
