@@ -7234,6 +7234,167 @@
         }
       ]
     },
+    "character-versus:naruto:naruto-uzumaki-vs-fullmetalalchemist-alphonse-elric@en": {
+      "renderId": "character-versus:naruto:naruto-uzumaki-vs-fullmetalalchemist-alphonse-elric@en",
+      "contentId": "character-versus:naruto:naruto-uzumaki-vs-fullmetalalchemist-alphonse-elric",
+      "template": "characterVersus",
+      "anime": "naruto",
+      "subject": "naruto-uzumaki-vs-fullmetalalchemist-alphonse-elric",
+      "locale": "en",
+      "variant": null,
+      "segment": null,
+      "segmentFingerprint": null,
+      "createdAt": "2026-12-11T05:10:10.682Z",
+      "updatedAt": "2026-12-11T06:28:43.716Z",
+      "renderStatus": "rendered",
+      "renderedAt": "2026-12-11T05:11:24.667Z",
+      "outputFile": "tools/social-engine/output/naruto_naruto-uzumaki-vs-fullmetalalchemist-alphonse-elric_character-versus_en.mp4",
+      "manifestFile": "tools/social-engine/output/naruto_naruto-uzumaki-vs-fullmetalalchemist-alphonse-elric_character-versus_en.manifest.json",
+      "sourceFile": "0081-naruto_naruto-uzumaki-vs-fullmetalalchemist-alphonse-elric_character-versus_en.json",
+      "durationSeconds": 22,
+      "attempts": 1,
+      "lastError": null,
+      "artifact": {
+        "name": "animapverse-social-render-48718539371-1",
+        "runId": "48718539371",
+        "runAttempt": "1",
+        "runUrl": "https://github.com/LucaSartorio/MindMapsAnime/actions/runs/48718539371",
+        "video": "videos/naruto_naruto-uzumaki-vs-fullmetalalchemist-alphonse-elric_character-versus_en.mp4",
+        "manifest": "manifests/naruto_naruto-uzumaki-vs-fullmetalalchemist-alphonse-elric_character-versus_en.manifest.json",
+        "sha256": "b2dfa3d58af670591b4e20b3e27f216e872fa9bc648f7de7359a899b954bf6aa",
+        "cover": "covers/naruto_naruto-uzumaki-vs-fullmetalalchemist-alphonse-elric_character-versus_en.cover.png",
+        "expiresAt": "2027-01-10T05:11:24.667Z"
+      },
+      "social": {
+        "contentType": "character-versus",
+        "animes": [
+          "naruto",
+          "fullmetalalchemist"
+        ],
+        "characters": [
+          "naruto:naruto-uzumaki",
+          "fullmetalalchemist:alphonse-elric"
+        ],
+        "characterNames": [
+          "Naruto Uzumaki",
+          "Alphonse Elric"
+        ],
+        "part": null,
+        "partCount": null,
+        "hookType": "versus",
+        "hookId": "cv-versus-1",
+        "hook": "Who travelled more: Naruto Uzumaki or Alphonse Elric?",
+        "ctaType": "comment-next-matchup",
+        "cta": "Who should compete next?",
+        "durationSeconds": 22,
+        "selection": {
+          "mode": "coldstart",
+          "score": 91.96,
+          "seed": "feed75:character-journey:onepiece:nico-robin:part-02@en:samples0"
+        },
+        "platformMetadata": {
+          "instagramCaption": "Who travelled more: Naruto Uzumaki or Alphonse Elric?\n\nNaruto Uzumaki (Naruto) vs Alphonse Elric (Fullmetal Alchemist): every place on the map, one winner.\n\nWho should compete next? Drop a match-up 👇\n\nSave it for your next rewatch.\n\n#naruto #narutoshippuden #fullmetalalchemist #narutouzumaki #alphonseelric #anime #animemap #AniMapVerse",
+          "tiktokCaption": "Who travelled more: Naruto Uzumaki or Alphonse Elric? Who should compete next? Drop a match-up 👇 #naruto #narutoshippuden #fullmetalalchemist #narutouzumaki #alphonseelric",
+          "youtubeTitle": "Naruto Uzumaki vs Alphonse Elric: Who Travelled More? 🍥",
+          "youtubeDescription": "Who travelled more: Naruto Uzumaki or Alphonse Elric?\n\nNaruto Uzumaki (Naruto) vs Alphonse Elric (Fullmetal Alchemist): every place on the map, one winner.\n\nWho should compete next? Drop a match-up 👇\n\nInteractive map: https://animapverse.com\n\n#naruto #narutoshippuden #fullmetalalchemist",
+          "facebookCaption": "Who travelled more: Naruto Uzumaki or Alphonse Elric?\n\nNaruto Uzumaki (Naruto) vs Alphonse Elric (Fullmetal Alchemist): every place on the map, one winner.\n\nWho should compete next? Drop a match-up 👇\n\nInteractive map: https://animapverse.com",
+          "hashtags": [
+            "#naruto",
+            "#narutoshippuden",
+            "#fullmetalalchemist",
+            "#narutouzumaki",
+            "#alphonseelric",
+            "#anime",
+            "#animemap",
+            "#AniMapVerse"
+          ],
+          "youtube": {
+            "madeForKids": false
+          },
+          "madeForKids": false
+        }
+      },
+      "publicationStatus": "scheduled",
+      "publishedAt": null,
+      "platforms": [
+        {
+          "platform": "instagram",
+          "provider": "metricool",
+          "status": "scheduled",
+          "scheduledFor": "2026-12-11T09:00:00+01:00",
+          "scheduledAt": "2026-12-11T07:24:48+01:00",
+          "publishedAt": null,
+          "failedAt": null,
+          "providerPostId": "463479568",
+          "providerPostUuid": "-7593306304914571006",
+          "plannerUrl": "https://app.metricool.com/planner/calendar?blogId=6468337&openWithPostUuid=-7593306304914571006",
+          "publicUrl": null,
+          "lastError": null,
+          "attempts": 1,
+          "receipts": [
+            "naruto_naruto-uzumaki-vs-fullmetalalchemist-alphonse-elric_character-versus_en.instagram.scheduled.f99329496898"
+          ],
+          "updatedAt": "2026-12-11T06:28:43.716Z"
+        },
+        {
+          "platform": "facebook",
+          "provider": "metricool",
+          "status": "scheduled",
+          "scheduledFor": "2026-12-11T09:00:00+01:00",
+          "scheduledAt": "2026-12-11T07:24:48+01:00",
+          "publishedAt": null,
+          "failedAt": null,
+          "providerPostId": "463479587",
+          "providerPostUuid": "2509161720425302834",
+          "plannerUrl": "https://app.metricool.com/planner/calendar?blogId=6468337&openWithPostUuid=2509161720425302834",
+          "publicUrl": null,
+          "lastError": null,
+          "attempts": 1,
+          "receipts": [
+            "naruto_naruto-uzumaki-vs-fullmetalalchemist-alphonse-elric_character-versus_en.facebook.scheduled.fb73ea3bf37c"
+          ],
+          "updatedAt": "2026-12-11T06:28:43.716Z"
+        },
+        {
+          "platform": "tiktok",
+          "provider": "metricool",
+          "status": "scheduled",
+          "scheduledFor": "2026-12-11T09:00:00+01:00",
+          "scheduledAt": "2026-12-11T07:24:48+01:00",
+          "publishedAt": null,
+          "failedAt": null,
+          "providerPostId": "463480076",
+          "providerPostUuid": "-3125120644380933060",
+          "plannerUrl": "https://app.metricool.com/planner/calendar?blogId=6468337&openWithPostUuid=-3125120644380933060",
+          "publicUrl": null,
+          "lastError": null,
+          "attempts": 1,
+          "receipts": [
+            "naruto_naruto-uzumaki-vs-fullmetalalchemist-alphonse-elric_character-versus_en.tiktok.scheduled.4f1abc3f3cb7"
+          ],
+          "updatedAt": "2026-12-11T06:28:43.716Z"
+        },
+        {
+          "platform": "youtube",
+          "provider": "metricool",
+          "status": "scheduled",
+          "scheduledFor": "2026-12-11T09:00:00+01:00",
+          "scheduledAt": "2026-12-11T07:24:48+01:00",
+          "publishedAt": null,
+          "failedAt": null,
+          "providerPostId": "463479609",
+          "providerPostUuid": "2652496019017648622",
+          "plannerUrl": "https://app.metricool.com/planner/calendar?blogId=6468337&openWithPostUuid=2652496019017648622",
+          "publicUrl": null,
+          "lastError": null,
+          "attempts": 1,
+          "receipts": [
+            "naruto_naruto-uzumaki-vs-fullmetalalchemist-alphonse-elric_character-versus_en.youtube.scheduled.25ba3b908de4"
+          ],
+          "updatedAt": "2026-12-11T06:28:43.716Z"
+        }
+      ]
+    },
     "character-versus:naruto:naruto-uzumaki-vs-hunterxhunter-kurapika@en": {
       "renderId": "character-versus:naruto:naruto-uzumaki-vs-hunterxhunter-kurapika@en",
       "contentId": "character-versus:naruto:naruto-uzumaki-vs-hunterxhunter-kurapika",
@@ -9924,6 +10085,160 @@
             "blackclover_noelle-silva_guess-character_en.youtube.scheduled.99671b35631d"
           ],
           "updatedAt": "2026-10-30T06:32:04.351Z"
+        }
+      ]
+    },
+    "guess-character:bleach:ichigo-kurosaki@en": {
+      "renderId": "guess-character:bleach:ichigo-kurosaki@en",
+      "contentId": "guess-character:bleach:ichigo-kurosaki",
+      "template": "guessCharacter",
+      "anime": "bleach",
+      "subject": "ichigo-kurosaki",
+      "locale": "en",
+      "variant": null,
+      "segment": null,
+      "segmentFingerprint": null,
+      "createdAt": "2026-12-11T15:08:40.838Z",
+      "updatedAt": "2026-12-11T18:11:17.722Z",
+      "renderStatus": "rendered",
+      "renderedAt": "2026-12-11T15:11:53.437Z",
+      "outputFile": "tools/social-engine/output/bleach_ichigo-kurosaki_guess-character_en.mp4",
+      "manifestFile": "tools/social-engine/output/bleach_ichigo-kurosaki_guess-character_en.manifest.json",
+      "sourceFile": "0082-bleach_ichigo-kurosaki_guess-character_en.json",
+      "durationSeconds": 26,
+      "attempts": 1,
+      "lastError": null,
+      "artifact": {
+        "name": "animapverse-social-render-48810077725-1",
+        "runId": "48810077725",
+        "runAttempt": "1",
+        "runUrl": "https://github.com/LucaSartorio/MindMapsAnime/actions/runs/48810077725",
+        "video": "videos/bleach_ichigo-kurosaki_guess-character_en.mp4",
+        "manifest": "manifests/bleach_ichigo-kurosaki_guess-character_en.manifest.json",
+        "sha256": "eb7ddf0dfb4373b1214d46e745add2a3f93951cbdd8677832573af431ff5dde6",
+        "cover": "covers/bleach_ichigo-kurosaki_guess-character_en.cover.png",
+        "expiresAt": "2027-01-10T15:11:53.437Z"
+      },
+      "social": {
+        "contentType": "guess-character",
+        "animes": [
+          "bleach"
+        ],
+        "characters": [
+          "bleach:ichigo-kurosaki"
+        ],
+        "characterNames": [
+          "Ichigo Kurosaki"
+        ],
+        "part": null,
+        "partCount": null,
+        "hookType": "challenge",
+        "hookId": "gc-challenge-1",
+        "hook": "Guess the Bleach character from the places they visited.",
+        "ctaType": "comment-guess",
+        "cta": "How many places did you recognize?",
+        "durationSeconds": 26,
+        "selection": {
+          "mode": "coldstart",
+          "score": 91.37,
+          "seed": "feed76:h321db29b:samples0"
+        },
+        "platformMetadata": {
+          "instagramCaption": "Guess the Bleach character from the places they visited.\n\n6 places, one Bleach character. Guess before the reveal!\n\nDid you get it right? Tell us how many places it took you 👇\n\nSave it for your next rewatch.\n\n#bleach #anime #animemap #AniMapVerse",
+          "tiktokCaption": "Guess the Bleach character from the places they visited. Did you get it right? Tell us how many places it took you 👇 #bleach #anime #animemap #AniMapVerse",
+          "youtubeTitle": "Guess the Bleach Character From the Places They Visited ⚔️",
+          "youtubeDescription": "Guess the Bleach character from the places they visited.\n\n6 places, one Bleach character. Guess before the reveal!\n\nDid you get it right? Tell us how many places it took you 👇\n\nInteractive map: https://animapverse.com/en/bleach/map\n\n#bleach #anime #animemap",
+          "facebookCaption": "Guess the Bleach character from the places they visited.\n\n6 places, one Bleach character. Guess before the reveal!\n\nDid you get it right? Tell us how many places it took you 👇\n\nInteractive map: https://animapverse.com/en/bleach/map",
+          "hashtags": [
+            "#bleach",
+            "#anime",
+            "#animemap",
+            "#AniMapVerse"
+          ],
+          "youtube": {
+            "madeForKids": false
+          },
+          "madeForKids": false
+        }
+      },
+      "publicationStatus": "scheduled",
+      "publishedAt": null,
+      "platforms": [
+        {
+          "platform": "instagram",
+          "provider": "metricool",
+          "status": "scheduled",
+          "scheduledFor": "2026-12-11T20:00:00+01:00",
+          "scheduledAt": "2026-12-11T19:08:31+01:00",
+          "publishedAt": null,
+          "failedAt": null,
+          "providerPostId": "464305367",
+          "providerPostUuid": "5631515347102614883",
+          "plannerUrl": "https://app.metricool.com/planner/calendar?blogId=6468337&openWithPostUuid=5631515347102614883",
+          "publicUrl": null,
+          "lastError": null,
+          "attempts": 1,
+          "receipts": [
+            "bleach_ichigo-kurosaki_guess-character_en.instagram.scheduled.448826af2a1a"
+          ],
+          "updatedAt": "2026-12-11T18:11:17.722Z"
+        },
+        {
+          "platform": "facebook",
+          "provider": "metricool",
+          "status": "scheduled",
+          "scheduledFor": "2026-12-11T20:00:00+01:00",
+          "scheduledAt": "2026-12-11T19:08:31+01:00",
+          "publishedAt": null,
+          "failedAt": null,
+          "providerPostId": "464305428",
+          "providerPostUuid": "-9011205300256616599",
+          "plannerUrl": "https://app.metricool.com/planner/calendar?blogId=6468337&openWithPostUuid=-9011205300256616599",
+          "publicUrl": null,
+          "lastError": null,
+          "attempts": 1,
+          "receipts": [
+            "bleach_ichigo-kurosaki_guess-character_en.facebook.scheduled.0c686be9412a"
+          ],
+          "updatedAt": "2026-12-11T18:11:17.722Z"
+        },
+        {
+          "platform": "tiktok",
+          "provider": "metricool",
+          "status": "scheduled",
+          "scheduledFor": "2026-12-11T20:00:00+01:00",
+          "scheduledAt": "2026-12-11T19:08:31+01:00",
+          "publishedAt": null,
+          "failedAt": null,
+          "providerPostId": "464305922",
+          "providerPostUuid": "-9103228810228710845",
+          "plannerUrl": "https://app.metricool.com/planner/calendar?blogId=6468337&openWithPostUuid=-9103228810228710845",
+          "publicUrl": null,
+          "lastError": null,
+          "attempts": 1,
+          "receipts": [
+            "bleach_ichigo-kurosaki_guess-character_en.tiktok.scheduled.ad05533a4672"
+          ],
+          "updatedAt": "2026-12-11T18:11:17.722Z"
+        },
+        {
+          "platform": "youtube",
+          "provider": "metricool",
+          "status": "scheduled",
+          "scheduledFor": "2026-12-11T20:00:00+01:00",
+          "scheduledAt": "2026-12-11T19:08:31+01:00",
+          "publishedAt": null,
+          "failedAt": null,
+          "providerPostId": "464305480",
+          "providerPostUuid": "-5767698212802836770",
+          "plannerUrl": "https://app.metricool.com/planner/calendar?blogId=6468337&openWithPostUuid=-5767698212802836770",
+          "publicUrl": null,
+          "lastError": null,
+          "attempts": 1,
+          "receipts": [
+            "bleach_ichigo-kurosaki_guess-character_en.youtube.scheduled.1f503ac1d89e"
+          ],
+          "updatedAt": "2026-12-11T18:11:17.722Z"
         }
       ]
     },

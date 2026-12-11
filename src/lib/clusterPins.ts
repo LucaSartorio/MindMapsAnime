@@ -1,7 +1,10 @@
 import type { Location } from '@/types';
 
 export interface PinCluster {
-  /** Id nodo React Flow, prefisso `__cluster-` (ignorato dagli handler pin). */
+  /**
+   * Id nodo React Flow, prefisso `__cluster-` (ignorato dagli handler pin) + id del
+   * membro minore: stabile tra passi di zoom finché i membri non cambiano.
+   */
   id: string;
   /** Centroide (coordinate mondo) su cui posizionare il badge. */
   x: number;
@@ -99,7 +102,7 @@ export function clusterLocations(
     else cells.set(key, [loc]);
   }
 
-  for (const [key, members] of cells) {
+  for (const members of cells.values()) {
     if (members.length === 1) {
       out.push({ kind: 'pin', location: members[0] });
       continue;
@@ -110,6 +113,13 @@ export function clusterLocations(
     let minY = Infinity;
     let maxX = -Infinity;
     let maxY = -Infinity;
+    // Id del cluster = il membro con id minore (unico: ogni luogo sta in un solo
+    // gruppo). NON la chiave della cella: la cella misura `targetPx / zoom`, quindi
+    // a ogni passo di zoom quantizzato tutte le chiavi cambiavano e React Flow
+    // smontava/rimontava/rimisurava ogni cluster anche a membri invariati (PERF,
+    // zoom One Piece). Con un id legato ai membri il nodo resta identico
+    // (`samePinNode`) finché il gruppo non cambia davvero.
+    let rep = members[0].id;
     for (const m of members) {
       sx += m.x;
       sy += m.y;
@@ -117,12 +127,13 @@ export function clusterLocations(
       if (m.y < minY) minY = m.y;
       if (m.x > maxX) maxX = m.x;
       if (m.y > maxY) maxY = m.y;
+      if (m.id < rep) rep = m.id;
     }
     const n = members.length;
     out.push({
       kind: 'cluster',
       cluster: {
-        id: `__cluster-${key}`,
+        id: `__cluster-${rep}`,
         x: sx / n,
         y: sy / n,
         count: n,
