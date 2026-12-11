@@ -202,3 +202,8 @@ Batch 5 also re-used S2 (volume ↔ chapter table; it names no arcs), S6 (Milos 
 - Batch 4 partial: the nation-labels layer (off by default) duplicates the SVG labels when enabled — decide before publication whether to drop SVG labels or the `labelPosition`s.
 - No sourced railway lines and no sourced Central City layout → no railway layer, no Central sub-map for now.
 - `npm run data:coverage -- fullmetalalchemist` prints nothing while the dataset is empty.
+
+## SEO content batch (2026-12-11)
+
+- EN parity: `arc-fma-rush-valley` (+ "Brotherhood tells it in a stand-alone episode", from `evt-fma-winry-in-rush-valley` ep. 11) and 5 abilities (`strong-arm-alchemy`, `may-ranged-alkahestry`, `devouring-maw`, `shapeshifting`, `alchemy-negation`) extended it+en with facts already stated in the linked characters' texts (Sloth kill, May with Scar/Alphonse, Gluttony's origin and end, Envy's death, Father as creator of the Homunculi); item7 6 → 0.
+- Editorial hygiene: removed "in this dataset" from `char-fma-father` longDescription (it+en). es/fr overlays refreshed (7 texts each).

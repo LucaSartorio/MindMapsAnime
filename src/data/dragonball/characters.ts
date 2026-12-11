@@ -246,6 +246,10 @@ export const dragonballCharacters: Character[] = [
       it: 'Figlio di Vegeta e Bulma di una timeline alternativa devastata dagli Androidi, viaggia nel passato per avvertire i Guerrieri Z.',
       en: "Vegeta and Bulma's son from an alternate timeline devastated by the Androids, travels to the past to warn the Z Fighters.",
     },
+    longDescription: {
+      it: "Figlio di Vegeta e Bulma di una timeline in cui gli Androidi C-17 e C-18 hanno sterminato quasi tutti i Guerrieri Z. Addestrato da Gohan, che muore davanti a lui, diventa Super Saiyan e viaggia nel passato con la macchina del tempo costruita dalla madre: uccide Freezer e King Cold e avverte Goku della minaccia degli Androidi, portandogli la medicina per il virus al cuore. Torna poi nel suo futuro e sconfigge gli Androidi e Cell. In Dragon Ball Super ritorna per fermare Goku Black e Zamasu, che minacciano di sterminare i mortali, e impugna la Spada dello Spirito contro Zamasu Fuso.",
+      en: "Son of Vegeta and Bulma from a timeline where Androids 17 and 18 wiped out nearly all the Z Fighters. Trained by Gohan, who dies before his eyes, he becomes a Super Saiyan and travels to the past in the time machine his mother built: he kills Frieza and King Cold and warns Goku about the Androids, bringing him the medicine for his heart virus. He then returns to his own future and defeats the Androids and Cell. In Dragon Ball Super he comes back to stop Goku Black and Zamasu, who threaten to wipe out all mortals, and wields the Sword of Hope against Fused Zamasu.",
+    },
     status: 'alive',
     canonStatus: 'canon',
     referenceStatus: 'verified',
@@ -278,6 +282,10 @@ export const dragonballCharacters: Character[] = [
     shortDescription: {
       it: "Namecciano nato dalla reincarnazione del Grande Mago Piccolo, da acerrimo nemico di Goku a suo alleato e mentore di Gohan.",
       en: "A Namekian born from the reincarnation of the Great Demon King Piccolo, from Goku's bitter enemy to his ally and Gohan's mentor.",
+    },
+    longDescription: {
+      it: "Nasce dall'uovo deposto dal Grande Mago Piccolo poco prima di morire e si presenta al 23° Torneo Tenkaichi per vendicare il padre e dominare il mondo, ma viene sconfitto da Goku. Più tardi fa squadra con lui contro Raditz e addestra il piccolo Gohan, che protegge morendo sotto l'attacco di Nappa. Riportato in vita, su Namecc si fonde con il guerriero Nail; in vista degli Androidi si riunisce con Kami, tornando l'essere namecciano originario. Combatte con il Makankosappo e il Masenko e, nel film Dragon Ball Super: Super Hero, un desiderio a Shenron lo potenzia: dopo l'addestramento diventa Orange Piccolo.",
+      en: "Born from the egg King Piccolo laid just before dying, he enters the 23rd Tenkaichi Tournament to avenge his father and rule the world, but is beaten by Goku. Later he teams up with him against Raditz and trains the young Gohan, whom he shields by dying under Nappa's attack. Brought back to life, he fuses with the Namekian warrior Nail on Namek; ahead of the Androids he rejoins Kami, becoming the original Namekian once more. He fights with the Makankosappo and the Masenko and, in the film Dragon Ball Super: Super Hero, a wish to Shenron boosts his power: after training he becomes Orange Piccolo.",
     },
     status: 'alive',
     canonStatus: 'canon',
@@ -314,6 +322,10 @@ export const dragonballCharacters: Character[] = [
     shortDescription: {
       it: "Migliore amico d'infanzia di Goku e compagno di addestramento sotto il Maestro Muten Roshi: il più forte tra i guerrieri puramente umani.",
       en: "Goku's childhood best friend and training partner under Master Roshi: the strongest of the purely human fighters.",
+    },
+    longDescription: {
+      it: "Allievo del Maestro Muten Roshi insieme a Goku, con cui passa da rivale a migliore amico. Viene ucciso da Tambourine, un demone del Grande Mago Piccolo, e poi da Freezer su Namecc: le Sfere del Drago lo riportano in vita ogni volta. Fa del Kienzan e del Taiyoken le sue tecniche più note. Nella saga di Cell esita a usare il telecomando che potrebbe distruggere C-18, di cui poi si innamora: dopo i Giochi di Cell la sposa e hanno una figlia, Marron. Resta un compagno fedele dei Guerrieri Z, anche nel Torneo del Potere.",
+      en: "A pupil of Master Roshi alongside Goku, with whom he goes from rival to best friend. He is killed by Tambourine, one of King Piccolo's demons, and later by Frieza on Namek: the Dragon Balls bring him back each time. The Kienzan and the Solar Flare (Taiyoken) are his best-known techniques. In the Cell saga he hesitates to use the remote that could destroy Android 18, with whom he later falls in love: after the Cell Games he marries her and they have a daughter, Marron. He remains a loyal Z Fighter, the Tournament of Power included.",
     },
     status: 'alive',
     canonStatus: 'canon',
@@ -431,6 +443,10 @@ export const dragonballCharacters: Character[] = [
     shortDescription: {
       it: 'Genio scientifico ed erede della Capsule Corporation: incontra Goku da bambina cercando le Sfere del Drago e non lo lascerà mai davvero.',
       en: "A scientific genius and heir to Capsule Corporation: she meets Goku as a child while searching for the Dragon Balls and never really leaves his story.",
+    },
+    longDescription: {
+      it: "Figlia del Dottor Brief, inventore della Capsule Corporation, incontra Goku mentre cerca le Sfere del Drago con il Radar che ha costruito lei stessa, e da allora accompagna il gruppo: va su Namecc con Gohan e Crilin e fornisce ai Guerrieri Z tecnologia, navi spaziali e un rifugio. Ospita Vegeta alla Capsule Corp e con lui ha un figlio, Trunks; nella timeline di Trunks del Futuro è lei a costruire la macchina del tempo. Nel film La battaglia degli dei, Bills si presenta sulla Terra proprio durante la sua festa di compleanno.",
+      en: "Daughter of Dr. Brief, inventor of Capsule Corporation, she meets Goku while hunting the Dragon Balls with the Dragon Radar she built herself, and from then on travels with the group: she goes to Namek with Gohan and Krillin and gives the Z Fighters technology, spaceships and a safe haven. She hosts Vegeta at Capsule Corp and has a son with him, Trunks; in Future Trunks's timeline she is the one who builds the time machine. In the film Battle of Gods, Beerus shows up on Earth during her birthday party.",
     },
     status: 'alive',
     canonStatus: 'canon',
@@ -566,6 +582,10 @@ export const dragonballCharacters: Character[] = [
       it: 'Bio-androide creato dal Dottor Gelo con le cellule dei più grandi guerrieri della serie, ossessionato dal raggiungere la "perfezione".',
       en: "A bio-android created by Dr. Gero from the cells of the series' greatest fighters, obsessed with achieving 'perfection'.",
     },
+    longDescription: {
+      it: "Bio-androide creato dal supercomputer del Dottor Gelo nel futuro di Trunks, con le cellule di Goku, Vegeta, Piccolo, Freezer e altri guerrieri. Viaggia nel passato per assorbire C-17 e C-18 e raggiungere la forma perfetta, poi organizza i Giochi di Cell, un torneo per sfidare i Guerrieri Z. Per fermare la sua autodistruzione Goku lo trasporta lontano con il Teletrasporto, ma Cell sopravvive rigenerandosi grazie alle cellule di Piccolo e torna più potente. Lo sconfigge Gohan, con un Kamehameha padre-figlio sostenuto dallo spirito di Goku.",
+      en: "A bio-android created by Dr. Gero's supercomputer in Trunks's future, from the cells of Goku, Vegeta, Piccolo, Frieza and other fighters. He travels to the past to absorb Android 17 and Android 18 and reach his perfect form, then stages the Cell Games, a tournament to challenge the Z Fighters. To stop his self-destruction Goku carries him away with Instant Transmission, but Cell survives by regenerating thanks to Piccolo's cells and returns stronger. Gohan defeats him with a father-son Kamehameha backed by Goku's spirit.",
+    },
     status: 'deceased',
     canonStatus: 'canon',
     referenceStatus: 'verified',
@@ -639,6 +659,10 @@ export const dragonballCharacters: Character[] = [
       it: "La forma primordiale e più pura di Bu, espulsa da Super Bu: puro istinto distruttivo, senza alcuna traccia di bontà.",
       en: "Buu's primordial and purest form, ejected by Super Buu: pure destructive instinct, with no trace of goodness.",
     },
+    longDescription: {
+      it: "La forma originaria e pura di Bu: priva di ragione e di bontà, distrugge per puro capriccio. Emerge dopo che Super Bu lo espelle e annienta la Terra con un solo attacco, poi viene affrontato da Goku e Vegeta. Alla fine Goku forma una Genkidama con l'energia donata da tutti gli esseri viventi e lo sconfigge. Il suo destino cambia con un desiderio alle Sfere del Drago: Kid Bu si reincarna in Uub, un ragazzo di buon cuore.",
+      en: "Buu's original, pure form: devoid of reason and kindness, he destroys on a whim. He emerges after Super Buu ejects him and wipes out the Earth with a single attack, then is fought by Goku and Vegeta. In the end Goku forms a Spirit Bomb with the energy donated by every living being and defeats him. His fate changes with a wish to the Dragon Balls: Kid Buu is reincarnated as Uub, a good-hearted boy.",
+    },
     status: 'unknown',
     canonStatus: 'canon',
     referenceStatus: 'verified',
@@ -663,6 +687,10 @@ export const dragonballCharacters: Character[] = [
     shortDescription: {
       it: 'Fusione tramite Danza della Fusione tra Goten e Trunks: potenza enorme unita a un ego (e un\'immaturità) altrettanto grandi.',
       en: "A Fusion Dance fusion of Goten and Trunks: enormous power paired with an equally huge ego (and immaturity).",
+    },
+    longDescription: {
+      it: "Nasce dalla Danza della Fusione di Goten e Trunks, due bambini, per affrontare Super Bu. Esuberante e vanitoso, unisce l'ego e l'immaturità dei due a una forza enorme: raggiunge il Super Saiyan e il Super Saiyan 3 e inventa tecniche come il Fantasma Kamikaze. Ma il suo spirito giocoso lo porta a sottovalutare Super Bu e a sprecare il tempo limitato della fusione, e alla fine Bu lo assorbe.",
+      en: "Born from the Fusion Dance of Goten and Trunks, two boys, to take on Super Buu. Exuberant and vain, he combines the pair's ego and immaturity with enormous strength: he reaches Super Saiyan and Super Saiyan 3 and invents techniques such as the Ghost Kamikaze Attack. But his playful streak leads him to underestimate Super Buu and waste the fusion's limited time, and in the end Buu absorbs him.",
     },
     status: 'varies_by_era',
     canonStatus: 'canon',
@@ -696,6 +724,10 @@ export const dragonballCharacters: Character[] = [
     shortDescription: {
       it: 'Fusione tramite Potara tra Goku e Vegeta: potenza smisurata e la spavalderia di entrambi i Saiyan messa insieme.',
       en: "A Potara fusion of Goku and Vegeta: immense power combined with both Saiyans' swagger.",
+    },
+    longDescription: {
+      it: "Fusione di Goku e Vegeta tramite gli orecchini Potara, nata per fermare Super Bu. Unisce la forza dei due Saiyan alla spavalderia di entrambi e domina Super Bu; per liberare i compagni da lui assorbiti si lascia a sua volta assorbire e, dentro Buu, la fusione si scioglie. Nella saga di Goku Black torna come Vegito Blue contro Zamasu Fuso: usa la Spada Spirituale e il Final Kamehameha ma non riesce a batterlo, e la fusione si annulla di nuovo.",
+      en: "A fusion of Goku and Vegeta through the Potara earrings, created to stop Super Buu. He joins the two Saiyans' strength to the swagger of both and dominates Super Buu; to free the companions Buu has absorbed he lets himself be absorbed in turn and, inside Buu, the fusion breaks. In the Goku Black saga he returns as Vegito Blue against Fused Zamasu: he uses the Spirit Sword and the Final Kamehameha but cannot beat him, and the fusion breaks once more.",
     },
     status: 'varies_by_era',
     canonStatus: 'canon',

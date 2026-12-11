@@ -148,8 +148,8 @@ export const fmaArcs: StoryArc[] = [
     period: { it: 'Volume 5 (capp. 17-19)', en: 'Volume 5 (ch. 17-19)' },
     order: 8,
     description: {
-      it: "Winry si reca a Rush Valley, la città degli ingegneri di automail: conosce il collega Dominic e aiuta a far nascere un bambino.",
-      en: 'Winry goes to Rush Valley, the town of automail engineers: she meets the engineer Dominic and helps deliver a baby.',
+      it: "Winry si reca a Rush Valley, la città degli ingegneri di automail: conosce il collega Dominic e aiuta a far nascere un bambino. Brotherhood la racconta in un episodio autonomo.",
+      en: 'Winry goes to Rush Valley, the town of automail engineers: she meets the engineer Dominic and helps deliver a baby. Brotherhood tells it in a stand-alone episode.',
     },
     characterIds: ['char-fma-winry-rockbell'],
     mangaChapters: ['17-19'],

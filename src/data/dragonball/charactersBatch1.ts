@@ -27,6 +27,10 @@ export const dragonballCharactersBatch1: Character[] = [
       it: 'Fusione tramite Danza della Fusione tra Goku e Vegeta: la controparte "equilibrata" di Vegeth, nata dal balletto della fusione anziché dagli orecchini Potara.',
       en: "A Fusion Dance fusion of Goku and Vegeta: Vegito's 'balanced' counterpart, born from the fusion dance rather than the Potara earrings.",
     },
+    longDescription: {
+      it: "Fusione di Goku e Vegeta tramite la Danza della Fusione, senza orecchini: a differenza di Vegito richiede movimenti perfettamente sincronizzati e dura un tempo limitato. Debutta nel film Fusion Reborn (1995), dove sconfigge Janemba. In Dragon Ball Super: Broly (2018) compare come Super Saiyan Blue per fermare Broly. In Dragon Ball GT, da Super Saiyan 4, domina Omega Shenron ma la fusione si esaurisce troppo presto: la forma GT è esclusiva dell'anime.",
+      en: "A fusion of Goku and Vegeta through the Fusion Dance, with no earrings: unlike Vegito it needs perfectly synchronized movements and lasts a limited time. He debuts in the film Fusion Reborn (1995), where he defeats Janemba. In Dragon Ball Super: Broly (2018) he appears as Super Saiyan Blue to stop Broly. In Dragon Ball GT, as a Super Saiyan 4, he dominates Omega Shenron but the fusion runs out too soon: the GT form is exclusive to the anime.",
+    },
     status: 'varies_by_era',
     canonStatus: 'movie',
     referenceStatus: 'verified',
@@ -50,6 +54,10 @@ export const dragonballCharactersBatch1: Character[] = [
     shortDescription: {
       it: 'Saiyan dal potere di combattimento smisurato fin dalla nascita, sopravvissuto alla distruzione del Pianeta Vegeta grazie al padre Paragus.',
       en: "A Saiyan with immense battle power since birth, who survived Planet Vegeta's destruction thanks to his father Paragus.",
+    },
+    longDescription: {
+      it: "Saiyan dal potere di combattimento smisurato fin dalla nascita: il re Vegeta, temendo che superi il principe, lo esilia sul pianeta Vampa, dove il padre Paragus lo cresce reprimendone la furia con un collare. Ritrovati da Cheelai e Lemo, soldati di Freezer, i due vengono portati da Freezer, che mette Broly contro Goku e Vegeta e uccide Paragus per scatenarlo. Broly raggiunge il Super Saiyan Full Power e solo Gogeta Blue lo ferma; Cheelai e Lemo lo salvano con un desiderio a Shenron. Questa è la versione del film del 2018, diversa da quella dei film degli anni Novanta.",
+      en: "A Saiyan with immense fighting power since birth: King Vegeta, fearing he will outshine the prince, exiles him to the planet Vampa, where his father Paragus raises him, suppressing his fury with a collar. Found by Cheelai and Lemo, Frieza soldiers, the two are brought to Frieza, who pits Broly against Goku and Vegeta and kills Paragus to unleash him. Broly reaches the Super Saiyan Full Power and only Blue Gogeta stops him; Cheelai and Lemo save him with a wish to Shenron. This is the 2018 film's version, different from the one in the 1990s films.",
     },
     status: 'alive',
     canonStatus: 'movie',
@@ -160,6 +168,10 @@ export const dragonballCharactersBatch1: Character[] = [
       it: "Dio della Distruzione dell'Universo 7: potenza spropositata, temperamento capriccioso e un debole per il cibo buono.",
       en: "Universe 7's God of Destruction: overwhelming power, a capricious temper and a weakness for good food.",
     },
+    longDescription: {
+      it: "Dio della Distruzione dell'Universo 7, servito dall'angelo Whis: distrugge pianeti per mantenere l'equilibrio con la creazione, ma ama dormire e mangiare. Si sveglia da un lungo sonno per la profezia del Super Saiyan God e arriva sulla Terra alla festa di Bulma; affrontato da Goku, e conquistato dal cibo terrestre, risparmia il pianeta. Ha un gemello, Champa, Dio della Distruzione dell'Universo 6, con cui si sfida nel torneo tra i due universi. Da allora è un alleato a modo suo dei Guerrieri Z e insegna a Vegeta l'Ultra Ego, la tecnica dei Distruttori.",
+      en: "God of Destruction of Universe 7, served by the angel Whis: he destroys planets to keep creation in balance, but loves to sleep and eat. He wakes from a long slumber over the Super Saiyan God prophecy and arrives on Earth at Bulma's party; faced by Goku, and won over by Earth's food, he spares the planet. He has a twin, Champa, God of Destruction of Universe 6, and the two face off in the tournament between their universes. Since then he is an ally in his own way of the Z Fighters and teaches Vegeta Ultra Ego, the Destroyers' technique.",
+    },
     status: 'alive',
     canonStatus: 'canon',
     referenceStatus: 'verified',
@@ -183,6 +195,10 @@ export const dragonballCharactersBatch1: Character[] = [
     shortDescription: {
       it: "Angelo custode e maestro d'arti marziali di Bills, di gran lunga più forte di lui: allena Goku e Vegeta nell'uso del ki divino.",
       en: "Beerus's attendant angel and martial arts teacher, far stronger than him: he trains Goku and Vegeta in the use of divine ki.",
+    },
+    longDescription: {
+      it: "Angelo attendente di Bills e suo maestro d'arti marziali, di gran lunga più forte di lui: lo sveglia dai suoi sonni, lo accompagna sulla Terra e ne gestisce i capricci. È il figlio del Grande Sacerdote e con il suo bastone può riavvolgere il tempo di circa tre minuti, come mostra nella saga della Resurrezione di Freezer. Addestra Goku e Vegeta nell'uso del ki divino, ricevendo in cambio il cibo terrestre che adora, e nel Torneo del Potere guida Goku verso l'Ultra Istinto, tecnica degli angeli.",
+      en: "Beerus's attendant angel and his martial arts teacher, far stronger than him: he wakes him from his naps, accompanies him to Earth and handles his tantrums. He is the Grand Priest's son and with his staff can rewind time by about three minutes, as he shows in the Resurrection 'F' saga. He trains Goku and Vegeta in the use of divine ki, receiving in return the Earth food he adores, and in the Tournament of Power he guides Goku toward Ultra Instinct, a technique of the angels.",
     },
     status: 'alive',
     canonStatus: 'canon',
@@ -254,6 +270,10 @@ export const dragonballCharactersBatch1: Character[] = [
       it: "Apprendista Kaiōshin dell'Universo 10, convinto che i mortali siano una piaga da eliminare: origina il piano dello «Zero Mortals Plan».",
       en: "Universe 10's apprentice Supreme Kai, convinced mortals are a plague to eliminate: the origin of the 'Zero Mortals Plan'.",
     },
+    longDescription: {
+      it: "Apprendista Kaiōshin dell'Universo 10 e allievo di Gowasu, ritiene i mortali un'imperfezione da cancellare e gli dèi gli unici degni di governare. Nella timeline devastata di Trunks del Futuro è un nemico immortale e agisce con Goku Black, il suo alter ego di un'altra timeline nel corpo rubato di Goku: insieme portano avanti il piano «Zero Mortali». Usano gli orecchini Potara per fondersi in Zamasu Fuso. La sua fine arriva con l'intervento di Zen'ō, che cancella l'universo futuro.",
+      en: "An apprentice Supreme Kai of Universe 10 and pupil of Gowasu, he considers mortals an imperfection to be erased and gods the only ones fit to rule. In Future Trunks's devastated timeline he is an immortal foe and acts alongside Goku Black, his alter ego from another timeline in Goku's stolen body: together they pursue the 'Zero Mortals Plan'. They use the Potara earrings to fuse into Fused Zamasu. His end comes with Zeno's intervention, who erases the future universe.",
+    },
     status: 'deceased',
     canonStatus: 'canon',
     referenceStatus: 'verified',
@@ -285,6 +305,10 @@ export const dragonballCharactersBatch1: Character[] = [
       it: "Zamasu nel corpo rubato di Goku da una timeline alternativa: si presenta a Trunks del Futuro come un misterioso doppelgänger malvagio.",
       en: "Zamasu in the stolen body of an alternate-timeline Goku: he appears to Future Trunks as a mysterious, evil doppelgänger.",
     },
+    longDescription: {
+      it: "Zamasu di un'altra timeline che, preso il corpo di Goku, si presenta come Goku Black e si allea con lo Zamasu del futuro di Trunks per attuare il piano «Zero Mortali». Ha l'aspetto e la forza dei Saiyan di Goku uniti alla sicurezza di un dio: usa il Super Saiyan Rosé, versione divina della trasformazione, e le tecniche dei Kaiōshin, e mette in difficoltà Trunks e Goku. Si fonde con Zamasu in Zamasu Fuso; la sua fine arriva con l'intervento di Zen'ō.",
+      en: "A Zamasu from another timeline who, having taken Goku's body, presents himself as Goku Black and allies with Future Trunks's Zamasu to carry out the 'Zero Mortals Plan'. He has Goku's looks and Saiyan strength joined to a god's confidence: he uses Super Saiyan Rosé, a divine version of the transformation, and the Supreme Kais' techniques, and puts Trunks and Goku in trouble. He fuses with Zamasu into Fused Zamasu; his end comes with Zeno's intervention.",
+    },
     status: 'deceased',
     canonStatus: 'canon',
     referenceStatus: 'verified',
@@ -309,6 +333,10 @@ export const dragonballCharactersBatch1: Character[] = [
     shortDescription: {
       it: "Il più forte guerriero dell'Universo 11 e delle Truppe dell'Orgoglio: taciturno, disciplinato, ritenuto il rivale più duro mai affrontato da Goku.",
       en: 'The strongest fighter of Universe 11 and the Pride Troopers: taciturn, disciplined, considered the toughest rival Goku has ever faced.',
+    },
+    longDescription: {
+      it: "Il più forte guerriero dell'Universo 11 e dei Pride Troopers: taciturno e disciplinato, è considerato il rivale più duro mai affrontato da Goku. Al Torneo del Potere è l'ostacolo principale dell'Universo 7: domina i suoi guerrieri e tiene testa a Goku, che per batterlo desta l'Ultra Istinto. Spinto allo scontro sprigiona il Full Power, ma alla fine il torneo si chiude con la vittoria dell'Universo 7.",
+      en: "The strongest fighter of Universe 11 and the Pride Troopers: taciturn and disciplined, he is considered the toughest rival Goku has ever faced. In the Tournament of Power he is Universe 7's main obstacle: he dominates its fighters and holds Goku in check, who awakens Ultra Instinct to beat him. Pushed to the brink he unleashes his Full Power, but in the end the tournament closes with Universe 7's victory.",
     },
     status: 'alive',
     canonStatus: 'canon',
@@ -390,6 +418,10 @@ export const dragonballCharactersBatch1: Character[] = [
       it: "Umano rapito e trasformato in cyborg dal Dottor Gelo, fratello gemello di C-18: da antagonista spavaldo a custode di una riserva naturale.",
       en: "A human kidnapped and turned into a cyborg by Dr. Gero, Android 18's twin brother: from a cocky antagonist to the keeper of a wildlife reserve.",
     },
+    longDescription: {
+      it: "Umano rapito e trasformato in cyborg dal Dottor Gelo insieme alla sorella gemella C-18, è il più spavaldo dei due. Una volta liberato uccide Gelo e dà la caccia a Goku; poi Cell lo assorbe per raggiungere la forma semi-perfetta. In Dragon Ball Super vive come custode di una riserva naturale e si unisce alla Pattuglia Galattica contro Moro. Nell'anime, al Torneo del Potere è l'ultimo guerriero dell'Universo 7 rimasto in piedi e usa le Super Sfere del Drago per riportare in vita gli universi cancellati.",
+      en: "A human kidnapped and turned into a cyborg by Dr. Gero together with his twin sister Android 18, he is the cockier of the two. Once freed he kills Gero and hunts Goku; later Cell absorbs him to reach his semi-perfect form. In Dragon Ball Super he lives as the keeper of a wildlife reserve and joins the Galactic Patrol against Moro. In the anime's Tournament of Power he is the last Universe 7 fighter left standing and uses the Super Dragon Balls to restore the erased universes.",
+    },
     status: 'alive',
     canonStatus: 'canon',
     referenceStatus: 'verified',
@@ -421,6 +453,10 @@ export const dragonballCharactersBatch1: Character[] = [
     shortDescription: {
       it: "Umana rapita e trasformata in cyborg dal Dottor Gelo: sposa Crilin e diventa una guerriera part-time, madre di Marron.",
       en: "A human kidnapped and turned into a cyborg by Dr. Gero: she marries Krillin and becomes a part-time fighter and mother to Marron.",
+    },
+    longDescription: {
+      it: "Umana rapita e trasformata in cyborg dal Dottor Gelo, gemella di C-17: più riservata e pragmatica, sconfigge Vegeta nella saga degli Androidi. Cell la assorbe per raggiungere la forma perfetta; Crilin, che ha il telecomando per distruggerla, esita e poi si innamora di lei. Dopo i Giochi di Cell un desiderio a Shenron rimuove la bomba che Gelo le aveva installato. Sposa Crilin e ha con lui una figlia, Marron; nel Torneo del Potere combatte per l'Universo 7 e viene eliminata.",
+      en: "A human kidnapped and turned into a cyborg by Dr. Gero, Android 17's twin: more reserved and pragmatic, she defeats Vegeta in the Androids saga. Cell absorbs her to reach his perfect form; Krillin, who holds the remote to destroy her, hesitates and then falls in love with her. After the Cell Games a wish to Shenron removes the bomb Gero had installed in her. She marries Krillin and has a daughter, Marron, with him; in the Tournament of Power she fights for Universe 7 and is eliminated.",
     },
     status: 'alive',
     canonStatus: 'canon',

@@ -61,8 +61,8 @@ export const fmaAbilities: Jutsu[] = [
     en: 'The alchemy of Roy Mustang, the Flame Alchemist: the circles on his gloves produce sparks, and by varying the oxygen density of the air he creates and directs flames at a distance. It does not work with the gloves wet. The notes of the technique are tattooed on Riza Hawkeye\'s back.',
   }, { localizedName: { it: 'Alchimia del fuoco', en: 'Flame alchemy' }, tags: ['fuoco'] }),
   ab('strong-arm-alchemy', 'Strong Arm alchemy', 'amestrian_alchemy', ['alex-louis-armstrong'], {
-    it: "Armstrong, l'«Alchimista del Braccio Forte», indossa un cestus che gli permette di rimodellare qualsiasi oggetto solido colpisca; le sue trasmutazioni sono tramandate nella famiglia attraverso le generazioni.",
-    en: 'Armstrong, the Strong Arm Alchemist, wears a cestus that lets him reshape any solid object he punches; the talent is described as passed down through his family across generations.',
+    it: "Armstrong, l'«Alchimista del Braccio Forte», indossa un cestus che gli permette di rimodellare qualsiasi oggetto solido colpisca; le sue trasmutazioni sono tramandate nella famiglia attraverso le generazioni. È un Alchimista di Stato e, insieme alla sorella Olivier, a Izumi e a Sig Curtis, partecipa all'uccisione dell'homunculus Sloth.",
+    en: 'Armstrong, the Strong Arm Alchemist, wears a cestus that lets him reshape any solid object he punches; the talent is described as passed down through his family across generations. He is a State Alchemist and, together with his sister Olivier and with Izumi and Sig Curtis, takes part in killing the homunculus Sloth.',
   }, { localizedName: { it: 'Alchimia del Braccio Forte', en: 'Strong Arm alchemy' }, tags: ['pugno'] }),
   ab('explosive-alchemy', 'Explosive alchemy', 'amestrian_alchemy', ['solf-j-kimblee'], {
     it: "Kimblee, l'«Alchimista Cremisi», ha cerchi tatuati sui palmi e, battendo le mani, trasforma in una bomba qualsiasi cosa tocchi. Nella guerra di Ishval la usa per massacrare, aiutandosi con una Pietra Filosofale imperfetta che ne amplifica i poteri.",
@@ -83,8 +83,8 @@ export const fmaAbilities: Jutsu[] = [
     en: 'The Xingese art akin to alchemy, better suited to medicine and ranged transmutations, drawing on a different energy from the Amestrian kind. The manga presents it as a technique developed by Hohenheim; in the epilogue Alphonse leaves for Xing to study it.',
   }, { localizedName: { it: 'Alcahestria', en: 'Alkahestry', ja: '錬丹術' }, japaneseName: '錬丹術', tags: ['xing', 'guarigione'] }),
   ab('may-ranged-alkahestry', 'Ranged alkahestry with knives', 'alkahestry', ['may-chang'], {
-    it: "May lancia coltelli (hyō) che fanno da supporto: un cerchio sul bersaglio e uno vicino a lei le permettono di manipolare la materia a distanza. È l'unica a usare nella storia l'alcahestria tradizionale di Xing.",
-    en: 'May throws knives that serve as anchors: one circle on the target and one near herself let her manipulate matter at a distance. She is the only character shown using traditional Xingese alkahestry.',
+    it: "May lancia coltelli (hyō) che fanno da supporto: un cerchio sul bersaglio e uno vicino a lei le permettono di manipolare la materia a distanza. È l'unica a usare nella storia l'alcahestria tradizionale di Xing, prima al fianco di Scar e poi di Alphonse.",
+    en: 'May throws knives that serve as anchors: one circle on the target and one near herself let her manipulate matter at a distance. She is the only character shown using traditional Xingese alkahestry, first alongside Scar and then with Alphonse.',
   }, { localizedName: { it: 'Alcahestria a distanza con i coltelli', en: 'Ranged alkahestry with knives' }, tags: ['xing', 'coltelli'] }),
   ab('qi-sensing', 'Qi sensing', 'alkahestry', ['ling-yao', 'lan-fan', 'may-chang'], {
     it: "Gli Xingesi percepiscono il qi: riconoscono gli Homunculus e avvertono molte anime in uno stesso luogo. Ling, per esempio, riesce a percepire gli Homunculus.",
@@ -127,12 +127,12 @@ export const fmaAbilities: Jutsu[] = [
     en: 'Lust\'s fingers extend to great lengths and cut through nearly any substance on Earth, which is why she is the "Ultimate Spear". Mustang burns her until her Stone is depleted.',
   }, { localizedName: { it: 'Lancia Suprema', en: 'Ultimate Spear', ja: '最強の矛' }, japaneseName: '最強の矛', longDescription: { it: 'Lust usa le dita-lancia per estorcere informazioni a Jean Havoc, che lascia paralizzato con un colpo alla schiena, e per ferire Maes Hughes. Muore per mano di Mustang, che la brucia ripetutamente fino a esaurirle la Pietra: la sua abilità non la protegge dal fuoco.', en: "Lust uses her spear-fingers to extract information from Jean Havoc, whom she leaves paralysed with a stab through the spine, and to wound Maes Hughes. She dies at Mustang's hands, who burns her repeatedly until her Stone is depleted: her ability does not shield her from fire." }, tags: ['lama'] }),
   ab('devouring-maw', 'Devouring maw', 'homunculus', ['gluttony'], {
-    it: "Mascelle potenti e saliva acida; quando si attiva, lo stomaco di Gluttony si apre e tutto ciò che inghiotte finisce in una dimensione infernale piena di sangue. L'energia della sua Pietra può esaurirsi.",
-    en: 'Powerful jaws and acidic saliva; when activated, Gluttony\'s stomach opens and whatever he swallows is sent to a hellish dimension full of blood. The energy of his Stone can run out.',
+    it: "Mascelle potenti e saliva acida; quando si attiva, lo stomaco di Gluttony si apre e tutto ciò che inghiotte finisce in una dimensione infernale piena di sangue. L'energia della sua Pietra può esaurirsi. Gluttony nasce dal fallito tentativo di Father di creare un Portale della Verità e alla fine viene divorato da Pride, che ne assorbe i poteri.",
+    en: 'Powerful jaws and acidic saliva; when activated, Gluttony\'s stomach opens and whatever he swallows is sent to a hellish dimension full of blood. The energy of his Stone can run out. Gluttony is born from Father\'s failed attempt to create a Gate of Truth and in the end is devoured by Pride, who absorbs his powers.',
   }, { localizedName: { it: 'Fauci divoratrici', en: 'Devouring maw' }, tags: ['sangue'] }),
   ab('shapeshifting', 'Shapeshifting', 'homunculus', ['envy'], {
-    it: "Envy assume l'aspetto di chiunque e può trasformarsi in una enorme forma mostruosa: ne approfitta per infiltrarsi e impersonare le persone, come quando uccide Maes Hughes presentandosi come sua moglie Gracia.",
-    en: 'Envy can take anyone\'s appearance as well as a massive monstrous form, and uses it to infiltrate and impersonate people, as when it kills Maes Hughes by appearing as his wife Gracia.',
+    it: "Envy assume l'aspetto di chiunque e può trasformarsi in una enorme forma mostruosa: ne approfitta per infiltrarsi e impersonare le persone, come quando uccide Maes Hughes presentandosi come sua moglie Gracia. Alla fine si strappa e frantuma la propria Pietra Filosofale e muore.",
+    en: 'Envy can take anyone\'s appearance as well as a massive monstrous form, and uses it to infiltrate and impersonate people, as when it kills Maes Hughes by appearing as his wife Gracia. In the end it tears out and crushes its own Philosopher\'s Stone and dies.',
   }, { localizedName: { it: 'Mutaforma', en: 'Shapeshifting' }, tags: ['metamorfosi'] }),
   ab('ultimate-shield', 'Ultimate Shield', 'homunculus', ['greed'], {
     it: "Greed riorganizza gli atomi di carbonio del proprio corpo in un'armatura dura come il diamante: lo «Scudo Supremo». Se viene fuso, rimane solo la sua Pietra.",
@@ -155,8 +155,8 @@ export const fmaAbilities: Jutsu[] = [
     en: 'Father absorbs souls to build his own Philosopher\'s Stone and can change shape and create new bodies; he is weakened when his Stone is damaged.',
   }, { localizedName: { it: 'Assorbimento delle anime di Father', en: "Father's soul absorption" }, longDescription: { it: "Father nasce a Xerxes dal sangue dello schiavo Van Hohenheim, crea gli Homunculus e muove l'esercito dall'ombra. Nel giorno dell'eclissi assorbe le anime di Amestris; Edward gli trafigge il petto e Father viene trascinato per sempre attraverso la Porta.", en: 'Father is born in Xerxes from the blood of the slave Van Hohenheim, creates the Homunculi and moves the military from the shadows. On the day of the eclipse he absorbs the souls of Amestris; Edward pierces his chest and Father is pulled through the Gate for good.' }, tags: ['anima', 'metamorfosi'] }),
   ab('alchemy-negation', 'Alchemy negation', 'homunculus', ['father'], {
-    it: "Rimanendo sottoterra sopra le placche tettoniche, Father può annullare l'alchimia che attinge all'energia tettonica, come quella degli alchimisti amestriani. L'alcahestria e il potere di Scar non ne sono bloccati.",
-    en: 'By staying underground above the tectonic plates, Father can negate alchemy that draws on tectonic energy, like that of the Amestrian alchemists. Alkahestry and Scar\'s power are not blocked by it.',
+    it: "Rimanendo sottoterra sopra le placche tettoniche, Father, il creatore degli Homunculi, può annullare l'alchimia che attinge all'energia tettonica, come quella degli alchimisti amestriani. L'alcahestria e il potere di Scar non ne sono bloccati.",
+    en: 'By staying underground above the tectonic plates, Father, the creator of the Homunculi, can negate alchemy that draws on tectonic energy, like that of the Amestrian alchemists. Alkahestry and Scar\'s power are not blocked by it.',
   }, { localizedName: { it: "Annullamento dell'alchimia", en: 'Alchemy negation' }, tags: ['terra'] }),
   ab('homunculus-regeneration', 'Stone-powered regeneration', 'homunculus', ['lust', 'gluttony', 'envy', 'greed'], {
     it: "Gli Homunculus muoiono soltanto quando la loro Pietra si esaurisce: finché ne resta energia si rigenerano dalle ferite, ed è per questo che vanno logorati o distrutti fin dalla Pietra.",

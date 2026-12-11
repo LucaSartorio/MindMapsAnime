@@ -281,6 +281,10 @@ export const dragonballLocations: Location[] = [
       it: 'Piccolo villaggio di montagna tra le nevi del nord, ai piedi di Muscle Tower.',
       en: "A small mountain village amid the northern snows, at the foot of Muscle Tower.",
     },
+    longDescription: {
+      it: "Nel gelo del nord, il villaggio è dove Suno salva Goku, quasi assiderato. La Compagnia White del Red Ribbon costringeva gli abitanti a cercare le Sfere del Drago, e Goku attacca la sua base, la Muscle Tower, per ripagare il favore. Dopo lo scontro il gigantesco C-8 (Hatchan) resta a vivere nel villaggio.",
+      en: "In the freezing north, the village is where Suno rescues Goku, who has nearly frozen. The Red Ribbon's White Company had been forcing the villagers to search for the Dragon Balls, and Goku attacks its base, Muscle Tower, to repay the favour. After the fight the giant Android 8 (Eighter) stays to live in the village.",
+    },
     nationId: 'nation-dbz-earth',
     importance: 'minor',
     canonStatus: 'canon',
@@ -300,11 +304,15 @@ export const dragonballLocations: Location[] = [
       it: 'Avamposto del Red Ribbon tra le vette innevate a est di Muscle Tower.',
       en: "A Red Ribbon outpost among the snowy peaks east of Muscle Tower.",
     },
+    longDescription: {
+      it: "Base del plotone del colonnello Silver, il primo ufficiale del Red Ribbon che Goku incontra: Silver cerca di rubargli la Sfera del Drago a sei stelle e viene messo fuori combattimento dal ragazzo. Nel percorso del Red Ribbon la base è la tappa tra Muscle Tower e la città di Tao.",
+      en: "Base of Colonel Silver's platoon, the first Red Ribbon officer Goku meets: Silver tries to steal the Six-Star Dragon Ball from him and is knocked out by the boy. On the Red Ribbon route the base is the stop between Muscle Tower and Tao's town.",
+    },
     nationId: 'nation-dbz-earth',
     arcIds: ['arc-dbz-red-ribbon'],
     importance: 'minor',
     canonStatus: 'canon',
-    referenceStatus: 'verified',
+    referenceStatus: 'needs_verification',
     tags: ['red-ribbon'],
   },
   {
@@ -623,8 +631,8 @@ export const dragonballLocations: Location[] = [
     x: 998,
     y: 692,
     shortDescription: {
-      it: "Il territorio della Banda del Coniglio, capitanata dal Generale Rabbit, capace di trasformare le persone in carote: tra i primi antagonisti minori incontrati da Goku e Bulma.",
-      en: "The territory of the Rabbit Mob, led by General Rabbit, who can turn people into carrots: among Goku and Bulma's earliest minor antagonists.",
+      it: "Il territorio della Banda del Coniglio, capitanata dal Generale Rabbit, capace di trasformare le persone in carote: tra i primi antagonisti minori incontrati da Goku e Bulma. Goku sconfigge la banda e la lascia bloccata sulla Luna allungando il suo bastone.",
+      en: "The territory of the Rabbit Mob, led by General Rabbit, who can turn people into carrots: among Goku and Bulma's earliest minor antagonists. Goku defeats the gang and leaves it stranded on the Moon by extending his staff.",
     },
     nationId: 'nation-dbz-earth',
     arcIds: ['arc-dbz-pilaf-saga'],
@@ -847,8 +855,12 @@ export const dragonballLocations: Location[] = [
     x: 1417,
     y: 1004,
     shortDescription: {
-      it: 'Piccola grotta costiera tra le isole meridionali, rifugio di pirati minori.',
-      en: 'A small coastal cave among the southern islands, a hideout for minor pirates.',
+      it: "Grotta sottomarina dei pirati, con un grande porto interno e un sommergibile ormeggiato, dove Goku, Bulma e Crilin cercano una Sfera del Drago.",
+      en: "An underwater pirate cave with a large indoor harbour and a moored submarine, where Goku, Bulma and Krillin look for a Dragon Ball.",
+    },
+    longDescription: {
+      it: "Bulma individua con il Radar una Sfera del Drago in fondo al mare e il gruppo raggiunge la grotta con un sottomarino preso in prestito a Kame House. Qui Goku affronta un robot da battaglia dei pirati e un polpo gigante, mentre il Generale Blue li insegue e prova a bloccarli con il suo potere. Lo scontro con l'Esercito del Red Ribbon fa crollare la grotta; nel tesoro Bulma trova diamanti preziosissimi, ma ne può portare via uno solo.",
+      en: "Bulma spots a Dragon Ball at the bottom of the sea with her Radar and the group reaches the cave in a submarine borrowed from Kame House. There Goku fights a pirate battle robot and a giant octopus, while General Blue chases them and tries to freeze them with his power. The clash with the Red Ribbon Army brings the cave down; in the treasure Bulma finds hugely valuable diamonds, but can carry away only one.",
     },
     nationId: 'nation-dbz-earth',
     importance: 'minor',
