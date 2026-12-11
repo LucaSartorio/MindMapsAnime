@@ -1,11 +1,11 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-10T18:34:25.368Z",
+  "generatedAt": "2026-12-11T19:23:41.029Z",
   "templates": {
     "characterJourney": {
       "byReason": {
-        "single_location": 556,
-        "no_journey_data": 602
+        "single_location": 557,
+        "no_journey_data": 601
       },
       "items": [
         {
@@ -2148,7 +2148,7 @@
           "subject": "khara",
           "subjectId": "char-hxh-khara",
           "displayName": "Khara",
-          "reason": "no_journey_data"
+          "reason": "single_location"
         },
         {
           "anime": "hunterxhunter",
