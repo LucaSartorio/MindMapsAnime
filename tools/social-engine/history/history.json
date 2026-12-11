@@ -10088,6 +10088,83 @@
         }
       ]
     },
+    "guess-character:bleach:ichigo-kurosaki@en": {
+      "renderId": "guess-character:bleach:ichigo-kurosaki@en",
+      "contentId": "guess-character:bleach:ichigo-kurosaki",
+      "template": "guessCharacter",
+      "anime": "bleach",
+      "subject": "ichigo-kurosaki",
+      "locale": "en",
+      "variant": null,
+      "segment": null,
+      "segmentFingerprint": null,
+      "createdAt": "2026-12-11T15:08:40.838Z",
+      "updatedAt": "2026-12-11T15:11:53.437Z",
+      "renderStatus": "rendered",
+      "renderedAt": "2026-12-11T15:11:53.437Z",
+      "outputFile": "tools/social-engine/output/bleach_ichigo-kurosaki_guess-character_en.mp4",
+      "manifestFile": "tools/social-engine/output/bleach_ichigo-kurosaki_guess-character_en.manifest.json",
+      "sourceFile": "0082-bleach_ichigo-kurosaki_guess-character_en.json",
+      "durationSeconds": 26,
+      "attempts": 1,
+      "lastError": null,
+      "artifact": {
+        "name": "animapverse-social-render-48810077725-1",
+        "runId": "48810077725",
+        "runAttempt": "1",
+        "runUrl": "https://github.com/LucaSartorio/MindMapsAnime/actions/runs/48810077725",
+        "video": "videos/bleach_ichigo-kurosaki_guess-character_en.mp4",
+        "manifest": "manifests/bleach_ichigo-kurosaki_guess-character_en.manifest.json",
+        "sha256": "eb7ddf0dfb4373b1214d46e745add2a3f93951cbdd8677832573af431ff5dde6",
+        "cover": "covers/bleach_ichigo-kurosaki_guess-character_en.cover.png",
+        "expiresAt": "2027-01-10T15:11:53.437Z"
+      },
+      "social": {
+        "contentType": "guess-character",
+        "animes": [
+          "bleach"
+        ],
+        "characters": [
+          "bleach:ichigo-kurosaki"
+        ],
+        "characterNames": [
+          "Ichigo Kurosaki"
+        ],
+        "part": null,
+        "partCount": null,
+        "hookType": "challenge",
+        "hookId": "gc-challenge-1",
+        "hook": "Guess the Bleach character from the places they visited.",
+        "ctaType": "comment-guess",
+        "cta": "How many places did you recognize?",
+        "durationSeconds": 26,
+        "selection": {
+          "mode": "coldstart",
+          "score": 91.37,
+          "seed": "feed76:h321db29b:samples0"
+        },
+        "platformMetadata": {
+          "instagramCaption": "Guess the Bleach character from the places they visited.\n\n6 places, one Bleach character. Guess before the reveal!\n\nDid you get it right? Tell us how many places it took you 👇\n\nSave it for your next rewatch.\n\n#bleach #anime #animemap #AniMapVerse",
+          "tiktokCaption": "Guess the Bleach character from the places they visited. Did you get it right? Tell us how many places it took you 👇 #bleach #anime #animemap #AniMapVerse",
+          "youtubeTitle": "Guess the Bleach Character From the Places They Visited ⚔️",
+          "youtubeDescription": "Guess the Bleach character from the places they visited.\n\n6 places, one Bleach character. Guess before the reveal!\n\nDid you get it right? Tell us how many places it took you 👇\n\nInteractive map: https://animapverse.com/en/bleach/map\n\n#bleach #anime #animemap",
+          "facebookCaption": "Guess the Bleach character from the places they visited.\n\n6 places, one Bleach character. Guess before the reveal!\n\nDid you get it right? Tell us how many places it took you 👇\n\nInteractive map: https://animapverse.com/en/bleach/map",
+          "hashtags": [
+            "#bleach",
+            "#anime",
+            "#animemap",
+            "#AniMapVerse"
+          ],
+          "youtube": {
+            "madeForKids": false
+          },
+          "madeForKids": false
+        }
+      },
+      "publicationStatus": "notPublished",
+      "publishedAt": null,
+      "platforms": []
+    },
     "guess-character:bleach:kisuke-urahara@en": {
       "renderId": "guess-character:bleach:kisuke-urahara@en",
       "contentId": "guess-character:bleach:kisuke-urahara",
