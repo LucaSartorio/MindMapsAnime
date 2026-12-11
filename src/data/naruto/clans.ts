@@ -210,6 +210,10 @@ export const narutoClans: Faction[] = [
       it: 'Famiglia di Kakashi. Noti per Hatake Sakumo, "Zanna Bianca" di Konoha.',
       en: 'Kakashi\'s family. Known for Sakumo Hatake, Konoha\'s "White Fang".',
     },
+    longDescription: {
+      it: "Clan di Konoha di cui Kakashi è l'ultimo membro noto. Suo padre Sakumo, soprannominato la Zanna Bianca di Konoha, era un ninja celebre per la propria abilità, paragonabile per fama ai Sannin.",
+      en: "Konoha clan of which Kakashi is the last known member. His father Sakumo, nicknamed Konoha's White Fang, was a shinobi celebrated for his skill, comparable in renown to the Sannin.",
+    },
     characterIds: ['char-kakashi'],
     locationIds: ['loc-konoha'],
     canonStatus: 'canon',
@@ -277,6 +281,10 @@ export const narutoClans: Faction[] = [
     description: {
       it: 'Clan di Kirigakure con il Hyoton (Ice Release). Perseguitato durante le purghe.',
       en: 'Kirigakure clan with Ice Release (Hyoton). Persecuted during the purges.',
+    },
+    longDescription: {
+      it: "Clan di Kirigakure che possiede il Hyoton, il rilascio del ghiaccio ottenuto fondendo vento e acqua. I suoi membri furono perseguitati nelle purghe contro chi aveva un kekkei genkai; il più noto è Haku, che con gli Specchi di Ghiaccio Demoniaci combatte al fianco di Zabuza.",
+      en: "Kirigakure clan that holds Hyoton, the Ice Release obtained by fusing wind and water. Its members were persecuted in the purges against kekkei genkai bearers; the best known is Haku, who fights alongside Zabuza with the Demonic Ice Mirrors.",
     },
     signatureAbilities: ['Ice Release'],
     kekkeiGenkai: 'Hyoton',

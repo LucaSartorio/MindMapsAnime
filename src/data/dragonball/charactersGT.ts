@@ -235,6 +235,10 @@ export const dragonballCharactersGT: Character[] = [
       it: "Dragon Ball GT: fusione tra l'Androide C-17 e Hell Fighter 17 (creato da Dottor Gelo e Dr. Myuu nell'Inferno), capace di assorbire ogni attacco di energia. Sconfitto da Goku con l'aiuto di C-18.",
       en: "Dragon Ball GT: a fusion of Android 17 and Hell Fighter 17 (built by Dr. Gero and Dr. Myuu in Hell), able to absorb any energy attack. Defeated by Goku with Android 18's help.",
     },
+    longDescription: {
+      it: "Dragon Ball GT (esclusivo dell'anime): nasce quando l'Androide C-17 viene fuso con Hell Fighter 17, la sua copia costruita nell'Inferno dal Dottor Gelo e dal Dr. Myuu, che aprono un varco tra l'Inferno e la Terra. Il suo tratto più temibile è che assorbe ogni attacco di energia, rendendo inutili le onde di ki di Goku. Viene sconfitto da Goku con l'aiuto di C-18 e del Pugno del Drago, mettendo fine alla saga di Super C-17.",
+      en: "Dragon Ball GT (anime-only): born when Android 17 is fused with Hell Fighter 17, his copy built in Hell by Dr. Gero and Dr. Myuu, who open a portal between Hell and Earth. His most fearsome trait is that he absorbs any energy attack, rendering Goku's ki blasts useless. He is defeated by Goku with Android 18's help and the Dragon Fist, ending the Super 17 saga.",
+    },
     status: 'deceased',
     canonStatus: 'anime_only',
     referenceStatus: 'verified',
@@ -280,6 +284,10 @@ export const dragonballCharactersGT: Character[] = [
     shortDescription: {
       it: "Dragon Ball GT: forma definitiva di Syn Shenron dopo aver inghiottito le sette Sfere del Drago: l'ultimo e più potente antagonista dell'intera saga di Dragon Ball. Sconfitto da Goku con la Genkidama Universale.",
       en: "Dragon Ball GT: Syn Shenron's ultimate form after swallowing the seven Dragon Balls — the last and most powerful antagonist of the entire Dragon Ball saga. Defeated by Goku with the Universal Spirit Bomb.",
+    },
+    longDescription: {
+      it: "Dragon Ball GT (esclusivo dell'anime): ultimo e più potente antagonista della saga dei Draghi Malvagi. I sette Draghi Malvagi nascono dall'energia negativa accumulata dalle Sfere del Drago; Syn Shenron ne ingoia le sette sfere e diventa Omega Shenron. Goku e Vegeta, entrambi Super Saiyan 4, si fondono in Gogeta SS4 e lo dominano, ma la fusione si esaurisce troppo presto. Goku lo cancella infine con la Genkidama Universale, aiutato dall'energia di tutti gli esseri dell'universo.",
+      en: "Dragon Ball GT (anime-only): the last and most powerful antagonist of the Shadow Dragon saga. The seven Shadow Dragons are born from the negative energy accumulated by the Dragon Balls; Syn Shenron swallows the seven balls and becomes Omega Shenron. Goku and Vegeta, both Super Saiyan 4, fuse into SS4 Gogeta and dominate him, but the fusion runs out too soon. Goku finally erases him with the Universal Spirit Bomb, helped by the energy of every being in the universe.",
     },
     status: 'deceased',
     canonStatus: 'anime_only',

@@ -267,8 +267,8 @@ export const narutoRoutes: Route[] = [
     animeEpisodes: ['Shippuden ep. 113-118'],
     color: '#b00808',
     steps: [
-      { order: 1, locationId: 'loc-orochimaru-hideout', label: { it: 'Hebi', en: 'Hebi' } },
-      { order: 2, locationId: 'loc-orochimaru-hideout', label: {
+      { order: 1, description: { it: "Dopo aver assorbito Orochimaru, Sasuke riunisce Suigetsu, Karin e Jūgo nel team Hebi e parte alla ricerca di Itachi.", en: "Having absorbed Orochimaru, Sasuke gathers Suigetsu, Karin and Jūgo into team Hebi and sets out to find Itachi." }, locationId: 'loc-orochimaru-hideout', label: { it: 'Hebi', en: 'Hebi' } },
+      { order: 2, description: { it: "I due fratelli si affrontano in un duello mortale: Itachi, già gravemente malato, muore al termine dello scontro.", en: "The two brothers meet in a duel to the death: Itachi, already gravely ill, dies at the end of the fight." }, locationId: 'loc-orochimaru-hideout', label: {
         it: 'Scontro con Itachi',
         en: 'Clash with Itachi',
       }, eventId: 'ev-itachi-vs-sasuke' },
@@ -338,11 +338,11 @@ export const narutoRoutes: Route[] = [
     animeEpisodes: ['Shippuden ep. 152-175'],
     color: '#6aa8d8',
     steps: [
-      { order: 1, locationId: 'loc-ame', label: {
+      { order: 1, description: { it: "Da Amegakure Pain, i corpi comandati da Nagato, muove contro Konoha per catturare il jinchūriki di Kurama dopo la morte di Jiraiya.", en: "From Amegakure, Pain, the bodies controlled by Nagato, marches on Konoha to capture the Nine-Tails' jinchūriki after Jiraiya's death." }, locationId: 'loc-ame', label: {
         it: 'Partenza da Amegakure',
         en: 'Departure from Amegakure',
       } },
-      { order: 2, locationId: 'loc-konoha', label: {
+      { order: 2, description: { it: "Pain rade al suolo gran parte di Konoha con lo Shinra Tensei; Naruto lo affronta, lo convince a desistere e Nagato usa il Rinne Rebirth per riportare in vita i caduti.", en: "Pain levels most of Konoha with Shinra Tensei; Naruto confronts him and talks him down, and Nagato uses Rinne Rebirth to revive the fallen." }, locationId: 'loc-konoha', label: {
         it: 'Attacco a Konoha',
         en: 'Attack on Konoha',
       }, eventId: 'ev-pain-attack' },
@@ -364,12 +364,12 @@ export const narutoRoutes: Route[] = [
     animeEpisodes: ['Shippuden ep. 197-214'],
     color: '#c8ccd6',
     steps: [
-      { order: 1, locationId: 'loc-konoha', label: {
+      { order: 1, description: { it: "Con Tsunade in coma dopo l'attacco di Pain, a Konoha viene proposto Danzō come Sesto Hokage ed è lui a rappresentare il villaggio al vertice.", en: "With Tsunade in a coma after Pain's attack, Danzō is put forward in Konoha as Sixth Hokage and represents the village at the summit." }, locationId: 'loc-konoha', label: {
         it: 'Tsunade incapace · Danzo',
         en: 'Tsunade incapacitated · Danzo',
       } },
-      { order: 2, locationId: 'loc-five-kage-meeting', label: { it: 'Summit', en: 'Summit' }, eventId: 'ev-five-kage-summit' },
-      { order: 3, locationId: 'loc-five-kage-meeting', label: {
+      { order: 2, description: { it: "I cinque Kage si riuniscono nel Paese del Ferro, sotto la mediazione del generale Mifune, per discutere la minaccia dell'Akatsuki e dei jinchūriki.", en: "The five Kage gather in the Land of Iron under General Mifune's mediation to discuss the Akatsuki threat and the jinchūriki." }, locationId: 'loc-five-kage-meeting', label: { it: 'Summit', en: 'Summit' }, eventId: 'ev-five-kage-summit' },
+      { order: 3, description: { it: "Sasuke irrompe nella sala con Taka per uccidere Danzō e il vertice si trasforma in uno scontro fra lui e i Kage.", en: "Sasuke bursts into the hall with Taka to kill Danzō, and the summit turns into a fight between him and the Kage." }, locationId: 'loc-five-kage-meeting', label: {
         it: 'Attacco di Sasuke',
         en: "Sasuke's attack",
       }, eventId: 'ev-iron-summit-attack' },
@@ -391,11 +391,11 @@ export const narutoRoutes: Route[] = [
     animeEpisodes: ['Shippuden ep. 215-222'],
     color: '#5dc1d6',
     steps: [
-      { order: 1, locationId: 'loc-konoha', label: {
+      { order: 1, description: { it: "Dopo il vertice Naruto lascia Konoha in segreto, tenuto lontano dall'Akatsuki, per andare ad allenarsi.", en: "After the summit Naruto leaves Konoha in secret, kept away from the Akatsuki, to go and train." }, locationId: 'loc-konoha', label: {
         it: 'Partenza segreta',
         en: 'Secret departure',
       } },
-      { order: 2, locationId: 'loc-turtle-island', label: {
+      { order: 2, description: { it: "Sull'Isola Tartaruga Naruto si allena con Killer B, il jinchūriki di Gyūki, per imparare a gestire il chakra di Kurama.", en: "On Island Turtle Naruto trains with Killer B, Gyūki's jinchūriki, to learn to handle Kurama's chakra." }, locationId: 'loc-turtle-island', label: {
         it: 'Allenamento Kurama',
         en: 'Kurama training',
       }, eventId: 'ev-naruto-killer-b-train' },
@@ -486,12 +486,12 @@ export const narutoRoutes: Route[] = [
     animeEpisodes: ['Shippuden ep. 141-143', 'Shippuden ep. 113-143'],
     color: '#b00808',
     steps: [
-      { order: 1, locationId: 'loc-konoha-uchiha-district', label: {
+      { order: 1, description: { it: "Itachi stermina il clan Uchiha risparmiando solo Sasuke, un atto che dà origine al desiderio di vendetta del fratello.", en: "Itachi wipes out the Uchiha clan, sparing only Sasuke, an act that sets off his brother's thirst for revenge." }, locationId: 'loc-konoha-uchiha-district', label: {
         it: 'Strage del clan',
         en: 'Clan massacre',
       }, eventId: 'ev-uchiha-massacre' },
-      { order: 2, locationId: 'loc-akatsuki-hq', label: { it: 'Akatsuki', en: 'Akatsuki' } },
-      { order: 3, locationId: 'loc-orochimaru-hideout', label: {
+      { order: 2, description: { it: "Itachi entra nell'Akatsuki, dove è partner di Kisame, mentre in segreto continua a servire Konoha come agente doppio.", en: "Itachi joins the Akatsuki, where he is Kisame's partner, while secretly continuing to serve Konoha as a double agent." }, locationId: 'loc-akatsuki-hq', label: { it: 'Akatsuki', en: 'Akatsuki' } },
+      { order: 3, description: { it: "Il duello finale con Sasuke si chiude con la morte di Itachi, che muore malato; solo dopo Sasuke apprende la verità sul clan.", en: "The final duel with Sasuke ends with Itachi's death, from illness; only afterwards does Sasuke learn the truth about the clan." }, locationId: 'loc-orochimaru-hideout', label: {
         it: 'Scontro con Sasuke',
         en: 'Clash with Sasuke',
       }, eventId: 'ev-itachi-vs-sasuke' },
@@ -545,15 +545,15 @@ export const narutoRoutes: Route[] = [
     animeEpisodes: ['Shippuden ep. 113-214'],
     color: '#7d0606',
     steps: [
-      { order: 1, locationId: 'loc-orochimaru-hideout', label: {
+      { order: 1, description: { it: "Sasuke ha la meglio su Orochimaru, ne assorbe il potere e forma il team Hebi con Suigetsu, Karin e Jūgo.", en: "Sasuke gets the better of Orochimaru, absorbs his power and forms team Hebi with Suigetsu, Karin and Jūgo." }, locationId: 'loc-orochimaru-hideout', label: {
         it: 'Sasuke supera Orochimaru',
         en: 'Sasuke overpowers Orochimaru',
       }, eventId: 'ev-sasuke-killing-orochimaru' },
-      { order: 2, locationId: 'loc-akatsuki-hq', label: {
+      { order: 2, description: { it: "Dopo la morte di Itachi, Tobi rivela a Sasuke la verità sulla strage degli Uchiha; Sasuke trasforma il team in Taka e decide di distruggere Konoha.", en: "After Itachi's death, Tobi reveals the truth about the Uchiha massacre to Sasuke, who renames his team Taka and resolves to destroy Konoha." }, locationId: 'loc-akatsuki-hq', label: {
         it: 'Tobi rivela la verità',
         en: 'Tobi reveals the truth',
       }, eventId: 'ev-tobi-reveals-truth' },
-      { order: 3, locationId: 'loc-five-kage-meeting', label: {
+      { order: 3, description: { it: "Sasuke irrompe nel vertice dei Kage nel Paese del Ferro per colpire Danzō.", en: "Sasuke breaks into the Kage Summit in the Land of Iron to go after Danzō." }, locationId: 'loc-five-kage-meeting', label: {
         it: 'Attacco al Summit',
         en: 'Attack on the Summit',
       }, eventId: 'ev-iron-summit-attack' },

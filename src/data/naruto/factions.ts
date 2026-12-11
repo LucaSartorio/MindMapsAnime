@@ -177,6 +177,10 @@ export const narutoFactions: Faction[] = [
       it: 'Divisione di intelligence dell\'Alleanza, guidata da Inoichi e dai Nara.',
       en: "The Alliance's intelligence division, led by Inoichi and the Nara.",
     },
+    longDescription: {
+      it: "Durante la Quarta Guerra Ninja la divisione cura le informazioni e le comunicazioni dell'Alleanza Shinobi: la guida Inoichi Yamanaka, che trasmette i messaggi con la telepatia del suo clan, affiancato da Shikaku Nara, che ne è lo stratega.",
+      en: "During the Fourth Shinobi World War the division handles the Shinobi Alliance's information and communications: it is led by Inoichi Yamanaka, who relays messages through his clan's telepathy, alongside Shikaku Nara, its strategist.",
+    },
     leaderIds: ['char-inoichi', 'char-shikaku'],
     characterIds: ['char-inoichi', 'char-shikaku'],
     arcIds: ['arc-fourth-war'],
@@ -260,6 +264,10 @@ export const narutoFactions: Faction[] = [
     description: {
       it: 'I Tre Ninja Leggendari di Konoha: Jiraiya, Tsunade, Orochimaru.',
       en: "Konoha's Three Legendary Ninja: Jiraiya, Tsunade, Orochimaru.",
+    },
+    longDescription: {
+      it: "Jiraiya, Tsunade e Orochimaru, allievi di Hiruzen Sarutobi, ricevono il titolo di Sannin da Hanzō della Salamandra durante la Seconda Guerra Ninja, dopo essere sopravvissuti allo scontro con lui. Orochimaru diserta, Jiraiya muore per mano di Pain e Tsunade diventa Quinto Hokage.",
+      en: "Jiraiya, Tsunade and Orochimaru, students of Hiruzen Sarutobi, are given the title of Sannin by Hanzō of the Salamander during the Second Shinobi World War, after surviving a clash with him. Orochimaru defects, Jiraiya is killed by Pain and Tsunade becomes the Fifth Hokage.",
     },
     characterIds: ['char-jiraiya', 'char-tsunade', 'char-orochimaru'],
     locationIds: ['loc-konoha'],

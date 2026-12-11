@@ -1845,7 +1845,7 @@ const fr: TranslationOverlay = {
   "jutsu[zan-bl-kinshara].shortDescription": "Un fouet doré dont on joue comme d’un instrument. Bankai : Kinshara Butôdan, un orchestre d’illusions qui blesse réellement quiconque entend sa musique.",
   "jutsu[zan-bl-tengumaru].shortDescription": "Le zanpakutô de Love Aikawa : en Shikai, il devient un gigantesque kanabô noir couvert de pointes, plus de deux fois plus grand que lui, capable de cracher du feu.",
   "jutsu[zan-bl-haguro-tonbo].shortDescription": "Le zanpakutô de Lisa Yadômaru, qui devient en Shikai une longue arme à tête de bêche maniée comme une lance.",
-  "jutsu[zan-bl-kubikiri-orochi].shortDescription": "Le zanpakutô de Hiyori : en Shikai, une grande lame dentelée, aussi brutale et directe que sa propriétaire.",
+  "jutsu[zan-bl-kubikiri-orochi].shortDescription": "Le Zanpakutō de Hiyori Sarugaki, Visored et ancienne lieutenante de la 12e Division : en Shikai, une grande lame dentelée, aussi brutale et directe que sa propriétaire.",
   "jutsu[zan-bl-nejibana].shortDescription": "« Suiten sakamake, Nejibana » — « Fais rager les mers et les cieux » : un trident qui contrôle l’eau et multiplie sa force à chaque rotation. Aaroniero le manie sous les traits de Kaien.",
   "jutsu[zan-bl-engetsu].shortDescription": "« Moero, Engetsu » — « Brûle » : le sabre d’Isshin, qui enveloppe la lame de flammes. Avec lui, Isshin déchaîne un Getsuga Tenshô, la technique dont son fils héritera.",
   "jutsu[zan-bl-benihime].shortDescription": "« Okiro, Benihime » — « Éveille-toi » : le sabre caché dans la canne d’Urahara, qui tire des lames écarlates et crée des boucliers. Bankai : Kannonbiraki Benihime Aratame, qui recoud et remodèle tout ce qu’il touche.",

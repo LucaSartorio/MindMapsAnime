@@ -495,6 +495,11 @@ export const onepieceCharacterLinks: Record<string, LinkPatch> = {
   'char-op-ratchet': L(undefined, undefined, undefined, ['char-op-luffy']),
   'char-op-bear-king': L(undefined, undefined, undefined, ['char-op-luffy']),
   'char-op-el-drago': L(undefined, undefined, undefined, ['char-op-luffy']),
+
+  /* ===================== Enies Lobby e Dressrosa: avversari e alleati dichiarati nei testi ===================== */
+  'char-op-kumadori': L(['arc-op-enies-lobby'], ['evt-op-fight-chopper-kumadori'], undefined, ['char-op-chopper']),
+  'char-op-fukuro': L(['arc-op-enies-lobby'], ['evt-op-fight-franky-fukuro'], undefined, ['char-op-franky']),
+  'char-op-hack': L(['arc-op-dressrosa'], ['evt-op-dr-colosseum'], ['char-op-sabo']),
 };
 
 const uniq = (a?: string[], b?: string[]): string[] | undefined => {

@@ -361,12 +361,12 @@ type CharIn = Omit<Character, 'worldId' | 'canonStatus' | 'referenceStatus'> &
   Partial<Pick<Character, 'referenceStatus' | 'canonStatus'>>;
 const char = (c: CharIn): Character => ({ worldId: W, canonStatus: 'canon', referenceStatus: 'verified', ...c });
 
-const KITE_TEAM_LONG = {
-  it: "Faceva parte del gruppo di giovani studiosi e cacciatori al seguito di Kite, impegnati in una ricerca naturalistica sul campo. Il gruppo si imbatte nelle tracce delle Formiche Chimera e ne segue l'espansione fino alla NGL.",
-  en: "Part of the group of young researchers and hunters following Kite on a field survey of the natural world. The group stumbles upon the traces of the Chimera Ants and follows their spread all the way to the NGL.",
-};
 
-const kiteMember = (id: string, name: string): Character =>
+const kiteMember = (
+  id: string,
+  name: string,
+  detail: { it: string; en: string },
+): Character =>
   char({
     id,
     name,
@@ -375,10 +375,9 @@ const kiteMember = (id: string, name: string): Character =>
     factionIds: ['faction-hxh-kite-team'],
     rank: 'Team di Kite',
     shortDescription: {
-      it: `${name} è un membro della squadra di ricerca di Kite durante l'arco delle Formiche Chimera.`,
-      en: `${name} is a member of Kite's research team during the Chimera Ant arc.`,
+      it: `${name}, giovane cacciatore dilettante della squadra di ricerca di Kite, ${detail.it}`,
+      en: `${name}, a young amateur Hunter on Kite's research team, ${detail.en}`,
     },
-    longDescription: KITE_TEAM_LONG,
     arcIds: ['arc-hxh-chimera-ant'],
     status: 'alive',
     tags: ['kite', 'formiche-chimera'],
@@ -469,11 +468,26 @@ export const hxhCompletionCharacters: Character[] = [
     canonStatus: 'movie',
     tags: ['film', 'brigata-fantasma'],
   }),
-  kiteMember('char-hxh-banana-kavaro', 'Banana Kavaro'),
-  kiteMember('char-hxh-stick-dinner', 'Stick Dinner'),
-  kiteMember('char-hxh-lin-koshi', 'Lin Koshi'),
-  kiteMember('char-hxh-monta-yuras', 'Monta Yuras'),
-  kiteMember('char-hxh-podungo-lapoy', 'Podungo Lapoy'),
+  kiteMember('char-hxh-banana-kavaro', 'Banana Kavaro', {
+    it: "non ha ancora superato l'Esame per Hunter, come gli altri membri, ma Kite considera il gruppo composto da ottimi Hunter.",
+    en: 'has not yet passed the Hunter Exam, like the other members, though Kite considers the team excellent Hunters.',
+  }),
+  kiteMember('char-hxh-stick-dinner', 'Stick Dinner', {
+    it: 'si occupa della cucina durante le spedizioni sul campo.',
+    en: 'handles the cooking during field expeditions.',
+  }),
+  kiteMember('char-hxh-lin-koshi', 'Lin Koshi', {
+    it: 'è uno dei sei giovani aspiranti Hunter su cui Kite scommette per il futuro, ancora privi di licenza.',
+    en: 'is one of the six young hopefuls Kite bets on for the future, still without a licence.',
+  }),
+  kiteMember('char-hxh-monta-yuras', 'Monta Yuras', {
+    it: "mostra a Kite l'artiglio, di dimensioni anomale, della gigantesca formica che la squadra sta studiando.",
+    en: 'shows Kite the abnormally large claw of the giant ant the team is studying.',
+  }),
+  kiteMember('char-hxh-podungo-lapoy', 'Podungo Lapoy', {
+    it: "è tra i membri che ricevono l'ordine di tornare indietro per avvertire l'Associazione Hunter della minaccia delle Formiche.",
+    en: 'is among the members told to go back and warn the Hunter Association of the Ant threat.',
+  }),
 ];
 
 /* ============================================================ FAZIONI */

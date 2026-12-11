@@ -465,8 +465,8 @@ export const blackcloverCharactersOtherLands: Character[] = [
     locationIds: ['loc-bc-grand-magic-zone', 'loc-bc-qliphoth-tree'],
     arcIds: ['arc-bc-heart-kingdom', 'arc-bc-spade-raid'],
     shortDescription: {
-      it: "Lo spirito della terra, il quarto dei quattro spiriti elementali del mondo di Black Clover.",
-      en: "The earth spirit, fourth of the four elemental spirits of the Black Clover world.",
+      it: "Lo spirito della terra, il quarto dei quattro spiriti elementali del mondo di Black Clover (con Sylph, Salamander e Undine): il suo ospite è Feremena, una degli otto Generali Splendenti del Regno di Diamond.",
+      en: "The earth spirit, fourth of the four elemental spirits of the Black Clover world (with Sylph, Salamander and Undine): its host is Feremena, one of the Diamond Kingdom's Eight Shining Generals.",
     },
     status: 'alive',
     canonStatus: 'canon',

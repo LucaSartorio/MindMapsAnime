@@ -186,6 +186,8 @@ export const onepieceCharactersExtra9: Character[] = [
     fm: '866', fa: '829',
     it: "Homie-bicorno di Big Mom: di norma un cappello, può trasformarsi in una colossale spada-sciabola parlante.",
     en: "Big Mom's bicorne-homie: usually a hat, it can transform into a colossal talking saber.",
+    lit: "Napoleon è uno degli homie a cui Big Mom dona la vita con il suo frutto del Diavolo: di solito siede sulla sua testa come un bicorno, ma in battaglia diventa una colossale sciabola parlante che l'Imperatrice impugna in persona. Combatte al suo fianco contro Rufy nell'arco di Whole Cake Island.",
+    len: "Napoleon is one of the homies Big Mom brings to life with her Devil Fruit: it usually sits on her head as a bicorne hat, but in battle it becomes a colossal talking saber that the Emperor wields in person. It fights at her side against Luffy in the Whole Cake Island arc.",
     tags: ['big-mom', 'homie', 'whole-cake'] }),
   C({ id: 'char-op-roswald', name: 'Saint Roswald', importance: 'background', role: ['antagonist'], gender: 'male', status: 'alive',
     factionIds: ['faction-op-world-government'], locationIds: ['loc-op-sabaody'], arcIds: ['arc-op-sabaody'],

@@ -27,6 +27,10 @@ export const dragonballCharactersMovies: Character[] = [
       it: "Film: fratello maggiore di Freezer, più forte e più orgoglioso di lui, che dà la caccia a Goku prima come guerriero e poi come Metal Cooler.",
       en: "Movie: Frieza's older brother, stronger and prouder than him, who hunts Goku first as a warrior and later as Metal Cooler.",
     },
+    longDescription: {
+      it: "Film DBZ: fratello maggiore di Freezer, più forte e più orgoglioso di lui, compare solo nei film originali, fuori dal manga. In La vendetta di Cooler (1991) arriva sulla Terra per vendicare l'onta subita dalla famiglia su Namecc: con la sua forma finale mascherata, esclusiva, viene sconfitto da Goku Super Saiyan e scagliato verso il Sole. In Il ritorno di Cooler (1992) torna come Metal Cooler, ricostruito dai Big Gete Star, capace di replicarsi all'infinito; Goku e Vegeta, entrambi Super Saiyan, ne distruggono il nucleo.",
+      en: "DBZ movie: Frieza's older brother, stronger and prouder than him, he appears only in the original films, outside the manga. In Cooler's Revenge (1991) he comes to Earth to avenge his family's disgrace on Namek: in his exclusive, masked final form he is defeated by Super Saiyan Goku and hurled toward the Sun. In The Return of Cooler (1992) he comes back as Metal Cooler, rebuilt by the Big Gete Star and able to replicate endlessly; Goku and Vegeta, both Super Saiyan, destroy its core.",
+    },
     status: 'deceased',
     canonStatus: 'movie',
     referenceStatus: 'verified',
@@ -137,6 +141,10 @@ export const dragonballCharactersMovies: Character[] = [
     shortDescription: {
       it: "Film: entità demoniaca nata dall'energia negativa che intasa l'Aldilà, fonde il mondo dei vivi e dei morti. Sconfitta da Gogeta al suo debutto.",
       en: "Movie: a demonic entity born from the negative energy clogging the Other World, merging the worlds of the living and the dead. Defeated by Gogeta in his debut.",
+    },
+    longDescription: {
+      it: "Film DBZ Fusion Reborn (1995): demone nato dall'energia negativa che intasa l'Aldilà, fonde il mondo dei vivi e quello dei morti e riporta sulla Terra i defunti. Appare dapprima in una forma grossa e goffa, poi si trasforma in Super Janemba, più piccolo e agile, capace di deformare la realtà e di teletrasportarsi. Goku e Vegeta da soli non riescono a fermarlo: li sostituisce Gogeta, la loro fusione al suo debutto, che lo sconfigge.",
+      en: "DBZ movie Fusion Reborn (1995): a demon born from the negative energy clogging the Other World, he merges the worlds of the living and the dead and brings the departed back to Earth. He first appears in a bulky, clumsy form, then turns into Super Janemba, smaller and more agile, able to warp reality and teleport. Goku and Vegeta alone cannot stop him: they are replaced by Gogeta, their fusion in his debut, who defeats him.",
     },
     status: 'deceased',
     canonStatus: 'movie',
