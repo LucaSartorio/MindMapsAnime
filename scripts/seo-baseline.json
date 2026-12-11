@@ -1,7 +1,7 @@
 {
   "version": 1,
   "totals": {
-    "pages": 17217,
+    "pages": 17255,
     "indexable": 15896,
     "sitemap": 15896
   },
@@ -157,6 +157,14 @@
       "canonicalized": 0,
       "medianText": 33716,
       "medianLinks": 373
+    },
+    "en|berserk|landing": {
+      "pages": 1,
+      "indexable": 0,
+      "noindex": 1,
+      "canonicalized": 0,
+      "medianText": 0,
+      "medianLinks": 0
     },
     "en|black-clover|abilities": {
       "pages": 91,
@@ -430,7 +438,23 @@
       "medianText": 41932,
       "medianLinks": 415
     },
+    "en|chainsaw-man|landing": {
+      "pages": 1,
+      "indexable": 0,
+      "noindex": 1,
+      "canonicalized": 0,
+      "medianText": 0,
+      "medianLinks": 0
+    },
     "en|demon-slayer|landing": {
+      "pages": 1,
+      "indexable": 0,
+      "noindex": 1,
+      "canonicalized": 0,
+      "medianText": 0,
+      "medianLinks": 0
+    },
+    "en|dr-stone|landing": {
       "pages": 1,
       "indexable": 0,
       "noindex": 1,
@@ -582,6 +606,14 @@
       "medianText": 0,
       "medianLinks": 0
     },
+    "en|fire-force|landing": {
+      "pages": 1,
+      "indexable": 0,
+      "noindex": 1,
+      "canonicalized": 0,
+      "medianText": 0,
+      "medianLinks": 0
+    },
     "en|frieren|landing": {
       "pages": 1,
       "indexable": 0,
@@ -726,6 +758,14 @@
       "medianText": 17167,
       "medianLinks": 136
     },
+    "en|gachiakuta|landing": {
+      "pages": 1,
+      "indexable": 0,
+      "noindex": 1,
+      "canonicalized": 0,
+      "medianText": 0,
+      "medianLinks": 0
+    },
     "en|hunter-x-hunter|abilities": {
       "pages": 73,
       "indexable": 73,
@@ -862,6 +902,14 @@
       "medianText": 26517,
       "medianLinks": 353
     },
+    "en|jojos-bizarre-adventure|landing": {
+      "pages": 1,
+      "indexable": 0,
+      "noindex": 1,
+      "canonicalized": 0,
+      "medianText": 0,
+      "medianLinks": 0
+    },
     "en|jujutsu-kaisen|abilities": {
       "pages": 68,
       "indexable": 68,
@@ -997,6 +1045,38 @@
       "canonicalized": 0,
       "medianText": 25603,
       "medianLinks": 261
+    },
+    "en|made-in-abyss|landing": {
+      "pages": 1,
+      "indexable": 0,
+      "noindex": 1,
+      "canonicalized": 0,
+      "medianText": 0,
+      "medianLinks": 0
+    },
+    "en|magi|landing": {
+      "pages": 1,
+      "indexable": 0,
+      "noindex": 1,
+      "canonicalized": 0,
+      "medianText": 0,
+      "medianLinks": 0
+    },
+    "en|mushoku-tensei|landing": {
+      "pages": 1,
+      "indexable": 0,
+      "noindex": 1,
+      "canonicalized": 0,
+      "medianText": 0,
+      "medianLinks": 0
+    },
+    "en|my-hero-academia|landing": {
+      "pages": 1,
+      "indexable": 0,
+      "noindex": 1,
+      "canonicalized": 0,
+      "medianText": 0,
+      "medianLinks": 0
     },
     "en|naruto|abilities": {
       "pages": 153,
@@ -1270,6 +1350,62 @@
       "medianText": 11166,
       "medianLinks": 139
     },
+    "en|one-punch-man|landing": {
+      "pages": 1,
+      "indexable": 0,
+      "noindex": 1,
+      "canonicalized": 0,
+      "medianText": 0,
+      "medianLinks": 0
+    },
+    "en|overlord|landing": {
+      "pages": 1,
+      "indexable": 0,
+      "noindex": 1,
+      "canonicalized": 0,
+      "medianText": 0,
+      "medianLinks": 0
+    },
+    "en|re-zero|landing": {
+      "pages": 1,
+      "indexable": 0,
+      "noindex": 1,
+      "canonicalized": 0,
+      "medianText": 0,
+      "medianLinks": 0
+    },
+    "en|reincarnated-as-a-slime|landing": {
+      "pages": 1,
+      "indexable": 0,
+      "noindex": 1,
+      "canonicalized": 0,
+      "medianText": 0,
+      "medianLinks": 0
+    },
+    "en|rising-of-the-shield-hero|landing": {
+      "pages": 1,
+      "indexable": 0,
+      "noindex": 1,
+      "canonicalized": 0,
+      "medianText": 0,
+      "medianLinks": 0
+    },
+    "en|seven-deadly-sins|landing": {
+      "pages": 1,
+      "indexable": 0,
+      "noindex": 1,
+      "canonicalized": 0,
+      "medianText": 0,
+      "medianLinks": 0
+    },
+    "en|shangri-la-frontier|landing": {
+      "pages": 1,
+      "indexable": 0,
+      "noindex": 1,
+      "canonicalized": 0,
+      "medianText": 0,
+      "medianLinks": 0
+    },
     "en|solo-leveling|abilities": {
       "pages": 18,
       "indexable": 18,
@@ -1406,7 +1542,23 @@
       "medianText": 16956,
       "medianLinks": 147
     },
+    "en|sword-art-online|landing": {
+      "pages": 1,
+      "indexable": 0,
+      "noindex": 1,
+      "canonicalized": 0,
+      "medianText": 0,
+      "medianLinks": 0
+    },
     "en|toriko|landing": {
+      "pages": 1,
+      "indexable": 0,
+      "noindex": 1,
+      "canonicalized": 0,
+      "medianText": 0,
+      "medianLinks": 0
+    },
+    "en|vinland-saga|landing": {
       "pages": 1,
       "indexable": 0,
       "noindex": 1,
@@ -4294,6 +4446,14 @@
       "medianText": 36046,
       "medianLinks": 373
     },
+    "it|berserk|landing": {
+      "pages": 1,
+      "indexable": 0,
+      "noindex": 1,
+      "canonicalized": 0,
+      "medianText": 0,
+      "medianLinks": 0
+    },
     "it|black-clover|abilities": {
       "pages": 91,
       "indexable": 89,
@@ -4566,7 +4726,23 @@
       "medianText": 44089,
       "medianLinks": 415
     },
+    "it|chainsaw-man|landing": {
+      "pages": 1,
+      "indexable": 0,
+      "noindex": 1,
+      "canonicalized": 0,
+      "medianText": 0,
+      "medianLinks": 0
+    },
     "it|demon-slayer|landing": {
+      "pages": 1,
+      "indexable": 0,
+      "noindex": 1,
+      "canonicalized": 0,
+      "medianText": 0,
+      "medianLinks": 0
+    },
+    "it|dr-stone|landing": {
       "pages": 1,
       "indexable": 0,
       "noindex": 1,
@@ -4718,6 +4894,14 @@
       "medianText": 0,
       "medianLinks": 0
     },
+    "it|fire-force|landing": {
+      "pages": 1,
+      "indexable": 0,
+      "noindex": 1,
+      "canonicalized": 0,
+      "medianText": 0,
+      "medianLinks": 0
+    },
     "it|frieren|landing": {
       "pages": 1,
       "indexable": 0,
@@ -4862,6 +5046,14 @@
       "medianText": 18661,
       "medianLinks": 136
     },
+    "it|gachiakuta|landing": {
+      "pages": 1,
+      "indexable": 0,
+      "noindex": 1,
+      "canonicalized": 0,
+      "medianText": 0,
+      "medianLinks": 0
+    },
     "it|hunter-x-hunter|abilities": {
       "pages": 73,
       "indexable": 73,
@@ -4998,6 +5190,14 @@
       "medianText": 30330,
       "medianLinks": 353
     },
+    "it|jojos-bizarre-adventure|landing": {
+      "pages": 1,
+      "indexable": 0,
+      "noindex": 1,
+      "canonicalized": 0,
+      "medianText": 0,
+      "medianLinks": 0
+    },
     "it|jujutsu-kaisen|abilities": {
       "pages": 68,
       "indexable": 68,
@@ -5133,6 +5333,38 @@
       "canonicalized": 0,
       "medianText": 27359,
       "medianLinks": 261
+    },
+    "it|made-in-abyss|landing": {
+      "pages": 1,
+      "indexable": 0,
+      "noindex": 1,
+      "canonicalized": 0,
+      "medianText": 0,
+      "medianLinks": 0
+    },
+    "it|magi|landing": {
+      "pages": 1,
+      "indexable": 0,
+      "noindex": 1,
+      "canonicalized": 0,
+      "medianText": 0,
+      "medianLinks": 0
+    },
+    "it|mushoku-tensei|landing": {
+      "pages": 1,
+      "indexable": 0,
+      "noindex": 1,
+      "canonicalized": 0,
+      "medianText": 0,
+      "medianLinks": 0
+    },
+    "it|my-hero-academia|landing": {
+      "pages": 1,
+      "indexable": 0,
+      "noindex": 1,
+      "canonicalized": 0,
+      "medianText": 0,
+      "medianLinks": 0
     },
     "it|naruto|abilities": {
       "pages": 153,
@@ -5406,6 +5638,62 @@
       "medianText": 12021,
       "medianLinks": 139
     },
+    "it|one-punch-man|landing": {
+      "pages": 1,
+      "indexable": 0,
+      "noindex": 1,
+      "canonicalized": 0,
+      "medianText": 0,
+      "medianLinks": 0
+    },
+    "it|overlord|landing": {
+      "pages": 1,
+      "indexable": 0,
+      "noindex": 1,
+      "canonicalized": 0,
+      "medianText": 0,
+      "medianLinks": 0
+    },
+    "it|re-zero|landing": {
+      "pages": 1,
+      "indexable": 0,
+      "noindex": 1,
+      "canonicalized": 0,
+      "medianText": 0,
+      "medianLinks": 0
+    },
+    "it|reincarnated-as-a-slime|landing": {
+      "pages": 1,
+      "indexable": 0,
+      "noindex": 1,
+      "canonicalized": 0,
+      "medianText": 0,
+      "medianLinks": 0
+    },
+    "it|rising-of-the-shield-hero|landing": {
+      "pages": 1,
+      "indexable": 0,
+      "noindex": 1,
+      "canonicalized": 0,
+      "medianText": 0,
+      "medianLinks": 0
+    },
+    "it|seven-deadly-sins|landing": {
+      "pages": 1,
+      "indexable": 0,
+      "noindex": 1,
+      "canonicalized": 0,
+      "medianText": 0,
+      "medianLinks": 0
+    },
+    "it|shangri-la-frontier|landing": {
+      "pages": 1,
+      "indexable": 0,
+      "noindex": 1,
+      "canonicalized": 0,
+      "medianText": 0,
+      "medianLinks": 0
+    },
     "it|solo-leveling|abilities": {
       "pages": 18,
       "indexable": 18,
@@ -5542,7 +5830,23 @@
       "medianText": 18994,
       "medianLinks": 147
     },
+    "it|sword-art-online|landing": {
+      "pages": 1,
+      "indexable": 0,
+      "noindex": 1,
+      "canonicalized": 0,
+      "medianText": 0,
+      "medianLinks": 0
+    },
     "it|toriko|landing": {
+      "pages": 1,
+      "indexable": 0,
+      "noindex": 1,
+      "canonicalized": 0,
+      "medianText": 0,
+      "medianLinks": 0
+    },
+    "it|vinland-saga|landing": {
       "pages": 1,
       "indexable": 0,
       "noindex": 1,
