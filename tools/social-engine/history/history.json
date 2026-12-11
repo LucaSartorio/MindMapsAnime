@@ -7234,6 +7234,90 @@
         }
       ]
     },
+    "character-versus:naruto:naruto-uzumaki-vs-fullmetalalchemist-alphonse-elric@en": {
+      "renderId": "character-versus:naruto:naruto-uzumaki-vs-fullmetalalchemist-alphonse-elric@en",
+      "contentId": "character-versus:naruto:naruto-uzumaki-vs-fullmetalalchemist-alphonse-elric",
+      "template": "characterVersus",
+      "anime": "naruto",
+      "subject": "naruto-uzumaki-vs-fullmetalalchemist-alphonse-elric",
+      "locale": "en",
+      "variant": null,
+      "segment": null,
+      "segmentFingerprint": null,
+      "createdAt": "2026-12-11T05:10:10.682Z",
+      "updatedAt": "2026-12-11T05:11:24.667Z",
+      "renderStatus": "rendered",
+      "renderedAt": "2026-12-11T05:11:24.667Z",
+      "outputFile": "tools/social-engine/output/naruto_naruto-uzumaki-vs-fullmetalalchemist-alphonse-elric_character-versus_en.mp4",
+      "manifestFile": "tools/social-engine/output/naruto_naruto-uzumaki-vs-fullmetalalchemist-alphonse-elric_character-versus_en.manifest.json",
+      "sourceFile": "0081-naruto_naruto-uzumaki-vs-fullmetalalchemist-alphonse-elric_character-versus_en.json",
+      "durationSeconds": 22,
+      "attempts": 1,
+      "lastError": null,
+      "artifact": {
+        "name": "animapverse-social-render-48718539371-1",
+        "runId": "48718539371",
+        "runAttempt": "1",
+        "runUrl": "https://github.com/LucaSartorio/MindMapsAnime/actions/runs/48718539371",
+        "video": "videos/naruto_naruto-uzumaki-vs-fullmetalalchemist-alphonse-elric_character-versus_en.mp4",
+        "manifest": "manifests/naruto_naruto-uzumaki-vs-fullmetalalchemist-alphonse-elric_character-versus_en.manifest.json",
+        "sha256": "b2dfa3d58af670591b4e20b3e27f216e872fa9bc648f7de7359a899b954bf6aa",
+        "cover": "covers/naruto_naruto-uzumaki-vs-fullmetalalchemist-alphonse-elric_character-versus_en.cover.png",
+        "expiresAt": "2027-01-10T05:11:24.667Z"
+      },
+      "social": {
+        "contentType": "character-versus",
+        "animes": [
+          "naruto",
+          "fullmetalalchemist"
+        ],
+        "characters": [
+          "naruto:naruto-uzumaki",
+          "fullmetalalchemist:alphonse-elric"
+        ],
+        "characterNames": [
+          "Naruto Uzumaki",
+          "Alphonse Elric"
+        ],
+        "part": null,
+        "partCount": null,
+        "hookType": "versus",
+        "hookId": "cv-versus-1",
+        "hook": "Who travelled more: Naruto Uzumaki or Alphonse Elric?",
+        "ctaType": "comment-next-matchup",
+        "cta": "Who should compete next?",
+        "durationSeconds": 22,
+        "selection": {
+          "mode": "coldstart",
+          "score": 91.96,
+          "seed": "feed75:character-journey:onepiece:nico-robin:part-02@en:samples0"
+        },
+        "platformMetadata": {
+          "instagramCaption": "Who travelled more: Naruto Uzumaki or Alphonse Elric?\n\nNaruto Uzumaki (Naruto) vs Alphonse Elric (Fullmetal Alchemist): every place on the map, one winner.\n\nWho should compete next? Drop a match-up 👇\n\nSave it for your next rewatch.\n\n#naruto #narutoshippuden #fullmetalalchemist #narutouzumaki #alphonseelric #anime #animemap #AniMapVerse",
+          "tiktokCaption": "Who travelled more: Naruto Uzumaki or Alphonse Elric? Who should compete next? Drop a match-up 👇 #naruto #narutoshippuden #fullmetalalchemist #narutouzumaki #alphonseelric",
+          "youtubeTitle": "Naruto Uzumaki vs Alphonse Elric: Who Travelled More? 🍥",
+          "youtubeDescription": "Who travelled more: Naruto Uzumaki or Alphonse Elric?\n\nNaruto Uzumaki (Naruto) vs Alphonse Elric (Fullmetal Alchemist): every place on the map, one winner.\n\nWho should compete next? Drop a match-up 👇\n\nInteractive map: https://animapverse.com\n\n#naruto #narutoshippuden #fullmetalalchemist",
+          "facebookCaption": "Who travelled more: Naruto Uzumaki or Alphonse Elric?\n\nNaruto Uzumaki (Naruto) vs Alphonse Elric (Fullmetal Alchemist): every place on the map, one winner.\n\nWho should compete next? Drop a match-up 👇\n\nInteractive map: https://animapverse.com",
+          "hashtags": [
+            "#naruto",
+            "#narutoshippuden",
+            "#fullmetalalchemist",
+            "#narutouzumaki",
+            "#alphonseelric",
+            "#anime",
+            "#animemap",
+            "#AniMapVerse"
+          ],
+          "youtube": {
+            "madeForKids": false
+          },
+          "madeForKids": false
+        }
+      },
+      "publicationStatus": "notPublished",
+      "publishedAt": null,
+      "platforms": []
+    },
     "character-versus:naruto:naruto-uzumaki-vs-hunterxhunter-kurapika@en": {
       "renderId": "character-versus:naruto:naruto-uzumaki-vs-hunterxhunter-kurapika@en",
       "contentId": "character-versus:naruto:naruto-uzumaki-vs-hunterxhunter-kurapika",
