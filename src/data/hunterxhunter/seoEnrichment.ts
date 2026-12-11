@@ -173,8 +173,8 @@ export const HXH_LOCATION_LONG_EXTRA: Record<string, Localizable> = {
     en: "A region of the Dark Continent tied to Beyond Netero's earlier expedition for the Kukan'yu Kingdom, tasked with finding the Metallion south of Lake Mobius.",
   },
   'loc-hxh-mimbo-site': {
-    it: "Regione del Continente Oscuro legata a una passata spedizione della Repubblica di Mimbo, che inviò i suoi migliori soldati insieme a una squadra dell'Associazione Hunter per recuperare l'Elisir della Trinità; l'attribuzione resta da verificare.",
-    en: "A region of the Dark Continent tied to a past expedition of the Mimbo Republic, which sent its best soldiers with a Hunter Association team to retrieve the Trinity Elixir; the attribution remains to be verified.",
+    it: "Regione del Continente Oscuro legata a una passata spedizione della Repubblica di Mimbo, che inviò i suoi migliori soldati insieme a una squadra dell'Associazione Hunter per recuperare l'Elisir della Trinità.",
+    en: "A region of the Dark Continent tied to a past expedition of the Mimbo Republic, which sent its best soldiers with a Hunter Association team to retrieve the Trinity Elixir.",
   },
   'loc-hxh-kukanyu': {
     it: "Regno nord-occidentale del Mondo Conosciuto: nella sua Città di Zaban ha inizio il 287° Esame per Hunter, a cui partecipano Gon, Kurapika e Leorio. Dal porto di Dolle alle paludi di Milsy, la Torre del Tranello e l'Isola di Zevil, le tappe dell'Esame si trovano nel suo territorio. Una precedente spedizione di Beyond Netero nel Continente Oscuro fu commissionata dal regno.",
