@@ -1,0 +1,13 @@
+{
+  "receiptVersion": 1,
+  "renderId": "guess-character:bleach:ichigo-kurosaki@en",
+  "platform": "facebook",
+  "provider": "metricool",
+  "status": "scheduled",
+  "scheduledFor": "2026-12-11T20:00:00+01:00",
+  "providerPostId": "464305428",
+  "providerPostUuid": "-9011205300256616599",
+  "plannerUrl": "https://app.metricool.com/planner/calendar?blogId=6468337&openWithPostUuid=-9011205300256616599",
+  "recordedAt": "2026-12-11T19:08:31+01:00",
+  "recordedBy": "chatgpt-work-publishing-agent"
+}
