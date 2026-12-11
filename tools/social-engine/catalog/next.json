@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-11T05:11:25.379Z",
-  "status": "backlog",
+  "generatedAt": "2026-12-11T06:28:43.741Z",
+  "status": "ready",
   "feedTail": [
     {
       "renderId": "character-journey:sololeveling:cha-hae-in@en",
@@ -90,28 +90,491 @@
     "error": null
   },
   "backlog": {
-    "unpublished": [
-      {
-        "renderId": "character-versus:naruto:naruto-uzumaki-vs-fullmetalalchemist-alphonse-elric@en",
-        "contentType": "character-versus",
-        "renderedAt": "2026-12-11T05:11:24.667Z",
-        "missing": [
-          "instagram",
-          "facebook",
-          "tiktok",
-          "youtube"
-        ]
-      }
-    ],
+    "unpublished": [],
     "unfinished": [],
     "inProgress": []
   },
   "mode": "coldstart",
-  "seed": "",
-  "reason": "publish the existing render first: character-versus:naruto:naruto-uzumaki-vs-fullmetalalchemist-alphonse-elric@en (it counts as today's video; no new content)",
-  "alternatives": [],
-  "rejected": {},
-  "considered": 0,
-  "eligible": 0,
-  "trace": null
+  "seed": "feed76:h321db29b:samples0",
+  "rejected": {
+    "JOURNEY_PART_ORDER": 35,
+    "MAX_SAME_CHARACTER_STREAK": 43
+  },
+  "considered": 744,
+  "trace": {
+    "traceVersion": 1,
+    "mode": "coldstart",
+    "seed": "feed76:h321db29b:samples0",
+    "analytics": {
+      "coldStart": true,
+      "samples": 0,
+      "contents": 0,
+      "minimumSamples": 8
+    },
+    "recent": [
+      {
+        "renderId": "character-journey:sololeveling:cha-hae-in@en",
+        "contentType": "character-journey",
+        "animes": [
+          "sololeveling"
+        ],
+        "characters": [
+          "sololeveling:cha-hae-in"
+        ]
+      },
+      {
+        "renderId": "guess-character:bleach:uryu-ishida@en",
+        "contentType": "guess-character",
+        "animes": [
+          "bleach"
+        ],
+        "characters": [
+          "bleach:uryu-ishida"
+        ]
+      },
+      {
+        "renderId": "character-journey:onepiece:jinbe@en",
+        "contentType": "character-journey",
+        "animes": [
+          "onepiece"
+        ],
+        "characters": [
+          "onepiece:jinbe"
+        ]
+      },
+      {
+        "renderId": "guess-character:dragonball:majin-buu@en",
+        "contentType": "guess-character",
+        "animes": [
+          "dragonball"
+        ],
+        "characters": [
+          "dragonball:majin-buu"
+        ]
+      },
+      {
+        "renderId": "character-journey:onepiece:nico-robin:part-02@en",
+        "contentType": "character-journey",
+        "animes": [
+          "onepiece"
+        ],
+        "characters": [
+          "onepiece:nico-robin"
+        ]
+      },
+      {
+        "renderId": "character-versus:naruto:naruto-uzumaki-vs-fullmetalalchemist-alphonse-elric@en",
+        "contentType": "character-versus",
+        "animes": [
+          "naruto",
+          "fullmetalalchemist"
+        ],
+        "characters": [
+          "naruto:naruto-uzumaki",
+          "fullmetalalchemist:alphonse-elric"
+        ]
+      }
+    ],
+    "constraints": {
+      "sameAnimeStreak": {
+        "animes": [
+          "naruto",
+          "fullmetalalchemist"
+        ],
+        "length": 1
+      },
+      "forcedAnimeRotation": false,
+      "blockedAnimes": [],
+      "blockedCharacters": [
+        "naruto:naruto-uzumaki",
+        "fullmetalalchemist:alphonse-elric"
+      ],
+      "characterCooldown": [
+        "sololeveling:cha-hae-in",
+        "bleach:uryu-ishida",
+        "onepiece:jinbe",
+        "dragonball:majin-buu",
+        "onepiece:nico-robin",
+        "naruto:naruto-uzumaki",
+        "fullmetalalchemist:alphonse-elric"
+      ],
+      "contentTypeStreak": {
+        "contentType": "character-versus",
+        "length": 1
+      }
+    },
+    "hardRulesTriggered": {
+      "JOURNEY_PART_ORDER": 35,
+      "MAX_SAME_CHARACTER_STREAK": 43
+    },
+    "candidates": {
+      "considered": 744,
+      "eligible": 667,
+      "byContentType": {
+        "character-journey": {
+          "considered": 415,
+          "eligible": 379
+        },
+        "guess-character": {
+          "considered": 74,
+          "eligible": 73
+        },
+        "character-versus": {
+          "considered": 255,
+          "eligible": 215
+        }
+      }
+    },
+    "excluded": [
+      {
+        "renderId": "character-journey:fullmetalalchemist:alphonse-elric:part-01@en",
+        "contentType": "character-journey",
+        "animes": [
+          "fullmetalalchemist"
+        ],
+        "characters": [
+          "fullmetalalchemist:alphonse-elric"
+        ],
+        "reasons": [
+          "MAX_SAME_CHARACTER_STREAK"
+        ],
+        "messages": [
+          "character streak: fullmetalalchemist:alphonse-elric is in the last 1 item(s) (max 1)"
+        ],
+        "potentialScore": 62
+      },
+      {
+        "renderId": "character-journey:fullmetalalchemist:alphonse-elric:part-02@en",
+        "contentType": "character-journey",
+        "animes": [
+          "fullmetalalchemist"
+        ],
+        "characters": [
+          "fullmetalalchemist:alphonse-elric"
+        ],
+        "reasons": [
+          "JOURNEY_PART_ORDER",
+          "MAX_SAME_CHARACTER_STREAK"
+        ],
+        "messages": [
+          "sequence: Part 2 before Part 1 (never publish parts out of order)",
+          "character streak: fullmetalalchemist:alphonse-elric is in the last 1 item(s) (max 1)"
+        ],
+        "potentialScore": 62
+      },
+      {
+        "renderId": "character-versus:attackontitan:armin-arlert-vs-fullmetalalchemist-alphonse-elric@en",
+        "contentType": "character-versus",
+        "animes": [
+          "attackontitan",
+          "fullmetalalchemist"
+        ],
+        "characters": [
+          "attackontitan:armin-arlert",
+          "fullmetalalchemist:alphonse-elric"
+        ],
+        "reasons": [
+          "MAX_SAME_CHARACTER_STREAK"
+        ],
+        "messages": [
+          "character streak: fullmetalalchemist:alphonse-elric is in the last 1 item(s) (max 1)"
+        ],
+        "potentialScore": 62
+      },
+      {
+        "renderId": "character-versus:attackontitan:reiner-braun-vs-fullmetalalchemist-alphonse-elric@en",
+        "contentType": "character-versus",
+        "animes": [
+          "attackontitan",
+          "fullmetalalchemist"
+        ],
+        "characters": [
+          "attackontitan:reiner-braun",
+          "fullmetalalchemist:alphonse-elric"
+        ],
+        "reasons": [
+          "MAX_SAME_CHARACTER_STREAK"
+        ],
+        "messages": [
+          "character streak: fullmetalalchemist:alphonse-elric is in the last 1 item(s) (max 1)"
+        ],
+        "potentialScore": 62
+      },
+      {
+        "renderId": "character-versus:bleach:ichigo-kurosaki-vs-fullmetalalchemist-alphonse-elric@en",
+        "contentType": "character-versus",
+        "animes": [
+          "bleach",
+          "fullmetalalchemist"
+        ],
+        "characters": [
+          "bleach:ichigo-kurosaki",
+          "fullmetalalchemist:alphonse-elric"
+        ],
+        "reasons": [
+          "MAX_SAME_CHARACTER_STREAK"
+        ],
+        "messages": [
+          "character streak: fullmetalalchemist:alphonse-elric is in the last 1 item(s) (max 1)"
+        ],
+        "potentialScore": 62
+      },
+      {
+        "renderId": "character-versus:bleach:rukia-kuchiki-vs-fullmetalalchemist-alphonse-elric@en",
+        "contentType": "character-versus",
+        "animes": [
+          "bleach",
+          "fullmetalalchemist"
+        ],
+        "characters": [
+          "bleach:rukia-kuchiki",
+          "fullmetalalchemist:alphonse-elric"
+        ],
+        "reasons": [
+          "MAX_SAME_CHARACTER_STREAK"
+        ],
+        "messages": [
+          "character streak: fullmetalalchemist:alphonse-elric is in the last 1 item(s) (max 1)"
+        ],
+        "potentialScore": 62
+      },
+      {
+        "renderId": "character-versus:bleach:yasutora-chad-sado-vs-fullmetalalchemist-alphonse-elric@en",
+        "contentType": "character-versus",
+        "animes": [
+          "bleach",
+          "fullmetalalchemist"
+        ],
+        "characters": [
+          "bleach:yasutora-chad-sado",
+          "fullmetalalchemist:alphonse-elric"
+        ],
+        "reasons": [
+          "MAX_SAME_CHARACTER_STREAK"
+        ],
+        "messages": [
+          "character streak: fullmetalalchemist:alphonse-elric is in the last 1 item(s) (max 1)"
+        ],
+        "potentialScore": 62
+      },
+      {
+        "renderId": "character-versus:dragonball:goku-vs-fullmetalalchemist-alphonse-elric@en",
+        "contentType": "character-versus",
+        "animes": [
+          "dragonball",
+          "fullmetalalchemist"
+        ],
+        "characters": [
+          "dragonball:goku",
+          "fullmetalalchemist:alphonse-elric"
+        ],
+        "reasons": [
+          "MAX_SAME_CHARACTER_STREAK"
+        ],
+        "messages": [
+          "character streak: fullmetalalchemist:alphonse-elric is in the last 1 item(s) (max 1)"
+        ],
+        "potentialScore": 62
+      },
+      {
+        "renderId": "character-versus:dragonball:piccolo-vs-fullmetalalchemist-alphonse-elric@en",
+        "contentType": "character-versus",
+        "animes": [
+          "dragonball",
+          "fullmetalalchemist"
+        ],
+        "characters": [
+          "dragonball:piccolo",
+          "fullmetalalchemist:alphonse-elric"
+        ],
+        "reasons": [
+          "MAX_SAME_CHARACTER_STREAK"
+        ],
+        "messages": [
+          "character streak: fullmetalalchemist:alphonse-elric is in the last 1 item(s) (max 1)"
+        ],
+        "potentialScore": 62
+      },
+      {
+        "renderId": "character-versus:dragonball:vegeta-vs-fullmetalalchemist-alphonse-elric@en",
+        "contentType": "character-versus",
+        "animes": [
+          "dragonball",
+          "fullmetalalchemist"
+        ],
+        "characters": [
+          "dragonball:vegeta",
+          "fullmetalalchemist:alphonse-elric"
+        ],
+        "reasons": [
+          "MAX_SAME_CHARACTER_STREAK"
+        ],
+        "messages": [
+          "character streak: fullmetalalchemist:alphonse-elric is in the last 1 item(s) (max 1)"
+        ],
+        "potentialScore": 62
+      }
+    ],
+    "status": "selected",
+    "selectedId": "guess-character:bleach:ichigo-kurosaki",
+    "renderId": "guess-character:bleach:ichigo-kurosaki@en",
+    "contentType": "guess-character",
+    "animes": [
+      "bleach"
+    ],
+    "characters": [
+      "bleach:ichigo-kurosaki"
+    ],
+    "score": 91.37,
+    "base": 79.37,
+    "reasons": [
+      "coldstart: novelty +24.0, jitter +5.4",
+      "+12 main character"
+    ],
+    "ranked": [
+      {
+        "renderId": "guess-character:bleach:ichigo-kurosaki@en",
+        "contentType": "guess-character",
+        "animes": [
+          "bleach"
+        ],
+        "score": 91.37,
+        "reasons": [
+          "coldstart: novelty +24.0, jitter +5.4",
+          "+12 main character"
+        ]
+      },
+      {
+        "renderId": "character-journey:attackontitan:reiner-braun@en",
+        "contentType": "character-journey",
+        "animes": [
+          "attackontitan"
+        ],
+        "score": 91.34,
+        "reasons": [
+          "coldstart: novelty +21.5, jitter +5.8",
+          "+12 main character",
+          "+2 format below its target share (45% < 50%)"
+        ]
+      },
+      {
+        "renderId": "guess-character:dragonball:piccolo@en",
+        "contentType": "guess-character",
+        "animes": [
+          "dragonball"
+        ],
+        "score": 91.24,
+        "reasons": [
+          "coldstart: novelty +23.5, jitter +5.7",
+          "+12 main character"
+        ]
+      },
+      {
+        "renderId": "guess-character:onepiece:sanji@en",
+        "contentType": "guess-character",
+        "animes": [
+          "onepiece"
+        ],
+        "score": 91.19,
+        "reasons": [
+          "coldstart: novelty +23.5, jitter +5.7",
+          "+12 main character"
+        ]
+      },
+      {
+        "renderId": "character-journey:attackontitan:mikasa-ackerman@en",
+        "contentType": "character-journey",
+        "animes": [
+          "attackontitan"
+        ],
+        "score": 91.18,
+        "reasons": [
+          "coldstart: novelty +21.5, jitter +5.7",
+          "+12 main character",
+          "+2 format below its target share (45% < 50%)"
+        ]
+      },
+      {
+        "renderId": "character-journey:bleach:kisuke-urahara@en",
+        "contentType": "character-journey",
+        "animes": [
+          "bleach"
+        ],
+        "score": 90.85,
+        "reasons": [
+          "coldstart: novelty +21.5, jitter +5.3",
+          "+12 main character",
+          "+2 format below its target share (45% < 50%)"
+        ]
+      }
+    ],
+    "explanation": [
+      "Cold start: 0 scored video(s) < minimumSamples 8 → editorial/variety selection (performance not used yet).",
+      "naruto:naruto-uzumaki, fullmetalalchemist:alphonse-elric excluded in every format (maxSameCharacterStreak 1).",
+      "Selected guess-character:bleach:ichigo-kurosaki@en (guess-character, bleach) — coldstart, score 91.37 among 667 valid candidate(s)."
+    ]
+  },
+  "pick": {
+    "contentId": "guess-character:bleach:ichigo-kurosaki",
+    "renderId": "guess-character:bleach:ichigo-kurosaki@en",
+    "contentType": "guess-character",
+    "animes": [
+      "bleach"
+    ],
+    "characters": [
+      "bleach:ichigo-kurosaki"
+    ],
+    "part": null,
+    "partCount": null,
+    "score": 91.37,
+    "reasons": [
+      "coldstart: novelty +24.0, jitter +5.4",
+      "+12 main character"
+    ]
+  },
+  "request": {
+    "template": "guessCharacter",
+    "anime": "bleach",
+    "subject": "ichigo-kurosaki",
+    "locale": "en",
+    "hook": "Guess the Bleach character from the places they visited.",
+    "hookType": "challenge",
+    "hookId": "gc-challenge-1",
+    "cta": "How many places did you recognize?",
+    "ctaType": "comment-guess",
+    "selection": {
+      "mode": "coldstart",
+      "score": 91.37,
+      "seed": "feed76:h321db29b:samples0"
+    },
+    "notes": "growth selector (coldstart): coldstart: novelty +24.0, jitter +5.4; +12 main character"
+  },
+  "alternatives": [
+    {
+      "renderId": "character-journey:attackontitan:reiner-braun@en",
+      "contentType": "character-journey",
+      "score": 91.34
+    },
+    {
+      "renderId": "guess-character:dragonball:piccolo@en",
+      "contentType": "guess-character",
+      "score": 91.24
+    },
+    {
+      "renderId": "guess-character:onepiece:sanji@en",
+      "contentType": "guess-character",
+      "score": 91.19
+    },
+    {
+      "renderId": "character-journey:attackontitan:mikasa-ackerman@en",
+      "contentType": "character-journey",
+      "score": 91.18
+    },
+    {
+      "renderId": "character-journey:bleach:kisuke-urahara@en",
+      "contentType": "character-journey",
+      "score": 90.85
+    }
+  ],
+  "eligible": 667
 }
