@@ -610,6 +610,7 @@ export function buildPageMeta(resolved: ResolvedPage): PageMeta {
       const escaped = w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
       const name = fullName.replace(new RegExp(`^${escaped}\\s*[·:—–-]\\s*`, 'i'), '') || fullName;
       const summary = summaryOf(e as { shortDescription?: Localizable; description?: Localizable }, lang);
+      let typeLabel = '';
       ogType = 'article';
       switch (category) {
         case 'characters': {
@@ -623,13 +624,15 @@ export function buildPageMeta(resolved: ResolvedPage): PageMeta {
         }
         case 'locations': {
           const l = e as Location;
-          title = S.location(name, getLocationTypeLabel(l.type, lang) || humanizeId(l.type), w);
+          typeLabel = getLocationTypeLabel(l.type, lang) || humanizeId(l.type);
+          title = S.location(name, typeLabel, w);
           description = describe(summary, S.locationTail(name, w), S.shortTail(w));
           break;
         }
         case 'factions': {
           const f = e as Faction;
-          title = S.faction(name, getFactionTypeLabel(String(f.type), lang) || humanizeId(String(f.type)), w);
+          typeLabel = getFactionTypeLabel(String(f.type), lang) || humanizeId(String(f.type));
+          title = S.faction(name, typeLabel, w);
           description = describe(summary, S.factionTail(name, w), S.shortTail(w));
           break;
         }
@@ -649,6 +652,15 @@ export function buildPageMeta(resolved: ResolvedPage): PageMeta {
           title = S.region(name, w);
           description = describe(summary, S.regionTail(name, w), S.shortTail(w));
           break;
+      }
+      // Nomi lunghi: il template completo supererebbe il limite e verrebbe
+      // troncato in SERP proprio sulla parte descrittiva. La forma compatta
+      // localizzata (`entityCompact`: "Nome (tipo) — mappa di Mondo", poi senza tipo)
+      // tiene le parole chiave entità + mondo, unica per lingua; intento resta in
+      // description e breadcrumb. Vale per ogni lingua, nessun testo per pagina.
+      if (withBrand(title).length > SITE.titleMaxLength) {
+        const typed = typeLabel ? S.entityCompact(`${name} (${typeLabel})`, w) : '';
+        title = typed && withBrand(typed).length <= SITE.titleMaxLength ? typed : S.entityCompact(name, w);
       }
       jsonLd.push(
         webPageLd({

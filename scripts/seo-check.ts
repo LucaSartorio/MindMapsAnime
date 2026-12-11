@@ -31,6 +31,7 @@ import { existsSync, readFileSync, readdirSync, statSync, writeFileSync } from '
 import { dirname, join, relative, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { looksEnglish, looksItalian } from '../src/utils/localizableFields';
+import { SITE } from '../src/seo/config';
 import { buildBaseline, compareBaseline, type PageSample, type SeoBaseline } from './seo-baseline';
 
 // Parole funzionali spagnole: un testo che le contiene non è inglese anche se
@@ -161,7 +162,7 @@ function parsePage(file: string): PageInfo {
     if (robotsIndex) {
       const og = ['og:title', 'og:description', 'og:url', 'og:type', 'og:image'];
       for (const p of og) if (metaBy('property', p).length !== 1) err(`${where}: ${p} mancante/duplicato`);
-      if (title.length > 110) warn(`${where}: title lungo (${title.length})`);
+      if (title.length > SITE.titleMaxLength) warn(`${where}: title lungo (${title.length})`);
       if (description.length > 200) warn(`${where}: description lunga (${description.length})`);
     }
   }
