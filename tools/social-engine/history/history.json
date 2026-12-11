@@ -10099,7 +10099,7 @@
       "segment": null,
       "segmentFingerprint": null,
       "createdAt": "2026-12-11T15:08:40.838Z",
-      "updatedAt": "2026-12-11T15:11:53.437Z",
+      "updatedAt": "2026-12-11T18:11:17.722Z",
       "renderStatus": "rendered",
       "renderedAt": "2026-12-11T15:11:53.437Z",
       "outputFile": "tools/social-engine/output/bleach_ichigo-kurosaki_guess-character_en.mp4",
@@ -10161,9 +10161,86 @@
           "madeForKids": false
         }
       },
-      "publicationStatus": "notPublished",
+      "publicationStatus": "scheduled",
       "publishedAt": null,
-      "platforms": []
+      "platforms": [
+        {
+          "platform": "instagram",
+          "provider": "metricool",
+          "status": "scheduled",
+          "scheduledFor": "2026-12-11T20:00:00+01:00",
+          "scheduledAt": "2026-12-11T19:08:31+01:00",
+          "publishedAt": null,
+          "failedAt": null,
+          "providerPostId": "464305367",
+          "providerPostUuid": "5631515347102614883",
+          "plannerUrl": "https://app.metricool.com/planner/calendar?blogId=6468337&openWithPostUuid=5631515347102614883",
+          "publicUrl": null,
+          "lastError": null,
+          "attempts": 1,
+          "receipts": [
+            "bleach_ichigo-kurosaki_guess-character_en.instagram.scheduled.448826af2a1a"
+          ],
+          "updatedAt": "2026-12-11T18:11:17.722Z"
+        },
+        {
+          "platform": "facebook",
+          "provider": "metricool",
+          "status": "scheduled",
+          "scheduledFor": "2026-12-11T20:00:00+01:00",
+          "scheduledAt": "2026-12-11T19:08:31+01:00",
+          "publishedAt": null,
+          "failedAt": null,
+          "providerPostId": "464305428",
+          "providerPostUuid": "-9011205300256616599",
+          "plannerUrl": "https://app.metricool.com/planner/calendar?blogId=6468337&openWithPostUuid=-9011205300256616599",
+          "publicUrl": null,
+          "lastError": null,
+          "attempts": 1,
+          "receipts": [
+            "bleach_ichigo-kurosaki_guess-character_en.facebook.scheduled.0c686be9412a"
+          ],
+          "updatedAt": "2026-12-11T18:11:17.722Z"
+        },
+        {
+          "platform": "tiktok",
+          "provider": "metricool",
+          "status": "scheduled",
+          "scheduledFor": "2026-12-11T20:00:00+01:00",
+          "scheduledAt": "2026-12-11T19:08:31+01:00",
+          "publishedAt": null,
+          "failedAt": null,
+          "providerPostId": "464305922",
+          "providerPostUuid": "-9103228810228710845",
+          "plannerUrl": "https://app.metricool.com/planner/calendar?blogId=6468337&openWithPostUuid=-9103228810228710845",
+          "publicUrl": null,
+          "lastError": null,
+          "attempts": 1,
+          "receipts": [
+            "bleach_ichigo-kurosaki_guess-character_en.tiktok.scheduled.ad05533a4672"
+          ],
+          "updatedAt": "2026-12-11T18:11:17.722Z"
+        },
+        {
+          "platform": "youtube",
+          "provider": "metricool",
+          "status": "scheduled",
+          "scheduledFor": "2026-12-11T20:00:00+01:00",
+          "scheduledAt": "2026-12-11T19:08:31+01:00",
+          "publishedAt": null,
+          "failedAt": null,
+          "providerPostId": "464305480",
+          "providerPostUuid": "-5767698212802836770",
+          "plannerUrl": "https://app.metricool.com/planner/calendar?blogId=6468337&openWithPostUuid=-5767698212802836770",
+          "publicUrl": null,
+          "lastError": null,
+          "attempts": 1,
+          "receipts": [
+            "bleach_ichigo-kurosaki_guess-character_en.youtube.scheduled.1f503ac1d89e"
+          ],
+          "updatedAt": "2026-12-11T18:11:17.722Z"
+        }
+      ]
     },
     "guess-character:bleach:kisuke-urahara@en": {
       "renderId": "guess-character:bleach:kisuke-urahara@en",

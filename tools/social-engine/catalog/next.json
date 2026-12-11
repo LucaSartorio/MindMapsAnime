@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-11T15:11:54.528Z",
-  "status": "backlog",
+  "generatedAt": "2026-12-11T18:11:17.743Z",
+  "status": "ready",
   "feedTail": [
     {
       "renderId": "guess-character:bleach:uryu-ishida@en",
@@ -90,28 +90,500 @@
     "error": null
   },
   "backlog": {
-    "unpublished": [
-      {
-        "renderId": "guess-character:bleach:ichigo-kurosaki@en",
-        "contentType": "guess-character",
-        "renderedAt": "2026-12-11T15:11:53.437Z",
-        "missing": [
-          "instagram",
-          "facebook",
-          "tiktok",
-          "youtube"
-        ]
-      }
-    ],
+    "unpublished": [],
     "unfinished": [],
     "inProgress": []
   },
   "mode": "coldstart",
-  "seed": "",
-  "reason": "publish the existing render first: guess-character:bleach:ichigo-kurosaki@en (it counts as today's video; no new content)",
-  "alternatives": [],
-  "rejected": {},
-  "considered": 0,
-  "eligible": 0,
-  "trace": null
+  "seed": "feed77:guess-character:bleach:ichigo-kurosaki@en:samples0",
+  "rejected": {
+    "JOURNEY_PART_ORDER": 35,
+    "MAX_SAME_CHARACTER_STREAK": 25
+  },
+  "considered": 743,
+  "trace": {
+    "traceVersion": 1,
+    "mode": "coldstart",
+    "seed": "feed77:guess-character:bleach:ichigo-kurosaki@en:samples0",
+    "analytics": {
+      "coldStart": true,
+      "samples": 0,
+      "contents": 0,
+      "minimumSamples": 8
+    },
+    "recent": [
+      {
+        "renderId": "guess-character:bleach:uryu-ishida@en",
+        "contentType": "guess-character",
+        "animes": [
+          "bleach"
+        ],
+        "characters": [
+          "bleach:uryu-ishida"
+        ]
+      },
+      {
+        "renderId": "character-journey:onepiece:jinbe@en",
+        "contentType": "character-journey",
+        "animes": [
+          "onepiece"
+        ],
+        "characters": [
+          "onepiece:jinbe"
+        ]
+      },
+      {
+        "renderId": "guess-character:dragonball:majin-buu@en",
+        "contentType": "guess-character",
+        "animes": [
+          "dragonball"
+        ],
+        "characters": [
+          "dragonball:majin-buu"
+        ]
+      },
+      {
+        "renderId": "character-journey:onepiece:nico-robin:part-02@en",
+        "contentType": "character-journey",
+        "animes": [
+          "onepiece"
+        ],
+        "characters": [
+          "onepiece:nico-robin"
+        ]
+      },
+      {
+        "renderId": "character-versus:naruto:naruto-uzumaki-vs-fullmetalalchemist-alphonse-elric@en",
+        "contentType": "character-versus",
+        "animes": [
+          "naruto",
+          "fullmetalalchemist"
+        ],
+        "characters": [
+          "naruto:naruto-uzumaki",
+          "fullmetalalchemist:alphonse-elric"
+        ]
+      },
+      {
+        "renderId": "guess-character:bleach:ichigo-kurosaki@en",
+        "contentType": "guess-character",
+        "animes": [
+          "bleach"
+        ],
+        "characters": [
+          "bleach:ichigo-kurosaki"
+        ]
+      }
+    ],
+    "constraints": {
+      "sameAnimeStreak": {
+        "animes": [
+          "bleach"
+        ],
+        "length": 1
+      },
+      "forcedAnimeRotation": false,
+      "blockedAnimes": [],
+      "blockedCharacters": [
+        "bleach:ichigo-kurosaki"
+      ],
+      "characterCooldown": [
+        "bleach:uryu-ishida",
+        "onepiece:jinbe",
+        "dragonball:majin-buu",
+        "onepiece:nico-robin",
+        "naruto:naruto-uzumaki",
+        "fullmetalalchemist:alphonse-elric",
+        "bleach:ichigo-kurosaki"
+      ],
+      "contentTypeStreak": {
+        "contentType": "guess-character",
+        "length": 1
+      }
+    },
+    "hardRulesTriggered": {
+      "JOURNEY_PART_ORDER": 35,
+      "MAX_SAME_CHARACTER_STREAK": 25
+    },
+    "candidates": {
+      "considered": 743,
+      "eligible": 686,
+      "byContentType": {
+        "character-journey": {
+          "considered": 415,
+          "eligible": 379
+        },
+        "guess-character": {
+          "considered": 73,
+          "eligible": 73
+        },
+        "character-versus": {
+          "considered": 255,
+          "eligible": 234
+        }
+      }
+    },
+    "excluded": [
+      {
+        "renderId": "character-journey:bleach:ichigo-kurosaki:part-01@en",
+        "contentType": "character-journey",
+        "animes": [
+          "bleach"
+        ],
+        "characters": [
+          "bleach:ichigo-kurosaki"
+        ],
+        "reasons": [
+          "MAX_SAME_CHARACTER_STREAK"
+        ],
+        "messages": [
+          "character streak: bleach:ichigo-kurosaki is in the last 1 item(s) (max 1)"
+        ],
+        "potentialScore": 62
+      },
+      {
+        "renderId": "character-journey:bleach:ichigo-kurosaki:part-02@en",
+        "contentType": "character-journey",
+        "animes": [
+          "bleach"
+        ],
+        "characters": [
+          "bleach:ichigo-kurosaki"
+        ],
+        "reasons": [
+          "JOURNEY_PART_ORDER",
+          "MAX_SAME_CHARACTER_STREAK"
+        ],
+        "messages": [
+          "sequence: Part 2 before Part 1 (never publish parts out of order)",
+          "character streak: bleach:ichigo-kurosaki is in the last 1 item(s) (max 1)"
+        ],
+        "potentialScore": 62
+      },
+      {
+        "renderId": "character-journey:bleach:ichigo-kurosaki:part-03@en",
+        "contentType": "character-journey",
+        "animes": [
+          "bleach"
+        ],
+        "characters": [
+          "bleach:ichigo-kurosaki"
+        ],
+        "reasons": [
+          "JOURNEY_PART_ORDER",
+          "MAX_SAME_CHARACTER_STREAK"
+        ],
+        "messages": [
+          "sequence: Part 3 before Part 2 (never publish parts out of order)",
+          "character streak: bleach:ichigo-kurosaki is in the last 1 item(s) (max 1)"
+        ],
+        "potentialScore": 62
+      },
+      {
+        "renderId": "character-journey:bleach:ichigo-kurosaki:part-04@en",
+        "contentType": "character-journey",
+        "animes": [
+          "bleach"
+        ],
+        "characters": [
+          "bleach:ichigo-kurosaki"
+        ],
+        "reasons": [
+          "JOURNEY_PART_ORDER",
+          "MAX_SAME_CHARACTER_STREAK"
+        ],
+        "messages": [
+          "sequence: Part 4 before Part 3 (never publish parts out of order)",
+          "character streak: bleach:ichigo-kurosaki is in the last 1 item(s) (max 1)"
+        ],
+        "potentialScore": 62
+      },
+      {
+        "renderId": "character-versus:attackontitan:armin-arlert-vs-bleach-ichigo-kurosaki@en",
+        "contentType": "character-versus",
+        "animes": [
+          "attackontitan",
+          "bleach"
+        ],
+        "characters": [
+          "attackontitan:armin-arlert",
+          "bleach:ichigo-kurosaki"
+        ],
+        "reasons": [
+          "MAX_SAME_CHARACTER_STREAK"
+        ],
+        "messages": [
+          "character streak: bleach:ichigo-kurosaki is in the last 1 item(s) (max 1)"
+        ],
+        "potentialScore": 62
+      },
+      {
+        "renderId": "character-versus:attackontitan:mikasa-ackerman-vs-bleach-ichigo-kurosaki@en",
+        "contentType": "character-versus",
+        "animes": [
+          "attackontitan",
+          "bleach"
+        ],
+        "characters": [
+          "attackontitan:mikasa-ackerman",
+          "bleach:ichigo-kurosaki"
+        ],
+        "reasons": [
+          "MAX_SAME_CHARACTER_STREAK"
+        ],
+        "messages": [
+          "character streak: bleach:ichigo-kurosaki is in the last 1 item(s) (max 1)"
+        ],
+        "potentialScore": 62
+      },
+      {
+        "renderId": "character-versus:attackontitan:reiner-braun-vs-bleach-ichigo-kurosaki@en",
+        "contentType": "character-versus",
+        "animes": [
+          "attackontitan",
+          "bleach"
+        ],
+        "characters": [
+          "attackontitan:reiner-braun",
+          "bleach:ichigo-kurosaki"
+        ],
+        "reasons": [
+          "MAX_SAME_CHARACTER_STREAK"
+        ],
+        "messages": [
+          "character streak: bleach:ichigo-kurosaki is in the last 1 item(s) (max 1)"
+        ],
+        "potentialScore": 62
+      },
+      {
+        "renderId": "character-versus:bleach:ichigo-kurosaki-vs-blackclover-asta@en",
+        "contentType": "character-versus",
+        "animes": [
+          "bleach",
+          "blackclover"
+        ],
+        "characters": [
+          "bleach:ichigo-kurosaki",
+          "blackclover:asta"
+        ],
+        "reasons": [
+          "MAX_SAME_CHARACTER_STREAK"
+        ],
+        "messages": [
+          "character streak: bleach:ichigo-kurosaki is in the last 1 item(s) (max 1)"
+        ],
+        "potentialScore": 62
+      },
+      {
+        "renderId": "character-versus:bleach:ichigo-kurosaki-vs-blackclover-noelle-silva@en",
+        "contentType": "character-versus",
+        "animes": [
+          "bleach",
+          "blackclover"
+        ],
+        "characters": [
+          "bleach:ichigo-kurosaki",
+          "blackclover:noelle-silva"
+        ],
+        "reasons": [
+          "MAX_SAME_CHARACTER_STREAK"
+        ],
+        "messages": [
+          "character streak: bleach:ichigo-kurosaki is in the last 1 item(s) (max 1)"
+        ],
+        "potentialScore": 62
+      },
+      {
+        "renderId": "character-versus:bleach:ichigo-kurosaki-vs-blackclover-yami-sukehiro@en",
+        "contentType": "character-versus",
+        "animes": [
+          "bleach",
+          "blackclover"
+        ],
+        "characters": [
+          "bleach:ichigo-kurosaki",
+          "blackclover:yami-sukehiro"
+        ],
+        "reasons": [
+          "MAX_SAME_CHARACTER_STREAK"
+        ],
+        "messages": [
+          "character streak: bleach:ichigo-kurosaki is in the last 1 item(s) (max 1)"
+        ],
+        "potentialScore": 62
+      }
+    ],
+    "status": "selected",
+    "selectedId": "character-versus:hunterxhunter:kurapika-vs-sololeveling-sung-jinwoo",
+    "renderId": "character-versus:hunterxhunter:kurapika-vs-sololeveling-sung-jinwoo@en",
+    "contentType": "character-versus",
+    "animes": [
+      "hunterxhunter",
+      "sololeveling"
+    ],
+    "characters": [
+      "hunterxhunter:kurapika",
+      "sololeveling:sung-jinwoo"
+    ],
+    "score": 92.28,
+    "base": 80.28,
+    "reasons": [
+      "coldstart: novelty +24.5, jitter +5.8",
+      "+12 main character"
+    ],
+    "ranked": [
+      {
+        "renderId": "character-versus:hunterxhunter:kurapika-vs-sololeveling-sung-jinwoo@en",
+        "contentType": "character-versus",
+        "animes": [
+          "hunterxhunter",
+          "sololeveling"
+        ],
+        "score": 92.28,
+        "reasons": [
+          "coldstart: novelty +24.5, jitter +5.8",
+          "+12 main character"
+        ]
+      },
+      {
+        "renderId": "character-versus:hunterxhunter:killua-zoldyck-vs-sololeveling-sung-jinwoo@en",
+        "contentType": "character-versus",
+        "animes": [
+          "hunterxhunter",
+          "sololeveling"
+        ],
+        "score": 91.82,
+        "reasons": [
+          "coldstart: novelty +24.5, jitter +5.3",
+          "+12 main character"
+        ]
+      },
+      {
+        "renderId": "character-versus:blackclover:yami-sukehiro-vs-sololeveling-sung-jinwoo@en",
+        "contentType": "character-versus",
+        "animes": [
+          "blackclover",
+          "sololeveling"
+        ],
+        "score": 91.82,
+        "reasons": [
+          "coldstart: novelty +24.0, jitter +5.8",
+          "+12 main character"
+        ]
+      },
+      {
+        "renderId": "character-versus:attackontitan:reiner-braun-vs-sololeveling-sung-jinwoo@en",
+        "contentType": "character-versus",
+        "animes": [
+          "attackontitan",
+          "sololeveling"
+        ],
+        "score": 91.78,
+        "reasons": [
+          "coldstart: novelty +24.0, jitter +5.8",
+          "+12 main character"
+        ]
+      },
+      {
+        "renderId": "character-versus:attackontitan:reiner-braun-vs-blackclover-asta@en",
+        "contentType": "character-versus",
+        "animes": [
+          "attackontitan",
+          "blackclover"
+        ],
+        "score": 91.67,
+        "reasons": [
+          "coldstart: novelty +24.0, jitter +5.7",
+          "+12 main character"
+        ]
+      },
+      {
+        "renderId": "character-versus:hunterxhunter:gon-freecss-vs-attackontitan-mikasa-ackerman@en",
+        "contentType": "character-versus",
+        "animes": [
+          "hunterxhunter",
+          "attackontitan"
+        ],
+        "score": 91.64,
+        "reasons": [
+          "coldstart: novelty +24.0, jitter +5.6",
+          "+12 main character"
+        ]
+      }
+    ],
+    "explanation": [
+      "Cold start: 0 scored video(s) < minimumSamples 8 → editorial/variety selection (performance not used yet).",
+      "bleach:ichigo-kurosaki excluded in every format (maxSameCharacterStreak 1).",
+      "Selected character-versus:hunterxhunter:kurapika-vs-sololeveling-sung-jinwoo@en (character-versus, hunterxhunter + sololeveling) — coldstart, score 92.28 among 686 valid candidate(s)."
+    ]
+  },
+  "pick": {
+    "contentId": "character-versus:hunterxhunter:kurapika-vs-sololeveling-sung-jinwoo",
+    "renderId": "character-versus:hunterxhunter:kurapika-vs-sololeveling-sung-jinwoo@en",
+    "contentType": "character-versus",
+    "animes": [
+      "hunterxhunter",
+      "sololeveling"
+    ],
+    "characters": [
+      "hunterxhunter:kurapika",
+      "sololeveling:sung-jinwoo"
+    ],
+    "part": null,
+    "partCount": null,
+    "score": 92.28,
+    "reasons": [
+      "coldstart: novelty +24.5, jitter +5.8",
+      "+12 main character"
+    ]
+  },
+  "request": {
+    "template": "characterVersus",
+    "anime": "hunterxhunter",
+    "subject": "kurapika",
+    "opponent": {
+      "anime": "sololeveling",
+      "subject": "sung-jinwoo"
+    },
+    "locale": "en",
+    "hook": "Who covered more ground, Kurapika or Sung Jinwoo?",
+    "hookType": "question",
+    "hookId": "cv-question-1",
+    "cta": "Follow for the next match-up.",
+    "ctaType": "follow-for-more",
+    "selection": {
+      "mode": "coldstart",
+      "score": 92.28,
+      "seed": "feed77:guess-character:bleach:ichigo-kurosaki@en:samples0"
+    },
+    "notes": "growth selector (coldstart): coldstart: novelty +24.5, jitter +5.8; +12 main character"
+  },
+  "alternatives": [
+    {
+      "renderId": "character-versus:hunterxhunter:killua-zoldyck-vs-sololeveling-sung-jinwoo@en",
+      "contentType": "character-versus",
+      "score": 91.82
+    },
+    {
+      "renderId": "character-versus:blackclover:yami-sukehiro-vs-sololeveling-sung-jinwoo@en",
+      "contentType": "character-versus",
+      "score": 91.82
+    },
+    {
+      "renderId": "character-versus:attackontitan:reiner-braun-vs-sololeveling-sung-jinwoo@en",
+      "contentType": "character-versus",
+      "score": 91.78
+    },
+    {
+      "renderId": "character-versus:attackontitan:reiner-braun-vs-blackclover-asta@en",
+      "contentType": "character-versus",
+      "score": 91.67
+    },
+    {
+      "renderId": "character-versus:hunterxhunter:gon-freecss-vs-attackontitan-mikasa-ackerman@en",
+      "contentType": "character-versus",
+      "score": 91.64
+    }
+  ],
+  "eligible": 686
 }
