@@ -106,15 +106,15 @@ export const narutoCharacterRoutes: Route[] = [
     color: '#f5d182',
     lineStyle: 'solid',
     steps: [
-      { order: 1, locationId: 'loc-konoha', title: {
+      { order: 1, description: { it: "Nipote del Primo Hokage e allieva di Hiruzen, Tsunade è una dei Sannin e la più celebre ninja medico di Konoha.", en: "Granddaughter of the First Hokage and Hiruzen's student, Tsunade is one of the Sannin and Konoha's most celebrated medical ninja." }, locationId: 'loc-konoha', title: {
         it: 'Allieva di Hiruzen',
         en: "Hiruzen's student",
       } },
-      { order: 2, locationId: 'loc-shikkotsu-forest', title: {
+      { order: 2, description: { it: "Dopo la perdita del fratello Nawaki e di Dan lascia Konoha e vaga a lungo; è l'evocatrice delle lumache di Katsuyu.", en: "After losing her brother Nawaki and Dan she leaves Konoha and wanders for years; she is the summoner of Katsuyu's slugs." }, locationId: 'loc-shikkotsu-forest', title: {
         it: 'Esilio · lumache',
         en: 'Exile · slugs',
       } },
-      { order: 3, locationId: 'loc-konoha', title: {
+      { order: 3, description: { it: "Naruto e Jiraiya la ritrovano e la convincono a tornare: Tsunade diventa il Quinto Hokage.", en: "Naruto and Jiraiya track her down and persuade her to return: Tsunade becomes the Fifth Hokage." }, locationId: 'loc-konoha', title: {
         it: 'Ritorno come Quinto Hokage',
         en: 'Return as the Fifth Hokage',
       }, eventId: 'ev-tsunade-hokage' },
@@ -212,16 +212,16 @@ export const narutoCharacterRoutes: Route[] = [
     color: '#b8a8d8',
     lineStyle: 'solid',
     steps: [
-      { order: 1, locationId: 'loc-konoha-hyuga-compound', title: {
+      { order: 1, description: { it: "Primogenita di Hiashi, cresce nella casa principale dei Hyūga, timida e insicura, ma trova in Naruto un esempio da seguire.", en: "Hiashi's eldest daughter, she grows up in the Hyūga main house, shy and insecure, but finds in Naruto an example to follow." }, locationId: 'loc-konoha-hyuga-compound', title: {
         it: 'Hyuga Compound',
         en: 'Hyuga Compound',
       } },
-      { order: 2, locationId: 'loc-konoha', title: { it: 'Esami Chunin', en: 'Chunin Exams' }, eventId: 'ev-neji-vs-hinata' },
-      { order: 3, locationId: 'loc-konoha', title: {
+      { order: 2, description: { it: "Negli Esami Chūnin affronta il cugino Neji e, pur battuta, non si arrende.", en: "In the Chūnin Exams she faces her cousin Neji and, though beaten, does not give up." }, locationId: 'loc-konoha', title: { it: 'Esami Chunin', en: 'Chunin Exams' }, eventId: 'ev-neji-vs-hinata' },
+      { order: 3, description: { it: "Durante l'attacco di Pain si getta in difesa di Naruto e gli confessa i suoi sentimenti prima di essere abbattuta.", en: "During Pain's attack she steps in to defend Naruto and confesses her feelings before being struck down." }, locationId: 'loc-konoha', title: {
         it: 'Difende Naruto da Pain',
         en: 'Defends Naruto from Pain',
       }, eventId: 'ev-pain-attack' },
-      { order: 4, locationId: 'loc-fourth-war-battlefield', title: {
+      { order: 4, description: { it: "Nella Quarta Guerra combatte accanto a Naruto; Neji muore per proteggere entrambi.", en: "In the Fourth War she fights at Naruto's side; Neji dies protecting them both." }, locationId: 'loc-fourth-war-battlefield', title: {
         it: 'Quarta Guerra',
         en: 'Fourth War',
       }, eventId: 'ev-neji-sacrifice' },
@@ -246,12 +246,12 @@ export const narutoCharacterRoutes: Route[] = [
     color: '#5a6470',
     lineStyle: 'solid',
     steps: [
-      { order: 1, locationId: 'loc-konoha-nara-forest', title: {
+      { order: 1, description: { it: "Nella foresta del clan Nara Shikamaru impara dal padre Shikaku la Possessione dell'Ombra e a usare l'ingegno più che la forza.", en: "In the Nara clan's forest Shikamaru learns the Shadow Possession from his father Shikaku and to rely on wits over strength." }, locationId: 'loc-konoha-nara-forest', title: {
         it: 'Nara Forest · infanzia',
         en: 'Nara Forest · childhood',
       } },
-      { order: 2, locationId: 'loc-konoha', title: { it: 'Esami Chunin', en: 'Chunin Exams' } },
-      { order: 3, locationId: 'loc-konoha-nara-forest', title: {
+      { order: 2, description: { it: "Agli Esami Chūnin è l'unico dei partecipanti a essere promosso chūnin, grazie alla strategia mostrata negli scontri.", en: "At the Chūnin Exams he is the only participant promoted to chūnin, thanks to the strategy he showed in his matches." }, locationId: 'loc-konoha', title: { it: 'Esami Chunin', en: 'Chunin Exams' } },
+      { order: 3, description: { it: "Dopo la morte di Asuma per mano di Hidan, Shikamaru guida l'attacco che intrappola Hidan e lo seppellisce nella foresta Nara.", en: "After Asuma is killed by Hidan, Shikamaru leads the plan that traps Hidan and buries him in the Nara forest." }, locationId: 'loc-konoha-nara-forest', title: {
         it: 'Hidan sepolto',
         en: 'Hidan buried',
       }, eventId: 'ev-hidan-burial' },
@@ -280,12 +280,12 @@ export const narutoCharacterRoutes: Route[] = [
     color: '#5cb85c',
     lineStyle: 'solid',
     steps: [
-      { order: 1, locationId: 'loc-konoha', title: {
+      { order: 1, description: { it: "Incapace di usare ninjutsu e genjutsu, Lee si dedica al taijutsu sotto la guida di Might Guy.", en: "Unable to use ninjutsu or genjutsu, Lee devotes himself to taijutsu under Might Guy." }, locationId: 'loc-konoha', title: {
         it: 'Allenamento con Guy',
         en: 'Training with Guy',
       } },
-      { order: 2, locationId: 'loc-konoha', title: { it: 'Esami Chunin', en: 'Chunin Exams' }, eventId: 'ev-rock-lee-vs-gaara' },
-      { order: 3, locationId: 'loc-konoha-hospital', title: {
+      { order: 2, description: { it: "Agli Esami Chūnin apre le Porte Interne contro Gaara e ne esce gravemente ferito.", en: "At the Chūnin Exams he opens the Inner Gates against Gaara and is badly hurt." }, locationId: 'loc-konoha', title: { it: 'Esami Chunin', en: 'Chunin Exams' }, eventId: 'ev-rock-lee-vs-gaara' },
+      { order: 3, description: { it: "Tsunade, diventata Hokage, lo opera con successo e Lee può tornare ad allenarsi.", en: "Tsunade, now Hokage, operates on him successfully and Lee can return to training." }, locationId: 'loc-konoha-hospital', title: {
         it: 'Operazione di Tsunade',
         en: "Tsunade's surgery",
       } },
@@ -314,13 +314,13 @@ export const narutoCharacterRoutes: Route[] = [
     color: '#5b6a78',
     lineStyle: 'solid',
     steps: [
-      { order: 1, locationId: 'loc-ame', title: { it: 'Orfani di Ame', en: 'Orphans of Ame' }, eventId: 'ev-ame-orphans' },
-      { order: 2, locationId: 'loc-ame', title: {
+      { order: 1, description: { it: "Nagato, Yahiko e Konan sono tre orfani della guerra di Ame, accolti e addestrati da Jiraiya.", en: "Nagato, Yahiko and Konan are three orphans of the Ame war, taken in and trained by Jiraiya." }, locationId: 'loc-ame', title: { it: 'Orfani di Ame', en: 'Orphans of Ame' }, eventId: 'ev-ame-orphans' },
+      { order: 2, description: { it: "Dopo la morte di Yahiko, Nagato guida l'Akatsuki con il nome di Pain.", en: "After Yahiko's death, Nagato leads the Akatsuki under the name Pain." }, locationId: 'loc-ame', title: {
         it: 'Morte Yahiko · diventa Pain',
         en: "Yahiko's death · becomes Pain",
       }, eventId: 'ev-yahiko-death' },
-      { order: 3, locationId: 'loc-ame', title: { it: 'Uccide Jiraiya', en: 'Kills Jiraiya' }, eventId: 'ev-jiraiya-vs-pain' },
-      { order: 4, locationId: 'loc-konoha', title: {
+      { order: 3, description: { it: "Pain uccide Jiraiya, che aveva scoperto il segreto dei suoi sei corpi.", en: "Pain kills Jiraiya, who had uncovered the secret of his six bodies." }, locationId: 'loc-ame', title: { it: 'Uccide Jiraiya', en: 'Kills Jiraiya' }, eventId: 'ev-jiraiya-vs-pain' },
+      { order: 4, description: { it: "Attacca Konoha alla ricerca di Naruto e la devasta.", en: "He attacks Konoha in search of Naruto and devastates it." }, locationId: 'loc-konoha', title: {
         it: 'Distrugge Konoha',
         en: 'Destroys Konoha',
       }, eventId: 'ev-pain-attack' },
@@ -345,9 +345,9 @@ export const narutoCharacterRoutes: Route[] = [
     color: '#86a4d8',
     lineStyle: 'solid',
     steps: [
-      { order: 1, locationId: 'loc-ame', title: { it: 'Orfani di Ame', en: 'Orphans of Ame' } },
-      { order: 2, locationId: 'loc-akatsuki-hq', title: { it: 'Akatsuki', en: 'Akatsuki' } },
-      { order: 3, locationId: 'loc-ame', title: { it: 'Konan vs Obito', en: 'Konan vs Obito' }, eventId: 'ev-konan-defeat' },
+      { order: 1, description: { it: "Konan è una delle tre orfane di Ame addestrate da Jiraiya insieme a Yahiko e Nagato.", en: "Konan is one of the three orphans of Ame trained by Jiraiya along with Yahiko and Nagato." }, locationId: 'loc-ame', title: { it: 'Orfani di Ame', en: 'Orphans of Ame' } },
+      { order: 2, description: { it: "Cofondatrice con Yahiko e Nagato dell'Akatsuki delle origini, ne resta al fianco di Pain.", en: "A co-founder with Yahiko and Nagato of the original Akatsuki, she stays at Pain's side." }, locationId: 'loc-akatsuki-hq', title: { it: 'Akatsuki', en: 'Akatsuki' } },
+      { order: 3, description: { it: "Dopo la morte di Nagato affronta Tobi (Obito) e viene sconfitta.", en: "After Nagato's death she confronts Tobi (Obito) and is defeated." }, locationId: 'loc-ame', title: { it: 'Konan vs Obito', en: 'Konan vs Obito' }, eventId: 'ev-konan-defeat' },
     ],
     canonStatus: 'canon',
     referenceStatus: 'verified',
@@ -437,12 +437,12 @@ export const narutoCharacterRoutes: Route[] = [
     color: '#c87878',
     lineStyle: 'solid',
     steps: [
-      { order: 1, locationId: 'loc-suna', title: {
+      { order: 1, description: { it: "Nato a Suna e nipote di Chiyo, Sasori diventa un maestro dei burattini e trasforma persone in burattini umani.", en: "Born in Suna and Chiyo's grandson, Sasori becomes a master puppeteer and turns people into human puppets." }, locationId: 'loc-suna', title: {
         it: 'Suna · marionettista',
         en: 'Suna · puppeteer',
       } },
-      { order: 2, locationId: 'loc-akatsuki-hq', title: { it: 'Akatsuki', en: 'Akatsuki' } },
-      { order: 3, locationId: 'loc-akatsuki-rivers', title: {
+      { order: 2, description: { it: "Abbandonato il villaggio, entra nell'Akatsuki.", en: "Having left the village, he joins the Akatsuki." }, locationId: 'loc-akatsuki-hq', title: { it: 'Akatsuki', en: 'Akatsuki' } },
+      { order: 3, description: { it: "Viene sconfitto da Sakura e dalla nonna Chiyo durante l'arco del salvataggio del Kazekage.", en: "He is defeated by Sakura and his grandmother Chiyo during the Kazekage rescue arc." }, locationId: 'loc-akatsuki-rivers', title: {
         it: 'Sconfitto da Sakura/Chiyo',
         en: 'Defeated by Sakura/Chiyo',
       }, eventId: 'ev-sasori-defeat' },
@@ -467,12 +467,12 @@ export const narutoCharacterRoutes: Route[] = [
     color: '#3a6044',
     lineStyle: 'dashed',
     steps: [
-      { order: 1, locationId: 'loc-taki', title: {
+      { order: 1, description: { it: "Kakuzu è un ninja di Takigakure che tradisce il villaggio e ne ruba i segreti, diventando un missing-nin.", en: "Kakuzu is a Takigakure ninja who betrays the village and steals its secrets, becoming a missing-nin." }, locationId: 'loc-taki', title: {
         it: 'Takigakure (origini)',
         en: 'Takigakure (origins)',
       } },
-      { order: 2, locationId: 'loc-akatsuki-hq', title: { it: 'Akatsuki', en: 'Akatsuki' } },
-      { order: 3, locationId: 'loc-konoha', title: {
+      { order: 2, description: { it: "Nell'Akatsuki è il partner dell'immortale Hidan e si occupa dei conti e delle taglie.", en: "In the Akatsuki he is the partner of the immortal Hidan and handles the group's finances and bounties." }, locationId: 'loc-akatsuki-hq', title: { it: 'Akatsuki', en: 'Akatsuki' } },
+      { order: 3, description: { it: "Insieme a Hidan affronta i ninja di Konoha: Hidan uccide Asuma e Kakuzu viene sconfitto da Naruto e Kakashi.", en: "With Hidan he fights Konoha's ninja: Hidan kills Asuma and Kakuzu is defeated by Naruto and Kakashi." }, locationId: 'loc-konoha', title: {
         it: 'Operazioni Hidan/Kakuzu',
         en: 'Hidan/Kakuzu operations',
       }, eventId: 'ev-hidan-kakuzu' },
@@ -497,12 +497,12 @@ export const narutoCharacterRoutes: Route[] = [
     color: '#9c5b8b',
     lineStyle: 'dashed',
     steps: [
-      { order: 1, locationId: 'loc-yu', title: {
+      { order: 1, description: { it: "Hidan proviene da Yugakure, nel Paese dell'Acqua Calda, ed è un fedele del culto di Jashin.", en: "Hidan comes from Yugakure, in the Land of Hot Water, and is a devotee of the Jashin cult." }, locationId: 'loc-yu', title: {
         it: 'Yugakure · origini',
         en: 'Yugakure · origins',
       } },
-      { order: 2, locationId: 'loc-akatsuki-hq', title: { it: 'Akatsuki', en: 'Akatsuki' } },
-      { order: 3, locationId: 'loc-konoha-nara-forest', title: {
+      { order: 2, description: { it: "Nell'Akatsuki forma una coppia con Kakuzu; la sua immortalità lo rende quasi impossibile da uccidere.", en: "In the Akatsuki he is paired with Kakuzu; his immortality makes him almost impossible to kill." }, locationId: 'loc-akatsuki-hq', title: { it: 'Akatsuki', en: 'Akatsuki' } },
+      { order: 3, description: { it: "Dopo aver ucciso Asuma, Hidan viene intrappolato da Shikamaru e sepolto nella foresta del clan Nara.", en: "After killing Asuma, Hidan is trapped by Shikamaru and buried in the Nara clan's forest." }, locationId: 'loc-konoha-nara-forest', title: {
         it: 'Sepolto da Shikamaru',
         en: 'Buried by Shikamaru',
       }, eventId: 'ev-hidan-burial' },
@@ -564,15 +564,15 @@ export const narutoCharacterRoutes: Route[] = [
     color: '#3868c0',
     lineStyle: 'solid',
     steps: [
-      { order: 1, locationId: 'loc-kumo', title: {
+      { order: 1, description: { it: "Fratello del Raikage A e jinchūriki di Gyūki, Killer B si allena a Kumo e padroneggia il chakra della Bestia.", en: "Brother of the Raikage A and jinchūriki of Gyūki, Killer B trains in Kumo and has mastered the Beast's chakra." }, locationId: 'loc-kumo', title: {
         it: 'Kumo · addestramento',
         en: 'Kumo · training',
       } },
-      { order: 2, locationId: 'loc-turtle-island', title: {
+      { order: 2, description: { it: "Sull'Isola Tartaruga insegna a Naruto a controllare il chakra di Kurama.", en: "On Island Turtle he teaches Naruto to control Kurama's chakra." }, locationId: 'loc-turtle-island', title: {
         it: 'Allena Naruto',
         en: 'Trains Naruto',
       }, eventId: 'ev-naruto-killer-b-train' },
-      { order: 3, locationId: 'loc-fourth-war-battlefield', title: {
+      { order: 3, description: { it: "Nella Quarta Guerra combatte accanto a Naruto e all'Alleanza.", en: "In the Fourth War he fights alongside Naruto and the Alliance." }, locationId: 'loc-fourth-war-battlefield', title: {
         it: 'Combatte in guerra',
         en: 'Fights in the war',
       } },
@@ -597,16 +597,16 @@ export const narutoCharacterRoutes: Route[] = [
     color: '#f0c850',
     lineStyle: 'solid',
     steps: [
-      { order: 1, locationId: 'loc-konoha', title: { it: 'Team Minato', en: 'Team Minato' } },
-      { order: 2, locationId: 'loc-kannabi-bridge', title: {
+      { order: 1, description: { it: "Allievo di Jiraiya, Minato guida il proprio team con Kakashi, Obito e Rin.", en: "Jiraiya's student, Minato leads his own team with Kakashi, Obito and Rin." }, locationId: 'loc-konoha', title: { it: 'Team Minato', en: 'Team Minato' } },
+      { order: 2, description: { it: "Al ponte Kannabi, durante la Terza Guerra, salva Kakashi e Rin e si guadagna il soprannome di Lampo Giallo di Konoha.", en: "At the Kannabi Bridge, during the Third War, he saves Kakashi and Rin and earns the name Yellow Flash of Konoha." }, locationId: 'loc-kannabi-bridge', title: {
         it: 'Kannabi · Yellow Flash',
         en: 'Kannabi · Yellow Flash',
       }, eventId: 'ev-kannabi-bridge' },
-      { order: 3, locationId: 'loc-konoha-hokage-residence', title: {
+      { order: 3, description: { it: "Diventa il Quarto Hokage, succedendo a Hiruzen.", en: "He becomes the Fourth Hokage, succeeding Hiruzen." }, locationId: 'loc-konoha-hokage-residence', title: {
         it: 'Quarto Hokage',
         en: 'Fourth Hokage',
       } },
-      { order: 4, locationId: 'loc-konoha', title: {
+      { order: 4, description: { it: "Nell'attacco di Kurama sigilla la Volpe a Nove Code nel neonato Naruto, sacrificando la vita.", en: "In Kurama's attack he seals the Nine-Tails into the newborn Naruto, sacrificing his life." }, locationId: 'loc-konoha', title: {
         it: 'Sigillamento di Kurama',
         en: 'Sealing of Kurama',
       }, eventId: 'ev-kurama-attack' },
@@ -631,15 +631,15 @@ export const narutoCharacterRoutes: Route[] = [
     color: '#ef4444',
     lineStyle: 'dashed',
     steps: [
-      { order: 1, locationId: 'loc-uzushio-ruins', title: {
+      { order: 1, description: { it: "Kushina nasce a Uzushiogakure ed è condotta a Konoha per il suo chakra eccezionale.", en: "Kushina is born in Uzushiogakure and brought to Konoha for her exceptional chakra." }, locationId: 'loc-uzushio-ruins', title: {
         it: 'Uzushiogakure · infanzia',
         en: 'Uzushiogakure · childhood',
       } },
-      { order: 2, locationId: 'loc-konoha', title: {
+      { order: 2, description: { it: "A Konoha diventa il jinchūriki della Volpe a Nove Code, succedendo a Mito Uzumaki.", en: "In Konoha she becomes the jinchūriki of the Nine-Tails, succeeding Mito Uzumaki." }, locationId: 'loc-konoha', title: {
         it: 'Konoha · diventa jinchūriki',
         en: 'Konoha · becomes jinchūriki',
       } },
-      { order: 3, locationId: 'loc-konoha', title: {
+      { order: 3, description: { it: "Muore proteggendo il neonato Naruto durante l'attacco di Kurama, insieme a Minato.", en: "She dies protecting the newborn Naruto during Kurama's attack, together with Minato." }, locationId: 'loc-konoha', title: {
         it: 'Sacrificio per Naruto',
         en: 'Sacrifice for Naruto',
       }, eventId: 'ev-kurama-attack' },
@@ -664,15 +664,15 @@ export const narutoCharacterRoutes: Route[] = [
     color: '#3aa07a',
     lineStyle: 'solid',
     steps: [
-      { order: 1, locationId: 'loc-konoha', title: {
+      { order: 1, description: { it: "Hashirama del clan Senju fonda Konoha e ne diventa il Primo Hokage.", en: "Hashirama of the Senju clan founds Konoha and becomes its First Hokage." }, locationId: 'loc-konoha', title: {
         it: 'Fondazione Konoha',
         en: 'Founding of Konoha',
       }, eventId: 'ev-foundation-konoha' },
-      { order: 2, locationId: 'loc-valley-of-end', title: {
+      { order: 2, description: { it: "Il suo duello con Madara Uchiha nella Valle della Fine, ex amico e rivale, si conclude con la sconfitta di Madara.", en: "His duel with Madara Uchiha, once his friend and rival, at the Valley of the End ends with Madara's defeat." }, locationId: 'loc-valley-of-end', title: {
         it: 'Duello con Madara',
         en: 'Duel with Madara',
       }, eventId: 'ev-valley-end-hashirama-madara' },
-      { order: 3, locationId: 'loc-fourth-war-battlefield', title: {
+      { order: 3, description: { it: "Nella Quarta Guerra viene riportato in vita con l'Edo Tensei.", en: "In the Fourth War he is brought back with the Edo Tensei." }, locationId: 'loc-fourth-war-battlefield', title: {
         it: 'Edo Tensei (guerra)',
         en: 'Edo Tensei (war)',
       } },
@@ -697,19 +697,19 @@ export const narutoCharacterRoutes: Route[] = [
     color: '#454552',
     lineStyle: 'solid',
     steps: [
-      { order: 1, locationId: 'loc-konoha', title: {
+      { order: 1, description: { it: "Danzō cresce nella squadra di Tobirama Senju, accanto a Hiruzen.", en: "Danzō comes up in Tobirama Senju's team, alongside Hiruzen." }, locationId: 'loc-konoha', title: {
         it: 'Team di Tobirama',
         en: "Tobirama's team",
       }, eventId: 'ev-tobirama-team' },
-      { order: 2, locationId: 'loc-konoha', title: {
+      { order: 2, description: { it: "Fonda la Radice (Root), un'organizzazione segreta che risponde solo a lui.", en: "He founds Root, a secret organization answering only to him." }, locationId: 'loc-konoha', title: {
         it: 'Fondazione Root',
         en: 'Founding of Root',
       } },
-      { order: 3, locationId: 'loc-five-kage-meeting', title: {
+      { order: 3, description: { it: "Partecipa al vertice dei Kage, dove viene attaccato da Sasuke.", en: "He takes part in the Kage Summit, where Sasuke attacks him." }, locationId: 'loc-five-kage-meeting', title: {
         it: 'Attacco al Summit',
         en: 'Attack on the Summit',
       }, eventId: 'ev-iron-summit-attack' },
-      { order: 4, locationId: 'loc-five-kage-meeting', title: {
+      { order: 4, description: { it: "Muore nello scontro con Sasuke dopo aver consumato gli occhi dello Izanagi.", en: "He dies in the fight with Sasuke after using up the Izanagi eyes." }, locationId: 'loc-five-kage-meeting', title: {
         it: 'Sconfitto da Sasuke',
         en: 'Defeated by Sasuke',
       }, eventId: 'ev-danzo-vs-sasuke' },

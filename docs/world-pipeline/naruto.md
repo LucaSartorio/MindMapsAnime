@@ -2,7 +2,7 @@
 
 - slug: `naruto` · urlSlug: see `src/data/worlds.ts` · status in worlds.ts: available · translatedLocales: es, fr
 - canon perimeter: Naruto manga (ch. 1-700) + Boruto / Two Blue Vortex manga; anime-only → `canonStatus` 'anime_only'/'filler', films → 'movie'
-- last update: 2026-12-10 · next step: founding Kage / 2nd Kage with a verified source; 27 characters without place (Ōtsutsuki, Kara, Senju/Uchiha ancestors); anime-only regions; chapter gaps
+- last update: 2026-12-11 · next step: founding Kage / 2nd Kage with a verified source; 27 characters without place (Ōtsutsuki, Kara, Senju/Uchiha ancestors); anime-only regions; chapter gaps
 
 ## Enrichment batches
 
@@ -13,6 +13,7 @@
 | N4 | thin/orphan regions and places | done | thin locations 43 → 35; thin regions 18 → 12; orphan locations 14 → 3; orphan regions 12 → 2 | see git log | canon text for Iron, Waves, Grass, Hot Water, Rivers, Rice Fields; Otogakure, whirlpools, Bloody Mist academy, mission room; anime-only/movie places left untouched |
 | N3 | thin characters, characters tied to no place, remaining main long texts | done | thin chars 35 → 9; char_no_place 40 → 27; main_char_no_long 10 → 1 (Jura, needs_verification) | see git log | village/place links, arcs and canon relationships; long texts for Shukaku, Son Gokū, Boruto, Sarada, Mitsuki, Toneri, Momoshiki, Isshiki, Kawaki; Yota's 'tragic end' removed in review |
 | T1 | es/fr overlays for N2-N4 texts | done | 71 texts × 2 locales; overlays 100 % | see git log | terms aligned with existing overlays (fr circumflex romanization, 'Mode ermite') |
+| T2 | SEO content batch: thin / weak pages | done (partial) | noindex pages 70 → 54; indexable pages with <80 chars 26 → 1; EN<IT 6 → 0 | see git log | step descriptions for 20 journeys; longDescription for Hatake, Yuki, Intelligence Division, Sannin; richer text for 9 places, 3 regions, 7 abilities, Ao/Iwabe; Raidō linked to the Chunin Exams arc; es/fr overlays 85 texts × 2 (2026-12-11) |
 
 Baseline (data:coverage, 2026-12-10, before N1): characters noindex 35/253, locations 43/108, regions 18/27,
 abilities 9/153, journeys 5/43; char_no_place 40; main/major without longDescription 41; event_no_place 36;
@@ -38,6 +39,12 @@ manga chapter coverage 600/700 (86 %, 7 gaps ≥ 5); Boruto 23/80; TBV 11/24.
 | char-ibuse | fights the Sannin alongside Hanzō (enemies Jiraiya, Tsunade, Orochimaru) | S1 (Hanzō vs Sannin flashback) | unverified | |
 | char-amaru / char-shinno | placed in `loc-sora` (film "Bonds") | dataset ev-sky-movie | unverified | location is movie + needs_verification |
 | char-toneri | The Last plot (Hanabi abduction, Moon plan, Hinata as bride) | film | unverified | ending left out |
+| route steps (20 journeys) | step descriptions written from manga facts (Itachi/Sasuke/Pain/Konan/Danzō, Minato/Kushina/Hashirama, Hidan/Kakuzu/Sasori, Tsunade/Hinata/Shikamaru/Lee/Killer B, Pain assault, Five Kage Summit, Turtle Island) | S1 | verified | no locations named where the step place conflicts with the event (e.g. Itachi vs Sasuke is placed at `loc-orochimaru-hideout`, but the fight is at the Uchiha hideout) |
+| loc-konoha-training-3 / ev-team-7-formed | bell test place: dataset says Training Ground 7 (`loc-konoha-training-7`), a secondary wiki says the Third Training Ground | secondary wiki only | disputed | not linked; location left thin |
+| nation-frost / loc-shimo | nation text says between Lightning and Fire, location text says between Lightning and Hot Water; canon status of the Land of Frost not confirmed | — | unverified | left untouched |
+| char-first-*/second-* Kage | names (Ishikawa, Byakuren, Reto, Shamon) from databook-level sources with a reported First/Second Kazekage swap in the 3rd databook | secondary wiki | disputed | stay needs_verification and thin |
+| jutsu-magnet-iron-sand / jutsu-cat-claws | Shinki and Wasabi look Boruto-anime-only; canonStatus is 'canon' | — | unverified | not edited; check canonStatus |
+| loc-suna-hospital | "Gaara treated here after Shukaku's extraction" looks inconsistent with the manga (Chiyo revives him elsewhere) | — | unverified | not edited |
 
 ## Open issues
 
