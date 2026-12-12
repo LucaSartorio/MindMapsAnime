@@ -1,6 +1,85 @@
 {
   "schemaVersion": 1,
   "records": {
+    "character-journey:attackontitan:erwin-smith@en": {
+      "renderId": "character-journey:attackontitan:erwin-smith@en",
+      "contentId": "character-journey:attackontitan:erwin-smith",
+      "template": "characterJourney",
+      "anime": "attackontitan",
+      "subject": "erwin-smith",
+      "locale": "en",
+      "variant": null,
+      "segment": null,
+      "segmentFingerprint": null,
+      "createdAt": "2026-12-12T15:08:08.938Z",
+      "updatedAt": "2026-12-12T15:11:38.469Z",
+      "renderStatus": "rendered",
+      "renderedAt": "2026-12-12T15:11:38.469Z",
+      "outputFile": "tools/social-engine/output/attackontitan_erwin-smith_character-journey_en.mp4",
+      "manifestFile": "tools/social-engine/output/attackontitan_erwin-smith_character-journey_en.manifest.json",
+      "sourceFile": "0084-attackontitan_erwin-smith_character-journey_en.json",
+      "durationSeconds": 24,
+      "attempts": 1,
+      "lastError": null,
+      "artifact": {
+        "name": "animapverse-social-render-48989499674-1",
+        "runId": "48989499674",
+        "runAttempt": "1",
+        "runUrl": "https://github.com/LucaSartorio/MindMapsAnime/actions/runs/48989499674",
+        "video": "videos/attackontitan_erwin-smith_character-journey_en.mp4",
+        "manifest": "manifests/attackontitan_erwin-smith_character-journey_en.manifest.json",
+        "sha256": "028f4a7e04aaf833e715ec6d0df76431a7236929aae70a0b97ebf85153b21884",
+        "cover": "covers/attackontitan_erwin-smith_character-journey_en.cover.png",
+        "expiresAt": "2027-01-11T15:11:38.469Z"
+      },
+      "social": {
+        "contentType": "character-journey",
+        "animes": [
+          "attackontitan"
+        ],
+        "characters": [
+          "attackontitan:erwin-smith"
+        ],
+        "characterNames": [
+          "Erwin Smith"
+        ],
+        "part": null,
+        "partCount": null,
+        "hookType": "curiosity",
+        "hookId": "cj-curiosity-2",
+        "hook": "You've never seen Erwin Smith's journey like this.",
+        "ctaType": "site-visit",
+        "cta": "See every place on AniMapVerse.",
+        "durationSeconds": 24,
+        "selection": {
+          "mode": "coldstart",
+          "score": 93.74,
+          "seed": "feed78:hb83f4ecd:samples0"
+        },
+        "platformMetadata": {
+          "instagramCaption": "You've never seen Erwin Smith's journey like this.\n\nErwin Smith's journey across Attack on Titan: 3 places on the world map.\n\nEvery place, on the interactive map: https://animapverse.com/en/attack-on-titan/characters/erwin-smith\n\nSave it for your next rewatch.\n\n#attackontitan #aot #erwinsmith #anime #animemap #AniMapVerse",
+          "tiktokCaption": "You've never seen Erwin Smith's journey like this. Every place, on the interactive map: https://animapverse.com/en/attack-on-titan/characters/erwin-smith #attackontitan #aot #erwinsmith #anime #animemap",
+          "youtubeTitle": "Every Place Erwin Smith Visited 🧱 | Attack on Titan Journey",
+          "youtubeDescription": "You've never seen Erwin Smith's journey like this.\n\nErwin Smith's journey across Attack on Titan: 3 places on the world map.\n\nEvery place, on the interactive map: https://animapverse.com/en/attack-on-titan/characters/erwin-smith\n\nInteractive map: https://animapverse.com/en/attack-on-titan/characters/erwin-smith\n\n#attackontitan #aot #erwinsmith",
+          "facebookCaption": "You've never seen Erwin Smith's journey like this.\n\nErwin Smith's journey across Attack on Titan: 3 places on the world map.\n\nEvery place, on the interactive map: https://animapverse.com/en/attack-on-titan/characters/erwin-smith\n\nInteractive map: https://animapverse.com/en/attack-on-titan/characters/erwin-smith",
+          "hashtags": [
+            "#attackontitan",
+            "#aot",
+            "#erwinsmith",
+            "#anime",
+            "#animemap",
+            "#AniMapVerse"
+          ],
+          "youtube": {
+            "madeForKids": false
+          },
+          "madeForKids": false
+        }
+      },
+      "publicationStatus": "notPublished",
+      "publishedAt": null,
+      "platforms": []
+    },
     "character-journey:blackclover:yuno-grinberryall:part-01@en": {
       "renderId": "character-journey:blackclover:yuno-grinberryall:part-01@en",
       "contentId": "character-journey:blackclover:yuno-grinberryall:part-01",
