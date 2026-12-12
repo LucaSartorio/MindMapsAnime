@@ -7234,6 +7234,90 @@
         }
       ]
     },
+    "character-versus:hunterxhunter:kurapika-vs-sololeveling-sung-jinwoo@en": {
+      "renderId": "character-versus:hunterxhunter:kurapika-vs-sololeveling-sung-jinwoo@en",
+      "contentId": "character-versus:hunterxhunter:kurapika-vs-sololeveling-sung-jinwoo",
+      "template": "characterVersus",
+      "anime": "hunterxhunter",
+      "subject": "kurapika-vs-sololeveling-sung-jinwoo",
+      "locale": "en",
+      "variant": null,
+      "segment": null,
+      "segmentFingerprint": null,
+      "createdAt": "2026-12-12T05:06:13.677Z",
+      "updatedAt": "2026-12-12T05:08:03.893Z",
+      "renderStatus": "rendered",
+      "renderedAt": "2026-12-12T05:08:03.893Z",
+      "outputFile": "tools/social-engine/output/hunterxhunter_kurapika-vs-sololeveling-sung-jinwoo_character-versus_en.mp4",
+      "manifestFile": "tools/social-engine/output/hunterxhunter_kurapika-vs-sololeveling-sung-jinwoo_character-versus_en.manifest.json",
+      "sourceFile": "0083-hunterxhunter_kurapika-vs-sololeveling-sung-jinwoo_character-versus_en.json",
+      "durationSeconds": 22,
+      "attempts": 1,
+      "lastError": null,
+      "artifact": {
+        "name": "animapverse-social-render-48934331290-1",
+        "runId": "48934331290",
+        "runAttempt": "1",
+        "runUrl": "https://github.com/LucaSartorio/MindMapsAnime/actions/runs/48934331290",
+        "video": "videos/hunterxhunter_kurapika-vs-sololeveling-sung-jinwoo_character-versus_en.mp4",
+        "manifest": "manifests/hunterxhunter_kurapika-vs-sololeveling-sung-jinwoo_character-versus_en.manifest.json",
+        "sha256": "65433a126fcb2ae78f8b74242fbb61543f0569f77a636e48889df0c7b70e23f0",
+        "cover": "covers/hunterxhunter_kurapika-vs-sololeveling-sung-jinwoo_character-versus_en.cover.png",
+        "expiresAt": "2027-01-11T05:08:03.893Z"
+      },
+      "social": {
+        "contentType": "character-versus",
+        "animes": [
+          "hunterxhunter",
+          "sololeveling"
+        ],
+        "characters": [
+          "hunterxhunter:kurapika",
+          "sololeveling:sung-jinwoo"
+        ],
+        "characterNames": [
+          "Kurapika",
+          "Sung Jinwoo"
+        ],
+        "part": null,
+        "partCount": null,
+        "hookType": "question",
+        "hookId": "cv-question-1",
+        "hook": "Who covered more ground, Kurapika or Sung Jinwoo?",
+        "ctaType": "follow-for-more",
+        "cta": "Follow for the next match-up.",
+        "durationSeconds": 22,
+        "selection": {
+          "mode": "coldstart",
+          "score": 92.28,
+          "seed": "feed77:guess-character:bleach:ichigo-kurosaki@en:samples0"
+        },
+        "platformMetadata": {
+          "instagramCaption": "Who covered more ground, Kurapika or Sung Jinwoo?\n\nKurapika (Hunter x Hunter) vs Sung Jinwoo (Solo Leveling): every place on the map, one winner.\n\nFollow for more anime journeys.\n\nSave it for your next rewatch.\n\n#hunterxhunter #hxh #sololeveling #kurapika #sungjinwoo #anime #animemap #AniMapVerse",
+          "tiktokCaption": "Who covered more ground, Kurapika or Sung Jinwoo? Follow for more anime journeys. #hunterxhunter #hxh #sololeveling #kurapika #sungjinwoo",
+          "youtubeTitle": "Kurapika vs Sung Jinwoo: Who Travelled More? 🎣",
+          "youtubeDescription": "Who covered more ground, Kurapika or Sung Jinwoo?\n\nKurapika (Hunter x Hunter) vs Sung Jinwoo (Solo Leveling): every place on the map, one winner.\n\nSubscribe for more anime journeys.\n\nInteractive map: https://animapverse.com\n\n#hunterxhunter #hxh #sololeveling",
+          "facebookCaption": "Who covered more ground, Kurapika or Sung Jinwoo?\n\nKurapika (Hunter x Hunter) vs Sung Jinwoo (Solo Leveling): every place on the map, one winner.\n\nFollow for more anime journeys.\n\nInteractive map: https://animapverse.com",
+          "hashtags": [
+            "#hunterxhunter",
+            "#hxh",
+            "#sololeveling",
+            "#kurapika",
+            "#sungjinwoo",
+            "#anime",
+            "#animemap",
+            "#AniMapVerse"
+          ],
+          "youtube": {
+            "madeForKids": false
+          },
+          "madeForKids": false
+        }
+      },
+      "publicationStatus": "notPublished",
+      "publishedAt": null,
+      "platforms": []
+    },
     "character-versus:naruto:naruto-uzumaki-vs-fullmetalalchemist-alphonse-elric@en": {
       "renderId": "character-versus:naruto:naruto-uzumaki-vs-fullmetalalchemist-alphonse-elric@en",
       "contentId": "character-versus:naruto:naruto-uzumaki-vs-fullmetalalchemist-alphonse-elric",
