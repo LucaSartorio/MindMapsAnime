@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-12T15:11:39.635Z",
-  "status": "backlog",
+  "generatedAt": "2026-12-12T16:27:25.356Z",
+  "status": "ready",
   "feedTail": [
     {
       "renderId": "guess-character:dragonball:majin-buu@en",
@@ -92,28 +92,471 @@
     "error": null
   },
   "backlog": {
-    "unpublished": [
-      {
-        "renderId": "character-journey:attackontitan:erwin-smith@en",
-        "contentType": "character-journey",
-        "renderedAt": "2026-12-12T15:11:38.469Z",
-        "missing": [
-          "instagram",
-          "facebook",
-          "tiktok",
-          "youtube"
-        ]
-      }
-    ],
+    "unpublished": [],
     "unfinished": [],
     "inProgress": []
   },
   "mode": "coldstart",
-  "seed": "",
-  "reason": "publish the existing render first: character-journey:attackontitan:erwin-smith@en (it counts as today's video; no new content)",
-  "alternatives": [],
-  "rejected": {},
-  "considered": 0,
-  "eligible": 0,
-  "trace": null
+  "seed": "feed79:character-journey:attackontitan:erwin-smith@en:samples0",
+  "rejected": {
+    "JOURNEY_PART_ORDER": 35
+  },
+  "considered": 741,
+  "trace": {
+    "traceVersion": 1,
+    "mode": "coldstart",
+    "seed": "feed79:character-journey:attackontitan:erwin-smith@en:samples0",
+    "analytics": {
+      "coldStart": true,
+      "samples": 0,
+      "contents": 0,
+      "minimumSamples": 8
+    },
+    "recent": [
+      {
+        "renderId": "guess-character:dragonball:majin-buu@en",
+        "contentType": "guess-character",
+        "animes": [
+          "dragonball"
+        ],
+        "characters": [
+          "dragonball:majin-buu"
+        ]
+      },
+      {
+        "renderId": "character-journey:onepiece:nico-robin:part-02@en",
+        "contentType": "character-journey",
+        "animes": [
+          "onepiece"
+        ],
+        "characters": [
+          "onepiece:nico-robin"
+        ]
+      },
+      {
+        "renderId": "character-versus:naruto:naruto-uzumaki-vs-fullmetalalchemist-alphonse-elric@en",
+        "contentType": "character-versus",
+        "animes": [
+          "naruto",
+          "fullmetalalchemist"
+        ],
+        "characters": [
+          "naruto:naruto-uzumaki",
+          "fullmetalalchemist:alphonse-elric"
+        ]
+      },
+      {
+        "renderId": "guess-character:bleach:ichigo-kurosaki@en",
+        "contentType": "guess-character",
+        "animes": [
+          "bleach"
+        ],
+        "characters": [
+          "bleach:ichigo-kurosaki"
+        ]
+      },
+      {
+        "renderId": "character-versus:hunterxhunter:kurapika-vs-sololeveling-sung-jinwoo@en",
+        "contentType": "character-versus",
+        "animes": [
+          "hunterxhunter",
+          "sololeveling"
+        ],
+        "characters": [
+          "hunterxhunter:kurapika",
+          "sololeveling:sung-jinwoo"
+        ]
+      },
+      {
+        "renderId": "character-journey:attackontitan:erwin-smith@en",
+        "contentType": "character-journey",
+        "animes": [
+          "attackontitan"
+        ],
+        "characters": [
+          "attackontitan:erwin-smith"
+        ]
+      }
+    ],
+    "constraints": {
+      "sameAnimeStreak": {
+        "animes": [
+          "attackontitan"
+        ],
+        "length": 1
+      },
+      "forcedAnimeRotation": false,
+      "blockedAnimes": [],
+      "blockedCharacters": [
+        "attackontitan:erwin-smith"
+      ],
+      "characterCooldown": [
+        "dragonball:majin-buu",
+        "onepiece:nico-robin",
+        "naruto:naruto-uzumaki",
+        "fullmetalalchemist:alphonse-elric",
+        "bleach:ichigo-kurosaki",
+        "hunterxhunter:kurapika",
+        "sololeveling:sung-jinwoo",
+        "attackontitan:erwin-smith"
+      ],
+      "contentTypeStreak": {
+        "contentType": "character-journey",
+        "length": 1
+      }
+    },
+    "hardRulesTriggered": {
+      "JOURNEY_PART_ORDER": 35
+    },
+    "candidates": {
+      "considered": 741,
+      "eligible": 706,
+      "byContentType": {
+        "character-journey": {
+          "considered": 414,
+          "eligible": 379
+        },
+        "guess-character": {
+          "considered": 73,
+          "eligible": 73
+        },
+        "character-versus": {
+          "considered": 254,
+          "eligible": 254
+        }
+      }
+    },
+    "excluded": [
+      {
+        "renderId": "character-journey:blackclover:asta:part-02@en",
+        "contentType": "character-journey",
+        "animes": [
+          "blackclover"
+        ],
+        "characters": [
+          "blackclover:asta"
+        ],
+        "reasons": [
+          "JOURNEY_PART_ORDER"
+        ],
+        "messages": [
+          "sequence: Part 2 before Part 1 (never publish parts out of order)"
+        ],
+        "potentialScore": 62
+      },
+      {
+        "renderId": "character-journey:blackclover:asta:part-03@en",
+        "contentType": "character-journey",
+        "animes": [
+          "blackclover"
+        ],
+        "characters": [
+          "blackclover:asta"
+        ],
+        "reasons": [
+          "JOURNEY_PART_ORDER"
+        ],
+        "messages": [
+          "sequence: Part 3 before Part 2 (never publish parts out of order)"
+        ],
+        "potentialScore": 62
+      },
+      {
+        "renderId": "character-journey:blackclover:noelle-silva:part-02@en",
+        "contentType": "character-journey",
+        "animes": [
+          "blackclover"
+        ],
+        "characters": [
+          "blackclover:noelle-silva"
+        ],
+        "reasons": [
+          "JOURNEY_PART_ORDER"
+        ],
+        "messages": [
+          "sequence: Part 2 before Part 1 (never publish parts out of order)"
+        ],
+        "potentialScore": 62
+      },
+      {
+        "renderId": "character-journey:blackclover:yami-sukehiro:part-02@en",
+        "contentType": "character-journey",
+        "animes": [
+          "blackclover"
+        ],
+        "characters": [
+          "blackclover:yami-sukehiro"
+        ],
+        "reasons": [
+          "JOURNEY_PART_ORDER"
+        ],
+        "messages": [
+          "sequence: Part 2 before Part 1 (never publish parts out of order)"
+        ],
+        "potentialScore": 62
+      },
+      {
+        "renderId": "character-journey:bleach:byakuya-kuchiki:part-02@en",
+        "contentType": "character-journey",
+        "animes": [
+          "bleach"
+        ],
+        "characters": [
+          "bleach:byakuya-kuchiki"
+        ],
+        "reasons": [
+          "JOURNEY_PART_ORDER"
+        ],
+        "messages": [
+          "sequence: Part 2 before Part 1 (never publish parts out of order)"
+        ],
+        "potentialScore": 62
+      },
+      {
+        "renderId": "character-journey:bleach:ichigo-kurosaki:part-02@en",
+        "contentType": "character-journey",
+        "animes": [
+          "bleach"
+        ],
+        "characters": [
+          "bleach:ichigo-kurosaki"
+        ],
+        "reasons": [
+          "JOURNEY_PART_ORDER"
+        ],
+        "messages": [
+          "sequence: Part 2 before Part 1 (never publish parts out of order)"
+        ],
+        "potentialScore": 62
+      },
+      {
+        "renderId": "character-journey:bleach:ichigo-kurosaki:part-03@en",
+        "contentType": "character-journey",
+        "animes": [
+          "bleach"
+        ],
+        "characters": [
+          "bleach:ichigo-kurosaki"
+        ],
+        "reasons": [
+          "JOURNEY_PART_ORDER"
+        ],
+        "messages": [
+          "sequence: Part 3 before Part 2 (never publish parts out of order)"
+        ],
+        "potentialScore": 62
+      },
+      {
+        "renderId": "character-journey:bleach:ichigo-kurosaki:part-04@en",
+        "contentType": "character-journey",
+        "animes": [
+          "bleach"
+        ],
+        "characters": [
+          "bleach:ichigo-kurosaki"
+        ],
+        "reasons": [
+          "JOURNEY_PART_ORDER"
+        ],
+        "messages": [
+          "sequence: Part 4 before Part 3 (never publish parts out of order)"
+        ],
+        "potentialScore": 62
+      },
+      {
+        "renderId": "character-journey:bleach:orihime-inoue:part-02@en",
+        "contentType": "character-journey",
+        "animes": [
+          "bleach"
+        ],
+        "characters": [
+          "bleach:orihime-inoue"
+        ],
+        "reasons": [
+          "JOURNEY_PART_ORDER"
+        ],
+        "messages": [
+          "sequence: Part 2 before Part 1 (never publish parts out of order)"
+        ],
+        "potentialScore": 62
+      },
+      {
+        "renderId": "character-journey:bleach:renji-abarai:part-02@en",
+        "contentType": "character-journey",
+        "animes": [
+          "bleach"
+        ],
+        "characters": [
+          "bleach:renji-abarai"
+        ],
+        "reasons": [
+          "JOURNEY_PART_ORDER"
+        ],
+        "messages": [
+          "sequence: Part 2 before Part 1 (never publish parts out of order)"
+        ],
+        "potentialScore": 62
+      }
+    ],
+    "status": "selected",
+    "selectedId": "guess-character:naruto:madara-uchiha",
+    "renderId": "guess-character:naruto:madara-uchiha@en",
+    "contentType": "guess-character",
+    "animes": [
+      "naruto"
+    ],
+    "characters": [
+      "naruto:madara-uchiha"
+    ],
+    "score": 91.69,
+    "base": 79.69,
+    "reasons": [
+      "coldstart: novelty +24.0, jitter +5.7",
+      "+12 main character"
+    ],
+    "ranked": [
+      {
+        "renderId": "guess-character:naruto:madara-uchiha@en",
+        "contentType": "guess-character",
+        "animes": [
+          "naruto"
+        ],
+        "score": 91.69,
+        "reasons": [
+          "coldstart: novelty +24.0, jitter +5.7",
+          "+12 main character"
+        ]
+      },
+      {
+        "renderId": "guess-character:naruto:sasuke-uchiha@en",
+        "contentType": "guess-character",
+        "animes": [
+          "naruto"
+        ],
+        "score": 91.52,
+        "reasons": [
+          "coldstart: novelty +24.0, jitter +5.5",
+          "+12 main character"
+        ]
+      },
+      {
+        "renderId": "guess-character:onepiece:usopp@en",
+        "contentType": "guess-character",
+        "animes": [
+          "onepiece"
+        ],
+        "score": 91.46,
+        "reasons": [
+          "coldstart: novelty +24.0, jitter +5.5",
+          "+12 main character"
+        ]
+      },
+      {
+        "renderId": "character-versus:naruto:sasuke-uchiha-vs-hunterxhunter-gon-freecss@en",
+        "contentType": "character-versus",
+        "animes": [
+          "naruto",
+          "hunterxhunter"
+        ],
+        "score": 91.39,
+        "reasons": [
+          "coldstart: novelty +23.5, jitter +5.9",
+          "+12 main character"
+        ]
+      },
+      {
+        "renderId": "character-versus:bleach:yasutora-chad-sado-vs-blackclover-noelle-silva@en",
+        "contentType": "character-versus",
+        "animes": [
+          "bleach",
+          "blackclover"
+        ],
+        "score": 91.35,
+        "reasons": [
+          "coldstart: novelty +23.5, jitter +5.9",
+          "+12 main character"
+        ]
+      },
+      {
+        "renderId": "guess-character:onepiece:nami@en",
+        "contentType": "guess-character",
+        "animes": [
+          "onepiece"
+        ],
+        "score": 91.28,
+        "reasons": [
+          "coldstart: novelty +24.0, jitter +5.3",
+          "+12 main character"
+        ]
+      }
+    ],
+    "explanation": [
+      "Cold start: 0 scored video(s) < minimumSamples 8 → editorial/variety selection (performance not used yet).",
+      "attackontitan:erwin-smith excluded in every format (maxSameCharacterStreak 1).",
+      "Selected guess-character:naruto:madara-uchiha@en (guess-character, naruto) — coldstart, score 91.69 among 706 valid candidate(s)."
+    ]
+  },
+  "pick": {
+    "contentId": "guess-character:naruto:madara-uchiha",
+    "renderId": "guess-character:naruto:madara-uchiha@en",
+    "contentType": "guess-character",
+    "animes": [
+      "naruto"
+    ],
+    "characters": [
+      "naruto:madara-uchiha"
+    ],
+    "part": null,
+    "partCount": null,
+    "score": 91.69,
+    "reasons": [
+      "coldstart: novelty +24.0, jitter +5.7",
+      "+12 main character"
+    ]
+  },
+  "request": {
+    "template": "guessCharacter",
+    "anime": "naruto",
+    "subject": "madara-uchiha",
+    "locale": "en",
+    "hook": "These 4 places belong to one Naruto character.",
+    "hookType": "fact",
+    "hookId": "gc-fact-1",
+    "cta": "How many places did you recognize?",
+    "ctaType": "comment-guess",
+    "selection": {
+      "mode": "coldstart",
+      "score": 91.69,
+      "seed": "feed79:character-journey:attackontitan:erwin-smith@en:samples0"
+    },
+    "notes": "growth selector (coldstart): coldstart: novelty +24.0, jitter +5.7; +12 main character"
+  },
+  "alternatives": [
+    {
+      "renderId": "guess-character:naruto:sasuke-uchiha@en",
+      "contentType": "guess-character",
+      "score": 91.52
+    },
+    {
+      "renderId": "guess-character:onepiece:usopp@en",
+      "contentType": "guess-character",
+      "score": 91.46
+    },
+    {
+      "renderId": "character-versus:naruto:sasuke-uchiha-vs-hunterxhunter-gon-freecss@en",
+      "contentType": "character-versus",
+      "score": 91.39
+    },
+    {
+      "renderId": "character-versus:bleach:yasutora-chad-sado-vs-blackclover-noelle-silva@en",
+      "contentType": "character-versus",
+      "score": 91.35
+    },
+    {
+      "renderId": "guess-character:onepiece:nami@en",
+      "contentType": "guess-character",
+      "score": 91.28
+    }
+  ],
+  "eligible": 706
 }

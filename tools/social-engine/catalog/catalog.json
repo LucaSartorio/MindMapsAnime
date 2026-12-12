@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-12T15:11:39.635Z",
+  "generatedAt": "2026-12-12T16:27:25.356Z",
   "locales": [
     "en",
     "it"
@@ -9572,7 +9572,9 @@
           "renderedLocales": [
             "en"
           ],
-          "scheduledLocales": [],
+          "scheduledLocales": [
+            "en"
+          ],
           "publishedLocales": [],
           "queuedLocales": [],
           "renderedBefore": true,
@@ -9582,12 +9584,12 @@
               "renderId": "character-journey:attackontitan:erwin-smith@en",
               "locale": "en",
               "variant": null,
-              "status": "notPublished",
+              "status": "scheduled",
               "platforms": {
-                "instagram": "notScheduled",
-                "facebook": "notScheduled",
-                "tiktok": "notScheduled",
-                "youtube": "notScheduled"
+                "instagram": "scheduled",
+                "facebook": "scheduled",
+                "tiktok": "scheduled",
+                "youtube": "scheduled"
               }
             }
           ]
@@ -31089,67 +31091,13 @@
     "summary": {
       "rendered": 84,
       "unavailable": 5,
-      "notPublished": 6,
-      "scheduled": 72,
+      "notPublished": 5,
+      "scheduled": 73,
       "partiallyPublished": 3,
       "published": 3,
       "failed": 0
     },
-    "ready": [
-      {
-        "renderId": "character-journey:attackontitan:erwin-smith@en",
-        "contentId": "character-journey:attackontitan:erwin-smith",
-        "anime": "attackontitan",
-        "subject": "erwin-smith",
-        "subjectName": "Erwin Smith",
-        "locale": "en",
-        "variant": null,
-        "segment": null,
-        "partNumber": null,
-        "partCount": null,
-        "renderedAt": "2026-12-12T15:11:38.469Z",
-        "durationSeconds": 24,
-        "publicationStatus": "notPublished",
-        "platforms": {
-          "instagram": "notScheduled",
-          "facebook": "notScheduled",
-          "tiktok": "notScheduled",
-          "youtube": "notScheduled"
-        },
-        "artifact": {
-          "name": "animapverse-social-render-48989499674-1",
-          "runId": "48989499674",
-          "runAttempt": "1",
-          "runUrl": "https://github.com/LucaSartorio/MindMapsAnime/actions/runs/48989499674",
-          "video": "videos/attackontitan_erwin-smith_character-journey_en.mp4",
-          "manifest": "manifests/attackontitan_erwin-smith_character-journey_en.manifest.json",
-          "sha256": "028f4a7e04aaf833e715ec6d0df76431a7236929aae70a0b97ebf85153b21884",
-          "cover": "covers/attackontitan_erwin-smith_character-journey_en.cover.png",
-          "expiresAt": "2027-01-11T15:11:38.469Z"
-        },
-        "contentType": "character-journey",
-        "platformMetadata": {
-          "instagramCaption": "You've never seen Erwin Smith's journey like this.\n\nErwin Smith's journey across Attack on Titan: 3 places on the world map.\n\nEvery place, on the interactive map: https://animapverse.com/en/attack-on-titan/characters/erwin-smith\n\nSave it for your next rewatch.\n\n#attackontitan #aot #erwinsmith #anime #animemap #AniMapVerse",
-          "tiktokCaption": "You've never seen Erwin Smith's journey like this. Every place, on the interactive map: https://animapverse.com/en/attack-on-titan/characters/erwin-smith #attackontitan #aot #erwinsmith #anime #animemap",
-          "youtubeTitle": "Every Place Erwin Smith Visited 🧱 | Attack on Titan Journey",
-          "youtubeDescription": "You've never seen Erwin Smith's journey like this.\n\nErwin Smith's journey across Attack on Titan: 3 places on the world map.\n\nEvery place, on the interactive map: https://animapverse.com/en/attack-on-titan/characters/erwin-smith\n\nInteractive map: https://animapverse.com/en/attack-on-titan/characters/erwin-smith\n\n#attackontitan #aot #erwinsmith",
-          "facebookCaption": "You've never seen Erwin Smith's journey like this.\n\nErwin Smith's journey across Attack on Titan: 3 places on the world map.\n\nEvery place, on the interactive map: https://animapverse.com/en/attack-on-titan/characters/erwin-smith\n\nInteractive map: https://animapverse.com/en/attack-on-titan/characters/erwin-smith",
-          "hashtags": [
-            "#attackontitan",
-            "#aot",
-            "#erwinsmith",
-            "#anime",
-            "#animemap",
-            "#AniMapVerse"
-          ],
-          "youtube": {
-            "madeForKids": false
-          },
-          "madeForKids": false
-        },
-        "waitFor": {}
-      }
-    ],
+    "ready": [],
     "unavailable": [
       {
         "renderId": "character-journey:naruto:itachi-uchiha@it",
