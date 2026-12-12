@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-12T05:08:04.951Z",
-  "status": "backlog",
+  "generatedAt": "2026-12-12T06:28:07.755Z",
+  "status": "ready",
   "feedTail": [
     {
       "renderId": "character-journey:onepiece:jinbe@en",
@@ -92,28 +92,497 @@
     "error": null
   },
   "backlog": {
-    "unpublished": [
-      {
-        "renderId": "character-versus:hunterxhunter:kurapika-vs-sololeveling-sung-jinwoo@en",
-        "contentType": "character-versus",
-        "renderedAt": "2026-12-12T05:08:03.893Z",
-        "missing": [
-          "instagram",
-          "facebook",
-          "tiktok",
-          "youtube"
-        ]
-      }
-    ],
+    "unpublished": [],
     "unfinished": [],
     "inProgress": []
   },
   "mode": "coldstart",
-  "seed": "",
-  "reason": "publish the existing render first: character-versus:hunterxhunter:kurapika-vs-sololeveling-sung-jinwoo@en (it counts as today's video; no new content)",
-  "alternatives": [],
-  "rejected": {},
-  "considered": 0,
-  "eligible": 0,
-  "trace": null
+  "seed": "feed78:hb83f4ecd:samples0",
+  "rejected": {
+    "JOURNEY_PART_ORDER": 35,
+    "MAX_SAME_CHARACTER_STREAK": 45
+  },
+  "considered": 742,
+  "trace": {
+    "traceVersion": 1,
+    "mode": "coldstart",
+    "seed": "feed78:hb83f4ecd:samples0",
+    "analytics": {
+      "coldStart": true,
+      "samples": 0,
+      "contents": 0,
+      "minimumSamples": 8
+    },
+    "recent": [
+      {
+        "renderId": "character-journey:onepiece:jinbe@en",
+        "contentType": "character-journey",
+        "animes": [
+          "onepiece"
+        ],
+        "characters": [
+          "onepiece:jinbe"
+        ]
+      },
+      {
+        "renderId": "guess-character:dragonball:majin-buu@en",
+        "contentType": "guess-character",
+        "animes": [
+          "dragonball"
+        ],
+        "characters": [
+          "dragonball:majin-buu"
+        ]
+      },
+      {
+        "renderId": "character-journey:onepiece:nico-robin:part-02@en",
+        "contentType": "character-journey",
+        "animes": [
+          "onepiece"
+        ],
+        "characters": [
+          "onepiece:nico-robin"
+        ]
+      },
+      {
+        "renderId": "character-versus:naruto:naruto-uzumaki-vs-fullmetalalchemist-alphonse-elric@en",
+        "contentType": "character-versus",
+        "animes": [
+          "naruto",
+          "fullmetalalchemist"
+        ],
+        "characters": [
+          "naruto:naruto-uzumaki",
+          "fullmetalalchemist:alphonse-elric"
+        ]
+      },
+      {
+        "renderId": "guess-character:bleach:ichigo-kurosaki@en",
+        "contentType": "guess-character",
+        "animes": [
+          "bleach"
+        ],
+        "characters": [
+          "bleach:ichigo-kurosaki"
+        ]
+      },
+      {
+        "renderId": "character-versus:hunterxhunter:kurapika-vs-sololeveling-sung-jinwoo@en",
+        "contentType": "character-versus",
+        "animes": [
+          "hunterxhunter",
+          "sololeveling"
+        ],
+        "characters": [
+          "hunterxhunter:kurapika",
+          "sololeveling:sung-jinwoo"
+        ]
+      }
+    ],
+    "constraints": {
+      "sameAnimeStreak": {
+        "animes": [
+          "hunterxhunter",
+          "sololeveling"
+        ],
+        "length": 1
+      },
+      "forcedAnimeRotation": false,
+      "blockedAnimes": [],
+      "blockedCharacters": [
+        "hunterxhunter:kurapika",
+        "sololeveling:sung-jinwoo"
+      ],
+      "characterCooldown": [
+        "onepiece:jinbe",
+        "dragonball:majin-buu",
+        "onepiece:nico-robin",
+        "naruto:naruto-uzumaki",
+        "fullmetalalchemist:alphonse-elric",
+        "bleach:ichigo-kurosaki",
+        "hunterxhunter:kurapika",
+        "sololeveling:sung-jinwoo"
+      ],
+      "contentTypeStreak": {
+        "contentType": "character-versus",
+        "length": 1
+      }
+    },
+    "hardRulesTriggered": {
+      "JOURNEY_PART_ORDER": 35,
+      "MAX_SAME_CHARACTER_STREAK": 45
+    },
+    "candidates": {
+      "considered": 742,
+      "eligible": 662,
+      "byContentType": {
+        "character-journey": {
+          "considered": 415,
+          "eligible": 378
+        },
+        "guess-character": {
+          "considered": 73,
+          "eligible": 71
+        },
+        "character-versus": {
+          "considered": 254,
+          "eligible": 213
+        }
+      }
+    },
+    "excluded": [
+      {
+        "renderId": "character-journey:hunterxhunter:kurapika@en",
+        "contentType": "character-journey",
+        "animes": [
+          "hunterxhunter"
+        ],
+        "characters": [
+          "hunterxhunter:kurapika"
+        ],
+        "reasons": [
+          "MAX_SAME_CHARACTER_STREAK"
+        ],
+        "messages": [
+          "character streak: hunterxhunter:kurapika is in the last 1 item(s) (max 1)"
+        ],
+        "potentialScore": 62
+      },
+      {
+        "renderId": "character-journey:sololeveling:sung-jinwoo@en",
+        "contentType": "character-journey",
+        "animes": [
+          "sololeveling"
+        ],
+        "characters": [
+          "sololeveling:sung-jinwoo"
+        ],
+        "reasons": [
+          "MAX_SAME_CHARACTER_STREAK"
+        ],
+        "messages": [
+          "character streak: sololeveling:sung-jinwoo is in the last 1 item(s) (max 1)"
+        ],
+        "potentialScore": 62
+      },
+      {
+        "renderId": "character-versus:attackontitan:armin-arlert-vs-sololeveling-sung-jinwoo@en",
+        "contentType": "character-versus",
+        "animes": [
+          "attackontitan",
+          "sololeveling"
+        ],
+        "characters": [
+          "attackontitan:armin-arlert",
+          "sololeveling:sung-jinwoo"
+        ],
+        "reasons": [
+          "MAX_SAME_CHARACTER_STREAK"
+        ],
+        "messages": [
+          "character streak: sololeveling:sung-jinwoo is in the last 1 item(s) (max 1)"
+        ],
+        "potentialScore": 62
+      },
+      {
+        "renderId": "character-versus:attackontitan:mikasa-ackerman-vs-sololeveling-sung-jinwoo@en",
+        "contentType": "character-versus",
+        "animes": [
+          "attackontitan",
+          "sololeveling"
+        ],
+        "characters": [
+          "attackontitan:mikasa-ackerman",
+          "sololeveling:sung-jinwoo"
+        ],
+        "reasons": [
+          "MAX_SAME_CHARACTER_STREAK"
+        ],
+        "messages": [
+          "character streak: sololeveling:sung-jinwoo is in the last 1 item(s) (max 1)"
+        ],
+        "potentialScore": 62
+      },
+      {
+        "renderId": "character-versus:attackontitan:reiner-braun-vs-sololeveling-sung-jinwoo@en",
+        "contentType": "character-versus",
+        "animes": [
+          "attackontitan",
+          "sololeveling"
+        ],
+        "characters": [
+          "attackontitan:reiner-braun",
+          "sololeveling:sung-jinwoo"
+        ],
+        "reasons": [
+          "MAX_SAME_CHARACTER_STREAK"
+        ],
+        "messages": [
+          "character streak: sololeveling:sung-jinwoo is in the last 1 item(s) (max 1)"
+        ],
+        "potentialScore": 62
+      },
+      {
+        "renderId": "character-versus:blackclover:asta-vs-sololeveling-sung-jinwoo@en",
+        "contentType": "character-versus",
+        "animes": [
+          "blackclover",
+          "sololeveling"
+        ],
+        "characters": [
+          "blackclover:asta",
+          "sololeveling:sung-jinwoo"
+        ],
+        "reasons": [
+          "MAX_SAME_CHARACTER_STREAK"
+        ],
+        "messages": [
+          "character streak: sololeveling:sung-jinwoo is in the last 1 item(s) (max 1)"
+        ],
+        "potentialScore": 62
+      },
+      {
+        "renderId": "character-versus:blackclover:noelle-silva-vs-sololeveling-sung-jinwoo@en",
+        "contentType": "character-versus",
+        "animes": [
+          "blackclover",
+          "sololeveling"
+        ],
+        "characters": [
+          "blackclover:noelle-silva",
+          "sololeveling:sung-jinwoo"
+        ],
+        "reasons": [
+          "MAX_SAME_CHARACTER_STREAK"
+        ],
+        "messages": [
+          "character streak: sololeveling:sung-jinwoo is in the last 1 item(s) (max 1)"
+        ],
+        "potentialScore": 62
+      },
+      {
+        "renderId": "character-versus:blackclover:yami-sukehiro-vs-sololeveling-sung-jinwoo@en",
+        "contentType": "character-versus",
+        "animes": [
+          "blackclover",
+          "sololeveling"
+        ],
+        "characters": [
+          "blackclover:yami-sukehiro",
+          "sololeveling:sung-jinwoo"
+        ],
+        "reasons": [
+          "MAX_SAME_CHARACTER_STREAK"
+        ],
+        "messages": [
+          "character streak: sololeveling:sung-jinwoo is in the last 1 item(s) (max 1)"
+        ],
+        "potentialScore": 62
+      },
+      {
+        "renderId": "character-versus:bleach:ichigo-kurosaki-vs-sololeveling-sung-jinwoo@en",
+        "contentType": "character-versus",
+        "animes": [
+          "bleach",
+          "sololeveling"
+        ],
+        "characters": [
+          "bleach:ichigo-kurosaki",
+          "sololeveling:sung-jinwoo"
+        ],
+        "reasons": [
+          "MAX_SAME_CHARACTER_STREAK"
+        ],
+        "messages": [
+          "character streak: sololeveling:sung-jinwoo is in the last 1 item(s) (max 1)"
+        ],
+        "potentialScore": 62
+      },
+      {
+        "renderId": "character-versus:bleach:rukia-kuchiki-vs-sololeveling-sung-jinwoo@en",
+        "contentType": "character-versus",
+        "animes": [
+          "bleach",
+          "sololeveling"
+        ],
+        "characters": [
+          "bleach:rukia-kuchiki",
+          "sololeveling:sung-jinwoo"
+        ],
+        "reasons": [
+          "MAX_SAME_CHARACTER_STREAK"
+        ],
+        "messages": [
+          "character streak: sololeveling:sung-jinwoo is in the last 1 item(s) (max 1)"
+        ],
+        "potentialScore": 62
+      }
+    ],
+    "status": "selected",
+    "selectedId": "character-journey:attackontitan:erwin-smith",
+    "renderId": "character-journey:attackontitan:erwin-smith@en",
+    "contentType": "character-journey",
+    "animes": [
+      "attackontitan"
+    ],
+    "characters": [
+      "attackontitan:erwin-smith"
+    ],
+    "score": 93.74,
+    "base": 77.74,
+    "reasons": [
+      "coldstart: novelty +22.0, jitter +5.7",
+      "+12 main character",
+      "+4 format below its target share (40% < 50%)"
+    ],
+    "ranked": [
+      {
+        "renderId": "character-journey:attackontitan:erwin-smith@en",
+        "contentType": "character-journey",
+        "animes": [
+          "attackontitan"
+        ],
+        "score": 93.74,
+        "reasons": [
+          "coldstart: novelty +22.0, jitter +5.7",
+          "+12 main character",
+          "+4 format below its target share (40% < 50%)"
+        ]
+      },
+      {
+        "renderId": "character-journey:attackontitan:zeke-yeager@en",
+        "contentType": "character-journey",
+        "animes": [
+          "attackontitan"
+        ],
+        "score": 93.63,
+        "reasons": [
+          "coldstart: novelty +22.0, jitter +5.6",
+          "+12 main character",
+          "+4 format below its target share (40% < 50%)"
+        ]
+      },
+      {
+        "renderId": "character-journey:attackontitan:falco-grice@en",
+        "contentType": "character-journey",
+        "animes": [
+          "attackontitan"
+        ],
+        "score": 93.62,
+        "reasons": [
+          "coldstart: novelty +22.0, jitter +5.6",
+          "+12 main character",
+          "+4 format below its target share (40% < 50%)"
+        ]
+      },
+      {
+        "renderId": "character-journey:dragonball:vegeta:part-01@en",
+        "contentType": "character-journey",
+        "animes": [
+          "dragonball"
+        ],
+        "score": 93.47,
+        "reasons": [
+          "coldstart: novelty +21.5, jitter +6.0",
+          "+12 main character",
+          "+4 format below its target share (40% < 50%)"
+        ]
+      },
+      {
+        "renderId": "character-journey:attackontitan:reiner-braun@en",
+        "contentType": "character-journey",
+        "animes": [
+          "attackontitan"
+        ],
+        "score": 93.33,
+        "reasons": [
+          "coldstart: novelty +22.0, jitter +5.3",
+          "+12 main character",
+          "+4 format below its target share (40% < 50%)"
+        ]
+      },
+      {
+        "renderId": "character-journey:attackontitan:bertolt-hoover@en",
+        "contentType": "character-journey",
+        "animes": [
+          "attackontitan"
+        ],
+        "score": 93.22,
+        "reasons": [
+          "coldstart: novelty +22.0, jitter +5.2",
+          "+12 main character",
+          "+4 format below its target share (40% < 50%)"
+        ]
+      }
+    ],
+    "explanation": [
+      "Cold start: 0 scored video(s) < minimumSamples 8 → editorial/variety selection (performance not used yet).",
+      "hunterxhunter:kurapika, sololeveling:sung-jinwoo excluded in every format (maxSameCharacterStreak 1).",
+      "Selected character-journey:attackontitan:erwin-smith@en (character-journey, attackontitan) — coldstart, score 93.74 among 662 valid candidate(s)."
+    ]
+  },
+  "pick": {
+    "contentId": "character-journey:attackontitan:erwin-smith",
+    "renderId": "character-journey:attackontitan:erwin-smith@en",
+    "contentType": "character-journey",
+    "animes": [
+      "attackontitan"
+    ],
+    "characters": [
+      "attackontitan:erwin-smith"
+    ],
+    "part": null,
+    "partCount": null,
+    "score": 93.74,
+    "reasons": [
+      "coldstart: novelty +22.0, jitter +5.7",
+      "+12 main character",
+      "+4 format below its target share (40% < 50%)"
+    ]
+  },
+  "request": {
+    "template": "characterJourney",
+    "anime": "attackontitan",
+    "subject": "erwin-smith",
+    "locale": "en",
+    "hook": "You've never seen Erwin Smith's journey like this.",
+    "hookType": "curiosity",
+    "hookId": "cj-curiosity-2",
+    "cta": "See every place on AniMapVerse.",
+    "ctaType": "site-visit",
+    "selection": {
+      "mode": "coldstart",
+      "score": 93.74,
+      "seed": "feed78:hb83f4ecd:samples0"
+    },
+    "notes": "growth selector (coldstart): coldstart: novelty +22.0, jitter +5.7; +12 main character; +4 format below its target share (40% < 50%)"
+  },
+  "alternatives": [
+    {
+      "renderId": "character-journey:attackontitan:zeke-yeager@en",
+      "contentType": "character-journey",
+      "score": 93.63
+    },
+    {
+      "renderId": "character-journey:attackontitan:falco-grice@en",
+      "contentType": "character-journey",
+      "score": 93.62
+    },
+    {
+      "renderId": "character-journey:dragonball:vegeta:part-01@en",
+      "contentType": "character-journey",
+      "score": 93.47
+    },
+    {
+      "renderId": "character-journey:attackontitan:reiner-braun@en",
+      "contentType": "character-journey",
+      "score": 93.33
+    },
+    {
+      "renderId": "character-journey:attackontitan:bertolt-hoover@en",
+      "contentType": "character-journey",
+      "score": 93.22
+    }
+  ],
+  "eligible": 662
 }

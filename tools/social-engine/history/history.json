@@ -7245,7 +7245,7 @@
       "segment": null,
       "segmentFingerprint": null,
       "createdAt": "2026-12-12T05:06:13.677Z",
-      "updatedAt": "2026-12-12T05:08:03.893Z",
+      "updatedAt": "2026-12-12T06:28:07.730Z",
       "renderStatus": "rendered",
       "renderedAt": "2026-12-12T05:08:03.893Z",
       "outputFile": "tools/social-engine/output/hunterxhunter_kurapika-vs-sololeveling-sung-jinwoo_character-versus_en.mp4",
@@ -7314,9 +7314,86 @@
           "madeForKids": false
         }
       },
-      "publicationStatus": "notPublished",
+      "publicationStatus": "scheduled",
       "publishedAt": null,
-      "platforms": []
+      "platforms": [
+        {
+          "platform": "instagram",
+          "provider": "metricool",
+          "status": "scheduled",
+          "scheduledFor": "2026-12-12T09:00:00+01:00",
+          "scheduledAt": "2026-12-12T07:23:33+01:00",
+          "publishedAt": null,
+          "failedAt": null,
+          "providerPostId": "464888755",
+          "providerPostUuid": "8525603458083145889",
+          "plannerUrl": "https://app.metricool.com/planner/calendar?blogId=6468337&openWithPostUuid=8525603458083145889",
+          "publicUrl": null,
+          "lastError": null,
+          "attempts": 1,
+          "receipts": [
+            "hunterxhunter_kurapika-vs-sololeveling-sung-jinwoo_character-versus_en.instagram.scheduled.9df2ec345096"
+          ],
+          "updatedAt": "2026-12-12T06:28:07.730Z"
+        },
+        {
+          "platform": "facebook",
+          "provider": "metricool",
+          "status": "scheduled",
+          "scheduledFor": "2026-12-12T09:00:00+01:00",
+          "scheduledAt": "2026-12-12T07:23:33+01:00",
+          "publishedAt": null,
+          "failedAt": null,
+          "providerPostId": "464888774",
+          "providerPostUuid": "5345930253846595243",
+          "plannerUrl": "https://app.metricool.com/planner/calendar?blogId=6468337&openWithPostUuid=5345930253846595243",
+          "publicUrl": null,
+          "lastError": null,
+          "attempts": 1,
+          "receipts": [
+            "hunterxhunter_kurapika-vs-sololeveling-sung-jinwoo_character-versus_en.facebook.scheduled.e7252abba301"
+          ],
+          "updatedAt": "2026-12-12T06:28:07.730Z"
+        },
+        {
+          "platform": "tiktok",
+          "provider": "metricool",
+          "status": "scheduled",
+          "scheduledFor": "2026-12-12T09:00:00+01:00",
+          "scheduledAt": "2026-12-12T07:23:33+01:00",
+          "publishedAt": null,
+          "failedAt": null,
+          "providerPostId": "464888805",
+          "providerPostUuid": "3901878640209512701",
+          "plannerUrl": "https://app.metricool.com/planner/calendar?blogId=6468337&openWithPostUuid=3901878640209512701",
+          "publicUrl": null,
+          "lastError": null,
+          "attempts": 1,
+          "receipts": [
+            "hunterxhunter_kurapika-vs-sololeveling-sung-jinwoo_character-versus_en.tiktok.scheduled.310be4df8bfa"
+          ],
+          "updatedAt": "2026-12-12T06:28:07.730Z"
+        },
+        {
+          "platform": "youtube",
+          "provider": "metricool",
+          "status": "scheduled",
+          "scheduledFor": "2026-12-12T09:00:00+01:00",
+          "scheduledAt": "2026-12-12T07:23:33+01:00",
+          "publishedAt": null,
+          "failedAt": null,
+          "providerPostId": "464888788",
+          "providerPostUuid": "7087592269499813271",
+          "plannerUrl": "https://app.metricool.com/planner/calendar?blogId=6468337&openWithPostUuid=7087592269499813271",
+          "publicUrl": null,
+          "lastError": null,
+          "attempts": 1,
+          "receipts": [
+            "hunterxhunter_kurapika-vs-sololeveling-sung-jinwoo_character-versus_en.youtube.scheduled.1dcdbd8110fb"
+          ],
+          "updatedAt": "2026-12-12T06:28:07.730Z"
+        }
+      ]
     },
     "character-versus:naruto:naruto-uzumaki-vs-fullmetalalchemist-alphonse-elric@en": {
       "renderId": "character-versus:naruto:naruto-uzumaki-vs-fullmetalalchemist-alphonse-elric@en",

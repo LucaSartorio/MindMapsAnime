@@ -1,0 +1,31 @@
+{
+  "receiptId": "hunterxhunter_kurapika-vs-sololeveling-sung-jinwoo_character-versus_en.instagram.scheduled.9df2ec345096",
+  "outcome": "applied",
+  "transition": {
+    "from": "notScheduled",
+    "to": "scheduled"
+  },
+  "note": null,
+  "appliedAt": "2026-12-12T06:28:07.730Z",
+  "sourceFile": "20261212T062333Z-hunterxhunter_kurapika-vs-sololeveling-sung-jinwoo_character-versus_en-instagram-scheduled.json",
+  "run": {
+    "runId": "48941676708",
+    "runAttempt": "1",
+    "runUrl": "https://github.com/LucaSartorio/MindMapsAnime/actions/runs/48941676708",
+    "workflow": "Social publication state"
+  },
+  "receipt": {
+    "receiptVersion": 1,
+    "renderId": "character-versus:hunterxhunter:kurapika-vs-sololeveling-sung-jinwoo@en",
+    "platform": "instagram",
+    "provider": "metricool",
+    "status": "scheduled",
+    "scheduledFor": "2026-12-12T09:00:00+01:00",
+    "providerPostId": "464888755",
+    "providerPostUuid": "8525603458083145889",
+    "plannerUrl": "https://app.metricool.com/planner/calendar?blogId=6468337&openWithPostUuid=8525603458083145889",
+    "recordedAt": "2026-12-12T07:23:33+01:00",
+    "recordedBy": "chatgpt-work-publishing-agent",
+    "notes": "Verified audio-only derivative: source_sha256=65433a126fcb2ae78f8b74242fbb61543f0569f77a636e48889df0c7b70e23f0; distribution_sha256=67e1d3cc49aa3b2c6592bd975a21dc916cbcc64d7a526fa5104839e399d2494e; am_fenrir AAC, 22s, encoded video unchanged; worker SUCCESS/PASS; no native music."
+  }
+}
