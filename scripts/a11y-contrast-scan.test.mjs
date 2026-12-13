@@ -67,6 +67,33 @@ test('testo chiaro su immagine scura, metà sotto un banner bianco opaco: "ok" s
   assert.match(rec.bg, /porzione visibile/);
 });
 
+test('bordo del pannello dentro una cella: la foto della porzione visibile non include il pannello', async () => {
+  // Il banner bianco inizia poco sotto il centro della prima riga di celle (la griglia è 5×2 sul rettangolo del
+  // testo): con celle intere la foto della riga visibile includerebbe il bordo bianco del banner.
+  for (const off of [2.5, 3.5]) {
+    await page.setContent(
+      BASE_CSS +
+        `<div style="position:absolute;top:40px;left:0;width:600px;height:60px;background-image:${DARK_IMG};background-size:cover">` +
+        '<p class="t" style="color:#f4f4f4;width:600px">Titolo della card sopra la copertina</p></div>' +
+        '<div id="banner" style="position:fixed;left:0;width:800px;height:200px;background:#fff;top:600px"></div>',
+    );
+    await page.evaluate((f) => {
+      const n = document.querySelector('p').firstChild;
+      const rg = document.createRange();
+      rg.selectNodeContents(n);
+      const r = rg.getClientRects()[0];
+      // Centro della prima riga di celle (¼ dell'altezza) + `off` px: la riga resta "visibile" ma il banner ne
+      // occupa la parte bassa.
+      document.querySelector('#banner').style.top = `${r.top + r.height * 0.25 + f}px`;
+    }, off);
+    await resetScan(page);
+    await measurePass(page, { scenario: 'fixture', viewport: 'test', focusOnly: false }, PNG);
+    const rec = (await collectRecords(page)).find((x) => x.text === 'Titolo della card sopra la copertina');
+    assert.equal(rec.partial, true, JSON.stringify(rec));
+    assert.equal(rec.status, 'ok', `${off}: ${JSON.stringify(rec)}`);
+  }
+});
+
 test('testo ritagliato dal contenitore di scroll: misurata la parte visibile, insufficiente resta tale', async () => {
   const rec = await recordOf(
     '<div style="height:30px;overflow:hidden;background:#ccc"><div style="height:18px"></div><p style="color:#bbb;font-size:20px">Tagliato in basso</p></div>',

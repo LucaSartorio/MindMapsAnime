@@ -170,6 +170,39 @@ export function scanVisibleText(opts) {
       if (row >= 0) sub = { left: l, right: r, top: t + ch * row, bottom: t + ch * (row + 1) };
       else { const c = grid.find((g) => g.vis); sub = { left: l + cw * c.i, right: l + cw * (c.i + 1), top: t + ch * c.j, bottom: t + ch * (c.j + 1) }; }
     }
+    // Bordi della porzione verso le celle coperte: la griglia sa solo che il CENTRO della cella vicina è coperto, il
+    // bordo del pannello sta fra i due centri. Ricerca binaria lungo l'asse, così la foto dei pixel non include mai il
+    // pannello (es. il bordo del banner cookie sotto metà riga).
+    if (visCount < grid.length) {
+      const midX = (sub.left + sub.right) / 2, midY = (sub.top + sub.bottom) / 2;
+      const free = (x, y) => !above(el, Math.min(Math.max(x, 0), vw - 1), Math.min(Math.max(y, 0), vh - 1)).opaque;
+      const edge = (inside, outside, at) => { // ultimo punto libero fra `inside` (libero) e `outside` (coperto)
+        let a = inside, z = outside;
+        for (let k = 0; k < 7; k++) { const m = (a + z) / 2; if (at(m)) a = m; else z = m; }
+        return a;
+      };
+      if (sub.bottom < b - 0.5 && !free(midX, sub.bottom + 0.5)) {
+        const c = Math.max(sub.top, sub.bottom - ch / 2);
+        if (free(midX, c)) sub.bottom = edge(c, Math.min(b, sub.bottom + ch / 2), (y) => free(midX, y));
+      }
+      if (sub.top > t + 0.5 && !free(midX, sub.top - 0.5)) {
+        const c = Math.min(sub.bottom, sub.top + ch / 2);
+        if (free(midX, c)) sub.top = edge(c, Math.max(t, sub.top - ch / 2), (y) => free(midX, y));
+      }
+      if (sub.right < r - 0.5 && !free(sub.right + 0.5, midY)) {
+        const c = Math.max(sub.left, sub.right - cw / 2);
+        if (free(c, midY)) sub.right = edge(c, Math.min(r, sub.right + cw / 2), (x) => free(x, midY));
+      }
+      if (sub.left > l + 0.5 && !free(sub.left - 0.5, midY)) {
+        const c = Math.min(sub.right, sub.left + cw / 2);
+        if (free(c, midY)) sub.left = edge(c, Math.max(l, sub.left - cw / 2), (x) => free(x, midY));
+      }
+      // Margine di 1 px dal bordo trovato (antialiasing del bordo del pannello).
+      if (sub.bottom < b - 0.5) sub.bottom -= 1;
+      if (sub.top > t + 0.5) sub.top += 1;
+      if (sub.right < r - 0.5) sub.right -= 1;
+      if (sub.left > l + 0.5) sub.left += 1;
+    }
     const partial = clipped || visCount < grid.length;
     seen.add(el);
     coveredMap.delete(el);
