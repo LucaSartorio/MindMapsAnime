@@ -108,7 +108,9 @@ export function WorldCard({ world, eager }: WorldCardProps) {
           <span className="sr-only">{title}</span>
         </Link>
       )}
-      <div className="theme-dark relative aspect-[16/9] overflow-hidden rounded-t-xl shrink-0">
+      {/* Fondo scuro proprio (come FeaturedStrip): il gradiente radiale della copertina è semitrasparente al centro e
+          nel tema chiaro lasciava trasparire la card bianca (alone chiaro sotto il titolo, 2,84:1 a 320 px). */}
+      <div className="theme-dark relative aspect-[16/9] overflow-hidden rounded-t-xl shrink-0 bg-ink-900">
         <WorldCover world={world} eager={eager} />
         {world.status === 'coming_soon' && <ComingSoonBadge />}
         <div className="absolute bottom-0 inset-x-0 p-4 bg-gradient-to-t from-ink-950/95 via-ink-950/70 to-transparent">
