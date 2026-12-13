@@ -11950,6 +11950,84 @@
         }
       ]
     },
+    "guess-character:naruto:madara-uchiha@en": {
+      "renderId": "guess-character:naruto:madara-uchiha@en",
+      "contentId": "guess-character:naruto:madara-uchiha",
+      "template": "guessCharacter",
+      "anime": "naruto",
+      "subject": "madara-uchiha",
+      "locale": "en",
+      "variant": null,
+      "segment": null,
+      "segmentFingerprint": null,
+      "createdAt": "2026-12-13T05:08:01.929Z",
+      "updatedAt": "2026-12-13T05:09:40.308Z",
+      "renderStatus": "rendered",
+      "renderedAt": "2026-12-13T05:09:40.308Z",
+      "outputFile": "tools/social-engine/output/naruto_madara-uchiha_guess-character_en.mp4",
+      "manifestFile": "tools/social-engine/output/naruto_madara-uchiha_guess-character_en.manifest.json",
+      "sourceFile": "0085-naruto_madara-uchiha_guess-character_en.json",
+      "durationSeconds": 21,
+      "attempts": 1,
+      "lastError": null,
+      "artifact": {
+        "name": "animapverse-social-render-49070039615-1",
+        "runId": "49070039615",
+        "runAttempt": "1",
+        "runUrl": "https://github.com/LucaSartorio/MindMapsAnime/actions/runs/49070039615",
+        "video": "videos/naruto_madara-uchiha_guess-character_en.mp4",
+        "manifest": "manifests/naruto_madara-uchiha_guess-character_en.manifest.json",
+        "sha256": "cef205f1375dbef4a9f02f8f089a30981a2d8150135a9dfbf92e17e57ca4c662",
+        "cover": "covers/naruto_madara-uchiha_guess-character_en.cover.png",
+        "expiresAt": "2027-01-12T05:09:40.308Z"
+      },
+      "social": {
+        "contentType": "guess-character",
+        "animes": [
+          "naruto"
+        ],
+        "characters": [
+          "naruto:madara-uchiha"
+        ],
+        "characterNames": [
+          "Madara Uchiha"
+        ],
+        "part": null,
+        "partCount": null,
+        "hookType": "fact",
+        "hookId": "gc-fact-1",
+        "hook": "These 4 places belong to one Naruto character.",
+        "ctaType": "comment-guess",
+        "cta": "How many places did you recognize?",
+        "durationSeconds": 21,
+        "selection": {
+          "mode": "coldstart",
+          "score": 91.69,
+          "seed": "feed79:character-journey:attackontitan:erwin-smith@en:samples0"
+        },
+        "platformMetadata": {
+          "instagramCaption": "These 4 places belong to one Naruto character.\n\n4 places, one Naruto character. Guess before the reveal!\n\nDid you get it right? Tell us how many places it took you 👇\n\nSave it for your next rewatch.\n\n#naruto #narutoshippuden #anime #animemap #AniMapVerse",
+          "tiktokCaption": "These 4 places belong to one Naruto character. Did you get it right? Tell us how many places it took you 👇 #naruto #narutoshippuden #anime #animemap #AniMapVerse",
+          "youtubeTitle": "Guess the Naruto Character From the Places They Visited 🍥",
+          "youtubeDescription": "These 4 places belong to one Naruto character.\n\n4 places, one Naruto character. Guess before the reveal!\n\nDid you get it right? Tell us how many places it took you 👇\n\nInteractive map: https://animapverse.com/en/naruto/map\n\n#naruto #narutoshippuden #anime",
+          "facebookCaption": "These 4 places belong to one Naruto character.\n\n4 places, one Naruto character. Guess before the reveal!\n\nDid you get it right? Tell us how many places it took you 👇\n\nInteractive map: https://animapverse.com/en/naruto/map",
+          "hashtags": [
+            "#naruto",
+            "#narutoshippuden",
+            "#anime",
+            "#animemap",
+            "#AniMapVerse"
+          ],
+          "youtube": {
+            "madeForKids": false
+          },
+          "madeForKids": false
+        }
+      },
+      "publicationStatus": "notPublished",
+      "publishedAt": null,
+      "platforms": []
+    },
     "guess-character:naruto:naruto-uzumaki@en": {
       "renderId": "guess-character:naruto:naruto-uzumaki@en",
       "contentId": "guess-character:naruto:naruto-uzumaki",
