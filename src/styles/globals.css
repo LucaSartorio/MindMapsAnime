@@ -176,6 +176,22 @@ html[data-cookie-consent] [data-cookie-banner-prerender] {
   color: rgb(var(--ink-100));
 }
 
+/* Accento del mondo (WorldLayout, `data-world-accent`): serie generata al build per il tema attivo,
+   vedi src/lib/accentContrast.ts. Gli scope `.theme-dark` (canvas mappa) usano sempre la serie scura. */
+[data-world-accent],
+.theme-dark {
+  --wa-text: var(--wa-d-text);
+  --wa-ui: var(--wa-d-ui);
+  --wa-fill: var(--wa-d-fill);
+  --wa-on: var(--wa-d-on);
+}
+:root[data-theme='light'] [data-world-accent] {
+  --wa-text: var(--wa-l-text);
+  --wa-ui: var(--wa-l-ui);
+  --wa-fill: var(--wa-l-fill);
+  --wa-on: var(--wa-l-on);
+}
+
 html,
 body,
 #root {

@@ -55,6 +55,11 @@ export default {
         'on-interactive': 'rgb(var(--c-on-interactive) / <alpha-value>)',
         'nav': 'rgb(var(--c-nav) / <alpha-value>)',
         'overlay': 'rgb(var(--c-overlay) / <alpha-value>)',
+        // Accento del mondo accessibile (src/lib/accentContrast.ts): testo/link, controlli, riempimento e testo sopra.
+        'wa-text': 'rgb(var(--wa-text) / <alpha-value>)',
+        'wa-ui': 'rgb(var(--wa-ui) / <alpha-value>)',
+        'wa-fill': 'rgb(var(--wa-fill) / <alpha-value>)',
+        'wa-on': 'rgb(var(--wa-on) / <alpha-value>)',
         sharingan: {
           500: '#e10b0b',
           600: '#b00808',
