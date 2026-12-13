@@ -1,0 +1,19 @@
+{
+  "$schema": "../../schemas/social-content.schema.json",
+  "template": "characterJourney",
+  "anime": "dragonball",
+  "subject": "gohan",
+  "segment": "part-01",
+  "locale": "en",
+  "hook": "Name every stop before Gohan gets there.",
+  "hookType": "challenge",
+  "hookId": "cj-challenge-2",
+  "cta": "Follow for Part 2.",
+  "ctaType": "follow-next-part",
+  "selection": {
+    "mode": "coldstart",
+    "score": 93.7,
+    "seed": "feed80:guess-character:naruto:madara-uchiha@en:samples0"
+  },
+  "notes": "growth selector (coldstart): coldstart: novelty +22.0, jitter +5.7; +12 main character; +4 format below its target share (40% < 50%)"
+}
