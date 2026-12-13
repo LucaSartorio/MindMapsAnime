@@ -37,6 +37,9 @@ import { readFileSync, writeFileSync } from 'node:fs';
 import { launchChromium } from './chromium-launch.mjs';
 
 const BASE = process.env.BASE || 'http://localhost:4173';
+// Tema da verificare (M2): COLOR_SCHEME=dark|light emula prefers-color-scheme, cioè il tema "automatico".
+// Senza variabile vale il default di Playwright (light).
+const COLOR_SCHEME_OPT = process.env.COLOR_SCHEME ? { colorScheme: process.env.COLOR_SCHEME } : {};
 const AXE = readFileSync('node_modules/axe-core/axe.min.js', 'utf8');
 const AXE_TAGS = ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'];
 
@@ -482,7 +485,7 @@ async function scanScenario(page, scenario, viewport) {
   // overlay della mappa): durante la scansione li rende "colpibili", poi ripristina.
   await page.addStyleTag({ content: '*{pointer-events:auto !important}' }).then((h) => h.evaluate((n) => n.setAttribute('data-contrast-scan', '')));
   // Contenitori scorrevoli: la pagina (scrollingElement) e <main> (overflow:auto).
-  const scrollers = ['main#main-content', null];
+  const scrollers = ['main#main-content', '#app-scroll', null];
   const resolve = async () => {
     for (const s of await samplePixels(page)) {
       await page.evaluate(({ i, p10, min, worstBg }) => {
@@ -504,7 +507,7 @@ async function scanScenario(page, scenario, viewport) {
       let n = 0;
       for (const e of document.querySelectorAll('body *')) {
         const cs = getComputedStyle(e);
-        if (!/(auto|scroll)/.test(cs.overflowY) || e.scrollHeight <= e.clientHeight + 2 || e.id === 'main-content') continue;
+        if (!/(auto|scroll)/.test(cs.overflowY) || e.scrollHeight <= e.clientHeight + 2 || e.id === 'main-content' || e.id === 'app-scroll') continue;
         const r = e.getBoundingClientRect();
         if (r.width < 40 || r.height < 40 || cs.visibility !== 'visible' || e.closest('[inert]')) continue;
         e.setAttribute('data-contrast-scroller', String(n++));
@@ -548,7 +551,7 @@ const only = process.env.ONLY ? new RegExp(process.env.ONLY, 'i') : null;
 for (const scenario of SCENARIOS.filter((s) => !only || only.test(s.name))) {
   for (const vpName of scenario.viewports) {
     const vp = VIEWPORTS[vpName];
-    const ctx = await browser.newContext({ viewport: { width: vp.width, height: vp.height }, isMobile: vp.isMobile, hasTouch: vp.hasTouch });
+    const ctx = await browser.newContext({ viewport: { width: vp.width, height: vp.height }, isMobile: vp.isMobile, hasTouch: vp.hasTouch, ...COLOR_SCHEME_OPT });
     await ctx.addInitScript(scenario.init ?? consentScript);
     const page = await ctx.newPage();
     const errors = [];

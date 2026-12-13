@@ -19,6 +19,9 @@ import { launchChromium } from './chromium-launch.mjs';
 //   - scenari falliti (bloccanti).
 const AXE = readFileSync('node_modules/axe-core/axe.min.js', 'utf8');
 const BASE = process.env.BASE || 'http://localhost:4173';
+// Tema da verificare (M2): COLOR_SCHEME=dark|light emula prefers-color-scheme, cioè il tema "automatico".
+// Senza variabile vale il default di Playwright (light).
+const COLOR_SCHEME_OPT = process.env.COLOR_SCHEME ? { colorScheme: process.env.COLOR_SCHEME } : {};
 const TAGS = ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'];
 
 const DESKTOP = { width: 1280, height: 900 };
@@ -217,7 +220,7 @@ const report = [];
 let incompleteTotal = 0;
 for (const s of scenarios) {
   const vp = s.vp ?? DESKTOP;
-  const ctx = await b.newContext({ viewport: { width: vp.width, height: vp.height }, isMobile: !!vp.mobile, hasTouch: !!vp.mobile });
+  const ctx = await b.newContext({ viewport: { width: vp.width, height: vp.height }, isMobile: !!vp.mobile, hasTouch: !!vp.mobile, ...COLOR_SCHEME_OPT });
   if (!s.firstVisit) await ctx.addInitScript(RETURNING);
   const p = await ctx.newPage();
   const label = `${s.name} @${vp.width}`;
