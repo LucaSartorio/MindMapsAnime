@@ -7,7 +7,7 @@ sovrascrive: ogni nuova misura va in un file datato.
 
 ## Ambiente di riferimento (M1, 13 dicembre 2026)
 
-- Node 22.23.5, npm 10.9.9, Playwright 1.60.0 con il suo Chromium, Lighthouse 12 tramite `npx -y lighthouse@12`
+- Node 22.23.5, npm 10.9.9, Playwright 1.60.0 con il suo Chromium, Lighthouse 12.8.2 tramite `npx -y lighthouse@12.8.2`
   (richiede rete, non è una dipendenza del repository).
 - Container Linux condiviso, Chromium headless: tempi e Lighthouse sono misure di laboratorio, confrontabili solo
   nello stesso ambiente e con mediana di 3.

@@ -13,7 +13,8 @@ Sostituisce gli inventari storici citati sopra.
 - **Hook:** 2 `PreToolUse`, `bash-policy` e `config-path-guard`, entrambi con `onFailure: block`.
 - **Lint:** `package.json` contiene `"lint": "eslint ."`, ma ESLint non è nelle dipendenze e non esiste una
   configurazione. `.claude/rules/testing.md` vieta di aggiungerlo. Va trattato come script morto e mai riportato
-  come controllo; la rimozione è una modifica a `package.json`, da approvare separatamente.
+  come controllo; la rimozione è una modifica a `package.json`, da approvare separatamente. *Aggiornamento:* rimosso
+  con approvazione dell'owner (commit `ea31e67`, 13 dicembre 2026).
 
 **Esito M0 (approvato dall'owner il 13 dicembre 2026).**
 - Nessun nuovo agente.
@@ -102,18 +103,24 @@ Checkout pulito su branch `feat/animapverse-2.0`, base aggiornata da origin/main
 
 ## Piano dettagliato M2 (da avviare con `/redesign-animapverse M2` dopo l'approvazione dei diff protetti)
 
-**Prerequisiti dell'owner.** Diff protetti proposti nella preparazione di M2 (report di sessione del 13 dicembre
-2026), da approvare prima di avviare M2:
-- **A** `.claude/rules/frontend.md`: token semantici al posto di "additive only", tema, header V15, navigazione mobile
+**Prerequisiti dell'owner.** Diff protetti proposti nella preparazione di M2 e approvati dall'owner il 13 dicembre 2026:
+- **A** (applicato, commit `61334c5`) `.claude/rules/frontend.md`: token semantici al posto di "additive only", tema, header V15, navigazione mobile
   e safe area, contrasto in entrambi i temi (scala `ink-*` solo per il codice non ancora migrato), `index.html` tra i
   percorsi della regola.
-- **B** `index.html` + `vercel.json`: script inline unico consenso + tema e sostituzione dell'hash in `script-src`
-  (review `security-devops`: approvata, CSP non indebolita). I due file cambiano sempre nello stesso commit.
-- **C** rimozione dello script `lint` da `package.json` (+ `CLAUDE.md` e `README.md`): indipendente dal restyling.
+- **B** (approvato, da applicare solo dentro M2) `index.html` + `vercel.json`: script inline unico consenso + tema e
+  sostituzione dell'hash in `script-src` con `sha256-HcTNuZVmYSgQkmUrsWeIhJj9BMv71JDz7hOa37xbVL0=` (review
+  `security-devops`: approvata, CSP non indebolita). I due file cambiano sempre nello stesso commit. Se lo script
+  definitivo differisce da quello revisionato, nuovo diff e nuovo hash all'owner prima di applicarlo. Verifica finale
+  di `security-devops`. Approvata anche l'estensione mirata di `scripts/test-seo.ts`, senza indebolire i controlli.
+- **C** (applicato, commit `ea31e67`) rimozione dello script `lint` da `package.json` (+ `CLAUDE.md` e `README.md`).
+- **Testi di privacy e cookie policy** nelle sei lingue: da preparare in M2 e approvare dall'owner prima di applicarli.
 - **Possibili diff protetti da decidere all'inizio di M2**, non a metà: lo script npm del generatore di accenti e del
   suo test (`package.json`); l'aggiunta del file di token generato all'elenco "Generated files" di `CLAUDE.md` e al
-  deny di `.claude/settings.json`. In alternativa il generatore gira dentro uno script di build già esistente. Prima di iniziare: `git fetch origin main`, confronto con `0b4a53e` separando i
-commit del sito da quelli delle automazioni social, nuovo `state-fingerprint`.
+  deny di `.claude/settings.json`. Preferenza dell'owner: integrare il generatore in uno script di build già
+  esistente; ogni altra modifica protetta si presenta prima come diff esatto.
+
+Prima di iniziare: `git fetch origin main`, confronto con `0b4a53e` separando i commit del sito da quelli delle
+automazioni social, nuovo `state-fingerprint`.
 
 **Sequenza** (edit serializzati, `frontend-specialist`; review `qa-performance-engineer` e `seo-growth-engineer`):
 1. **Token.** Variabili CSS semantiche in `src/styles/globals.css` (`:root` = scuro, `[data-theme=light]`) e mappatura in
