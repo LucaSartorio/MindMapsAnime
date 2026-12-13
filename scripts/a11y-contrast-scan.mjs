@@ -10,8 +10,9 @@
 //              si misura SOLO la porzione visibile (punto di composizione e foto dei pixel limitati a quella);
 //   overlay  — testo sotto uno o più strati semitrasparenti: testo e sfondo sono composti con quegli strati prima
 //              del rapporto, come li vede l'utente. Con sfondo ignoto (immagine) sotto un velo → "da verificare".
-// Un pannello è "opaco" se il suo fondo ha alpha ≥ 0,999 (opacità degli antenati compresa), se sfoca ciò che ha
-// sotto (`backdrop-filter`) o se è un'immagine/canvas/SVG: il testo sotto non è leggibile come testo.
+// Un pannello copre il testo se il suo fondo ha alpha ≥ 0,9 (opacità degli antenati compresa), se sfoca ciò che ha
+// sotto (`backdrop-filter`) o se è un'immagine/canvas/SVG: il testo sotto non è leggibile come testo. Gli strati
+// più trasparenti sono veli: il contrasto si misura attraverso di essi.
 
 /** Eseguito nella pagina (`page.evaluate(scanVisibleText, opts)`): valuta i testi visibili nella viewport corrente. */
 export function scanVisibleText(opts) {
@@ -79,7 +80,12 @@ export function scanVisibleText(opts) {
       const l = layerOf(e);
       const visibleLayer = (l.solid && l.solid.a > 0.001) || l.stops?.some((s) => s.a > 0.001) || l.unknown;
       if (!visibleLayer) continue;
-      if (l.blur || l.unknown || (l.solid && l.solid.a >= 0.999)) return { opaque: true, stack, idx };
+      // Pannello (α ≥ 0,9, es. i controlli zoom `bg-ink-900/90` sopra i pin): il testo sotto non è leggibile, è
+      // occlusione e non un velo. Sotto 0,9 è un velo (scrim, vetro): si misura attraverso. Prima di questa
+      // classificazione ogni strato oltre 0,6 bastava a scartare il testo.
+      if (l.blur || l.unknown || (l.solid && l.solid.a >= 0.9)) return { opaque: true, stack, idx };
+      const cls = (e.getAttribute('class') || '').split(/\s+/).filter((c) => /^(bg-|backdrop|opacity|fixed|absolute)/.test(c)).join('.');
+      l.desc = `${e.tagName.toLowerCase()}${cls ? '.' + cls : ''}${e.getAttribute('aria-label') ? `[${e.getAttribute('aria-label')}]` : ''} α${(l.solid?.a ?? 0).toFixed(2)}`;
       veils.push(l);
     }
     return { opaque: false, veils, stack, idx };
@@ -170,7 +176,7 @@ export function scanVisibleText(opts) {
     const y = Math.min(Math.max((sub.top + sub.bottom) / 2, 0), vh - 1);
     const pt = above(el, x, y);
     const veils = pt.opaque ? [] : pt.veils;
-    if (veils.length) rec.overlay = `${veils.length} strato/i semitrasparente/i sopra il testo`;
+    if (veils.length) rec.overlay = veils.map((v) => v.desc).join(' + ');
     // Sfondo: elementi sotto il testo, dall'alto, fino al primo opaco. Ogni livello è un colore pieno (con alpha)
     // e/o un gradiente (tutti i suoi stop). Sotto un contenuto ignoto (immagine, canvas, SVG) si valutano i due
     // estremi, nero e bianco: il risultato è un INTERVALLO.

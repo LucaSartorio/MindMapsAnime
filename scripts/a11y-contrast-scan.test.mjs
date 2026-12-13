@@ -104,6 +104,22 @@ test('pannello con sfocatura sopra il testo: coperto (non leggibile come testo)'
   assert.equal(rec.status, 'coperto');
 });
 
+test('pannello quasi opaco (α 0,9) sopra il testo: coperto; velo al 75 %: misurato', async () => {
+  const panel = await recordOf(
+    '<p class="t" style="color:#eee;background:#111">Sotto il pannello</p>' +
+      '<div style="position:fixed;left:0;top:0;width:300px;height:60px;background:rgba(17,18,22,.9)"></div>',
+    'Sotto il pannello',
+  );
+  assert.equal(panel.status, 'coperto');
+  const veil = await recordOf(
+    '<p class="t" style="color:#eee;background:#111">Sotto lo scrim</p>' +
+      '<div style="position:fixed;inset:0;background:rgba(0,0,0,.75)"></div>',
+    'Sotto lo scrim',
+  );
+  assert.ok(veil.overlay);
+  assert.equal(veil.status, 'insufficiente', JSON.stringify(veil));
+});
+
 test('contrasto realmente insufficiente: "insufficiente"', async () => {
   const rec = await recordOf('<p class="t" style="color:#777;background:#888">Poco contrasto</p>', 'Poco contrasto');
   assert.equal(rec.status, 'insufficiente');
