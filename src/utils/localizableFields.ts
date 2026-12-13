@@ -144,8 +144,19 @@ export interface LocalizableIssue {
 // "Bell-mère" conterrebbe la parola "è").
 const IT_WORDS = /(?<!\p{L})(il|lo|gli|della|dello|delle|degli|dei|che|per|con|nel|nella|sono|è|una|anche|dopo|contro|suo|sua|viene)(?!\p{L})/iu;
 const EN_WORDS = /(?<!\p{L})(the|and|of|with|his|her|who|after|against|which|from|their|is)(?!\p{L})/iu;
-export const looksItalian = (s: string) => s.length > 25 && IT_WORDS.test(s) && !EN_WORDS.test(s);
-export const looksEnglish = (s: string) => s.length > 25 && EN_WORDS.test(s) && !IT_WORDS.test(s);
+// Le parentesi BREVI non contano: di solito sono un titolo originale o un alias
+// ("Toneri minaccia la Terra (The Last)", "Nelliel Tu Odelschwanck (Nel)"), che
+// farebbe sembrare il campo nella lingua sbagliata. Quelle lunghe (frasi intere)
+// restano: una frase nella lingua sbagliata fra parentesi va segnalata.
+const withoutParentheticals = (s: string) => s.replace(/\([^()]{1,40}\)/g, ' ');
+export const looksItalian = (s: string) => {
+  const t = withoutParentheticals(s);
+  return t.trim().length > 25 && IT_WORDS.test(t) && !EN_WORDS.test(t);
+};
+export const looksEnglish = (s: string) => {
+  const t = withoutParentheticals(s);
+  return t.trim().length > 25 && EN_WORDS.test(t) && !IT_WORDS.test(t);
+};
 
 function valuesAt(obj: unknown, path: string): unknown[] {
   const [head, ...rest] = path.split('.');

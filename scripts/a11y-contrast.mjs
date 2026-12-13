@@ -6,7 +6,7 @@
  *   npm run audit:contrast                       # in un altro
  *
  * Variabili: BASE (default http://localhost:4173), PW_CHROME (eseguibile
- * Chromium, se quello di Playwright non è installato), CONTRAST_JSON (file in cui
+ * Chromium; senza, quello di Playwright o un chromium in PLAYWRIGHT_BROWSERS_PATH), CONTRAST_JSON (file in cui
  * salvare il dettaglio), ONLY (regex: esegue solo gli scenari con quel nome).
  *
  * Perché non basta `audit:a11y`: axe-core segna come "incomplete" (non come
@@ -34,6 +34,7 @@
 import { chromium } from 'playwright';
 import { PNG } from 'pngjs';
 import { readFileSync, writeFileSync } from 'node:fs';
+import { launchChromium } from './chromium-launch.mjs';
 
 const BASE = process.env.BASE || 'http://localhost:4173';
 const AXE = readFileSync('node_modules/axe-core/axe.min.js', 'utf8');
@@ -540,8 +541,7 @@ async function runAxe(page) {
   })), AXE_TAGS);
 }
 
-const exe = process.env.PW_CHROME;
-const browser = await chromium.launch(exe ? { executablePath: exe } : {});
+const browser = await launchChromium(chromium);
 const report = { scenarios: [], records: [] };
 // ONLY=<regex>: esegue solo gli scenari il cui nome corrisponde (per ripetere un caso).
 const only = process.env.ONLY ? new RegExp(process.env.ONLY, 'i') : null;

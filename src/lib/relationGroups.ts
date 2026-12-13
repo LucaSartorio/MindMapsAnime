@@ -1,3 +1,4 @@
+import type { TFunction } from 'i18next';
 import type { WorldDataset } from '@/types';
 import type { SupportedLocale } from '@/types/i18n';
 import {
@@ -24,7 +25,7 @@ export interface RelationGroup {
   refs: EntityRef[];
 }
 
-type Translate = (key: string, opts?: Record<string, unknown>) => string;
+type Translate = TFunction;
 
 export type GroupKind =
   | 'connectedPlaces'

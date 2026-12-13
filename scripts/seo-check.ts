@@ -27,6 +27,7 @@
  *    lingua|mondo|tipo rispetto a `scripts/seo-baseline.json`. Con
  *    `--update-baseline` (`npm run seo:baseline`) riscrive la baseline.
  */
+import { createHash } from 'node:crypto';
 import { existsSync, readFileSync, readdirSync, statSync, writeFileSync } from 'node:fs';
 import { dirname, join, relative, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -257,7 +258,33 @@ interface VercelRedirect {
 const vercel = JSON.parse(readFileSync(join(ROOT, 'vercel.json'), 'utf8')) as {
   rewrites?: { source: string; destination: string }[];
   redirects?: VercelRedirect[];
+  headers?: { source: string; headers: { key: string; value: string }[] }[];
 };
+
+// Content-Security-Policy (vercel.json): ogni <script> inline eseguibile di ogni
+// pagina (oggi lo script del consenso cookie in index.html) deve avere il suo
+// hash in `script-src`, altrimenti il browser lo blocca in produzione senza che
+// nient'altro se ne accorga. Se lo script cambia: aggiorna l'hash indicato qui.
+{
+  const csp = vercel.headers
+    ?.find((h) => h.source === '/(.*)')
+    ?.headers.find((h) => h.key.toLowerCase() === 'content-security-policy')?.value;
+  if (!csp) err('vercel.json: manca la Content-Security-Policy globale (source "/(.*)")');
+  else {
+    // Nome esatto: `script-src-elem`/`script-src-attr` sono direttive diverse.
+    const scriptSrc = csp.split(';').map((d) => d.trim()).find((d) => d.split(/\s+/)[0] === 'script-src') ?? '';
+    const missing = new Map<string, string>();
+    for (const f of htmlFiles) {
+      for (const m of readFileSync(f, 'utf8').matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/g)) {
+        const attrs = m[1];
+        if (/\bsrc=/.test(attrs) || /type="application\/ld\+json"/.test(attrs)) continue;
+        const hash = `'sha256-${createHash('sha256').update(m[2]).digest('base64')}'`;
+        if (!scriptSrc.includes(hash) && !missing.has(hash)) missing.set(hash, relative(DIST, f));
+      }
+    }
+    for (const [hash, file] of missing) err(`CSP: script inline di ${file} non autorizzato, aggiungi ${hash} a script-src in vercel.json`);
+  }
+}
 for (const rw of vercel.rewrites ?? []) {
   if (/index\.html$/.test(rw.destination)) err(`vercel.json: rewrite catch-all verso ${rw.destination} (soft-404: ogni URL risponderebbe 200)`);
 }

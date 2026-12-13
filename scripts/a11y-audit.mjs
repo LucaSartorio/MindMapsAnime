@@ -1,10 +1,11 @@
 import { chromium } from 'playwright-core';
 import { readFileSync, writeFileSync } from 'node:fs';
+import { launchChromium } from './chromium-launch.mjs';
 
 // Audit a11y automatico (WCAG 2.2 A/AA) con axe-core su pagine e stati dell'interfaccia.
 // Uso: avvia `npm run preview:static` in un terminale, poi `npm run audit:a11y`.
 // Variabili: BASE (url del preview), PW_CHROME (path eseguibile Chromium; senza, quello
-// installato da Playwright), REPORT (path di un report JSON, facoltativo).
+// installato da Playwright o un chromium in PLAYWRIGHT_BROWSERS_PATH), REPORT (path di un report JSON, facoltativo).
 //
 // Ogni scenario dichiara lo STATO che deve raggiungere (`expect`): se un'azione fallisce
 // o lo stato non viene raggiunto lo scenario è "fallito" (non verificato) e l'audit esce
@@ -18,7 +19,6 @@ import { readFileSync, writeFileSync } from 'node:fs';
 //   - scenari falliti (bloccanti).
 const AXE = readFileSync('node_modules/axe-core/axe.min.js', 'utf8');
 const BASE = process.env.BASE || 'http://localhost:4173';
-const EXE = process.env.PW_CHROME;
 const TAGS = ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'];
 
 const DESKTOP = { width: 1280, height: 900 };
@@ -209,7 +209,7 @@ function ownChecks() {
   return out;
 }
 
-const b = await chromium.launch(EXE ? { executablePath: EXE } : {});
+const b = await launchChromium(chromium);
 const agg = new Map();
 const failed = [];
 const incompleteByRule = new Map();

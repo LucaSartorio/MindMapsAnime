@@ -14,6 +14,7 @@
  * euristici (testo EN che sembra italiano e simili).
  */
 import { animeWorlds } from '../src/data/worlds';
+import { EAGER_WORLD_TEXTS } from '../src/data/worldTexts/eager';
 import { hasWorldDataset, loadWorldDatasetWithTranslations, worldTranslationLocales } from '../src/data/registry';
 import { getLocalizedText } from '../src/utils/localization';
 import { validateUiKeys, validateDatasetI18n, datasetCoverage } from '../src/utils/validateI18n';
@@ -43,6 +44,37 @@ lines.push('--- Chiavi UI (bloccante: tutte le lingue allineate) ---');
 lines.push(`Errors  : ${ui.errors.length}`);
 for (const e of ui.errors) lines.push(`[ERR ] ${e.code} · ${e.message}`);
 lines.push('');
+
+// Registro mondi: IT/EN in src/data/worlds.ts, le altre lingue in src/data/worldTexts/<lang>.ts (già
+// applicate qui da eager.ts). Ogni campo presente deve esistere in tutte le lingue, e ogni file lingua
+// deve riferirsi solo a mondi registrati (uno slug sbagliato sparirebbe in silenzio).
+{
+  const errs: string[] = [];
+  const slugs = new Set(animeWorlds.map((w) => w.slug));
+  for (const w of animeWorlds) {
+    for (const field of ['title', 'subtitle', 'description'] as const) {
+      const v = w[field];
+      if (v === undefined) continue;
+      if (typeof v === 'string') { errs.push(`${w.slug}.${field}: stringa semplice, serve { it, en, … }`); continue; }
+      const missing = SUPPORTED_LOCALES.filter((l) => !(v as Partial<Record<SupportedLocale, string>>)[l]?.trim());
+      if (missing.length) errs.push(`${w.slug}.${field}: manca ${missing.join(', ')} (IT/EN in worlds.ts, il resto in worldTexts/<lang>.ts)`);
+    }
+  }
+  for (const [locale, texts] of Object.entries(EAGER_WORLD_TEXTS)) {
+    for (const [slug, entry] of Object.entries(texts ?? {})) {
+      const world = animeWorlds.find((w) => w.slug === slug);
+      if (!world) { errs.push(`worldTexts/${locale}.ts: mondo sconosciuto "${slug}"`); continue; }
+      for (const field of Object.keys(entry) as (keyof typeof entry)[]) {
+        if (typeof world[field] !== 'object') errs.push(`worldTexts/${locale}.ts: ${slug}.${field} senza il campo IT/EN in worlds.ts (verrebbe ignorato)`);
+      }
+    }
+  }
+  blocking += errs.length;
+  lines.push('--- Registro mondi (bloccante: title/subtitle/description in tutte le lingue) ---');
+  lines.push(`Errors  : ${errs.length}`);
+  for (const e of errs) lines.push(`[ERR ] ${e}`);
+  lines.push('');
+}
 
 lines.push('--- Contenuti dei dataset (bloccante: ogni testo narrativo in IT **e** EN) ---');
 for (const [label, ds] of datasets) {

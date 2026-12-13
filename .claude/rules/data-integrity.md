@@ -23,7 +23,7 @@ progress of a world live in `docs/world-pipeline/<slug>.md` (README there). Dete
 - **References by string `id`**: when adding/removing an entity update every referencing array; never rename an id
   (slugs and URLs derive from it). Use `buildIndexes` maps instead of repeated `.find()` in render.
 - **`WorldConfig` holds everything that varies per work** (power-system term/categories/attribute, hand seals, rank,
-  ranks, roles, nation/places/factions terms, featured, map markers), resolved through `src/lib/worldConfig.ts`;
+  ranks, roles, nation/places/factions terms, featured, map markers, series filter), resolved through `src/lib/worldConfig.ts`;
   label cascade config → known maps (`localization.ts`) → `humanizeId()`. Widened enum fields (`Jutsu.type`,
   `chakraNature`, `classification`, `Character.role`, `ninjaRank`, `Faction.type`) take free strings: never extend a
   global union for one world. Filter/legend options are derived from the data.
@@ -52,7 +52,8 @@ progress of a world live in `docs/world-pipeline/<slug>.md` (README there). Dete
 ## Adding a new world (use `/add-anime-world`, which runs these steps in resumable batches)
 
 1. Register the world in `src/data/worlds.ts` (id, slug, **`urlSlug`** — kebab-case, permanent —, `status`, `theme`,
-   map level ids, real `metadata.author/publisher`) and its `config: WorldConfig`.
+   map level ids, real `metadata.author/publisher`, `title`/`subtitle`/`description` in `it`/`en`) and its
+   `config: WorldConfig`; the same three texts in `ja/fr/de/es` go in `src/data/worldTexts/<lang>.ts` (same `slug`).
 2. Create `src/data/<slug>/` with the entity files and an `index.ts` exporting `<slug>Dataset: WorldDataset`.
 3. Add its loader in `src/data/registry.ts`; flip `status` to `'available'` only when the world is ready and the
    owner approves. Write all narrative fields as `{ it, en }`.

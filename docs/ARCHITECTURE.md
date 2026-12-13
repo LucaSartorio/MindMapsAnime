@@ -26,7 +26,9 @@ Each world is a single `WorldDataset` object (shape in `src/types/index.ts`): `w
 `arcs`, `events`, `routes`, `jutsu?`, `assets`. The flow:
 
 - `src/data/worlds.ts` — world metadata registry (`animeWorlds`): `status`, `theme`, and the
-  per-world `config: WorldConfig`.
+  per-world `config: WorldConfig`. Its `title`/`subtitle`/`description` hold only `it`/`en`; the
+  `ja/fr/de/es` texts live in `src/data/worldTexts/<lang>.ts`, applied eagerly in Node/SSR and loaded
+  with the UI language in the browser, so the initial client bundle carries two languages, not six.
 - `src/data/<slug>/index.ts` — assembles and exports `<slug>Dataset: WorldDataset`. (Naruto's
   index merges `clans + factions` into `factions`, and `routes + characterRoutes` into `routes`.)
 - `src/data/registry.ts` — lazy loaders keyed by the INTERNAL slug (`loadWorldDataset(slug)`,
@@ -108,7 +110,8 @@ Everything that varies per work is centralized in `AnimeWorld.config` (`WorldCon
 ### Adding a new world
 
 1. Register the world in `src/data/worlds.ts` (id, slug, **`urlSlug`** — kebab-case, permanent —,
-   `status`, `theme`, map level ids, real `metadata.author/publisher`) and add its
+   `status`, `theme`, map level ids, real `metadata.author/publisher`, it/en `title`/`subtitle`/`description`,
+   the other four languages in `src/data/worldTexts/<lang>.ts`) and add its
    `config: WorldConfig` (power-system `term`/categories, ranks, roles, facet terms, featured).
 2. Create `src/data/<slug>/` with the entity files (`assets`, `mapLevels`, `mapConstants`, `nations`,
    `boundaries`, `locations`, `characters`, `factions`/`clans`, `arcs`, `events`, `routes`, abilities…)

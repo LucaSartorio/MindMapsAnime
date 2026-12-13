@@ -2139,7 +2139,7 @@ export const dragonballEvents: TimelineEvent[] = [
       it: "Film: liberato dal carillon di Tapion, il mostro Hirudegarn devasta la città. Goku Super Saiyan 3 lo distrugge con il Pugno del Drago.",
       en: "Movie: freed from Tapion's music box, the monster Hirudegarn ravages the city. Super Saiyan 3 Goku destroys it with the Dragon Fist.",
     },
-    period: { it: 'Film · Wrath of the Dragon', en: 'Movie · Wrath of the Dragon' },
+    period: { it: "Film · L'irriducibile bio-combattente", en: 'Movie · Wrath of the Dragon' },
     arcId: 'arc-dbz-movie-wrath-of-dragon',
     characterIds: ['char-dbz-goku', 'char-dbz-hirudegarn', 'char-dbz-tapion', 'char-dbz-trunks'],
     animeEpisodes: ['Film: Wrath of the Dragon (1995)'],

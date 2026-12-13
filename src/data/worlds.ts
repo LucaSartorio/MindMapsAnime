@@ -24,7 +24,10 @@ import {
   JJK_TECHNIQUE_CATEGORIES,
 } from '@/data/jujutsukaisen/config';
 import { FMA_ABILITY_CATEGORIES, FMA_ROLES } from '@/data/fullmetalalchemist/config';
+import { NARUTO_SERIES } from '@/data/naruto/config';
 import { SL_ABILITY_CATEGORIES, SL_RANKS, SL_ROLES } from '@/data/sololeveling/config';
+import { EAGER_WORLD_TEXTS } from '@/data/worldTexts/eager';
+import { applyWorldTexts, type WorldTextLocale } from '@/data/worldTexts/types';
 
 /**
  * Registro generico di tutti gli anime/manga supportati o pianificati.
@@ -32,6 +35,9 @@ import { SL_ABILITY_CATEGORIES, SL_RANKS, SL_ROLES } from '@/data/sololeveling/c
  *
  * Per "available" è richiesto anche un dataset completo in src/data/<slug>/index.ts
  * e una registrazione in src/data/registry.ts.
+ *
+ * `title`/`subtitle`/`description`: qui solo IT/EN; JA/FR/DE/ES in `src/data/worldTexts/<lang>.ts`
+ * (stesso `slug`), così il bundle client iniziale non porta quattro lingue che non mostra.
  */
 export const animeWorlds: AnimeWorld[] = [
   {
@@ -43,26 +49,14 @@ export const animeWorlds: AnimeWorld[] = [
     title: {
       it: 'Naruto',
       en: 'Naruto',
-      ja: 'NARUTO -ナルト-',
-      fr: 'Naruto',
-      de: 'Naruto',
-      es: 'Naruto',
     },
     subtitle: {
       it: 'Nazioni Elementali · Mondo Ninja',
       en: 'Elemental Nations · Ninja World',
-      ja: '五大国 · 忍の世界',
-      fr: 'Nations Élémentaires · Monde des ninjas',
-      de: 'Elementarnationen · Ninja-Welt',
-      es: 'Naciones Elementales · Mundo ninja',
     },
     description: {
       it: 'Esplora le Nazioni Elementali, i Cinque Villaggi Nascosti e i percorsi dei ninja più iconici. Dalle missioni nel Paese delle Onde alla Quarta Guerra Ninja.',
       en: 'Explore the Elemental Nations, the Five Hidden Villages and the journeys of the most iconic ninja. From the Land of Waves to the Fourth Shinobi World War.',
-      ja: '五大国、五大忍村、そして最も象徴的な忍たちの歩みを探索しよう。波の国での任務から第四次忍界大戦まで。',
-      fr: 'Explorez les Nations Élémentaires, les Cinq Villages Cachés et les parcours des ninjas les plus emblématiques. Des missions au Pays des Vagues à la Quatrième Grande Guerre Ninja.',
-      de: 'Erkunde die Elementarnationen, die Fünf Verborgenen Dörfer und die Wege der ikonischsten Ninja. Von den Missionen im Land der Wellen bis zum Vierten Ninja-Weltkrieg.',
-      es: 'Explora las Naciones Elementales, las Cinco Aldeas Ocultas y los caminos de los ninjas más icónicos. Desde las misiones en el País de las Olas hasta la Cuarta Gran Guerra Ninja.',
     },
     status: 'available',
     theme: {
@@ -98,6 +92,7 @@ export const animeWorlds: AnimeWorld[] = [
         { id: 'jinchuriki', label: 'Jinchūriki' },
         { id: 'akatsuki', label: 'Akatsuki' },
       ],
+      series: NARUTO_SERIES,
       mapMarkers: [
         {
           id: 'life-and-death',
@@ -146,26 +141,14 @@ export const animeWorlds: AnimeWorld[] = [
     title: {
       it: 'Hunter x Hunter',
       en: 'Hunter x Hunter',
-      ja: 'HUNTER×HUNTER',
-      fr: 'Hunter x Hunter',
-      de: 'Hunter x Hunter',
-      es: 'Hunter x Hunter',
     },
     subtitle: {
       it: 'Un mondo di Hunter',
       en: 'A world of Hunters',
-      ja: 'ハンターたちの世界',
-      fr: 'Un monde de Hunters',
-      de: 'Eine Welt der Hunter',
-      es: 'Un mundo de Hunters',
     },
     description: {
       it: 'Il mondo di Gon, Killua e degli Hunter. Personaggi, tecniche Nen, fazioni, archi narrativi e la mappa del Mondo Conosciuto: continenti, nazioni, Lago Mobius e Continente Oscuro.',
       en: 'Gon, Killua and the Hunters\' world. Characters, Nen techniques, factions, story arcs and the map of the Known World: continents, nations, Lake Mobius and the Dark Continent.',
-      ja: 'ゴン、キルア、そしてハンターたちの世界。キャラクター、念能力、勢力、物語の章、そして「知られている世界」の地図——大陸、国、ミョビウス湖、そして暗黒大陸。',
-      fr: 'Le monde de Gon, Killua et des Hunters. Personnages, techniques de Nen, factions, arcs narratifs et la carte du Monde Connu : continents, nations, lac Mobius et Continent Obscur.',
-      de: 'Die Welt von Gon, Killua und den Huntern. Charaktere, Nen-Techniken, Fraktionen, Handlungsbögen und die Karte der Bekannten Welt: Kontinente, Nationen, Mobius-See und Dunkler Kontinent.',
-      es: 'El mundo de Gon, Killua y los Hunters. Personajes, técnicas Nen, facciones, arcos narrativos y el mapa del Mundo Conocido: continentes, naciones, lago Mobius y el Continente Oscuro.',
     },
     status: 'available',
     theme: {
@@ -240,26 +223,14 @@ export const animeWorlds: AnimeWorld[] = [
     title: {
       it: 'One Piece',
       en: 'One Piece',
-      ja: 'ONE PIECE',
-      fr: 'One Piece',
-      de: 'One Piece',
-      es: 'One Piece',
     },
     subtitle: {
       it: 'Grand Line · Era della Pirateria',
       en: 'Grand Line · The Pirate Era',
-      ja: 'グランドライン · 大海賊時代',
-      fr: 'Grand Line · L’ère de la piraterie',
-      de: 'Grand Line · Ära der Piraten',
-      es: 'Grand Line · La era de la piratería',
     },
     description: {
       it: 'Il mondo di Rufy e della ciurma di Cappello di Paglia. Naviga la Grand Line, da East Blue a Wano, tra le isole dei quattro Mari, Paradise, il New World e la rotta verso il One Piece.',
       en: 'Luffy and the Straw Hat crew\'s world. Sail the Grand Line, from East Blue to Wano, across the islands of the four Seas, Paradise, the New World and the route toward the One Piece.',
-      ja: 'ルフィと麦わらの一味の世界。イーストブルーからワノ国まで、四つの海の島々、楽園、新世界、そしてひとつなぎの大秘宝へ続く航路を旅しよう。',
-      fr: 'Le monde de Luffy et de l’équipage au Chapeau de Paille. Naviguez sur Grand Line, d’East Blue à Wano, à travers les îles des quatre mers, Paradise, le Nouveau Monde et la route vers le One Piece.',
-      de: 'Die Welt von Ruffy und der Strohhutbande. Segle über die Grand Line, von East Blue bis Wano, durch die Inseln der vier Meere, Paradise, die Neue Welt und die Route zum One Piece.',
-      es: 'El mundo de Luffy y la tripulación del Sombrero de Paja. Navega por Grand Line, desde East Blue hasta Wano, entre las islas de los cuatro mares, Paradise, el Nuevo Mundo y la ruta hacia el One Piece.',
     },
     status: 'available',
     theme: {
@@ -354,26 +325,14 @@ export const animeWorlds: AnimeWorld[] = [
     title: {
       it: 'Dragon Ball',
       en: 'Dragon Ball',
-      ja: 'ドラゴンボール',
-      fr: 'Dragon Ball',
-      de: 'Dragon Ball',
-      es: 'Dragon Ball',
     },
     subtitle: {
       it: 'Sfere del Drago · Arti Marziali',
       en: 'Dragon Balls · Martial Arts',
-      ja: 'ドラゴンボール · 武術',
-      fr: 'Dragon Balls · Arts martiaux',
-      de: 'Dragon Balls · Kampfkunst',
-      es: 'Bolas de Dragón · Artes marciales',
     },
     description: {
       it: 'Il mondo di Goku: dalla ricerca delle sette Sfere del Drago ai tornei di arti marziali, dagli scontri contro Freezer, Cell e Majin Bu fino al Torneo del Potere di Dragon Ball Super.',
       en: 'Goku\'s world: from the search for the seven Dragon Balls to the martial arts tournaments, from the battles against Frieza, Cell and Majin Buu up to the Tournament of Power in Dragon Ball Super.',
-      ja: '悟空の世界。七つのドラゴンボール探しから天下一武道会、フリーザ・セル・魔人ブウとの戦い、そして『ドラゴンボール超』の力の大会まで。',
-      fr: 'Le monde de Goku : de la quête des sept Dragon Balls aux tournois d’arts martiaux, des combats contre Freezer, Cell et Majin Boo jusqu’au Tournoi du Pouvoir de Dragon Ball Super.',
-      de: 'Die Welt von Son-Goku: von der Suche nach den sieben Dragon Balls über die Kampfsportturniere und die Kämpfe gegen Freezer, Cell und Boo bis zum Turnier der Kraft in Dragon Ball Super.',
-      es: 'El mundo de Goku: desde la búsqueda de las siete Bolas de Dragón hasta los torneos de artes marciales, de los combates contra Freezer, Cell y Bu hasta el Torneo de Poder de Dragon Ball Super.',
     },
     status: 'available',
     theme: {
@@ -477,26 +436,14 @@ export const animeWorlds: AnimeWorld[] = [
     title: {
       it: 'L’Attacco dei Giganti',
       en: 'Attack on Titan',
-      ja: '進撃の巨人',
-      fr: 'L’Attaque des Titans',
-      de: 'Attack on Titan',
-      es: 'Ataque a los Titanes',
     },
     subtitle: {
       it: 'Mura e Giganti',
       en: 'Walls and Titans',
-      ja: '壁と巨人',
-      fr: 'Murs et Titans',
-      de: 'Mauern und Titanen',
-      es: 'Muros y Titanes',
     },
     description: {
       it: "Il mondo di Attack on Titan ricostruito in sette mappe originali: la Terra capovolta con Marley, il Medio Oriente e Hizuru, l'isola di Paradis, le tre Mura in scala con i dodici distretti, Shiganshina, Trost, Liberio e i Sentieri. Eren, Mikasa, Armin e il Corpo di Ricerca, i Nove Giganti e i loro detentori, i Guerrieri di Marley, gli Ackerman e la famiglia reale, dalla caduta di Wall Maria fino al Boato della Terra.",
       en: "Attack on Titan's world rebuilt across seven original maps: the upside-down Earth with Marley, the Mid-East and Hizuru, Paradis Island, the three Walls to scale with their twelve districts, Shiganshina, Trost, Liberio and the Paths. Eren, Mikasa, Armin and the Survey Corps, the Nine Titans and their holders, Marley's Warriors, the Ackermans and the royal family, from the fall of Wall Maria to the Rumbling.",
-      ja: '『進撃の巨人』の世界を7枚のオリジナル地図で再構成：マーレ、中東連合、ヒィズルのある逆さまの地球、パラディ島、12の城壁都市を備えた縮尺通りの三重の壁、シガンシナ区、トロスト区、レベリオ、そして「道」。エレン、ミカサ、アルミンと調査兵団、九つの巨人とその継承者、マーレの戦士、アッカーマン家と王家——ウォール・マリア陥落から地鳴らしまで。',
-      fr: 'Le monde de L’Attaque des Titans reconstruit en sept cartes originales : la Terre renversée avec Marley, le Moyen-Orient et Hizuru, l’île du Paradis, les trois Murs à l’échelle avec leurs douze districts, Shiganshina, Trost, Liberio et les Chemins. Eren, Mikasa, Armin et le Bataillon d’exploration, les Neuf Titans et leurs détenteurs, les Guerriers de Mahr, les Ackerman et la famille royale, de la chute du Mur Maria au Grand Terrassement.',
-      de: 'Die Welt von Attack on Titan in sieben originalen Karten rekonstruiert: die auf den Kopf gestellte Erde mit Marley, dem Nahen Osten und Hizuru, die Insel Paradis, die drei Mauern maßstabsgetreu mit ihren zwölf Bezirken, Shiganshina, Trost, Liberio und die Pfade. Eren, Mikasa, Armin und der Aufklärungstrupp, die Neun Titanen und ihre Träger, Marleys Krieger, die Ackermans und die Königsfamilie – vom Fall der Mauer Maria bis zum Grollen der Erde.',
-      es: 'El mundo de Ataque a los Titanes reconstruido en siete mapas originales: la Tierra invertida con Marley, Oriente Medio y Hizuru, la isla de Paradis, los tres Muros a escala con sus doce distritos, Shiganshina, Trost, Liberio y los Caminos. Eren, Mikasa, Armin y el Cuerpo de Exploración, los Nueve Titanes y sus portadores, los Guerreros de Marley, los Ackerman y la familia real, desde la caída del Muro María hasta el Retumbar.',
     },
     status: 'available',
     coverAssetId: 'aot-cover-placeholder',
@@ -587,26 +534,14 @@ export const animeWorlds: AnimeWorld[] = [
     title: {
       it: 'Bleach',
       en: 'Bleach',
-      ja: 'BLEACH',
-      fr: 'Bleach',
-      de: 'Bleach',
-      es: 'Bleach',
     },
     subtitle: {
       it: 'Soul Society · Shinigami',
       en: 'Soul Society · Soul Reapers',
-      ja: '尸魂界 · 死神',
-      fr: 'Soul Society · Shinigami',
-      de: 'Soul Society · Shinigami',
-      es: 'Sociedad de Almas · Segadores de almas',
     },
     description: {
       it: 'I tre mondi di Bleach ricostruiti in una mappa originale: Karakura e il Mondo dei Vivi, la Soul Society con il Seireitei e i 320 distretti del Rukongai, Hueco Mundo e Las Noches, il Dangai, il Reiōkyū e il Jigoku. Ichigo e lo Shinigami sostituto, il Gotei 13 con tutte le Zanpakutō, Shikai e Bankai, gli Espada di Aizen e i Quincy del Wandenreich, fino alla Guerra dei Mille Anni.',
       en: "Bleach's three worlds rebuilt as an original map: Karakura and the World of the Living, the Soul Society with the Seireitei and the Rukongai's 320 districts, Hueco Mundo and Las Noches, the Dangai, the Reiōkyū and Hell. Ichigo the Substitute Soul Reaper, the Gotei 13 with every Zanpakutō, Shikai and Bankai, Aizen's Espada and the Wandenreich's Quincy, all the way to the Thousand-Year Blood War.",
-      ja: '『BLEACH』の三界をオリジナル地図で再構成：空座町と現世、瀞霊廷と流魂街320地区からなる尸魂界、虚圏と虚夜宮、断界、霊王宮、そして地獄。死神代行・黒崎一護、全ての斬魄刀・始解・卍解を擁する護廷十三隊、藍染の十刃、見えざる帝国の滅却師、そして千年血戦篇まで。',
-      fr: 'Les trois mondes de Bleach reconstruits sur une carte originale : Karakura et le Monde des Vivants, la Soul Society avec le Seireitei et les 320 districts du Rukongai, le Hueco Mundo et Las Noches, le Dangai, le Reiōkyū et l’Enfer. Ichigo le Shinigami remplaçant, le Gotei 13 avec tous les Zanpakutō, Shikai et Bankai, les Espada d’Aizen et les Quincy du Wandenreich, jusqu’à la Guerre Sanglante de Mille Ans.',
-      de: 'Die drei Welten von Bleach als originale Karte rekonstruiert: Karakura und die Welt der Lebenden, die Soul Society mit Seireitei und den 320 Bezirken des Rukongai, Hueco Mundo und Las Noches, das Dangai, der Reiōkyū und die Hölle. Ichigo, der Ersatz-Shinigami, die Gotei 13 mit allen Zanpakutō, Shikai und Bankai, Aizens Espada und die Quincy des Wandenreich – bis zum Tausendjährigen Blutkrieg.',
-      es: 'Los tres mundos de Bleach reconstruidos en un mapa original: Karakura y el Mundo de los Vivos, la Sociedad de Almas con el Seireitei y los 320 distritos del Rukongai, Hueco Mundo y Las Noches, el Dangai, el Reiōkyū y el Infierno. Ichigo, el Shinigami sustituto, el Gotei 13 con todas las Zanpakutō, Shikai y Bankai, los Espada de Aizen y los Quincy del Wandenreich, hasta la Guerra Sangrienta de los Mil Años.',
     },
     status: 'available',
     coverAssetId: 'bl-cover-placeholder',
@@ -695,26 +630,14 @@ export const animeWorlds: AnimeWorld[] = [
     title: {
       it: 'Fullmetal Alchemist',
       en: 'Fullmetal Alchemist',
-      ja: '鋼の錬金術師',
-      fr: 'Fullmetal Alchemist',
-      de: 'Fullmetal Alchemist',
-      es: 'Fullmetal Alchemist',
     },
     subtitle: {
       it: 'Amestris · Scambio Equivalente',
       en: 'Amestris · Equivalent Exchange',
-      ja: 'アメストリス · 等価交換',
-      fr: 'Amestris · Échange équivalent',
-      de: 'Amestris · Äquivalenter Tausch',
-      es: 'Amestris · Intercambio equivalente',
     },
     description: {
       it: "Amestris ricostruita in una mappa originale: le cinque aree con Central City, Resembool, Ishval, Dublith e la fortezza di Briggs, i paesi vicini e il deserto di Xerxes verso Xing. Edward e Alphonse Elric e la ricerca della Pietra Filosofale, l'esercito e gli Alchimisti di Stato, gli Homunculi e Father, dalla guerra di Ishval al Giorno Promesso, più il film «La Stella Sacra di Milos».",
       en: "Amestris rebuilt in an original map: the five areas with Central City, Resembool, Ishval, Dublith and the fortress of Briggs, the neighbouring countries and the desert of Xerxes toward Xing. Edward and Alphonse Elric and the search for the Philosopher's Stone, the military and the State Alchemists, the Homunculi and Father, from the Ishvalan war to the Promised Day, plus the film The Sacred Star of Milos.",
-      ja: 'オリジナル地図で再構成したアメストリス：セントラル、リゼンブール、イシュヴァール、ダブリス、ブリッグズ要塞を擁する五つの地方、近隣諸国、そしてシンへ続くクセルクセスの砂漠。エドワードとアルフォンス・エルリック、賢者の石の探求、軍と国家錬金術師、ホムンクルスたち——イシュヴァールの戦いから最終決戦まで。映画『The Sacred Star of Milos』も収録。',
-      fr: "Amestris reconstituée dans une carte originale : les cinq zones avec Central City, Resembool, Ishbal, Dublith et la forteresse de Briggs, les pays voisins et le désert de Xerxes vers Xing. Edward et Alphonse Elric et la quête de la pierre philosophale, l'armée et les Alchimistes d'État, les Homonculus et Père, de la guerre d'Ishbal au Jour promis, plus le film L'Étoile sacrée de Milos.",
-      de: 'Amestris auf einer originalen Karte rekonstruiert: die fünf Gebiete mit Central City, Resembool, Ishval, Dublith und der Festung Briggs, die Nachbarländer und die Wüste von Xerxes Richtung Xing. Edward und Alphonse Elric und die Suche nach dem Stein der Weisen, das Militär und die Staatsalchemisten, die Homunculi und Father, vom Ishval-Krieg bis zum Versprochenen Tag, dazu der Film The Sacred Star of Milos.',
-      es: "Amestris reconstruida en un mapa original: las cinco áreas con Central City, Resembool, Ishbal, Dublith y la fortaleza de Briggs, los países vecinos y el desierto de Xerxes hacia Xing. Edward y Alphonse Elric y la búsqueda de la Piedra Filosofal, el ejército y los Alquimistas Estatales, los homúnculos y Padre, de la guerra de Ishbal al Día Prometido, además de la película La estrella sagrada de Milos.",
     },
     status: 'available',
     theme: {
@@ -776,26 +699,14 @@ export const animeWorlds: AnimeWorld[] = [
     title: {
       it: 'Frieren',
       en: 'Frieren',
-      ja: '葬送のフリーレン',
-      fr: 'Frieren',
-      de: 'Frieren',
-      es: 'Frieren',
     },
     subtitle: {
       it: 'Oltre la fine del viaggio',
       en: 'Beyond Journey’s End',
-      ja: '旅の終わりの、その先へ',
-      fr: 'Au-delà de la fin du voyage',
-      de: 'Jenseits des Endes der Reise',
-      es: 'Más allá del final del viaje',
     },
     description: {
       it: 'Il lungo cammino di Frieren verso Aureole è in arrivo: le terre del Nord, le città e i villaggi attraversati dalla compagnia dell’Eroe, i demoni e le prove da Mago di Prima Classe.',
       en: 'Frieren\'s long road to Aureole is coming: the northern lands, the towns and villages crossed by the Hero\'s party, the demons and the First-Class Mage exams.',
-      ja: 'アウレオーレを目指すフリーレンの長い旅が近日公開。北の大地、勇者一行が通った街や村、魔族、そして一級魔法使い試験。',
-      fr: 'Le long chemin de Frieren vers Aureole arrive bientôt : les terres du Nord, les villes et villages traversés par la troupe du Héros, les démons et l’examen de Mage de première classe.',
-      de: 'Frierens langer Weg nach Aureole kommt bald: die nördlichen Lande, die Städte und Dörfer, die die Heldengruppe durchquerte, die Dämonen und die Prüfung zum Magier erster Klasse.',
-      es: 'El largo camino de Frieren hacia Aureole está en camino: las tierras del Norte, las ciudades y aldeas que atravesó el grupo del Héroe, los demonios y el examen de Maga de Primera Clase.',
     },
     status: 'coming_soon',
     theme: {
@@ -830,26 +741,14 @@ export const animeWorlds: AnimeWorld[] = [
     title: {
       it: 'Toriko',
       en: 'Toriko',
-      ja: 'トリコ',
-      fr: 'Toriko',
-      de: 'Toriko',
-      es: 'Toriko',
     },
     subtitle: {
       it: 'Gourmet World · Cacciatori di cibo',
       en: 'Gourmet World · Gourmet Hunters',
-      ja: 'グルメ界 · 美食屋',
-      fr: 'Gourmet World · Chasseurs gastronomiques',
-      de: 'Gourmet World · Gourmet-Jäger',
-      es: 'Gourmet World · Cazadores gourmet',
     },
     description: {
       it: 'L’era del Gourmet è in arrivo: il Mondo Umano e il Gourmet World, gli ingredienti leggendari, i Quattro Re Celesti e la caccia al GOD.',
       en: 'The Gourmet Age is coming: the Human World and the Gourmet World, the legendary ingredients, the Four Heavenly Kings and the hunt for GOD.',
-      ja: 'グルメ時代が近日公開。人間界とグルメ界、伝説の食材、四天王、そしてGODの探索。',
-      fr: 'L’ère du Gourmet arrive bientôt : le Monde Humain et le Gourmet World, les ingrédients légendaires, les Quatre Rois Célestes et la chasse au GOD.',
-      de: 'Die Gourmet-Ära kommt bald: die Menschenwelt und die Gourmet World, die legendären Zutaten, die Vier Himmelskönige und die Jagd nach GOD.',
-      es: 'La era Gourmet está en camino: el Mundo Humano y el Gourmet World, los ingredientes legendarios, los Cuatro Reyes Celestiales y la caza del GOD.',
     },
     status: 'coming_soon',
     theme: {
@@ -883,26 +782,14 @@ export const animeWorlds: AnimeWorld[] = [
     title: {
       it: 'Fairy Tail',
       en: 'Fairy Tail',
-      ja: 'FAIRY TAIL',
-      fr: 'Fairy Tail',
-      de: 'Fairy Tail',
-      es: 'Fairy Tail',
     },
     subtitle: {
       it: 'Fiore · Gilde di maghi',
       en: 'Fiore · Wizard Guilds',
-      ja: 'フィオーレ · 魔導士ギルド',
-      fr: 'Fiore · Guildes de mages',
-      de: 'Fiore · Magiergilden',
-      es: 'Fiore · Gremios de magos',
     },
     description: {
       it: 'Il continente di Ishgar è in arrivo: il regno di Fiore con Magnolia e la gilda di Fairy Tail, i Grandi Giochi Magici, Edolas e Alvarez.',
       en: 'The continent of Ishgar is coming: the kingdom of Fiore with Magnolia and the Fairy Tail guild, the Grand Magic Games, Edolas and Alvarez.',
-      ja: 'イシュガル大陸が近日公開。マグノリアと妖精の尻尾ギルドを擁するフィオーレ王国、大魔闘演武、エドラス、そしてアルバレス。',
-      fr: 'Le continent d’Ishgar arrive bientôt : le royaume de Fiore avec Magnolia et la guilde de Fairy Tail, les Grands Jeux Magiques, Edolas et Alvarez.',
-      de: 'Der Kontinent Ishgar kommt bald: das Königreich Fiore mit Magnolia und der Fairy-Tail-Gilde, die Großen Magischen Spiele, Edolas und Alvarez.',
-      es: 'El continente de Ishgar está en camino: el reino de Fiore con Magnolia y el gremio de Fairy Tail, los Grandes Juegos Mágicos, Edolas y Alvarez.',
     },
     status: 'coming_soon',
     theme: {
@@ -938,26 +825,14 @@ export const animeWorlds: AnimeWorld[] = [
     title: {
       it: 'Jujutsu Kaisen',
       en: 'Jujutsu Kaisen',
-      ja: '呪術廻戦',
-      fr: 'Jujutsu Kaisen',
-      de: 'Jujutsu Kaisen',
-      es: 'Jujutsu Kaisen',
     },
     subtitle: {
       it: 'Stregoni & Spiriti Malefici',
       en: 'Sorcerers & Cursed Spirits',
-      ja: '呪術師と呪霊',
-      fr: 'Exorcistes & Fléaux',
-      de: 'Jujutsu-Zauberer & Fluchgeister',
-      es: 'Hechiceros y Espíritus Malditos',
     },
     description: {
       it: "Il Giappone degli stregoni ricostruito in sei mappe originali: l'arcipelago con le dieci colonie del Culling Game, Tokyo, Shibuya dentro il Velo, l'Istituto di arti occulte di Tokyo, Kyoto e Sendai. Yuji, Megumi, Nobara e Gojo, i clan Gojo, Zen'in e Kamo, gli spiriti calamità, Kenjaku e Sukuna, dall'era Heian e dal passato di Gojo e Geto fino all'Incidente di Shibuya, al Culling Game e allo Scontro di Shinjuku.",
       en: "The sorcerers' Japan rebuilt across six original maps: the archipelago with the ten Culling Game colonies, Tokyo, Shibuya inside the Veil, Tokyo Jujutsu High, Kyoto and Sendai. Yuji, Megumi, Nobara and Gojo, the Gojo, Zen'in and Kamo clans, the disaster curses, Kenjaku and Sukuna, from the Heian era and Gojo and Geto's past to the Shibuya Incident, the Culling Game and the Shinjuku Showdown.",
-      ja: '呪術師たちの日本を6枚のオリジナル地図で再構成：死滅回游の10の結界（コロニー）を示した日本列島、東京、帳の下りた渋谷、東京都立呪術高等専門学校、京都、仙台。虎杖・伏黒・釘崎と五条、五条家・禪院家・加茂家、特級呪霊、羂索と宿儺——平安時代と五条・夏油の過去から、渋谷事変、死滅回游、新宿決戦まで。',
-      fr: 'Le Japon des exorcistes reconstruit en six cartes originales : l’archipel avec les dix colonies du Culling Game, Tokyo, Shibuya sous le Voile, le lycée d’exorcisme de Tokyo, Kyoto et Sendai. Yuji, Megumi, Nobara et Gojo, les clans Gojo, Zen’in et Kamo, les fléaux de calamité, Kenjaku et Sukuna, de l’ère Heian et du passé de Gojo et Geto jusqu’à l’incident de Shibuya, au Culling Game et à l’affrontement de Shinjuku.',
-      de: 'Das Japan der Jujutsu-Zauberer in sechs originalen Karten rekonstruiert: der Archipel mit den zehn Kolonien des Culling Game, Tokio, Shibuya unter dem Schleier, die Jujutsu-Oberschule Tokio, Kyoto und Sendai. Yuji, Megumi, Nobara und Gojo, die Clans Gojo, Zen’in und Kamo, die Katastrophenflüche, Kenjaku und Sukuna – von der Heian-Zeit und Gojos und Getos Vergangenheit bis zum Shibuya-Zwischenfall, dem Culling Game und dem Showdown in Shinjuku.',
-      es: 'El Japón de los hechiceros reconstruido en seis mapas originales: el archipiélago con las diez colonias del Culling Game, Tokio, Shibuya bajo el Velo, el instituto de artes ocultas de Tokio, Kioto y Sendai. Yuji, Megumi, Nobara y Gojo, los clanes Gojo, Zen’in y Kamo, las maldiciones de desastre, Kenjaku y Sukuna, desde la era Heian y el pasado de Gojo y Geto hasta el incidente de Shibuya, el Culling Game y el enfrentamiento de Shinjuku.',
     },
     status: 'available',
     coverAssetId: 'jjk-cover-placeholder',
@@ -1060,26 +935,14 @@ export const animeWorlds: AnimeWorld[] = [
     title: {
       it: 'Demon Slayer',
       en: 'Demon Slayer',
-      ja: '鬼滅の刃',
-      fr: 'Demon Slayer',
-      de: 'Demon Slayer',
-      es: 'Guardianes de la Noche',
     },
     subtitle: {
       it: 'Kimetsu no Yaiba · Era Taishō',
       en: 'Kimetsu no Yaiba · Taishō Era',
-      ja: '鬼滅の刃 · 大正時代',
-      fr: 'Kimetsu no Yaiba · Ère Taishō',
-      de: 'Kimetsu no Yaiba · Taishō-Zeit',
-      es: 'Kimetsu no Yaiba · Era Taishō',
     },
     description: {
       it: 'Il Giappone dell’era Taishō è in arrivo: il Monte Sagiri e la Selezione Finale, il Quartiere a Luci Rosse, il Villaggio dei Forgiatori, la Corporazione Ammazzademoni e le Lune Crescenti.',
       en: 'Taishō-era Japan is coming: Mount Sagiri and the Final Selection, the Entertainment District, the Swordsmith Village, the Demon Slayer Corps and the Twelve Kizuki.',
-      ja: '大正時代の日本が近日公開。狭霧山と最終選別、遊郭、刀鍛冶の里、鬼殺隊、そして十二鬼月・上弦。',
-      fr: 'Le Japon de l’ère Taishō arrive bientôt : le mont Sagiri et la Sélection finale, le Quartier des plaisirs, le Village des forgerons, le Corps des pourfendeurs de démons et les Lunes supérieures.',
-      de: 'Das Japan der Taishō-Zeit kommt bald: der Berg Sagiri und die Endauswahl, das Vergnügungsviertel, das Dorf der Schwertschmiede, das Dämonenjäger-Korps und die Oberen Monde.',
-      es: 'El Japón de la era Taishō está en camino: el monte Sagiri y la Selección Final, el Barrio del Placer, la Aldea de los Herreros, el Cuerpo de Cazadores de Demonios y las Lunas Superiores.',
     },
     status: 'coming_soon',
     theme: {
@@ -1115,26 +978,14 @@ export const animeWorlds: AnimeWorld[] = [
     title: {
       it: 'Black Clover',
       en: 'Black Clover',
-      ja: 'ブラッククローバー',
-      fr: 'Black Clover',
-      de: 'Black Clover',
-      es: 'Black Clover',
     },
     subtitle: {
       it: 'Regno di Clover · Cavalieri Magici',
       en: 'Clover Kingdom · Magic Knights',
-      ja: 'クローバー王国 · 魔法騎士団',
-      fr: 'Royaume de Clover · Chevaliers-Mages',
-      de: 'Königreich Clover · Magierritter',
-      es: 'Reino del Trébol · Caballeros Mágicos',
     },
     description: {
       it: 'Il continente dei quattro semi: il Regno di Clover di Asta e Yuno, il militarista Diamond, Spade della Triade Oscura oltre la zona neutrale, Heart e i suoi spiriti. I grimori e la Torre, le nove compagnie dei Cavalieri Magici e il Toro Nero, l’Occhio Magico della Notte Bianca e gli elfi, la Triade Oscura e i diavoli oltre la porta dell’Inframondo.',
       en: 'The continent of the four suits: Asta and Yuno’s Clover Kingdom, militarist Diamond, the Dark Triad’s Spade beyond the neutral zone, and Heart with its spirits. The grimoires and their Tower, the nine Magic Knight squads and the Black Bulls, the Eye of the Midnight Sun and the elves, the Dark Triad and the devils beyond the gate to the Underworld.',
-      ja: '四つのスートの大陸——アスタとユノのクローバー王国、軍事国家ダイヤモンド、中立地帯の向こうにある三魔眼のスペード、精霊の国ハート。魔導書とその塔、九つの魔法騎士団と黒の暴牛、白夜の魔眼とエルフたち、三魔眼、そして冥界の扉の向こうの悪魔たち。',
-      fr: 'Le continent des quatre enseignes : le Royaume de Clover d’Asta et Yuno, Diamond la militariste, Spade de la Triade des Ténèbres au-delà de la zone neutre, Heart et ses esprits. Les grimoires et leur Tour, les neuf compagnies de Chevaliers-Mages et le Taureau Noir, l’Œil Maléfique du Soleil Levant et les elfes, la Triade des Ténèbres et les démons au-delà de la porte du monde souterrain.',
-      de: 'Der Kontinent der vier Farben: das Königreich Clover von Asta und Yuno, das militaristische Diamond, Spade der Dunklen Triade jenseits der neutralen Zone, Heart mit seinen Geistern. Die Grimoires und ihr Turm, die neun Magierritter-Kompanien und die Schwarzen Stiere, das Auge der Mitternachtssonne und die Elfen, die Dunkle Triade und die Teufel jenseits des Tors zur Unterwelt.',
-      es: 'El continente de los cuatro palos: el Reino del Trébol de Asta y Yuno, el militarista Diamante, Picas de la Tríada Oscura más allá de la zona neutral, Corazón y sus espíritus. Los grimorios y su Torre, las nueve órdenes de Caballeros Mágicos y los Toros Negros, el Ojo de la Noche Blanca y los elfos, la Tríada Oscura y los demonios más allá de la puerta del Inframundo.',
     },
     status: 'available',
     coverAssetId: 'bc-cover-placeholder',
@@ -1225,26 +1076,14 @@ export const animeWorlds: AnimeWorld[] = [
     title: {
       it: 'Solo Leveling',
       en: 'Solo Leveling',
-      ja: '俺だけレベルアップな件',
-      fr: 'Solo Leveling',
-      de: 'Solo Leveling',
-      es: 'Solo Leveling',
     },
     subtitle: {
       it: 'Hunter, Gate e dungeon',
       en: 'Hunters, Gates and dungeons',
-      ja: 'ハンター、ゲート、ダンジョン',
-      fr: 'Chasseurs, portails et donjons',
-      de: 'Jäger, Tore und Dungeons',
-      es: 'Cazadores, portales y mazmorras',
     },
     description: {
       it: "La Terra di Solo Leveling ricostruita in mappe originali: i paesi degli Hunter di livello nazionale, la Corea del Sud con Seul e l'isola di Jeju, e una mappa narrativa dei dungeon e degli altri mondi, dal Doppio Dungeon al Castello del Demone. Sung Jinwoo, l'Hunter più debole che il Sistema sceglie come unico Giocatore, le gilde e l'Associazione Hunter, l'esercito delle ombre, i Monarchi e i Sovrani: le 22 saghe del webtoon e della side story, dal Doppio Dungeon alla guerra dei Monarchi.",
       en: "The Earth of Solo Leveling rebuilt in original maps: the countries of the National Level Hunters, South Korea with Seoul and Jeju Island, and a narrative map of dungeons and other worlds, from the Double Dungeon to the Demon Castle. Sung Jinwoo, the weakest Hunter chosen by the System as its only Player, the guilds and the Hunters Association, the shadow army, the Monarchs and the Rulers: the 22 arcs of the webtoon and its side story, from the Double Dungeon to the war of the Monarchs.",
-      ja: '『俺だけレベルアップな件』の地球をオリジナル地図で再構成：国家権力級ハンターの国々、ソウルと済州島のある韓国、そして二重ダンジョンから悪魔城までのダンジョンと異世界の物語マップ。システムに唯一のプレイヤーとして選ばれた最弱のハンター、ソン・ジヌ、ギルドとハンター協会、影の軍団、君主たちと支配者たち——ウェブトゥーンと外伝の22のアーク。',
-      fr: "La Terre de Solo Leveling reconstituée dans des cartes originales : les pays des chasseurs de niveau national, la Corée du Sud avec Séoul et l'île de Jeju, et une carte narrative des donjons et des autres mondes, du double donjon à la Forteresse démoniaque. Sung Jinwoo, le chasseur le plus faible choisi par le Système comme unique Joueur, les guildes et l'Association des chasseurs, l'Armée des ombres, les Monarques et les Dirigeants : les 22 arcs du webtoon et de son histoire parallèle, du double donjon à la guerre des Monarques.",
-      de: 'Die Erde von Solo Leveling auf originalen Karten rekonstruiert: die Länder der Jäger auf nationaler Ebene, Südkorea mit Seoul und der Insel Jeju sowie eine erzählerische Karte der Dungeons und anderen Welten, vom Doppel-Dungeon bis zum Dämonenschloss. Sung Jinwoo, der schwächste Jäger, den das System als einzigen Spieler auswählt, die Gilden und die Jägervereinigung, die Schattenarmee, die Monarchen und die Herrscher: die 22 Arcs des Webtoons und seiner Nebengeschichte.',
-      es: 'La Tierra de Solo Leveling reconstruida en mapas originales: los países de los cazadores de nivel nacional, Corea del Sur con Seúl y la isla de Jeju, y un mapa narrativo de las mazmorras y otros mundos, de la Mazmorra Doble al Castillo del Demonio. Sung Jinwoo, el cazador más débil al que el Sistema elige como único Jugador, los gremios y la Asociación de Cazadores, el Ejército de las Sombras, los Monarcas y los Gobernantes: los 22 arcos del webtoon y su historia paralela, de la Mazmorra Doble a la guerra de los Monarcas.',
     },
     status: 'available',
     theme: {
@@ -1320,26 +1159,14 @@ export const animeWorlds: AnimeWorld[] = [
     title: {
       it: "That Time I Got Reincarnated as a Slime",
       en: "That Time I Got Reincarnated as a Slime",
-      ja: "転生したらスライムだった件",
-      fr: "That Time I Got Reincarnated as a Slime",
-      de: "That Time I Got Reincarnated as a Slime",
-      es: "That Time I Got Reincarnated as a Slime",
     },
     subtitle: {
       it: "Tempest · Grande Foresta di Jura",
       en: "Tempest · Great Forest of Jura",
-      ja: "テンペスト · ジュラの大森林",
-      fr: "Tempest · Grande Forêt de Jura",
-      de: "Tempest · Großer Wald von Jura",
-      es: "Tempest · Gran Bosque de Jura",
     },
     description: {
       it: "Il mondo di Rimuru è in arrivo: la Grande Foresta di Jura, la nazione dei mostri di Tempest, i Signori dei Demoni e i regni umani confinanti.",
       en: "Rimuru's world is coming: the Great Forest of Jura, the monster nation of Tempest, the Demon Lords and the neighbouring human kingdoms.",
-      ja: "リムルの世界が近日公開。ジュラの大森林、魔物の国テンペスト、魔王たち、そして周辺の人間の国々。",
-      fr: "Le monde de Rimuru arrive bientôt : la Grande Forêt de Jura, la nation des monstres de Tempest, les Seigneurs Démons et les royaumes humains voisins.",
-      de: "Rimurus Welt kommt bald: der Große Wald von Jura, die Monsternation Tempest, die Dämonenkönige und die benachbarten Menschenreiche.",
-      es: "El mundo de Rimuru está en camino: el Gran Bosque de Jura, la nación de monstruos de Tempest, los Señores Demonio y los reinos humanos vecinos.",
     },
     status: 'coming_soon',
     theme: {
@@ -1373,26 +1200,14 @@ export const animeWorlds: AnimeWorld[] = [
     title: {
       it: "Mushoku Tensei",
       en: "Mushoku Tensei: Jobless Reincarnation",
-      ja: "無職転生 ～異世界行ったら本気だす～",
-      fr: "Mushoku Tensei",
-      de: "Mushoku Tensei",
-      es: "Mushoku Tensei",
     },
     subtitle: {
       it: "Il viaggio di Rudeus Greyrat",
       en: "The journey of Rudeus Greyrat",
-      ja: "ルーデウス・グレイラットの旅",
-      fr: "Le voyage de Rudeus Greyrat",
-      de: "Die Reise des Rudeus Greyrat",
-      es: "El viaje de Rudeus Greyrat",
     },
     description: {
       it: "Il mondo di Rudeus è in arrivo: il Regno di Asura, il Continente dei Demoni, Millis, la Grande Foresta e l’Incidente di Teletrasporto di Fittoa.",
       en: "Rudeus's world is coming: the Asura Kingdom, the Demon Continent, Millis, the Great Forest and the Fittoa Region Displacement Incident.",
-      ja: "ルーデウスの世界が近日公開。アスラ王国、魔大陸、ミリス、大森林、そしてフィットア領転移事件。",
-      fr: "Le monde de Rudeus arrive bientôt : le royaume d’Asura, le continent des Démons, Millis, la Grande Forêt et l’incident de téléportation de Fittoa.",
-      de: "Rudeus’ Welt kommt bald: das Königreich Asura, der Dämonenkontinent, Millis, der Große Wald und der Teleportationsvorfall von Fittoa.",
-      es: "El mundo de Rudeus está en camino: el Reino de Asura, el Continente Demonio, Millis, el Gran Bosque y el Incidente de Teletransporte de Fittoa.",
     },
     status: 'coming_soon',
     theme: {
@@ -1427,26 +1242,14 @@ export const animeWorlds: AnimeWorld[] = [
     title: {
       it: "Re:Zero",
       en: "Re:Zero",
-      ja: "Re:ゼロから始める異世界生活",
-      fr: "Re:Zero",
-      de: "Re:Zero",
-      es: "Re:Zero",
     },
     subtitle: {
       it: "Ricominciare da zero in un altro mondo",
       en: "Starting Life in Another World",
-      ja: "Re:ゼロから始める異世界生活",
-      fr: "Re:vivre dans un autre monde à partir de zéro",
-      de: "Ein neues Leben in einer anderen Welt",
-      es: "Empezar de cero en otro mundo",
     },
     description: {
       it: "Il mondo di Subaru Natsuki è in arrivo: il Regno di Lugunica e la Selezione Reale, il Santuario, la città d’acqua di Priestella e il Culto della Strega.",
       en: "Subaru Natsuki's world is coming: the Kingdom of Lugunica and the Royal Selection, the Sanctuary, the water city of Priestella and the Witch Cult.",
-      ja: "ナツキ・スバルの世界が近日公開。ルグニカ王国と王選、聖域、水門都市プリステラ、そして魔女教。",
-      fr: "Le monde de Subaru Natsuki arrive bientôt : le royaume de Lugunica et la Sélection royale, le Sanctuaire, la cité aquatique de Priestella et le Culte de la Sorcière.",
-      de: "Subaru Natsukis Welt kommt bald: das Königreich Lugunica und die Königswahl, das Heiligtum, die Wasserstadt Priestella und der Hexenkult.",
-      es: "El mundo de Subaru Natsuki está en camino: el Reino de Lugunica y la Selección Real, el Santuario, la ciudad acuática de Priestella y el Culto de la Bruja.",
     },
     status: 'coming_soon',
     theme: {
@@ -1480,26 +1283,14 @@ export const animeWorlds: AnimeWorld[] = [
     title: {
       it: "Sword Art Online",
       en: "Sword Art Online",
-      ja: "ソードアート・オンライン",
-      fr: "Sword Art Online",
-      de: "Sword Art Online",
-      es: "Sword Art Online",
     },
     subtitle: {
       it: "Aincrad · Mondi virtuali",
       en: "Aincrad · Virtual worlds",
-      ja: "アインクラッド · 仮想世界",
-      fr: "Aincrad · Mondes virtuels",
-      de: "Aincrad · Virtuelle Welten",
-      es: "Aincrad · Mundos virtuales",
     },
     description: {
       it: "I mondi virtuali di Kirito sono in arrivo: i cento piani di Aincrad, Alfheim, Gun Gale Online e l’Underworld.",
       en: "Kirito's virtual worlds are coming: the hundred floors of Aincrad, Alfheim, Gun Gale Online and the Underworld.",
-      ja: "キリトの仮想世界が近日公開。アインクラッドの百層、アルヴヘイム、ガンゲイル・オンライン、そしてアンダーワールド。",
-      fr: "Les mondes virtuels de Kirito arrivent bientôt : les cent étages d’Aincrad, Alfheim, Gun Gale Online et l’Underworld.",
-      de: "Kiritos virtuelle Welten kommen bald: die hundert Ebenen von Aincrad, Alfheim, Gun Gale Online und die Underworld.",
-      es: "Los mundos virtuales de Kirito están en camino: los cien pisos de Aincrad, Alfheim, Gun Gale Online y el Underworld.",
     },
     status: 'coming_soon',
     theme: {
@@ -1533,26 +1324,14 @@ export const animeWorlds: AnimeWorld[] = [
     title: {
       it: "The Seven Deadly Sins",
       en: "The Seven Deadly Sins",
-      ja: "七つの大罪",
-      fr: "The Seven Deadly Sins",
-      de: "The Seven Deadly Sins",
-      es: "The Seven Deadly Sins",
     },
     subtitle: {
       it: "Britannia · Regno di Liones",
       en: "Britannia · Kingdom of Liones",
-      ja: "ブリタニア · リオネス王国",
-      fr: "Britannia · Royaume de Liones",
-      de: "Britannia · Königreich Liones",
-      es: "Britannia · Reino de Liones",
     },
     description: {
       it: "La Britannia dei Sette Peccati Capitali è in arrivo: il Regno di Liones, i Cavalieri Sacri, i Dieci Comandamenti e la guerra tra i clan.",
       en: "The Britannia of the Seven Deadly Sins is coming: the Kingdom of Liones, the Holy Knights, the Ten Commandments and the war between the clans.",
-      ja: "七つの大罪のブリタニアが近日公開。リオネス王国、聖騎士、十戒、そして種族間の聖戦。",
-      fr: "La Britannia des Seven Deadly Sins arrive bientôt : le royaume de Liones, les Chevaliers sacrés, les Dix Commandements et la guerre entre les clans.",
-      de: "Das Britannia der Seven Deadly Sins kommt bald: das Königreich Liones, die Heiligen Ritter, die Zehn Gebote und der Krieg zwischen den Clans.",
-      es: "La Britannia de los Siete Pecados Capitales está en camino: el Reino de Liones, los Caballeros Sagrados, los Diez Mandamientos y la guerra entre los clanes.",
     },
     status: 'coming_soon',
     theme: {
@@ -1586,26 +1365,14 @@ export const animeWorlds: AnimeWorld[] = [
     title: {
       it: "My Hero Academia",
       en: "My Hero Academia",
-      ja: "僕のヒーローアカデミア",
-      fr: "My Hero Academia",
-      de: "My Hero Academia",
-      es: "My Hero Academia",
     },
     subtitle: {
       it: "Quirk · Eroi professionisti",
       en: "Quirks · Pro Heroes",
-      ja: "個性 · プロヒーロー",
-      fr: "Alters · Héros professionnels",
-      de: "Spezialitäten · Profihelden",
-      es: "Dones · Héroes profesionales",
     },
     description: {
       it: "La società dei Quirk è in arrivo: l’Accademia U.A., gli eroi professionisti, la Lega dei Villain e lo scontro con All For One.",
       en: "The society of Quirks is coming: U.A. High School, the pro heroes, the League of Villains and the clash with All For One.",
-      ja: "個性社会が近日公開。雄英高校、プロヒーロー、敵連合、そしてオール・フォー・ワンとの戦い。",
-      fr: "La société des Alters arrive bientôt : le lycée Yuei, les héros professionnels, la Ligue des Vilains et l’affrontement avec All For One.",
-      de: "Die Gesellschaft der Spezialitäten kommt bald: die U.A. High School, die Profihelden, die Schurkenliga und der Kampf gegen All For One.",
-      es: "La sociedad de los Dones está en camino: la Academia U.A., los héroes profesionales, la Liga de Villanos y el enfrentamiento con All For One.",
     },
     status: 'coming_soon',
     theme: {
@@ -1639,26 +1406,14 @@ export const animeWorlds: AnimeWorld[] = [
     title: {
       it: "One Punch Man",
       en: "One Punch Man",
-      ja: "ワンパンマン",
-      fr: "One Punch Man",
-      de: "One Punch Man",
-      es: "One Punch Man",
     },
     subtitle: {
       it: "Associazione degli Eroi · Città Z",
       en: "Hero Association · City Z",
-      ja: "ヒーロー協会 · Z市",
-      fr: "Association des héros · Ville Z",
-      de: "Heldenvereinigung · Stadt Z",
-      es: "Asociación de Héroes · Ciudad Z",
     },
     description: {
       it: "Il mondo di Saitama è in arrivo: le città dalla A alla Z, l’Associazione degli Eroi e le sue classi, i mostri e l’Associazione dei Mostri.",
       en: "Saitama's world is coming: the cities from A to Z, the Hero Association and its classes, the monsters and the Monster Association.",
-      ja: "サイタマの世界が近日公開。A市からZ市までの街、ヒーロー協会とその階級、怪人、そして怪人協会。",
-      fr: "Le monde de Saitama arrive bientôt : les villes de A à Z, l’Association des héros et ses classes, les monstres et l’Association des monstres.",
-      de: "Saitamas Welt kommt bald: die Städte von A bis Z, die Heldenvereinigung und ihre Klassen, die Monster und die Monstervereinigung.",
-      es: "El mundo de Saitama está en camino: las ciudades de la A a la Z, la Asociación de Héroes y sus clases, los monstruos y la Asociación de Monstruos.",
     },
     status: 'coming_soon',
     theme: {
@@ -1692,26 +1447,14 @@ export const animeWorlds: AnimeWorld[] = [
     title: {
       it: "Made in Abyss",
       en: "Made in Abyss",
-      ja: "メイドインアビス",
-      fr: "Made in Abyss",
-      de: "Made in Abyss",
-      es: "Made in Abyss",
     },
     subtitle: {
       it: "Orth · Gli strati dell’Abisso",
       en: "Orth · The layers of the Abyss",
-      ja: "オース · アビスの層",
-      fr: "Orth · Les couches de l’Abysse",
-      de: "Orth · Die Schichten des Abgrunds",
-      es: "Orth · Las capas del Abismo",
     },
     description: {
       it: "La discesa di Riko e Reg è in arrivo: la città di Orth, gli strati dell’Abisso, la sua maledizione e i Fischietti Bianchi.",
       en: "Riko and Reg's descent is coming: the town of Orth, the layers of the Abyss, its curse and the White Whistles.",
-      ja: "リコとレグの冒険が近日公開。オースの街、アビスの各層、上昇負荷、そして白笛たち。",
-      fr: "La descente de Riko et Reg arrive bientôt : la ville d’Orth, les couches de l’Abysse, sa malédiction et les Sifflets blancs.",
-      de: "Der Abstieg von Riko und Reg kommt bald: die Stadt Orth, die Schichten des Abgrunds, sein Fluch und die Weißen Pfeifen.",
-      es: "El descenso de Riko y Reg está en camino: la ciudad de Orth, las capas del Abismo, su maldición y los Silbatos Blancos.",
     },
     status: 'coming_soon',
     theme: {
@@ -1744,26 +1487,14 @@ export const animeWorlds: AnimeWorld[] = [
     title: {
       it: "Shangri-La Frontier",
       en: "Shangri-La Frontier",
-      ja: "シャングリラ・フロンティア",
-      fr: "Shangri-La Frontier",
-      de: "Shangri-La Frontier",
-      es: "Shangri-La Frontier",
     },
     subtitle: {
       it: "Il gioco in realtà virtuale",
       en: "The full-dive VR game",
-      ja: "フルダイブVRゲーム",
-      fr: "Le jeu en réalité virtuelle",
-      de: "Das Full-Dive-VR-Spiel",
-      es: "El juego de realidad virtual",
     },
     description: {
       it: "Il mondo di gioco di Sunraku è in arrivo: le regioni di Shangri-La Frontier, i Mostri Unici, le missioni leggendarie e i clan di giocatori.",
       en: "Sunraku's game world is coming: the regions of Shangri-La Frontier, the Unique Monsters, the legendary quests and the player clans.",
-      ja: "サンラクのゲーム世界が近日公開。シャングリラ・フロンティアの各地域、ユニークモンスター、伝説のクエスト、そしてプレイヤーのクラン。",
-      fr: "Le monde de jeu de Sunraku arrive bientôt : les régions de Shangri-La Frontier, les Monstres uniques, les quêtes légendaires et les clans de joueurs.",
-      de: "Sunrakus Spielwelt kommt bald: die Regionen von Shangri-La Frontier, die Unique Monsters, die legendären Quests und die Spielerclans.",
-      es: "El mundo de juego de Sunraku está en camino: las regiones de Shangri-La Frontier, los Monstruos Únicos, las misiones legendarias y los clanes de jugadores.",
     },
     status: 'coming_soon',
     theme: {
@@ -1797,26 +1528,14 @@ export const animeWorlds: AnimeWorld[] = [
     title: {
       it: "Chainsaw Man",
       en: "Chainsaw Man",
-      ja: "チェンソーマン",
-      fr: "Chainsaw Man",
-      de: "Chainsaw Man",
-      es: "Chainsaw Man",
     },
     subtitle: {
       it: "Pubblica Sicurezza · Cacciatori di Diavoli",
       en: "Public Safety · Devil Hunters",
-      ja: "公安 · デビルハンター",
-      fr: "Sécurité publique · Chasseurs de démons",
-      de: "Öffentliche Sicherheit · Teufelsjäger",
-      es: "Seguridad Pública · Cazadores de Demonios",
     },
     description: {
       it: "Il mondo di Denji è in arrivo: i Cacciatori di Diavoli della Pubblica Sicurezza, i diavoli e i loro contratti, i luoghi delle battaglie più feroci.",
       en: "Denji's world is coming: the Public Safety Devil Hunters, the devils and their contracts, the places of the fiercest battles.",
-      ja: "デンジの世界が近日公開。公安のデビルハンター、悪魔とその契約、そして激闘の舞台。",
-      fr: "Le monde de Denji arrive bientôt : les Chasseurs de démons de la Sécurité publique, les démons et leurs contrats, les lieux des combats les plus féroces.",
-      de: "Denjis Welt kommt bald: die Teufelsjäger der Öffentlichen Sicherheit, die Teufel und ihre Verträge, die Schauplätze der härtesten Kämpfe.",
-      es: "El mundo de Denji está en camino: los Cazadores de Demonios de Seguridad Pública, los demonios y sus contratos, los escenarios de las batallas más feroces.",
     },
     status: 'coming_soon',
     theme: {
@@ -1849,26 +1568,14 @@ export const animeWorlds: AnimeWorld[] = [
     title: {
       it: "Berserk",
       en: "Berserk",
-      ja: "ベルセルク",
-      fr: "Berserk",
-      de: "Berserk",
-      es: "Berserk",
     },
     subtitle: {
       it: "Midland · L’epoca della spada",
       en: "Midland · The age of the sword",
-      ja: "ミッドランド · 剣の時代",
-      fr: "Midland · L’ère de l’épée",
-      de: "Midland · Das Zeitalter des Schwertes",
-      es: "Midland · La era de la espada",
     },
     description: {
       it: "Il mondo di Gatsu è in arrivo: il Regno di Midland, la Squadra dei Falchi, l’Impero Kushan, la Mano di Dio e il viaggio verso Elfhelm.",
       en: "Guts's world is coming: the Kingdom of Midland, the Band of the Hawk, the Kushan Empire, the God Hand and the journey to Elfhelm.",
-      ja: "ガッツの世界が近日公開。ミッドランド王国、鷹の団、クシャーン帝国、ゴッド・ハンド、そしてエルフヘルムへの旅。",
-      fr: "Le monde de Guts arrive bientôt : le royaume de Midland, la Troupe du Faucon, l’Empire kushan, la Main de Dieu et le voyage vers Elfhelm.",
-      de: "Guts’ Welt kommt bald: das Königreich Midland, die Falkenbande, das Kushan-Reich, die Hand Gottes und die Reise nach Elfhelm.",
-      es: "El mundo de Guts está en camino: el Reino de Midland, la Banda del Halcón, el Imperio Kushan, la Mano de Dios y el viaje a Elfhelm.",
     },
     status: 'coming_soon',
     theme: {
@@ -1901,26 +1608,14 @@ export const animeWorlds: AnimeWorld[] = [
     title: {
       it: "Magi",
       en: "Magi: The Labyrinth of Magic",
-      ja: "マギ",
-      fr: "Magi",
-      de: "Magi",
-      es: "Magi",
     },
     subtitle: {
       it: "Dungeon · Djinn",
       en: "Dungeons · Djinn",
-      ja: "ダンジョン · ジン",
-      fr: "Donjons · Djinns",
-      de: "Dungeons · Dschinns",
-      es: "Mazmorras · Djinn",
     },
     description: {
       it: "Il mondo di Aladdin è in arrivo: i Dungeon e i loro Djinn, Balbadd, Sindria, l’Impero Kou e Magnostadt.",
       en: "Aladdin's world is coming: the Dungeons and their Djinn, Balbadd, Sindria, the Kou Empire and Magnostadt.",
-      ja: "アラジンの世界が近日公開。ダンジョンとジン、バルバッド、シンドリア、煌帝国、そしてマグノシュタット。",
-      fr: "Le monde d’Aladdin arrive bientôt : les Donjons et leurs Djinns, Balbadd, Sindria, l’Empire Kou et Magnostadt.",
-      de: "Aladdins Welt kommt bald: die Dungeons und ihre Dschinns, Balbadd, Sindria, das Kou-Reich und Magnostadt.",
-      es: "El mundo de Aladdin está en camino: las Mazmorras y sus Djinn, Balbadd, Sindria, el Imperio Kou y Magnostadt.",
     },
     status: 'coming_soon',
     theme: {
@@ -1954,26 +1649,14 @@ export const animeWorlds: AnimeWorld[] = [
     title: {
       it: "Le bizzarre avventure di JoJo",
       en: "JoJo's Bizarre Adventure",
-      ja: "ジョジョの奇妙な冒険",
-      fr: "JoJo’s Bizarre Adventure",
-      de: "JoJo’s Bizarre Adventure",
-      es: "JoJo’s Bizarre Adventure",
     },
     subtitle: {
       it: "Stand · La stirpe dei Joestar",
       en: "Stands · The Joestar bloodline",
-      ja: "スタンド · ジョースターの血統",
-      fr: "Stands · La lignée des Joestar",
-      de: "Stands · Die Blutlinie der Joestars",
-      es: "Stands · El linaje Joestar",
     },
     description: {
       it: "La saga dei Joestar è in arrivo: le Onde Concentriche, gli Stand, il viaggio verso l’Egitto, Morioh e Napoli.",
       en: "The Joestar saga is coming: Hamon, the Stands, the journey to Egypt, Morioh and Naples.",
-      ja: "ジョースター家の物語が近日公開。波紋、スタンド、エジプトへの旅、杜王町、そしてネアポリス。",
-      fr: "La saga des Joestar arrive bientôt : l’Onde, les Stands, le voyage vers l’Égypte, Morioh et Naples.",
-      de: "Die Joestar-Saga kommt bald: Hamon, die Stands, die Reise nach Ägypten, Morioh und Neapel.",
-      es: "La saga de los Joestar está en camino: el Hamon, los Stands, el viaje a Egipto, Morioh y Nápoles.",
     },
     status: 'coming_soon',
     theme: {
@@ -2006,26 +1689,14 @@ export const animeWorlds: AnimeWorld[] = [
     title: {
       it: "The Rising of the Shield Hero",
       en: "The Rising of the Shield Hero",
-      ja: "盾の勇者の成り上がり",
-      fr: "The Rising of the Shield Hero",
-      de: "The Rising of the Shield Hero",
-      es: "The Rising of the Shield Hero",
     },
     subtitle: {
       it: "Melromarc · I Quattro Eroi Cardinali",
       en: "Melromarc · The Four Cardinal Heroes",
-      ja: "メルロマルク · 四聖勇者",
-      fr: "Melromarc · Les Quatre Héros cardinaux",
-      de: "Melromarc · Die vier Kardinalhelden",
-      es: "Melromarc · Los Cuatro Héroes Cardinales",
     },
     description: {
       it: "Il mondo di Naofumi è in arrivo: il regno di Melromarc, i Quattro Eroi Cardinali, le Ondate della Catastrofe e Faubrey.",
       en: "Naofumi's world is coming: the kingdom of Melromarc, the Four Cardinal Heroes, the Waves of Catastrophe and Faubrey.",
-      ja: "尚文の世界が近日公開。メルロマルク王国、四聖勇者、災厄の波、そしてフォーブレイ。",
-      fr: "Le monde de Naofumi arrive bientôt : le royaume de Melromarc, les Quatre Héros cardinaux, les Vagues de la catastrophe et Faubrey.",
-      de: "Naofumis Welt kommt bald: das Königreich Melromarc, die vier Kardinalhelden, die Wellen der Katastrophe und Faubrey.",
-      es: "El mundo de Naofumi está en camino: el reino de Melromarc, los Cuatro Héroes Cardinales, las Olas de la Catástrofe y Faubrey.",
     },
     status: 'coming_soon',
     theme: {
@@ -2059,26 +1730,14 @@ export const animeWorlds: AnimeWorld[] = [
     title: {
       it: "Fire Force",
       en: "Fire Force",
-      ja: "炎炎ノ消防隊",
-      fr: "Fire Force",
-      de: "Fire Force",
-      es: "Fire Force",
     },
     subtitle: {
       it: "Tokyo · Compagnie Speciali Antincendio",
       en: "Tokyo · Special Fire Force Companies",
-      ja: "東京 · 特殊消防隊",
-      fr: "Tokyo · Brigades spéciales anti-incendie",
-      de: "Tokio · Spezial-Feuerwehrkompanien",
-      es: "Tokio · Compañías Especiales de Bomberos",
     },
     description: {
       it: "La Tokyo di Shinra è in arrivo: le Compagnie Speciali Antincendio, gli Infernal, le generazioni di pirocinetici e il mistero dell’autocombustione umana.",
       en: "Shinra's Tokyo is coming: the Special Fire Force Companies, the Infernals, the generations of pyrokinetics and the mystery of human combustion.",
-      ja: "森羅の東京が近日公開。特殊消防隊、焰ビト、各世代の能力者、そして人体発火現象の謎。",
-      fr: "Le Tokyo de Shinra arrive bientôt : les Brigades spéciales anti-incendie, les Infernaux, les générations de pyrokinésistes et le mystère de la combustion humaine.",
-      de: "Shinras Tokio kommt bald: die Spezial-Feuerwehrkompanien, die Infernals, die Generationen von Pyrokineten und das Rätsel der menschlichen Selbstentzündung.",
-      es: "El Tokio de Shinra está en camino: las Compañías Especiales de Bomberos, los Infernales, las generaciones de piroquinéticos y el misterio de la combustión humana.",
     },
     status: 'coming_soon',
     theme: {
@@ -2112,26 +1771,14 @@ export const animeWorlds: AnimeWorld[] = [
     title: {
       it: "Vinland Saga",
       en: "Vinland Saga",
-      ja: "ヴィンランド・サガ",
-      fr: "Vinland Saga",
-      de: "Vinland Saga",
-      es: "Vinland Saga",
     },
     subtitle: {
       it: "Islanda · Inghilterra · Vinland",
       en: "Iceland · England · Vinland",
-      ja: "アイスランド · イングランド · ヴィンランド",
-      fr: "Islande · Angleterre · Vinland",
-      de: "Island · England · Vinland",
-      es: "Islandia · Inglaterra · Vinland",
     },
     description: {
       it: "Il viaggio di Thorfinn è in arrivo: l’Islanda, l’Inghilterra di Canuto, la fattoria di Ketil in Danimarca e la rotta verso Vinland.",
       en: "Thorfinn's journey is coming: Iceland, Canute's England, Ketil's farm in Denmark and the route to Vinland.",
-      ja: "トルフィンの旅が近日公開。アイスランド、クヌートのイングランド、デンマークのケティルの農場、そしてヴィンランドへの航路。",
-      fr: "Le voyage de Thorfinn arrive bientôt : l’Islande, l’Angleterre de Knut, la ferme de Ketil au Danemark et la route vers le Vinland.",
-      de: "Thorfinns Reise kommt bald: Island, Knuts England, Ketils Hof in Dänemark und die Route nach Vinland.",
-      es: "El viaje de Thorfinn está en camino: Islandia, la Inglaterra de Canuto, la granja de Ketil en Dinamarca y la ruta hacia Vinland.",
     },
     status: 'coming_soon',
     theme: {
@@ -2164,26 +1811,14 @@ export const animeWorlds: AnimeWorld[] = [
     title: {
       it: "Overlord",
       en: "Overlord",
-      ja: "オーバーロード",
-      fr: "Overlord",
-      de: "Overlord",
-      es: "Overlord",
     },
     subtitle: {
       it: "Nazarick · Il Nuovo Mondo",
       en: "Nazarick · The New World",
-      ja: "ナザリック · 新世界",
-      fr: "Nazarick · Le Nouveau Monde",
-      de: "Nazarick · Die Neue Welt",
-      es: "Nazarick · El Nuevo Mundo",
     },
     description: {
       it: "Il Nuovo Mondo di Ainz Ooal Gown è in arrivo: la Grande Tomba di Nazarick, il Regno Re-Estize, l’Impero Baharuth e la Teocrazia Slane.",
       en: "Ainz Ooal Gown's New World is coming: the Great Tomb of Nazarick, the Re-Estize Kingdom, the Baharuth Empire and the Slane Theocracy.",
-      ja: "アインズ・ウール・ゴウンの新世界が近日公開。ナザリック地下大墳墓、リ・エスティーゼ王国、バハルス帝国、そしてスレイン法国。",
-      fr: "Le Nouveau Monde d’Ainz Ooal Gown arrive bientôt : le Grand Tombeau de Nazarick, le royaume de Re-Estize, l’Empire Baharuth et la Théocratie de Slane.",
-      de: "Die Neue Welt von Ainz Ooal Gown kommt bald: das Große Grab von Nazarick, das Königreich Re-Estize, das Baharuth-Reich und die Slane-Theokratie.",
-      es: "El Nuevo Mundo de Ainz Ooal Gown está en camino: la Gran Tumba de Nazarick, el Reino de Re-Estize, el Imperio Baharuth y la Teocracia de Slane.",
     },
     status: 'coming_soon',
     theme: {
@@ -2217,26 +1852,14 @@ export const animeWorlds: AnimeWorld[] = [
     title: {
       it: "Dr. Stone",
       en: "Dr. Stone",
-      ja: "Dr.STONE",
-      fr: "Dr. Stone",
-      de: "Dr. Stone",
-      es: "Dr. Stone",
     },
     subtitle: {
       it: "Il Regno della Scienza",
       en: "The Kingdom of Science",
-      ja: "科学王国",
-      fr: "Le Royaume de la science",
-      de: "Das Königreich der Wissenschaft",
-      es: "El Reino de la Ciencia",
     },
     description: {
       it: "Il mondo pietrificato di Senku è in arrivo: il Villaggio di Ishigami, l’Impero della Forza di Tsukasa, l’Isola del Tesoro e la rinascita della civiltà.",
       en: "Senku's petrified world is coming: Ishigami Village, Tsukasa's Empire of Might, Treasure Island and the rebirth of civilization.",
-      ja: "千空の石化した世界が近日公開。石神村、司の武力の帝国、宝島、そして文明の復活。",
-      fr: "Le monde pétrifié de Senku arrive bientôt : le village d’Ishigami, l’Empire de la force de Tsukasa, l’île au trésor et la renaissance de la civilisation.",
-      de: "Senkus versteinerte Welt kommt bald: das Dorf Ishigami, Tsukasas Reich der Stärke, die Schatzinsel und die Wiedergeburt der Zivilisation.",
-      es: "El mundo petrificado de Senku está en camino: la Aldea Ishigami, el Imperio de la Fuerza de Tsukasa, la Isla del Tesoro y el renacer de la civilización.",
     },
     status: 'coming_soon',
     theme: {
@@ -2271,26 +1894,14 @@ export const animeWorlds: AnimeWorld[] = [
     title: {
       it: "Gachiakuta",
       en: "Gachiakuta",
-      ja: "ガチアクタ",
-      fr: "Gachiakuta",
-      de: "Gachiakuta",
-      es: "Gachiakuta",
     },
     subtitle: {
       it: "Il Fondo · I Pulitori",
       en: "The Pit · The Cleaners",
-      ja: "奈落 · 掃除屋",
-      fr: "Le Gouffre · Les Nettoyeurs",
-      de: "Der Abgrund · Die Cleaner",
-      es: "El Abismo · Los Limpiadores",
     },
     description: {
       it: "Il mondo di Rudo è in arrivo: la città sospesa, il Fondo dove vengono gettati rifiuti e condannati, i Pulitori e i Giver con i loro strumenti.",
       en: "Rudo's world is coming: the floating city, the Pit where trash and the condemned are thrown, the Cleaners and the Givers with their tools.",
-      ja: "ルドの世界が近日公開。空に浮かぶ街、ゴミと罪人が落とされる奈落、掃除屋、そして人器を操るギバーたち。",
-      fr: "Le monde de Rudo arrive bientôt : la ville suspendue, le Gouffre où l’on jette déchets et condamnés, les Nettoyeurs et les Givers avec leurs outils.",
-      de: "Rudos Welt kommt bald: die schwebende Stadt, der Abgrund, in den Müll und Verurteilte geworfen werden, die Cleaner und die Giver mit ihren Werkzeugen.",
-      es: "El mundo de Rudo está en camino: la ciudad flotante, el Abismo donde se arrojan la basura y los condenados, los Limpiadores y los Givers con sus herramientas.",
     },
     status: 'coming_soon',
     theme: {
@@ -2317,6 +1928,12 @@ export const animeWorlds: AnimeWorld[] = [
     },
   },
 ];
+
+// Fuori dal browser tutte le lingue subito (registro completo); nel client `EAGER_WORLD_TEXTS` è vuoto
+// (alias in vite.config.ts) e ogni lingua arriva con `ensureWorldTexts`.
+for (const [locale, texts] of Object.entries(EAGER_WORLD_TEXTS)) {
+  if (texts) applyWorldTexts(animeWorlds, locale as WorldTextLocale, texts);
+}
 
 /** Recupera un mondo tramite slug. */
 export function findWorldBySlug(slug: string): AnimeWorld | undefined {
