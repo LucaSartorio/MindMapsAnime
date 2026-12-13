@@ -1,0 +1,18 @@
+{
+  "$schema": "../../schemas/social-content.schema.json",
+  "template": "guessCharacter",
+  "anime": "naruto",
+  "subject": "madara-uchiha",
+  "locale": "en",
+  "hook": "These 4 places belong to one Naruto character.",
+  "hookType": "fact",
+  "hookId": "gc-fact-1",
+  "cta": "How many places did you recognize?",
+  "ctaType": "comment-guess",
+  "selection": {
+    "mode": "coldstart",
+    "score": 91.69,
+    "seed": "feed79:character-journey:attackontitan:erwin-smith@en:samples0"
+  },
+  "notes": "growth selector (coldstart): coldstart: novelty +24.0, jitter +5.7; +12 main character"
+}
