@@ -120,6 +120,41 @@ test('pannello quasi opaco (α 0,9) sopra il testo: coperto; velo al 75 %: misur
   assert.equal(veil.status, 'insufficiente', JSON.stringify(veil));
 });
 
+test('velo su una sola parte del testo: misurato il caso peggiore, ovunque cada il centro', async () => {
+  // Il testo è largo ~400 px: il velo ne copre il primo terzo oppure gli ultimi due terzi.
+  for (const side of ['left:0;width:150px', 'left:250px;width:500px']) {
+    const rec = await recordOf(
+      '<p class="t" style="color:#fff;background:#000;width:700px">Velo su metà del testo, una frase lunga abbastanza</p>' +
+        `<div style="position:fixed;top:0;${side};height:100px;background:rgba(255,255,255,.85)"></div>`,
+      'Velo su metà del testo, una frase lunga abbastanza',
+    );
+    assert.match(rec.overlay ?? '', /su parte del testo/, JSON.stringify(rec));
+    assert.equal(rec.status, 'insufficiente', `${side}: ${JSON.stringify(rec)}`);
+  }
+});
+
+test('pannello e velo con pointer-events:none sono visti dalla misura', async () => {
+  const panel = await recordOf(
+    '<p class="t" style="color:#111;background:#fff">Sotto un pannello pe-none</p>' +
+      '<div style="position:fixed;inset:0;background:#fff;pointer-events:none"></div>',
+    'Sotto un pannello pe-none',
+  );
+  assert.equal(panel.status, 'coperto');
+  const veil = await recordOf(
+    '<p class="t" style="color:#fff;background:#000">Sotto un velo pe-none</p>' +
+      '<div style="position:fixed;inset:0;background:rgba(255,255,255,.85);pointer-events:none"></div>',
+    'Sotto un velo pe-none',
+  );
+  assert.ok(veil.overlay);
+  assert.equal(veil.status, 'insufficiente');
+});
+
+test('antenato inline con overflow: non ritaglia, il testo è misurato per intero', async () => {
+  const rec = await recordOf('<span style="overflow:hidden"><span style="color:#777;background:#888">Inline overflow</span></span>', 'Inline overflow');
+  assert.equal(rec.status, 'insufficiente');
+  assert.equal(rec.partial, undefined);
+});
+
 test('contrasto realmente insufficiente: "insufficiente"', async () => {
   const rec = await recordOf('<p class="t" style="color:#777;background:#888">Poco contrasto</p>', 'Poco contrasto');
   assert.equal(rec.status, 'insufficiente');

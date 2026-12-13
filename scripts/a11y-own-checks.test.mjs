@@ -71,6 +71,22 @@ test('link nel contenitore di scroll coperto da una barra fissa: segnalato', asy
   assert.equal(f.length, 1);
 });
 
+test('link coperto solo nella fascia alta da una barra: segnalato', async () => {
+  const f = await footerFindings(
+    '<footer style="padding-top:100px"><a href="/x">Privacy</a></footer>' +
+      '<div style="position:fixed;left:0;right:0;top:0;height:112px;background:#333"></div>',
+  );
+  assert.equal(f.length, 1);
+});
+
+test('antenato inline con overflow (non ritaglia): il link coperto resta segnalato', async () => {
+  const f = await footerFindings(
+    '<footer style="padding-top:100px"><span style="overflow:hidden"><a href="/x">Privacy</a></span></footer>' +
+      '<div style="position:fixed;left:0;right:0;top:80px;height:80px;background:#333"></div>',
+  );
+  assert.equal(f.length, 1);
+});
+
 test('con un dialog aperto il controllo del footer non si applica (overlay atteso)', async () => {
   const f = await footerFindings(
     '<footer style="padding-top:100px"><a href="/x">Privacy</a></footer>' +

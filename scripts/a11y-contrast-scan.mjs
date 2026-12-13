@@ -16,6 +16,14 @@
 
 /** Eseguito nella pagina (`page.evaluate(scanVisibleText, opts)`): valuta i testi visibili nella viewport corrente. */
 export function scanVisibleText(opts) {
+  // `elementsFromPoint` ignora gli elementi con `pointer-events: none` (scrim, gradienti, livelli della mappa): durante
+  // la misura tutti tornano "colpibili", altrimenti un pannello o un velo con pe-none sarebbe invisibile alla misura.
+  if (!document.querySelector('style[data-contrast-scan]')) {
+    const st = document.createElement('style');
+    st.setAttribute('data-contrast-scan', '');
+    st.textContent = '*{pointer-events:auto !important}';
+    document.head.appendChild(st);
+  }
   const seen = (window.__contrastSeen ??= new WeakSet());
   const out = (window.__contrastOut ??= []);
   const coveredMap = (window.__contrastCovered ??= new Map());
@@ -109,7 +117,7 @@ export function scanVisibleText(opts) {
     let [l, t, r, b] = [raw.left, raw.top, raw.right, raw.bottom];
     for (let a = el.parentElement; a && a !== document.documentElement; a = a.parentElement) {
       const acs = getComputedStyle(a);
-      if (acs.display === 'contents') continue;
+      if (acs.display === 'contents' || acs.display === 'inline') continue; // overflow non si applica agli inline
       if (acs.overflowX !== 'visible' || acs.overflowY !== 'visible') {
         const ar = a.getBoundingClientRect();
         if (acs.overflowX !== 'visible') { l = Math.max(l, ar.left); r = Math.min(r, ar.right); }
@@ -137,7 +145,8 @@ export function scanVisibleText(opts) {
     const grid = [];
     for (let j = 0; j < ROWS; j++) for (let i = 0; i < COLS; i++) {
       const x = Math.min(Math.max(l + cw * (i + 0.5), 0), vw - 1), y = Math.min(Math.max(t + ch * (j + 0.5), 0), vh - 1);
-      grid.push({ i, j, vis: !above(el, x, y).opaque });
+      const res = above(el, x, y);
+      grid.push({ i, j, vis: !res.opaque, veils: res.opaque ? null : res.veils });
     }
     const visCount = grid.filter((c) => c.vis).length;
     if (!visCount) {
@@ -175,8 +184,12 @@ export function scanVisibleText(opts) {
     const x = Math.min(Math.max((sub.left + sub.right) / 2, 0), vw - 1);
     const y = Math.min(Math.max((sub.top + sub.bottom) / 2, 0), vh - 1);
     const pt = above(el, x, y);
-    const veils = pt.opaque ? [] : pt.veils;
-    if (veils.length) rec.overlay = veils.map((v) => v.desc).join(' + ');
+    // Veli: si raccolgono su OGNI cella visibile (un velo può coprire solo una parte del testo) e si misura il caso
+    // peggiore fra le configurazioni trovate (senza velo, con un velo, con due…).
+    const configs = new Map();
+    for (const c of grid) if (c.vis) configs.set(c.veils.map((v) => v.desc).join(' + '), c.veils);
+    const veiled = [...configs.keys()].filter(Boolean);
+    if (veiled.length) rec.overlay = veiled.join(' | ') + (configs.has('') ? ' (su parte del testo)' : '');
     // Sfondo: elementi sotto il testo, dall'alto, fino al primo opaco. Ogni livello è un colore pieno (con alpha)
     // e/o un gradiente (tutti i suoi stop). Sotto un contenuto ignoto (immagine, canvas, SVG) si valutano i due
     // estremi, nero e bianco: il risultato è un INTERVALLO.
@@ -216,16 +229,20 @@ export function scanVisibleText(opts) {
     const fg = { ...fgRaw, a: fgRaw.a * opacity };
     rec.fg = hex(fgRaw) + (fg.a < 0.999 ? ` @${fg.a.toFixed(2)}` : '');
     // Coppie (testo, sfondo) come appaiono: testo composto sullo sfondo, poi entrambi sotto ogni velo.
-    let pairs = cands.map((c) => ({ f: over(fg, c), b: c }));
-    for (const v of veils) {
-      pairs = pairs.flatMap((p) => (v.stops?.length ? v.stops : [null]).map((st) => {
-        let f = p.f, bb = p.b;
-        if (v.solid) { f = over(v.solid, f); bb = over(v.solid, bb); }
-        if (st) { f = over(st, f); bb = over(st, bb); }
-        return { f, b: bb };
-      }));
-      if (pairs.length > 64) pairs = pairs.slice(0, 64);
-    }
+    const base = cands.map((c) => ({ f: over(fg, c), b: c }));
+    const pairs = [...configs.values()].flatMap((veils) => {
+      let ps = base;
+      for (const v of veils) {
+        ps = ps.flatMap((p) => (v.stops?.length ? v.stops : [null]).map((st) => {
+          let f = p.f, bb = p.b;
+          if (v.solid) { f = over(v.solid, f); bb = over(v.solid, bb); }
+          if (st) { f = over(st, f); bb = over(st, bb); }
+          return { f, b: bb };
+        }));
+        if (ps.length > 64) ps = ps.slice(0, 64);
+      }
+      return ps;
+    });
     const ratios = pairs.map((p) => ratio(p.f, p.b));
     const worst = Math.min(...ratios), best = Math.max(...ratios);
     const worstBg = pairs[ratios.indexOf(worst)].b;
@@ -237,7 +254,7 @@ export function scanVisibleText(opts) {
     else if (rec.known && worst < need) rec.status = 'non conformità nota';
     else if (worst >= need) rec.status = 'ok';
     else if (best < need) rec.status = 'insufficiente';
-    else if (unknown && veils.length) {
+    else if (unknown && veiled.length) {
       // Immagine sotto il testo E un velo sopra: la foto dei pixel include il velo sopra lo sfondo ma non sotto il
       // testo, quindi non è una misura affidabile. Resta da verificare a mano.
       rec.status = 'da verificare';

@@ -7,8 +7,8 @@
  *  1) area cliccabile dei pin ≥ 24×24 (WCAG 2.5.8);
  *  2) pin focusabili con nome accessibile;
  *  3) link/pulsanti del footer coperti da un altro elemento (es. la bottom bar), senza overlay aperti.
- *     Si campiona la porzione EFFETTIVAMENTE VISIBILE del controllo: il suo rettangolo intersecato con la finestra e
- *     con ogni contenitore antenato che ritaglia il contenuto (`overflow` ≠ visible). Un link tagliato dal bordo della
+ *     Si campiona la porzione EFFETTIVAMENTE VISIBILE del controllo (centro e 4 punti interni): il suo rettangolo
+ *     intersecato con la finestra e con ogni contenitore antenato che ritaglia il contenuto (`overflow` ≠ visible). Un link tagliato dal bordo della
  *     finestra o del contenitore di scroll non è "coperto" (si raggiunge scorrendo: vedi `focusedControlProblems` e
  *     lo scenario di fine scroll); un link la cui parte visibile è sotto un altro elemento resta segnalato.
  */
@@ -21,7 +21,7 @@ export function ownChecks() {
     let left = Math.max(r.left, 0), top = Math.max(r.top, 0), right = Math.min(r.right, innerWidth), bottom = Math.min(r.bottom, innerHeight);
     for (let a = el.parentElement; a && a !== document.documentElement; a = a.parentElement) {
       const cs = getComputedStyle(a);
-      if (cs.display === 'contents') continue;
+      if (cs.display === 'contents' || cs.display === 'inline') continue; // overflow non si applica agli inline
       const clipX = cs.overflowX !== 'visible', clipY = cs.overflowY !== 'visible';
       if (!clipX && !clipY) continue;
       const ar = a.getBoundingClientRect();
@@ -48,8 +48,13 @@ export function ownChecks() {
     const covered = [...document.querySelectorAll('footer a, footer button')].filter((e) => {
       const v = visibleRect(e);
       if (!v) return false; // fuori vista: non valutabile qui
-      const t = document.elementFromPoint((v.left + v.right) / 2, (v.top + v.bottom) / 2);
-      return !t || !(t === e || e.contains(t));
+      // Centro e 4 punti interni della parte visibile: basta un punto sotto un altro elemento (es. una barra che ne
+      // copre solo la fascia alta) per segnalarlo.
+      const w = v.right - v.left, h = v.bottom - v.top;
+      return [[0.5, 0.5], [0.2, 0.25], [0.8, 0.25], [0.2, 0.75], [0.8, 0.75]].some(([fx, fy]) => {
+        const t = document.elementFromPoint(v.left + w * fx, v.top + h * fy);
+        return !t || !(t === e || e.contains(t));
+      });
     });
     if (covered.length)
       out.push({ id: 'ux02-footer-obscured', impact: 'serious', help: 'Link del footer coperti da un altro elemento', n: covered.length,
@@ -75,7 +80,7 @@ export function focusedControlProblems() {
   let left = 0, top = 0, right = innerWidth, bottom = innerHeight;
   for (let a = el.parentElement; a && a !== document.documentElement; a = a.parentElement) {
     const cs = getComputedStyle(a);
-    if (cs.display === 'contents') continue;
+    if (cs.display === 'contents' || cs.display === 'inline') continue;
     const ar = a.getBoundingClientRect();
     if (cs.overflowX !== 'visible') { left = Math.max(left, ar.left + a.clientLeft); right = Math.min(right, ar.left + a.clientLeft + a.clientWidth); }
     if (cs.overflowY !== 'visible') { top = Math.max(top, ar.top + a.clientTop); bottom = Math.min(bottom, ar.top + a.clientTop + a.clientHeight); }
