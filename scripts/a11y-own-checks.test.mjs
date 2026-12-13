@@ -4,7 +4,7 @@
 // da un contenitore di scroll non è "coperto", un link sotto un overlay reale lo è sempre.
 import { test, before, after } from 'node:test';
 import assert from 'node:assert/strict';
-import { chromium } from 'playwright-core';
+import { chromium } from 'playwright';
 import { launchChromium } from './chromium-launch.mjs';
 import { ownChecks, focusedControlProblems, footerEndProblems } from './a11y-own-checks.mjs';
 
