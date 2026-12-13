@@ -17,6 +17,10 @@ export default {
           200: 'rgb(var(--ink-200) / <alpha-value>)',
           100: 'rgb(var(--ink-100) / <alpha-value>)',
         },
+        // Palette di stato (successo, errore, avviso): var-backed come ink/chakra/ember, invertite nel tema chiaro.
+        red: { 50: 'rgb(var(--red-50) / <alpha-value>)', 100: 'rgb(var(--red-100) / <alpha-value>)', 200: 'rgb(var(--red-200) / <alpha-value>)', 300: 'rgb(var(--red-300) / <alpha-value>)', 400: 'rgb(var(--red-400) / <alpha-value>)', 600: 'rgb(var(--red-600) / <alpha-value>)', 700: 'rgb(var(--red-700) / <alpha-value>)', 800: 'rgb(var(--red-800) / <alpha-value>)', 900: 'rgb(var(--red-900) / <alpha-value>)', 950: 'rgb(var(--red-950) / <alpha-value>)' },
+        yellow: { 200: 'rgb(var(--yellow-200) / <alpha-value>)', 300: 'rgb(var(--yellow-300) / <alpha-value>)', 700: 'rgb(var(--yellow-700) / <alpha-value>)', 900: 'rgb(var(--yellow-900) / <alpha-value>)' },
+        emerald: { 200: 'rgb(var(--emerald-200) / <alpha-value>)', 700: 'rgb(var(--emerald-700) / <alpha-value>)', 900: 'rgb(var(--emerald-900) / <alpha-value>)' },
         chakra: {
           50: 'rgb(var(--chakra-50) / <alpha-value>)',
           100: 'rgb(var(--chakra-100) / <alpha-value>)',

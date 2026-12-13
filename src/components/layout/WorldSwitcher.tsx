@@ -113,7 +113,7 @@ export function WorldSwitcher({ currentSlug }: WorldSwitcherProps) {
         aria-controls={menuId}
         // Il nome accessibile contiene il testo visibile (WCAG 2.5.3).
         aria-label={`${t('nav.switchWorld')}: ${currentTitle}`}
-        className="inline-flex h-9 max-w-[13rem] items-center gap-2 rounded-md border border-ink-700/70 bg-ink-900/60 px-3 text-ink-100 transition hover:border-ink-500/80 hover:bg-ink-800/70 hover:text-fg-strong aria-expanded:border-ink-500/80 aria-expanded:bg-ink-800/70"
+        className="inline-flex h-9 max-w-[13rem] items-center gap-2 rounded-[11px] border border-line bg-surface px-3 text-fg transition hover:border-fg-muted/60 hover:bg-surface-raised hover:text-fg-strong aria-expanded:border-fg-muted/60 aria-expanded:bg-surface-raised"
       >
         <span className="truncate font-display text-[13px] leading-none">
           {currentTitle}

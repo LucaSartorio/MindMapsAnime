@@ -1,4 +1,6 @@
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
+import { useLocation } from 'react-router-dom';
+import { HOME_WORLDS_ID } from '@/seo/paths';
 import { useTranslation } from 'react-i18next';
 import { animeWorlds } from '@/data/worlds';
 import { searchWorlds } from '@/lib/search';
@@ -24,6 +26,13 @@ const INITIAL_VISIBLE = Math.max(3, ORDERED_WORLDS.filter((w) => w.status === 'a
 export function HomePage() {
   const { t } = useTranslation();
   const locale = useLocaleStore((s) => s.locale);
+  const location = useLocation();
+  // Il router non scorre alle ancore: footer e bottom bar puntano alla sezione mondi (`homeWorldsPath`).
+  useEffect(() => {
+    if (location.hash === `#${HOME_WORLDS_ID}`) {
+      document.getElementById(HOME_WORLDS_ID)?.scrollIntoView({ block: 'start' });
+    }
+  }, [location.key, location.hash]);
   const [query, setQuery] = useState('');
   const [showAll, setShowAll] = useState(false);
   const filteredWorlds = useMemo(() => {
@@ -52,8 +61,8 @@ export function HomePage() {
           <header className="flex items-end justify-between flex-wrap gap-4">
             <div>
               <h2
-                id="worlds-heading"
-                className="font-display text-2xl md:text-3xl text-ink-100"
+                id={HOME_WORLDS_ID}
+                className="font-display text-2xl md:text-3xl text-ink-100 scroll-mt-4"
               >
                 {t('home.worldsHeading')}
               </h2>

@@ -94,7 +94,7 @@ export function ThemeSwitcher() {
         aria-haspopup="listbox"
         aria-expanded={open}
         aria-label={hydrated ? `${label}: ${t(`theme.${pref}`)}` : label}
-        className="inline-flex h-9 w-9 items-center justify-center rounded-md border border-ink-700/70 text-ink-200 transition hover:border-chakra-500/60 hover:text-fg-strong"
+        className="inline-flex h-9 w-9 items-center justify-center rounded-[11px] border border-line bg-surface text-fg-muted transition hover:border-interactive/60 hover:text-fg-strong"
       >
         <ThemeIcon pref={hydrated ? pref : null} />
       </button>
@@ -102,7 +102,7 @@ export function ThemeSwitcher() {
         <div
           role="listbox"
           aria-label={label}
-          className="absolute right-0 z-50 mt-1.5 min-w-[150px] panel"
+          className="absolute right-0 z-50 mt-1.5 min-w-[150px] panel bg-surface"
         >
           {OPTIONS.map((o) => {
             const selected = o === pref;

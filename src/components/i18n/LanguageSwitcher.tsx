@@ -117,9 +117,9 @@ export function LanguageSwitcher() {
         aria-expanded={open}
         aria-label={t('languageSwitcher.label')}
         className={cn(
-          'inline-flex h-9 items-center gap-1.5 px-2.5 rounded-md text-sm',
-          'border border-ink-700/70 bg-ink-900/60 text-ink-100',
-          'hover:bg-ink-800/80 hover:border-chakra-500/40 transition',
+          'inline-flex h-9 items-center gap-1.5 px-2.5 rounded-[11px] text-sm',
+          'border border-line bg-surface text-fg',
+          'hover:bg-surface-raised hover:border-interactive/60 transition',
           'focus-visible:ring-2 focus-visible:ring-chakra-400',
         )}
       >
@@ -142,7 +142,7 @@ export function LanguageSwitcher() {
         <div
           role="listbox"
           aria-label={t('languageSwitcher.label')}
-          className="absolute right-0 z-50 mt-1.5 min-w-[160px] max-h-[60vh] overflow-y-auto panel"
+          className="absolute right-0 z-50 mt-1.5 min-w-[160px] max-h-[60vh] overflow-y-auto panel bg-surface"
         >
           {options.map((o) => {
             const selected = o.code === locale;
@@ -162,7 +162,7 @@ export function LanguageSwitcher() {
               >
                 <Flag as={o.Flag} />
                 <span className="flex-1">{o.label}</span>
-                <span className="font-mono text-[10px] tracking-widest text-ink-300">
+                <span className="font-mono text-[10px] tracking-widest text-fg-muted">
                   {o.short}
                 </span>
               </button>

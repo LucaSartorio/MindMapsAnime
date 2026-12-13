@@ -107,7 +107,9 @@ export function WorldLayout({
     <div
       // overflow-x-clip: il pannello storia (absolute) entra scorrendo da destra e
       // non deve creare uno scroll orizzontale temporaneo in <main>.
-      className={`relative flex-1 flex flex-col min-h-0 overflow-x-clip${cursorClass}`}
+      // theme-dark: la mappa è immersiva e resta scura in entrambi i temi, con i pannelli che la sovrastano
+      // (drawer, legenda, schede): contrasto verificato sullo sfondo reale della mappa (interni mappa: M6).
+      className={`theme-dark relative flex-1 flex flex-col min-h-0 overflow-x-clip${cursorClass}`}
       style={rootStyle}
       data-world-accent
     >

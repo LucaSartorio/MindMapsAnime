@@ -57,7 +57,7 @@ export function FeaturedStrip({ title, hint, items }: FeaturedStripProps) {
             <button
               type="button"
               onClick={t.onClick}
-              className="group relative block w-full text-left aspect-[4/5] overflow-hidden rounded-xl border border-ink-700/60 bg-ink-900 shadow-lg transition hover:border-chakra-500/70 hover:shadow-chakra/40 focus:outline-none focus:ring-2 focus:ring-chakra-500/60"
+              className="theme-dark group relative block w-full text-left aspect-[4/5] overflow-hidden rounded-xl border border-ink-700/60 bg-ink-900 shadow-lg transition hover:border-chakra-500/70 hover:shadow-chakra/40 focus:outline-none focus:ring-2 focus:ring-chakra-500/60"
               aria-label={t.title}
             >
               {/* Immagine full-bleed. Lo zoom sutile su hover dà

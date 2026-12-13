@@ -55,7 +55,10 @@
 .topnav-bar {
   --hdr-px: clamp(0.75rem, 1.4vw, 2rem);
   --hdr-gap: clamp(0.5rem, 1.1vw, 1.5rem);
-  padding-inline: var(--hdr-px);
+  padding-inline: max(var(--hdr-px), env(safe-area-inset-left)) max(var(--hdr-px), env(safe-area-inset-right));
+}
+.app-header {
+  padding-top: env(safe-area-inset-top);
 }
 
 /* Tab del mondo: contenitore interrogato dalle regole @container generate da
@@ -122,6 +125,23 @@ html[data-cookie-consent] [data-cookie-banner-prerender] {
   --ember-700:150 60 3;
   --ember-800:110 45 7;
   --ember-900:74 31 6;
+  --red-50:254 242 242;
+  --red-100:254 226 226;
+  --red-200:254 202 202;
+  --red-300:252 165 165;
+  --red-400:248 113 113;
+  --red-600:220 38 38;
+  --red-700:185 28 28;
+  --red-800:153 27 27;
+  --red-900:127 29 29;
+  --red-950:69 10 10;
+  --yellow-200:254 240 138;
+  --yellow-300:253 224 71;
+  --yellow-700:161 98 7;
+  --yellow-900:113 63 18;
+  --emerald-200:167 243 208;
+  --emerald-700:4 120 87;
+  --emerald-900:6 78 59;
   --c-page:10 16 24;
   --c-surface:20 35 50;
   --c-surface-raised:27 45 63;
@@ -158,6 +178,25 @@ html[data-cookie-consent] [data-cookie-banner-prerender] {
   --ember-200:150 60 3;
   --ember-300:168 67 0;
   --ember-400:184 73 0;
+  --red-50:69 10 10;
+  --red-100:127 29 29;
+  --red-200:153 27 27;
+  --red-300:185 28 28;
+  --red-400:220 38 38;
+  --red-600:248 113 113;
+  --red-700:252 165 165;
+  --red-800:254 202 202;
+  --red-900:254 226 226;
+  --red-950:254 242 242;
+  --yellow-200:133 77 14;
+  --yellow-300:161 98 7;
+  --yellow-700:253 224 71;
+  --yellow-900:254 249 195;
+  --emerald-200:6 95 70;
+  --emerald-700:110 231 183;
+  --emerald-900:209 250 229;
+  --chakra-900:220 235 248;
+  --ember-900:251 227 210;
   --c-page:244 246 248;
   --c-surface:255 255 255;
   --c-surface-raised:232 240 243;
@@ -185,7 +224,7 @@ html[data-cookie-consent] [data-cookie-banner-prerender] {
   --wa-fill: var(--wa-d-fill);
   --wa-on: var(--wa-d-on);
 }
-:root[data-theme='light'] [data-world-accent] {
+:root[data-theme='light'] [data-world-accent]:not(.theme-dark) {
   --wa-text: var(--wa-l-text);
   --wa-ui: var(--wa-l-ui);
   --wa-fill: var(--wa-l-fill);
@@ -208,7 +247,7 @@ body {
     radial-gradient(ellipse at bottom, rgba(240, 102, 0, 0.05), transparent 55%),
     rgb(var(--ink-950));
   background-attachment: fixed;
-  min-height: 100vh;
+  min-height: 100dvh;
 }
 
 /* Col tema chiaro il canvas mappa (`.theme-dark`) ridipinge lo sfondo scuro del body
@@ -225,6 +264,12 @@ body {
 }
 
 @layer base {
+  /* Titoli lunghi (6 lingue): vanno a capo bilanciati, mai troncati. */
+  h1,
+  h2 {
+    text-wrap: balance;
+    overflow-wrap: anywhere;
+  }
   h1,
   h2,
   h3,

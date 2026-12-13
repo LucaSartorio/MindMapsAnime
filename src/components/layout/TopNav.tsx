@@ -16,8 +16,9 @@ import { LanguageSwitcher } from '@/components/i18n/LanguageSwitcher';
 import { useSeoLang } from '@/seo/useSeoLang';
 import { categoryPath, homePath, langFromPath, mapPath, parseSeoPath, staticPagePath, worldPath } from '@/seo/paths';
 import { worldHasCategory } from '@/seo/metadata';
-import headerLogo72 from '@/assets/brand/animapverse-logo-72.webp';
-import headerLogo108 from '@/assets/brand/animapverse-logo-108.webp';
+
+/** Evento con cui altri componenti (bottom bar mobile) chiedono l'apertura della ricerca dell'header. */
+export const OPEN_SEARCH_EVENT = 'animapverse:open-search';
 
 type ParsedPath = ReturnType<typeof parseSeoPath>;
 
@@ -42,7 +43,7 @@ export function activeWorldTabKey(parsed: ParsedPath): string | null {
 }
 
 const iconClass =
-  'inline-flex h-9 w-9 items-center justify-center rounded-md border border-ink-700/70 text-ink-200 transition hover:border-chakra-500/60 hover:text-fg-strong';
+  'inline-flex h-9 w-9 items-center justify-center rounded-[11px] border border-line bg-surface text-fg-muted transition hover:border-interactive/60 hover:text-fg-strong';
 
 /**
  * Header a 3 zone — Logo → Selettore anime → Divisore → Sezioni → Utility:
@@ -139,6 +140,14 @@ export function TopNav() {
     return () => document.removeEventListener('keydown', onKey);
   }, [inWorld]);
 
+  // La bottom bar mobile apre la stessa ricerca dell'header (evento, nessuno stato condiviso).
+  useEffect(() => {
+    if (!inWorld) return;
+    const open = () => setSearchOpen(true);
+    document.addEventListener(OPEN_SEARCH_EVENT, open);
+    return () => document.removeEventListener(OPEN_SEARCH_EVENT, open);
+  }, [inWorld]);
+
   // Navigazione del mondo: link HTML reali (crawlabili) verso landing, mappa e
   // indici — solo le categorie che il mondo possiede davvero.
   const worldItems: WorldTab[] =
@@ -165,7 +174,7 @@ export function TopNav() {
   const activeKey = inWorld ? activeWorldTabKey(parsed) : null;
 
   return (
-    <header className="sticky top-0 z-30 border-b border-ink-700/60 bg-ink-950/85 backdrop-blur-md">
+    <header className="app-header sticky top-0 z-30 border-b border-line bg-nav/90 backdrop-blur-md">
       <div className="topnav-bar mx-auto flex w-full max-w-[1920px] items-center py-2.5">
         {/* SINISTRA: logo + selettore universo (mai compressi). */}
         <div className="flex shrink-0 items-center gap-4">
@@ -174,21 +183,18 @@ export function TopNav() {
             className="flex shrink-0 items-center gap-3"
             aria-label={`${t('app.title')} · ${t('nav.home')}`}
           >
-            {/* Logo 36×36: WebP lossless 72/108 px con hash (scripts/header-logo.py),
-                non il favicon.png da 800 KB (PERF-01). */}
-            <img
-              src={headerLogo72}
-              srcSet={`${headerLogo72} 2x, ${headerLogo108} 3x`}
-              alt=""
-              width={36}
-              height={36}
-              decoding="async"
-              className="h-9 w-9 shrink-0 object-contain"
-            />
+            {/* Logo 36×36 inline (V15): nessun byte di rete, colori dai token. */}
+            <svg aria-hidden viewBox="0 0 40 40" fill="none" width={36} height={36} className="h-9 w-9 shrink-0 text-interactive">
+              <circle cx="20" cy="20" r="12" stroke="currentColor" strokeWidth="1.6" strokeDasharray="22 4 35 5" />
+              <ellipse cx="20" cy="20" rx="19" ry="7.5" transform="rotate(-35 20 20)" className="stroke-brand" strokeWidth="1.5" />
+              <ellipse cx="20" cy="20" rx="19" ry="7.5" transform="rotate(35 20 20)" stroke="currentColor" strokeWidth="1.2" opacity=".55" />
+              <path d="m15 26 5-13 5 13m-8.3-4.5h6.6" className="stroke-fg-strong" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" />
+              <circle cx="34" cy="10" r="2.3" className="fill-brand" />
+            </svg>
             {/* Wordmark: nascosto su tablet (md–lg) per lasciare spazio alle tab. */}
             <span className={cn('hidden flex-col leading-tight sm:flex', inWorld && 'md:hidden lg:flex')}>
-              <span className="font-display text-base text-ink-100 whitespace-nowrap">
-                {t('app.title')}
+              <span className="font-display text-base text-fg-strong whitespace-nowrap">
+                AniMap<span className="text-interactive">Verse</span>
               </span>
             </span>
           </Link>
@@ -288,7 +294,7 @@ export function TopNav() {
             ref={mobileNavButtonRef}
             aria-controls="mobile-world-nav"
             aria-label={t('nav.openMobileNav')}
-            className="md:hidden h-9 w-9 grid place-items-center rounded-md border border-ink-700/70 text-ink-100"
+            className="md:hidden h-9 w-9 grid place-items-center rounded-[11px] border border-line bg-surface text-fg"
           >
             ☰
           </button>
@@ -302,7 +308,7 @@ export function TopNav() {
         <nav
           id="mobile-world-nav"
           aria-label={t('nav.openMobileNav')}
-          className="md:hidden border-t border-ink-700/60 bg-ink-950/95"
+          className="md:hidden border-t border-line bg-nav"
         >
           <ul className="px-2 py-2 grid grid-cols-2 gap-1">
             {worldItems.map((item) => (
