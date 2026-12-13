@@ -78,7 +78,7 @@ npm run perf:interactions  # INP-like A/B on preview:static; never a gate
 ```
 
 Area commands live in their rules (i18n overlays, map scripts, social engine) and in `package.json`. There is no
-test framework (`node:assert` / `node --test` scripts) and `npm run lint` is not configured: never report it as a
+test framework (`node:assert` / `node --test` scripts) and no linter (ESLint is not installed): never report lint as a
 check. `scripts/*.ts` run with `tsx --tsconfig scripts/tsconfig.json` (they import `src/` via `@/` → `src/`).
 
 ## Core invariants
