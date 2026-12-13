@@ -192,7 +192,7 @@ export function LocationDetailsModal({
                 <button
                   type="button"
                   onClick={() => openEvent(ev.id)}
-                  className="w-full text-left text-sm leading-relaxed text-red-100/90 hover:text-white"
+                  className="w-full text-left text-sm leading-relaxed text-red-100/90 hover:text-fg-strong"
                 >
                   <span className="font-medium text-red-50">{getLocalizedText(ev.title, locale)}</span>
                   <span className="block text-xs text-red-200/80">
@@ -276,7 +276,7 @@ export function LocationDetailsModal({
                 key={c.id}
                 type="button"
                 onClick={() => openCharacter(c.id)}
-                className="chip hover:border-chakra-500/70 hover:text-white"
+                className="chip hover:border-chakra-500/70 hover:text-fg-strong"
               >
                 {getEntityDisplayName(c, locale)}
               </button>
@@ -292,7 +292,7 @@ export function LocationDetailsModal({
                 key={f.id}
                 type="button"
                 onClick={() => openFaction(f.id)}
-                className="chip-accent hover:border-chakra-300 hover:text-white"
+                className="chip-accent hover:border-chakra-300 hover:text-fg-strong"
               >
                 {f.name}
               </button>
@@ -315,7 +315,7 @@ export function LocationDetailsModal({
           key={r.id}
           type="button"
           onClick={() => openRoute(r.id)}
-          className="chip hover:border-chakra-500/70 hover:text-white"
+          className="chip hover:border-chakra-500/70 hover:text-fg-strong"
         >
           <span
             aria-hidden
@@ -593,7 +593,7 @@ function TournamentsTab({
           <button
             type="button"
             onClick={() => onOpenCharacter(id)}
-            className="text-chakra-200 hover:text-white hover:underline"
+            className="text-chakra-200 hover:text-fg-strong hover:underline"
           >
             {label}
           </button>

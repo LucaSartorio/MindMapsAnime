@@ -52,7 +52,7 @@ export function Footer() {
                     rel="noopener noreferrer"
                     aria-label={label}
                     title={label}
-                    className="inline-flex rounded p-1 text-ink-300 transition hover:text-white"
+                    className="inline-flex rounded p-1 text-ink-300 transition hover:text-fg-strong"
                   >
                     <Icon className="h-4 w-4" />
                   </a>

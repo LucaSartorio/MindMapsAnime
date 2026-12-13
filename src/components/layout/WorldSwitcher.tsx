@@ -113,7 +113,7 @@ export function WorldSwitcher({ currentSlug }: WorldSwitcherProps) {
         aria-controls={menuId}
         // Il nome accessibile contiene il testo visibile (WCAG 2.5.3).
         aria-label={`${t('nav.switchWorld')}: ${currentTitle}`}
-        className="inline-flex h-9 max-w-[13rem] items-center gap-2 rounded-md border border-ink-700/70 bg-ink-900/60 px-3 text-ink-100 transition hover:border-ink-500/80 hover:bg-ink-800/70 hover:text-white aria-expanded:border-ink-500/80 aria-expanded:bg-ink-800/70"
+        className="inline-flex h-9 max-w-[13rem] items-center gap-2 rounded-md border border-ink-700/70 bg-ink-900/60 px-3 text-ink-100 transition hover:border-ink-500/80 hover:bg-ink-800/70 hover:text-fg-strong aria-expanded:border-ink-500/80 aria-expanded:bg-ink-800/70"
       >
         <span className="truncate font-display text-[13px] leading-none">
           {currentTitle}
@@ -165,8 +165,8 @@ export function WorldSwitcher({ currentSlug }: WorldSwitcherProps) {
                 className={cn(
                   'flex h-9 items-center justify-between gap-3 rounded-md px-3 text-sm whitespace-nowrap transition',
                   isCurrent
-                    ? 'bg-ink-800/80 font-medium text-white'
-                    : 'text-ink-200 hover:bg-ink-800/60 hover:text-white focus-visible:bg-ink-800/60',
+                    ? 'bg-ink-800/80 font-medium text-fg-strong'
+                    : 'text-ink-200 hover:bg-ink-800/60 hover:text-fg-strong focus-visible:bg-ink-800/60',
                 )}
               >
                 {title}

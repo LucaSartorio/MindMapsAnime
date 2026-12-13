@@ -6,6 +6,7 @@ import { setLocaleNow } from './store/useLocaleStore';
 import { preloadRoute } from './routes/lazyPages';
 import { langFromPath, worldOfPath } from './seo/paths';
 import { seoLocaleFor } from './seo/config';
+import { watchSystemTheme } from './lib/theme';
 import type { SupportedLocale } from './types/i18n';
 // Font self-hosted (privacy: nessuna richiesta a Google Fonts CDN → nessun IP
 // trasmesso a terzi). I family name combaciano con tailwind.config. Solo i subset latin + latin-ext,
@@ -40,6 +41,7 @@ async function boot() {
     preloadRoute(window.location.pathname, locale),
   ]);
   setLocaleNow(locale);
+  watchSystemTheme();
 
   const container = document.getElementById('root')!;
   const app = (

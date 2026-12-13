@@ -614,6 +614,12 @@ export const es = {
   errors: {
     generic: 'Se ha producido un error.',
   },
+  theme: {
+    label: 'Tema',
+    light: 'Claro',
+    dark: 'Oscuro',
+    system: 'Automático',
+  },
   languageSwitcher: {
     label: 'Cambiar idioma',
     italian: 'Italiano',

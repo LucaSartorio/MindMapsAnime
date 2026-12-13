@@ -93,7 +93,7 @@ export function HomePage() {
                 type="button"
                 onClick={() => setShowAll((v) => !v)}
                 aria-expanded={showAll}
-                className="panel-soft px-5 py-2.5 text-sm text-ink-100 hover:border-chakra-500/60 hover:text-white transition inline-flex items-center gap-2"
+                className="panel-soft px-5 py-2.5 text-sm text-ink-100 hover:border-chakra-500/60 hover:text-fg-strong transition inline-flex items-center gap-2"
               >
                 {showAll
                   ? t('home.showLess')

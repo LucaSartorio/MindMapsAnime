@@ -208,7 +208,7 @@ export function Modal({
                   to={pagePath}
                   aria-label={t('seoPages.openPage')}
                   title={t('seoPages.openPage')}
-                  className="h-8 w-8 grid place-items-center rounded-md text-ink-300 hover:text-white hover:bg-ink-800/70"
+                  className="h-8 w-8 grid place-items-center rounded-md text-ink-300 hover:text-fg-strong hover:bg-ink-800/70"
                 >
                   <span aria-hidden>↗</span>
                 </Link>
@@ -223,7 +223,7 @@ export function Modal({
                     'h-8 w-8 grid place-items-center rounded-md hover:bg-ink-800/70',
                     copied
                       ? 'text-chakra-300'
-                      : 'text-ink-300 hover:text-white',
+                      : 'text-ink-300 hover:text-fg-strong',
                   )}
                 >
                   {copied ? '✓' : '🔗'}
@@ -234,7 +234,7 @@ export function Modal({
                 type="button"
                 aria-label={t('common.close')}
                 onClick={onClose}
-                className="h-8 w-8 grid place-items-center rounded-md text-ink-300 hover:text-white hover:bg-ink-800/70"
+                className="h-8 w-8 grid place-items-center rounded-md text-ink-300 hover:text-fg-strong hover:bg-ink-800/70"
               >
                 ×
               </button>

@@ -231,7 +231,7 @@ export function TimelineBottomSheet({ dataset }: TimelineBottomSheetProps) {
                   <button
                     type="button"
                     onClick={() => setSelectedRoute(null)}
-                    className="rounded px-2 py-0.5 text-[11px] text-ink-300 hover:text-white"
+                    className="rounded px-2 py-0.5 text-[11px] text-ink-300 hover:text-fg-strong"
                   >
                     {t('map.timeline.showAll')}
                   </button>

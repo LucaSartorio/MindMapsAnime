@@ -11,6 +11,7 @@ import { cn } from '@/lib/cn';
 import { GlobalSearchDropdown } from '@/components/search/GlobalSearchDropdown';
 import { WorldSwitcher } from '@/components/layout/WorldSwitcher';
 import { WorldTabs, type WorldTab } from '@/components/layout/WorldTabs';
+import { ThemeSwitcher } from '@/components/theme/ThemeSwitcher';
 import { LanguageSwitcher } from '@/components/i18n/LanguageSwitcher';
 import { useSeoLang } from '@/seo/useSeoLang';
 import { categoryPath, homePath, langFromPath, mapPath, parseSeoPath, staticPagePath, worldPath } from '@/seo/paths';
@@ -41,7 +42,7 @@ export function activeWorldTabKey(parsed: ParsedPath): string | null {
 }
 
 const iconClass =
-  'inline-flex h-9 w-9 items-center justify-center rounded-md border border-ink-700/70 text-ink-200 transition hover:border-chakra-500/60 hover:text-white';
+  'inline-flex h-9 w-9 items-center justify-center rounded-md border border-ink-700/70 text-ink-200 transition hover:border-chakra-500/60 hover:text-fg-strong';
 
 /**
  * Header a 3 zone — Logo → Selettore anime → Divisore → Sezioni → Utility:
@@ -210,7 +211,7 @@ export function TopNav() {
         )}
 
         {/* DESTRA: ricerca + utility compatte + lingua + menu mobile. */}
-        <div className="ml-[var(--hdr-gap)] flex shrink-0 items-center gap-1.5">
+        <div className="ml-[var(--hdr-gap)] flex shrink-0 items-center gap-1">
           {inWorld && dataset && (
             <div ref={searchRef} className="relative">
               <button
@@ -278,6 +279,7 @@ export function TopNav() {
               <path d="M5 21V4h11l-1.5 4L16 12H5" />
             </svg>
           </button>
+          <ThemeSwitcher />
           <LanguageSwitcher />
           <button
             type="button"
@@ -313,7 +315,7 @@ export function TopNav() {
                     'block px-3 py-2 rounded-md text-sm',
                     item.key === activeKey
                       ? 'bg-chakra-500/20 text-chakra-100'
-                      : 'text-ink-200 hover:text-white hover:bg-ink-800/70',
+                      : 'text-ink-200 hover:text-fg-strong hover:bg-ink-800/70',
                   )}
                 >
                   {item.label}
@@ -324,7 +326,7 @@ export function TopNav() {
               <Link
                 to={staticPagePath(lang, 'about')}
                 onClick={() => toggleMobileNav()}
-                className="block px-3 py-2 rounded-md text-sm text-ink-300 hover:text-white hover:bg-ink-800/70"
+                className="block px-3 py-2 rounded-md text-sm text-ink-300 hover:text-fg-strong hover:bg-ink-800/70"
               >
                 {t('nav.about')}
               </Link>
@@ -337,7 +339,7 @@ export function TopNav() {
                   toggleMobileNav();
                   openReport();
                 }}
-                className="block w-full text-left px-3 py-2 rounded-md text-sm text-ink-300 hover:text-white hover:bg-ink-800/70"
+                className="block w-full text-left px-3 py-2 rounded-md text-sm text-ink-300 hover:text-fg-strong hover:bg-ink-800/70"
               >
                 🐛 {t('nav.report')}
               </button>
@@ -355,7 +357,7 @@ export function TopNav() {
               <Link
                 to={staticPagePath(lang, 'privacy')}
                 onClick={() => toggleMobileNav()}
-                className="block px-3 py-2 rounded-md text-sm text-ink-300 hover:text-white hover:bg-ink-800/70"
+                className="block px-3 py-2 rounded-md text-sm text-ink-300 hover:text-fg-strong hover:bg-ink-800/70"
               >
                 {t('footer.privacy')}
               </Link>
@@ -364,7 +366,7 @@ export function TopNav() {
               <Link
                 to={staticPagePath(lang, 'cookie-policy')}
                 onClick={() => toggleMobileNav()}
-                className="block px-3 py-2 rounded-md text-sm text-ink-300 hover:text-white hover:bg-ink-800/70"
+                className="block px-3 py-2 rounded-md text-sm text-ink-300 hover:text-fg-strong hover:bg-ink-800/70"
               >
                 {t('footer.cookiePolicy')}
               </Link>
@@ -377,7 +379,7 @@ export function TopNav() {
                   toggleMobileNav();
                   openCookiePreferences();
                 }}
-                className="block w-full text-left px-3 py-2 rounded-md text-sm text-ink-300 hover:text-white hover:bg-ink-800/70"
+                className="block w-full text-left px-3 py-2 rounded-md text-sm text-ink-300 hover:text-fg-strong hover:bg-ink-800/70"
               >
                 {t('footer.manageCookies')}
               </button>

@@ -128,7 +128,7 @@ export function NationDetailsModal({
                 key={l.id}
                 type="button"
                 onClick={() => openLocation(l.id)}
-                className="chip-accent hover:border-chakra-300 hover:text-white"
+                className="chip-accent hover:border-chakra-300 hover:text-fg-strong"
               >
                 ⛩ {l.name}
               </button>
@@ -145,7 +145,7 @@ export function NationDetailsModal({
                 key={l.id}
                 type="button"
                 onClick={() => openLocation(l.id)}
-                className="chip hover:border-chakra-500/70 hover:text-white"
+                className="chip hover:border-chakra-500/70 hover:text-fg-strong"
               >
                 {l.name}
               </button>

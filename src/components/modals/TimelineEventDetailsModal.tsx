@@ -149,7 +149,7 @@ export function TimelineEventDetailsModal({
                 key={l.id}
                 type="button"
                 onClick={() => openLocation(l.id)}
-                className="chip hover:border-chakra-500/70 hover:text-white"
+                className="chip hover:border-chakra-500/70 hover:text-fg-strong"
               >
                 {getLocalizedText(l.localizedName, locale) || l.name}
               </button>
@@ -199,7 +199,7 @@ export function TimelineEventDetailsModal({
                 key={c.id}
                 type="button"
                 onClick={() => openCharacter(c.id)}
-                className="chip hover:border-chakra-500/70 hover:text-white"
+                className="chip hover:border-chakra-500/70 hover:text-fg-strong"
               >
                 {getEntityDisplayName(c, locale)}
               </button>
@@ -231,7 +231,7 @@ export function TimelineEventDetailsModal({
                 key={f.id}
                 type="button"
                 onClick={() => openFaction(f.id)}
-                className="chip-accent hover:border-chakra-300 hover:text-white"
+                className="chip-accent hover:border-chakra-300 hover:text-fg-strong"
               >
                 {f.name}
               </button>

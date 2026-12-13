@@ -619,6 +619,12 @@ export const it = {
   errors: {
     generic: 'Si è verificato un errore.',
   },
+  theme: {
+    label: 'Tema',
+    light: 'Chiaro',
+    dark: 'Scuro',
+    system: 'Automatico',
+  },
   languageSwitcher: {
     label: 'Cambia lingua',
     // Nomi nella lingua stessa: convenzione dei selettori lingua, così ogni

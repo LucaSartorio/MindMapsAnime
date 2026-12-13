@@ -46,7 +46,7 @@ export function OtherWorldMaps({
       <ul className="flex flex-wrap gap-1.5">
         {worlds.map((w) => (
           <li key={w.id}>
-            <Link to={mapPath(lang, w)} className="chip hover:border-chakra-500/60 hover:text-white">
+            <Link to={mapPath(lang, w)} className="chip hover:border-chakra-500/60 hover:text-fg-strong">
               {t('seoPages.worldMapLink', { world: getLocalizedText(w.title, locale) })}
             </Link>
           </li>

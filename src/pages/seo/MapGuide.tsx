@@ -103,7 +103,7 @@ export function MapGuide({ resolved, dataset }: { resolved: ResolvedPage; datase
                       <CardLink
                         href={entityPath(lang, dataset, 'locations', l.id)!}
                         onOpen={() => showPlace(l)}
-                        className="chip hover:border-chakra-500/60 hover:text-white"
+                        className="chip hover:border-chakra-500/60 hover:text-fg-strong"
                       >
                         {getEntityDisplayName(l, locale)}
                       </CardLink>
@@ -123,7 +123,7 @@ export function MapGuide({ resolved, dataset }: { resolved: ResolvedPage; datase
             <ul className="flex flex-wrap gap-1.5">
               {dataset.nations.map((n) => (
                 <li key={n.id}>
-                  <Link to={entityPath(lang, dataset, 'regions', n.id)!} className="chip hover:border-chakra-500/60 hover:text-white">
+                  <Link to={entityPath(lang, dataset, 'regions', n.id)!} className="chip hover:border-chakra-500/60 hover:text-fg-strong">
                     {getEntityDisplayName(n, locale)}
                   </Link>
                 </li>
@@ -146,7 +146,7 @@ export function MapGuide({ resolved, dataset }: { resolved: ResolvedPage; datase
                       openRoute(r.id);
                       close();
                     }}
-                    className="chip hover:border-chakra-500/60 hover:text-white"
+                    className="chip hover:border-chakra-500/60 hover:text-fg-strong"
                   >
                     {getEntityDisplayName(r, locale)}
                   </CardLink>

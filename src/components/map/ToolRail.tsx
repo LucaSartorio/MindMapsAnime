@@ -120,7 +120,7 @@ export function ToolRail() {
                 'flex h-14 min-w-0 flex-1 flex-col items-center justify-center gap-0.5 rounded-xl px-0.5 transition',
                 tool.active
                   ? 'bg-chakra-500/25 text-chakra-100'
-                  : 'text-ink-200 hover:bg-ink-800/70 hover:text-white',
+                  : 'text-ink-200 hover:bg-ink-800/70 hover:text-fg-strong',
               )}
             >
               <span className="grid h-5 place-items-center">{tool.icon}</span>
@@ -145,7 +145,7 @@ function RailButton({ tool }: { tool: Tool }) {
         'grid h-11 w-11 place-items-center rounded-lg transition',
         tool.active
           ? 'bg-chakra-500/25 text-chakra-100 ring-1 ring-chakra-400/50'
-          : 'text-ink-200 hover:bg-ink-800/70 hover:text-white',
+          : 'text-ink-200 hover:bg-ink-800/70 hover:text-fg-strong',
       )}
     >
       {tool.icon}

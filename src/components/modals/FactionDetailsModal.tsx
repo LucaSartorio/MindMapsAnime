@@ -181,7 +181,7 @@ export function FactionDetailsModal({
                 key={j.id}
                 type="button"
                 onClick={() => openJutsu(j.id)}
-                className="chip hover:border-chakra-500/70 hover:text-white"
+                className="chip hover:border-chakra-500/70 hover:text-fg-strong"
               >
                 {getLocalizedText(j.localizedName, locale) || j.name}
               </button>
@@ -201,7 +201,7 @@ export function FactionDetailsModal({
                 key={c.id}
                 type="button"
                 onClick={() => openCharacter(c.id)}
-                className="chip hover:border-chakra-500/70 hover:text-white"
+                className="chip hover:border-chakra-500/70 hover:text-fg-strong"
               >
                 {getEntityDisplayName(c, locale)}
               </button>
@@ -221,7 +221,7 @@ export function FactionDetailsModal({
                 key={l.id}
                 type="button"
                 onClick={() => openLocation(l.id)}
-                className="chip hover:border-chakra-500/70 hover:text-white"
+                className="chip hover:border-chakra-500/70 hover:text-fg-strong"
               >
                 {l.name}
               </button>

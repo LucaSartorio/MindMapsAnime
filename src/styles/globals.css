@@ -195,6 +195,19 @@ body {
   min-height: 100vh;
 }
 
+/* Col tema chiaro il canvas mappa (`.theme-dark`) ridipinge lo sfondo scuro del body
+   (ink-950 vale il valore scuro nello scope). Nel tema scuro non serve: resta il body. */
+:root[data-theme='light'] .theme-dark-bg {
+  background: radial-gradient(
+      ellipse at top,
+      rgba(31, 154, 255, 0.08),
+      transparent 50%
+    ),
+    radial-gradient(ellipse at bottom, rgba(240, 102, 0, 0.05), transparent 55%),
+    rgb(var(--ink-950));
+  background-attachment: fixed;
+}
+
 @layer base {
   h1,
   h2,

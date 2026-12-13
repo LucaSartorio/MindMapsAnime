@@ -38,6 +38,7 @@
  *    versione, scadenza), eseguito in una sandbox.
  */
 import assert from 'node:assert/strict';
+import { createHash } from 'node:crypto';
 import { existsSync, readFileSync, statSync } from 'node:fs';
 import { join } from 'node:path';
 import { imageSize } from './image-size';
@@ -738,6 +739,62 @@ async function main() {
     assert.equal(run({ necessary: true, analytics: true, timestamp: at(COOKIE_CONSENT_MAX_AGE_DAYS + 1), version: COOKIE_CONSENT_VERSION }), false, 'scaduto → banner');
     assert.equal(run({ necessary: true, analytics: true, timestamp: at(1), version: COOKIE_CONSENT_VERSION - 1 }), false, 'versione precedente → banner');
     assert.equal(run({ necessary: true, analytics: true, version: COOKIE_CONSENT_VERSION }), false, 'senza data → banner');
+  });
+
+  test('tema: lo script di <head> imposta data-theme prima del paint, coerente con la CSP', () => {
+    const html = readFileSync(join(process.cwd(), 'index.html'), 'utf8');
+    const inline = [...html.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/g)].filter(
+      (m) => !/\bsrc=/.test(m[1]) && !/type="application\/ld\+json"/.test(m[1]),
+    );
+    assert.equal(inline.length, 1, 'un solo script inline eseguibile in index.html (un solo hash CSP)');
+    const script = inline[0][2];
+    assert.ok(script.includes('data-cookie-consent') && script.includes('data-theme'), 'consenso e tema nello stesso script');
+    // Hash dello script = quello autorizzato in vercel.json (seo:check lo ricontrolla sull'HTML costruito).
+    const vercel = JSON.parse(readFileSync(join(process.cwd(), 'vercel.json'), 'utf8')) as {
+      headers: { source: string; headers: { key: string; value: string }[] }[];
+    };
+    const csp = vercel.headers.find((h) => h.source === '/(.*)')?.headers.find((h) => h.key.toLowerCase() === 'content-security-policy')?.value ?? '';
+    const scriptSrc = csp.split(';').map((d) => d.trim()).find((d) => d.split(/\s+/)[0] === 'script-src') ?? '';
+    assert.ok(scriptSrc.includes(`'sha256-${createHash('sha256').update(script).digest('base64')}'`), 'hash dello script in script-src');
+    assert.ok(!scriptSrc.includes('unsafe-inline'), 'nessun unsafe-inline in script-src');
+
+    const THEME_KEY = 'animeInteractiveMaps.theme';
+    type Env = { stored?: string | null; throwOnGet?: string; systemLight?: boolean; noMatchMedia?: boolean; consent?: unknown };
+    const run = (env: Env) => {
+      const attrs: Record<string, string> = {};
+      const store = new Map<string, string>();
+      if (env.stored != null) store.set(THEME_KEY, env.stored);
+      if (env.consent !== undefined) store.set(COOKIE_CONSENT_STORAGE_KEY, JSON.stringify(env.consent));
+      const matchMedia = (q: string) => ({ matches: q === '(prefers-color-scheme: light)' && !!env.systemLight });
+      runInNewContext(script, {
+        localStorage: {
+          getItem: (k: string) => {
+            if (env.throwOnGet === k || env.throwOnGet === '*') throw new Error('storage blocked');
+            return store.get(k) ?? null;
+          },
+        },
+        document: { documentElement: { setAttribute: (k: string, v: string) => (attrs[k] = v) } },
+        window: env.noMatchMedia ? {} : { matchMedia },
+        ...(env.noMatchMedia ? {} : { matchMedia }),
+        JSON, Date,
+      });
+      return attrs;
+    };
+    assert.equal(run({})['data-theme'], 'dark', 'nessuna preferenza, sistema scuro → dark');
+    assert.equal(run({ systemLight: true })['data-theme'], 'light', 'nessuna preferenza, sistema chiaro → light');
+    assert.equal(run({ stored: 'light' })['data-theme'], 'light', 'preferenza light');
+    assert.equal(run({ stored: 'dark', systemLight: true })['data-theme'], 'dark', 'preferenza dark vince sul sistema');
+    assert.equal(run({ stored: 'system', systemLight: true })['data-theme'], 'light', '"system" → segue il sistema');
+    assert.equal(run({ stored: 'bogus' })['data-theme'], 'dark', 'valore non valido → sistema');
+    assert.equal(run({ stored: '<img onerror=x>', systemLight: true })['data-theme'], 'light', 'valore ostile mai copiato nel DOM');
+    assert.equal(run({ throwOnGet: THEME_KEY, systemLight: true })['data-theme'], 'light', 'getItem del tema che lancia → sistema');
+    assert.equal(run({ noMatchMedia: true })['data-theme'], 'dark', 'senza matchMedia → dark');
+    // Il consenso resta indipendente dal tema: un errore sullo storage del tema non lo impedisce, e viceversa.
+    const consent = { necessary: true, analytics: false, timestamp: new Date().toISOString(), version: COOKIE_CONSENT_VERSION };
+    const both = run({ consent, stored: 'light', throwOnGet: THEME_KEY });
+    assert.ok('data-cookie-consent' in both, 'consenso valido letto anche se il tema lancia');
+    const blocked = run({ throwOnGet: '*', systemLight: true });
+    assert.ok(!('data-cookie-consent' in blocked) && blocked['data-theme'] === 'light', 'storage bloccato: niente consenso, tema dal sistema');
   });
 
   console.log(`\n${passed} test superati${process.exitCode ? ' — CI SONO FALLIMENTI' : ''}`);

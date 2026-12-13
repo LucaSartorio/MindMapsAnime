@@ -9,7 +9,8 @@
     <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16.png" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="manifest" href="/manifest.webmanifest" />
-    <meta name="theme-color" content="#070709" />
+    <meta name="theme-color" content="#070709" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="#F4F6F8" media="(prefers-color-scheme: light)" />
     <meta name="application-name" content="AniMapVerse" />
     <meta name="apple-mobile-web-app-title" content="AniMapVerse" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
@@ -24,12 +25,17 @@
     -->
     <title>AniMapVerse</title>
     <!--
-      Banner cookie pre-renderizzato (LCP): con un consenso valido già salvato
-      lo si nasconde PRIMA del primo paint. Stesse regole di readStoredConsent in
-      src/store/useCookieConsent.ts (chiave, versione, 180 giorni): l'allineamento
-      è verificato da scripts/test-seo.ts. Nessun dato lascia il browser.
+      Prima del primo paint, nessun dato lascia il browser:
+      1. banner cookie pre-renderizzato (LCP): con un consenso valido già salvato
+         lo si nasconde. Stesse regole di readStoredConsent in
+         src/store/useCookieConsent.ts (chiave, versione, 180 giorni);
+      2. tema: `data-theme` = preferenza salvata (light/dark) oppure quella di
+         sistema (src/lib/theme.ts). Le due parti hanno try/catch separati.
+      Entrambe sono verificate da scripts/test-seo.ts. Ogni byte cambiato nello
+      script richiede il nuovo hash in `script-src` di vercel.json, NELLO STESSO
+      commit (seo:check blocca la build se manca).
     -->
-    <script>try{var c=JSON.parse(localStorage.getItem('animeInteractiveMaps.cookieConsent')||'null'),t=c&&typeof c.timestamp==='string'?Date.parse(c.timestamp):NaN;if(c&&c.version===2&&t===t&&Date.now()-t<=15552000000)document.documentElement.setAttribute('data-cookie-consent','')}catch(e){}</script>
+    <script>try{var c=JSON.parse(localStorage.getItem('animeInteractiveMaps.cookieConsent')||'null'),t=c&&typeof c.timestamp==='string'?Date.parse(c.timestamp):NaN;if(c&&c.version===2&&t===t&&Date.now()-t<=15552000000)document.documentElement.setAttribute('data-cookie-consent','')}catch(e){}try{var p=null;try{p=localStorage.getItem('animeInteractiveMaps.theme')}catch(e){}document.documentElement.setAttribute('data-theme',p==='light'||p==='dark'?p:window.matchMedia&&matchMedia('(prefers-color-scheme: light)').matches?'light':'dark')}catch(e){}</script>
     <!--seo-head-->
     <!-- I font sono self-hosted (vedi src/main.tsx): nessuna richiesta a
          CDN di terze parti, nessun indirizzo IP trasmesso a Google. -->

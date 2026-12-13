@@ -108,7 +108,7 @@ export function RefLinks({
         return (
           <li key={`${ref.type}:${ref.id}`}>
             {href ? (
-              <Link to={href} className="chip hover:border-chakra-500/60 hover:text-white">
+              <Link to={href} className="chip hover:border-chakra-500/60 hover:text-fg-strong">
                 {label}
               </Link>
             ) : (

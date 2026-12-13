@@ -21,11 +21,11 @@ const ACTIVE: Record<ChipVariant, string> = {
 
 const IDLE: Record<ChipVariant, string> = {
   accent:
-    'bg-ink-800/60 text-ink-200 border-ink-600/60 hover:border-chakra-500/60 hover:text-white',
+    'bg-ink-800/60 text-ink-200 border-ink-600/60 hover:border-chakra-500/60 hover:text-fg-strong',
   ember:
-    'bg-ink-800/60 text-ink-200 border-ink-600/60 hover:border-ember-500/60 hover:text-white',
+    'bg-ink-800/60 text-ink-200 border-ink-600/60 hover:border-ember-500/60 hover:text-fg-strong',
   neutral:
-    'bg-ink-800/60 text-ink-200 border-ink-600/60 hover:border-ink-400/60 hover:text-white',
+    'bg-ink-800/60 text-ink-200 border-ink-600/60 hover:border-ink-400/60 hover:text-fg-strong',
 };
 
 /**

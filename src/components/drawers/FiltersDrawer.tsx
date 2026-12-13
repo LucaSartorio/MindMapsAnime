@@ -216,7 +216,7 @@ export function FiltersDrawer({ dataset }: FiltersDrawerProps) {
               type="button"
               onClick={close}
               aria-label={t('filters.close')}
-              className="grid h-9 w-9 place-items-center rounded-md text-ink-300 transition hover:bg-ink-800/70 hover:text-white"
+              className="grid h-9 w-9 place-items-center rounded-md text-ink-300 transition hover:bg-ink-800/70 hover:text-fg-strong"
             >
               <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden>
                 <line x1="18" y1="6" x2="6" y2="18" />

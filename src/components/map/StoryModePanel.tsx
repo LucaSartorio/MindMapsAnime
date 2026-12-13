@@ -122,7 +122,7 @@ export function StoryModePanel({ dataset }: StoryModePanelProps) {
           type="button"
           onClick={closeStory}
           aria-label={t('map.story.close')}
-          className="grid h-9 w-9 shrink-0 place-items-center rounded-md text-ink-300 transition hover:bg-ink-800/70 hover:text-white"
+          className="grid h-9 w-9 shrink-0 place-items-center rounded-md text-ink-300 transition hover:bg-ink-800/70 hover:text-fg-strong"
         >
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden>
             <line x1="18" y1="6" x2="6" y2="18" />
@@ -149,7 +149,7 @@ export function StoryModePanel({ dataset }: StoryModePanelProps) {
             <button
               type="button"
               onClick={() => openLocation(loc.id)}
-              className="chip mt-3 hover:border-chakra-500/70 hover:text-white"
+              className="chip mt-3 hover:border-chakra-500/70 hover:text-fg-strong"
             >
               <span aria-hidden className="text-chakra-300">⌖</span>{' '}
               {getLocalizedText(loc.localizedName, locale) || loc.name}
@@ -166,7 +166,7 @@ export function StoryModePanel({ dataset }: StoryModePanelProps) {
                   key={c.id}
                   type="button"
                   onClick={() => openCharacter(c.id)}
-                  className="chip hover:border-chakra-500/70 hover:text-white"
+                  className="chip hover:border-chakra-500/70 hover:text-fg-strong"
                 >
                   {getEntityDisplayName(c, locale)}
                 </button>

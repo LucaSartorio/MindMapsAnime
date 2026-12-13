@@ -107,7 +107,7 @@ export function WorldLayout({
       style={cursorStyle}
     >
       {/* Canvas mappa: occupa tutto */}
-      <div className="theme-dark relative flex-1 min-h-0">
+      <div className="theme-dark theme-dark-bg relative flex-1 min-h-0">
         {children}
 
         {/* Tool rail (desktop, sinistra) + bottom nav (mobile): home unica e

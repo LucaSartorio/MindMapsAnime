@@ -153,7 +153,7 @@ export function WorldLandingPage({ resolved, dataset }: { resolved: ResolvedPage
           <ul className="flex flex-wrap gap-2">
             {dataset.nations.map((n) => (
               <li key={n.id}>
-                <Link to={href('regions', n.id)} className="chip hover:border-chakra-500/60 hover:text-white">
+                <Link to={href('regions', n.id)} className="chip hover:border-chakra-500/60 hover:text-fg-strong">
                   {getEntityDisplayName(n, locale)}
                 </Link>
               </li>

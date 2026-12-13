@@ -614,6 +614,12 @@ export const en = {
   errors: {
     generic: 'An error occurred.',
   },
+  theme: {
+    label: 'Theme',
+    light: 'Light',
+    dark: 'Dark',
+    system: 'Automatic',
+  },
   languageSwitcher: {
     label: 'Change language',
     // Endonyms: every user recognizes their own language even when the

@@ -65,7 +65,7 @@ export function RoutesFloatingPanel({ dataset }: RoutesFloatingPanelProps) {
           <button
             type="button"
             onClick={() => setSelectedRoute(null)}
-            className="inline-flex min-h-6 items-center text-[11px] text-ink-300 hover:text-white px-2 py-0.5 rounded"
+            className="inline-flex min-h-6 items-center text-[11px] text-ink-300 hover:text-fg-strong px-2 py-0.5 rounded"
           >
             {t('map.routesPanel.reset')}
           </button>
@@ -126,7 +126,7 @@ export function RoutesFloatingPanel({ dataset }: RoutesFloatingPanelProps) {
                           type="button"
                           onClick={() => openRouteModal(r.id)}
                           aria-label={`${t('map.routesPanel.details')} · ${getLocalizedText(r.localizedName, locale) || r.name}`}
-                          className="opacity-60 group-hover:opacity-100 h-6 w-6 grid place-items-center rounded text-ink-200 hover:text-white hover:bg-ink-700/70 shrink-0"
+                          className="opacity-60 group-hover:opacity-100 h-6 w-6 grid place-items-center rounded text-ink-200 hover:text-fg-strong hover:bg-ink-700/70 shrink-0"
                         >
                           ⓘ
                         </button>

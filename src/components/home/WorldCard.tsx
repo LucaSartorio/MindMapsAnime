@@ -108,7 +108,7 @@ export function WorldCard({ world, eager }: WorldCardProps) {
           <span className="sr-only">{title}</span>
         </Link>
       )}
-      <div className="relative aspect-[16/9] overflow-hidden rounded-t-xl shrink-0">
+      <div className="theme-dark relative aspect-[16/9] overflow-hidden rounded-t-xl shrink-0">
         <WorldCover world={world} eager={eager} />
         {world.status === 'coming_soon' && <ComingSoonBadge />}
         <div className="absolute bottom-0 inset-x-0 p-4 bg-gradient-to-t from-ink-950/95 via-ink-950/70 to-transparent">

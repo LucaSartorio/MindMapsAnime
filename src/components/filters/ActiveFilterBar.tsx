@@ -51,7 +51,7 @@ export function ActiveFilterBar({ dataset, variant }: ActiveFilterBarProps) {
     <button
       type="button"
       onClick={resetFilters}
-      className="shrink-0 rounded-md px-2 py-1 text-xs font-medium text-ink-300 underline-offset-2 transition hover:text-white hover:underline"
+      className="shrink-0 rounded-md px-2 py-1 text-xs font-medium text-ink-300 underline-offset-2 transition hover:text-fg-strong hover:underline"
     >
       {t('filters.clearAll')}
     </button>

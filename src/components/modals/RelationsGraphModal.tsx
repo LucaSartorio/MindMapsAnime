@@ -227,7 +227,7 @@ export function RelationsGraphModal({ dataset, characterId }: RelationsGraphModa
                 <button
                   type="button"
                   onClick={() => setFocusId(c.char.id)}
-                  className="inline-flex items-center gap-1.5 rounded-full border border-ink-600/60 bg-ink-800/60 py-1 pl-1.5 pr-2.5 text-xs text-ink-100 transition hover:border-chakra-500/60 hover:text-white"
+                  className="inline-flex items-center gap-1.5 rounded-full border border-ink-600/60 bg-ink-800/60 py-1 pl-1.5 pr-2.5 text-xs text-ink-100 transition hover:border-chakra-500/60 hover:text-fg-strong"
                 >
                   <span
                     aria-hidden

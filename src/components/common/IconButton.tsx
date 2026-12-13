@@ -23,7 +23,7 @@ export function IconButton({
   const map = {
     solid:
       'bg-ink-900/85 border border-ink-700/70 text-ink-100 hover:bg-ink-800 hover:border-chakra-500/50 backdrop-blur-md',
-    ghost: 'text-ink-200 hover:text-white hover:bg-ink-800/70',
+    ghost: 'text-ink-200 hover:text-fg-strong hover:bg-ink-800/70',
     accent:
       'bg-chakra-500/90 text-white hover:bg-chakra-400 border border-chakra-400/50',
   };

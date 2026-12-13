@@ -66,7 +66,7 @@ export function MapLegendFloating({ dataset }: MapLegendFloatingProps) {
           <button
             type="button"
             onClick={() => setFilters({ locationTypes: [] })}
-            className="rounded px-2 py-0.5 text-[11px] text-ink-300 transition hover:text-white"
+            className="rounded px-2 py-0.5 text-[11px] text-ink-300 transition hover:text-fg-strong"
           >
             {t('map.legend.showAll')}
           </button>

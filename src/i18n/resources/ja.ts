@@ -608,6 +608,12 @@ export const ja = {
   errors: {
     generic: 'エラーが発生しました。',
   },
+  theme: {
+    label: 'テーマ',
+    light: 'ライト',
+    dark: 'ダーク',
+    system: '自動',
+  },
   languageSwitcher: {
     label: '言語を変更',
     italian: 'Italiano',
