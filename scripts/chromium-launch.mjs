@@ -13,8 +13,12 @@ import { existsSync, readdirSync } from 'node:fs';
 export function findInstalledChromium() {
   const dir = process.env.PLAYWRIGHT_BROWSERS_PATH;
   if (!dir || !existsSync(dir)) return undefined;
-  for (const entry of readdirSync(dir)) {
-    if (!entry.startsWith('chromium-')) continue;
+  // Build più recente prima (`chromium-1243` prima di `chromium-1091`): è la più
+  // probabile compatibile con il protocollo del Playwright installato.
+  const builds = readdirSync(dir)
+    .filter((entry) => /^chromium-\d+$/.test(entry))
+    .sort((a, b) => Number(b.slice(9)) - Number(a.slice(9)));
+  for (const entry of builds) {
     for (const sub of ['chrome-linux', 'chrome-linux64']) {
       const exe = `${dir}/${entry}/${sub}/chrome`;
       if (existsSync(exe)) return exe;

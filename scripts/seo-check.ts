@@ -271,7 +271,8 @@ const vercel = JSON.parse(readFileSync(join(ROOT, 'vercel.json'), 'utf8')) as {
     ?.headers.find((h) => h.key.toLowerCase() === 'content-security-policy')?.value;
   if (!csp) err('vercel.json: manca la Content-Security-Policy globale (source "/(.*)")');
   else {
-    const scriptSrc = csp.split(';').map((d) => d.trim()).find((d) => d.startsWith('script-src')) ?? '';
+    // Nome esatto: `script-src-elem`/`script-src-attr` sono direttive diverse.
+    const scriptSrc = csp.split(';').map((d) => d.trim()).find((d) => d.split(/\s+/)[0] === 'script-src') ?? '';
     const missing = new Map<string, string>();
     for (const f of htmlFiles) {
       for (const m of readFileSync(f, 'utf8').matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/g)) {

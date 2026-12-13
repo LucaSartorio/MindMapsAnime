@@ -384,10 +384,6 @@ export function clip(text: string, max: number): string {
 }
 
 /**
- * Descrizione = testo reale dell'entità, tagliato solo a fine frase, + coda
- * contestuale se c'è spazio (completa o breve). Vedi `src/seo/description.ts`.
- */
-/**
  * Title completo se, con il brand, sta in `SITE.titleMaxLength`; altrimenti la
  * variante compatta. I title che già ci stanno non cambiano mai.
  */
@@ -395,6 +391,10 @@ function fitTitle(full: string, compact: () => string): string {
   return withBrand(full).length <= SITE.titleMaxLength ? full : compact();
 }
 
+/**
+ * Descrizione = testo reale dell'entità, tagliato solo a fine frase, + coda
+ * contestuale se c'è spazio (completa o breve). Vedi `src/seo/description.ts`.
+ */
 function describe(summary: string, tail: string, shortTail: string): string {
   return composeDescription(summary, { long: tail, short: shortTail });
 }
