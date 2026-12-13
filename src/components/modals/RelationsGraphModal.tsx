@@ -190,7 +190,7 @@ export function RelationsGraphModal({ dataset, characterId }: RelationsGraphModa
           da tastiera passa dall'elenco sotto. */}
       <div
         aria-hidden
-        className="h-72 overflow-hidden rounded-lg border border-ink-700/60 bg-ink-950/40"
+        className="theme-dark h-72 overflow-hidden rounded-lg border border-ink-700/60 bg-ink-950/40"
       >
         <ReactFlow
           key={focusId}
