@@ -67,8 +67,7 @@ Sostituisce gli inventari storici citati sopra.
   8. confronto, senza aggiornarlo, con `scripts/seo-baseline.json`
   9. `npm run social:validate`, più i soli dry-run ammessi da `.claude/rules/social-safety.md`
 - Viewport: lo smoke copre 320/390/412/768/1366, più le larghezze dell'header. Le larghezze 430, 1440 e 3440, il
-  landscape e il tema chiaro richiedono un helper Playwright nello scratchpad. Un nuovo script nel repository è una
-  proposta separata.
+  landscape e il tema chiaro usano gli helper di `docs/redesign-v15/baseline/helpers/` (non script npm).
 - Hash e artefatti pesanti restano fuori dal repository; nel repository va solo un report sintetico.
 
 Checkout pulito su branch `feat/animapverse-2.0`, base aggiornata da origin/main, SHA registrato. Isolare i propri cambi, non toccare branch o file delle automazioni. Salvare inventario rotte/locali e URL, canonical/hreflang, sitemap, conteggi entità/ID e riferimenti, hash dataset/asset/contratti social, screenshot rappresentativi (temi, desktop, mobile portrait/landscape, 320/390/430/768/1440/3440), build time, report bundle, performance lab e audit a11y/contrast. Non salvare segreti, artefatti pesanti o dati personali nel repo. Un `npm run smoke` include build, perciò non ripetere build prima. Usare fingerprint per evidenze valide. Eseguire `social:validate` e dry-run rappresentativi solo con procedure esistenti e scope approvato. Nessuna pubblicazione o stato produzione.
@@ -82,15 +81,12 @@ Checkout pulito su branch `feat/animapverse-2.0`, base aggiornata da origin/main
 - Anomalie preesistenti assegnate a M2: doppio scroll della home in landscape, footer sopra la Hero a 320×640, titoli
   lunghi a 390 px, banner cookie sopra la mappa a 1440 px. Mappa su mobile ed etichette sovrapposte: M6.
 
-### Helper della baseline (proposta, non applicata)
+### Helper della baseline (approvati dall'owner, 13 dicembre 2026)
 
-- Gli helper di M1 (manifest di hash, inventario SEO, screenshot, contact sheet, proxy brotli, Lighthouse) esistono
-  solo nello scratchpad della sessione Cloud e vanno persi a fine sessione. Il metodo è descritto in "Ripetere la
-  baseline" del report M1, ma il manifest non è riproducibile byte per byte senza lo stesso codice.
-- **Proposta:** versionarli come file piccoli in `docs/redesign-v15/baseline/helpers/` (solo codice, ~15 KB, nessun
-  output, nessuno script npm, nessuna dipendenza nuova: usano Playwright preinstallato e `node:` built-in), con un
-  README di due righe. Gli output restano nello scratchpad. Richiede l'approvazione dell'owner; in alternativa si
-  ricostruiscono dal report a ogni confronto, accettando piccole differenze di formato del manifest.
+- Gli helper di M1 sono versionati in `docs/redesign-v15/baseline/helpers/` (solo codice, nessuno script npm, nessuna
+  dipendenza nuova; README con ambiente, versioni e procedura). Gli output restano fuori dal repository.
+- `shots-scroll.cjs` sostituisce le catture "espanse" di M1: scorre davvero il contenitore interno, così le sezioni
+  `.cv-auto` sono dipinte. Le evidenze visive M1 sono un archivio scaricabile separato, non nel repository.
 
 ## Decisioni approvate per M2 (13 dicembre 2026)
 
