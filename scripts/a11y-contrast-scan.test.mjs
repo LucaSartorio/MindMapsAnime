@@ -1,0 +1,144 @@
+// Regressione della misura di `audit:contrast` su pagine sintetiche (nessun server):
+//   node --test scripts/a11y-contrast-scan.test.mjs
+// Dimostrano che distinguere coperti / parzialmente visibili / sotto velo NON indebolisce il controllo:
+// un testo insufficiente resta insufficiente anche se in parte coperto o sotto un velo, i casi indeterminabili
+// restano "da verificare", un testo coperto non è mai contato come conforme.
+import { test, before, after } from 'node:test';
+import assert from 'node:assert/strict';
+import { chromium } from 'playwright';
+import { PNG } from 'pngjs';
+import { launchChromium } from './chromium-launch.mjs';
+import { measurePass, resetScan, collectRecords } from './a11y-contrast-scan.mjs';
+
+let browser;
+let page;
+before(async () => {
+  browser = await launchChromium(chromium);
+  page = await browser.newPage({ viewport: { width: 800, height: 600 } });
+});
+after(async () => {
+  await browser?.close();
+});
+
+const BASE_CSS = '<style>*{margin:0;box-sizing:border-box}body{background:#fff;font:16px/1.5 sans-serif}.t{display:inline-block;padding:4px}</style>';
+// Immagine di sfondo scura (sfondo "ignoto" per il calcolo: si campionano i pixel).
+// Apici singoli: finisce dentro un attributo `style="..."`.
+const DARK_IMG = `url('data:image/svg+xml,${encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="8" height="8"><rect width="8" height="8" fill="#101418"/></svg>')}')`;
+
+/** Misura la pagina e ritorna il record del testo indicato. */
+async function recordOf(html, text) {
+  await page.setContent(BASE_CSS + html);
+  await resetScan(page);
+  await measurePass(page, { scenario: 'fixture', viewport: 'test', focusOnly: false }, PNG);
+  const recs = await collectRecords(page);
+  const rec = recs.find((r) => r.text === text);
+  assert.ok(rec, `nessun record per "${text}": ${JSON.stringify(recs.map((r) => r.text))}`);
+  return rec;
+}
+
+test('testo interamente coperto da un pannello opaco: "coperto", mai "ok"', async () => {
+  const rec = await recordOf(
+    '<p class="t" style="color:#111">Testo nascosto</p><div style="position:fixed;left:0;top:0;width:400px;height:100px;background:#fff"></div>',
+    'Testo nascosto',
+  );
+  assert.equal(rec.status, 'coperto');
+});
+
+test('testo insufficiente in parte coperto: resta "insufficiente" (porzione visibile misurata)', async () => {
+  const rec = await recordOf(
+    '<p class="t" style="color:#999;background:#aaa;width:400px">Grigio su grigio parzialmente coperto</p>' +
+      '<div style="position:fixed;left:0;top:0;width:200px;height:100px;background:#000"></div>',
+    'Grigio su grigio parzialmente coperto',
+  );
+  assert.equal(rec.partial, true);
+  assert.equal(rec.status, 'insufficiente');
+});
+
+test('testo chiaro su immagine scura, metà sotto un banner bianco opaco: "ok" sulla porzione visibile', async () => {
+  // Prima della correzione la foto dei pixel includeva il banner bianco → falso "insufficiente".
+  const rec = await recordOf(
+    `<div style="position:absolute;top:40px;left:0;width:600px;height:60px;background-image:${DARK_IMG};background-size:cover">` +
+      '<p class="t" style="color:#f4f4f4;width:600px">Titolo della card sopra la copertina</p></div>' +
+      '<div style="position:fixed;left:0;top:58px;width:800px;height:200px;background:#fff"></div>',
+    'Titolo della card sopra la copertina',
+  );
+  assert.equal(rec.partial, true);
+  assert.equal(rec.status, 'ok', JSON.stringify(rec));
+  assert.match(rec.bg, /porzione visibile/);
+});
+
+test('testo ritagliato dal contenitore di scroll: misurata la parte visibile, insufficiente resta tale', async () => {
+  const rec = await recordOf(
+    '<div style="height:30px;overflow:hidden;background:#ccc"><div style="height:18px"></div><p style="color:#bbb;font-size:20px">Tagliato in basso</p></div>',
+    'Tagliato in basso',
+  );
+  assert.equal(rec.partial, true);
+  assert.equal(rec.status, 'insufficiente');
+});
+
+test('velo semitrasparente sopra il testo: contrasto composto con il velo', async () => {
+  // Bianco su nero = 21:1 senza velo; un velo bianco all'85 % lo porta sotto 4,5:1.
+  const veiled = await recordOf(
+    '<p class="t" style="color:#fff;background:#000">Sotto un velo chiaro</p>' +
+      '<div style="position:fixed;inset:0;background:rgba(255,255,255,.85)"></div>',
+    'Sotto un velo chiaro',
+  );
+  assert.ok(veiled.overlay);
+  assert.equal(veiled.status, 'insufficiente', JSON.stringify(veiled));
+  // Velo leggero: il testo resta leggibile.
+  const light = await recordOf(
+    '<p class="t" style="color:#fff;background:#000">Sotto un velo leggero</p>' +
+      '<div style="position:fixed;inset:0;background:rgba(0,0,0,.2)"></div>',
+    'Sotto un velo leggero',
+  );
+  assert.ok(light.overlay);
+  assert.equal(light.status, 'ok');
+});
+
+test('pannello con sfocatura sopra il testo: coperto (non leggibile come testo)', async () => {
+  const rec = await recordOf(
+    '<p class="t" style="color:#000">Dietro il vetro</p>' +
+      '<div style="position:fixed;inset:0;background:rgba(255,255,255,.3);backdrop-filter:blur(8px)"></div>',
+    'Dietro il vetro',
+  );
+  assert.equal(rec.status, 'coperto');
+});
+
+test('contrasto realmente insufficiente: "insufficiente"', async () => {
+  const rec = await recordOf('<p class="t" style="color:#777;background:#888">Poco contrasto</p>', 'Poco contrasto');
+  assert.equal(rec.status, 'insufficiente');
+  assert.ok(rec.ratio < 4.5);
+});
+
+test('immagine sotto il testo e velo sopra: "da verificare", mai "ok"', async () => {
+  // Bianco sotto un velo bianco al 40 %: su un'immagine nera passerebbe, su una bianca no → indeterminabile.
+  const rec = await recordOf(
+    `<div style="background-image:${DARK_IMG};padding:8px"><p class="t" style="color:#fff">Indeterminabile</p></div>` +
+      '<div style="position:fixed;inset:0;background:rgba(255,255,255,.4)"></div>',
+    'Indeterminabile',
+  );
+  assert.equal(rec.status, 'da verificare');
+});
+
+test('testo SVG con alone: "da verificare"', async () => {
+  const rec = await recordOf(
+    '<svg width="300" height="60"><text x="10" y="40" fill="#777" stroke="#fff" stroke-width="3" font-size="20">Etichetta mappa</text></svg>',
+    'Etichetta mappa',
+  );
+  assert.equal(rec.status, 'da verificare');
+});
+
+test('coperto in un passaggio e visibile dopo lo scroll: misurato, non "coperto"', async () => {
+  await page.setContent(
+    BASE_CSS +
+      '<div id="s" style="height:600px;overflow:auto"><div style="height:560px"></div><p class="t" style="color:#111">Dopo lo scroll</p><div style="height:600px"></div></div>' +
+      '<div style="position:fixed;left:0;right:0;bottom:0;height:100px;background:#fff"></div>',
+  );
+  await resetScan(page);
+  const opts = { scenario: 'fixture', viewport: 'test', focusOnly: false };
+  await measurePass(page, opts, PNG);
+  await page.evaluate(() => { document.querySelector('#s').scrollTop = 300; });
+  await measurePass(page, opts, PNG);
+  const rec = (await collectRecords(page)).find((r) => r.text === 'Dopo lo scroll');
+  assert.equal(rec.status, 'ok');
+});
