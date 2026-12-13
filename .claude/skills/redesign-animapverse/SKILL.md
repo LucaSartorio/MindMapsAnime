@@ -30,16 +30,22 @@ primitives). The V15 HTML prototype is the owner's local reference, not in the r
 ## Routing (existing components only)
 | M | Route | Gate |
 |---|---|---|
-| 1 | main session baseline, no edits; `/optimize-performance` for Lighthouse | PIANO M1 command list: `npm run smoke`, `node scripts/perf-budget.mjs --report`, `npm run audit:a11y`, `npm run audit:contrast`, `npm run data:coverage -- --json`, `npm run social:validate` |
-| 2 | `frontend-specialist`; review `qa-performance-engineer`, `seo-growth-engineer` | `npx tsc -b`, `npm run validate:i18n`, `npm run audit:contrast`, `npm run smoke` |
-| 3 | same as 2 | as 2 + `npm run test:seo`, `node scripts/perf-budget.mjs --report` |
+| 1 | main session baseline, no edits; `/optimize-performance` for Lighthouse | subset, full list in PIANO M1: `npm run smoke`, `node scripts/perf-budget.mjs --report`, `npm run audit:a11y`, `npm run audit:contrast`, `npm run data:coverage -- --json`, `npm run social:validate` |
+| 2 | `frontend-specialist`; review `qa-performance-engineer`, `seo-growth-engineer` | subset, full list in PIANO M2: `npx tsc -b`, `npm run validate:i18n`, `npm run audit:contrast`, `npm run smoke` |
+| 3 | same as 2 | as 2 + `npm run test:seo` (cheap early check while iterating), `node scripts/perf-budget.mjs --report` (prints the per-page table after the smoke's build; no second gate or build) |
 | 4 | `frontend-specialist`; QA | `npx tsc -b`, `npm run audit:a11y`, `npm run smoke` |
 | 5 | as 3 | as 3 + `npm run validate:data` |
-| 6 | `map-engineer`, then `frontend-specialist`; `/optimize-map`; QA + `3d-world-engineer` verify only | `npx tsc -b`, `npm run test:3d`, `npm run smoke` |
+| 6 | `map-engineer`, then `frontend-specialist`; `/optimize-map`; QA; `3d-world-engineer` only as a read-only task (see note) | `npx tsc -b`, `npm run test:3d`, `npm run smoke` |
 | 7 | `frontend-specialist`; `/sync-translations ui`; QA + `security-devops` (read-only) | `npx tsc -b`, `npm run validate:i18n`, `npm run audit:a11y`, `npm run smoke` |
 | 8 | `frontend-specialist`; QA, `seo-growth-engineer`, `security-devops` | as 3; new URLs change the SEO baseline: owner decision |
-| 9 | main session; `/audit-animapverse release`, `/code-review`, `/security-review`; `social-engine-specialist` verify only | all gates, compare with the M1 baseline, `npm run social:validate` |
+| 9 | main session; `/audit-animapverse release`, `/code-review`, `/security-review`; `social-engine-specialist` only as a read-only task (see note) | all gates, compare with the M1 baseline, `npm run social:validate` |
 | 10 | owner only: separate explicit approval, rollback plan, post-deploy check | none from here |
+
+Notes: `audit:a11y` / `audit:contrast` need `npm run preview:static` running first (`BASE` default
+`http://localhost:4173`). "Read-only task" is instruction only (both agents can write; `READ_ONLY_AGENTS` in
+`bash-policy.mjs` lists Plan, security-devops, lightweight-research, configuration-reviewer): the delegation prompt
+says "report only, no edits", the main session checks `git status` afterwards; prefer running `npm run test:3d` /
+`npm run social:validate` directly.
 
 Use `Plan` for design questions before editing. M10 is never started or prepared here beyond the checklist.
 

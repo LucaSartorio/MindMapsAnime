@@ -20,7 +20,8 @@ Sostituisce gli inventari storici citati sopra.
 - Una sola nuova componente: la skill manuale `/redesign-animapverse` (`disable-model-invocation: true`), router
   delle milestone di questo piano.
 - La QA visiva resta a `qa-performance-engineer`.
-- Le estensioni di `frontend-specialist` e `qa-performance-engineer` sono rinviate a un ciclo successivo.
+- Le estensioni di `frontend-specialist` (token semantici, temi, accenti accessibili) e `qa-performance-engineer`
+  (regressione visiva, due temi, matrice responsive, confronto con M1) sono state fatte nella preparazione di M2.
 
 ## Vincoli dell'owner per le milestone (registrati al gate M0)
 
@@ -36,6 +37,9 @@ Sostituisce gli inventari storici citati sopra.
 - Nessuna modifica al sito in produzione.
 - Le modifiche protette a `.claude/rules/frontend.md`, `package.json`, `CLAUDE.md`, `.claude/settings.json` e
   `vercel.json` si propongono e si approvano separatamente, quando servono.
+- Nessuna risorsa spostata artificialmente fuori dalla copertura dei controlli (`perf:budget`, `seo:check`,
+  `audit:*`) per rientrare nei limiti.
+- I problemi interni a mappe e marker vanno in M6. Dataset e contenuti non si modificano per correggere il layout.
 
 ## M0 — Preparazione configurazione (gate dell'owner prima di M1)
 
@@ -69,6 +73,96 @@ Sostituisce gli inventari storici citati sopra.
 
 Checkout pulito su branch `feat/animapverse-2.0`, base aggiornata da origin/main, SHA registrato. Isolare i propri cambi, non toccare branch o file delle automazioni. Salvare inventario rotte/locali e URL, canonical/hreflang, sitemap, conteggi entità/ID e riferimenti, hash dataset/asset/contratti social, screenshot rappresentativi (temi, desktop, mobile portrait/landscape, 320/390/430/768/1440/3440), build time, report bundle, performance lab e audit a11y/contrast. Non salvare segreti, artefatti pesanti o dati personali nel repo. Un `npm run smoke` include build, perciò non ripetere build prima. Usare fingerprint per evidenze valide. Eseguire `social:validate` e dry-run rappresentativi solo con procedure esistenti e scope approvato. Nessuna pubblicazione o stato produzione.
 
+### Esito M1 (13 dicembre 2026, approvato dall'owner)
+
+- Report `docs/redesign-v15/baseline/2026-12-13-M1-baseline.md` e manifest `2026-12-13-m1-baseline.json` (commit
+  `880f1e7`, base `0b4a53e`). Sono il riferimento storico: non si sovrascrivono; ogni nuova misura va in file datati.
+- Nessun controllo fallito: smoke, `perf:budget`, `seo:check` (17.267 pagine, 15.896 indicizzabili; 17.254 prerenderizzate), a11y 44/44,
+  contrasto 77/77, `validate:data` 0/0, `social:validate`, `test:3d` 48/48. Valori di performance in "Gate tecnici".
+- Anomalie preesistenti assegnate a M2: doppio scroll della home in landscape, footer sopra la Hero a 320×640, titoli
+  lunghi a 390 px, banner cookie sopra la mappa a 1440 px. Mappa su mobile ed etichette sovrapposte: M6.
+
+### Helper della baseline (proposta, non applicata)
+
+- Gli helper di M1 (manifest di hash, inventario SEO, screenshot, contact sheet, proxy brotli, Lighthouse) esistono
+  solo nello scratchpad della sessione Cloud e vanno persi a fine sessione. Il metodo è descritto in "Ripetere la
+  baseline" del report M1, ma il manifest non è riproducibile byte per byte senza lo stesso codice.
+- **Proposta:** versionarli come file piccoli in `docs/redesign-v15/baseline/helpers/` (solo codice, ~15 KB, nessun
+  output, nessuno script npm, nessuna dipendenza nuova: usano Playwright preinstallato e `node:` built-in), con un
+  README di due righe. Gli output restano nello scratchpad. Richiede l'approvazione dell'owner; in alternativa si
+  ricostruiscono dal report a ogni confronto, accettando piccole differenze di formato del manifest.
+
+## Decisioni approvate per M2 (13 dicembre 2026)
+
+- **Design system.** CSS Custom Properties con token semantici condivisi da Tailwind; migrazione progressiva, mai due
+  sistemi permanenti. Temi chiaro, scuro e automatico; preferenza salvata localmente; nessun flash e nessun mismatch
+  di hydration. Font esistenti riutilizzati.
+- **Accenti.** Varianti accessibili calcolate al build da `AnimeWorld.theme`, senza modificare i dataset. Colori
+  originali solo decorativi; testo, controlli e link usano i token generati. Contrasto verificato su superfici reali,
+  anche negli stati hover, active, focus e disabled, in entrambi i temi.
+- **Performance.** Riferimento M1 (home 170,6 KiB, mondo 220, mappa 508,1, CSS 11,4); budget invariati; sostituzione
+  e riuso prima dell'aggiunta; lazy per tutto ciò che non serve al primo render; nessuno spostamento artificiale fuori
+  dai controlli. Obiettivo: non peggiorare M1, migliorarlo dove possibile.
+
+## Piano dettagliato M2 (da avviare con `/redesign-animapverse M2` dopo l'approvazione dei diff protetti)
+
+**Prerequisiti dell'owner.** Diff protetti proposti nella preparazione di M2 (report di sessione del 13 dicembre
+2026), da approvare prima di avviare M2:
+- **A** `.claude/rules/frontend.md`: token semantici al posto di "additive only", tema, header V15, navigazione mobile
+  e safe area, contrasto in entrambi i temi (scala `ink-*` solo per il codice non ancora migrato), `index.html` tra i
+  percorsi della regola.
+- **B** `index.html` + `vercel.json`: script inline unico consenso + tema e sostituzione dell'hash in `script-src`
+  (review `security-devops`: approvata, CSP non indebolita). I due file cambiano sempre nello stesso commit.
+- **C** rimozione dello script `lint` da `package.json` (+ `CLAUDE.md` e `README.md`): indipendente dal restyling.
+- **Possibili diff protetti da decidere all'inizio di M2**, non a metà: lo script npm del generatore di accenti e del
+  suo test (`package.json`); l'aggiunta del file di token generato all'elenco "Generated files" di `CLAUDE.md` e al
+  deny di `.claude/settings.json`. In alternativa il generatore gira dentro uno script di build già esistente. Prima di iniziare: `git fetch origin main`, confronto con `0b4a53e` separando i
+commit del sito da quelli delle automazioni social, nuovo `state-fingerprint`.
+
+**Sequenza** (edit serializzati, `frontend-specialist`; review `qa-performance-engineer` e `seo-growth-engineer`):
+1. **Token.** Variabili CSS semantiche in `src/styles/globals.css` (`:root` = scuro, `[data-theme=light]`) e mappatura in
+   `tailwind.config.js`. Le palette `ink`/`chakra`/`ember` restano finché i componenti migrano, poi si rimuove l'alias
+   rimasto senza utilizzi. Misurare il CSS a ogni passo (margine 1,6 KiB): i token sostituiscono classi, non si sommano.
+2. **Tema prima del paint.** Script inline unico (consenso + tema) in `index.html` e hash in `vercel.json` (diff B).
+   `data-theme` sempre impostato prima del primo paint; `color-scheme` coerente; nessuna lettura di `localStorage` nel
+   render React. Commento accanto allo script: ogni byte cambiato richiede il nuovo hash nello stesso commit. Estendere
+   il test dello script in `scripts/test-seo.ts` (oggi copre solo il consenso) con `window.matchMedia` e la chiave del
+   tema: light, dark, `system`, valore non valido, chiave assente, `getItem` che lancia.
+3. **Selettore tema** (chiaro/scuro/automatico). Store o snapshot esistente, montato solo dopo l'hydration
+   (`useHydrated`), etichette i18n nelle sei lingue, chiave `animeInteractiveMaps.theme`, nessun nuovo store per stati
+   già esistenti. La chiave si scrive solo quando l'utente sceglie chiaro o scuro (automatico = chiave rimossa), senza
+   identificativi: è una preferenza funzionale come la lingua, senza consenso.
+4. **Accenti al build.** Funzione pura (contrasto WCAG) e script di generazione che scrive un modulo di token per
+   mondo e tema da `AnimeWorld.theme`; nessuna modifica a `worlds.ts`; test `node:assert` sui casi limite. Il file
+   generato non si modifica a mano.
+5. **Header e footer V15** secondo il nuovo `frontend.md`: header sticky, lingua raggiungibile anche su mobile,
+   selettore tema, ricerca solo come punto d'ingresso (la ricerca globale arriva lazy in M7). Footer con le informative
+   esistenti.
+6. **Navigazione mobile.** Barra inferiore V15 solo dove non c'è `ToolRail`, nascosta sulle rotte mappa; nessuna
+   sovrapposizione con il banner cookie (già spostato sopra la barra della mappa).
+7. **Problemi preesistenti** (layout e CSS, senza toccare dataset o testi):
+   - doppio scroll della home in landscape (documento alto 627 px fuori dall'AppShell `h-dvh`): un solo contenitore
+     di scroll;
+   - footer sopra la Hero a 320×640 (documento alto 706 px): stessa causa da verificare, altezze minime solo `dvh`;
+   - safe area: oggi `env(safe-area-inset-*)` vale 0 su iOS perché il meta viewport non ha `viewport-fit=cover`;
+     aggiungerlo insieme ai padding sulle barre fisse (header, barra inferiore, banner cookie);
+   - titoli lunghi nelle sei lingue: `text-wrap: balance`, `hyphens`/`overflow-wrap`, nessun troncamento delle
+     etichette (regola header), verifica a 320 e 390 px in tutte le lingue;
+   - header e controlli della mappa: nessuna sovrapposizione tra header sticky, `ToolRail`, pannelli e banner cookie.
+     I problemi interni di mappe e marker restano a M6.
+8. **Privacy e cookie policy.** Aggiungere il tema alle preferenze salvate localmente nelle sei lingue (oggi sono citate
+   solo lingua e scelte cookie): elenco delle preferenze locali, finalità "memorizzazione delle preferenze" e elenco
+   della cookie policy (`src/i18n/resources/*.ts`). È testo legale: bozza per l'approvazione dell'owner prima del merge.
+
+**Gate M2** (una volta per fingerprint, dal più economico): `npx tsc -b` → `npm run validate:i18n` → `npm run smoke` →
+`node scripts/perf-budget.mjs --report` (delta rispetto a M1, nessun budget alzato) → `npm run preview:static` +
+`npm run audit:a11y` + `npm run audit:contrast` in entrambi i temi e con gli accenti di tutti i mondi disponibili →
+QA visiva (`references/visual-qa.md`, matrice nei due temi più automatico, home e titoli lunghi nelle sei lingue) →
+controllo CSP: nessuna violazione in console con l'hash nuovo, `seo:check` verde. Lighthouse mediana di 3 solo
+sulle pagine M1, confrontata con M1.
+
+**Fuori da M2:** multiverso (M4), ricerca globale e preferiti (M7), interni delle mappe (M6), nuove pagine (M8).
+
 ## Milestone applicative (solo dopo gate M0/M1)
 
 | M | Scope | Owner/reviewer | Gate aggiuntivo |
@@ -89,10 +183,17 @@ Sequenziare scritture sulle stesse aree. Milestone con commit coerenti, test mir
 
 Budget attuali rilevati in `scripts/perf-budget.mjs`: JS critical Brotli 175 KiB home, 230 world, 540 map; eager 175 home, 540 world/map; CSS Brotli 13 KiB; font preload ≤2; ogni `<img>` homepage in `/assets/` ≤64 KiB; DOM ≤15.500 elementi; preview mappa minima ≤170 KiB; raster mappa senza preview ≤400 KiB. Non aumentare budget né aggiornare baseline SEO per far passare il restyling. Controllare anche risorse fuori dalla copertura del guard. Obiettivi CWV p75: LCP ≤2,5 s, INP ≤200 ms, CLS ≤0,1. Misure lab (mediana di 3 con condizioni identiche) non equivalgono a field data e non sono gate CI rigidi nel repo.
 
-**[Verificato M0] Budget, semantica e margini.** I valori coincidono con `scripts/perf-budget.mjs`.
-- I massimi registrati nei commenti dello script (2026-12-04, non rimisurati in M0) sono: JS critico della home
-  159,0 KiB su 175 e CSS 11,1 KiB su 13. Il margine per il tema chiaro e i token semantici è quindi di circa
-  1,9 KiB di CSS; il multiverso, la ricerca globale e i preferiti vanno in chunk lazy.
+**[Misurato M1] Budget, semantica e margini.** I budget coincidono con `scripts/perf-budget.mjs`. I massimi
+misurati in M1 (`docs/redesign-v15/baseline/2026-12-13-M1-baseline.md`) sostituiscono le stime nei commenti dello
+script (159,0 / 11,1 KiB, non più attuali):
+- JS critico: home 170,6 KiB su 175 (margine **4,4**), pagina mondo 220,0 su 230, mappa 508,1 su 540.
+- CSS render-blocking 11,4 KiB su 13 (margine **1,6**); preload font 2 su 2; DOM 14.103 su 15.500; immagine `/map`
+  384 KiB su 400.
+- Lighthouse mobile (mediana di 3, laboratorio): home 84 / LCP 3,76 s; overview One Piece 73 / 5,42 s; mappa 66 /
+  5,57 s. Desktop 99 / 98 / 95. CLS: 0 su mobile; desktop home 0, overview 0,0003, mappa 0,001.
+- Regola: ogni milestone non peggiora questi valori e li migliora dove può. Ogni aggiunta al bundle iniziale si
+  compensa (sostituzione e riuso) oppure va in un chunk lazy: multiverso, ricerca globale, preferiti e tutto ciò che
+  non serve al primo render.
 - Il controllo immagini legge solo l'attributo `src` dei `<img>` sotto `/assets/`, nella sola home `en`/`it`. Non
   copre `srcset`, `<picture>`, sfondi CSS, altri percorsi né le altre lingue.
 - Il campione di pagine comprende ogni tipo di pagina dei mondi pubblicati, in `en` e `it`, più la home.
@@ -134,14 +235,15 @@ scelta si fa nella milestone indicata, con il test elencato.
 4. **Migrazione preferenze.** Schema versionato e compatibile con lo store reale; scelte browser-only dopo
    l'hydration; tema senza flash con una strategia SSR/CSP verificata.
    - *Verificato M0:* la CSP (`vercel.json`) ammette solo l'hash dell'attuale script inline del consenso cookie.
-   - *Raccomandazione:* estendere quello script inline e aggiornare l'hash. È una modifica protetta di `vercel.json`,
-     con review di `security-devops`.
-   - Da verificare: che la cookie policy copra la preferenza salvata in localStorage.
+   - **Decisione owner (preparazione M2):** un solo script inline (consenso + tema) che sostituisce l'attuale, con
+     il nuovo hash al posto del vecchio in `vercel.json`. Diff protetto B, da approvare.
+   - *Verificato:* la privacy policy cita solo lingua e scelte cookie tra le preferenze locali. In M2 va aggiunto il
+     tema nelle sei lingue; il testo legale richiede l'approvazione dell'owner.
    - Test: nessun flash nei due temi, smoke con hydration, CSP senza violazioni in console.
 5. **Artwork e logo finali.** Rispettare le licenze; verificare il contrasto reale su tutti i mondi. Pagine partner,
    social mancanti e changelog: solo fonti verificate, mai dati demo in produzione.
-6. **Accenti accessibili.** Varianti per tema derivate da `AnimeWorld.theme` senza toccare i dataset, calcolate al
-   build oppure a runtime (M2).
+6. **Accenti accessibili.** Varianti per tema derivate da `AnimeWorld.theme` senza toccare i dataset.
+   **Decisione owner (preparazione M2):** calcolate al build.
    - Test: `audit:contrast` su tutti i mondi disponibili, in entrambi i temi.
 7. **Nuove pagine statiche** (What's New, Roadmap, Partner).
    - Diventano nuovi `StaticPage` in `src/seo/paths.ts`, sotto `/:lang/<page>`, nello stesso spazio di

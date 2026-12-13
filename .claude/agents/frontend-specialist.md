@@ -23,6 +23,13 @@ text) before editing if they are not already in your context.
 - 3D viewer UI (`src/features/explorer3d/{launcher,viewer}`, read `explorer-3d.md`): the site reaches it only through
   `launcher/` (never a static import of the engine or `three`), dialog a11y (focus, Esc, hotspot list), touch joystick,
   safe areas, reduced motion. Scene geometry and the engine are `3d-world-engineer`'s.
+- Redesign V15 (values in `docs/redesign-v15/DESIGN-SYSTEM.md`): semantic tokens as CSS variables exposed to Tailwind,
+  migrated progressively (never two permanent systems); theme light/dark/system stored locally, applied before paint
+  by an inline script (only after the owner approves the `index.html` + `vercel.json` CSP-hash diff, one commit),
+  never read during render; world accents from `AnimeWorld.theme` with accessible variants
+  generated at build time (no dataset edits, original colours decorative, contrast checked on real surfaces and
+  states in both themes); reuse fonts; never raise a budget (M1 values are the reference), prefer reuse, lazy-load.
+  Conflict with `frontend.md` (update pending) → stop and ask.
 
 ## Must not
 Edit dataset content (`src/data/**`) beyond wiring, change SEO thresholds/URLs, touch `tools/social-engine/`,

@@ -40,8 +40,8 @@ Token da derivare e misurare: surface-raised, text-secondary, border, focus, dis
 - Conseguenza: il pattern del prototipo `--gold: var(--world-accent)` non va usato per testo o controlli. Servono
   varianti derivate per tema (≥ 4,5:1 per il testo, ≥ 3:1 per i componenti UI), calcolate da una funzione pura senza
   toccare `worlds.ts`. L'accento grezzo resta solo decorativo.
-- **[Aperto]** Calcolo al build oppure a runtime. Test: `npm run audit:contrast` su tutti i mondi disponibili, in
-  entrambi i temi.
+- **Decisione owner (preparazione M2):** calcolo al build, con token generati per testo, controlli e link. Test:
+  `npm run audit:contrast` su tutti i mondi disponibili, in entrambi i temi, negli stati hover/active/focus/disabled.
 
 - Tipografia: Cinzel per titoli editoriali, Inter per UI e corpo, JetBrains Mono solo per dettagli tecnici. Usare font e subset esistenti; massimo 2 preload. Gerarchia proposta: H1 fluido ~30–56 px, H2 ~24–36 px, body 14–16 px. Validare testo lungo, traduzioni e zoom browser al 200%. **[Verificato M0]** Cinzel, Inter e JetBrains Mono sono già self-hosted in subset latin/latin-ext con fallback metrici (`src/styles/fonts.generated.css`, generato da `scripts/font-faces.mjs`): nessun nuovo asset font necessario.
 - Spaziature: scala proposta 4/8/12/16/24/32/48/64 px; card radius 12–16 px, controlli 8–12 px; no ombre e blur pesanti. Adattare ai token esistenti, senza imporre nuovi valori a ogni componente.
@@ -52,7 +52,7 @@ Token da derivare e misurare: surface-raised, text-secondary, border, focus, dis
 
 | Componente | Comportamento e criterio |
 |---|---|
-| Header / WorldTabs | Sticky, lingua sempre raggiungibile, tema system/light/dark, Ctrl/Cmd+K; navigazione Home/Worlds/Network/Discover a sezioni senza rimontare inutilmente; What's New a pagina dedicata. Mantieni WorldSwitcher, deep links, focus e offset scroll. **[Verificato M0]** `frontend.md` prescrive oggi un header a una riga in tre zone e una bottom nav mobile della mappa (`ToolRail`): la barra inferiore V15 va nascosta sulle rotte mappa e la regola aggiornata con approvazione separata. Il tema senza flash richiede uno script inline prima del paint: la CSP di `vercel.json` ammette solo l'hash dell'attuale script inline del consenso cookie (**[Aperto]**, vedi piano). |
+| Header / WorldTabs | Sticky, lingua sempre raggiungibile, tema system/light/dark, Ctrl/Cmd+K; navigazione Home/Worlds/Network/Discover a sezioni senza rimontare inutilmente; What's New a pagina dedicata. Mantieni WorldSwitcher, deep links, focus e offset scroll. **[Verificato M0]** `frontend.md` prescrive oggi un header a una riga in tre zone e una bottom nav mobile della mappa (`ToolRail`): la barra inferiore V15 va nascosta sulle rotte mappa e la regola aggiornata con approvazione separata. Il tema senza flash richiede uno script inline prima del paint: la CSP di `vercel.json` ammette solo l'hash dell'attuale script inline del consenso cookie (decisione owner: script unico consenso + tema, hash aggiornato; diff protetto da approvare, vedi piano). |
 | WorldCard | Un vero link che copre l'area della card, preferiti come button fratello indipendente; niente button dentro anchor; tastiera, middle click, Ctrl/Cmd click, focus visibile. |
 | FeaturedWorld | Evidenza editoriale senza duplicare statistiche o compromettere ordinamento alfabetico del catalogo. |
 | Hero / Daily Discovery | Artwork responsive con dimensioni riservate, copy localizzato, rotazione deterministica, contenuti spoiler-safe; una sola immagine Hero prioritaria. |
