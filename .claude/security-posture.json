@@ -249,6 +249,10 @@
     "optimize-performance": {
       "privileged": "e3b0c44298fc1c14"
     },
+    "redesign-animapverse": {
+      "privileged": "e3b0c44298fc1c14",
+      "disableModelInvocation": "true"
+    },
     "seo-opportunities": {
       "privileged": "e3b0c44298fc1c14"
     },
