@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-13T15:08:34.369Z",
-  "status": "backlog",
+  "generatedAt": "2026-12-13T16:31:04.390Z",
+  "status": "ready",
   "feedTail": [
     {
       "renderId": "character-versus:naruto:naruto-uzumaki-vs-fullmetalalchemist-alphonse-elric@en",
@@ -92,28 +92,489 @@
     "error": null
   },
   "backlog": {
-    "unpublished": [
-      {
-        "renderId": "character-journey:dragonball:gohan:part-01@en",
-        "contentType": "character-journey",
-        "renderedAt": "2026-12-13T15:08:33.317Z",
-        "missing": [
-          "instagram",
-          "facebook",
-          "tiktok",
-          "youtube"
-        ]
-      }
-    ],
+    "unpublished": [],
     "unfinished": [],
     "inProgress": []
   },
   "mode": "coldstart",
-  "seed": "",
-  "reason": "publish the existing render first: character-journey:dragonball:gohan:part-01@en (it counts as today's video; no new content)",
-  "alternatives": [],
-  "rejected": {},
-  "considered": 0,
-  "eligible": 0,
-  "trace": null
+  "seed": "feed81:character-journey:dragonball:gohan:part-01@en:samples0",
+  "rejected": {
+    "JOURNEY_PART_ORDER": 34,
+    "JOURNEY_PART_SPACING": 1,
+    "MAX_SAME_CHARACTER_STREAK": 2
+  },
+  "considered": 739,
+  "trace": {
+    "traceVersion": 1,
+    "mode": "coldstart",
+    "seed": "feed81:character-journey:dragonball:gohan:part-01@en:samples0",
+    "analytics": {
+      "coldStart": true,
+      "samples": 0,
+      "contents": 0,
+      "minimumSamples": 8
+    },
+    "recent": [
+      {
+        "renderId": "character-versus:naruto:naruto-uzumaki-vs-fullmetalalchemist-alphonse-elric@en",
+        "contentType": "character-versus",
+        "animes": [
+          "naruto",
+          "fullmetalalchemist"
+        ],
+        "characters": [
+          "naruto:naruto-uzumaki",
+          "fullmetalalchemist:alphonse-elric"
+        ]
+      },
+      {
+        "renderId": "guess-character:bleach:ichigo-kurosaki@en",
+        "contentType": "guess-character",
+        "animes": [
+          "bleach"
+        ],
+        "characters": [
+          "bleach:ichigo-kurosaki"
+        ]
+      },
+      {
+        "renderId": "character-versus:hunterxhunter:kurapika-vs-sololeveling-sung-jinwoo@en",
+        "contentType": "character-versus",
+        "animes": [
+          "hunterxhunter",
+          "sololeveling"
+        ],
+        "characters": [
+          "hunterxhunter:kurapika",
+          "sololeveling:sung-jinwoo"
+        ]
+      },
+      {
+        "renderId": "character-journey:attackontitan:erwin-smith@en",
+        "contentType": "character-journey",
+        "animes": [
+          "attackontitan"
+        ],
+        "characters": [
+          "attackontitan:erwin-smith"
+        ]
+      },
+      {
+        "renderId": "guess-character:naruto:madara-uchiha@en",
+        "contentType": "guess-character",
+        "animes": [
+          "naruto"
+        ],
+        "characters": [
+          "naruto:madara-uchiha"
+        ]
+      },
+      {
+        "renderId": "character-journey:dragonball:gohan:part-01@en",
+        "contentType": "character-journey",
+        "animes": [
+          "dragonball"
+        ],
+        "characters": [
+          "dragonball:gohan"
+        ]
+      }
+    ],
+    "constraints": {
+      "sameAnimeStreak": {
+        "animes": [
+          "dragonball"
+        ],
+        "length": 1
+      },
+      "forcedAnimeRotation": false,
+      "blockedAnimes": [],
+      "blockedCharacters": [
+        "dragonball:gohan"
+      ],
+      "characterCooldown": [
+        "naruto:naruto-uzumaki",
+        "fullmetalalchemist:alphonse-elric",
+        "bleach:ichigo-kurosaki",
+        "hunterxhunter:kurapika",
+        "sololeveling:sung-jinwoo",
+        "attackontitan:erwin-smith",
+        "naruto:madara-uchiha",
+        "dragonball:gohan"
+      ],
+      "contentTypeStreak": {
+        "contentType": "character-journey",
+        "length": 1
+      }
+    },
+    "hardRulesTriggered": {
+      "JOURNEY_PART_ORDER": 34,
+      "JOURNEY_PART_SPACING": 1,
+      "MAX_SAME_CHARACTER_STREAK": 2
+    },
+    "candidates": {
+      "considered": 739,
+      "eligible": 703,
+      "byContentType": {
+        "character-journey": {
+          "considered": 413,
+          "eligible": 378
+        },
+        "guess-character": {
+          "considered": 72,
+          "eligible": 71
+        },
+        "character-versus": {
+          "considered": 254,
+          "eligible": 254
+        }
+      }
+    },
+    "excluded": [
+      {
+        "renderId": "character-journey:dragonball:gohan:part-02@en",
+        "contentType": "character-journey",
+        "animes": [
+          "dragonball"
+        ],
+        "characters": [
+          "dragonball:gohan"
+        ],
+        "reasons": [
+          "JOURNEY_PART_SPACING",
+          "MAX_SAME_CHARACTER_STREAK"
+        ],
+        "messages": [
+          "journey spacing: only 0 item(s) since Part 1 (min 2)",
+          "character streak: dragonball:gohan is in the last 1 item(s) (max 1)"
+        ],
+        "potentialScore": 62
+      },
+      {
+        "renderId": "guess-character:dragonball:gohan@en",
+        "contentType": "guess-character",
+        "animes": [
+          "dragonball"
+        ],
+        "characters": [
+          "dragonball:gohan"
+        ],
+        "reasons": [
+          "MAX_SAME_CHARACTER_STREAK"
+        ],
+        "messages": [
+          "character streak: dragonball:gohan is in the last 1 item(s) (max 1)"
+        ],
+        "potentialScore": 62
+      },
+      {
+        "renderId": "character-journey:blackclover:asta:part-02@en",
+        "contentType": "character-journey",
+        "animes": [
+          "blackclover"
+        ],
+        "characters": [
+          "blackclover:asta"
+        ],
+        "reasons": [
+          "JOURNEY_PART_ORDER"
+        ],
+        "messages": [
+          "sequence: Part 2 before Part 1 (never publish parts out of order)"
+        ],
+        "potentialScore": 62
+      },
+      {
+        "renderId": "character-journey:blackclover:asta:part-03@en",
+        "contentType": "character-journey",
+        "animes": [
+          "blackclover"
+        ],
+        "characters": [
+          "blackclover:asta"
+        ],
+        "reasons": [
+          "JOURNEY_PART_ORDER"
+        ],
+        "messages": [
+          "sequence: Part 3 before Part 2 (never publish parts out of order)"
+        ],
+        "potentialScore": 62
+      },
+      {
+        "renderId": "character-journey:blackclover:noelle-silva:part-02@en",
+        "contentType": "character-journey",
+        "animes": [
+          "blackclover"
+        ],
+        "characters": [
+          "blackclover:noelle-silva"
+        ],
+        "reasons": [
+          "JOURNEY_PART_ORDER"
+        ],
+        "messages": [
+          "sequence: Part 2 before Part 1 (never publish parts out of order)"
+        ],
+        "potentialScore": 62
+      },
+      {
+        "renderId": "character-journey:blackclover:yami-sukehiro:part-02@en",
+        "contentType": "character-journey",
+        "animes": [
+          "blackclover"
+        ],
+        "characters": [
+          "blackclover:yami-sukehiro"
+        ],
+        "reasons": [
+          "JOURNEY_PART_ORDER"
+        ],
+        "messages": [
+          "sequence: Part 2 before Part 1 (never publish parts out of order)"
+        ],
+        "potentialScore": 62
+      },
+      {
+        "renderId": "character-journey:bleach:byakuya-kuchiki:part-02@en",
+        "contentType": "character-journey",
+        "animes": [
+          "bleach"
+        ],
+        "characters": [
+          "bleach:byakuya-kuchiki"
+        ],
+        "reasons": [
+          "JOURNEY_PART_ORDER"
+        ],
+        "messages": [
+          "sequence: Part 2 before Part 1 (never publish parts out of order)"
+        ],
+        "potentialScore": 62
+      },
+      {
+        "renderId": "character-journey:bleach:ichigo-kurosaki:part-02@en",
+        "contentType": "character-journey",
+        "animes": [
+          "bleach"
+        ],
+        "characters": [
+          "bleach:ichigo-kurosaki"
+        ],
+        "reasons": [
+          "JOURNEY_PART_ORDER"
+        ],
+        "messages": [
+          "sequence: Part 2 before Part 1 (never publish parts out of order)"
+        ],
+        "potentialScore": 62
+      },
+      {
+        "renderId": "character-journey:bleach:ichigo-kurosaki:part-03@en",
+        "contentType": "character-journey",
+        "animes": [
+          "bleach"
+        ],
+        "characters": [
+          "bleach:ichigo-kurosaki"
+        ],
+        "reasons": [
+          "JOURNEY_PART_ORDER"
+        ],
+        "messages": [
+          "sequence: Part 3 before Part 2 (never publish parts out of order)"
+        ],
+        "potentialScore": 62
+      },
+      {
+        "renderId": "character-journey:bleach:ichigo-kurosaki:part-04@en",
+        "contentType": "character-journey",
+        "animes": [
+          "bleach"
+        ],
+        "characters": [
+          "bleach:ichigo-kurosaki"
+        ],
+        "reasons": [
+          "JOURNEY_PART_ORDER"
+        ],
+        "messages": [
+          "sequence: Part 4 before Part 3 (never publish parts out of order)"
+        ],
+        "potentialScore": 62
+      }
+    ],
+    "status": "selected",
+    "selectedId": "character-versus:onepiece:monkey-d-luffy-vs-attackontitan-armin-arlert",
+    "renderId": "character-versus:onepiece:monkey-d-luffy-vs-attackontitan-armin-arlert@en",
+    "contentType": "character-versus",
+    "animes": [
+      "onepiece",
+      "attackontitan"
+    ],
+    "characters": [
+      "onepiece:monkey-d-luffy",
+      "attackontitan:armin-arlert"
+    ],
+    "score": 91.98,
+    "base": 79.98,
+    "reasons": [
+      "coldstart: novelty +24.0, jitter +6.0",
+      "+12 main character"
+    ],
+    "ranked": [
+      {
+        "renderId": "character-versus:onepiece:monkey-d-luffy-vs-attackontitan-armin-arlert@en",
+        "contentType": "character-versus",
+        "animes": [
+          "onepiece",
+          "attackontitan"
+        ],
+        "score": 91.98,
+        "reasons": [
+          "coldstart: novelty +24.0, jitter +6.0",
+          "+12 main character"
+        ]
+      },
+      {
+        "renderId": "character-versus:onepiece:monkey-d-luffy-vs-bleach-yasutora-chad-sado@en",
+        "contentType": "character-versus",
+        "animes": [
+          "onepiece",
+          "bleach"
+        ],
+        "score": 91.97,
+        "reasons": [
+          "coldstart: novelty +24.0, jitter +6.0",
+          "+12 main character"
+        ]
+      },
+      {
+        "renderId": "character-versus:hunterxhunter:gon-freecss-vs-attackontitan-mikasa-ackerman@en",
+        "contentType": "character-versus",
+        "animes": [
+          "hunterxhunter",
+          "attackontitan"
+        ],
+        "score": 91.94,
+        "reasons": [
+          "coldstart: novelty +24.0, jitter +5.9",
+          "+12 main character"
+        ]
+      },
+      {
+        "renderId": "guess-character:hunterxhunter:leorio-paradinight@en",
+        "contentType": "guess-character",
+        "animes": [
+          "hunterxhunter"
+        ],
+        "score": 91.9,
+        "reasons": [
+          "coldstart: novelty +24.0, jitter +5.9",
+          "+12 main character"
+        ]
+      },
+      {
+        "renderId": "character-versus:onepiece:sanji-vs-bleach-rukia-kuchiki@en",
+        "contentType": "character-versus",
+        "animes": [
+          "onepiece",
+          "bleach"
+        ],
+        "score": 91.89,
+        "reasons": [
+          "coldstart: novelty +24.0, jitter +5.9",
+          "+12 main character"
+        ]
+      },
+      {
+        "renderId": "character-versus:onepiece:monkey-d-luffy-vs-blackclover-noelle-silva@en",
+        "contentType": "character-versus",
+        "animes": [
+          "onepiece",
+          "blackclover"
+        ],
+        "score": 91.76,
+        "reasons": [
+          "coldstart: novelty +24.0, jitter +5.8",
+          "+12 main character"
+        ]
+      }
+    ],
+    "explanation": [
+      "Cold start: 0 scored video(s) < minimumSamples 8 → editorial/variety selection (performance not used yet).",
+      "dragonball:gohan excluded in every format (maxSameCharacterStreak 1).",
+      "1 series part(s) wait for spacing (≥ 2 items between parts).",
+      "Selected character-versus:onepiece:monkey-d-luffy-vs-attackontitan-armin-arlert@en (character-versus, onepiece + attackontitan) — coldstart, score 91.98 among 703 valid candidate(s)."
+    ]
+  },
+  "pick": {
+    "contentId": "character-versus:onepiece:monkey-d-luffy-vs-attackontitan-armin-arlert",
+    "renderId": "character-versus:onepiece:monkey-d-luffy-vs-attackontitan-armin-arlert@en",
+    "contentType": "character-versus",
+    "animes": [
+      "onepiece",
+      "attackontitan"
+    ],
+    "characters": [
+      "onepiece:monkey-d-luffy",
+      "attackontitan:armin-arlert"
+    ],
+    "part": null,
+    "partCount": null,
+    "score": 91.98,
+    "reasons": [
+      "coldstart: novelty +24.0, jitter +6.0",
+      "+12 main character"
+    ]
+  },
+  "request": {
+    "template": "characterVersus",
+    "anime": "onepiece",
+    "subject": "monkey-d-luffy",
+    "opponent": {
+      "anime": "attackontitan",
+      "subject": "armin-arlert"
+    },
+    "locale": "en",
+    "hook": "Monkey D. Luffy vs Armin Arlert: whose journey is bigger?",
+    "hookType": "versus",
+    "hookId": "cv-versus-2",
+    "cta": "Monkey D. Luffy or Armin Arlert? Tell us.",
+    "ctaType": "comment-pick-side",
+    "selection": {
+      "mode": "coldstart",
+      "score": 91.98,
+      "seed": "feed81:character-journey:dragonball:gohan:part-01@en:samples0"
+    },
+    "notes": "growth selector (coldstart): coldstart: novelty +24.0, jitter +6.0; +12 main character"
+  },
+  "alternatives": [
+    {
+      "renderId": "character-versus:onepiece:monkey-d-luffy-vs-bleach-yasutora-chad-sado@en",
+      "contentType": "character-versus",
+      "score": 91.97
+    },
+    {
+      "renderId": "character-versus:hunterxhunter:gon-freecss-vs-attackontitan-mikasa-ackerman@en",
+      "contentType": "character-versus",
+      "score": 91.94
+    },
+    {
+      "renderId": "guess-character:hunterxhunter:leorio-paradinight@en",
+      "contentType": "guess-character",
+      "score": 91.9
+    },
+    {
+      "renderId": "character-versus:onepiece:sanji-vs-bleach-rukia-kuchiki@en",
+      "contentType": "character-versus",
+      "score": 91.89
+    },
+    {
+      "renderId": "character-versus:onepiece:monkey-d-luffy-vs-blackclover-noelle-silva@en",
+      "contentType": "character-versus",
+      "score": 91.76
+    }
+  ],
+  "eligible": 703
 }

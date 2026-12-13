@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-13T15:08:34.369Z",
+  "generatedAt": "2026-12-13T16:31:04.390Z",
   "locales": [
     "en",
     "it"
@@ -7496,7 +7496,9 @@
           "renderedLocales": [
             "en"
           ],
-          "scheduledLocales": [],
+          "scheduledLocales": [
+            "en"
+          ],
           "publishedLocales": [],
           "queuedLocales": [],
           "renderedBefore": true,
@@ -7506,12 +7508,12 @@
               "renderId": "character-journey:dragonball:gohan:part-01@en",
               "locale": "en",
               "variant": null,
-              "status": "notPublished",
+              "status": "scheduled",
               "platforms": {
-                "instagram": "notScheduled",
-                "facebook": "notScheduled",
-                "tiktok": "notScheduled",
-                "youtube": "notScheduled"
+                "instagram": "scheduled",
+                "facebook": "scheduled",
+                "tiktok": "scheduled",
+                "youtube": "scheduled"
               }
             }
           ]
@@ -31123,67 +31125,13 @@
     "summary": {
       "rendered": 86,
       "unavailable": 5,
-      "notPublished": 6,
-      "scheduled": 74,
+      "notPublished": 5,
+      "scheduled": 75,
       "partiallyPublished": 3,
       "published": 3,
       "failed": 0
     },
-    "ready": [
-      {
-        "renderId": "character-journey:dragonball:gohan:part-01@en",
-        "contentId": "character-journey:dragonball:gohan:part-01",
-        "anime": "dragonball",
-        "subject": "gohan",
-        "subjectName": "Gohan",
-        "locale": "en",
-        "variant": null,
-        "segment": "part-01",
-        "partNumber": 1,
-        "partCount": 2,
-        "renderedAt": "2026-12-13T15:08:33.317Z",
-        "durationSeconds": 27,
-        "publicationStatus": "notPublished",
-        "platforms": {
-          "instagram": "notScheduled",
-          "facebook": "notScheduled",
-          "tiktok": "notScheduled",
-          "youtube": "notScheduled"
-        },
-        "artifact": {
-          "name": "animapverse-social-render-49125435984-1",
-          "runId": "49125435984",
-          "runAttempt": "1",
-          "runUrl": "https://github.com/LucaSartorio/MindMapsAnime/actions/runs/49125435984",
-          "video": "videos/dragonball_gohan_character-journey_part-01_en.mp4",
-          "manifest": "manifests/dragonball_gohan_character-journey_part-01_en.manifest.json",
-          "sha256": "cf5cc77ad48fcd2086b34b5ebadad472896a49bda5170c31341f32db22fd7583",
-          "cover": "covers/dragonball_gohan_character-journey_part-01_en.cover.png",
-          "expiresAt": "2027-01-12T15:08:33.317Z"
-        },
-        "contentType": "character-journey",
-        "platformMetadata": {
-          "instagramCaption": "Name every stop before Gohan gets there.\n\nGohan's journey across Dragon Ball — Part 1/2: 10 places on the world map.\n\nFollow for Part 2.\n\nSave it for your next rewatch.\n\n#dragonball #dbz #gohan #anime #animemap #AniMapVerse",
-          "tiktokCaption": "Name every stop before Gohan gets there. Follow for Part 2. #dragonball #dbz #gohan #anime #animemap",
-          "youtubeTitle": "Every Place Gohan Visited 🐉 | Dragon Ball Journey Part 1 of 2",
-          "youtubeDescription": "Name every stop before Gohan gets there.\n\nGohan's journey across Dragon Ball — Part 1/2: 10 places on the world map.\n\nSubscribe for Part 2.\n\nInteractive map: https://animapverse.com/en/dragon-ball/characters/gohan\n\n#dragonball #dbz #gohan",
-          "facebookCaption": "Name every stop before Gohan gets there.\n\nGohan's journey across Dragon Ball — Part 1/2: 10 places on the world map.\n\nFollow for Part 2.\n\nInteractive map: https://animapverse.com/en/dragon-ball/characters/gohan",
-          "hashtags": [
-            "#dragonball",
-            "#dbz",
-            "#gohan",
-            "#anime",
-            "#animemap",
-            "#AniMapVerse"
-          ],
-          "youtube": {
-            "madeForKids": false
-          },
-          "madeForKids": false
-        },
-        "waitFor": {}
-      }
-    ],
+    "ready": [],
     "unavailable": [
       {
         "renderId": "character-journey:naruto:itachi-uchiha@it",

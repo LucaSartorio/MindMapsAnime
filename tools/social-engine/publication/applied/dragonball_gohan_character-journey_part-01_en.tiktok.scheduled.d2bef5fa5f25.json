@@ -1,0 +1,31 @@
+{
+  "receiptId": "dragonball_gohan_character-journey_part-01_en.tiktok.scheduled.d2bef5fa5f25",
+  "outcome": "applied",
+  "transition": {
+    "from": "notScheduled",
+    "to": "scheduled"
+  },
+  "note": null,
+  "appliedAt": "2026-12-13T16:31:04.350Z",
+  "sourceFile": "20261213T162234Z-dragonball_gohan_character-journey_part-01_en-tiktok-scheduled.json",
+  "run": {
+    "runId": "49134496770",
+    "runAttempt": "1",
+    "runUrl": "https://github.com/LucaSartorio/MindMapsAnime/actions/runs/49134496770",
+    "workflow": "Social publication state"
+  },
+  "receipt": {
+    "receiptVersion": 1,
+    "renderId": "character-journey:dragonball:gohan:part-01@en",
+    "platform": "tiktok",
+    "provider": "metricool",
+    "status": "scheduled",
+    "scheduledFor": "2026-12-13T20:00:00+01:00",
+    "providerPostId": "466406218",
+    "providerPostUuid": "7751468890162939503",
+    "plannerUrl": "https://app.metricool.com/planner/calendar?blogId=6468337&openWithPostUuid=7751468890162939503",
+    "recordedAt": "2026-12-13T16:22:34.618Z",
+    "recordedBy": "chatgpt-work-publishing-agent",
+    "notes": "Verified audio-only am_fenrir distribution derivative; original CI video stream unchanged. Same narration asset distributed to all target platforms; private source/request/report mapping preserved."
+  }
+}
