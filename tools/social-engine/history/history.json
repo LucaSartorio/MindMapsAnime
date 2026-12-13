@@ -623,6 +623,85 @@
         }
       ]
     },
+    "character-journey:dragonball:gohan:part-01@en": {
+      "renderId": "character-journey:dragonball:gohan:part-01@en",
+      "contentId": "character-journey:dragonball:gohan:part-01",
+      "template": "characterJourney",
+      "anime": "dragonball",
+      "subject": "gohan",
+      "locale": "en",
+      "variant": null,
+      "segment": "part-01",
+      "segmentFingerprint": "72cf64ec",
+      "createdAt": "2026-12-13T15:05:35.814Z",
+      "updatedAt": "2026-12-13T15:08:33.317Z",
+      "renderStatus": "rendered",
+      "renderedAt": "2026-12-13T15:08:33.317Z",
+      "outputFile": "tools/social-engine/output/dragonball_gohan_character-journey_part-01_en.mp4",
+      "manifestFile": "tools/social-engine/output/dragonball_gohan_character-journey_part-01_en.manifest.json",
+      "sourceFile": "0086-dragonball_gohan_character-journey_part-01_en.json",
+      "durationSeconds": 27,
+      "attempts": 1,
+      "lastError": null,
+      "artifact": {
+        "name": "animapverse-social-render-49125435984-1",
+        "runId": "49125435984",
+        "runAttempt": "1",
+        "runUrl": "https://github.com/LucaSartorio/MindMapsAnime/actions/runs/49125435984",
+        "video": "videos/dragonball_gohan_character-journey_part-01_en.mp4",
+        "manifest": "manifests/dragonball_gohan_character-journey_part-01_en.manifest.json",
+        "sha256": "cf5cc77ad48fcd2086b34b5ebadad472896a49bda5170c31341f32db22fd7583",
+        "cover": "covers/dragonball_gohan_character-journey_part-01_en.cover.png",
+        "expiresAt": "2027-01-12T15:08:33.317Z"
+      },
+      "social": {
+        "contentType": "character-journey",
+        "animes": [
+          "dragonball"
+        ],
+        "characters": [
+          "dragonball:gohan"
+        ],
+        "characterNames": [
+          "Gohan"
+        ],
+        "part": 1,
+        "partCount": 2,
+        "hookType": "challenge",
+        "hookId": "cj-challenge-2",
+        "hook": "Name every stop before Gohan gets there.",
+        "ctaType": "follow-next-part",
+        "cta": "Follow for Part 2.",
+        "durationSeconds": 27,
+        "selection": {
+          "mode": "coldstart",
+          "score": 93.7,
+          "seed": "feed80:guess-character:naruto:madara-uchiha@en:samples0"
+        },
+        "platformMetadata": {
+          "instagramCaption": "Name every stop before Gohan gets there.\n\nGohan's journey across Dragon Ball — Part 1/2: 10 places on the world map.\n\nFollow for Part 2.\n\nSave it for your next rewatch.\n\n#dragonball #dbz #gohan #anime #animemap #AniMapVerse",
+          "tiktokCaption": "Name every stop before Gohan gets there. Follow for Part 2. #dragonball #dbz #gohan #anime #animemap",
+          "youtubeTitle": "Every Place Gohan Visited 🐉 | Dragon Ball Journey Part 1 of 2",
+          "youtubeDescription": "Name every stop before Gohan gets there.\n\nGohan's journey across Dragon Ball — Part 1/2: 10 places on the world map.\n\nSubscribe for Part 2.\n\nInteractive map: https://animapverse.com/en/dragon-ball/characters/gohan\n\n#dragonball #dbz #gohan",
+          "facebookCaption": "Name every stop before Gohan gets there.\n\nGohan's journey across Dragon Ball — Part 1/2: 10 places on the world map.\n\nFollow for Part 2.\n\nInteractive map: https://animapverse.com/en/dragon-ball/characters/gohan",
+          "hashtags": [
+            "#dragonball",
+            "#dbz",
+            "#gohan",
+            "#anime",
+            "#animemap",
+            "#AniMapVerse"
+          ],
+          "youtube": {
+            "madeForKids": false
+          },
+          "madeForKids": false
+        }
+      },
+      "publicationStatus": "notPublished",
+      "publishedAt": null,
+      "platforms": []
+    },
     "character-journey:dragonball:goku:part-01@en": {
       "renderId": "character-journey:dragonball:goku:part-01@en",
       "contentId": "character-journey:dragonball:goku:part-01",
