@@ -7,6 +7,7 @@ import {
 } from '@/types/i18n';
 import { it } from './resources/it';
 import { en } from './resources/en';
+import { ensureWorldTexts } from '@/data/worldTexts/load';
 
 /**
  * Setup i18n per Mappe Interattive.
@@ -76,13 +77,19 @@ const LAZY_RESOURCES: Partial<Record<SupportedLocale, () => Promise<ResourceModu
   es: () => import('./resources/es').then((m) => m.es),
 };
 
-/** Carica (una volta) le risorse UI di una lingua. Risolve subito per IT/EN. */
+/**
+ * Carica (una volta) le risorse UI di una lingua e i testi del registro mondi in quella lingua
+ * (`src/data/worldTexts/`). Risolve subito per IT/EN.
+ */
 export async function ensureLocaleResources(locale: SupportedLocale): Promise<void> {
-  if (i18n.hasResourceBundle(locale, 'translation')) return;
+  const worldTexts = ensureWorldTexts(locale);
   const load = LAZY_RESOURCES[locale];
-  if (!load) return;
-  const bundle = await load();
-  i18n.addResourceBundle(locale, 'translation', bundle, true, true);
+  if (load && !i18n.hasResourceBundle(locale, 'translation')) {
+    const bundle = await load();
+    i18n.addResourceBundle(locale, 'translation', bundle, true, true);
+  }
+  // Testi del registro non bloccanti: se il chunk non arriva, `getLocalizedText` ricade su EN.
+  await worldTexts.catch(() => undefined);
 }
 
 void i18n.use(initReactI18next).init({

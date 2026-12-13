@@ -16,9 +16,14 @@ export default defineConfig(({ command, isSsrBuild }) => {
       __EXPLORER_3D_PROTOTYPES__: JSON.stringify(explorerPrototypes),
     },
     resolve: {
-      alias: {
-        '@': path.resolve(__dirname, './src'),
-      },
+      alias: [
+        // Bundle client (dev e build, non SSR): le lingue extra del registro mondi non entrano nel bundle
+        // iniziale, arrivano col chunk della lingua (src/data/worldTexts/eager.ts spiega il perché).
+        ...(isSsrBuild
+          ? []
+          : [{ find: /^(@\/data|\.)\/worldTexts\/eager(\.ts)?$/, replacement: path.resolve(__dirname, './src/data/worldTexts/eager.client.ts') }]),
+        { find: '@', replacement: path.resolve(__dirname, './src') },
+      ],
     },
     server: {
       port: 5173,

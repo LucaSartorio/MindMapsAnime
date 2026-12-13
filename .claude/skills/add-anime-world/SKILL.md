@@ -42,7 +42,7 @@ the world stays unpublished (`status: 'coming_soon'`) until the publication gate
 ## 2. Batches (default order; adapt per world, one batch per step, each resumable)
 | # | Batch | Owner | Exit check |
 |---|---|---|---|
-| 1 | `worlds.ts` entry (status stays `coming_soon`), `WorldConfig`, theme, `metadata.author/publisher`, `src/data/<slug>/` skeleton + `index.ts` + loader in `registry.ts` | orchestrator (built-in `Plan` agent if config needs new shapes) | `npx tsc -b`, `npm run validate:data` |
+| 1 | `worlds.ts` entry (status stays `coming_soon`; `title`/`subtitle`/`description` it/en there, ja/fr/de/es in `src/data/worldTexts/<lang>.ts`), `WorldConfig`, theme, `metadata.author/publisher`, `src/data/<slug>/` skeleton + `index.ts` + loader in `registry.ts` | orchestrator (built-in `Plan` agent if config needs new shapes) | `npx tsc -b`, `npm run validate:data` |
 | 2 | Map levels + map plan: original SVG via a new `scripts/mapgen/<slug>.py` on `kit.py` (or a clearly licensed asset) | map-engineer | generator runs, preview checked, viewBox recorded in `mapConstants.ts` |
 | 3 | Main characters (main/major) | anime-data-curator | validate:data + validate:i18n |
 | 4 | Places, nations/regions (pins from the generator) | anime-data-curator + map-engineer | validate:data, coordinates in range |

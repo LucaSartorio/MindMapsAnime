@@ -52,7 +52,8 @@ progress of a world live in `docs/world-pipeline/<slug>.md` (README there). Dete
 ## Adding a new world (use `/add-anime-world`, which runs these steps in resumable batches)
 
 1. Register the world in `src/data/worlds.ts` (id, slug, **`urlSlug`** — kebab-case, permanent —, `status`, `theme`,
-   map level ids, real `metadata.author/publisher`) and its `config: WorldConfig`.
+   map level ids, real `metadata.author/publisher`, `title`/`subtitle`/`description` in `it`/`en`) and its
+   `config: WorldConfig`; the same three texts in `ja/fr/de/es` go in `src/data/worldTexts/<lang>.ts` (same `slug`).
 2. Create `src/data/<slug>/` with the entity files and an `index.ts` exporting `<slug>Dataset: WorldDataset`.
 3. Add its loader in `src/data/registry.ts`; flip `status` to `'available'` only when the world is ready and the
    owner approves. Write all narrative fields as `{ it, en }`.

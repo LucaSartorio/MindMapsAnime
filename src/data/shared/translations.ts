@@ -24,9 +24,9 @@ import { DERIVED_JOURNEY_TAG, localizeCharacterJourneys } from './autoJourneys';
  * luoghi, …) sono traducibili: chiave `factions[clan-uchiha].name`.
  *
  * Il ramo `world` è incluso (etichette di `config`: sistema di poteri, gradi,
- * marcatori…): titolo, sottotitolo e descrizione hanno già la lingua in linea
- * in `src/data/worlds.ts` (servono alla home prima che l'overlay sia caricato)
- * e una traduzione in linea vince sempre sull'overlay. Restano fuori `seoSlugs`
+ * marcatori…): titolo, sottotitolo e descrizione hanno già la lingua nel
+ * registro mondi (`src/data/worldTexts/<lingua>.ts`, servono alla home prima
+ * che l'overlay sia caricato) e quella traduzione vince sempre sull'overlay. Restano fuori `seoSlugs`
  * e i cammini DERIVATI dagli eventi (rigenerati da `localizeCharacterJourneys`).
  *
  * Il file `<lingua>.meta.json` accanto all'overlay conserva l'impronta del
