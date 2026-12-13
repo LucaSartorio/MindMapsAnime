@@ -69,7 +69,7 @@ export function AppShell({ children }: AppShellProps) {
       <TopNav />
       <div
         id="app-scroll"
-        className={onMap ? 'contents' : 'relative flex min-h-0 flex-1 flex-col overflow-auto'}
+        className={onMap ? 'contents' : 'relative flex min-h-0 flex-1 flex-col overflow-auto pl-[env(safe-area-inset-left)] pr-[env(safe-area-inset-right)]'}
       >
         {/* `relative`: gli elementi `absolute` (sr-only, sfondi) restano clippati dal contenitore di scroll e non
             allungano il documento (doppio scroll in landscape). */}

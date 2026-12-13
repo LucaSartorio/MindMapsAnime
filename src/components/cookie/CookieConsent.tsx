@@ -125,7 +125,7 @@ export function CookieConsent() {
                 {t('cookie.banner.body')}{' '}
                 <Link
                   to={staticPagePath(lang, 'cookie-policy')}
-                  className="text-chakra-300 hover:underline"
+                  className="text-chakra-300 underline underline-offset-2 hover:text-chakra-200"
                 >
                   {t('cookie.banner.readMore')}
                 </Link>
@@ -171,7 +171,7 @@ export function CookieConsent() {
         >
           <p className="text-sm text-ink-300 leading-relaxed">
             {t('cookie.prefs.intro')}{' '}
-            <Link to={staticPagePath(lang, 'cookie-policy')} className="text-chakra-300 hover:underline">
+            <Link to={staticPagePath(lang, 'cookie-policy')} className="text-chakra-300 underline underline-offset-2 hover:text-chakra-200">
               {t('cookie.banner.readMore')}
             </Link>
             .

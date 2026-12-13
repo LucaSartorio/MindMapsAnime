@@ -354,7 +354,7 @@ body {
     @apply inline-flex items-center gap-1.5 rounded-full border border-chakra-500/40 bg-chakra-900/50 py-1 pl-2.5 pr-1 text-xs font-medium text-chakra-50 backdrop-blur-sm;
   }
   .active-chip-remove {
-    @apply grid h-5 w-5 place-items-center rounded-full text-chakra-200 transition hover:bg-chakra-500/30 hover:text-white;
+    @apply grid h-5 w-5 place-items-center rounded-full text-chakra-200 transition hover:bg-chakra-500/30 hover:text-fg-strong;
   }
 }
 
