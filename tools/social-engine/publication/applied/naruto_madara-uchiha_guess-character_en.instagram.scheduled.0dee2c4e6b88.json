@@ -1,0 +1,31 @@
+{
+  "receiptId": "naruto_madara-uchiha_guess-character_en.instagram.scheduled.0dee2c4e6b88",
+  "outcome": "applied",
+  "transition": {
+    "from": "notScheduled",
+    "to": "scheduled"
+  },
+  "note": null,
+  "appliedAt": "2026-12-13T06:28:53.524Z",
+  "sourceFile": "20261213T080000Z-naruto_madara-uchiha_guess-character_en-instagram-scheduled.json",
+  "run": {
+    "runId": "49076821781",
+    "runAttempt": "1",
+    "runUrl": "https://github.com/LucaSartorio/MindMapsAnime/actions/runs/49076821781",
+    "workflow": "Social publication state"
+  },
+  "receipt": {
+    "receiptVersion": 1,
+    "renderId": "guess-character:naruto:madara-uchiha@en",
+    "platform": "instagram",
+    "provider": "metricool",
+    "status": "scheduled",
+    "scheduledFor": "2026-12-13T09:00:00+01:00",
+    "providerPostId": "465930439",
+    "providerPostUuid": "-3291562036141863714",
+    "plannerUrl": "https://app.metricool.com/planner/calendar?blogId=6468337&openWithPostUuid=-3291562036141863714",
+    "recordedAt": "2026-12-13T06:20:40.051Z",
+    "recordedBy": "chatgpt-work-publishing-agent",
+    "notes": "Verified audio-only am_fenrir distribution derivative; source CI video stream unchanged. Same narration asset distributed to all target platforms; private request/report mapping verified."
+  }
+}
