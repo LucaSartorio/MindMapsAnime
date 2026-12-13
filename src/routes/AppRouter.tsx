@@ -47,11 +47,9 @@ export function AppRoutes() {
  * mid-range phone). `NavigationProgress` (in `AppShell`) paints the immediate feedback. The first render and
  * hydration are unaffected (transitions only apply to history updates).
  */
-const ROUTER_FUTURE = { v7_startTransition: true } as const;
-
 export function AppRouter() {
   return (
-    <BrowserRouter future={ROUTER_FUTURE}>
+    <BrowserRouter>
       <AppRoutes />
     </BrowserRouter>
   );

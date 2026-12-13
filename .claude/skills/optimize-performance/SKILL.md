@@ -53,7 +53,7 @@ measurements taken the same way.
 ## Lessons (2026-12-04 audit; check before re-inventing)
 - A world dataset `modulepreload` must not be high priority before the CSS: `scripts/prerender.ts` sets
   `fetchpriority="low"` on it, except on `/map` (there low priority delayed hydration ~320 ms, no LCP gain).
-- Navigations are React transitions (`future.v7_startTransition` in `src/routes/AppRouter.tsx`) with immediate
+- Navigations are React transitions (React Router v7 default, `src/routes/AppRouter.tsx`) with immediate
   feedback from `NavigationProgress`: keep new routing code inside that model.
 - Memoizable per-dataset work (e.g. `buildWorldGraph`) is warmed in `requestIdleCallback` (`WorldRoute.tsx`), not on
   the first tap.

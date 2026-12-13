@@ -5,7 +5,7 @@ import { useIsomorphicLayoutEffect } from '@/lib/useHydrated';
 /**
  * Immediate feedback for client-side navigations (PERF-05, INP).
  *
- * The router renders route changes as React transitions (`future.v7_startTransition` in `AppRouter`): the new page
+ * The router renders route changes as React transitions (React Router v7 default, `AppRouter`): the new page
  * is rendered in interruptible slices instead of one 150-400 ms block on mobile, so the click is answered by the
  * next frame and the page stays responsive. This bar is that next frame's visible answer: `history.pushState` has
  * already updated `window.location` when the click finishes bubbling, while the router's committed location is still
