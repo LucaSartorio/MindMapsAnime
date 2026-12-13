@@ -72,6 +72,10 @@ export const blackcloverCharactersSpade: Character[] = [
       it: "La Zogratis legata a Megicula: Magia del Sangue e la totale indifferenza di chi combatte solo per noia. È lei ad aver maledetto Acier Silva e Lolopechka.",
       en: 'The Zogratis bound to Megicula: Blood Magic and the total indifference of someone who fights only out of boredom. She is the one who cursed Acier Silva and Lolopechka.',
     },
+    longDescription: {
+      it: "Vanica Zogratis è l'unica donna della Triade Oscura e sorella di Dante, Zenon e Lucius; ospita il diavolo Megicula e combina la sua Magia del Sangue con le maledizioni del diavolo. Guida l'assalto al Regno di Heart, sconfigge i maghi più forti del regno e porta via la principessa Lolopechka, che ha già maledetto per divertimento. Combatte solo per noia: non ricorda nemmeno di aver ucciso Acier Silva, la madre di Noelle, ed è proprio Noelle ad affrontarla nell'assalto al Regno di Spade. Quando Vanica cade, Megicula tenta di sacrificarla e la usa come burattino; alla distruzione del diavolo, Vanica resta appena in vita.",
+      en: "Vanica Zogratis is the only woman of the Dark Triad and the sister of Dante, Zenon and Lucius; she hosts the devil Megicula and combines her Blood Magic with the devil's curses. She leads the assault on the Heart Kingdom, defeats its strongest mages and carries off Princess Lolopechka, whom she had already cursed for amusement. She fights out of sheer boredom: she does not even remember killing Acier Silva, Noelle's mother, and it is Noelle who faces her in the raid on the Spade Kingdom. When Vanica falls, Megicula tries to sacrifice her and turns her into a puppet; when the devil is destroyed, Vanica is left barely alive.",
+    },
     status: 'alive',
     canonStatus: 'canon',
     referenceStatus: 'verified',
@@ -104,7 +108,11 @@ export const blackcloverCharactersSpade: Character[] = [
       it: "Il più freddo dei tre Zogratis: Magia delle Ossa più Magia Spaziale di Beelzebub. Mette in ginocchio l'Alba Dorata e ne rapisce il capitano.",
       en: "The coldest of the three Zogratis: Bone Magic plus Beelzebub's Spatial Magic. He brings the Golden Dawn to its knees and abducts its captain.",
     },
-    status: 'alive',
+    longDescription: {
+      it: "Zenon Zogratis, della Triade Oscura, è il più freddo dei fratelli: dopo la morte dell'amico d'infanzia Allen Fiarain è sprofondato nella disperazione e ha cercato il potere a qualunque costo. Unisce la Magia delle Ossa alla Magia Spaziale di Beelzebub, il diavolo con cui stringe patto. Alla testa dei Discepoli Oscuri assalta la base dell'Alba Dorata: molti cavalieri cadono e il capitano William Vangeance viene rapito. Nell'assalto al Regno di Spade lo affronta Yuno, con Langris al fianco; Yuno risveglia un secondo grimorio e lo sconfigge, ed è lo scontro in cui Zenon muore.",
+      en: "Zenon Zogratis, of the Dark Triad, is the coldest of the siblings: after the death of his childhood friend Allen Fiarain he sank into despair and sought power at any cost. He joins Bone Magic with the Spatial Magic of Beelzebub, the devil he makes a pact with. At the head of the Dark Disciples he storms the Golden Dawn base: many knights fall and the captain, William Vangeance, is abducted. In the raid on the Spade Kingdom he is faced by Yuno, with Langris at his side; Yuno awakens a second grimoire and defeats him, and Zenon dies in that fight.",
+    },
+    status: 'deceased',
     canonStatus: 'canon',
     referenceStatus: 'verified',
     tags: ['triade-oscura', 'zogratis', 'beelzebub', 'ossa'],
@@ -346,6 +354,10 @@ export const blackcloverCharactersSpade: Character[] = [
       it: "Il diavolo di rango più alto dell'Inframondo, signore della Magia della Gravità: la sua discesa nel mondo umano è il culmine della guerra di Spade.",
       en: "The Underworld's highest-ranking devil, lord of Gravity Magic: his descent into the human world is the climax of the Spade war.",
     },
+    longDescription: {
+      it: "Lucifero è il re dei diavoli, signore dell'Inframondo e della Magia della Gravità. Il primo umano a ospitarlo è Dante Zogratis; quando tenta di manifestarsi attraverso il corpo di Liebe, Licita si sacrifica per fermarlo, e quella perdita alimenta la vendetta di Liebe e di Asta. Al culmine della guerra di Spade scende nel mondo umano e la sua gravità travolge i Cavalieri Magici, finché Asta e Liebe, con l'Unione Diabolica portata al massimo, lo sconfiggono con l'anti-magia, dopo che Yuno, Nacht e Yami si sono uniti allo scontro.",
+      en: "Lucifero is the king of devils, lord of the Underworld and of Gravity Magic. The first human to host him is Dante Zogratis; when he tries to manifest through Liebe's body, Licita sacrifices herself to stop him, and that loss fuels the vengeance of Liebe and Asta. At the climax of the Spade war he descends into the human world and his gravity overwhelms the Magic Knights, until Asta and Liebe, with Devil Union pushed to its peak, defeat him with anti-magic, after Yuno, Nacht and Yami have joined the fight.",
+    },
     status: 'alive',
     canonStatus: 'canon',
     referenceStatus: 'verified',
@@ -397,6 +409,10 @@ export const blackcloverCharactersSpade: Character[] = [
     shortDescription: {
       it: "Il diavolo delle maledizioni legato a Vanica: la sua maledizione ha ucciso Acier Silva e consuma la principessa Lolopechka giorno dopo giorno.",
       en: "The curse devil bound to Vanica: its curse killed Acier Silva and is consuming Princess Lolopechka day by day.",
+    },
+    longDescription: {
+      it: "Megicula è il diavolo supremo delle maledizioni, legato a Vanica Zogratis, di cui è l'ospite. La sua maledizione è la causa della morte di Acier Silva, madre di Noelle e Nozel, e ha colpito anche la principessa Lolopechka del Regno di Heart, che si consuma giorno dopo giorno: per questo Noelle si allena con lo spirito Undine, per vendicare la madre. Nella guerra di Spade, quando Vanica cade, Megicula si manifesta in parte e travolge il gruppo di Noelle, finché Noelle e Nozel non ne distruggono il cuore.",
+      en: "Megicula is the supreme devil of curses, bound to Vanica Zogratis, whom it inhabits. Its curse caused the death of Acier Silva, mother of Noelle and Nozel, and it also struck Princess Lolopechka of the Heart Kingdom, who is wasting away day by day: this is why Noelle trains with the spirit Undine, to avenge her mother. In the Spade war, when Vanica falls, Megicula partially manifests and overwhelms Noelle's group, until Noelle and Nozel destroy its heart.",
     },
     status: 'alive',
     canonStatus: 'canon',

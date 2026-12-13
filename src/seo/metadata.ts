@@ -384,14 +384,6 @@ export function clip(text: string, max: number): string {
 }
 
 /**
- * Title completo se, con il brand, sta in `SITE.titleMaxLength`; altrimenti la
- * variante compatta. I title che già ci stanno non cambiano mai.
- */
-function fitTitle(full: string, compact: () => string): string {
-  return withBrand(full).length <= SITE.titleMaxLength ? full : compact();
-}
-
-/**
  * Descrizione = testo reale dell'entità, tagliato solo a fine frase, + coda
  * contestuale se c'è spazio (completa o breve). Vedi `src/seo/description.ts`.
  */
@@ -618,6 +610,7 @@ export function buildPageMeta(resolved: ResolvedPage): PageMeta {
       const escaped = w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
       const name = fullName.replace(new RegExp(`^${escaped}\\s*[·:—–-]\\s*`, 'i'), '') || fullName;
       const summary = summaryOf(e as { shortDescription?: Localizable; description?: Localizable }, lang);
+      let typeLabel = '';
       ogType = 'article';
       switch (category) {
         case 'characters': {
@@ -631,19 +624,20 @@ export function buildPageMeta(resolved: ResolvedPage): PageMeta {
         }
         case 'locations': {
           const l = e as Location;
-          title = fitTitle(S.location(name, getLocationTypeLabel(l.type, lang) || humanizeId(l.type), w), () => S.compact.location(name, w));
+          typeLabel = getLocationTypeLabel(l.type, lang) || humanizeId(l.type);
+          title = S.location(name, typeLabel, w);
           description = describe(summary, S.locationTail(name, w), S.shortTail(w));
           break;
         }
         case 'factions': {
           const f = e as Faction;
-          const type = getFactionTypeLabel(String(f.type), lang) || humanizeId(String(f.type));
-          title = fitTitle(S.faction(name, type, w), () => S.compact.faction(name, type, w));
+          typeLabel = getFactionTypeLabel(String(f.type), lang) || humanizeId(String(f.type));
+          title = S.faction(name, typeLabel, w);
           description = describe(summary, S.factionTail(name, w), S.shortTail(w));
           break;
         }
         case 'arcs':
-          title = fitTitle(S.arc(name, w), () => S.compact.arc(name, w));
+          title = S.arc(name, w);
           description = describe(summary, S.arcTail(name, w), S.shortTail(w));
           break;
         case 'journeys':
@@ -651,13 +645,22 @@ export function buildPageMeta(resolved: ResolvedPage): PageMeta {
           description = describe(summary, S.journeyTail((e as Route).steps.length, w), S.shortTail(w));
           break;
         case 'abilities':
-          title = fitTitle(S.ability(name, getAbilityTerm(dataset.world, lang), w), () => S.compact.ability(name, getAbilityTerm(dataset.world, lang), w));
+          title = S.ability(name, getAbilityTerm(dataset.world, lang), w);
           description = describe(summary, S.abilityTail(name, w), S.shortTail(w));
           break;
         case 'regions':
           title = S.region(name, w);
           description = describe(summary, S.regionTail(name, w), S.shortTail(w));
           break;
+      }
+      // Nomi lunghi: il template completo supererebbe il limite e verrebbe
+      // troncato in SERP proprio sulla parte descrittiva. La forma compatta
+      // localizzata (`entityCompact`: "Nome (tipo) — mappa di Mondo", poi senza tipo)
+      // tiene le parole chiave entità + mondo, unica per lingua; intento resta in
+      // description e breadcrumb. Vale per ogni lingua, nessun testo per pagina.
+      if (withBrand(title).length > SITE.titleMaxLength) {
+        const typed = typeLabel ? S.entityCompact(`${name} (${typeLabel})`, w) : '';
+        title = typed && withBrand(typed).length <= SITE.titleMaxLength ? typed : S.entityCompact(name, w);
       }
       jsonLd.push(
         webPageLd({

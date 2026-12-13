@@ -142,7 +142,9 @@ Everything that varies per work is centralized in `AnimeWorld.config` (`WorldCon
   (clicks still bubble to `onNodeClick`). The a11y audit clicks that visible content, not the wrapper.
 - **Cluster nodes** (`MapClusterNode`): when many pins crowd together, `clusterLocations`
   (`src/lib/clusterPins.ts`) merges them into a counted badge. It's grid clustering in **world
-  space** (cell = `targetPx / zoom`, quantized), so it only recomputes on zoom, not pan; the
+  space** (cell = `targetPx / zoom`, quantized), so it only recomputes on zoom, not pan. A cluster's
+  node id is `__cluster-` + its smallest member id, never the cell key (which changes on every zoom
+  step and made React Flow remount every cluster); the
   selected pin and active-route steps are kept unclustered so schede/edges never break. Clicking a
   cluster `fitBounds` to its members (it "opens"). Near-coincident pins (e.g. One Piece
   Cocoyashi/Arlong, ~3 units apart) are nudged apart by `spreadOverlappingPins` (deterministic,

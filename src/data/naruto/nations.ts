@@ -214,8 +214,8 @@ export const narutoNations: Nation[] = [
     referenceStatus: 'verified',
     boundaryId: 'boundary-waterfalls',
     description: {
-      it: 'Nazione boschiva. Sede di Takigakure. Patria di Kakuzu in passato.',
-      en: 'Forested nation. Home of Takigakure. Former homeland of Kakuzu.',
+      it: "Nazione boschiva, sede di Takigakure, il villaggio che custodisce l'Acqua dell'Eroe e ospita Fū, jinchūriki della Sette Code. Da qui proviene Kakuzu, che in passato tradì il villaggio.",
+      en: "Forested nation, home of Takigakure, the village that guards the Hero Water and hosts Fū, jinchūriki of the Seven-Tails. Kakuzu came from here before betraying the village.",
     },
     hiddenVillageIds: ['loc-taki'],
     color: '#62b8c4',
@@ -417,8 +417,8 @@ export const narutoNations: Nation[] = [
     referenceStatus: 'needs_verification',
     boundaryId: 'boundary-snow',
     description: {
-      it: 'Arco del film — divenne il "Paese della Primavera". Ospitò Yukigakure.',
-      en: 'Movie arc — became the "Land of Spring". Hosted Yukigakure.',
+      it: 'Nazione del primo film di Naruto: Team 7 scorta la principessa Koyuki Kazahana, in esilio sotto il nome dell\'attrice Yukie Fujikaze, che riconquista il trono e trasforma il regno nel Paese della Primavera. Ospitò Yukigakure.',
+      en: 'Nation of the first Naruto film: Team 7 escorts Princess Koyuki Kazahana, exiled under the name of the actress Yukie Fujikaze, who reclaims the throne and turns the realm into the Land of Spring. Home of Yukigakure.',
     },
     hiddenVillageIds: ['loc-yuki'],
     color: '#b8d8f0',
@@ -503,8 +503,8 @@ export const narutoNations: Nation[] = [
     canonStatus: 'movie',
     referenceStatus: 'needs_verification',
     description: {
-      it: 'Movie arc — sede di Soragakure (Shippuden movie).',
-      en: 'Movie arc — home of Soragakure (Shippuden movie).',
+      it: 'Nazione del film «Naruto Shippuden: Legami», sede di Soragakure. Vi vivono Amaru, giovane apprendista medico, e il suo maestro, il dottor Shinnō, che si rivela un falso medico in cerca di chakra oscuro.',
+      en: 'Nation of the film "Naruto Shippuden: Bonds", home of Soragakure. It is where Amaru, a young medical apprentice, and her master Doctor Shinnō live; he turns out to be a false doctor seeking dark chakra.',
     },
     hiddenVillageIds: ['loc-sora'],
     color: '#a8c0e0',

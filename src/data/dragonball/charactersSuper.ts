@@ -132,6 +132,10 @@ export const dragonballCharactersSuper: Character[] = [
       it: "Dragon Ball Super: la fusione Potara tra Caulifla e Kale, una Saiyan dell'Universo 6 di potenza colossale. Il suo scontro spinge Goku a risvegliare l'Ultra Istinto.",
       en: "Dragon Ball Super: the Potara fusion of Caulifla and Kale, a Universe 6 Saiyan of colossal power. Her fight pushes Goku to awaken Ultra Instinct.",
     },
+    longDescription: {
+      it: "Fusione tramite Potara delle Saiyan dell'Universo 6 Caulifla e Kale, al Torneo del Potere. Unisce la sicurezza di Caulifla alla forza sfrenata di Kale e, rilasciando tutto il suo ki, raggiunge il Super Saiyan 2, mettendo in seria difficoltà Goku. Nell'anime è proprio la sua potenza a far riemergere l'Ultra Istinto di Goku, che la elimina dall'arena; nel manga invece Kefla e Gohan si eliminano a vicenda con un doppio knockout.",
+      en: "The Potara fusion of Universe 6 Saiyans Caulifla and Kale, at the Tournament of Power. She joins Caulifla's confidence to Kale's unrestrained strength and, releasing all her ki, reaches Super Saiyan 2, putting Goku in real trouble. In the anime it is her very power that awakens Goku's Ultra Instinct again, and he eliminates her from the arena; in the manga, instead, Kefla and Gohan eliminate each other in a double knockout.",
+    },
     status: 'varies_by_era',
     canonStatus: 'canon',
     referenceStatus: 'verified',
@@ -257,6 +261,10 @@ export const dragonballCharactersSuper: Character[] = [
       it: "Dragon Ball Super: la fusione Potara tra Goku Black e Zamasu, un dio immortale deciso a sterminare tutti i mortali. Nemmeno Vegito Blu riesce ad abbatterlo: serve l'intervento di Zen'ō.",
       en: "Dragon Ball Super: the Potara fusion of Goku Black and Zamasu, an immortal god bent on exterminating all mortals. Not even Vegito Blue can bring him down: it takes Zeno's intervention.",
     },
+    longDescription: {
+      it: "Dragon Ball Super: la fusione Potara tra Goku Black e Zamasu, un dio immortale con la forza dei Saiyan e l'ideale di sterminare i mortali. Nemmeno Vegito Blue riesce a batterlo: la fusione dei due si scioglie. A un certo punto Zamasu Fuso perde la perfetta immortalità e il suo corpo inizia a corrompersi e a deformarsi. Trunks del Futuro lo trafigge con la Spada dello Spirito, ma la fine arriva soltanto con l'intervento di Zen'ō, che cancella l'universo futuro.",
+      en: "Dragon Ball Super: the Potara fusion of Goku Black and Zamasu, an immortal god with Saiyan strength and the ideal of wiping out mortals. Not even Vegito Blue manages to beat him: the pair's fusion breaks. At one point Fused Zamasu loses perfect immortality and his body begins to decay and deform. Future Trunks runs him through with the Sword of Hope, but the end comes only with Zeno's intervention, who erases the future universe.",
+    },
     status: 'deceased',
     canonStatus: 'canon',
     referenceStatus: 'verified',
@@ -304,6 +312,10 @@ export const dragonballCharactersSuper: Character[] = [
       it: "Dragon Ball Super (manga): antichissimo stregone divora-pianeti, evaso dalla Prigione Galattica dopo dieci milioni di anni. Prosciuga l'energia vitale dei mondi per accrescere la propria magia.",
       en: "Dragon Ball Super (manga): an ancient planet-eating wizard, escaped from the Galactic Prison after ten million years. He drains worlds' life energy to grow his magic.",
     },
+    longDescription: {
+      it: "Dragon Ball Super (manga): antichissimo stregone divora-pianeti, evaso dalla Prigione Galattica dopo dieci milioni di anni. Assorbe l'energia vitale di interi pianeti e le abilità altrui per accrescere la propria magia e ringiovanire. La Pattuglia Galattica recluta Goku e Vegeta per fermarlo: Merus, un angelo in incognito, aiuta Goku ad affinare l'Ultra Istinto, mentre Vegeta si allena su Yardrat e torna con la Scissione Spirituale Forzata, capace di restituire l'energia sottratta. Moro è infine sconfitto da Goku con l'aiuto della Pattuglia Galattica.",
+      en: "Dragon Ball Super (manga): an ancient planet-eating wizard who escaped the Galactic Prison after ten million years. He absorbs the life energy of whole planets and others' abilities to grow his magic and become young again. The Galactic Patrol recruits Goku and Vegeta to stop him: Merus, an undercover angel, helps Goku hone Ultra Instinct, while Vegeta trains on Yardrat and returns with Forced Spirit Fission, able to give back the stolen energy. Moro is finally defeated by Goku with the Galactic Patrol's help.",
+    },
     status: 'deceased',
     canonStatus: 'canon',
     referenceStatus: 'verified',
@@ -325,6 +337,10 @@ export const dragonballCharactersSuper: Character[] = [
     shortDescription: {
       it: "Dragon Ball Super (manga): ultimo sopravvissuto del popolo Cerealiano, sterminato dai Saiyan al soldo dei Heeter. Desidera diventare il più forte dell'universo per vendicarsi di Freezer e dei Saiyan.",
       en: "Dragon Ball Super (manga): the last survivor of the Cerealian people, wiped out by Saiyans in the Heeters' pay. He wishes to become the universe's strongest to avenge himself on Frieza and the Saiyans.",
+    },
+    longDescription: {
+      it: "Dragon Ball Super (manga): ultimo sopravvissuto dei Cerealiani, sterminati dai Saiyan al soldo degli Heeter, di cui diventa cacciatore di taglie per sete di vendetta. Usa le Sfere del Drago di Cereal per diventare il guerriero più forte dell'universo, a costo di una vita molto più breve, e affronta Goku e Vegeta: è lo scontro in cui Vegeta mostra per la prima volta l'Ultra Ego. Scoperta la manipolazione degli Heeter, stringe una tregua e combatte con i due Saiyan contro Gas, il fratello di Elec reso il più forte con un desiderio.",
+      en: "Dragon Ball Super (manga): the last survivor of the Cerealians, wiped out by Saiyans in the Heeters' pay, for whom he becomes a bounty hunter out of thirst for revenge. He uses Cereal's Dragon Balls to become the strongest warrior in the universe, at the cost of a much shorter life, and faces Goku and Vegeta: it is the clash where Vegeta shows Ultra Ego for the first time. Once he learns of the Heeters' manipulation he forms a truce and fights beside the two Saiyans against Gas, Elec's brother made the strongest by a wish.",
     },
     status: 'alive',
     canonStatus: 'canon',

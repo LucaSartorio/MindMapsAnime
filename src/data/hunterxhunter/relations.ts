@@ -124,6 +124,9 @@ const ALLIES: readonly Rel[] = [
   ['meruem', ['neferpitou', 'shaiapouf', 'menthuthuyoupi', 'komugi']],
   ['netero', ['morel', 'knov', 'zeno', 'silva']],
   ['beyond', ['pariston', 'saiyu']],
+  ['kurapika', ['linssen', 'baise']],
+  ['genthru', ['sub', 'bara']],
+  ['kite', ['spinner-clow', 'banana-kavaro', 'stick-dinner', 'lin-koshi', 'monta-yuras', 'podungo-lapoy']],
 ];
 
 /** Inimicizie (simmetriche). */
@@ -137,6 +140,9 @@ const ENEMIES: readonly Rel[] = [
   ['killua', ['neferpitou']],
   ['gon', ['knuckle']], // scontro di addestramento
   ['morena', ['tserriednich', 'hinrigh']],
+  ['geretta', ['gon', 'hisoka']],
+  ['rammot', ['killua', 'gon']],
+  ['ikalgo', ['pike']],
 ];
 
 /* ============================================ COSTRUZIONE MAPPE SIMMETRICHE */
@@ -154,12 +160,20 @@ const EVENT_EXTRA_CHARS: Record<string, readonly string[]> = {
   'ev-hxh-troupe-gathers': ['zepile'], // esperto d'antiquariato che aiuta a Yorknew
   'ev-hxh-greed-island-auction': ['battera'], // mecenate che finanzia Greed Island
   'ev-hxh-ging-message': ['dwun', 'list'], // i Game Master creatori del gioco
+  'ev-hxh-chairman-election': ['khara'], // vota al primo turno dell'elezione
   'ev-hxh-toward-new-continent': ['brion', 'ai', 'hellbell', 'pap', 'zobae'], // le 5 Calamità, mete della spedizione
 };
 
 /* ================================== FAZIONI → membri aggiuntivi (mafia) */
 /** factionId → personaggi (short id) da aggiungere ai characterIds. */
 const FACTION_EXTRA_CHARS: Record<string, readonly string[]> = {
+  'faction-hxh-nostrade': ['squala', 'basho', 'baise', 'linssen', 'eliza'],
+  'faction-hxh-chimera-ants': ['rammot', 'flutter', 'bihorn', 'pell', 'pike', 'reina', 'yunju', 'hina', 'bloster'],
+  'faction-hxh-squadron-leaders': ['bloster'],
+  'faction-hxh-hunter-association': ['spinner-clow', 'khara', 'masta'],
+  'faction-hxh-kakin-royal': ['babimyna', 'belerainte', 'salkov'],
+  'faction-hxh-expedition-team': ['sayird'],
+  'faction-hxh-zoldyck': ['hassam'],
   'faction-hxh-mafia': ['light-nostrade'], // i Nostrade operano sotto la Comunità Mafiosa
   'faction-hxh-cha-r': ['nobunaga'], // i Ragni alleati della Cha-R contro la Heil-Ly
 };
@@ -348,16 +362,34 @@ export function enrichHxhEvents(events: TimelineEvent[]): TimelineEvent[] {
   });
 }
 
+/** factionId → tecniche (id pieno) dei suoi membri, per il collegamento tecnica ↔ fazione. */
+const FACTION_EXTRA_JUTSU: Record<string, readonly string[]> = {
+  'faction-hxh-phantom-troupe': ['jutsu-hxh-battle-cantabile', 'jutsu-hxh-sun-and-moon', 'jutsu-hxh-nobunaga-enkaku'],
+  'faction-hxh-chimera-ants': ['jutsu-hxh-missile-man', 'jutsu-hxh-neon-light', 'jutsu-hxh-queen-shot', 'jutsu-hxh-hospitality'],
+  'faction-hxh-zoldyck': ['jutsu-hxh-explosive-orbs'],
+  'faction-hxh-hunter-association': ['jutsu-hxh-tsezguerra-barrier'],
+  'faction-hxh-kakin-royal': ['jutsu-hxh-death-god-march', 'jutsu-hxh-fugetsu-door'],
+};
+
+/** factionId → luoghi (id pieno) da aggiungere ai `locationIds`. */
+const FACTION_EXTRA_LOCATIONS: Record<string, readonly string[]> = {
+  'faction-hxh-zazan-squad': ['loc-hxh-meteor-city'],
+};
+
 /** Aggiunge a fazioni selezionate membri canonici già presenti nel cast. */
-export function enrichHxhFactions<T extends { id: string; characterIds?: string[] }>(
-  factions: T[],
-): T[] {
+export function enrichHxhFactions<
+  T extends { id: string; characterIds?: string[]; jutsuIds?: string[]; locationIds?: string[] },
+>(factions: T[]): T[] {
   return factions.map((f) => {
     const extra = FACTION_EXTRA_CHARS[f.id];
-    if (!extra) return f;
+    const jutsu = FACTION_EXTRA_JUTSU[f.id];
+    const locs = FACTION_EXTRA_LOCATIONS[f.id];
+    if (!extra && !jutsu && !locs) return f;
     return {
       ...f,
-      characterIds: [...new Set([...(f.characterIds ?? []), ...extra.map(C)])],
+      ...(extra ? { characterIds: [...new Set([...(f.characterIds ?? []), ...extra.map(C)])] } : {}),
+      ...(jutsu ? { jutsuIds: [...new Set([...(f.jutsuIds ?? []), ...jutsu])] } : {}),
+      ...(locs ? { locationIds: [...new Set([...(f.locationIds ?? []), ...locs])] } : {}),
     };
   });
 }

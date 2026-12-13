@@ -117,6 +117,7 @@ import { onepieceAssets } from './assets';
 import { onepieceBounties } from './bounties';
 import { onepieceTrivia } from './trivia';
 import { withCharacterLinks } from './characterLinks';
+import { withLocationLinks } from './locationLinks';
 import { ONEPIECE_FRUIT_LONG, ONEPIECE_LOCATION_LONG } from './fruitsEnrichment';
 import { onepieceTournaments } from './tournaments';
 import { withSourceNames } from '@/data/shared/translations';
@@ -484,7 +485,7 @@ const onepieceBaseDataset: WorldDataset = withSourceNames(withEventTags(withFact
   world: onepiece,
   mapLevels: onepieceMapLevels,
   nations: onepieceNations,
-  locations: withPoneglyphs(withSubmapPins(withVerifiedSubmaps([
+  locations: withLocationLinks(withPoneglyphs(withSubmapPins(withVerifiedSubmaps([
     ...onepieceLocationsEastBlue,
     ...onepieceLocationsParadise,
     ...onepieceLocationsRedLine,
@@ -502,7 +503,7 @@ const onepieceBaseDataset: WorldDataset = withSourceNames(withEventTags(withFact
     ...onepieceLocationsSpace,
     ...onepieceLocationsThreeWorlds,
     ...onepieceLocationsExtra3,
-  ]))),
+  ])))),
   characters,
   factions,
   arcs,

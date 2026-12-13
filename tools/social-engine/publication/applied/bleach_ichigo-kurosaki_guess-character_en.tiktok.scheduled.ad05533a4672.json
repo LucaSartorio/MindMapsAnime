@@ -1,0 +1,30 @@
+{
+  "receiptId": "bleach_ichigo-kurosaki_guess-character_en.tiktok.scheduled.ad05533a4672",
+  "outcome": "applied",
+  "transition": {
+    "from": "notScheduled",
+    "to": "scheduled"
+  },
+  "note": null,
+  "appliedAt": "2026-12-11T18:11:17.722Z",
+  "sourceFile": "20261211T180831Z-bleach_ichigo-kurosaki_guess-character_en-tiktok-scheduled.json",
+  "run": {
+    "runId": "48844425512",
+    "runAttempt": "1",
+    "runUrl": "https://github.com/LucaSartorio/MindMapsAnime/actions/runs/48844425512",
+    "workflow": "Social publication state"
+  },
+  "receipt": {
+    "receiptVersion": 1,
+    "renderId": "guess-character:bleach:ichigo-kurosaki@en",
+    "platform": "tiktok",
+    "provider": "metricool",
+    "status": "scheduled",
+    "scheduledFor": "2026-12-11T20:00:00+01:00",
+    "providerPostId": "464305922",
+    "providerPostUuid": "-9103228810228710845",
+    "plannerUrl": "https://app.metricool.com/planner/calendar?blogId=6468337&openWithPostUuid=-9103228810228710845",
+    "recordedAt": "2026-12-11T19:08:31+01:00",
+    "recordedBy": "chatgpt-work-publishing-agent"
+  }
+}

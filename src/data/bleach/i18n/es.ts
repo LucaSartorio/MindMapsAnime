@@ -1848,7 +1848,7 @@ const es: TranslationOverlay = {
   "jutsu[zan-bl-kinshara].shortDescription": "Un látigo dorado que se toca como un instrumento. Bankai: Kinshara Butōdan, una orquesta de ilusiones que hiere de verdad a quien oye su música.",
   "jutsu[zan-bl-tengumaru].shortDescription": "La zanpakutō de Love Aikawa: en Shikai se convierte en un gigantesco kanabō negro cubierto de pinchos, más del doble de alto que él, capaz de escupir fuego.",
   "jutsu[zan-bl-haguro-tonbo].shortDescription": "La zanpakutō de Lisa Yadōmaru, que en Shikai se convierte en un arma larga con punta de pala que se maneja como una lanza.",
-  "jutsu[zan-bl-kubikiri-orochi].shortDescription": "La zanpakutō de Hiyori: en Shikai, una gran hoja dentada, tan brutal y directa como su dueña.",
+  "jutsu[zan-bl-kubikiri-orochi].shortDescription": "La Zanpakutō de Hiyori Sarugaki, Visored y antigua teniente de la División 12: en Shikai, una gran hoja dentada, tan brutal y directa como su dueña.",
   "jutsu[zan-bl-nejibana].shortDescription": "\"Suiten sakamake, Nejibana\", \"Agita los mares y los cielos\": un tridente que controla el agua y multiplica su fuerza con cada giro. Aaroniero la empuña con el rostro de Kaien.",
   "jutsu[zan-bl-engetsu].shortDescription": "\"Moero, Engetsu\", \"Arde\": la espada de Isshin, que envuelve la hoja en llamas. Con ella Isshin desata un Getsuga Tenshō, la técnica que heredará su hijo.",
   "jutsu[zan-bl-benihime].shortDescription": "\"Okiro, Benihime\", \"Despierta\": la espada oculta en el bastón de Urahara, que dispara hojas carmesí y crea escudos. Bankai: Kannonbiraki Benihime Aratame, que vuelve a coser y remodela todo lo que toca.",

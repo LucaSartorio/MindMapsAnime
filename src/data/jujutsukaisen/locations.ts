@@ -25,7 +25,7 @@ const back = (b: { id: string; x: number; y: number; mapLevelId: string; to: str
     tags: ['navigazione'],
   });
 
-/** Una delle colonie del Culling Game in cui la serie non ambienta scontri. */
+/** Una delle colonie del Culling Game in cui la serie non ambienta scontri: ogni scheda dice solo ciò che la sua posizione permette di affermare. */
 const colony = (c: { id: string; x: number; y: number; name: string; nationId: string; it: string; en: string }): Location =>
   loc({
     id: c.id,
@@ -35,10 +35,7 @@ const colony = (c: { id: string; x: number; y: number; name: string; nationId: s
     type: 'battlefield',
     x: c.x,
     y: c.y,
-    shortDescription: {
-      it: `Una delle dieci barriere del Culling Game, disposte in fila lungo il Giappone: ${c.it}. La serie non vi ambienta scontri: la posizione esatta della cupola è indicativa.`,
-      en: `One of the ten Culling Game barriers, lined up along Japan: ${c.en}. The series sets no battles there: the exact position of the dome is indicative.`,
-    },
+    shortDescription: { it: c.it, en: c.en },
     nationId: c.nationId,
     importance: 'minor',
     referenceStatus: 'needs_verification',
@@ -146,11 +143,21 @@ export const jjkLocations: Location[] = [
     importance: 'secondary',
     tags: ['culling-game', 'colonia'],
   }),
-  colony({ id: 'loc-jjk-aomori-colony', x: 1192, y: 559, name: 'Aomori', nationId: 'nation-jjk-aomori', it: "la colonia più a nord, nella prefettura di Aomori", en: 'the northernmost colony, in Aomori Prefecture' }),
-  colony({ id: 'loc-jjk-iwate-colony', x: 1224, y: 673, name: 'Iwate', nationId: 'nation-jjk-iwate', it: "la colonia della prefettura di Iwate, nel Tohoku", en: 'the colony in Iwate Prefecture, in Tohoku' }),
-  colony({ id: 'loc-jjk-aichi-colony', x: 893, y: 1117, name: 'Aichi', nationId: 'nation-jjk-aichi', it: "la colonia della prefettura di Aichi, attorno a Nagoya", en: 'the colony in Aichi Prefecture, around Nagoya' }),
-  colony({ id: 'loc-jjk-osaka-colony', x: 783, y: 1164, name: 'Osaka', nationId: 'nation-jjk-osaka', it: "la colonia della prefettura di Osaka", en: 'the colony in Osaka Prefecture' }),
-  colony({ id: 'loc-jjk-hiroshima-colony', x: 546, y: 1192, name: 'Hiroshima', nationId: 'nation-jjk-hiroshima', it: "la colonia della prefettura di Hiroshima", en: 'the colony in Hiroshima Prefecture' }),
+  colony({ id: 'loc-jjk-aomori-colony', x: 1192, y: 559, name: 'Aomori', nationId: 'nation-jjk-aomori', it: "La colonia più a nord delle dieci barriere del Culling Game, nella prefettura di Aomori, all'estremità settentrionale di Honshu: apre la fila che scende lungo il Giappone fino a Sakurajima. La serie non mostra cosa vi accade e la posizione della cupola è indicativa.",
+    en: "The northernmost of the ten Culling Game barriers, in Aomori Prefecture at the northern tip of Honshu: it opens the line that runs down Japan as far as Sakurajima. The series does not show what happens inside, and the dome's position is indicative.",
+  }),
+  colony({ id: 'loc-jjk-iwate-colony', x: 1224, y: 673, name: 'Iwate', nationId: 'nation-jjk-iwate', it: "Nel Tohoku, fra Aomori e Miyagi, la colonia di Iwate si trova a nord di quella di Sendai, dove Yuta affronta i giocatori più forti. La serie non porta mai i protagonisti dentro questa cupola; la posizione è indicativa.",
+    en: "In Tohoku, between Aomori and Miyagi, the Iwate colony lies north of the Sendai colony, where Yuta takes on the strongest players. The series never takes its protagonists inside this dome; the position is indicative.",
+  }),
+  colony({ id: 'loc-jjk-aichi-colony', x: 893, y: 1117, name: 'Aichi', nationId: 'nation-jjk-aichi', it: "La colonia di Aichi, attorno a Nagoya, cade nel cuore di Honshu, fra le due barriere di Tokyo e quella di Kyoto. Resta una cupola sullo sfondo del Culling Game: la serie non vi ambienta scontri e la posizione è indicativa.",
+    en: "The Aichi colony, around Nagoya, falls in the heart of Honshu, between the two Tokyo barriers and the Kyoto one. It stays a dome in the background of the Culling Game: the series sets no battles there and the position is indicative.",
+  }),
+  colony({ id: 'loc-jjk-osaka-colony', x: 783, y: 1164, name: 'Osaka', nationId: 'nation-jjk-osaka', it: "La colonia di Osaka sorge a pochi chilometri da quella di Kyoto, nella seconda metropoli del Giappone: le due barriere sono quasi vicine di casa lungo la fila. Come la maggior parte delle colonie, la serie non vi ambienta scontri e la posizione è indicativa.",
+    en: "The Osaka colony stands a few kilometres from the Kyoto one, in Japan's second metropolis: the two barriers are almost neighbours along the line. Like most of the colonies, the series sets no battles there and the position is indicative.",
+  }),
+  colony({ id: 'loc-jjk-hiroshima-colony', x: 546, y: 1192, name: 'Hiroshima', nationId: 'nation-jjk-hiroshima', it: "La colonia di Hiroshima, a ovest di Osaka sul mare interno di Seto, è la penultima della fila verso sud: dopo di lei viene soltanto Sakurajima, a Kyushu, dove Maki ritrova Noritoshi Kamo. La serie non ambienta scontri a Hiroshima; la posizione è indicativa.",
+    en: "The Hiroshima colony, west of Osaka on the Seto Inland Sea, is the second-to-last in the line heading south: after it comes only Sakurajima, in Kyushu, where Maki meets up with Noritoshi Kamo. The series sets no battles in Hiroshima; the position is indicative.",
+  }),
 
   /* ================================== TOKYO ================================== */
   back({ id: 'loc-jjk-tokyo-return', x: 52, y: 1350, mapLevelId: 'jjk-map-tokyo', to: 'jjk-map-japan', it: 'Torna al Giappone', en: 'Back to Japan', nationId: 'nation-jjk-tokyo' }),

@@ -65,19 +65,10 @@ export interface SeoStrings {
   abilityTail: (name: string, w: string) => string;
   region: (name: string, w: string) => string;
   regionTail: (name: string, w: string) => string;
+  /** Title compatto per nomi lunghi (oltre `SITE.titleMaxLength`): localizzato, così resta unico per lingua. */
+  entityCompact: (name: string, w: string) => string;
   /** Coda breve della description quando quella completa non ci sta (vedi src/seo/description.ts). */
   shortTail: (w: string) => string;
-  /**
-   * Title compatti, usati solo quando il title completo (brand incluso) supera
-   * `SITE.titleMaxLength`: accorciano la coda e (tranne le fazioni) tolgono il
-   * tipo fra parentesi.
-   */
-  compact: {
-    location: (name: string, w: string) => string;
-    faction: (name: string, type: string, w: string) => string;
-    arc: (name: string, w: string) => string;
-    ability: (name: string, term: string, w: string) => string;
-  };
 }
 
 /** Fatti del dataset usati dalla description della landing di un mondo (tutti derivati dai dati). */
@@ -213,13 +204,8 @@ export const SEO_STRINGS: Record<SeoLocale, SeoStrings> = {
     abilityTail: (name, w) => `Chi usa ${name} e a quali personaggi e fazioni di ${w} è collegata.`,
     region: (name, w) => `${name} — regione di ${w}: luoghi e mappa`,
     regionTail: (name, w) => `Luoghi, fazioni e archi di ${name} sulla mappa interattiva di ${w}.`,
+    entityCompact: (name, w) => `${name} — mappa di ${w}`,
     shortTail: (w) => `Sulla mappa interattiva di ${w}.`,
-    compact: {
-      location: (name, w) => `${name} — mappa di ${w}`,
-      faction: (name, type, w) => `${name} (${type}) — ${w}`,
-      arc: (name, w) => `${name} — arco di ${w}`,
-      ability: (name, term, w) => `${name} — ${term}, ${w}`,
-    },
   },
   en: {
     home: {
@@ -312,13 +298,8 @@ export const SEO_STRINGS: Record<SeoLocale, SeoStrings> = {
     abilityTail: (name, w) => `Who uses ${name} and which ${w} characters and factions it is connected to.`,
     region: (name, w) => `${name} — ${w} Region: Locations & Map`,
     regionTail: (name, w) => `Locations, factions and story arcs of ${name} on the interactive ${w} map.`,
+    entityCompact: (name, w) => `${name} — ${w} Map`,
     shortTail: (w) => `On the interactive ${w} map.`,
-    compact: {
-      location: (name, w) => `${name} — ${w} Map`,
-      faction: (name, type, w) => `${name} (${type}) — ${w}`,
-      arc: (name, w) => `${name} — ${w} Story Arc`,
-      ability: (name, term, w) => `${name} — ${w} ${term}`,
-    },
   },
   es: {
     home: {
@@ -411,13 +392,8 @@ export const SEO_STRINGS: Record<SeoLocale, SeoStrings> = {
     abilityTail: (name, w) => `Quién usa ${name} y con qué personajes y facciones de ${w} está conectada.`,
     region: (name, w) => `${name} — región de ${w}: lugares y mapa`,
     regionTail: (name, w) => `Lugares, facciones y arcos de ${name} en el mapa interactivo de ${w}.`,
+    entityCompact: (name, w) => `${name} — mapa de ${w}`,
     shortTail: (w) => `En el mapa interactivo de ${w}.`,
-    compact: {
-      location: (name, w) => `${name} — mapa de ${w}`,
-      faction: (name, type, w) => `${name} (${type}) — ${w}`,
-      arc: (name, w) => `${name} — arco de ${w}`,
-      ability: (name, term, w) => `${name} — ${term}, ${w}`,
-    },
   },
   fr: {
     home: {
@@ -510,12 +486,7 @@ export const SEO_STRINGS: Record<SeoLocale, SeoStrings> = {
     abilityTail: (name, w) => `Qui utilise ${name} et à quels personnages et factions de ${w} cette technique est liée.`,
     region: (name, w) => `${name} — région de ${w} : lieux et carte`,
     regionTail: (name, w) => `Lieux, factions et arcs de ${name} sur la carte interactive de ${w}.`,
+    entityCompact: (name, w) => `${name} — carte de ${w}`,
     shortTail: (w) => `Sur la carte interactive de ${w}.`,
-    compact: {
-      location: (name, w) => `${name} — carte de ${w}`,
-      faction: (name, type, w) => `${name} (${type}) — ${w}`,
-      arc: (name, w) => `${name} — arc de ${w}`,
-      ability: (name, term, w) => `${name} — ${term}, ${w}`,
-    },
   },
 };

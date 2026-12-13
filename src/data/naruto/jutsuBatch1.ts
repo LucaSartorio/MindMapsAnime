@@ -166,8 +166,8 @@ export const narutoJutsuBatch1: Jutsu[] = [
     rank: 'S',
     characterIds: ['char-guy'],
     shortDescription: {
-      it: 'Tecnica suprema dell\'Ottava Porta: un calcio così rapido da distorcere lo spazio, che ferisce perfino Madara nella Modalità dell\'Eremita delle Sei Vie. Normalmente costa la vita a chi la usa: Guy sopravvive solo grazie al chakra di Naruto.',
-      en: 'The ultimate Eighth Gate technique: a kick so fast it distorts space, wounding even Madara in Six Paths Mode. It normally costs the user\'s life: Guy survives only thanks to Naruto\'s chakra.',
+      it: 'Tecnica suprema dell\'Ottava Porta (la Porta della Morte): un calcio così rapido da distorcere lo spazio, che ferisce perfino Madara nella Modalità dell\'Eremita delle Sei Vie. Normalmente costa la vita a chi la usa: Guy sopravvive solo grazie al chakra di Naruto.',
+      en: 'The ultimate Eighth Gate (Gate of Death) technique: a kick so fast it distorts space, wounding even Madara in Six Paths Mode. It normally costs the user\'s life: Guy survives only thanks to Naruto\'s chakra.',
     },
     canonStatus: 'canon',
     referenceStatus: 'verified',
@@ -380,8 +380,8 @@ export const narutoJutsuBatch1: Jutsu[] = [
     rank: 'C',
     characterIds: ['char-kakashi'],
     shortDescription: {
-      it: 'Genjutsu che mostra alla vittima la sua paura più grande. Kakashi lo usa su Sakura durante la prova dei sonagli, facendole vedere Sasuke ferito a morte.',
-      en: 'A genjutsu that shows the victim their greatest fear. Kakashi uses it on Sakura during the bell test, making her see Sasuke mortally wounded.',
+      it: 'Genjutsu che mostra alla vittima la sua paura più grande. Kakashi lo usa su Sakura durante la prova dei sonagli, il primo esercizio che assegna al suo nuovo team, facendole vedere Sasuke ferito a morte: Sakura sviene alla vista.',
+      en: 'A genjutsu that shows the victim their greatest fear. Kakashi uses it on Sakura during the bell test, the first exercise he sets his new team, making her see Sasuke mortally wounded; she faints at the sight.',
     },
     canonStatus: 'canon',
     referenceStatus: 'verified',

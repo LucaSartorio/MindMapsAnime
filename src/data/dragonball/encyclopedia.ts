@@ -135,8 +135,8 @@ export const dragonballEncyclopediaJutsu: Jutsu[] = [
     "The energy blade Vegito extends from his hand against Super Buu and, in Super, against Fused Zamasu. It combines Goku's and Vegeta's aura into a cutting weapon that Vegito wields like a real sword.",
   ), { localizedName: L('Spada spirituale', 'Spirit Sword'), japaneseName: '気の剣', tags: ['fusione', 'vegito'] }),
   j('final-kamehameha', 'Final Kamehameha', 'energy_blast', ['vegito'], L(
-    "L'onda che unisce la Kamehameha di Goku e il Final Flash di Vegeta: Vegito Blue la scaglia contro Zamasu fuso nel futuro di Trunks, spingendolo sull'orlo della sconfitta prima che la fusione si sciolga.",
-    "The wave that merges Goku's Kamehameha and Vegeta's Final Flash: Vegito Blue fires it at Fused Zamasu in Trunks's future, pushing him to the brink of defeat before the fusion wears off.",
+    "L'onda che unisce la Kamehameha di Goku e il Final Flash di Vegeta: Vegito Blue la scaglia contro Zamasu fuso nel futuro di Trunks, spingendolo sull'orlo della sconfitta prima che la fusione si sciolga. Nello stesso scontro Vegito impugna anche la Spada Spirituale.",
+    "The wave that merges Goku's Kamehameha and Vegeta's Final Flash: Vegito Blue fires it at Fused Zamasu in Trunks's future, pushing him to the brink of defeat before the fusion wears off. In the same fight Vegito also wields the Spirit Sword.",
   ), { localizedName: L('Final Kamehameha', 'Final Kamehameha'), japaneseName: 'ファイナルかめはめ波', tags: ['fusione', 'vegito'] }),
   j('soul-punisher', 'Soul Punisher', 'energy_blast', ['gogeta'], L(
     "Il colpo con cui Gogeta Super Saiyan Blue chiude lo scontro con Broly nel film Dragon Ball Super: Broly. Una sfera di energia luminosa che non uccide l'avversario ma ne spazza via la furia.",
@@ -159,12 +159,12 @@ export const dragonballEncyclopediaJutsu: Jutsu[] = [
     "Android 16's attack: he detaches his forearms and fires a huge energy wave from the cannons hidden in his arms. He uses it against Semi-Perfect Cell, without managing to stop him.",
   ), { localizedName: L('Hell Flash', "Hell's Flash"), japaneseName: 'ヘルズフラッシュ', tags: ['cyborg', 'cell-games'] }),
   j('eraser-cannon', 'Eraser Cannon', 'energy_blast', ['broly'], L(
-    "La sfera di energia verde che Broly lancia a una mano, capace di distruggere tutto ciò che incontra. È uno dei suoi colpi caratteristici, sia nei film degli anni Novanta sia in Dragon Ball Super: Broly.",
-    "The green energy sphere Broly throws one-handed, able to destroy everything in its path. It is one of his signature blows, both in the 1990s films and in Dragon Ball Super: Broly.",
+    "La sfera di energia verde che Broly lancia a una mano, capace di distruggere tutto ciò che incontra. È uno dei suoi colpi caratteristici: compare già nel primo film su Broly (1993), rivolto contro Goku e i Guerrieri Z, e torna in Dragon Ball Super: Broly (2018).",
+    "The green energy sphere Broly throws one-handed, able to destroy everything in its path. It is one of his signature blows: it already appears in the first Broly film (1993), aimed at Goku and the Z Fighters, and returns in Dragon Ball Super: Broly (2018).",
   ), { localizedName: L('Eraser Cannon', 'Eraser Cannon'), japaneseName: 'イレイザーキャノン', tags: ['broly'] }),
   j('petrifying-spit', 'Petrifying Spit', 'support', ['dabura'], L(
-    "Lo sputo di Dabura, re del Regno dei Demoni: chi ne viene colpito si trasforma in pietra. Così Dabura pietrifica Piccolo e Crilin a bordo dell'astronave di Babidi; tornano normali solo quando Dabura muore.",
-    "The spit of Dabura, king of the Demon Realm: whoever it hits turns to stone. That is how Dabura petrifies Piccolo and Krillin aboard Babidi's spaceship; they return to normal only when Dabura dies.",
+    "Lo sputo di Dabura, re del Regno dei Demoni: chi ne viene colpito si trasforma in pietra. Così Dabura pietrifica Piccolo e Crilin a bordo dell'astronave di Babidi; tornano normali solo quando Dabura muore, trasformato in biscotto e mangiato da Majin Bu.",
+    "The spit of Dabura, king of the Demon Realm: whoever it hits turns to stone. That is how Dabura petrifies Piccolo and Krillin aboard Babidi's spaceship; they return to normal only when Dabura dies, turned into a cookie and eaten by Majin Buu.",
   ), { localizedName: L('Sputo pietrificante', 'Petrifying Spit'), japaneseName: '石化の唾', tags: ['majin-bu', 'darbula'] }),
 ];
 

@@ -70,8 +70,8 @@ export const narutoJutsuBatch4: Jutsu[] = [
     characterIds: ['char-kabuto'],
     series: ['shippuden'],
     shortDescription: {
-      it: 'Tecnica medica di Kabuto: un impulso elettrico confonde i segnali nervosi del bersaglio, che muove le gambe quando vuole muovere le braccia. La usa contro Tsunade durante lo scontro di Tanzaku.',
-      en: 'Kabuto\'s medical technique: an electric impulse scrambles the target\'s nerve signals, so that it moves its legs when it means to move its arms. He uses it against Tsunade during the fight at Tanzaku.',
+      it: 'Tecnica medica di Kabuto: un impulso elettrico confonde i segnali nervosi del bersaglio, che muove le gambe quando vuole muovere le braccia. La usa contro Tsunade durante lo scontro di Tanzaku, sfruttando la sua conoscenza dell\'anatomia da ninja medico.',
+      en: 'Kabuto\'s medical technique: an electric impulse scrambles the target\'s nerve signals, so that it moves its legs when it means to move its arms. He uses it against Tsunade during the fight at Tanzaku, drawing on his anatomical knowledge as a medical ninja.',
     },
     canonStatus: 'canon',
     referenceStatus: 'verified',
@@ -94,8 +94,8 @@ export const narutoJutsuBatch4: Jutsu[] = [
     clanIds: ['clan-yamanaka'],
     series: ['shippuden'],
     shortDescription: {
-      it: 'Contro-tecnica Yamanaka che ritorce contro l\'aggressore una tecnica di possessione mentale, intrappolandone la coscienza nel proprio corpo.',
-      en: 'Yamanaka counter that turns a mind-possession technique back on the attacker, trapping their consciousness inside their own body.',
+      it: 'Contro-tecnica Yamanaka che ritorce contro l\'aggressore una tecnica di possessione mentale, intrappolandone la coscienza nel proprio corpo. È il rovescio della tecnica di scambio mentale, tipica del clan Yamanaka.',
+      en: 'Yamanaka counter that turns a mind-possession technique back on the attacker, trapping their consciousness inside their own body. It is the counter to the mind-switching technique typical of the Yamanaka clan.',
     },
     canonStatus: 'canon',
     referenceStatus: 'verified',

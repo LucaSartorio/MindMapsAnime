@@ -1,0 +1,31 @@
+{
+  "receiptId": "naruto_naruto-uzumaki-vs-fullmetalalchemist-alphonse-elric_character-versus_en.tiktok.scheduled.4f1abc3f3cb7",
+  "outcome": "applied",
+  "transition": {
+    "from": "notScheduled",
+    "to": "scheduled"
+  },
+  "note": null,
+  "appliedAt": "2026-12-11T06:28:43.716Z",
+  "sourceFile": "20261211T062448Z-naruto_naruto-uzumaki-vs-fullmetalalchemist-alphonse-elric_character-versus_en-tiktok-scheduled.json",
+  "run": {
+    "runId": "48728568082",
+    "runAttempt": "1",
+    "runUrl": "https://github.com/LucaSartorio/MindMapsAnime/actions/runs/48728568082",
+    "workflow": "Social publication state"
+  },
+  "receipt": {
+    "receiptVersion": 1,
+    "renderId": "character-versus:naruto:naruto-uzumaki-vs-fullmetalalchemist-alphonse-elric@en",
+    "platform": "tiktok",
+    "provider": "metricool",
+    "status": "scheduled",
+    "scheduledFor": "2026-12-11T09:00:00+01:00",
+    "providerPostId": "463480076",
+    "providerPostUuid": "-3125120644380933060",
+    "plannerUrl": "https://app.metricool.com/planner/calendar?blogId=6468337&openWithPostUuid=-3125120644380933060",
+    "recordedAt": "2026-12-11T07:24:48+01:00",
+    "recordedBy": "chatgpt-work-publishing-agent",
+    "notes": "Verified audio-only derivative: source_sha256=b2dfa3d58af670591b4e20b3e27f216e872fa9bc648f7de7359a899b954bf6aa; distribution_sha256=912e56f801eade331dd560c37db7b6c196e9d567a40b02f54d2fd07eb003ad6b; am_fenrir AAC, 22s, encoded video unchanged; worker SUCCESS/PASS; no native music. Title required: one corrected retry after reconciliation. autoAddMusic=false requested; not exposed in readback."
+  }
+}

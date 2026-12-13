@@ -298,7 +298,19 @@ async function main() {
       if (p.kind !== 'entity' || p.category !== 'factions') continue;
       const f = p.dataset.factions.find((x) => x.id === p.id)!;
       const label = getFactionTypeLabel(String(f.type), r.lang);
-      if (label) assert.ok(buildPageMeta(r).title.includes(`(${label})`), `${r.path}: tipo "${f.type}" non localizzato nel title`);
+      const title = buildPageMeta(r).title;
+      // Senza tipo solo nella forma compatta `entityCompact`, usata quando anche
+      // la sua variante con "(tipo)" supererebbe il limite (test sui title lunghi).
+      const compact = title.length <= SITE.titleMaxLength && !title.includes(' (');
+      if (label && !compact) assert.ok(title.includes(`(${label})`), `${r.path}: tipo "${f.type}" non localizzato nel title`);
+    }
+  });
+
+  test('title lunghi: ogni pagina entità indicizzabile resta entro SITE.titleMaxLength (forma compatta)', () => {
+    for (const r of pages) {
+      if (r.page.kind !== 'entity') continue;
+      const m = buildPageMeta(r);
+      if (m.indexable) assert.ok(m.title.length <= SITE.titleMaxLength, `${r.path}: title lungo (${m.title.length}) "${m.title}"`);
     }
   });
 

@@ -510,6 +510,10 @@ export const blackcloverCharactersCloverRealm: Character[] = [
       it: "Il primo Imperatore Magico, cinquecento anni fa: Magia della Luce, sogno di un mondo senza classi e l'uomo che ha sconfitto il demone di Hage.",
       en: 'The first Wizard King, five hundred years ago: Light Magic, a dream of a world without classes, and the man who defeated the demon of Hage.',
     },
+    longDescription: {
+      it: "Lumiere Silvamillion Clover è il primo Imperatore Magico del Regno di Clover, vissuto cinquecento anni fa. Mago della Luce e pioniere nello sviluppo degli strumenti magici, sogna un mondo senza classi: il suo migliore amico Licht, capo degli elfi, sposa la sorella Tetia proprio per legare i due popoli. Il diavolo Zagred rovina tutto orchestrando la strage degli elfi e trasformando Licht in un mostro, e Lumiere è costretto a combattere l'amico. Per proteggerlo da Zagred la maga Secre lo sigilla nella pietra con una magia proibita, pagando con cinquecento anni da uccellino. Lumiere viene riportato in vita per affrontare Zagred nel Palazzo delle Ombre insieme alla generazione di Asta.",
+      en: "Lumiere Silvamillion Clover is the first Wizard King of the Clover Kingdom, who lived five hundred years ago. A Light Magic user and a pioneer in the development of magic tools, he dreams of a world without classes: his best friend Licht, leader of the elves, marries his sister Tetia precisely to bind the two peoples together. The devil Zagred ruins it all by engineering the elf massacre and turning Licht into a monster, and Lumiere is forced to fight his friend. To protect him from Zagred, the mage Secre seals him in stone with forbidden magic, paying for it with five hundred years as a little bird. Lumiere is brought back to face Zagred in the Shadow Palace alongside Asta's generation.",
+    },
     status: 'deceased',
     canonStatus: 'canon',
     referenceStatus: 'verified',

@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-10T18:34:25.368Z",
+  "generatedAt": "2026-12-13T06:28:53.550Z",
   "locales": [
     "en",
     "it"
@@ -9569,13 +9569,30 @@
             "arcs": 2,
             "journeyArcs": 2
           },
-          "renderedLocales": [],
-          "scheduledLocales": [],
+          "renderedLocales": [
+            "en"
+          ],
+          "scheduledLocales": [
+            "en"
+          ],
           "publishedLocales": [],
           "queuedLocales": [],
-          "renderedBefore": false,
+          "renderedBefore": true,
           "publishedBefore": false,
-          "publication": []
+          "publication": [
+            {
+              "renderId": "character-journey:attackontitan:erwin-smith@en",
+              "locale": "en",
+              "variant": null,
+              "status": "scheduled",
+              "platforms": {
+                "instagram": "scheduled",
+                "facebook": "scheduled",
+                "tiktok": "scheduled",
+                "youtube": "scheduled"
+              }
+            }
+          ]
         },
         {
           "id": "character-journey:attackontitan:hange-zoe",
@@ -17418,13 +17435,30 @@
             "places": 4,
             "clues": 4
           },
-          "renderedLocales": [],
-          "scheduledLocales": [],
+          "renderedLocales": [
+            "en"
+          ],
+          "scheduledLocales": [
+            "en"
+          ],
           "publishedLocales": [],
           "queuedLocales": [],
-          "renderedBefore": false,
+          "renderedBefore": true,
           "publishedBefore": false,
-          "publication": []
+          "publication": [
+            {
+              "renderId": "guess-character:naruto:madara-uchiha@en",
+              "locale": "en",
+              "variant": null,
+              "status": "scheduled",
+              "platforms": {
+                "instagram": "scheduled",
+                "facebook": "scheduled",
+                "tiktok": "scheduled",
+                "youtube": "scheduled"
+              }
+            }
+          ]
         },
         {
           "id": "guess-character:naruto:obito-uchiha",
@@ -19156,13 +19190,30 @@
             "places": 10,
             "clues": 6
           },
-          "renderedLocales": [],
-          "scheduledLocales": [],
+          "renderedLocales": [
+            "en"
+          ],
+          "scheduledLocales": [
+            "en"
+          ],
           "publishedLocales": [],
           "queuedLocales": [],
-          "renderedBefore": false,
+          "renderedBefore": true,
           "publishedBefore": false,
-          "publication": []
+          "publication": [
+            {
+              "renderId": "guess-character:bleach:ichigo-kurosaki@en",
+              "locale": "en",
+              "variant": null,
+              "status": "scheduled",
+              "platforms": {
+                "instagram": "scheduled",
+                "facebook": "scheduled",
+                "tiktok": "scheduled",
+                "youtube": "scheduled"
+              }
+            }
+          ]
         },
         {
           "id": "guess-character:bleach:rukia-kuchiki",
@@ -20824,13 +20875,30 @@
             "placesA": 9,
             "placesB": 9
           },
-          "renderedLocales": [],
-          "scheduledLocales": [],
+          "renderedLocales": [
+            "en"
+          ],
+          "scheduledLocales": [
+            "en"
+          ],
           "publishedLocales": [],
           "queuedLocales": [],
-          "renderedBefore": false,
+          "renderedBefore": true,
           "publishedBefore": false,
-          "publication": [],
+          "publication": [
+            {
+              "renderId": "character-versus:naruto:naruto-uzumaki-vs-fullmetalalchemist-alphonse-elric@en",
+              "locale": "en",
+              "variant": null,
+              "status": "scheduled",
+              "platforms": {
+                "instagram": "scheduled",
+                "facebook": "scheduled",
+                "tiktok": "scheduled",
+                "youtube": "scheduled"
+              }
+            }
+          ],
           "request": {
             "subject": "naruto-uzumaki",
             "opponent": {
@@ -25005,13 +25073,30 @@
             "placesA": 4,
             "placesB": 4
           },
-          "renderedLocales": [],
-          "scheduledLocales": [],
+          "renderedLocales": [
+            "en"
+          ],
+          "scheduledLocales": [
+            "en"
+          ],
           "publishedLocales": [],
           "queuedLocales": [],
-          "renderedBefore": false,
+          "renderedBefore": true,
           "publishedBefore": false,
-          "publication": [],
+          "publication": [
+            {
+              "renderId": "character-versus:hunterxhunter:kurapika-vs-sololeveling-sung-jinwoo@en",
+              "locale": "en",
+              "variant": null,
+              "status": "scheduled",
+              "platforms": {
+                "instagram": "scheduled",
+                "facebook": "scheduled",
+                "tiktok": "scheduled",
+                "youtube": "scheduled"
+              }
+            }
+          ],
           "request": {
             "subject": "kurapika",
             "opponent": {
@@ -31021,10 +31106,10 @@
       "metricool"
     ],
     "summary": {
-      "rendered": 80,
+      "rendered": 85,
       "unavailable": 5,
       "notPublished": 5,
-      "scheduled": 69,
+      "scheduled": 74,
       "partiallyPublished": 3,
       "published": 3,
       "failed": 0

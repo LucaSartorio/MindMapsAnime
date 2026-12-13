@@ -1,0 +1,31 @@
+{
+  "receiptId": "attackontitan_erwin-smith_character-journey_en.facebook.scheduled.8aef2b0ff854",
+  "outcome": "applied",
+  "transition": {
+    "from": "notScheduled",
+    "to": "scheduled"
+  },
+  "note": null,
+  "appliedAt": "2026-12-12T16:27:25.330Z",
+  "sourceFile": "20261212T162233Z-attackontitan_erwin-smith_character-journey_en-facebook-scheduled.json",
+  "run": {
+    "runId": "48997589345",
+    "runAttempt": "1",
+    "runUrl": "https://github.com/LucaSartorio/MindMapsAnime/actions/runs/48997589345",
+    "workflow": "Social publication state"
+  },
+  "receipt": {
+    "receiptVersion": 1,
+    "renderId": "character-journey:attackontitan:erwin-smith@en",
+    "platform": "facebook",
+    "provider": "metricool",
+    "status": "scheduled",
+    "scheduledFor": "2026-12-12T20:00:00+01:00",
+    "providerPostId": "465345229",
+    "providerPostUuid": "-4461309993363616716",
+    "plannerUrl": "https://app.metricool.com/planner/calendar?blogId=6468337&openWithPostUuid=-4461309993363616716",
+    "recordedAt": "2026-12-12T17:22:33+01:00",
+    "recordedBy": "chatgpt-work-publishing-agent",
+    "notes": "Verified audio-only derivative: source_sha256=028f4a7e04aaf833e715ec6d0df76431a7236929aae70a0b97ebf85153b21884; distribution_sha256=6a649493a97a03a89fa111cbab83f92d5326b11cd7c7b23e8248df67cbad1f4a; am_fenrir AAC, 24s, encoded video unchanged; worker SUCCESS/PASS; no native music."
+  }
+}

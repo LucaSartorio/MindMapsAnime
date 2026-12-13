@@ -77,6 +77,10 @@ export const blackcloverCharactersElves: Character[] = [
       it: "Il vero capo degli elfi, sposo di Tetia e amico di Lumiere: la sua Magia della Spada ha dato origine alle tre lame anti-magia di Asta.",
       en: "The true leader of the elves, Tetia's husband and Lumiere's friend: his Sword Magic is the origin of Asta's three anti-magic blades.",
     },
+    longDescription: {
+      it: "Licht è il capo degli elfi e il migliore amico di Lumiere, primo Imperatore Magico. Sposa Tetia, sorella di Lumiere, in un'unione pensata per legare elfi e umani. Usa la Magia della Spada, e il suo grimorio a cinque foglie è quello che cinquecento anni dopo ritrova Asta, che ne eredita le spade anti-magia. Il diavolo Zagred scatena la strage degli elfi e sfrutta la disperazione di Licht fino a trasformarlo in un mostro, costringendo Lumiere a combatterlo. Nella battaglia del Palazzo delle Ombre contro Zagred la sua personalità riemerge e contribuisce a sconfiggerlo.",
+      en: "Licht is the leader of the elves and the best friend of Lumiere, the first Wizard King. He marries Tetia, Lumiere's sister, in a union meant to bind elves and humans together. He wields Sword Magic, and his five-leaf grimoire is the one Asta finds five hundred years later, inheriting its anti-magic swords. The devil Zagred triggers the elf massacre and exploits Licht's despair until he is turned into a monster, forcing Lumiere to fight him. In the battle against Zagred in the Shadow Palace his own personality resurfaces and helps bring the devil down.",
+    },
     status: 'alive',
     canonStatus: 'canon',
     referenceStatus: 'verified',

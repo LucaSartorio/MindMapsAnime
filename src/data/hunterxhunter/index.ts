@@ -52,6 +52,7 @@ import {
   hxhCompletionLocations,
 } from './completion';
 import { HXH_CHARACTER_LONG, HXH_JUTSU_LONG, HXH_LOCATION_LONG } from './contentEnrichment';
+import { HXH_CHARACTER_LONG_EXTRA, HXH_JUTSU_LONG_EXTRA, HXH_LOCATION_LONG_EXTRA } from './seoEnrichment';
 import { hxhTournaments } from './tournaments';
 import { withSourceNames } from '@/data/shared/translations';
 import { hxhNames } from './names';
@@ -67,7 +68,8 @@ const hunterxhunter = animeWorlds.find((w) => w.slug === 'hunterxhunter')!;
  * fan-made.
  */
 const hxhAllJutsu = [...hxhNen, ...hxhNenBatch1, ...hxhNenBatch2, ...hxhNenBatch3].map((j) => {
-  if (!j.longDescription && HXH_JUTSU_LONG[j.id]) j = { ...j, longDescription: HXH_JUTSU_LONG[j.id] };
+  if (!j.longDescription && (HXH_JUTSU_LONG[j.id] ?? HXH_JUTSU_LONG_EXTRA[j.id]))
+    j = { ...j, longDescription: HXH_JUTSU_LONG[j.id] ?? HXH_JUTSU_LONG_EXTRA[j.id] };
   const users = HXH_BASIC_NEN_USERS[j.id];
   if (!users) return j;
   const ids = users.map((u) => `char-hxh-${u}`);
@@ -94,7 +96,8 @@ const hxhAllCharacters = enrichHxhCharacters(
     ...hxhCharactersBatch7,
     ...hxhCompletionCharacters,
   ].map((c) => {
-    if (!c.longDescription && HXH_CHARACTER_LONG[c.id]) c = { ...c, longDescription: HXH_CHARACTER_LONG[c.id] };
+    if (!c.longDescription && (HXH_CHARACTER_LONG[c.id] ?? HXH_CHARACTER_LONG_EXTRA[c.id]))
+      c = { ...c, longDescription: HXH_CHARACTER_LONG[c.id] ?? HXH_CHARACTER_LONG_EXTRA[c.id] };
     const extra = factionsOf.get(c.id);
     return extra ? { ...c, factionIds: [...new Set([...(c.factionIds ?? []), ...extra])] } : c;
   }),
@@ -112,7 +115,9 @@ const hunterxhunterBaseDataset: WorldDataset = withSourceNames(withEventTags(wit
     ({
       ...l,
       ...(HXH_NEW_SUBMAP_TRIGGERS[l.id] ? { subMapLevelId: HXH_NEW_SUBMAP_TRIGGERS[l.id] } : {}),
-      ...(!l.longDescription && HXH_LOCATION_LONG[l.id] ? { longDescription: HXH_LOCATION_LONG[l.id] } : {}),
+      ...(!l.longDescription && (HXH_LOCATION_LONG[l.id] ?? HXH_LOCATION_LONG_EXTRA[l.id])
+        ? { longDescription: HXH_LOCATION_LONG[l.id] ?? HXH_LOCATION_LONG_EXTRA[l.id] }
+        : {}),
     }),
   ),
   characters: hxhAllCharacters,

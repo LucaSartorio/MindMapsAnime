@@ -228,6 +228,7 @@ export const hxhLocationsBatch1: Location[] = [
       it: 'Capitale di Greed Island, con il Castello dei Game Master Dwun e List; vi si tiene l\'evento finale del gioco.',
       en: 'Capital of Greed Island, with the Castle of Game Masters Dwun and List; the game\'s final event is held here.',
     },
+    characterIds: ['char-hxh-dwun', 'char-hxh-list'],
     importance: 'secondary',
     arcIds: ['arc-hxh-greed-island'],
     canonStatus: 'canon',

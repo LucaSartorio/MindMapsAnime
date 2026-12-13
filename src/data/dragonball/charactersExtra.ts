@@ -253,6 +253,10 @@ export const dragonballCharactersExtra: Character[] = [
       it: "La metà malvagia di Dio, imprigionata secoli prima dal Mafuba del maestro di Muten e liberata da Pilaf. I suoi demoni uccidono Crilin, il Maestro Muten muore tentando di sigillarlo di nuovo e lui uccide Jiaozi e Shenron; Goku lo trapassa con un pugno, ma prima di morire depone un uovo: suo figlio, Piccolo Junior.",
       en: "Kami's evil half, sealed centuries earlier by the Evil Containment Wave of Roshi's master and freed by Pilaf. His demons kill Krillin, Master Roshi dies trying to seal him again, and he kills Chiaotzu and Shenron; Goku punches straight through him, but before dying he lays an egg: his son, Piccolo Jr.",
     },
+    longDescription: {
+      it: "Metà malvagia di Kami, nata quando Kami, il Dio della Terra, scacciò il male da sé per poter assumere quel ruolo. Sigillato secoli prima con il Mafuba dal maestro di Muten Roshi e liberato da Pilaf, semina il terrore con i suoi demoni, tra cui Tambourine, che uccide Crilin. Con le Sfere del Drago ottiene da Shenron la giovinezza e poi lo uccide; Jiaozi e il Maestro Muten muoiono nello scontro con lui. Goku lo trapassa con un pugno, ma prima di morire depone un uovo da cui nasce Piccolo Junior. Dopo la sua sconfitta Shenron viene richiamato e riporta in vita le vittime.",
+      en: "The evil half of Kami, born when Earth's Guardian cast the evil out of himself in order to take on the role. Sealed centuries earlier with the Evil Containment Wave by Master Roshi's master and freed by Pilaf, he spreads terror with his demons, among them Tambourine, who kills Krillin. With the Dragon Balls he has Shenron restore his youth and then kills him; Chiaotzu and Master Roshi die in the clash with him. Goku punches straight through him, but before dying he lays an egg from which Piccolo Jr. is born. After his defeat Shenron is summoned again and revives the victims.",
+    },
     status: 'deceased',
     tags: ['dragon-ball', 'demone'],
   }),
@@ -974,6 +978,10 @@ export const dragonballCharactersExtra: Character[] = [
     shortDescription: {
       it: "Il nuovo Re dei Demoni, salito al trono dopo la morte di Dabura. Usa le Sfere del Drago della Terra per rimpicciolire Goku e i suoi alleati; nel finale indossa il Terzo Occhio malvagio e diventa un gigante, ma viene sconfitto da Goku Super Saiyan 4 e da Majin Kuu.",
       en: "The new Demon King, who took the throne after Dabura's death. He uses Earth's Dragon Balls to shrink Goku and his allies; in the finale he wears the evil Third Eye and becomes a giant, but is defeated by Super Saiyan 4 Goku and Majin Kuu.",
+    },
+    longDescription: {
+      it: "Il nuovo Re dei Demoni, salito al trono del Regno dei Demoni dopo la morte di Dabura, è l'antagonista principale di Dragon Ball Daima. Ambizioso e determinato, cerca il Terzo Occhio malvagio, la reliquia dei Re dei Demoni del passato che dà potere assoluto nel Regno dei Demoni, e il suo braccio destro Degesu lo aiuta nel piano. Con le Sfere del Drago della Terra rimpicciolisce Goku e i suoi alleati. Nel finale indossa il Terzo Occhio e diventa un gigante, ma viene sconfitto da Goku Super Saiyan 4 e da Majin Kuu.",
+      en: "The new Demon King, who took the throne of the Demon Realm after Dabura's death, is the main antagonist of Dragon Ball Daima. Ambitious and determined, he seeks the Evil Third Eye, the relic of past Demon Kings that grants absolute power in the Demon Realm, and his right hand Degesu helps him with the plan. With Earth's Dragon Balls he shrinks Goku and his allies. In the finale he wears the Third Eye and becomes a giant, but is defeated by Super Saiyan 4 Goku and Majin Kuu.",
     },
     status: 'deceased',
     tags: ['daima', 're-dei-demoni'],

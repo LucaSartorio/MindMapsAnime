@@ -201,8 +201,8 @@ export const blackcloverCharactersMagicKnights: Character[] = [
     locationIds: ['loc-bc-golden-dawn-base'],
     arcIds: ['arc-bc-royal-knights-exam', 'arc-bc-elf-reincarnation'],
     shortDescription: {
-      it: "Cavaliere dell'Alba Dorata devoto fino al fanatismo a William Vangeance: Magia della Sabbia.",
-      en: 'A Golden Dawn knight devoted to William Vangeance to the point of fanaticism: Sand Magic.',
+      it: "Cavaliere dell'Alba Dorata devoto fino al fanatismo a William Vangeance: Magia della Sabbia. Perde contro Yuno nella selezione dei Royal Knights, viene posseduto dall'anima di un elfo e poi liberato, e sopravvive all'attacco di Zenon alla base.",
+      en: "A Golden Dawn knight devoted to William Vangeance to the point of fanaticism: Sand Magic. He loses to Yuno in the Royal Knights selection, is possessed by an elf's soul and later freed, and survives Zenon's attack on the base.",
     },
     status: 'alive',
     canonStatus: 'canon',
@@ -307,6 +307,10 @@ export const blackcloverCharactersMagicKnights: Character[] = [
     shortDescription: {
       it: "Capitano dell'Aquila d'Argento e capofamiglia Silva: Magia del Mercurio, orgoglio nobiliare e un affetto per Noelle che non sa esprimere.",
       en: "Captain of the Silver Eagles and head of House Silva: Mercury Magic, noble pride and an affection for Noelle he cannot express.",
+    },
+    longDescription: {
+      it: "Primogenito dei Silva e capitano dell'Aquila d'Argento, Nozel usa la Magia del Mercurio: metallo liquido che modella in scudi, lame e nella Pioggia d'Argento. Con la sorella minore Noelle è freddo e sprezzante, ma dietro l'ostilità c'è un segreto: la madre Acier è morta per la maledizione del diavolo Megicula, e una maledizione impedisce a lui stesso di rivelarlo. Dopo la Reincarnazione degli Elfi si riconcilia con Noelle; nella guerra contro Spade distrugge insieme a lei il cuore di Megicula e, durante l'invasione di Lucius, affronta con i fratelli il corpo della madre riportato in vita.",
+      en: "Eldest of the Silva siblings and captain of the Silver Eagles, Nozel wields Mercury Magic: liquid metal he shapes into shields, blades and the Silver Rain. He is cold and scornful towards his younger sister Noelle, but the hostility hides a secret: their mother Acier died of the devil Megicula's curse, and a curse stops Nozel himself from revealing it. After the Elf Reincarnation he reconciles with Noelle; in the war against Spade he destroys Megicula's heart together with her and, during Lucius's invasion, faces his mother's resurrected body alongside his siblings.",
     },
     status: 'alive',
     canonStatus: 'canon',
@@ -452,6 +456,10 @@ export const blackcloverCharactersMagicKnights: Character[] = [
     shortDescription: {
       it: 'Capitano ad interim del Leone Cremisi e maga più selvaggia del regno: allena a suon di pugni e considera i titoli nobiliari una perdita di tempo.',
       en: "Acting captain of the Crimson Lions and the kingdom's wildest mage: she trains by way of fists and considers noble titles a waste of time.",
+    },
+    longDescription: {
+      it: "Sorella maggiore di Fuegoleon e Leopold, Mereoleona è una maga del Fuoco temuta in tutto il regno, a capo del Leone Cremisi in veste di capitano ad interim. È la più dura degli insegnanti dei Cavalieri Magici: alle terme vulcaniche di Yultim addestra Asta, Noelle e Leopold alla Zona di Mana, ossia a sentire e piegare il mana dell'ambiente invece di limitarsi a emetterlo. Durante la crisi degli elfi travolge diversi avversari reincarnati; nell'invasione di Lucius affronta Moris, tra i Paladini di Lucius, e lo sconfigge dopo aver risvegliato una forma più potente della sua Magia del Fuoco.",
+      en: "Elder sister of Fuegoleon and Leopold, Mereoleona is a Fire Magic user feared across the kingdom, leading the Crimson Lions as acting captain. She is the harshest teacher among the Magic Knights: at the Yultim volcanic hot springs she drills Asta, Noelle and Leopold in the Mana Zone, learning to sense and bend the environment's mana instead of merely emitting it. During the elf crisis she overwhelms several reincarnated opponents; in Lucius's invasion she faces Moris, one of Lucius's Paladins, and defeats him after awakening a stronger form of her Fire Magic.",
     },
     status: 'alive',
     canonStatus: 'canon',

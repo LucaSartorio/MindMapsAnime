@@ -478,6 +478,7 @@ export const narutoCharactersBatch2: Character[] = [
       en: 'Konoha special jonin and a fixture of the Hokage\'s guard alongside Genma. Recognizable by the scar across his face.',
     },
     allies: ['char-genma'],
+    arcIds: ['arc-chunin-exams'],
     locationIds: ['loc-konoha'],
     status: 'alive',
     canonStatus: 'canon',

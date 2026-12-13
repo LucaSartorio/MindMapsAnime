@@ -1,0 +1,22 @@
+{
+  "$schema": "../../schemas/social-content.schema.json",
+  "template": "characterVersus",
+  "anime": "naruto",
+  "subject": "naruto-uzumaki",
+  "opponent": {
+    "anime": "fullmetalalchemist",
+    "subject": "alphonse-elric"
+  },
+  "locale": "en",
+  "hook": "Who travelled more: Naruto Uzumaki or Alphonse Elric?",
+  "hookType": "versus",
+  "hookId": "cv-versus-1",
+  "cta": "Who should compete next?",
+  "ctaType": "comment-next-matchup",
+  "selection": {
+    "mode": "coldstart",
+    "score": 91.96,
+    "seed": "feed75:character-journey:onepiece:nico-robin:part-02@en:samples0"
+  },
+  "notes": "growth selector (coldstart): coldstart: novelty +24.0, jitter +6.0; +12 main character"
+}

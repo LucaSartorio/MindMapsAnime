@@ -119,8 +119,8 @@ export const NARUTO_CHARACTER_LONG: Record<string, Localizable> = {
     en: "Gaara's uncle, brother of his mother Karura, who looks after him as a child. On the Kazekage's orders he tries to kill him and tells him he always hated him: the trauma that closes Gaara off.",
   },
   'char-ao': {
-    it: "Il ninja sensore della Nebbia con il Byakugan rubato a uno Hyūga, guardia del corpo della Mizukage. Ricompare nell'era Boruto, trasformato in cyborg, al servizio di Kara.",
-    en: "The Mist sensor ninja with a Byakugan stolen from a Hyūga, the Mizukage's bodyguard. He reappears in the Boruto era, turned into a cyborg, serving Kara.",
+    it: "Il ninja sensore della Nebbia con il Byakugan rubato a uno Hyūga, guardia del corpo della Mizukage Mei Terumī, che accompagna al Vertice dei Cinque Kage. Ricompare nell'era Boruto, trasformato in cyborg, al servizio di Kara.",
+    en: "The Mist sensor ninja with a Byakugan stolen from a Hyūga, bodyguard of the Mizukage Mei Terumī, whom he accompanies to the Five Kage Summit. He reappears in the Boruto era, turned into a cyborg, serving Kara.",
   },
   'char-mangetsu': {
     it: "Il fratello maggiore di Suigetsu, prodigio dei Sette Spadaccini della Nebbia capace di usare tutte le loro spade. Riportato in vita da Kabuto nella Quarta Guerra, viene sigillato dall'Alleanza.",
@@ -180,7 +180,7 @@ export const NARUTO_CHARACTER_LONG: Record<string, Localizable> = {
   },
   'char-iwabe': {
     it: "Il compagno di classe di Boruto, ripetente all'Accademia, prima bullo e poi amico. Diventato genin, entra nella squadra con Metal Lee e Denki.",
-    en: "Boruto's classmate, held back at the Academy, first a bully and then a friend. Once a genin, he joins the team with Metal Lee and Denki.",
+    en: "Boruto's classmate, held back at the Academy, first a bully and then a friend. Once he becomes a genin, he joins the team formed with Metal Lee and Denki.",
   },
   'char-udon': {
     it: "Il compagno di Konohamaru e Moegi, bambino timido col naso sempre che cola. Diventa genin con loro e, nell'era Boruto, è un ninja adulto di Konoha al fianco degli ex compagni, mentre Konohamaru diventa maestro.",
@@ -419,8 +419,8 @@ export const NARUTO_JUTSU_LONG: Record<string, Localizable> = {
     en: "Sasuke uses it from the Chūnin Exams on, hiding shuriken inside the flames to strike the opponent while they dodge the fire.",
   },
   'jutsu-katon-dragon-flame': {
-    it: "Sasuke la combina con i fili d'acciaio con cui immobilizza l'avversario: è così che mette alle strette Orochimaru nella Foresta della Morte.",
-    en: "Sasuke combines it with the steel wires he uses to bind his opponent: that is how he corners Orochimaru in the Forest of Death.",
+    it: "Sasuke la combina con i fili d'acciaio con cui immobilizza l'avversario, facendo correre le fiamme lungo il filo: è così che mette alle strette Orochimaru nella Foresta della Morte.",
+    en: "Sasuke combines it with the steel wires he uses to bind his opponent, sending the flames along the wire: that is how he corners Orochimaru in the Forest of Death.",
   },
   'jutsu-katon-great-fire-annihilation': {
     it: "Madara la scatena sull'Alleanza Shinobi durante la Quarta Guerra: serve l'Arte dell'Acqua di decine di ninja per contenerla.",

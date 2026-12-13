@@ -135,16 +135,16 @@ export const ONEPIECE_FRUIT_LONG: Record<string, Localizable> = {
     en: "Tama feeds her dango to the Beasts Pirates' animals and brings them over to Luffy's side: during the war on Onigashima she tames thousands of Gifters.",
   },
   'fruit-op-inu-inu-jackal': {
-    it: "Chaka, guardia reale di Alabasta insieme a Pell, cerca invano di fermare la guerra civile e affronta Crocodile; sopravvive alle ferite.",
-    en: "Chaka, Alabasta's royal guard alongside Pell, tries in vain to stop the civil war and faces Crocodile; he survives his wounds.",
+    it: "Chaka, guardia reale di Alabasta insieme a Pell (che ha invece mangiato il frutto del falco), cerca invano di fermare la guerra civile e affronta Crocodile; sopravvive alle ferite.",
+    en: "Chaka, Alabasta's royal guard alongside Pell (who ate the Falcon fruit instead), tries in vain to stop the civil war and faces Crocodile; he survives his wounds.",
   },
   'fruit-op-inu-inu-wolf': {
     it: "Jabra combatte Sanji a Enies Lobby con il Rokushiki e la forma da lupo; Sanji lo sconfigge con il Diable Jambe e gli strappa la chiave delle manette di Robin.",
     en: "Jabra fights Sanji at Enies Lobby with Rokushiki and his wolf form; Sanji defeats him with Diable Jambe and takes the key to Robin's cuffs.",
   },
   'fruit-op-uma-uma': {
-    it: "Pierre diventa un cavallo alato su cui Gan Fall, l'ex Dio di Skypiea, combatte contro i sacerdoti di Ener.",
-    en: "Pierre becomes a winged horse on which Gan Fall, Skypiea's former God, fights Enel's priests.",
+    it: "Pierre, il volatile di Gan Fall, diventa un cavallo alato su cui l'ex Dio di Skypiea, il cavaliere del cielo, combatte contro i sacerdoti di Ener: il frutto gli dona una cavalcatura capace di volare.",
+    en: "Pierre, Gan Fall's bird, becomes a winged horse on which the sky knight and former God of Skypiea fights Enel's priests: the fruit gives him a steed able to fly.",
   },
   'fruit-op-mogu-mogu': {
     it: "Miss Merry Christmas scava gallerie sotto Alubarna per sorprendere Usop e Chopper; i due la sconfiggono con un colpo combinato.",
@@ -234,6 +234,22 @@ export const ONEPIECE_FRUIT_LONG: Record<string, Localizable> = {
 
 /** Testi aggiuntivi per i luoghi principali rimasti con una riga. */
 export const ONEPIECE_LOCATION_LONG: Record<string, Localizable> = {
+  'loc-op-island-rare-animals': {
+    it: "Isola di East Blue popolata da animali ibridi e bizzarri, dove Rufy e Nami incontrano Gaimon, un uomo che vive incastrato in uno scrigno del tesoro e che qui è rimasto bloccato. L'incontro apre l'arco di Syrup Village, a cui la ciurma sta per approdare.",
+    en: "An East Blue island populated by bizarre hybrid animals, where Luffy and Nami meet Gaimon, a man who lives wedged inside a treasure chest and was left stranded here. The encounter opens the Syrup Village arc, which the crew is about to reach.",
+  },
+  'loc-op-katorea': {
+    it: "Katorea è il quartier generale dell'esercito ribelle di Alabasta, guidato da Koza, amico d'infanzia di Vivi. La rivolta nasce dalla siccità attribuita al re Cobra, in realtà provocata dalla Baroque Works di Crocodile; Vivi vi giunge per convincere Koza a fermare la guerra civile prima dello scontro decisivo ad Alubarna.",
+    en: "Katorea is the headquarters of Alabasta's rebel army, led by Koza, Vivi's childhood friend. The revolt grows out of the drought blamed on King Cobra but in truth caused by Crocodile's Baroque Works; Vivi comes here to persuade Koza to stop the civil war before the decisive clash at Alubarna.",
+  },
+  'loc-op-al-spiders-cafe': {
+    it: "Il caffè nel deserto è il quartier generale della Baroque Works ad Alabasta. Qui si riuniscono gli Agenti Ufficiali (Mr. 1 e Miss Doublefinger, Mr. 2, Mr. 4 e Miss Merry Christmas) in vista del colpo di Stato, mentre Mr. 3 ascolta da fuori.",
+    en: "The desert café is Baroque Works' headquarters in Alabasta. The Officer Agents (Mr. 1 and Miss Doublefinger, Mr. 2, Mr. 4 and Miss Merry Christmas) gather here ahead of the coup, while Mr. 3 listens in from outside.",
+  },
+  'loc-op-id-l1': {
+    it: "Primo livello della prigione sottomarina, l'«Inferno Cremisi»: una foresta di alberi scarlatti dai rami affilati come lame, dove i prigionieri in fuga vengono dilaniati. Rufy lo attraversa durante la discesa a Impel Down per raggiungere Ace.",
+    en: "The first level of the underwater prison, the 'Crimson Hell': a forest of scarlet trees with blade-sharp branches that shred fleeing prisoners. Luffy crosses it on his descent into Impel Down to reach Ace.",
+  },
   'loc-op-gecko-islands': {
     it: "Qui Usop vive con le bugie che racconta ogni mattina al villaggio, e qui Kuro, finto maggiordomo di Kaya, prepara il piano per ucciderla; sconfitto Kuro, Kaya regala alla ciurma la Going Merry e Usop salpa con Rufy.",
     en: "Here Usopp lives with the lies he tells the village every morning, and here Kuro, Kaya's fake butler, plots to kill her; with Kuro defeated, Kaya gives the crew the Going Merry and Usopp sets sail with Luffy.",

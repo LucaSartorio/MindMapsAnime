@@ -175,8 +175,8 @@ export const bleachAbilities: Jutsu[] = [
     en: "Lisa Yadōmaru's Zanpakutō, which in Shikai becomes a long spade-headed weapon wielded like a spear.",
   }, { japaneseName: '鉄漿蜻蛉' }),
   ab('kubikiri-orochi', 'Kubikiri Orochi', 'zanpakuto', S, ['hiyori'], {
-    it: "La Zanpakutō di Hiyori: in Shikai una grande lama seghettata, brutale e diretta come la sua proprietaria.",
-    en: "Hiyori's Zanpakutō: in Shikai a large serrated blade, as brutal and direct as its owner.",
+    it: "La Zanpakutō di Hiyori Sarugaki, Visored ed ex vicecapitana della Dodicesima Divisione: in Shikai una grande lama seghettata, brutale e diretta come la sua proprietaria.",
+    en: "The Zanpakutō of Hiyori Sarugaki, a Visored and former Twelfth Division lieutenant: in Shikai a large serrated blade, as brutal and direct as its owner.",
   }, { japaneseName: '馘大蛇' }),
   ab('nejibana', 'Nejibana', 'zanpakuto', S, ['kaien', 'aaroniero'], {
     it: "«Suiten sakamake, Nejibana» — «Ribolli, cielo e mare»: un tridente che controlla l'acqua e ne moltiplica la forza a ogni rotazione. Aaroniero la usa con il volto di Kaien.",

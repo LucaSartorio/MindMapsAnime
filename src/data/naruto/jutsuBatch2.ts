@@ -260,8 +260,8 @@ export const narutoJutsuBatch2: Jutsu[] = [
     characterIds: ['char-kurotsuchi'],
     series: ['shippuden'],
     shortDescription: {
-      it: 'Lo Yōton di Kurotsuchi: sputa calce viva che si indurisce a contatto, intrappolando il bersaglio in un blocco di cemento. Lo usa nella Quarta Guerra Ninja.',
-      en: 'Kurotsuchi\'s Lava Release: she spits quicklime that hardens on contact, trapping the target in a block of cement. She uses it in the Fourth Shinobi World War.',
+      it: 'Lo Yōton di Kurotsuchi, nipote di Ōnoki, fusione delle nature Fuoco e Terra: sputa calce viva che si indurisce a contatto, intrappolando il bersaglio in un blocco di cemento. Lo usa nella Quarta Guerra Ninja.',
+      en: 'Lava Release of Kurotsuchi, Ōnoki\'s granddaughter, a blend of the Fire and Earth natures: she spits quicklime that hardens on contact, trapping the target in a block of cement. She uses it in the Fourth Shinobi World War.',
     },
     canonStatus: 'canon',
     referenceStatus: 'verified',

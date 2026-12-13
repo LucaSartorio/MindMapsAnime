@@ -15,6 +15,7 @@
 | 2 | event chapters + needs_verification | done | `mangaChapters`/`animeEpisodes` on 29 of the 31 events (31 → 2 left); manga coverage 351 → 451/686 ch.; needs_verification 39 → 35; 2 text fields fixed (isshin-vs-grand-fisher description, las-noches-wall shortDescription) | 9a84cc7 | 2 events left without reference: `evt-bl-kyoraku-captain-commander`, `evt-bl-ichigo-vs-haschwalth` |
 | 3 | chapter-gap events | done | +14 events (123 → 137), all `needs_verification`; ~31 existing events got real chapter ranges; manga coverage 451 → 601/686 ch. (66% → 88%); gaps ≥5 ch.: 18 → 1 (556-560) | 43dc753 | no text edited on existing events; `evt-bl-ichigo-vs-haschwalth` proposed for removal (see Open issues) |
 | 4 | es/fr translation sync + cleanup | done | 43 texts per locale merged (es, fr); bleach es/fr back to 100 % (0 missing / stale / orphans); `evt-bl-ichigo-vs-haschwalth` removed (137 → 136 events) | | removed from events, Yhwach `eventIds`, `arc-bl-tybw-calamity`, Wahrwelt sub-location and es/fr overlays: in the manga Uryū, not Ichigo, stays to face Haschwalth (ch. 661); events have no URL, so no SEO impact |
+| SEO-1 | EN parity (2026-12-11) | done | `zan-bl-kubikiri-orochi` shortDescription it+en extended (Hiyori Sarugaki, Visored, former Twelfth Division lieutenant — facts already in `char-bl-hiyori`); item7 1 → 0; es/fr overlays refreshed | | no new claims |
 
 ## Sources
 
