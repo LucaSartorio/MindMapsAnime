@@ -559,9 +559,11 @@ Spanish (`es`). Persistence: `localStorage` key `animeInteractiveMaps.locale` (`
 in `src/i18n/index.ts`); on first visit the browser's preferred language is matched by base tag
 (`fr-CA` → `fr`). UI strings live in `src/i18n/resources/<locale>.ts` — **keep keys in sync across
 all six files**; `npm run validate:i18n` diffs every locale against `it` (the reference) and fails
-on any missing or orphan key. `it`/`en` are bundled (they are the URL languages and the pre-render
-needs them); `ja/fr/de/es` are lazy chunks loaded by `ensureLocaleResources` (`LAZY_RESOURCES` in
-`src/i18n/index.ts`). The **URL language** (`/it`, `/en`) decides the content language; the stored
+on any missing or orphan key. Every locale is a chunk of its own loaded by `ensureLocaleResources`
+(`LAZY_RESOURCES` in `src/i18n/index.ts`) before the first client render; the pre-render loads all of them
+(`src/entry-server.tsx`) and puts a normal-priority `modulepreload` of the page language's chunk in every page
+(`scripts/prerender.ts`, counted as critical JS by `perf:budget`): a visitor downloads only the language in use
+(home critical JS 172.3 → 164.3 KB brotli, 2026-12-13). The **URL language** (`/it`, `/en`) decides the content language; the stored
 UI preference is applied only when compatible (e.g. `ja` on `/en`), see `src/main.tsx`.
 
 **Source vs UI languages.** Datasets are authored only in the `SOURCE_LOCALES` (`it`/`en`); the four

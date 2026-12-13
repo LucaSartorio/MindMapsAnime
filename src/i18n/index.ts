@@ -5,8 +5,6 @@ import {
   SUPPORTED_LOCALES,
   type SupportedLocale,
 } from '@/types/i18n';
-import { it } from './resources/it';
-import { en } from './resources/en';
 import { ensureWorldTexts } from '@/data/worldTexts/load';
 
 /**
@@ -59,18 +57,15 @@ export function initialLocale(): SupportedLocale {
 }
 
 /**
- * Risorse UI: IT/EN (lingue sorgente dei dati, servono anche al
- * pre-rendering) sono nel bundle iniziale; le altre lingue sono chunk separati
- * caricati on-demand da `ensureLocaleResources` — chi naviga in italiano o
- * inglese non scarica ~150 KB di traduzioni che non usa.
+ * Risorse UI: ogni lingua è un chunk separato, caricato da `ensureLocaleResources` prima del primo render
+ * (`src/main.tsx`). Il pre-rendering mette in `<head>` un `modulepreload` del chunk della lingua della pagina
+ * (`scripts/prerender.ts`, contato da `perf:budget`): chi naviga in una lingua scarica solo quella.
+ * Il server (`src/entry-server.tsx`) le carica tutte prima di renderizzare.
  */
-const resources = {
-  it: { translation: it },
-  en: { translation: en },
-} as const;
-
 type ResourceModule = Record<string, unknown>;
-const LAZY_RESOURCES: Partial<Record<SupportedLocale, () => Promise<ResourceModule>>> = {
+const LAZY_RESOURCES: Record<SupportedLocale, () => Promise<ResourceModule>> = {
+  it: () => import('./resources/it').then((m) => m.it),
+  en: () => import('./resources/en').then((m) => m.en),
   ja: () => import('./resources/ja').then((m) => m.ja),
   fr: () => import('./resources/fr').then((m) => m.fr),
   de: () => import('./resources/de').then((m) => m.de),
@@ -79,12 +74,12 @@ const LAZY_RESOURCES: Partial<Record<SupportedLocale, () => Promise<ResourceModu
 
 /**
  * Carica (una volta) le risorse UI di una lingua e i testi del registro mondi in quella lingua
- * (`src/data/worldTexts/`). Risolve subito per IT/EN.
+ * (`src/data/worldTexts/`).
  */
 export async function ensureLocaleResources(locale: SupportedLocale): Promise<void> {
   const worldTexts = ensureWorldTexts(locale);
   const load = LAZY_RESOURCES[locale];
-  if (load && !i18n.hasResourceBundle(locale, 'translation')) {
+  if (!i18n.hasResourceBundle(locale, 'translation')) {
     const bundle = await load();
     i18n.addResourceBundle(locale, 'translation', bundle, true, true);
   }
@@ -93,10 +88,9 @@ export async function ensureLocaleResources(locale: SupportedLocale): Promise<vo
 }
 
 void i18n.use(initReactI18next).init({
-  resources,
+  resources: {},
   // La lingua reale viene impostata in `src/main.tsx` dopo aver caricato le
-  // risorse e allineato la lingua all'URL; qui partiamo sempre da una lingua
-  // già presente nel bundle.
+  // risorse e allineato la lingua all'URL; nessun testo viene renderizzato prima.
   lng: DEFAULT_LOCALE,
   partialBundledLanguages: true,
   fallbackLng: DEFAULT_LOCALE,

@@ -141,5 +141,15 @@ export default {
       },
     },
   },
+  // Le classi legacy `*-opacity-N` non sono usate (si usa `/N`): senza questi plugin ogni colore non emette più
+  // `--tw-*-opacity` (CSS più leggero, stesso risultato visivo).
+  corePlugins: {
+    textOpacity: false,
+    backgroundOpacity: false,
+    borderOpacity: false,
+    placeholderOpacity: false,
+    ringOpacity: false,
+    divideOpacity: false,
+  },
   plugins: [],
 };
