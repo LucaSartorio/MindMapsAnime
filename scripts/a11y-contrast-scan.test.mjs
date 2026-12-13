@@ -94,6 +94,41 @@ test('bordo del pannello dentro una cella: la foto della porzione visibile non i
   }
 });
 
+test('bordo del pannello dentro una cella, sopra / a sinistra / a destra: la foto non include il pannello', async () => {
+  // Stessa verifica del caso precedente sugli altri tre lati della ricerca del bordo. Il banner lascia visibile il
+  // centro della cella adiacente ma ne copre una parte (griglia 5×2: centri delle colonne al 10/30/50/70/90 %,
+  // delle righe al 25/75 %).
+  const place = {
+    top: (r, f) => ({ left: '0px', width: '800px', top: '0px', height: `${r.top + r.height * 0.75 - f}px` }),
+    left: (r, f) => ({ top: '0px', height: '600px', left: '0px', width: `${r.left + r.width * 0.3 - f}px` }),
+    right: (r, f) => ({ top: '0px', height: '600px', left: `${r.left + r.width * 0.7 + f}px`, width: '800px' }),
+  };
+  for (const side of Object.keys(place)) {
+    for (const off of [2.5, 3.5]) {
+      await page.setContent(
+        BASE_CSS +
+          `<div style="position:absolute;top:40px;left:0;width:600px;height:60px;background-image:${DARK_IMG};background-size:cover">` +
+          '<p class="t" style="color:#f4f4f4;width:600px">Titolo della card sopra la copertina</p></div>' +
+          '<div id="banner" style="position:fixed;background:#fff;left:0;top:600px;width:10px;height:10px"></div>',
+      );
+      await page.evaluate(
+        ([fn, f]) => {
+          const rg = document.createRange();
+          rg.selectNodeContents(document.querySelector('p').firstChild);
+          const r = rg.getClientRects()[0];
+          Object.assign(document.querySelector('#banner').style, new Function('r', 'f', `return (${fn})(r, f)`)(r, f));
+        },
+        [place[side].toString(), off],
+      );
+      await resetScan(page);
+      await measurePass(page, { scenario: 'fixture', viewport: 'test', focusOnly: false }, PNG);
+      const rec = (await collectRecords(page)).find((x) => x.text === 'Titolo della card sopra la copertina');
+      assert.equal(rec.partial, true, `${side} ${off}: ${JSON.stringify(rec)}`);
+      assert.equal(rec.status, 'ok', `${side} ${off}: ${JSON.stringify(rec)}`);
+    }
+  }
+});
+
 test('testo ritagliato dal contenitore di scroll: misurata la parte visibile, insufficiente resta tale', async () => {
   const rec = await recordOf(
     '<div style="height:30px;overflow:hidden;background:#ccc"><div style="height:18px"></div><p style="color:#bbb;font-size:20px">Tagliato in basso</p></div>',

@@ -71,6 +71,8 @@ for every metric below). Columns: M1 → M2 `40c4eda` → after.
 The only remaining a11y item, `label-content-name-mismatch`, was already present in M1 and does not lower the score.
 `/map` mobile LCP varies widely between runs: per-run values were M1 5414 / 5573 / 6160; M2 5305 / 5320 / 5408;
 after 5418 / 6020 / 6160. Six more runs on the same build gave a median of 9 = 5859 ms.
+Only the "after" build got the extra runs, so Lighthouse is not conclusive either way for `/map` mobile. The decision
+below rests on the real-Chromium A/B, not on these medians.
 
 ### Real-Chromium check
 
