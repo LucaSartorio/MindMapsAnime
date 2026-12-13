@@ -1,162 +1,122 @@
 import type {
+  CanonStatus,
   Character,
   Faction,
   Jutsu,
   Location,
   Series,
+  SeriesConfig,
   StoryArc,
   Team,
   TimelineEvent,
+  WorldConfig,
   WorldDataset,
 } from '@/types';
-import { ALL_SERIES } from '@/types';
 
 /**
- * Le "serie" (blocchi narrativi: Parte 1 · Shippuden · Boruto · Film) sono un
- * concetto specifico di Naruto: la mappatura arco→serie qui sotto è tarata
- * sugli ordini/episodi di Naruto. Per gli altri mondi (es. Hunter x Hunter)
- * il concetto non si applica, quindi il filtro "Serie" va nascosto.
+ * Filtro "Serie": blocchi narrativi di un'opera (es. Naruto: Parte 1 ·
+ * Shippuden · Boruto · Film). Il codice è mondo-agnostico: fasce di archi,
+ * eccezioni e tag vivono in `WorldConfig.series` (Naruto:
+ * `src/data/naruto/config.ts`).
  *
- * Restituisce le opzioni serie applicabili a un mondo (vuoto = niente filtro).
+ * Un mondo senza `series` non ha il filtro: le funzioni qui sotto
+ * restituiscono `null` ("non applicabile") e `matchesSelectedSeries` lascia
+ * passare tutto, anche se un filtro Serie è rimasto attivo da un altro mondo.
  */
-export function worldSeriesOptions(world: { slug: string }): Series[] {
-  return world.slug === 'naruto' ? ALL_SERIES : [];
+type WorldWithConfig = { config?: WorldConfig };
+
+function seriesConfigOf(world: WorldWithConfig): SeriesConfig | undefined {
+  return world.config?.series;
 }
 
-/**
- * Mappa esplicita arc → serie per gli archi del mondo Naruto.
- * Centralizza l'unico "ground truth" del filtro Serie: tutto il resto
- * (personaggi, jutsu, location, eventi) viene dedotto da qui o dai tag.
- *
- * Convenzione:
- *  - Naruto Parte 1 (anime episodi 1-220)   → 'naruto'      arc-order 0-5
- *  - Naruto Shippuden  (Parte 2)            → 'shippuden'   arc-order 6-22
- *  - Boruto (Next Generations / TBV)        → 'boruto'      arc-order 23+
- *  - Film standalone                        → 'movies'      canonStatus 'movie'
- *
- * Per gli archi cuspide (es. arc-the-last è movie ma narrato nel periodo
- * Shippuden / Boruto-prequel) si elencano più serie.
- */
-const ARC_SERIES_OVERRIDES: Record<string, Series[]> = {
-  // The Last è un film ma cronologicamente è ponte tra Shippuden e Boruto.
-  'arc-the-last': ['movies', 'shippuden', 'boruto'],
-  // Naruto Hokage e Post-war preparano l'era Boruto.
-  'arc-naruto-hokage': ['shippuden', 'boruto'],
-  'arc-post-war': ['shippuden', 'boruto'],
-};
+/** Opzioni del filtro Serie per un mondo (vuoto = niente filtro). */
+export function worldSeriesOptions(world: WorldWithConfig): Series[] {
+  return seriesConfigOf(world)?.options ?? [];
+}
 
-/**
- * Personaggi che attraversano TUTTE le serie principali e che nel dataset
- * non hanno tutti gli arcIds collegati. Override esplicito così il filtro
- * Serie non li nasconde quando l'utente seleziona, p.es., "solo Naruto".
- *
- * Lista volutamente minimal: solo la "core cast" che il pubblico si
- * aspetta di vedere in ogni era. Le presenze occasionali si gestiscono
- * con il proprio campo `series` sull'entità.
- */
-const CHARACTER_SERIES_OVERRIDES: Record<string, Series[]> = {
-  // Konoha 12 (originale + Sai), Konohamaru e mentori che appaiono in tutte e tre.
-  'char-naruto': ['naruto', 'shippuden', 'boruto', 'movies'],
-  'char-sasuke': ['naruto', 'shippuden', 'boruto', 'movies'],
-  'char-sakura': ['naruto', 'shippuden', 'boruto', 'movies'],
-  'char-kakashi': ['naruto', 'shippuden', 'boruto', 'movies'],
-  'char-hinata': ['naruto', 'shippuden', 'boruto', 'movies'],
-  'char-shikamaru': ['naruto', 'shippuden', 'boruto', 'movies'],
-  'char-ino': ['naruto', 'shippuden', 'boruto'],
-  'char-choji': ['naruto', 'shippuden', 'boruto'],
-  'char-kiba': ['naruto', 'shippuden', 'boruto'],
-  'char-shino': ['naruto', 'shippuden', 'boruto'],
-  'char-rock-lee': ['naruto', 'shippuden', 'boruto'],
-  'char-tenten': ['naruto', 'shippuden', 'boruto'],
-  'char-konohamaru': ['naruto', 'shippuden', 'boruto', 'movies'],
-  'char-sai': ['shippuden', 'boruto'],
-  'char-yamato': ['shippuden', 'boruto'],
-  'char-tsunade': ['naruto', 'shippuden', 'boruto'],
-  'char-iruka': ['naruto', 'shippuden', 'boruto'],
-  // Suna siblings (presenze ricorrenti fino a Boruto).
-  'char-gaara': ['naruto', 'shippuden', 'boruto', 'movies'],
-  'char-temari': ['naruto', 'shippuden', 'boruto'],
-  'char-kankuro': ['naruto', 'shippuden', 'boruto'],
-  // Akatsuki / antagonisti debuttati in Naruto P1 ma rilevanti anche dopo.
-  'char-itachi': ['naruto', 'shippuden'],
-  'char-kabuto': ['naruto', 'shippuden', 'boruto'],
-  'char-orochimaru': ['naruto', 'shippuden', 'boruto'],
-  'char-jiraiya': ['naruto', 'shippuden'],
-  // Kage tradizionali ricorrenti.
-  'char-killer-b': ['shippuden', 'boruto'],
-  'char-a': ['shippuden', 'boruto'],
-  'char-mei': ['shippuden', 'boruto'],
-  'char-chojuro': ['shippuden', 'boruto'],
-  'char-darui': ['shippuden', 'boruto'],
-  'char-kurotsuchi': ['shippuden', 'boruto'],
-  // Personaggi di Konoha presenti nell'era Boruto.
-  'char-guy': ['naruto', 'shippuden', 'boruto'],
-  'char-asuma': ['naruto', 'shippuden'],
-  'char-kurenai': ['naruto', 'shippuden', 'boruto'],
-};
-
-/** Restituisce le serie di un singolo arco. */
-export function arcSeries(arc: Pick<StoryArc, 'id' | 'order' | 'canonStatus' | 'canon'>): Series[] {
-  if (ARC_SERIES_OVERRIDES[arc.id]) return ARC_SERIES_OVERRIDES[arc.id];
+function arcSeriesFor(
+  arc: Pick<StoryArc, 'id' | 'order' | 'canonStatus' | 'canon'>,
+  cfg: SeriesConfig,
+): Series[] {
+  const override = cfg.arcOverrides?.[arc.id];
+  if (override) return override;
   const set: Series[] = [];
-  if (arc.order <= 5) set.push('naruto');
-  else if (arc.order <= 22) set.push('shippuden');
-  else set.push('boruto');
+  const band = cfg.arcOrder.find((b) => b.maxOrder === undefined || arc.order <= b.maxOrder);
+  if (band) set.push(band.series);
   const status = arc.canonStatus ?? arc.canon;
-  if (status === 'movie' && !set.includes('movies')) set.push('movies');
+  if (status === 'movie' && cfg.movieSeries && !set.includes(cfg.movieSeries)) set.push(cfg.movieSeries);
   return set;
+}
+
+/** Serie di un singolo arco (`null` se il mondo non ha il filtro Serie). */
+export function arcSeries(
+  arc: Pick<StoryArc, 'id' | 'order' | 'canonStatus' | 'canon'>,
+  dataset: WorldDataset,
+): Series[] | null {
+  const cfg = seriesConfigOf(dataset.world);
+  return cfg ? arcSeriesFor(arc, cfg) : null;
 }
 
 /**
  * Cache per mappa `arcId → Series[]` di un dataset.
  * Costruita lazy nelle funzioni di filtraggio.
  */
-function buildArcSeriesIndex(dataset: WorldDataset): Map<string, Series[]> {
+function buildArcSeriesIndex(dataset: WorldDataset, cfg: SeriesConfig): Map<string, Series[]> {
   const index = new Map<string, Series[]>();
   for (const arc of dataset.arcs) {
-    index.set(arc.id, arcSeries(arc));
+    index.set(arc.id, arcSeriesFor(arc, cfg));
   }
   return index;
 }
 
 /** Cache WeakMap così l'indice viene riusato senza ricalcolarlo. */
 const arcIndexCache = new WeakMap<WorldDataset, Map<string, Series[]>>();
-function arcIndexFor(dataset: WorldDataset): Map<string, Series[]> {
+function arcIndexFor(dataset: WorldDataset, cfg: SeriesConfig): Map<string, Series[]> {
   let idx = arcIndexCache.get(dataset);
   if (!idx) {
-    idx = buildArcSeriesIndex(dataset);
+    idx = buildArcSeriesIndex(dataset, cfg);
     arcIndexCache.set(dataset, idx);
   }
   return idx;
 }
 
+/** Tag dell'entità che aggiungono una serie (`SeriesConfig.tagSeries`). */
+function addTagSeries(set: Set<Series>, tags: string[] | undefined, cfg: SeriesConfig): void {
+  if (!cfg.tagSeries) return;
+  for (const tag of tags ?? []) {
+    const s = cfg.tagSeries[tag];
+    if (s) set.add(s);
+  }
+}
+
 /**
  * Deduce le serie di un'entità con `arcIds` (Character, Location, Team, Faction).
  *  - se `series` è già impostato a mano, vince
- *  - altrimenti unione delle serie dei suoi `arcIds`
- *  - se `canonStatus === 'movie'` aggiunge 'movies'
+ *  - altrimenti unione delle serie dei suoi `arcIds` (+ `tagSeries`)
+ *  - se `canonStatus === 'movie'` aggiunge `movieSeries`
  *  - se nulla è inferibile → tutte le serie (entità trasversale: non viene mai filtrata via)
  */
 function deriveFromArcs(
   entity: {
     series?: Series[];
     arcIds?: string[];
-    canonStatus?: import('@/types').CanonStatus;
+    canonStatus?: CanonStatus;
     tags?: string[];
   },
-  arcIndex: Map<string, Series[]>,
+  dataset: WorldDataset,
+  cfg: SeriesConfig,
 ): Series[] {
   if (entity.series && entity.series.length > 0) return entity.series;
+  const arcIndex = arcIndexFor(dataset, cfg);
   const set = new Set<Series>();
   for (const arcId of entity.arcIds ?? []) {
     const s = arcIndex.get(arcId);
     if (s) s.forEach((x) => set.add(x));
   }
-  // Tag manuali rapidi: i nuovi batch usano 'boruto-era'.
-  if ((entity.tags ?? []).includes('boruto-era')) set.add('boruto');
-  if (entity.canonStatus === 'movie') set.add('movies');
+  addTagSeries(set, entity.tags, cfg);
+  if (entity.canonStatus === 'movie' && cfg.movieSeries) set.add(cfg.movieSeries);
   // Fallback: trasversale → tutte le serie (non viene filtrato via).
-  if (set.size === 0) return ['naruto', 'shippuden', 'boruto', 'movies'];
+  if (set.size === 0) return [...cfg.options];
   return Array.from(set);
 }
 
@@ -164,18 +124,22 @@ function deriveFromArcs(
 export function characterSeries(
   character: Character,
   dataset: WorldDataset,
-): Series[] {
+): Series[] | null {
+  const cfg = seriesConfigOf(dataset.world);
+  if (!cfg) return null;
   if (character.series && character.series.length > 0) return character.series;
-  const override = CHARACTER_SERIES_OVERRIDES[character.id];
+  const override = dataset.seriesOverrides?.characters?.[character.id];
   if (override) return override;
-  return deriveFromArcs(character, arcIndexFor(dataset));
+  return deriveFromArcs(character, dataset, cfg);
 }
 
 /** Serie di una location. */
 export function locationSeries(
   location: Location,
   dataset: WorldDataset,
-): Series[] {
+): Series[] | null {
+  const cfg = seriesConfigOf(dataset.world);
+  if (!cfg) return null;
   return deriveFromArcs(
     {
       series: location.series,
@@ -183,7 +147,8 @@ export function locationSeries(
       canonStatus: location.canonStatus,
       tags: location.tags,
     },
-    arcIndexFor(dataset),
+    dataset,
+    cfg,
   );
 }
 
@@ -191,7 +156,9 @@ export function locationSeries(
 export function eventSeries(
   event: TimelineEvent,
   dataset: WorldDataset,
-): Series[] {
+): Series[] | null {
+  const cfg = seriesConfigOf(dataset.world);
+  if (!cfg) return null;
   if (event.series && event.series.length > 0) return event.series;
   const arcIds = event.arcId ? [event.arcId] : [];
   return deriveFromArcs(
@@ -201,23 +168,25 @@ export function eventSeries(
       canonStatus: event.canonStatus ?? event.canon,
       tags: event.tags,
     },
-    arcIndexFor(dataset),
+    dataset,
+    cfg,
   );
 }
 
 /** Serie di un jutsu. Deduce dai personaggi che lo usano. */
-export function jutsuSeries(jutsu: Jutsu, dataset: WorldDataset): Series[] {
+export function jutsuSeries(jutsu: Jutsu, dataset: WorldDataset): Series[] | null {
+  const cfg = seriesConfigOf(dataset.world);
+  if (!cfg) return null;
   if (jutsu.series && jutsu.series.length > 0) return jutsu.series;
-  const arcIndex = arcIndexFor(dataset);
   const set = new Set<Series>();
   for (const cid of jutsu.characterIds ?? []) {
     const ch = dataset.characters.find((c) => c.id === cid);
     if (!ch) continue;
-    for (const s of deriveFromArcs(ch, arcIndex)) set.add(s);
+    for (const s of deriveFromArcs(ch, dataset, cfg)) set.add(s);
   }
-  if ((jutsu.tags ?? []).includes('boruto-era')) set.add('boruto');
-  if (jutsu.canonStatus === 'movie') set.add('movies');
-  if (set.size === 0) return ['naruto', 'shippuden', 'boruto', 'movies'];
+  addTagSeries(set, jutsu.tags, cfg);
+  if (jutsu.canonStatus === 'movie' && cfg.movieSeries) set.add(cfg.movieSeries);
+  if (set.size === 0) return [...cfg.options];
   return Array.from(set);
 }
 
@@ -225,12 +194,15 @@ export function jutsuSeries(jutsu: Jutsu, dataset: WorldDataset): Series[] {
 export function factionSeries(
   faction: Faction,
   dataset: WorldDataset,
-): Series[] {
-  return deriveFromArcs(faction, arcIndexFor(dataset));
+): Series[] | null {
+  const cfg = seriesConfigOf(dataset.world);
+  return cfg ? deriveFromArcs(faction, dataset, cfg) : null;
 }
 
 /** Serie di un team. */
-export function teamSeries(team: Team, dataset: WorldDataset): Series[] {
+export function teamSeries(team: Team, dataset: WorldDataset): Series[] | null {
+  const cfg = seriesConfigOf(dataset.world);
+  if (!cfg) return null;
   return deriveFromArcs(
     {
       series: team.series,
@@ -238,18 +210,20 @@ export function teamSeries(team: Team, dataset: WorldDataset): Series[] {
       canonStatus: team.canonStatus,
       tags: team.tags,
     },
-    arcIndexFor(dataset),
+    dataset,
+    cfg,
   );
 }
 
 /**
  * `selected` è il filtro UI (vuoto = nessun filtro).
- * Restituisce true se `entitySeries` interseca `selected`.
+ * Restituisce true se `entitySeries` interseca `selected` (o se è `null`).
  */
 export function matchesSelectedSeries(
-  entitySeries: Series[],
+  entitySeries: Series[] | null,
   selected: Series[],
 ): boolean {
-  if (selected.length === 0) return true;
+  // `null`: il mondo non ha il filtro Serie → nessuna entità viene esclusa.
+  if (selected.length === 0 || entitySeries === null) return true;
   return entitySeries.some((s) => selected.includes(s));
 }

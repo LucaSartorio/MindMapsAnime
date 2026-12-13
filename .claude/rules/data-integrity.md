@@ -23,7 +23,7 @@ progress of a world live in `docs/world-pipeline/<slug>.md` (README there). Dete
 - **References by string `id`**: when adding/removing an entity update every referencing array; never rename an id
   (slugs and URLs derive from it). Use `buildIndexes` maps instead of repeated `.find()` in render.
 - **`WorldConfig` holds everything that varies per work** (power-system term/categories/attribute, hand seals, rank,
-  ranks, roles, nation/places/factions terms, featured, map markers), resolved through `src/lib/worldConfig.ts`;
+  ranks, roles, nation/places/factions terms, featured, map markers, series filter), resolved through `src/lib/worldConfig.ts`;
   label cascade config → known maps (`localization.ts`) → `humanizeId()`. Widened enum fields (`Jutsu.type`,
   `chakraNature`, `classification`, `Character.role`, `ninjaRank`, `Faction.type`) take free strings: never extend a
   global union for one world. Filter/legend options are derived from the data.

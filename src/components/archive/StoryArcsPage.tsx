@@ -51,7 +51,7 @@ export function StoryArcsPage({ dataset, resolved }: StoryArcsPageProps) {
     return [...dataset.arcs]
       .sort((a, b) => a.order - b.order)
       .filter((a) => {
-        if (!matchesSelectedSeries(arcSeries(a), filters.series)) return false;
+        if (!matchesSelectedSeries(arcSeries(a, dataset), filters.series)) return false;
         if (saga && getLocalizedText(a.saga, locale) !== saga) return false;
         if (q) {
           const desc = getLocalizedText(a.description, locale).toLowerCase();

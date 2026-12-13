@@ -1191,6 +1191,11 @@ export interface WorldConfig {
    * evidenziato in rosso dal filtro dedicato, come i Poneglyph di One Piece.
    */
   mapMarkers?: MapMarkerConfig[];
+  /**
+   * Filtro "Serie" (blocchi narrativi dell'opera, es. Naruto: Parte 1 ·
+   * Shippuden · Boruto · Film). Assente = il mondo non ha il filtro.
+   */
+  series?: SeriesConfig;
 }
 
 /** Un tipo di marcatore mappa derivato dai tag degli eventi. */
@@ -1295,6 +1300,14 @@ export interface WorldDataset {
   assets: AssetReference[];
   /** Slug pubblicati congelati (vedi `SeoSlugLock`). Obbligatorio per i mondi disponibili. */
   seoSlugs?: SeoSlugLock;
+  /**
+   * Serie esplicite per il filtro "Serie" (`WorldConfig.series`) di entità che
+   * il dataset non collega a tutti gli archi in cui compaiono. Valgono solo per
+   * l'entità stessa (non per le tecniche dedotte dai suoi utilizzatori) e solo
+   * se l'entità non ha già un `series`. Stanno nel dataset, caricato solo con
+   * il mondo, invece che in `WorldConfig`, che è nel JS iniziale di ogni pagina.
+   */
+  seriesOverrides?: { characters?: Record<string, Series[]> };
 }
 
 /* ------------------------------ Ricerca ------------------------------ */
@@ -1341,7 +1354,27 @@ export interface SearchResult {
  */
 export type Series = 'naruto' | 'shippuden' | 'boruto' | 'movies';
 
-export const ALL_SERIES: Series[] = ['naruto', 'shippuden', 'boruto', 'movies'];
+/**
+ * Come un mondo deriva le serie delle sue entità (`WorldConfig.series`,
+ * letto da `src/lib/series.ts`). Ordine di precedenza: `series` scritto
+ * sull'entità → `WorldDataset.seriesOverrides` → serie degli archi collegati
+ * (+ tag e film); se nulla è inferibile l'entità appartiene a tutte le `options`.
+ */
+export interface SeriesConfig {
+  /** Serie offerte dal filtro, nell'ordine dei chip. */
+  options: Series[];
+  /**
+   * Fasce di `StoryArc.order`: vince la prima con `order <= maxOrder`;
+   * l'ultima senza `maxOrder` copre il resto.
+   */
+  arcOrder: { maxOrder?: number; series: Series }[];
+  /** Serie aggiunta ai contenuti con `canonStatus: 'movie'`. */
+  movieSeries?: Series;
+  /** Tag di entità che aggiungono una serie (es. 'boruto-era' → 'boruto'). */
+  tagSeries?: Record<string, Series>;
+  /** Archi con serie esplicite (archi "ponte" fra due epoche). */
+  arcOverrides?: Record<string, Series[]>;
+}
 
 export interface MapFilters {
   locationTypes: LocationType[];

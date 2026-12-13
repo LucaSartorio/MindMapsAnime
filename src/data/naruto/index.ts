@@ -18,6 +18,7 @@ import { narutoCharactersBatch7 } from './charactersBatch7';
 import { narutoCharactersBatch8 } from './charactersBatch8';
 import { NARUTO_CHAKRA_OVERRIDES } from './charactersChakraOverrides';
 import { NARUTO_RELATION_OVERRIDES } from './charactersRelationOverrides';
+import { NARUTO_SERIES_OVERRIDES } from './charactersSeriesOverrides';
 import { narutoClans } from './clans';
 import { narutoFactions } from './factions';
 import { narutoClansExtra, narutoFactionsExtra } from './factionsExtra';
@@ -108,6 +109,7 @@ const narutoBaseDataset: WorldDataset = withSourceNames(withEventTags(withFactio
   // Slug SEO pubblicati (congelati): vedi src/seo/slug.ts e `npm run seo:slugs`.
   seoSlugs: narutoSlugs,
   world: naruto,
+  seriesOverrides: { characters: NARUTO_SERIES_OVERRIDES },
   mapLevels: narutoMapLevels,
   nations: [...narutoNations, ...narutoNationsBatch1],
   boundaries: narutoBoundaries,

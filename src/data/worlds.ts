@@ -24,6 +24,7 @@ import {
   JJK_TECHNIQUE_CATEGORIES,
 } from '@/data/jujutsukaisen/config';
 import { FMA_ABILITY_CATEGORIES, FMA_ROLES } from '@/data/fullmetalalchemist/config';
+import { NARUTO_SERIES } from '@/data/naruto/config';
 import { SL_ABILITY_CATEGORIES, SL_RANKS, SL_ROLES } from '@/data/sololeveling/config';
 
 /**
@@ -98,6 +99,7 @@ export const animeWorlds: AnimeWorld[] = [
         { id: 'jinchuriki', label: 'Jinchūriki' },
         { id: 'akatsuki', label: 'Akatsuki' },
       ],
+      series: NARUTO_SERIES,
       mapMarkers: [
         {
           id: 'life-and-death',
