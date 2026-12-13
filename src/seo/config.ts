@@ -19,6 +19,12 @@ export const SITE = {
   name: 'AniMapVerse',
   /** Separatore fra titolo di pagina e brand. */
   titleSeparator: ' | ',
+  /**
+   * Lunghezza massima del `<title>` completo (brand incluso). Oltre, le pagine
+   * entità usano il template compatto (`SeoStrings.compact`); `seo:check`
+   * segnala i titoli che la superano ancora.
+   */
+  titleMaxLength: 110,
   /** Immagine social di default (1200×630). */
   ogImage: '/og-image.png',
   ogImageWidth: 1200,

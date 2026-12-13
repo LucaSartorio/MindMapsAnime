@@ -387,6 +387,14 @@ export function clip(text: string, max: number): string {
  * Descrizione = testo reale dell'entità, tagliato solo a fine frase, + coda
  * contestuale se c'è spazio (completa o breve). Vedi `src/seo/description.ts`.
  */
+/**
+ * Title completo se, con il brand, sta in `SITE.titleMaxLength`; altrimenti la
+ * variante compatta. I title che già ci stanno non cambiano mai.
+ */
+function fitTitle(full: string, compact: () => string): string {
+  return withBrand(full).length <= SITE.titleMaxLength ? full : compact();
+}
+
 function describe(summary: string, tail: string, shortTail: string): string {
   return composeDescription(summary, { long: tail, short: shortTail });
 }
@@ -623,18 +631,19 @@ export function buildPageMeta(resolved: ResolvedPage): PageMeta {
         }
         case 'locations': {
           const l = e as Location;
-          title = S.location(name, getLocationTypeLabel(l.type, lang) || humanizeId(l.type), w);
+          title = fitTitle(S.location(name, getLocationTypeLabel(l.type, lang) || humanizeId(l.type), w), () => S.compact.location(name, w));
           description = describe(summary, S.locationTail(name, w), S.shortTail(w));
           break;
         }
         case 'factions': {
           const f = e as Faction;
-          title = S.faction(name, getFactionTypeLabel(String(f.type), lang) || humanizeId(String(f.type)), w);
+          const type = getFactionTypeLabel(String(f.type), lang) || humanizeId(String(f.type));
+          title = fitTitle(S.faction(name, type, w), () => S.compact.faction(name, type, w));
           description = describe(summary, S.factionTail(name, w), S.shortTail(w));
           break;
         }
         case 'arcs':
-          title = S.arc(name, w);
+          title = fitTitle(S.arc(name, w), () => S.compact.arc(name, w));
           description = describe(summary, S.arcTail(name, w), S.shortTail(w));
           break;
         case 'journeys':
@@ -642,7 +651,7 @@ export function buildPageMeta(resolved: ResolvedPage): PageMeta {
           description = describe(summary, S.journeyTail((e as Route).steps.length, w), S.shortTail(w));
           break;
         case 'abilities':
-          title = S.ability(name, getAbilityTerm(dataset.world, lang), w);
+          title = fitTitle(S.ability(name, getAbilityTerm(dataset.world, lang), w), () => S.compact.ability(name, getAbilityTerm(dataset.world, lang), w));
           description = describe(summary, S.abilityTail(name, w), S.shortTail(w));
           break;
         case 'regions':
