@@ -172,7 +172,7 @@ Branch `claude/elegant-hypatia-4rlcaw` (nessuna PR, nessun merge, `main` intatto
 `docs/performance/2026-12-13-m2-margin-recovery.md`; testi e diff approvati: `M2-APPROVAZIONI-PENDENTI.md`.
 
 - **Performance** (budget invariati), M1 → finale: JS critico home 170,6 → 164,8 KiB, mondo 220,0 → 214,2, mappa
-  508,1 → 502,3; CSS 11,4 → 12,1 (aumento accettato dall'owner: blocchi di variabili del tema chiaro). Le stringhe UI
+  508,1 → 502,4; CSS 11,4 → 12,1 (aumento accettato dall'owner: blocchi di variabili del tema chiaro). Le stringhe UI
   sono un chunk per lingua con preload a priorità normale (contato nel JS critico). Compromesso accettato: in Chromium
   reale (CPU 4×, 1,6 Mbps) LCP +68 ms mappa e +76 ms mondo, −24 ms home rispetto a M2 iniziale. Lighthouse `/map`
   mobile (mediana 6020 ms contro 5320 di M2, run molto dispersi) resta **non conclusivo**: la decisione si basa sull'A/B

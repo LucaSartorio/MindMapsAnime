@@ -993,7 +993,8 @@ async function main() {
         const label2 = await p
           .waitForFunction((l) => [...document.querySelectorAll('button[aria-haspopup="listbox"]')].some((b) => (b.getAttribute('aria-label') ?? '').startsWith(`${l}:`)), EN_UI.theme.label, { timeout: 10_000 })
           .then(() => true, () => false);
-        report(ok && label2 && errs.length === 0, `con la rete tornata: URL ${new URL(p.url()).pathname}, interfaccia inglese ${label2}`);
+        const stored = await p.evaluate(() => localStorage.getItem('animeInteractiveMaps.locale'));
+        report(ok && label2 && stored === 'en' && errs.length === 0, `con la rete tornata: URL ${new URL(p.url()).pathname}, interfaccia inglese ${label2}, preferenza ${stored}`);
         await ctx.close();
       }
 

@@ -20,8 +20,9 @@ export function lazyWithPreload<P>(
   let Loaded: ComponentType<P> | undefined;
   let pending: Promise<void> | undefined;
   const load = () => {
-    // Se il chunk non arriva la promessa fallita non resta in cache: la chiamata successiva riprova
-    // (recupero del boot in `src/main.tsx`, navigazioni successive).
+    // Se il chunk non arriva la promessa fallita non resta in cache: il prossimo `preload()` riprova (recupero del
+    // boot in `src/main.tsx`). Un componente GIÀ renderizzato con il chunk fallito resta invece nell'ErrorBoundary
+    // fino al ricaricamento (comportamento di `React.lazy`, invariato).
     pending ??= factory().then(
       (C) => {
         Loaded = C;
