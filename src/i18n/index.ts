@@ -72,16 +72,44 @@ const LAZY_RESOURCES: Record<SupportedLocale, () => Promise<ResourceModule>> = {
   es: () => import('./resources/es').then((m) => m.es),
 };
 
+/** Attesa prima del secondo tentativo: un errore di rete appena avvenuto si ripete se si riprova subito. */
+const RETRY_DELAY_MS = 600;
+/** Caricamenti in corso: chiamate concorrenti (cambio lingua + allineamento all'URL) condividono la stessa richiesta. */
+const inflight = new Map<SupportedLocale, Promise<void>>();
+
+function loadBundle(locale: SupportedLocale): Promise<ResourceModule> {
+  const load = LAZY_RESOURCES[locale];
+  // Un solo nuovo tentativo, poi l'errore risale al chiamante: nessun retry infinito qui. Un `import()` fallito
+  // viene richiesto di nuovo dal browser (specifica HTML, verificato in Chromium dopo 503 e dopo errore di rete).
+  return load().catch(
+    () => new Promise<ResourceModule>((resolve, reject) => setTimeout(() => load().then(resolve, reject), RETRY_DELAY_MS)),
+  );
+}
+
+/** Le stringhe UI di `locale` sono già disponibili (nessuna richiesta di rete). */
+export function hasLocaleResources(locale: SupportedLocale): boolean {
+  return i18n.hasResourceBundle(locale, 'translation');
+}
+
 /**
  * Carica (una volta) le risorse UI di una lingua e i testi del registro mondi in quella lingua
- * (`src/data/worldTexts/`).
+ * (`src/data/worldTexts/`). Rifiuta se le risorse UI non arrivano (dopo un nuovo tentativo): il chiamante tiene la
+ * lingua precedente (`useLocaleStore`) o l'HTML pre-renderizzato (`src/main.tsx`), mai le chiavi al posto dei testi.
+ * Dopo un errore la chiamata successiva riprova da capo.
  */
 export async function ensureLocaleResources(locale: SupportedLocale): Promise<void> {
   const worldTexts = ensureWorldTexts(locale);
-  const load = LAZY_RESOURCES[locale];
-  if (!i18n.hasResourceBundle(locale, 'translation')) {
-    const bundle = await load();
-    i18n.addResourceBundle(locale, 'translation', bundle, true, true);
+  if (!hasLocaleResources(locale)) {
+    let pending = inflight.get(locale);
+    if (!pending) {
+      pending = loadBundle(locale)
+        .then((bundle) => {
+          i18n.addResourceBundle(locale, 'translation', bundle, true, true);
+        })
+        .finally(() => inflight.delete(locale));
+      inflight.set(locale, pending);
+    }
+    await pending;
   }
   // Testi del registro non bloccanti: se il chunk non arriva, `getLocalizedText` ricade su EN.
   await worldTexts.catch(() => undefined);

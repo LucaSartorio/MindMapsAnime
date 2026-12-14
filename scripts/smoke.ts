@@ -16,6 +16,8 @@ import { isExplorerRequest, launchBrowser as launchWebGLBrowser, readExplorerRep
 import { SCENE_MANIFESTS } from '../src/features/explorer3d/launcher/manifests';
 import { animeWorlds, getWorldUrlSlug } from '../src/data/worlds';
 import { worldsWithMap } from '../src/seo/worldLinks';
+import { en as EN_UI } from '../src/i18n/resources/en';
+import { ja as JA_UI } from '../src/i18n/resources/ja';
 
 const PORT = 4188;
 const BASE = `http://localhost:${PORT}`;
@@ -845,6 +847,123 @@ async function main() {
       console.log(`  ✗ navigazione ordinaria: ${explorerHits.length} richieste a chunk 3D (${explorerHits.slice(0, 3).join(', ')})`);
     } else {
       console.log(`  ✓ navigazione ordinaria: nessuna richiesta 3D (${explorerReport ? explorerReport.chunks.length : 0} chunk 3D nella build)`);
+    }
+
+    // i18n: i chunk delle lingue non arrivano (rete instabile). Mai chiavi al posto dei testi: al boot resta l'HTML
+    // pre-renderizzato e si idrata quando le stringhe arrivano (nessun mismatch); un errore passeggero è assorbito dal
+    // nuovo tentativo; un cambio lingua fallito tiene la lingua precedente e non salva la preferenza; tentativi limitati.
+    {
+      const chunkOf = (lang: string) => new RegExp(`/assets/${lang}-[\\w-]+\\.js$`);
+      const consent = `try{localStorage.setItem('animeInteractiveMaps.cookieConsent',JSON.stringify({necessary:true,analytics:false,timestamp:new Date().toISOString(),version:2}));localStorage.setItem('animeInteractiveMaps.onboarding.v1','1')}catch(e){}`;
+      // Testo e nodo dell'HTML statico, fotografati prima che React parta.
+      const snapshot = `document.addEventListener('DOMContentLoaded',()=>{const r=document.getElementById('root');window.__ssrHtml=r.innerHTML;if(r.firstElementChild)r.firstElementChild.__ssr=true;});`;
+      const themeLabel = (p: import('playwright').Page) =>
+        p.locator(`button[aria-haspopup="listbox"][aria-label^="${EN_UI.theme.label}"], button[aria-haspopup="listbox"][aria-label^="${JA_UI.theme.label}"]`).first().getAttribute('aria-label', { timeout: 5_000 }).catch(() => null);
+      // Dopo l'idratazione l'etichetta del selettore tema include la scelta («Theme: Automatic»).
+      const hydratedNow = async (p: import('playwright').Page) => ((await themeLabel(p)) ?? '').includes(':');
+      const report = (ok: boolean, msg: string) => {
+        if (!ok) failures += 1;
+        console.log(`${ok ? '✓' : '✗'} i18n chunk non disponibile: ${msg}`);
+      };
+      const path = '/en/naruto';
+
+      // A. Il chunk della lingua non arriva mai al boot, poi la rete torna.
+      {
+        const ctx = await browser.newContext();
+        await ctx.addInitScript({ content: consent + snapshot });
+        const p = await ctx.newPage();
+        const errs: string[] = [];
+        p.on('pageerror', (e) => errs.push(e.message));
+        let blocked = true;
+        let requests = 0;
+        await p.route(chunkOf('en'), (r) => {
+          requests += 1;
+          return blocked ? r.abort('internetdisconnected') : r.continue();
+        });
+        await p.goto(`${BASE}${path}`, { waitUntil: 'load', timeout: 30_000 });
+        await p.waitForTimeout(2_000);
+        const kept = await p.evaluate(() => {
+          const r = document.getElementById('root')!;
+          return { same: r.innerHTML === (window as unknown as { __ssrHtml: string }).__ssrHtml, node: (r.firstElementChild as { __ssr?: boolean } | null)?.__ssr === true };
+        });
+        const hydratedEarly = await hydratedNow(p);
+        report(kept.same && kept.node && !hydratedEarly, `al boot resta l'HTML pre-renderizzato (DOM invariato ${kept.same}, nodo ${kept.node}, non idratato ${!hydratedEarly})`);
+        // Primo tentativo programmato a 3 s: poi nessuna richiesta fino al successivo (15 s), quindi nessun ciclo.
+        await p.waitForTimeout(3_500);
+        const afterFirstRetry = requests;
+        await p.waitForTimeout(4_000);
+        report(afterFirstRetry <= 6 && requests === afterFirstRetry, `tentativi limitati (${afterFirstRetry} richieste in 5,5 s, nessuna nei 4 s successivi)`);
+        blocked = false;
+        await p.evaluate(() => window.dispatchEvent(new Event('online')));
+        const recovered = await p
+          .waitForFunction(
+            (l) => [...document.querySelectorAll('button[aria-haspopup="listbox"]')].some((b) => (b.getAttribute('aria-label') ?? '').startsWith(`${l}:`)),
+            EN_UI.theme.label,
+            { timeout: 15_000 },
+          )
+          .then(() => true, () => false);
+        const node = await p.evaluate(() => (document.getElementById('root')!.firstElementChild as { __ssr?: boolean } | null)?.__ssr === true);
+        report(recovered && node && errs.length === 0, `al ritorno della rete idrata sull'HTML esistente (idratato ${recovered}, nessun mismatch ${node}, errori ${errs.length})`);
+        await ctx.close();
+      }
+
+      // B. Errore passeggero: falliscono il modulepreload e il primo `import()` (che altrimenti riuserebbe la richiesta
+      //    del preload); solo il nuovo tentativo di `ensureLocaleResources` riesce, la pagina parte normalmente.
+      {
+        const ctx = await browser.newContext();
+        await ctx.addInitScript({ content: consent + snapshot });
+        const p = await ctx.newPage();
+        const errs: string[] = [];
+        p.on('pageerror', (e) => errs.push(e.message));
+        let failed = 0;
+        await p.route(chunkOf('en'), (r) => (failed++ < 2 ? r.abort('internetdisconnected') : r.continue()));
+        await p.goto(`${BASE}${path}`, { waitUntil: 'load', timeout: 30_000 });
+        const ok = await p
+          .waitForFunction(
+            (l) => [...document.querySelectorAll('button[aria-haspopup="listbox"]')].some((b) => (b.getAttribute('aria-label') ?? '').startsWith(`${l}:`)),
+            EN_UI.theme.label,
+            { timeout: 10_000 },
+          )
+          .then(() => true, () => false);
+        const node = await p.evaluate(() => (document.getElementById('root')!.firstElementChild as { __ssr?: boolean } | null)?.__ssr === true);
+        report(ok && node && errs.length === 0, `errore passeggero assorbito dal nuovo tentativo (idratato ${ok}, nessun mismatch ${node}, errori ${errs.length})`);
+        await ctx.close();
+      }
+
+      // C. Cambio lingua con il chunk non disponibile: resta la lingua precedente, la preferenza non cambia; quando la
+      //    rete torna, la stessa scelta riesce.
+      {
+        const ctx = await browser.newContext({ viewport: { width: 1366, height: 800 } });
+        await ctx.addInitScript({ content: consent });
+        const p = await ctx.newPage();
+        const errs: string[] = [];
+        p.on('pageerror', (e) => errs.push(e.message));
+        let blocked = true;
+        await p.route(chunkOf('ja'), (r) => (blocked ? r.abort('internetdisconnected') : r.continue()));
+        await p.goto(`${BASE}${path}`, { waitUntil: 'networkidle', timeout: 30_000 });
+        await p.waitForFunction((l) => [...document.querySelectorAll('button[aria-haspopup="listbox"]')].some((b) => (b.getAttribute('aria-label') ?? '').startsWith(`${l}:`)), EN_UI.theme.label, { timeout: 15_000 });
+        const choose = async () => {
+          await p.getByRole('button', { name: EN_UI.languageSwitcher.label }).or(p.getByRole('button', { name: JA_UI.languageSwitcher.label })).first().click();
+          await p.getByRole('option', { name: EN_UI.languageSwitcher.japanese }).click();
+        };
+        await choose();
+        await p.waitForTimeout(2_000);
+        const kept = await themeLabel(p);
+        const stored = await p.evaluate(() => localStorage.getItem('animeInteractiveMaps.locale'));
+        const lang = await p.evaluate(() => document.documentElement.lang);
+        report(
+          (kept ?? '').startsWith(`${EN_UI.theme.label}:`) && stored !== 'ja' && errs.length === 0,
+          `cambio lingua fallito: resta l'inglese (${kept}, html lang ${lang}), preferenza non salvata (${stored}), errori ${errs.length}`,
+        );
+        blocked = false;
+        await choose();
+        const switched = await p
+          .waitForFunction((l) => [...document.querySelectorAll('button[aria-haspopup="listbox"]')].some((b) => (b.getAttribute('aria-label') ?? '').startsWith(`${l}:`)), JA_UI.theme.label, { timeout: 10_000 })
+          .then(() => true, () => false);
+        const stored2 = await p.evaluate(() => localStorage.getItem('animeInteractiveMaps.locale'));
+        report(switched && stored2 === 'ja' && errs.length === 0, `nuova scelta con la rete tornata: giapponese attivo ${switched}, preferenza ${stored2}`);
+        await ctx.close();
+      }
     }
 
     // Scene 3D pubbliche (`available`) nella build di produzione: pulsante nella scheda, nessun byte 3D prima del

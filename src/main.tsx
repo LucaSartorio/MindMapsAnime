@@ -32,18 +32,75 @@ function initialUiLocale(): SupportedLocale {
   return seoLocaleFor(preferred, worldOfPath(pathname)) === urlLang ? preferred : urlLang;
 }
 
+/** Tentativi di recupero se le stringhe UI non arrivano al boot (ms dopo il fallimento; poi ci si ferma). */
+const RECOVERY_DELAYS_MS = [3_000, 15_000, 60_000];
+
+/**
+ * Le stringhe UI non sono arrivate (anche dopo il nuovo tentativo di `ensureLocaleResources`): l'HTML
+ * pre-renderizzato resta com'è, leggibile e navigabile (i link sono `<a href>` veri, ogni pagina riparte da capo).
+ * Si idrata appena le stringhe arrivano: tentativi a 3 s, 15 s e 60 s, più uno a ogni ritorno della rete
+ * (`online`). Nessun ciclo: dopo l'ultimo tentativo la pagina resta statica. Il DOM non viene toccato prima, quindi
+ * l'idratazione tardiva coincide con l'HTML (nessun mismatch).
+ */
+function startWhenStringsArrive(locale: SupportedLocale, start: () => void) {
+  let done = false;
+  let busy = false;
+  let next = 0;
+  const onOnline = () => attempt(false);
+  const finish = () => {
+    done = true;
+    window.removeEventListener('online', onOnline);
+  };
+  function attempt(scheduled: boolean) {
+    if (done) return;
+    if (busy) {
+      // Un tentativo (da `online`) è già in corso: quello programmato passa al ritardo successivo.
+      if (scheduled) schedule();
+      return;
+    }
+    busy = true;
+    ensureLocaleResources(locale).then(
+      () => {
+        finish();
+        start();
+      },
+      () => {
+        busy = false;
+        if (scheduled) schedule();
+      },
+    );
+  }
+  function schedule() {
+    if (next < RECOVERY_DELAYS_MS.length) setTimeout(() => attempt(true), RECOVERY_DELAYS_MS[next++]);
+    else finish();
+  }
+  window.addEventListener('online', onOnline);
+  schedule();
+}
+
 async function boot() {
   const locale = initialUiLocale();
+  watchSystemTheme();
   // Risorse lingua + chunk/dataset della rotta PRIMA del primo render: così il
   // primo render client coincide con l'HTML pre-renderizzato (idratazione).
-  await Promise.all([
-    ensureLocaleResources(locale).catch(() => undefined),
+  const [stringsReady] = await Promise.all([
+    ensureLocaleResources(locale).then(
+      () => true,
+      () => false,
+    ),
     preloadRoute(window.location.pathname, locale),
   ]);
-  setLocaleNow(locale);
-  watchSystemTheme();
 
   const container = document.getElementById('root')!;
+  const start = () => mount(container, locale);
+  // Senza stringhe UI il render mostrerebbe le chiavi: si tiene l'HTML pre-renderizzato. Una pagina NON
+  // pre-renderizzata (solo `npm run dev`, dove i chunk sono locali) non ha alternative e parte comunque.
+  if (!stringsReady && container.firstElementChild) startWhenStringsArrive(locale, start);
+  else start();
+}
+
+function mount(container: HTMLElement, locale: SupportedLocale) {
+  setLocaleNow(locale);
   const app = (
     <React.StrictMode>
       <App />

@@ -563,7 +563,12 @@ on any missing or orphan key. Every locale is a chunk of its own loaded by `ensu
 (`LAZY_RESOURCES` in `src/i18n/index.ts`) before the first client render; the pre-render loads all of them
 (`src/entry-server.tsx`) and puts a normal-priority `modulepreload` of the page language's chunk in every page
 (`scripts/prerender.ts`, counted as critical JS by `perf:budget`): a visitor downloads only the language in use
-(home critical JS 172.3 → 164.3 KB brotli, 2026-12-13). The **URL language** (`/it`, `/en`) decides the content language; the stored
+(home critical JS 172.3 → 164.3 KB brotli, 2026-12-13). **When a locale chunk does not arrive** the UI never shows
+keys: `ensureLocaleResources` retries once (600 ms) and then rejects; at boot `src/main.tsx` keeps the pre-rendered
+HTML untouched (readable, real links) and hydrates only when the strings arrive (attempts at 3 / 15 / 60 s and on
+`online`, then it stops: no loop, and an untouched DOM means no hydration mismatch); a failed language change keeps
+the previous language and does not store the preference (`useLocaleStore`). Smoke scenarios "i18n chunk non
+disponibile" abort the chunk requests to verify all of this. The **URL language** (`/it`, `/en`) decides the content language; the stored
 UI preference is applied only when compatible (e.g. `ja` on `/en`), see `src/main.tsx`.
 
 **Source vs UI languages.** Datasets are authored only in the `SOURCE_LOCALES` (`it`/`en`); the four

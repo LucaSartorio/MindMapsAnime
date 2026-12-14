@@ -31,8 +31,19 @@ export function setLocaleNow(locale: SupportedLocale): void {
   if (useLocaleStore.getState().locale !== locale) useLocaleStore.setState({ locale });
 }
 
-async function applyLocale(locale: SupportedLocale): Promise<void> {
-  await ensureLocaleResources(locale);
+/**
+ * Carica le risorse e poi cambia lingua. Se il chunk non arriva (dopo il nuovo tentativo di
+ * `ensureLocaleResources`) resta attiva la lingua precedente, già caricata: mai chiavi al posto dei testi, nessun
+ * retry automatico. La scelta successiva dell'utente (o la prossima navigazione verso un URL in quella lingua)
+ * riprova. La preferenza si salva solo a caricamento riuscito.
+ */
+async function applyLocale(locale: SupportedLocale, persist: boolean): Promise<void> {
+  try {
+    await ensureLocaleResources(locale);
+  } catch {
+    return;
+  }
+  if (persist) persistLocale(locale);
   setLocaleNow(locale);
 }
 
@@ -42,11 +53,10 @@ export const useLocaleStore = createSnapshotStore<LocaleState>(() => ({
   locale: DEFAULT_LOCALE,
   availableLocales: SUPPORTED_LOCALES,
   setLocale: (locale) => {
-    persistLocale(locale);
-    void applyLocale(locale);
+    void applyLocale(locale, true);
   },
   syncLocale: (locale) => {
-    void applyLocale(locale);
+    void applyLocale(locale, false);
   },
   isLocaleSupported: (locale): locale is SupportedLocale =>
     (SUPPORTED_LOCALES as readonly string[]).includes(locale),
