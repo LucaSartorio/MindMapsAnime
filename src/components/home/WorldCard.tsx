@@ -5,6 +5,7 @@ import type { AnimeWorld } from '@/types';
 import { useLocaleStore } from '@/store/useLocaleStore';
 import { getLocalizedText } from '@/utils/localization';
 import { WORLD_LOGO_SIZES_ATTR, resolveWorldLogo, resolveWorldLogoSize, resolveWorldLogoSrcSet } from '@/utils/entityImage';
+import { countWorldScenes } from '@/features/explorer3d/launcher/manifests';
 import { loadWorldDataset } from '@/data/registry';
 import { getTagLabel } from '@/lib/tagLabels';
 import { CATALOG_GENRE_TAGS } from '@/lib/homeCatalog';
@@ -12,12 +13,13 @@ import { cn } from '@/lib/cn';
 import { mapPath, worldPath } from '@/seo/paths';
 import { useSeoLang } from '@/seo/useSeoLang';
 import { WorldRoute } from '@/routes/lazyPages';
+import { LOGO_LEGIBILITY } from './homeStyle';
 
 interface WorldCardProps {
   world: AnimeWorld;
   /** Le prime card sono sopra la piega: il logo non va caricato in lazy. */
   eager?: boolean;
-  /** Mondo in evidenza (quello della Hero): occupa 2 colonne da lg. */
+  /** Mondo in evidenza (quello della Hero): occupa 2 colonne da sm. */
   featured?: boolean;
   /** Card oltre le prime 12: presente nell'HTML (SSR incluso) ma `hidden` finché non si preme "Mostra altri". */
   hidden?: boolean;
@@ -25,12 +27,48 @@ interface WorldCardProps {
   index: number;
 }
 
+const MAP_ICON = (
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.6} strokeLinecap="round" strokeLinejoin="round" aria-hidden className="h-4 w-4 shrink-0">
+    <path d="M3 6.5l6-2.5 6 2.5 6-2.5v13.5l-6 2.5-6-2.5-6 2.5z" />
+    <path d="M9 4v13.5M15 6.5V20" />
+  </svg>
+);
+const PEOPLE_ICON = (
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.6} strokeLinecap="round" strokeLinejoin="round" aria-hidden className="h-4 w-4 shrink-0">
+    <circle cx="9" cy="8" r="3.2" />
+    <path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6" />
+    <circle cx="17" cy="9" r="2.5" />
+    <path d="M17 14c2.3 0 4 1.8 4 4.5" />
+  </svg>
+);
+const PIN_ICON = (
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.6} strokeLinecap="round" strokeLinejoin="round" aria-hidden className="h-4 w-4 shrink-0">
+    <path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11z" />
+    <circle cx="12" cy="10" r="2.4" />
+  </svg>
+);
+
 /**
- * Copertina del mondo: sfondo tematico + logo del manga.
- * Il logo si aggiunge come drop-in in `src/assets/worlds/logos/<slug>.<ext>`;
- * in assenza resta il solo sfondo tematico.
+ * Sfondo della copertina. Con artwork (`homeData.art`): immagine responsive, nessun logo. Senza: sfondo tematico +
+ * logo del manga (drop-in in `src/assets/worlds/logos/<slug>.<ext>`) nella parte alta, così non tocca il titolo.
  */
-function WorldCover({ world, eager }: { world: AnimeWorld; eager?: boolean }) {
+function WorldCover({ world, eager, featured }: { world: AnimeWorld; eager?: boolean; featured?: boolean }) {
+  const art = homeData.art[world.id];
+  if (art) {
+    return (
+      <img
+        src={art.card480}
+        srcSet={`${art.card480} 480w, ${art.card960} 960w`}
+        sizes={featured ? '(min-width: 1024px) 640px, (min-width: 640px) 100vw, 100vw' : '(min-width: 1024px) 310px, (min-width: 640px) 50vw, 100vw'}
+        width={480}
+        height={270}
+        alt=""
+        loading="lazy"
+        decoding="async"
+        className="absolute inset-0 h-full w-full object-cover transition group-hover:scale-105 motion-reduce:transition-none"
+      />
+    );
+  }
   const { primary, accent } = world.theme;
   const logo = resolveWorldLogo(world.slug);
   const logoSize = resolveWorldLogoSize(world.slug);
@@ -58,7 +96,7 @@ function WorldCover({ world, eager }: { world: AnimeWorld; eager?: boolean }) {
         <rect width="400" height="240" fill={`url(#p-${world.id})`} />
       </svg>
       {logo && (
-        <div className="absolute inset-0 flex items-center justify-center px-7 pt-6 pb-14">
+        <div className="absolute inset-x-0 top-0 bottom-[38%] flex items-center justify-center px-6 pt-3">
           <img
             src={logo}
             srcSet={logoSrcSet}
@@ -70,10 +108,11 @@ function WorldCover({ world, eager }: { world: AnimeWorld; eager?: boolean }) {
             decoding="async"
             style={
               world.theme.logoScale
-                ? { transform: `scale(${world.theme.logoScale})` }
-                : undefined
+                ? { ...LOGO_LEGIBILITY, transform: `scale(${world.theme.logoScale})` }
+                : LOGO_LEGIBILITY
             }
-            className="h-auto w-auto max-h-[72%] max-w-[86%] object-contain drop-shadow-[0_2px_14px_rgba(0,0,0,0.65)]"
+            // Un solo filtro per tutti i loghi: alone chiaro sottile + ombra scura, leggibile anche se il logo è nero.
+            className="h-auto w-auto max-h-[78%] max-w-[80%] object-contain"
           />
         </div>
       )}
@@ -97,6 +136,7 @@ export function WorldCard({ world, eager, featured, hidden, index }: WorldCardPr
   const counts = homeData.counts[world.id];
   const genres = world.tags.filter((tag) => (CATALOG_GENRE_TAGS as readonly string[]).includes(tag)).slice(0, 3);
   const format = new Intl.NumberFormat(locale);
+  const has3d = countWorldScenes(world.id) > 0;
   // Prefetch del chunk dataset al primo hover/focus/touch: al click la mappa
   // apre senza attesa (il loader ha cache + dedup, chiamarlo più volte è ok).
   const prefetch = () => {
@@ -110,58 +150,76 @@ export function WorldCard({ world, eager, featured, hidden, index }: WorldCardPr
       hidden={hidden}
       data-catalog-index={index}
       className={cn(
-        'relative rounded-xl border border-line bg-surface transition hover:border-interactive hover:-translate-y-0.5 motion-reduce:transition-none motion-reduce:hover:translate-y-0',
-        featured && 'lg:col-span-2',
+        'relative flex flex-col overflow-hidden rounded-xl border border-line bg-surface transition hover:border-interactive hover:-translate-y-0.5 motion-reduce:transition-none motion-reduce:hover:translate-y-0',
+        featured && 'sm:col-span-2',
       )}
     >
-      <Link to={worldPath(lang, world)} className="group flex h-full flex-col rounded-xl" {...handlers}>
-        {/* Fondo scuro proprio: la copertina è semitrasparente e nel tema chiaro lascerebbe trasparire la card. */}
+      <Link
+        to={worldPath(lang, world)}
+        className="group flex h-full flex-col rounded-xl focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-interactive"
+        {...handlers}
+      >
+        {/* Fondo scuro proprio (`theme-dark`): il testo sulla copertina non dipende dal tema del sito. */}
         <div
           className={cn(
-            'theme-dark relative aspect-[16/9] shrink-0 overflow-hidden rounded-t-xl bg-page',
-            featured && 'lg:aspect-[21/9]',
+            'theme-dark relative overflow-hidden bg-page',
+            featured ? 'aspect-[16/9] sm:aspect-auto sm:flex-1 sm:min-h-[11rem]' : 'aspect-[16/9] shrink-0',
           )}
         >
-          <WorldCover world={world} eager={eager} />
-          <div className="absolute bottom-0 inset-x-0 bg-gradient-to-t from-page/95 via-page/70 to-transparent p-4">
-            <h3 className="font-display text-2xl text-fg-strong drop-shadow-lg">{title}</h3>
+          <WorldCover world={world} eager={eager} featured={featured} />
+          {has3d && (
+            <span className="absolute left-3 top-3 rounded border border-line bg-page/80 px-1.5 py-0.5 font-mono text-[10px] font-medium uppercase tracking-[0.08em] text-fg-strong">
+              {t('home.card3dBadge')}
+            </span>
+          )}
+          {/* Angolo in alto a destra (44×44) lasciato vuoto: riservato al pulsante "preferito" di M7. */}
+          <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-page via-page/75 to-transparent px-4 pb-3 pt-10">
             {world.subtitle && (
-              <p className="text-xs font-mono tracking-wide text-fg">{getLocalizedText(world.subtitle, locale)}</p>
+              <p className="font-mono text-[11px] uppercase tracking-[0.08em] text-fg line-clamp-1">
+                {getLocalizedText(world.subtitle, locale)}
+              </p>
             )}
+            <h3 className={cn('font-sans font-bold text-lg leading-tight text-fg-strong', featured && 'sm:text-2xl')}>
+              {title}
+            </h3>
           </div>
         </div>
-        <div className="flex flex-1 flex-col gap-3 p-4">
+        <div className={cn('flex flex-1 flex-col gap-3 px-4 pb-3 pt-3', featured && 'sm:flex-none')}>
           {genres.length > 0 && (
-            <div className="flex flex-wrap gap-1.5">
-              {genres.map((tag) => (
-                <span
-                  key={tag}
-                  className="rounded-full border border-line bg-surface-raised px-2.5 py-0.5 text-[11px] font-medium uppercase text-fg"
-                >
-                  {getTagLabel(tag, locale)}
-                </span>
-              ))}
-            </div>
+            <p className="text-xs text-fg">{genres.map((tag) => getTagLabel(tag, locale)).join(' · ')}</p>
           )}
           {counts && (
-            <p className="text-sm text-fg">
-              {t('home.cardCharacters', { n: format.format(counts.characters) })}
-              {' · '}
-              {t('home.cardLocations', { n: format.format(counts.locations) })}
-            </p>
+            <ul className="flex flex-wrap gap-x-4 gap-y-1 text-sm text-fg-strong tabular-nums">
+              {[
+                { icon: MAP_ICON, n: counts.maps, label: 'home.cardMaps' },
+                { icon: PEOPLE_ICON, n: counts.characters, label: 'home.cardCharacters' },
+                { icon: PIN_ICON, n: counts.locations, label: 'home.cardLocations' },
+              ].map(({ icon, n, label }) => (
+                <li key={label} className="inline-flex items-center gap-1.5">
+                  <span className="text-fg-muted">{icon}</span>
+                  <span aria-hidden>{format.format(n)}</span>
+                  <span className="sr-only">{t(label, { n: format.format(n) })}</span>
+                </li>
+              ))}
+            </ul>
           )}
-          <span className="mt-auto pt-1 text-sm font-semibold text-interactive group-hover:underline">
-            {t('home.cardOpen')} <span aria-hidden>→</span>
-          </span>
+          {/* Riga del footer: stessa altezza del link "Mappa" (h-9, bottom-3) che le sta sopra. */}
+          <div className="mt-auto flex items-center border-t border-line pr-12 pt-3">
+            <span className="inline-flex h-9 items-center text-sm font-semibold text-interactive group-hover:underline">
+              {t('home.cardOpen')} <span aria-hidden>→</span>
+            </span>
+          </div>
         </div>
       </Link>
       <Link
         to={mapPath(lang, world)}
-        className="absolute bottom-3 right-3 inline-flex min-h-9 items-center rounded-lg border border-line bg-surface-raised px-3 text-sm font-semibold text-fg-strong hover:border-interactive"
+        className="absolute bottom-3 right-3 inline-flex h-9 w-9 items-center justify-center rounded-lg border border-line bg-surface-raised text-fg-strong hover:border-interactive focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-interactive"
         {...handlers}
       >
-        {t('home.cardMap')}
-        <span className="sr-only"> — {title}</span>
+        {MAP_ICON}
+        <span className="sr-only">
+          {t('home.cardMap')} — {title}
+        </span>
       </Link>
     </li>
   );

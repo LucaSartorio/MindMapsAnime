@@ -29,6 +29,9 @@ export const homePath = (lang: SeoLocale) => `/${lang}`;
 /** Ancora della sezione mondi nella home (stessa pagina, nessun URL nuovo): footer e bottom bar mobile. */
 export const HOME_WORLDS_ID = 'worlds-heading';
 export const homeWorldsPath = (lang: SeoLocale) => `${homePath(lang)}#${HOME_WORLDS_ID}`;
+/** Ancora della sezione Discover della home (link "Discover" dell'header). Frammento: nessun URL nuovo. */
+export const HOME_DISCOVER_ID = 'discover-heading';
+export const homeDiscoverPath = (lang: SeoLocale) => `${homePath(lang)}#${HOME_DISCOVER_ID}`;
 export const staticPagePath = (lang: SeoLocale, page: StaticPage) => `/${lang}/${page}`;
 /** Ancora della sezione "come segnalare un errore" nella pagina About (stessa pagina, nessun URL nuovo). */
 export const ABOUT_CORRECTIONS_ID = 'corrections';

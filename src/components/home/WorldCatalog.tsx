@@ -9,6 +9,7 @@ import { getTagLabel } from '@/lib/tagLabels';
 import {
   CATALOG_INITIAL_VISIBLE,
   availableGenreTags,
+  featuredAt,
   filterCatalog,
   orderCatalog,
   sliceCatalog,
@@ -20,6 +21,7 @@ import { getLocalizedText } from '@/utils/localization';
 import { FilterChip } from '@/components/filters/FilterChip';
 import { EmptyState } from '@/components/common/EmptyState';
 import { WorldCard } from './WorldCard';
+import { SectionHead } from './SectionHead';
 
 const AVAILABLE = animeWorlds.filter((w) => w.status === 'available');
 const COMING_SOON = animeWorlds.filter((w) => w.status === 'coming_soon');
@@ -42,18 +44,19 @@ export function WorldCatalog() {
   const [expanded, setExpanded] = useState(false);
   const listRef = useRef<HTMLUListElement>(null);
 
-  const ordered = useMemo(
-    () => orderCatalog(AVAILABLE, (w) => getLocalizedText(w.title, locale), locale, homeData.heroWorldId),
+  // Alfabetico → filtri/ricerca → solo dopo l'ordine con il mondo in evidenza in terza posizione.
+  const alphabetical = useMemo(
+    () => orderCatalog(AVAILABLE, (w) => getLocalizedText(w.title, locale), locale),
     [locale],
   );
   const matches = useMemo(() => {
-    let list = filterCatalog(ordered, { genres, only3d }, countWorldScenes);
+    let list = filterCatalog(alphabetical, { genres, only3d }, countWorldScenes);
     if (query.trim()) {
       const ids = new Set(searchWorlds(query, list, locale).map((r) => r.id));
       list = list.filter((w) => ids.has(w.id));
     }
-    return list;
-  }, [ordered, genres, only3d, query, locale]);
+    return orderCatalog(list, (w) => getLocalizedText(w.title, locale), locale, homeData.heroWorldId);
+  }, [alphabetical, genres, only3d, query, locale]);
 
   const filtering = query.trim().length > 0 || genres.length > 0 || only3d;
   const slice = sliceCatalog(matches.length, { expanded, filtering });
@@ -76,29 +79,43 @@ export function WorldCatalog() {
   const showFilters = GENRES.length > 0 || HAS_3D;
 
   return (
-    <div className="max-w-6xl mx-auto px-6 pt-12 pb-16">
+    <div className="max-w-[82rem] mx-auto px-6 pt-12 pb-16">
       <section aria-labelledby={HOME_WORLDS_ID} className="flex flex-col gap-6">
-        <header className="flex items-end justify-between flex-wrap gap-4">
-          <div>
-            <h2 id={HOME_WORLDS_ID} className="font-display text-2xl md:text-3xl text-fg-strong scroll-mt-4">
-              {t('home.worldsHeading')}
-            </h2>
-            <p className="text-sm text-fg max-w-md">{t('home.worldsLead')}</p>
-          </div>
-          <div className="w-full sm:w-72">
-            <label htmlFor="search-worlds" className="sr-only">
-              {t('home.searchLabel')}
-            </label>
+        <SectionHead
+          index="01"
+          eyebrow={t('home.collectionEyebrow')}
+          id={HOME_WORLDS_ID}
+          title={t('home.worldsHeading')}
+          lead={t('home.worldsLead')}
+        />
+
+        <div>
+          <label htmlFor="search-worlds" className="sr-only">
+            {t('home.searchLabel')}
+          </label>
+          <div className="relative">
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth={1.8}
+              strokeLinecap="round"
+              aria-hidden
+              className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-fg-muted"
+            >
+              <circle cx="11" cy="11" r="7" />
+              <path d="M20 20l-3.5-3.5" />
+            </svg>
             <input
               id="search-worlds"
               type="search"
               value={query}
               onChange={(e) => setQuery(e.target.value)}
               placeholder={t('home.searchWorldsPlaceholder')}
-              className="field"
+              className="field pl-10 w-full"
             />
           </div>
-        </header>
+        </div>
 
         {showFilters && (
           <div role="group" aria-label={t('home.filtersLabel')} className="flex flex-wrap items-center gap-2">
@@ -129,14 +146,14 @@ export function WorldCatalog() {
         </p>
 
         {matches.length > 0 ? (
-          <ul ref={listRef} className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+          <ul ref={listRef} className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {matches.map((w, i) => (
               <WorldCard
                 key={w.id}
                 world={w}
                 index={i}
                 eager={i < 3}
-                featured={i === 0 && w.id === homeData.heroWorldId}
+                featured={featuredAt(matches, i, homeData.heroWorldId)}
                 hidden={i >= slice.visibleCount}
               />
             ))}
@@ -174,22 +191,36 @@ export function WorldCatalog() {
         )}
 
         {COMING_SOON.length > 0 && (
-          // Riga compatta di link HTML reali alle pagine "in arrivo" (nessuna griglia). In M8 punterà alla Roadmap.
-          <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1 text-sm text-fg">
-            <span className="font-semibold text-fg-strong">{t('home.comingSoonLabel')}</span>
-            <ul className="flex flex-wrap gap-x-4 gap-y-1">
+          // Disclosure nativa: i link restano nell'HTML prerenderato e funzionano senza JS. Temporanea fino a M8 (tab Roadmap).
+          <details className="group rounded-xl border border-line bg-surface">
+            <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between gap-3 px-4 text-sm font-semibold text-fg-strong [&::-webkit-details-marker]:hidden">
+              {t('home.comingSoonSummary', { count: COMING_SOON.length })}
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth={2}
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                aria-hidden
+                className="h-4 w-4 shrink-0 transition group-open:rotate-180 motion-reduce:transition-none"
+              >
+                <path d="M6 9l6 6 6-6" />
+              </svg>
+            </summary>
+            <ul className="flex flex-wrap gap-x-4 gap-y-2 px-4 pb-4">
               {COMING_SOON.map((w) => (
                 <li key={w.id}>
                   <Link
                     to={worldPath(lang, w)}
-                    className="inline-flex min-h-6 items-center text-interactive underline underline-offset-2 hover:text-fg-strong"
+                    className="inline-flex min-h-6 items-center text-sm text-interactive underline underline-offset-2 hover:text-fg-strong"
                   >
                     {getLocalizedText(w.title, locale)}
                   </Link>
                 </li>
               ))}
             </ul>
-          </div>
+          </details>
         )}
       </section>
     </div>

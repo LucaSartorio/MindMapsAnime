@@ -20,6 +20,29 @@ import { utcDay } from '../../src/lib/homeDiscovery';
 export const BUILD_DAY_FILE = 'node_modules/.cache/animapverse/home-build-day.json';
 const BUILD_DAY_MAX_AGE_MS = 2 * 60 * 60 * 1000;
 
+/**
+ * Un valore `asset:<percorso assoluto>` nel JSON di `scripts/home-data.ts` diventa un import `?url&no-inline` (file
+ * con hash in `dist/assets`, mai un data URI dentro il JS): il modulo virtuale contiene solo URL.
+ */
+const ASSET_PREFIX = 'asset:';
+
+export function toModule(value: unknown): string {
+  const imports: string[] = [];
+  const ids = new Map<string, string>();
+  const json = JSON.stringify(value, (_key, v: unknown) => {
+    if (typeof v !== 'string' || !v.startsWith(ASSET_PREFIX)) return v;
+    const file = v.slice(ASSET_PREFIX.length);
+    let id = ids.get(file);
+    if (!id) {
+      id = `__home_asset_${ids.size}`;
+      ids.set(file, id);
+      imports.push(`import ${id} from ${JSON.stringify(`${file}?url&no-inline`)};`);
+    }
+    return `\u0000${id}\u0000`;
+  });
+  return `${imports.join('\n')}\nexport default ${json.replace(/"\\u0000(__home_asset_\d+)\\u0000"/g, '$1')};`;
+}
+
 const HOME_DATA = 'virtual:home-data';
 const HOME_DISCOVERY = 'virtual:home-discovery';
 
@@ -79,8 +102,8 @@ export function homeData(options: HomeDataOptions): Plugin {
       return undefined;
     },
     load(id) {
-      if (id === `\0${HOME_DATA}`) return `export default ${JSON.stringify(compute().data)};`;
-      if (id === `\0${HOME_DISCOVERY}`) return `export default ${JSON.stringify(compute().pool)};`;
+      if (id === `\0${HOME_DATA}`) return toModule(compute().data);
+      if (id === `\0${HOME_DISCOVERY}`) return toModule(compute().pool);
       return undefined;
     },
   };

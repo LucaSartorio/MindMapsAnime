@@ -32,7 +32,7 @@ function pool(worldIds: string[], withTrivia: string[] = []): DiscoverPool {
     names: { en: 'c' },
     text: { en: 'fact' },
   }));
-  return { worldIds, characters, locations, trivia };
+  return { worldIds, worldImages: {}, characters, locations, trivia };
 }
 
 const DAYS = Array.from({ length: 60 }, (_, i) => new Date(Date.UTC(2026, 11, 1 + i)).toISOString().slice(0, 10));
@@ -80,9 +80,17 @@ test('character and place come from the pool and use different salts', () => {
 });
 
 test('empty pool yields nulls, no worlds throws', () => {
-  const t = pickDiscoverToday({ worldIds: ['a'], characters: [], locations: [], trivia: [] }, DAYS[0]);
-  assert.deepEqual([t.character, t.place, t.curiosity], [null, null, null]);
+  const t = pickDiscoverToday({ worldIds: ['a'], worldImages: {}, characters: [], locations: [], trivia: [] }, DAYS[0]);
+  assert.deepEqual([t.worldImage, t.character, t.place, t.curiosity], [null, null, null, null]);
   assert.throws(() => pickHeroWorldId([], DAYS[0]));
+});
+
+test('the discover world carries its image when the pool has one', () => {
+  const p = { ...pool(['a', 'b', 'c', 'd']), worldImages: { a: { kind: 'map' as const, src: '/a.webp' } } };
+  for (const day of DAYS) {
+    const t = pickDiscoverToday(p, day);
+    assert.deepEqual(t.worldImage, t.worldId === 'a' ? { kind: 'map', src: '/a.webp' } : null);
+  }
 });
 
 test('pickName falls back to English', () => {

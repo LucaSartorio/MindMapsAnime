@@ -8,6 +8,8 @@ import {
   CATALOG_INITIAL_VISIBLE,
   availableGenreTags,
   filterCatalog,
+  CATALOG_FEATURED_INDEX,
+  featuredAt,
   orderCatalog,
   sliceCatalog,
   type CatalogWorld,
@@ -48,16 +50,37 @@ test('slice: the first render is deterministic (same input, same output)', () =>
   assert.deepEqual(sliceCatalog(50, { expanded: false, filtering: false }), sliceCatalog(50, { expanded: false, filtering: false }));
 });
 
-test('order: alphabetical by title with the locale, featured first, input untouched', () => {
+test('order: alphabetical by title with the locale, featured third, input untouched', () => {
+  for (const n of [13, 50, 100]) {
+    const list = worlds(n);
+    const before = list.map((w) => w.id).join();
+    for (const id of ['w0', 'w2', `w${n - 1}`]) {
+      const out = orderCatalog(list, (w) => w.title, 'en', id);
+      assert.equal(list.map((w) => w.id).join(), before);
+      assert.equal(out[CATALOG_FEATURED_INDEX].id, id);
+      assert.equal(out.length, n);
+      assert.ok(featuredAt(out, CATALOG_FEATURED_INDEX, id));
+      assert.equal(out.filter((w, i) => featuredAt(out, i, id)).length, 1);
+      const rest = out.filter((w) => w.id !== id).map((w) => w.title);
+      assert.deepEqual(rest, [...rest].sort((a, b) => a.localeCompare(b, 'en')));
+    }
+  }
   const list = worlds(13);
-  const before = list.map((w) => w.id).join();
   const out = orderCatalog(list, (w) => w.title, 'en', 'w5');
-  assert.equal(list.map((w) => w.id).join(), before);
-  assert.equal(out[0].id, 'w5');
-  const rest = out.slice(1).map((w) => w.title);
+  const rest = out.filter((w) => w.id !== 'w5').map((w) => w.title);
   assert.deepEqual(rest, [...rest].sort((a, b) => a.localeCompare(b, 'en')));
   assert.equal(out.length, 13);
   assert.deepEqual(orderCatalog(list, (w) => w.title, 'en', 'missing').map((w) => w.title), list.map((w) => w.title).sort());
+});
+
+test('featured: never shown when filters leave too few cards to fill the row before it', () => {
+  for (const n of [1, 2]) {
+    const out = orderCatalog(worlds(n), (w) => w.title, 'en', 'w0');
+    assert.equal(out.filter((w, i) => featuredAt(out, i, 'w0')).length, 0);
+  }
+  const filtered = orderCatalog(worlds(13), (w) => w.title, 'en', 'w5').filter((w) => w.id !== 'w0');
+  // Dopo un filtro il mondo in evidenza può scivolare fuori posizione: allora è una card normale.
+  assert.ok(filtered.every((w, i) => !featuredAt(filtered, i, 'w5') || i === CATALOG_FEATURED_INDEX));
 });
 
 test('order: Intl collation follows the locale', () => {

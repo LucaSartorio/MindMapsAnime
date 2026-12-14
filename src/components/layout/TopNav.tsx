@@ -14,7 +14,7 @@ import { WorldTabs, type WorldTab } from '@/components/layout/WorldTabs';
 import { ThemeSwitcher } from '@/components/theme/ThemeSwitcher';
 import { LanguageSwitcher } from '@/components/i18n/LanguageSwitcher';
 import { useSeoLang } from '@/seo/useSeoLang';
-import { categoryPath, homePath, langFromPath, mapPath, parseSeoPath, staticPagePath, worldPath } from '@/seo/paths';
+import { categoryPath, homeDiscoverPath, homePath, homeWorldsPath, langFromPath, mapPath, parseSeoPath, staticPagePath, worldPath } from '@/seo/paths';
 import { worldHasCategory } from '@/seo/metadata';
 
 /** Evento con cui altri componenti (bottom bar mobile) chiedono l'apertura della ricerca dell'header. */
@@ -172,6 +172,12 @@ export function TopNav() {
         ]
       : [];
   const activeKey = inWorld ? activeWorldTabKey(parsed) : null;
+  // Sezioni del sito: Home / Mondi / Scopri (le ultime due sono ancore della home).
+  const siteItems = [
+    { key: 'home', to: homePath(lang), label: t('nav.homeShort'), current: parsed.kind === 'home' },
+    { key: 'worlds', to: homeWorldsPath(lang), label: t('nav.worlds'), current: false },
+    { key: 'discover', to: homeDiscoverPath(lang), label: t('nav.discover'), current: false },
+  ];
 
   return (
     <header className="app-header sticky top-0 z-30 border-b border-line bg-nav/90 backdrop-blur-md">
@@ -213,7 +219,29 @@ export function TopNav() {
             <WorldTabs tabs={worldItems} activeKey={activeKey} />
           </>
         ) : (
-          <div className="flex-1" />
+          // Sezioni del sito (V15): ancore della home nella lingua SEO del visitatore.
+          <nav aria-label={t('nav.sections')} className="hidden min-w-0 flex-1 justify-center md:flex">
+            <ul className="flex items-center gap-6">
+              {siteItems.map((item) => (
+                <li key={item.key}>
+                  <Link
+                    to={item.to}
+                    aria-current={item.current ? 'page' : undefined}
+                    className={cn(
+                      'relative inline-flex h-9 items-center whitespace-nowrap text-[13px] font-semibold rounded-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-interactive',
+                      item.current
+                        ? 'text-interactive'
+                        : 'text-fg hover:text-fg-strong',
+                    )}
+                  >
+                    {item.label}
+                    {/* Sottolineatura della voce attiva dentro il link h-9: l'altezza della riga non cambia. */}
+                    {item.current && <span aria-hidden className="absolute inset-x-0 bottom-1 h-0.5 bg-interactive" />}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </nav>
         )}
 
         {/* DESTRA: ricerca + utility compatte + lingua + menu mobile. */}
@@ -311,6 +339,23 @@ export function TopNav() {
           className="md:hidden border-t border-line bg-nav"
         >
           <ul className="px-2 py-2 grid grid-cols-2 gap-1">
+            {siteItems.map((item) => (
+              <li key={item.key}>
+                <Link
+                  to={item.to}
+                  aria-current={item.current ? 'page' : undefined}
+                  onClick={() => toggleMobileNav()}
+                  className={cn(
+                    'block px-3 py-2 rounded-md text-sm',
+                    item.current
+                      ? 'bg-chakra-500/20 text-chakra-100'
+                      : 'text-ink-200 hover:text-fg-strong hover:bg-ink-800/70',
+                  )}
+                >
+                  {item.label}
+                </Link>
+              </li>
+            ))}
             {worldItems.map((item) => (
               <li key={item.key}>
                 <Link

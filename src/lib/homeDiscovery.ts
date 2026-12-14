@@ -8,6 +8,19 @@ import type { SupportedLocale } from '../types/i18n';
 /** Testo per lingua: `en` sempre presente, le altre lingue solo se diverse dall'inglese. */
 export type NameMap = { en: string } & Partial<Record<Exclude<SupportedLocale, 'en'>, string>>;
 
+/**
+ * Immagine di una tessera Discover. `src` è un URL già risolto da Vite (nello script di build è il percorso del
+ * file su disco: `scripts/vite/homeDataPlugin.ts` lo trasforma in import `?url`).
+ *  - `image`: immagine reale esistente (drop-in del luogo/personaggio o artwork del mondo), intera;
+ *  - `map`: anteprima della mappa del mondo, ritagliata attorno a `focus` (frazioni 0–1 del piano del luogo);
+ *  - `placeholder`: segnaposto SVG del progetto (ritratto composto o motivo del mondo), generato al build.
+ */
+export interface DiscoverImage {
+  kind: 'image' | 'map' | 'placeholder';
+  src: string;
+  focus?: { x: number; y: number };
+}
+
 export interface DiscoverEntry {
   worldId: string;
   kind: 'character' | 'location';
@@ -15,6 +28,7 @@ export interface DiscoverEntry {
   /** Slug pubblicato (segmento finale di `/{lang}/{world}/{characters|locations}/{slug}`). */
   slug: string;
   names: NameMap;
+  image?: DiscoverImage;
 }
 
 export interface DiscoverTrivia {
@@ -28,6 +42,8 @@ export interface DiscoverTrivia {
 export interface DiscoverPool {
   /** Mondi disponibili, ordinati per id. */
   worldIds: string[];
+  /** Immagine della tessera mondo (artwork 960 px o anteprima mappa ≤ 64 KiB), solo per i mondi che ne hanno una. */
+  worldImages: Record<string, DiscoverImage>;
   characters: DiscoverEntry[];
   locations: DiscoverEntry[];
   trivia: DiscoverTrivia[];
@@ -35,6 +51,7 @@ export interface DiscoverPool {
 
 export interface DiscoverToday {
   worldId: string;
+  worldImage: DiscoverImage | null;
   character: DiscoverEntry | null;
   place: DiscoverEntry | null;
   curiosity: DiscoverTrivia | null;
@@ -44,8 +61,23 @@ export interface HomeStats {
   worlds: number;
   characters: number;
   locations: number;
-  arcs: number;
-  events: number;
+  /**
+   * Mappe interattive: livelli di mappa (mappa del mondo + sotto-mappe navigabili) con uno sfondo e almeno un luogo
+   * collocato. Non è il numero di mondi: un mondo ha di norma più mappe.
+   */
+  maps: number;
+}
+
+/** Varianti WebP di un artwork del mondo (`scripts/world-art.py`): URL risolti da Vite. */
+export interface WorldArt {
+  /** Hero mobile 4:5, 640×800. */
+  heroMobile: string;
+  /** Hero 21:9, 1280×550 e 1920×820. */
+  hero1280: string;
+  hero1920: string;
+  /** Card 16:9, 480×270 e 960×540 (card in evidenza e Discover). */
+  card480: string;
+  card960: string;
 }
 
 export interface HomeData {
@@ -53,10 +85,12 @@ export interface HomeData {
   buildDay: string;
   stats: HomeStats;
   /** Conteggi per mondo (chiave: `AnimeWorld.id`), per le card del catalogo. */
-  counts: Record<string, { characters: number; locations: number }>;
+  counts: Record<string, { characters: number; locations: number; maps: number }>;
+  /** Artwork del restyling, solo per i mondi che li hanno (tutte e cinque le varianti, entro i tetti di peso). */
+  art: Record<string, WorldArt>;
   heroWorldId: string;
-  /** Anteprima mappa del mondo della Hero (file ≤ 64 KiB), se esiste: `file` = nome senza estensione. */
-  heroPreview: { file: string; width: number; height: number } | null;
+  /** Anteprima attenuata della mappa del mondo della Hero (≤ 16 KiB, ripiego senza artwork): URL e dimensioni. */
+  heroPreview: { src: string; width: number; height: number } | null;
   discoverToday: DiscoverToday;
 }
 
@@ -112,6 +146,7 @@ export function pickDiscoverToday(pool: DiscoverPool, day: string): DiscoverToda
   const worldId = pickDiscoverWorldId(pool.worldIds, day);
   return {
     worldId,
+    worldImage: pool.worldImages[worldId] ?? null,
     character: pickFrom(pool.characters, day, 'character'),
     place: pickFrom(pool.locations, day, 'place'),
     curiosity: pickFrom(

@@ -399,9 +399,9 @@ async function main() {
       console.log(`${ok ? '✓' : '✗'} HTTP 404=${r404.status} · legacy ${legacy.status} → ${legacy.headers.get('location')}`);
     }
 
-    // Interazione: filtri del catalogo in homepage (M3; il vecchio "Mostra tutti" dei mondi "in arrivo" non esiste
-    // più: i Coming Soon sono una riga di link). Un filtro attivo restringe le card visibili e si annulla con un
-    // secondo clic; la riga Coming Soon resta fatta di link reali. "12 + Mostra altri" è coperto da
+    // Interazione: filtri del catalogo in homepage (M3). Un filtro attivo restringe le card visibili e si annulla con
+    // un secondo clic. I Coming Soon sono un <details> nativo (fino a M8): chiuso al caricamento, con i link reali già
+    // nell'HTML (crawlabili senza JS), e si apre al clic sul summary. "12 + Mostra altri" è coperto da
     // scripts/home-catalog.test.ts (oggi i mondi disponibili sono meno di 12).
     {
       await page.goto(`${BASE}/en`, { waitUntil: 'networkidle', timeout: 30_000 });
@@ -429,11 +429,45 @@ async function main() {
         await page.waitForTimeout(150);
       }
       const comingSoonLinks = await section.locator('a[href^="/en/"]:not([href$="/map"])').count();
-      const ok = before >= 5 && narrowed > 0 && pressed === 'true' && restored === before && comingSoonLinks > before;
+      const details = section.locator('details');
+      const closedAtLoad = (await details.count()) === 1 && !(await details.evaluate((d) => (d as HTMLDetailsElement).open));
+      const linksInDetails = await details.locator('a[href^="/en/"]').count();
+      await details.locator('summary').click();
+      const opened = await details.evaluate((d) => (d as HTMLDetailsElement).open);
+      const linkVisible = linksInDetails > 0 && (await details.locator('a[href^="/en/"]').first().isVisible());
+      const ok =
+        before >= 5 && narrowed > 0 && pressed === 'true' && restored === before && comingSoonLinks > before &&
+        closedAtLoad && linksInDetails >= 1 && opened && linkVisible;
       if (!ok) failures += 1;
       console.log(
-        `${ok ? '✓' : '✗'} homepage filtri catalogo: ${before} → ${narrowed} (aria-pressed=${pressed}) → ${restored} · link mondi + in arrivo ${comingSoonLinks}`,
+        `${ok ? '✓' : '✗'} homepage filtri catalogo: ${before} → ${narrowed} (aria-pressed=${pressed}) → ${restored} · link mondi + in arrivo ${comingSoonLinks} · in arrivo <details> chiuso=${closedAtLoad} link=${linksInDetails} aperto=${opened}/${linkVisible}`,
       );
+    }
+
+    // Header V15 (M3): link di sezione Home / Worlds / Discover fuori dai mondi (desktop). Da una pagina interna
+    // "Discover" riporta alla sezione della home nella stessa lingua e la porta in vista; Home è la pagina corrente.
+    {
+      // Viewport predefinito (1280×720, desktop): i link di sezione sono visibili da `md`.
+      await page.goto(`${BASE}/it/about`, { waitUntil: 'networkidle', timeout: 30_000 });
+      const nav = page.locator('header nav[aria-label] a[href="/it#discover-heading"]');
+      const hasLinks =
+        (await page.locator('header a[href="/it"]').count()) >= 1 &&
+        (await page.locator('header a[href="/it#worlds-heading"]').count()) >= 1 &&
+        (await nav.count()) === 1;
+      if (hasLinks) await nav.click();
+      await page.waitForURL('**/it#discover-heading', { timeout: 10_000 }).catch(() => {});
+      await page.waitForTimeout(400);
+      const inView = await page
+        .locator('#discover-heading')
+        .evaluate((el) => {
+          const r = el.getBoundingClientRect();
+          return r.top >= 0 && r.top < window.innerHeight;
+        })
+        .catch(() => false);
+      const homeCurrent = await page.locator('header nav[aria-label] a[href="/it"][aria-current="page"]').count();
+      const ok = hasLinks && inView && homeCurrent === 1;
+      if (!ok) failures += 1;
+      console.log(`${ok ? '✓' : '✗'} header sezioni: link=${hasLinks} · Discover in vista=${inView} · Home corrente=${homeCurrent}`);
     }
 
     // Selettore lingua: dalla pagina entità EN a quella IT equivalente.

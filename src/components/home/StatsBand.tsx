@@ -1,14 +1,55 @@
+import type { ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 import homeData from 'virtual:home-data';
 import { useLocaleStore } from '@/store/useLocaleStore';
+import { cn } from '@/lib/cn';
+
+const SVG = {
+  viewBox: '0 0 24 24',
+  fill: 'none',
+  stroke: 'currentColor',
+  strokeWidth: 1.6,
+  strokeLinecap: 'round',
+  strokeLinejoin: 'round',
+  'aria-hidden': true,
+  className: 'h-6 w-6 md:h-7 md:w-7 shrink-0 text-interactive',
+} as const;
+
+const ICONS: Record<string, ReactNode> = {
+  worlds: (
+    <svg {...SVG}>
+      <circle cx="12" cy="12" r="9" />
+      <path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z" />
+    </svg>
+  ),
+  characters: (
+    <svg {...SVG}>
+      <circle cx="9" cy="8" r="3.2" />
+      <path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6" />
+      <circle cx="17" cy="9" r="2.5" />
+      <path d="M17 14c2.3 0 4 1.8 4 4.5" />
+    </svg>
+  ),
+  locations: (
+    <svg {...SVG}>
+      <path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11z" />
+      <circle cx="12" cy="10" r="2.4" />
+    </svg>
+  ),
+  maps: (
+    <svg {...SVG}>
+      <path d="M3 6.5l6-2.5 6 2.5 6-2.5v13.5l-6 2.5-6-2.5-6 2.5z" />
+      <path d="M9 4v13.5M15 6.5V20" />
+    </svg>
+  ),
+};
 
 /** Numeri reali dei mondi disponibili, calcolati al build (`virtual:home-data`): stessi valori in SSR e client. */
 const ITEMS = [
   { key: 'worlds', label: 'home.statWorlds' },
   { key: 'characters', label: 'home.statCharacters' },
   { key: 'locations', label: 'home.statLocations' },
-  { key: 'arcs', label: 'home.statArcs' },
-  { key: 'events', label: 'home.statEvents' },
+  { key: 'maps', label: 'home.statMaps' },
 ] as const;
 
 export function StatsBand() {
@@ -18,16 +59,31 @@ export function StatsBand() {
   const format = new Intl.NumberFormat(locale);
   return (
     <section aria-label={t('home.statsLabel')} className="border-y border-line bg-surface">
-      <dl className="max-w-6xl mx-auto px-6 py-6 grid grid-cols-2 sm:grid-cols-5 gap-x-6 gap-y-5">
-        {ITEMS.map(({ key, label }) => (
-          <div key={key} className="flex flex-col-reverse items-center text-center">
-            <dt className="text-sm text-fg">{t(label)}</dt>
-            <dd className="font-display text-3xl font-bold text-fg-strong tabular-nums">
-              {format.format(homeData.stats[key])}
-            </dd>
-          </div>
-        ))}
-      </dl>
+      <div className="max-w-[82rem] mx-auto px-6">
+        <dl className="grid grid-cols-2 md:grid-cols-4">
+          {ITEMS.map(({ key, label }, i) => (
+            <div
+              key={key}
+              className={cn(
+                'flex items-center gap-3 px-3 py-4 md:py-5 border-line',
+                // Mobile 2×2: bordo destro sulle colonne di sinistra, inferiore sulla prima riga.
+                i % 2 === 0 && 'border-r',
+                i < 2 && 'border-b md:border-b-0',
+                // Desktop: bordo destro su tutte tranne l'ultima.
+                i === ITEMS.length - 1 ? 'md:border-r-0' : 'md:border-r',
+              )}
+            >
+              {ICONS[key]}
+              <div className="flex flex-col-reverse">
+                <dt className="text-xs text-fg">{t(label)}</dt>
+                <dd className="font-sans font-bold text-2xl md:text-[2.125rem] leading-[1.12] tracking-tight tabular-nums text-interactive">
+                  {format.format(homeData.stats[key])}
+                </dd>
+              </div>
+            </div>
+          ))}
+        </dl>
+      </div>
     </section>
   );
 }
