@@ -383,9 +383,11 @@ dalle ancore) · `997d7f0` (il build verifica le misure delle varianti).
     - aggiunto il focus sulla sezione raggiunta dalle ancore;
     - aggiunto il controllo delle misure degli artwork.
 
-**Proposta, non applicata:** estendere `perf:budget` a tutte le varianti `srcset` e `<picture><source>` della home.
-Oggi controlla solo `<img src>`. Il diff è nel report di chiusura; è stato provato su una variante gonfiata a 68 KB
-(intercettata) e sulla build reale (OK).
+**Estensione di `perf:budget`, applicata dopo l'approvazione dell'owner (commit `4aa4cfe`):**
+- ora controlla tutte le varianti `srcset` e `<picture><source>` e i preload di immagini di ogni home localizzata;
+- è stata provata su una variante gonfiata a 68 KB, che viene intercettata, e sulla build reale, che passa.
+
+La copertura è descritta in "Gate tecnici".
 
 **Limiti e note per le milestone successive:**
 - Il master sintetico è di luminosità media (picco 173/255). Prima di committare gli artwork reali va ripetuta la
@@ -481,12 +483,37 @@ Hero, con SSIM 0,74-0,91 e blocchi visibili. L'AVIF (Pillow, speed 4, qualità d
 - **Proposta, non applicata:** nel JS critico solo l'artwork della Hero, il resto nel chunk lazy (oppure percorsi
   deterministici con una sola versione di build).
 
+**Ottimizzazioni registrate per M9 (decisione dell'owner, non implementate):**
+- **Variante card a 720 px.** Da valutare in M9 misurando il risparmio reale sui diversi DPR: 1, 1,5, 1,75, 2 e 3,
+  sui viewport mobile e tablet. Oggi sul mobile 1,75× le copertine scelgono la 960×540. I tetti di peso restano
+  invariati.
+- **Architettura dei metadati artwork.** Oggi tutti gli URL sono nel JS critico della home. Va rivalutata prima di
+  arrivare a circa 60 mondi, oppure prima se il margine residuo del JS critico lo rende necessario. Opzioni:
+  - solo l'artwork della Hero nel JS critico;
+  - percorsi deterministici con una sola versione di build.
+
+**Limiti residui, documentati:**
+- **Compatibilità AVIF e fallback.** Senza supporto AVIF (Safari < 16,4, circa 5%) l'artwork non si decodifica.
+  Restano gradiente e velo, il testo resta leggibile e non compare l'icona di immagine rotta. Non esiste una variante
+  di ripiego: con i tetti invariati un WebP non è di qualità accettabile.
+- **Hero mobile di Naruto.** È la variante più morbida (q22, SSIM 0,778). A 2× si nota, sotto il velo della Hero.
+  Rigenerarla richiede un master meno ricco di texture o un tetto diverso, e il tetto resta invariato.
+- **Decodifica AVIF su dispositivi lenti.** Non ancora misurata. Da verificare in M9 su dispositivi reali e, dopo il
+  rilascio, con Speed Insights.
+- **Rotazione giornaliera della Hero.** Il mondo della Hero si sceglie con la data UTC del build, quindi la Preview e
+  la produzione mostrano il mondo del giorno in cui sono state costruite. Discover segue invece la data del client
+  (chunk lazy). Ognuno dei 10 mondi è stato verificato come Hero con build di test.
+- **Lighthouse e dispositivi reali.** Rinviati alla regressione completa di M9. In M3 il riferimento è la misura
+  reale in Chromium (CPU 4×, rete mobile).
+- **Diritti degli artwork.** Non verificati, da chiarire prima del rilascio pubblico (M10). Nessuna licenza è
+  attribuita: il registro elenca gli elementi riconducibili ai franchise.
+
 **Falso positivo del contrasto: causa individuata.**
 - Lo scenario è il menu lingua aperto, tema chiaro, 390 px.
 - La griglia di occlusione 5×2 campiona solo i centri delle celle. Il pannello del menu copre i 5 px superiori del
   titolo "Solo Leveling", sopra la prima fila di centri, quindi il testo risulta tutto visibile e il ritaglio
   include il bianco del pannello (1:1).
-- **Proposta, non applicata, l'audit è invariato:** sondare i bordi del testo a 1 px, una sonda per colonna, e
+- **Correzione: principio approvato dall'owner, diff esatto in attesa di approvazione** (l'audit è invariato fino ad allora): sondare i bordi del testo a 1 px, una sonda per colonna, e
   restringere il ritaglio con la ricerca binaria esistente.
 - Provata sull'audit chiaro: "Solo Leveling" viene misurato sulla parte visibile a 18,53:1 e gli altri scenari
   provati restano invariati. È più precisa, non più permissiva.
@@ -502,14 +529,14 @@ Hero, con SSIM 0,74-0,91 e blocchi visibili. L'AVIF (Pillow, speed 4, qualità d
 | 6 | MapShell, timeline, pannelli, touch e link 3D | map-engineer + frontend in sequenza / QA + 3D | coordinate e percorsi identici, livelli e marker, deep links, no Three.js eager |
 | 7 | Ricerca globale, My Universe, backup, Surprise Me | frontend / QA + security | indice lazy, alias/locali, spoiler, storage versionato e input non fidato |
 | 8 | What's New/Roadmap, partners, community, PWA | frontend / QA + SEO + security | link reali, form esistenti, disclosure, cache e deploy isolation |
-| 9 | Preview integrata e regressione completa | orchestratore / specialist review | tutti i gate, confronto baseline, revisione owner con dati reali |
+| 9 | Preview integrata e regressione completa | orchestratore / specialist review | tutti i gate, confronto baseline, revisione owner con dati reali; Lighthouse e dispositivi reali, decodifica AVIF, variante card 720 px (risparmio per DPR), metadati artwork prima di circa 60 mondi |
 | 10 | Rilascio | owner | approvazione esplicita distinta; piano rollback, verifica post-deploy |
 
 Sequenziare scritture sulle stesse aree. Milestone con commit coerenti, test mirati prima del gate completo. Non introdurre feature flag permanente o framework nuovo senza motivazione. Sincronizzare main senza perdere aggiornamenti social, verificare conflitti e aggiornare baseline solo per cambi indipendenti documentati. Preview privata/non indicizzabile mediante configurazione verificata, senza applicare noindex alle pagine di produzione. Non creare deploy, progetto Vercel o nuovi permessi senza richiesta.
 
 ## Gate tecnici
 
-Budget attuali rilevati in `scripts/perf-budget.mjs`: JS critical Brotli 175 KiB home, 230 world, 540 map; eager 175 home, 540 world/map; CSS Brotli 13 KiB; font preload ≤2; ogni `<img>` homepage in `/assets/` ≤64 KiB; DOM ≤15.500 elementi; preview mappa minima ≤170 KiB; raster mappa senza preview ≤400 KiB. Non aumentare budget né aggiornare baseline SEO per far passare il restyling. Controllare anche risorse fuori dalla copertura del guard. Obiettivi CWV p75: LCP ≤2,5 s, INP ≤200 ms, CLS ≤0,1. Misure lab (mediana di 3 con condizioni identiche) non equivalgono a field data e non sono gate CI rigidi nel repo.
+Budget attuali rilevati in `scripts/perf-budget.mjs`: JS critical Brotli 175 KiB home, 230 world, 540 map; eager 175 home, 540 world/map; CSS Brotli 13 KiB; font preload ≤2; immagini della home ≤64 KiB (copertura in "Budget, semantica e margini"); DOM ≤15.500 elementi; preview mappa minima ≤170 KiB; raster mappa senza preview ≤400 KiB. Non aumentare budget né aggiornare baseline SEO per far passare il restyling. Controllare anche risorse fuori dalla copertura del guard. Obiettivi CWV p75: LCP ≤2,5 s, INP ≤200 ms, CLS ≤0,1. Misure lab (mediana di 3 con condizioni identiche) non equivalgono a field data e non sono gate CI rigidi nel repo.
 
 **[Misurato M1] Budget, semantica e margini.** I budget coincidono con `scripts/perf-budget.mjs`. I massimi
 misurati in M1 (`docs/redesign-v15/baseline/2026-12-13-M1-baseline.md`) sostituiscono le stime nei commenti dello
@@ -522,8 +549,17 @@ script (159,0 / 11,1 KiB, non più attuali):
 - Regola: ogni milestone non peggiora questi valori e li migliora dove può. Ogni aggiunta al bundle iniziale si
   compensa (sostituzione e riuso) oppure va in un chunk lazy: multiverso, ricerca globale, preferiti e tutto ciò che
   non serve al primo render.
-- Il controllo immagini legge solo l'attributo `src` dei `<img>` sotto `/assets/`, nella sola home `en`/`it`. Non
-  copre `srcset`, `<picture>`, sfondi CSS, altri percorsi né le altre lingue.
+- Copertura delle immagini. In M1 il controllo leggeva solo `<img src>` sotto `/assets/`, nelle home `en` e `it`.
+  Dal commit `4aa4cfe` copre, su ogni home localizzata (`/` più le alternative hreflang: en, it, es, fr), ogni
+  riferimento a immagine dell'HTML:
+  - `<img src>` e `srcset`;
+  - `<picture><source srcset>`;
+  - i preload di immagini.
+
+  Ne valida la grammatica di `srcset`, e ogni file locale deve esistere in `dist/` e restare ≤ 64 KiB
+  (`scripts/perf-budget-images.mjs`, test `scripts/perf-budget-images.test.mjs`). Restano fuori le immagini CSS,
+  quelle caricate solo a runtime e quelle di altri domini. Il limite `<img>` caricabile subito resta sulle home
+  `en`/`it`.
 - Il campione di pagine comprende ogni tipo di pagina dei mondi pubblicati, in `en` e `it`, più la home.
 
 - `npm run claude:validate`, `npm run -s claude:bench -- --base <sha>` per config, nessuna nuova warning, crescita contesto sempre caricato ≤2% salvo motivazione accettata. Misure token solo se richieste, non dedurre token da caratteri.
