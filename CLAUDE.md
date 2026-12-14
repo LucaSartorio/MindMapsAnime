@@ -96,8 +96,9 @@ check. `scripts/*.ts` run with `tsx --tsconfig scripts/tsconfig.json` (they impo
 - **SSR-safety**: the first render is identical on server and client (no `window`/`localStorage` during render,
   browser-only UI behind `useHydrated`); a new `ActiveModal` kind is registered in `ModalDeepLink`.
 - **Generated files are never hand-edited**: `src/data/<world>/slugs.ts`, `src/data/translationIndex.ts`, overlay
-  `*.meta.json`, pin coordinates written by `scripts/mapgen/*.py` (edit the generator), social `catalog/`,
-  `history/`, `publication/applied/` (`.claude/settings.json` denies those edits).
+  `*.meta.json`, pin coordinates written by `scripts/mapgen/*.py` (edit the generator), world accents
+  `src/lib/worldAccents.generated.ts` (`scripts/world-accents.ts --write`), social `catalog/`, `history/`,
+  `publication/applied/` (`.claude/settings.json` denies those edits).
 - **Social engine is internal**: `src/` never imports `tools/social-engine` or Remotion; the repository never
   publishes; production state changes only through its pipeline (`social-safety.md`).
 - **Copyright**: no downloaded or traced official artwork, no copied prose; every `AssetReference` has `license`,

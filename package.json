@@ -27,6 +27,7 @@
     "claude:posture:update": "node .claude/hooks/posture.mjs --write",
     "audit:a11y": "node scripts/a11y-audit.mjs",
     "audit:contrast": "node scripts/a11y-contrast.mjs",
+    "test:audits": "node --test scripts/a11y-own-checks.test.mjs scripts/a11y-contrast-scan.test.mjs",
     "smoke": "npm run build && tsx --tsconfig scripts/tsconfig.json scripts/smoke.ts",
     "extract:boundaries": "tsx --tsconfig scripts/tsconfig.json scripts/extract-boundaries.ts",
     "find:dots": "tsx --tsconfig scripts/tsconfig.json scripts/find-red-dots.ts",

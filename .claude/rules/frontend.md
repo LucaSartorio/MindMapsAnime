@@ -25,7 +25,9 @@ How it works (decisions, measurements): `docs/ARCHITECTURE.md` › Frontend. Vis
 - **Theme**: light/dark/system. The inline script in `index.html` (its hash is in the `vercel.json` CSP; change both
   together) sets `data-theme` before paint; React never reads the preference during render, the selector mounts
   after hydration. World accents come from `AnimeWorld.theme` through the build-time generated tokens (text,
-  controls, links); raw accents are decorative only; no dataset edit for colour.
+  controls, links) in `src/lib/worldAccents.generated.ts` (never hand-edited: `npx tsx --tsconfig
+  scripts/tsconfig.json scripts/world-accents.ts --write`, checked by `validate:data`); raw accents are decorative
+  only; no dataset edit for colour.
 - **Store contract**: one `activeModal` at a time; a new `ActiveModal` kind must be added to `ModalDeepLink.KINDS` +
   `entityExists` + `openModal`, or it silently closes. Filters (`FiltersDrawer`, which data) and layers
   (`LayersDrawer`, what is visible) stay separate and mutually exclusive in `useUiStore`. Result counts only through
@@ -43,7 +45,10 @@ How it works (decisions, measurements): `docs/ARCHITECTURE.md` › Frontend. Vis
   Overview and resets the previous world's context; deep links are never redirected.
 - **Mobile navigation**: the site bottom bar (V15) is shown only on routes without `ToolRail` and is never stacked
   with it; fixed bars, header and cookie banner pad with `env(safe-area-inset-*)` (needs `viewport-fit=cover`); one
-  scroll container (the `AppShell`), no document scroll behind it; long titles wrap in all six locales, never clipped.
+  scroll container (`#app-scroll` in `AppShell`, holding `<main>` and the footer; on `/map` `<main>` scrolls and the
+  wrapper is `display: contents`), no document scroll behind it; content that a fixed bar can cover keeps room for
+  it (footer `max-md:pb-*`), so a focused control is never hidden (WCAG 2.4.11, `audit:a11y` footer scenarios);
+  long titles wrap in all six locales, never clipped.
 - **Map shell**: tools live in `ToolRail` (desktop rail below the zoom `<Controls>`, mobile bottom nav ≥ 44 px, `aria-pressed`);
   no "reset view" tool (fit-view exists). On mobile closed pills are hidden (`max-md:hidden`), one floating panel
   at a time (`onMobileToolClick`), footer and site bottom bar hidden on `/map` (links in the ☰ menu); the sticky header

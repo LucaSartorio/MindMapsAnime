@@ -44,6 +44,9 @@ own metadata; the SEO layer (`src/seo/`) is data-driven: never hand-write SEO fo
   ratings, dates, authors or ownership. Sitemaps carry no `lastmod` without a per-URL source.
 - **SSR-safety**: identical server/first-client render; route chunks via `lazyWithPreload` in `src/routes/lazyPages.tsx`;
   one `<h1>` per page. Technical routes (`/og/*`, `/share/*`, `/social/*`, `/render/*`) are never indexable.
+- **Page content lives in `<main>`**: `seo:check` measures text and contextual links only inside `<main>` (minus
+  nav/footer), so shell links (header, grouped footer, mobile bottom bar) never count toward thin-content or
+  internal-link thresholds; never move page content out of `<main>` or shell links into it to pass a check.
 - **Baseline** (`scripts/seo-baseline.json`, compared by `seo:check`): mass drops in indexable pages, noindex or
   canonical surges, and template text/link losses per lang|world|type are blocking; sudden growth is a warning that
   needs a quality check. Intended change → `npm run seo:baseline` after the build, commit it, explain it in the PR
