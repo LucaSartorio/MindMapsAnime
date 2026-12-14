@@ -679,7 +679,7 @@ export const de = {
       title: 'Cookie-Einstellungen',
       intro: 'Verwalte deine Einwilligung für die einzelnen Kategorien. Technische Cookies sind immer aktiv, weil sie unverzichtbar sind; Analysewerkzeuge werden nur mit deiner Einwilligung aktiviert.',
       necessaryTitle: 'Technische Cookies (notwendig)',
-      necessaryBody: 'Unverzichtbar für den ordnungsgemäßen Betrieb der Website (z. B. Speichern von Sprache und Cookie-Einstellungen). Sie erfordern keine Einwilligung.',
+      necessaryBody: 'Unverzichtbar für den ordnungsgemäßen Betrieb der Website (z. B. Speichern von Sprache, Farbschema und Cookie-Einstellungen). Sie erfordern keine Einwilligung.',
       alwaysOn: 'Immer aktiv',
       analyticsTitle: 'Analyse-Cookies und -Werkzeuge',
       analyticsBody: 'Sie helfen uns, aggregierte und anonyme Statistiken zur Nutzung der Website zu erheben (Vercel Analytics und Speed Insights), um deren Leistung zu verbessern. Sie werden nur mit deiner Einwilligung aktiviert.',
@@ -706,7 +706,7 @@ export const de = {
         bullets: [
           'Navigationsdaten: Die für den Betrieb der Website eingesetzten IT-Systeme und Softwareverfahren erfassen im Normalbetrieb bestimmte Daten, deren Übermittlung bei der Nutzung von Internetprotokollen implizit ist (z. B. IP-Adressen, Browsertyp, Betriebssystem, Datum und Uhrzeit der Anfrage). Diese Daten werden vom Hosting-Anbieter zu technischen und Sicherheitszwecken verarbeitet.',
           'Über Analysewerkzeuge erhobene Daten: nur mit deiner Einwilligung, aggregierte und anonyme Statistiken zur Seitennutzung (Vercel Analytics und Speed Insights).',
-          'Lokal gespeicherte Einstellungen: die gewählte Sprache und die Cookie-Entscheidungen, im Browser über localStorage gespeichert; sie werden weder an den Verantwortlichen noch an Dritte übermittelt.',
+          'Lokal gespeicherte Einstellungen: die gewählte Sprache, das Farbschema (hell oder dunkel, falls gewählt) und die Cookie-Entscheidungen, im Browser über localStorage gespeichert; sie werden weder an den Verantwortlichen noch an Dritte übermittelt.',
           'Über das Meldeformular („Fehler melden / Verbesserung vorschlagen“) bereitgestellte Daten: Name (optional), E-Mail-Adresse (optional) und der Inhalt der Meldung, freiwillig von der Nutzerin oder dem Nutzer angegeben.',
         ],
       },
@@ -715,7 +715,7 @@ export const de = {
         bullets: [
           'Bereitstellung und Betrieb der Website, Sicherheit und technische Diagnose: Rechtsgrundlage ist das berechtigte Interesse des Verantwortlichen (Art. 6 Abs. 1 lit. f DSGVO).',
           'Aggregierte statistische Auswertung zur Verbesserung von Inhalten und Leistung: Rechtsgrundlage ist die Einwilligung der betroffenen Person (Art. 6 Abs. 1 lit. a DSGVO), jederzeit widerrufbar.',
-          'Speicherung von Einstellungen (Sprache, Cookie-Einwilligung): erforderlich, um den von der Nutzerin oder dem Nutzer angeforderten Dienst zu erbringen.',
+          'Speicherung von Einstellungen (Sprache, Farbschema, Cookie-Einwilligung): erforderlich, um den von der Nutzerin oder dem Nutzer angeforderten Dienst zu erbringen.',
           'Bearbeitung von Fehlermeldungen und Vorschlägen über das entsprechende Formular: Rechtsgrundlage ist die Einwilligung (Art. 6 Abs. 1 lit. a DSGVO), jederzeit widerrufbar.',
         ],
       },
@@ -806,6 +806,7 @@ export const de = {
         ],
         bullets: [
           'die von der Nutzerin oder dem Nutzer gewählte Sprache zu speichern;',
+          'das von der Nutzerin oder dem Nutzer gewählte Farbschema zu speichern (hell oder dunkel; bei „Automatisch“ wird die Farbschema-Einstellung nicht gespeichert);',
           'die getroffenen Cookie-Entscheidungen zu speichern, damit das Banner nicht bei jedem Besuch erneut erscheint.',
         ],
       },

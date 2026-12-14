@@ -679,7 +679,7 @@ export const es = {
       title: 'Preferencias de cookies',
       intro: 'Gestiona tu consentimiento para las distintas categorías. Las cookies técnicas están siempre activas porque son imprescindibles; las herramientas de análisis solo se activan si das tu consentimiento.',
       necessaryTitle: 'Cookies técnicas (necesarias)',
-      necessaryBody: 'Imprescindibles para el correcto funcionamiento del sitio (por ejemplo, para recordar el idioma y las preferencias de cookies). No requieren consentimiento.',
+      necessaryBody: 'Imprescindibles para el correcto funcionamiento del sitio (por ejemplo, para recordar el idioma, el tema visual y las preferencias de cookies). No requieren consentimiento.',
       alwaysOn: 'Siempre activas',
       analyticsTitle: 'Cookies y herramientas de análisis',
       analyticsBody: 'Nos ayudan a recopilar estadísticas agregadas y anónimas sobre el uso del sitio (Vercel Analytics y Speed Insights) para mejorar su rendimiento. Solo se activan con tu consentimiento.',
@@ -706,7 +706,7 @@ export const es = {
         bullets: [
           'Datos de navegación: los sistemas informáticos y los procedimientos de software que hacen funcionar el sitio adquieren, en su funcionamiento normal, ciertos datos cuya transmisión es implícita en el uso de los protocolos de Internet (por ejemplo, direcciones IP, tipo de navegador, sistema operativo, fecha y hora de la solicitud). Estos datos son tratados por el proveedor de alojamiento con fines técnicos y de seguridad.',
           'Datos recogidos mediante herramientas de análisis: solo con tu consentimiento, estadísticas agregadas y anónimas sobre el uso de las páginas (Vercel Analytics y Speed Insights).',
-          'Preferencias guardadas localmente: el idioma seleccionado y las decisiones sobre cookies, almacenadas en el navegador mediante localStorage; no se transmiten al responsable ni a terceros.',
+          'Preferencias guardadas localmente: el idioma seleccionado, el tema visual (claro u oscuro, si se elige) y las decisiones sobre cookies, almacenadas en el navegador mediante localStorage; no se transmiten al responsable ni a terceros.',
           'Datos facilitados a través del formulario de reporte («Reportar un error / proponer una mejora»): nombre (opcional), dirección de correo electrónico (opcional) y el contenido del reporte, proporcionados voluntariamente por el usuario.',
         ],
       },
@@ -715,7 +715,7 @@ export const es = {
         bullets: [
           'Prestación y funcionamiento del sitio, seguridad y diagnóstico técnico: base jurídica en el interés legítimo del responsable (art. 6, apdo. 1, letra f, RGPD).',
           'Análisis estadístico agregado para mejorar contenidos y rendimiento: base jurídica en el consentimiento del interesado (art. 6, apdo. 1, letra a, RGPD), revocable en cualquier momento.',
-          'Almacenamiento de preferencias (idioma, consentimiento de cookies): necesario para prestar el servicio solicitado por el usuario.',
+          'Almacenamiento de preferencias (idioma, tema visual, consentimiento de cookies): necesario para prestar el servicio solicitado por el usuario.',
           'Gestión de los reportes de errores y sugerencias enviados mediante el formulario correspondiente: base jurídica en el consentimiento (art. 6, apdo. 1, letra a, RGPD), revocable en cualquier momento.',
         ],
       },
@@ -806,6 +806,7 @@ export const es = {
         ],
         bullets: [
           'recordar el idioma seleccionado por el usuario;',
+          'recordar el tema visual elegido por el usuario (claro u oscuro; con «Automático» no se guarda la preferencia de tema);',
           'recordar las decisiones tomadas en materia de cookies, para no volver a mostrar el aviso en cada visita.',
         ],
       },

@@ -680,7 +680,7 @@ export const en = {
       title: 'Cookie preferences',
       intro: 'Manage your consent for the different categories. Technical cookies are always on because they are essential; analytics tools are enabled only if you give your consent.',
       necessaryTitle: 'Technical cookies (necessary)',
-      necessaryBody: 'Essential for the proper functioning of the site (e.g. storing your language and cookie preferences). They do not require consent.',
+      necessaryBody: 'Essential for the proper functioning of the site (e.g. storing your language, colour theme and cookie preferences). They do not require consent.',
       alwaysOn: 'Always on',
       analyticsTitle: 'Analytics cookies and tools',
       analyticsBody: 'They help us collect aggregated and anonymous statistics about how the site is used (Vercel Analytics and Speed Insights) to improve its performance. They are enabled only with your consent.',
@@ -707,7 +707,7 @@ export const en = {
         bullets: [
           'Browsing data: the computer systems and software procedures used to operate the site acquire, during their normal operation, certain data whose transmission is implicit in the use of Internet protocols (e.g. IP addresses, browser type, operating system, date and time of the request). Such data is processed by the hosting provider for technical and security purposes.',
           'Data collected through analytics tools: only with your consent, aggregated and anonymous statistics on page usage (Vercel Analytics and Speed Insights).',
-          'Preferences stored locally: the selected language and cookie choices, stored in the browser via localStorage; they are not transmitted to the Controller or to third parties.',
+          'Preferences stored locally: the selected language, the colour theme (light or dark, if chosen) and cookie choices, stored in the browser via localStorage; they are not transmitted to the Controller or to third parties.',
           'Data provided through the report form ("Report a bug / suggest an improvement"): name (optional), email address (optional) and the content of the report, provided voluntarily by the user.',
         ],
       },
@@ -716,7 +716,7 @@ export const en = {
         bullets: [
           'Delivery and operation of the site, security and technical diagnostics: legal basis in the legitimate interest of the Controller (Art. 6(1)(f) GDPR).',
           'Aggregated statistical analysis to improve content and performance: legal basis in the consent of the data subject (Art. 6(1)(a) GDPR), which can be withdrawn at any time.',
-          'Storing preferences (language, cookie consent): necessary to deliver the service requested by the user.',
+          'Storing preferences (language, colour theme, cookie consent): necessary to deliver the service requested by the user.',
           'Handling bug reports and suggestions sent through the dedicated form: legal basis in consent (Art. 6(1)(a) GDPR), which can be withdrawn at any time.',
         ],
       },
@@ -807,6 +807,7 @@ export const en = {
         ],
         bullets: [
           'store the language selected by the user;',
+          'store the colour theme chosen by the user (light or dark; with "Automatic" the theme preference is not stored);',
           'store the choices made regarding cookies, so the banner is not shown again on every visit.',
         ],
       },

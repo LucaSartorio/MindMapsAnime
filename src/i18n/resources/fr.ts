@@ -679,7 +679,7 @@ export const fr = {
       title: 'Préférences de cookies',
       intro: 'Gérez votre consentement pour les différentes catégories. Les cookies techniques sont toujours actifs car indispensables ; les outils d’analyse ne sont activés qu’avec votre consentement.',
       necessaryTitle: 'Cookies techniques (nécessaires)',
-      necessaryBody: 'Indispensables au bon fonctionnement du site (par ex. mémorisation de la langue et des préférences de cookies). Ils ne requièrent pas de consentement.',
+      necessaryBody: 'Indispensables au bon fonctionnement du site (par ex. mémorisation de la langue, du thème d’affichage et des préférences de cookies). Ils ne requièrent pas de consentement.',
       alwaysOn: 'Toujours actifs',
       analyticsTitle: 'Cookies et outils d’analyse',
       analyticsBody: 'Ils nous aident à recueillir des statistiques agrégées et anonymes sur l’utilisation du site (Vercel Analytics et Speed Insights) afin d’en améliorer les performances. Ils ne sont activés qu’avec votre consentement.',
@@ -706,7 +706,7 @@ export const fr = {
         bullets: [
           'Données de navigation : les systèmes informatiques et les procédures logicielles nécessaires au fonctionnement du site acquièrent, dans le cadre de leur exploitation normale, certaines données dont la transmission est implicite à l’usage des protocoles Internet (par ex. adresses IP, type de navigateur, système d’exploitation, date et heure de la requête). Ces données sont traitées par l’hébergeur à des fins techniques et de sécurité.',
           'Données recueillies via les outils d’analyse : uniquement avec votre consentement, des statistiques agrégées et anonymes sur l’utilisation des pages (Vercel Analytics et Speed Insights).',
-          'Préférences enregistrées localement : la langue sélectionnée et les choix relatifs aux cookies, conservés dans le navigateur via localStorage ; ils ne sont transmis ni au responsable ni à des tiers.',
+          'Préférences enregistrées localement : la langue sélectionnée, le thème d’affichage (clair ou sombre, s’il est choisi) et les choix relatifs aux cookies, conservés dans le navigateur via localStorage ; ils ne sont transmis ni au responsable ni à des tiers.',
           'Données fournies via le formulaire de signalement (« Signaler un bug / proposer une amélioration ») : nom (facultatif), adresse e-mail (facultative) et contenu du signalement, fournis volontairement par l’utilisateur.',
         ],
       },
@@ -715,7 +715,7 @@ export const fr = {
         bullets: [
           'Fourniture et fonctionnement du site, sécurité et diagnostic technique : base juridique dans l’intérêt légitime du responsable (art. 6, par. 1, point f, RGPD).',
           'Analyse statistique agrégée pour améliorer les contenus et les performances : base juridique dans le consentement de la personne concernée (art. 6, par. 1, point a, RGPD), révocable à tout moment.',
-          'Mémorisation des préférences (langue, consentement aux cookies) : nécessaire à la fourniture du service demandé par l’utilisateur.',
+          'Mémorisation des préférences (langue, thème d’affichage, consentement aux cookies) : nécessaire à la fourniture du service demandé par l’utilisateur.',
           'Gestion des signalements de bugs et des suggestions envoyés via le formulaire dédié : base juridique dans le consentement (art. 6, par. 1, point a, RGPD), révocable à tout moment.',
         ],
       },
@@ -806,6 +806,7 @@ export const fr = {
         ],
         bullets: [
           'mémoriser la langue sélectionnée par l’utilisateur ;',
+          'mémoriser le thème d’affichage choisi par l’utilisateur (clair ou sombre ; avec « Automatique », la préférence de thème n’est pas enregistrée) ;',
           'mémoriser les choix exprimés en matière de cookies, afin de ne pas réafficher la bannière à chaque visite.',
         ],
       },

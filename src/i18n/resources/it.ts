@@ -685,7 +685,7 @@ export const it = {
       title: 'Preferenze cookie',
       intro: 'Gestisci il tuo consenso per le diverse categorie. I cookie tecnici sono sempre attivi perché indispensabili; gli strumenti di analisi si attivano solo se presti il consenso.',
       necessaryTitle: 'Cookie tecnici (necessari)',
-      necessaryBody: 'Indispensabili per il corretto funzionamento del sito (es. memorizzazione della lingua e delle preferenze sui cookie). Non richiedono consenso.',
+      necessaryBody: 'Indispensabili per il corretto funzionamento del sito (es. memorizzazione della lingua, del tema grafico e delle preferenze sui cookie). Non richiedono consenso.',
       alwaysOn: 'Sempre attivi',
       analyticsTitle: 'Cookie e strumenti di analisi',
       analyticsBody: 'Ci aiutano a raccogliere statistiche aggregate e anonime sull’utilizzo del sito (Vercel Analytics e Speed Insights) per migliorarne le prestazioni. Si attivano solo con il tuo consenso.',
@@ -712,7 +712,7 @@ export const it = {
         bullets: [
           'Dati di navigazione: i sistemi informatici e le procedure software preposte al funzionamento del sito acquisiscono, nel normale esercizio, alcuni dati la cui trasmissione è implicita nell’uso dei protocolli di Internet (es. indirizzi IP, tipo di browser, sistema operativo, data e ora della richiesta). Tali dati sono trattati dal fornitore di hosting per finalità tecniche e di sicurezza.',
           'Dati raccolti tramite strumenti di analisi: solo previo consenso, statistiche aggregate e anonime sull’utilizzo delle pagine (Vercel Analytics e Speed Insights).',
-          'Preferenze salvate localmente: lingua selezionata e scelte sui cookie, memorizzate nel browser tramite localStorage; non vengono trasmesse al Titolare né a terzi.',
+          'Preferenze salvate localmente: lingua selezionata, tema grafico (chiaro o scuro, se scelto) e scelte sui cookie, memorizzate nel browser tramite localStorage; non vengono trasmesse al Titolare né a terzi.',
           'Dati conferiti tramite il modulo di segnalazione ("Segnala un bug / Proponi miglioria"): nome (facoltativo), indirizzo email (facoltativo) e il contenuto della segnalazione, forniti volontariamente dall’utente.',
         ],
       },
@@ -721,7 +721,7 @@ export const it = {
         bullets: [
           'Erogazione e funzionamento del sito, sicurezza e diagnostica tecnica: base giuridica nel legittimo interesse del Titolare (art. 6, par. 1, lett. f, GDPR).',
           'Analisi statistica aggregata per migliorare contenuti e prestazioni: base giuridica nel consenso dell’interessato (art. 6, par. 1, lett. a, GDPR), revocabile in qualsiasi momento.',
-          'Memorizzazione delle preferenze (lingua, consenso cookie): necessaria a erogare il servizio richiesto dall’utente.',
+          'Memorizzazione delle preferenze (lingua, tema grafico, consenso cookie): necessaria a erogare il servizio richiesto dall’utente.',
           'Gestione delle segnalazioni di bug e dei suggerimenti inviati tramite l’apposito modulo: base giuridica nel consenso (art. 6, par. 1, lett. a, GDPR), revocabile in qualsiasi momento.',
         ],
       },
@@ -812,6 +812,7 @@ export const it = {
         ],
         bullets: [
           'memorizzare la lingua selezionata dall’utente;',
+          'memorizzare il tema grafico scelto dall’utente (chiaro o scuro; con «Automatico» la preferenza del tema non viene salvata);',
           'memorizzare le scelte espresse in materia di cookie, per non riproporre il banner ad ogni visita.',
         ],
       },
