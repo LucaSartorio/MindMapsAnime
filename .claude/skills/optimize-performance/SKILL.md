@@ -58,4 +58,8 @@ measurements taken the same way.
 - Memoizable per-dataset work (e.g. `buildWorldGraph`) is warmed in `requestIdleCallback` (`WorldRoute.tsx`), not on
   the first tap.
 - Never publish source maps just to silence a Lighthouse "missing source maps" item: classify it ACCEPTED.
-- Images ≤ ~3× their displayed size (retina headroom); the budget only caps home `<img>` weight (≤ 64 KB), the rest is on you.
+- Images ≤ ~3× their displayed size (retina headroom). The budget caps (≤ 64 KB per file) only the images referenced in
+  the HTML of the localized home pages (`/` + the hreflang alternates of `/en`: today `/en`, `/it`, `/es`, `/fr`):
+  `<img src|srcset>`, `<picture><source>`, image preloads; every responsive variant counts and srcset grammar is
+  validated (`npm run test:perf-budget`). CSS images, images loaded only at runtime (Discover client swap, lazy
+  chunks), other origins and every other page are on you.
