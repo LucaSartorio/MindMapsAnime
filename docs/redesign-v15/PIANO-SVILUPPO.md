@@ -235,6 +235,42 @@ i mondi, nessun cambio di URL o metadata; H1 descrittivo invariato); spoiler in 
 
 **Fasi:** A) plugin dati + statistiche + Hero; B) catalogo + Coming Soon + Discover; poi QA e review SEO, gate M3.
 
+### Esito M3 (14 dicembre 2026, in attesa di revisione dell'owner)
+
+**Commit:** `f7bece0` (dati al build, statistiche, Hero) · `04ebe7e` · `e4c0b8d` (catalogo, Coming Soon, Discover) ·
+`a904c6b` + `77dc0a6` (correzioni dal gate: LCP mobile, Hero in orizzontale).
+
+**Gate:**
+- `npm run smoke`: 140 ✓ / 0 ✗, nessun warning React nel prerender. Lo scenario "Mostra tutti" (espandeva i mondi in
+  arrivo, funzione rimossa per decisione dell'owner) è sostituito da uno scenario sui filtri del catalogo.
+- `seo:check` OK (17.267 pagine, 15.896 indicizzabili, invariate); `test:seo` dentro la build.
+- `perf:budget`: JS critico home 167,5 KiB su 175 (M2 164,8; +2,7), CSS 12,2 su 13 (+0,1), world 216,8, map 504,9.
+  Il pool di Discover è un chunk lazy (10,7 KiB brotli), mai scaricato al primo caricamento.
+- `audit:a11y` 48/48, 0 violazioni; `audit:contrast` 77/77, 0 insufficienti, 0 da verificare. Entrambi i temi.
+- Test `node:test`: 16/16 (selezione giornaliera; catalogo con 13, 50 e 100 mondi sintetici per "12 + Mostra altri").
+- Review SEO: approvata con note, applicate (pool di Discover limitato alle pagine indicizzabili in ogni lingua SEO,
+  logo delle card decorativo, titoli delle card `h3`).
+- QA: approvata con note, applicate. LCP home `/en` mobile in throttling reale (CPU 4×, 1,6 Mbps/150 ms, mediana di 5):
+  M2 1004 ms → M3 984 ms. Con l'anteprima 480w (54 KB) era 1700 ms: la Hero usa ora una variante dedicata da 640 px,
+  sfocata, 4-14 KB (`scripts/map-previews.py`, tetto 16 KiB nello script dati). Lighthouse mobile (simulato, mediana
+  di 3) 84 → 82, LCP 3,76 → 3,98 s, in disaccordo con la misura reale; desktop 99 → 99. CLS 0.
+- Hero: una sola richiesta per l'immagine, unica `<img>` ad alta priorità; Hero a 0,65× del viewport su desktop,
+  0,71× in orizzontale 844×390 (era 1,32×). Discover: con un giorno client diverso dal build il pool si carica dopo
+  l'hydration e i contenuti cambiano senza spostamenti di layout (CLS ≤ 0,0003).
+- Tastiera: ordine hero → ricerca → filtri → per ogni card link della card e link della mappa → Coming Soon → Discover;
+  filtri con Invio/Spazio e `aria-pressed`; conteggio in `aria-live`; nessun elemento interattivo annidato in un link.
+
+**Limiti noti:**
+- La Hero ruota solo a ogni build (data UTC del build, decisione aperta 1); Discover ruota anche sul client.
+- Statistiche e Discover riflettono i dataset al momento del build.
+- Personaggio e luogo del giorno possono appartenere a mondi diversi dal mondo del giorno.
+- La curiosità compare solo nei giorni di One Piece (unico mondo con `trivia`).
+- Tre mondi (Attack on Titan, Fullmetal Alchemist, Jujutsu Kaisen) non hanno voci nel pool: nessuna entità verificata,
+  canon e con archi nei primi archi del mondo.
+- Lighthouse simulato peggiora l'LCP mobile di ~0,2 s per via della nuova immagine; la misura reale no.
+- Screenshot della QA visiva valutati con metriche, non rivisti a occhio: la revisione visiva resta all'owner
+  sulla Preview.
+
 ## Milestone applicative (solo dopo gate M0/M1)
 
 | M | Scope | Owner/reviewer | Gate aggiuntivo |
