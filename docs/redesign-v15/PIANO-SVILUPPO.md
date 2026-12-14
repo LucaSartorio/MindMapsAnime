@@ -195,10 +195,13 @@ Branch `claude/elegant-hypatia-4rlcaw` (nessuna PR, nessun merge, `main` intatto
   "23 passed" del report intermedio era il riepilogo di `test:3d:unit` dentro la build, non lo smoke. Stato finale
   140 ✓: 57 nella build (+1, il controllo tema/CSP), 82 browser (gli stessi 73 di M1, elenco identico, più 9 scenari
   di rete), la riga finale. Nessun controllo rimosso.
-- **Limiti residui**: un browser che memorizza un `import()` fallito (non Chromium) resta sulla pagina statica fino
-  alla navigazione successiva, sempre senza chiavi; l'ErrorBoundary usa testi italiani anche su `/en` (preesistente,
-  non toccato); banner cookie molto alto in landscape 844×390 (preesistente); la regola `.claude/rules/i18n.md` dice
-  ancora "`en` bundled" (proposta di diff all'owner, non applicata).
+- **Limiti residui** (accettati dall'owner; restano nel piano e si rivalutano soltanto nella milestone che tocca
+  l'area, al più tardi nella regressione completa di M9): un browser che memorizza un `import()` fallito (non
+  Chromium) resta sulla pagina statica fino alla navigazione successiva, sempre senza chiavi; l'ErrorBoundary usa
+  testi italiani anche su `/en` (preesistente, non toccato); banner cookie molto alto in landscape 844×390
+  (preesistente).
+  Risolto dopo la chiusura: la regola `.claude/rules/i18n.md` ora descrive il caricamento reale (sei lingue in chunk
+  lazy, ruoli delle lingue, i due fallback, il recupero).
 
 ## Milestone applicative (solo dopo gate M0/M1)
 
