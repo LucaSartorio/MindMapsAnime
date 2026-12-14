@@ -166,6 +166,40 @@ sulle pagine M1, confrontata con M1.
 
 **Fuori da M2:** multiverso (M4), ricerca globale e preferiti (M7), interni delle mappe (M6), nuove pagine (M8).
 
+### Esito M2 (14 dicembre 2026, chiusura approvata dall'owner salvo revisione della Preview)
+
+Branch `claude/elegant-hypatia-4rlcaw` (nessuna PR, nessun merge, `main` intatto). Dettagli delle misure:
+`docs/performance/2026-12-13-m2-margin-recovery.md`; testi e diff approvati: `M2-APPROVAZIONI-PENDENTI.md`.
+
+- **Performance** (budget invariati), M1 → finale: JS critico home 170,6 → 164,8 KiB, mondo 220,0 → 214,2, mappa
+  508,1 → 502,3; CSS 11,4 → 12,1 (aumento accettato dall'owner: blocchi di variabili del tema chiaro). Le stringhe UI
+  sono un chunk per lingua con preload a priorità normale (contato nel JS critico). Compromesso accettato: in Chromium
+  reale (CPU 4×, 1,6 Mbps) LCP +68 ms mappa e +76 ms mondo, −24 ms home rispetto a M2 iniziale. Lighthouse `/map`
+  mobile (mediana 6020 ms contro 5320 di M2, run molto dispersi) resta **non conclusivo**: la decisione si basa sull'A/B
+  in Chromium reale. Nessun altro ciclo di ottimizzazione in M2.
+- **Accessibilità**: controllo `ux02-footer-obscured` sulla parte visibile dei link (clipping incluso), scenari footer
+  (fine scroll, Tab); `audit:contrast` distingue coperti / parziali / sotto velo / insufficienti / da verificare
+  (questi ultimi bloccanti). Correzione reale: copertina di `WorldCard` nel tema chiaro (2,84:1). Audit su
+  `dbc0f89` (stessa interfaccia dello stato finale; le modifiche successive riguardano solo il caricamento): a11y 48/48 e
+  contrasto 77/77 in entrambi i temi, 0 violazioni, 0 insufficienti, 0 da verificare. `test:audits` 29/29.
+- **Caricamento lingue robusto**: mai chiavi al posto dei testi. Se al boot mancano le stringhe o il chunk/dataset
+  della rotta, resta l'HTML pre-renderizzato e si idrata quando arrivano (tentativi a 3/15/60 s e a ogni `online`);
+  un cambio lingua fallito tiene lingua e URL attuali; vince l'ultima richiesta. Nove scenari di smoke con richieste
+  interrotte (sei falliscono sul codice precedente). Prima della correzione, un chunk di rotta mancante al boot
+  mostrava l'ErrorBoundary al posto della pagina.
+- **Privacy**: tema citato in privacy e cookie policy nelle sei lingue; con «Automatico» non si salva la preferenza
+  del tema. La preferenza non compare in nessuna richiesta di rete né in cookie.
+- **Configurazione**: `worldAccents.generated.ts` protetto (deny + postura, una sola voce), regole aggiornate,
+  script `test:audits` (non in CI).
+- **Smoke**: M1 riportava 130 righe ✓ (56 dei test eseguiti dalla build + 73 controlli browser + la riga finale); il
+  "23 passed" del report intermedio era il riepilogo di `test:3d:unit` dentro la build, non lo smoke. Stato finale
+  140 ✓: 57 nella build (+1, il controllo tema/CSP), 82 browser (gli stessi 73 di M1, elenco identico, più 9 scenari
+  di rete), la riga finale. Nessun controllo rimosso.
+- **Limiti residui**: un browser che memorizza un `import()` fallito (non Chromium) resta sulla pagina statica fino
+  alla navigazione successiva, sempre senza chiavi; l'ErrorBoundary usa testi italiani anche su `/en` (preesistente,
+  non toccato); banner cookie molto alto in landscape 844×390 (preesistente); la regola `.claude/rules/i18n.md` dice
+  ancora "`en` bundled" (proposta di diff all'owner, non applicata).
+
 ## Milestone applicative (solo dopo gate M0/M1)
 
 | M | Scope | Owner/reviewer | Gate aggiuntivo |

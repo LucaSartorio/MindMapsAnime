@@ -97,3 +97,11 @@ same interception, showed no real gain (map 1968 → 1980 ms, world 1864 → 185
 It would also have dropped the chunk out of the `perf:budget` critical-JS figure (−13 KB) without a measured benefit.
 A first A/B had favoured it, but only the modified variant was intercepted (`route.fulfill` bypasses network
 throttling for the HTML), so that result was an artefact and was discarded.
+
+## Final state and owner decision (2026-12-14)
+
+The owner accepted the results, the CSS increase (light theme) and the locale-loading trade-off measured in real
+Chromium. The Lighthouse `/map` mobile result stays documented as **not conclusive**; no further optimisation cycle
+in M2. The locale-chunk robustness added afterwards (retry, recovery of the pre-rendered page, `src/main.tsx`) costs
++0.5 KB brotli of critical JS. Final `perf:budget`: home 164.8, world 214.2, map 502.3, CSS 12.1 KB, with budgets
+unchanged (175 / 230 / 540 / 13).
