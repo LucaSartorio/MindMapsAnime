@@ -699,6 +699,46 @@ approvati.
 - **Monogrammi dei mondi in arrivo:** opacità 0,55, sostituiscono un logo. Il nome vero è nell'etichetta e nel
   nome accessibile.
 
+### Revisione grafica M4 (14 dicembre 2026, dopo la revisione visiva dell'owner e il confronto con il prototipo V15)
+
+**Problemi rilevati dall'owner:**
+- spazio orizzontale inutilizzato su desktop;
+- mondi disponibili compressi attorno al centro, loghi piccoli;
+- etichette sovrapposte o troncate;
+- mondi in arrivo troppo dominanti;
+- pannello vuoto all'apertura;
+- orbite e collegamenti poco evidenti, atmosfera piatta.
+
+**Cause misurate:**
+- Layout in unità quadrate scalato in modo uniforme: a 1366 px si usa il 61% della larghezza dell'area (543 su
+  895 px).
+- L'anello esterno dei 23 mondi in arrivo fissa la scala: i disponibili stanno su un anello di 208 px di diametro,
+  con nodo di 53 px e logo largo circa 42 px.
+- Etichette fisse sotto il nodo, senza controllo delle collisioni (il test controllava solo i cerchi).
+- Mondi in arrivo con lo stesso raggio dei disponibili e monogramma grande.
+- Nessuna selezione iniziale; orbite con `stroke-line` e nessun raggio dal centro.
+
+**Decisioni dell'owner:**
+- area orbitale sempre scura in entrambi i temi (come V15 e Hero);
+- cerchi grandi con logo per i disponibili;
+- il filtro Tutti / Disponibili / In arrivo nasconde i mondi esclusi, gli altri restano fermi;
+- etichette dei mondi in arrivo solo dove entrano senza sovrapposizioni, sempre al passaggio del mouse, al focus e
+  con lo zoom.
+
+**Direzione:**
+- **Layout:** adattivo in pixel del contenitore, con orbite ellittiche.
+  - Desktop e ultrawide (contenitore 82rem): nodi disponibili circa 72 px, in arrivo circa 30 px.
+  - Mobile: nodi disponibili 52 px, in arrivo 24 px.
+- **Collegamenti:** raggi sottili dal centro ai disponibili.
+- **Etichette:** a pillola con controllo delle collisioni.
+- **Sfondo spaziale:** gradienti e stelle SVG nel codice, nessuna immagine nuova e nessuna animazione continua.
+- **Pannello:** all'apertura mostra il mondo della Hero, senza focus né zoom, con l'artwork AVIF esistente,
+  statistiche e CTA.
+- **Altro:** filtro, legenda.
+- **Test geometrici:** nodi ed etichette visibili, con 33, 50 e 100 mondi su 320, 390, 1366 e 2560 px, più il test
+  a 400 mondi.
+- **Invariati:** budget, dataset e funzionalità di M4.
+
 ## Milestone applicative (solo dopo gate M0/M1)
 
 | M | Scope | Owner/reviewer | Gate aggiuntivo |
