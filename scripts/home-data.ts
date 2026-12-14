@@ -6,7 +6,7 @@
  * Stampa su stdout un JSON `{ data: HomeData, pool: DiscoverPool }` (nient'altro). Carica i dataset dei mondi
  * disponibili come `validate-data.ts` (registro + overlay es/fr) e non scrive nulla.
  */
-import { readdirSync, statSync } from 'node:fs';
+import { existsSync, statSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import type { Character, Location, WorldDataset } from '../src/types';
@@ -30,7 +30,9 @@ import {
 } from '../src/lib/homeDiscovery';
 
 const PER_KIND_CAP = 24;
-const PREVIEW_MAX_BYTES = 64 * 1024;
+/** Tetto della variante Hero (elemento LCP della home: misura M3, 54 KB → +0,7 s di LCP mobile reale). */
+const HERO_MAX_BYTES = 16 * 1024;
+const HERO_WIDTH = 640;
 const PREVIEW_DIR = join(dirname(fileURLToPath(import.meta.url)), '..', 'src', 'assets', 'worlds', 'map-previews');
 
 /**
@@ -90,18 +92,16 @@ function pickPreview(dataset: WorldDataset): HomeData['heroPreview'] {
   const level = dataset.mapLevels.find((l) => l.id === levelId);
   const asset = level?.backgroundAssetId ? dataset.assets.find((a) => a.id === level.backgroundAssetId) : undefined;
   if (!level || !asset?.url || !(level.width > 0)) return null;
-  const img = { url: asset.url, width: level.width, height: level.height };
-  const stem = img.url.slice(img.url.lastIndexOf('/') + 1).replace(/\.[^.]+$/, '');
-  let best: { file: string; w: number } | null = null;
-  for (const f of readdirSync(PREVIEW_DIR)) {
-    const m = /^(.+)-(\d+)w\.webp$/.exec(f);
-    if (!m || m[1] !== stem) continue;
-    if (statSync(join(PREVIEW_DIR, f)).size > PREVIEW_MAX_BYTES) continue;
-    const w = Number(m[2]);
-    if (!best || w > best.w) best = { file: f.replace(/\.webp$/, ''), w };
+  const stem = asset.url.slice(asset.url.lastIndexOf('/') + 1).replace(/\.[^.]+$/, '');
+  // Solo la variante attenuata della Hero (`scripts/map-previews.py` → `map-previews/hero/<stem>.webp`, 640 px):
+  // è l'elemento LCP della home, quindi resta leggera (≤ HERO_MAX_BYTES); senza variante → gradiente + logo.
+  const file = join(PREVIEW_DIR, 'hero', `${stem}.webp`);
+  if (!existsSync(file)) return null;
+  const size = statSync(file).size;
+  if (size > HERO_MAX_BYTES) {
+    throw new Error(`home-data: ${stem} hero preview is ${size} B (> ${HERO_MAX_BYTES}); regenerate it lighter`);
   }
-  if (!best) return null;
-  return { file: best.file, width: best.w, height: Math.round((best.w * img.height) / img.width) };
+  return { file: stem, width: HERO_WIDTH, height: Math.round((HERO_WIDTH * level.height) / level.width) };
 }
 
 async function main() {

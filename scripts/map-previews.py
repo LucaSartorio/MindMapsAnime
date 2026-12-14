@@ -12,6 +12,9 @@ la larghezza sotto `md`, una colonna di 14rem sopra), ma scaricava il raster com
 Cosa fa:
   - per ogni sorgente in `TARGETS` scrive `src/assets/worlds/map-previews/<stem>-<w>w.webp` per ogni larghezza in
     `WIDTHS` minore di quella originale (stesse proporzioni, ricampionamento Lanczos, WebP q82, metodo 6);
+  - scrive anche `map-previews/hero/<stem>.webp` (M3): sfondo attenuato della Hero della home, 640 px, sfocato e
+    WebP q40 (4-11 KB). È l'unica immagine prioritaria della home: la variante 480w (fino a 54 KB) allungava l'LCP
+    mobile di ~0,7 s in throttling reale. Sta in una sottocartella, così `src/seo/images.ts` non la usa come anteprima;
   - NON tocca l'originale: la rotta /map e la mappa interattiva continuano a usarlo a piena risoluzione;
   - è deterministico (stessi byte a parità di Pillow/libwebp);
   - i file stanno in `src/assets/`: Vite li pubblica con hash nel nome (cache immutabile) e
@@ -28,7 +31,7 @@ from __future__ import annotations
 import sys
 from pathlib import Path
 
-from PIL import Image, ImageChops
+from PIL import Image, ImageChops, ImageFilter
 
 ROOT = Path(__file__).resolve().parent.parent
 MAPS = ROOT / "public" / "assets" / "worlds"
@@ -44,19 +47,27 @@ TARGETS: tuple[str, ...] = (
 # 480: colonna desktop (14rem) a 2×; 800: telefoni a DPR ≤ 2; 1280: telefoni a DPR 3 e tablet sotto `md`.
 WIDTHS: tuple[int, ...] = (480, 800, 1280)
 QUALITY = 82
+HERO_OUT = OUT / "hero"
+HERO_WIDTH = 640
+HERO_BLUR = 2
+HERO_QUALITY = 40
 
 
-def outputs(src: Path) -> list[tuple[int, Path]]:
+def outputs(src: Path) -> list[tuple[int, Path, bool]]:
+    """(larghezza, file, hero?): le anteprime per larghezza più la variante attenuata della Hero."""
     with Image.open(src) as im:
         w = im.width
-    return [(pw, OUT / f"{src.stem}-{pw}w.webp") for pw in WIDTHS if pw < w]
+    out = [(pw, OUT / f"{src.stem}-{pw}w.webp", False) for pw in WIDTHS if pw < w]
+    out.append((min(HERO_WIDTH, w), HERO_OUT / f"{src.stem}.webp", True))
+    return out
 
 
-def render(src: Path, width: int) -> Image.Image:
+def render(src: Path, width: int, hero: bool = False) -> Image.Image:
     with Image.open(src) as im:
-        im = im.convert("RGBA" if "A" in im.getbands() else "RGB")
+        im = im.convert("RGB" if hero else ("RGBA" if "A" in im.getbands() else "RGB"))
         height = round(im.height * width / im.width)
-        return im.resize((width, height), Image.LANCZOS)
+        im = im.resize((width, height), Image.LANCZOS)
+        return im.filter(ImageFilter.GaussianBlur(HERO_BLUR)) if hero else im
 
 
 def same_drawing(a: Image.Image, b: Image.Image) -> bool:
@@ -73,6 +84,7 @@ def main() -> int:
     check = "--check" in sys.argv[1:]
     problems: list[str] = []
     OUT.mkdir(parents=True, exist_ok=True)
+    HERO_OUT.mkdir(parents=True, exist_ok=True)
     # Le anteprime sono trovate per nome file (`worldMapPreviewSrcSet` in src/seo/images.ts): due mappe con lo stesso
     # nome si sovrascriverebbero e una landing mostrerebbe la mappa di un altro mondo.
     stems = [Path(rel).stem for rel in TARGETS]
@@ -85,8 +97,8 @@ def main() -> int:
         if not src.exists():
             problems.append(f"sorgente mancante: {rel}")
             continue
-        for width, dst in outputs(src):
-            expected = render(src, width)
+        for width, dst, hero in outputs(src):
+            expected = render(src, width, hero)
             ok = False
             if dst.exists():
                 with Image.open(dst) as cur:
@@ -96,12 +108,12 @@ def main() -> int:
             if check:
                 problems.append(f"anteprima mancante o non aggiornata: {dst.relative_to(ROOT)}")
                 continue
-            expected.save(dst, "WEBP", quality=QUALITY, method=6)
+            expected.save(dst, "WEBP", quality=HERO_QUALITY if hero else QUALITY, method=6)
             print(f"scritta {dst.relative_to(ROOT)} {expected.size[0]}x{expected.size[1]} {dst.stat().st_size // 1024} KB")
     for p in problems:
         print(f"[map-previews] {p}", file=sys.stderr)
     if not problems:
-        print(f"[map-previews] OK ({len(TARGETS)} mappe, larghezze {', '.join(map(str, WIDTHS))})")
+        print(f"[map-previews] OK ({len(TARGETS)} mappe, larghezze {', '.join(map(str, WIDTHS))} + hero {HERO_WIDTH})")
     return 1 if problems else 0
 
 
