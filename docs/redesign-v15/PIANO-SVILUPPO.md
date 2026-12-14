@@ -319,7 +319,7 @@ i mondi, nessun cambio di URL o metadata; H1 descrittivo invariato); spoiler in 
 dalle ancore) · `997d7f0` (il build verifica le misure delle varianti).
 
 **Artwork: pipeline e fallback.**
-- `scripts/world-art.py` trasforma un master 2400×1350 in cinque WebP: Hero 640×800, 1280×550 e 1920×820; card
+- `scripts/world-art.py` trasforma un master 2400×1350 in cinque varianti (WebP fino all'integrazione degli artwork, AVIF da allora): Hero 640×800, 1280×550 e 1920×820; card
   480×270 e 960×540.
 - La specifica è in `scripts/world-art-variants.json`. Ogni variante ha un tetto di peso (28/45/64/22/45 kB) e la
   qualità più alta che lo rispetta.

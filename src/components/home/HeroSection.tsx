@@ -9,8 +9,9 @@ import { useSeoLang } from '@/seo/useSeoLang';
 import { Dash } from './homeStyle';
 
 /**
- * Scrim V15 (stile inline: valori una tantum, fuori dal CSS bloccante). Mobile: testo in basso → gradiente dal basso.
- * Da md: testo a sinistra → gradiente da sinistra + base scura. Tiene il testo AA sulla parte più chiara dell'immagine.
+ * Scrim V15 (stile inline: valori una tantum, fuori dal CSS bloccante). Fino a lg (tablet in verticale compreso): testo
+ * in basso → gradiente dal basso. Da lg: testo a sinistra → gradiente da sinistra + base scura. A 768 px il layout da
+ * sinistra copriva quasi tutta la larghezza, oltre la parte scura del velo: misurato 2,7:1 sugli artwork reali.
  */
 const SCRIM_MOBILE =
   'linear-gradient(0deg, rgb(var(--c-page) / 0.98) 0%, rgb(var(--c-page) / 0.9) 45%, rgb(var(--c-page) / 0.8) 80%, rgb(var(--c-page) / 0.4) 100%)';
@@ -32,7 +33,7 @@ export function HeroSection() {
   const title = world ? getLocalizedText(world.title, locale) : '';
 
   return (
-    <section className="theme-dark relative isolate overflow-hidden bg-page flex items-end md:items-center min-h-[32rem] md:min-h-[clamp(26rem,64svh,36rem)] [@media(orientation:landscape)_and_(max-height:500px)]:min-h-0">
+    <section className="theme-dark relative isolate overflow-hidden bg-page flex items-end lg:items-center min-h-[32rem] lg:min-h-[clamp(26rem,64svh,36rem)] [@media(orientation:landscape)_and_(max-height:500px)]:min-h-0">
       {world && (
         <div
           aria-hidden
@@ -73,12 +74,12 @@ export function HeroSection() {
           />
         )
       )}
-      <div aria-hidden className="absolute inset-0 -z-10 md:hidden" style={{ background: SCRIM_MOBILE }} />
-      <div aria-hidden className="absolute inset-0 -z-10 hidden md:block" style={{ background: SCRIM_DESKTOP }} />
+      <div aria-hidden className="absolute inset-0 -z-10 lg:hidden" style={{ background: SCRIM_MOBILE }} />
+      <div aria-hidden className="absolute inset-0 -z-10 hidden lg:block" style={{ background: SCRIM_DESKTOP }} />
 
       {/* Telefono in orizzontale (altezza ≤ 500 px, es. 844×390): tipografia e spaziature compatte, solo CSS
           (render identico). `max-md` non basta: quei telefoni sono larghi più di 768 px. */}
-      <div className="relative w-full max-w-[82rem] mx-auto px-6 pt-20 pb-10 md:py-16 md:self-stretch md:flex md:flex-col md:justify-center text-left [@media(orientation:landscape)_and_(max-height:500px)]:py-5">
+      <div className="relative w-full max-w-[82rem] mx-auto px-6 pt-20 pb-10 lg:py-16 lg:self-stretch lg:flex lg:flex-col lg:justify-center text-left [@media(orientation:landscape)_and_(max-height:500px)]:py-5">
         {/* H1 descrittivo (SEO): eyebrow dorato; il brand è nell'header e nel <title>. */}
         <h1 className="flex items-center gap-2.5 font-mono text-sm uppercase tracking-[0.16em] text-brand">
           <Dash />
@@ -101,9 +102,9 @@ export function HeroSection() {
         </div>
 
         {world && (
-          // Didascalia: sotto la CTA su mobile, in basso a destra (bordo destro del contenitore) da md.
-          <p className="mt-8 flex items-center gap-3.5 font-mono text-[11px] uppercase tracking-[0.13em] text-fg md:absolute md:bottom-7 md:right-6 md:mt-0 [@media(orientation:landscape)_and_(max-height:500px)]:static [@media(orientation:landscape)_and_(max-height:500px)]:mt-2">
-            <span aria-hidden className="hidden h-px w-16 bg-current opacity-40 md:block" />
+          // Didascalia: sotto la CTA fino a lg, poi in basso a destra (bordo destro del contenitore).
+          <p className="mt-8 flex items-center gap-3.5 font-mono text-[11px] uppercase tracking-[0.13em] text-fg lg:absolute lg:bottom-7 lg:right-6 lg:mt-0 [@media(orientation:landscape)_and_(max-height:500px)]:static [@media(orientation:landscape)_and_(max-height:500px)]:mt-2">
+            <span aria-hidden className="hidden h-px w-16 bg-current opacity-40 lg:block" />
             <span>{art ? t('home.heroDailyArtwork') : t('home.heroWorldOfDay')}</span>
             <span aria-hidden>/</span>
             <Link

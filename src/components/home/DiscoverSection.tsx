@@ -15,6 +15,13 @@ import { Dash, LOGO_LEGIBILITY } from './homeStyle';
 const FOCUS_RING =
   'focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-interactive';
 const EYEBROW = 'flex items-center gap-2 font-mono text-xs uppercase tracking-[0.17em]';
+/** Velo sotto il testo della tessera mondo con artwork (stile inline: fuori dal CSS bloccante). Margini negativi =
+ * padding del link (p-6) + 4 rem di sfumatura sopra il testo. */
+const TEXT_SCRIM = {
+  background: 'linear-gradient(0deg, rgb(var(--c-page) / 0.94) 0%, rgb(var(--c-page) / 0.9) calc(100% - 4rem), rgb(var(--c-page) / 0) 100%)',
+  margin: '-4rem -1.5rem -1.5rem',
+  padding: '4rem 1.5rem 1.5rem',
+} as const;
 
 /** Immagine del tile: foto/placeholder a tutta area, oppure ritaglio CSS dell'anteprima mappa con un pin sul punto. */
 function TileImage({ image }: { image: DiscoverImage | undefined }) {
@@ -164,17 +171,21 @@ export function DiscoverSection() {
           ) : (
             <span aria-hidden className="flex-1" />
           )}
-          <span className={`${EYEBROW} text-brand`}>
-            <Dash className="w-5" />
-            {t('home.discoverWorld')}
-          </span>
-          <h3 className="mt-3 font-sans font-bold text-3xl md:text-4xl leading-tight text-fg-strong">
-            {getLocalizedText(world.title, locale)}
-          </h3>
-          <p className="mt-3 max-w-[24rem] text-sm text-fg line-clamp-3">{getLocalizedText(world.description, locale)}</p>
-          <span className="mt-4 text-sm font-semibold text-interactive group-hover:underline">
-            {t('home.cardOpen')} <span aria-hidden>→</span>
-          </span>
+          {/* Con artwork il velo segue il blocco di testo (≥ 0,9 sotto il testo, sfuma nei 4 rem sopra): tiene l'AA
+              qualunque sia l'altezza della tessera o la lunghezza dei testi (a 320 px il testo occupa ~70 %). */}
+          <div style={img ? TEXT_SCRIM : undefined}>
+            <span className={`${EYEBROW} text-brand`}>
+              <Dash className="w-5" />
+              {t('home.discoverWorld')}
+            </span>
+            <h3 className="mt-3 font-sans font-bold text-3xl md:text-4xl leading-tight text-fg-strong">
+              {getLocalizedText(world.title, locale)}
+            </h3>
+            <p className="mt-3 max-w-[24rem] text-sm text-fg line-clamp-3">{getLocalizedText(world.description, locale)}</p>
+            <span className="mt-4 inline-block text-sm font-semibold text-interactive group-hover:underline">
+              {t('home.cardOpen')} <span aria-hidden>→</span>
+            </span>
+          </div>
         </Link>
       </li>
     );

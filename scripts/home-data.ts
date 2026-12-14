@@ -48,7 +48,7 @@ const HERO_WIDTH = 640;
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const WORLD_ASSETS = join(ROOT, 'src', 'assets', 'worlds');
 const PREVIEW_DIR = join(WORLD_ASSETS, 'map-previews');
-/** Artwork del restyling V15 (`scripts/world-art.py`): `src/assets/worlds/art/<slug>/<variante>.webp`. */
+/** Artwork del restyling V15 (`scripts/world-art.py`): `src/assets/worlds/art/<slug>/<variante>.avif`. */
 const ART_DIR = join(WORLD_ASSETS, 'art');
 const ART_SPEC = JSON.parse(readFileSync(join(ROOT, 'scripts', 'world-art-variants.json'), 'utf8')) as {
   variants: { key: keyof WorldArt; file: string; width: number; height: number; maxBytes: number }[];
@@ -148,9 +148,9 @@ function worldArt(slug: string): Record<keyof WorldArt, string> | null {
     }
     // width/height dei tag sono quelli della specifica: un file di altre misure verrebbe solo ritagliato.
     const dim = imageSize(readFileSync(f.path));
-    if (dim?.format !== 'webp' || dim.width !== f.width || dim.height !== f.height) {
+    if (dim?.format !== 'avif' || dim.width !== f.width || dim.height !== f.height) {
       const got = dim ? `${dim.format} ${dim.width}×${dim.height}` : 'unreadable';
-      throw new Error(`home-data: ${slug}/${f.file} is ${got}, expected webp ${f.width}×${f.height}; run scripts/world-art.py`);
+      throw new Error(`home-data: ${slug}/${f.file} is ${got}, expected avif ${f.width}×${f.height}; run scripts/world-art.py`);
     }
   }
   return Object.fromEntries(files.map((f) => [f.key, f.path])) as Record<keyof WorldArt, string>;

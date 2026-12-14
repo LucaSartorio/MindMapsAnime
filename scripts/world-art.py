@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Artwork del restyling V15: dal master di ogni mondo alle cinque varianti WebP pubblicate.
+"""Artwork del restyling V15: dal master di ogni mondo alle cinque varianti AVIF pubblicate.
 
     python3 scripts/world-art.py                 # genera le varianti mancanti o non aggiornate
     python3 scripts/world-art.py --check         # verifica soltanto (exit 1 su qualsiasi problema)
@@ -10,15 +10,17 @@ Master: `<masters>/<slug>.png` (o `.webp` lossless), 16:9, almeno 2400×1350, sR
 pubblicato: la home importa solo le varianti.
 
 Varianti (`scripts/world-art-variants.json`, letto anche da `scripts/home-data.ts` che le verifica al build):
-`src/assets/worlds/art/<slug>/{hero-640x800,hero-1280x550,hero-1920x820,card-480x270,card-960x540}.webp`.
+`src/assets/worlds/art/<slug>/{hero-640x800,hero-1280x550,hero-1920x820,card-480x270,card-960x540}.avif`.
 
-Procedura, deterministica (stessi byte a parità di Pillow/libwebp):
+Procedura, deterministica (stessi byte a parità di Pillow/libavif):
   1. ritaglio al rapporto della variante: orizzontale centrato su `focusX` (hero mobile 4:5 → soggetto a destra),
      verticale centrato (21:9); nessun ritaglio per il 16:9;
   2. ricampionamento Lanczos alla misura esatta;
-  3. WebP `method=6`, qualità più alta da 86 in giù (passo 2, minimo 50) che rispetta `maxBytes`: la qualità scende
-     solo quanto serve al tetto, mai di più. Se nemmeno q50 basta, lo script si ferma: il master ha troppo dettaglio
+  3. AVIF `speed=4`, qualità più alta da 80 in giù (passo 2, minimo 20) che rispetta `maxBytes`: la qualità scende
+     solo quanto serve al tetto, mai di più. Se nemmeno q20 basta, lo script si ferma: il master ha troppo dettaglio
      fine per quel formato (vedi README) e va ripreso, non compresso oltre.
+     AVIF e non WebP (14 dicembre 2026): a parità di tetto, sui master con texture fine il WebP scendeva a q2-q26
+     sulle Hero (SSIM 0,74-0,91, blocchi visibili), l'AVIF resta a q24-q48 (SSIM 0,78-0,94). Scelta dell'owner.
 
 `--check` fallisce se una serie è incompleta, se un file ha misure sbagliate o supera il tetto e, quando il master è
 presente, se la variante non corrisponde più ai byte che il master produrrebbe (master sostituito senza rigenerare).
@@ -37,7 +39,8 @@ SPEC = json.loads((ROOT / "scripts" / "world-art-variants.json").read_text(encod
 ART = ROOT / "src" / "assets" / "worlds" / "art"
 DEFAULT_MASTERS = ART / "masters"
 MASTER_EXT = (".png", ".webp")
-QUALITIES = tuple(range(86, 49, -2))
+QUALITIES = tuple(range(80, 19, -2))  # dalla più alta alla più bassa
+AVIF_SPEED = 4  # più lento di 6 (default), SSIM un poco migliore a parità di peso; si genera una volta sola
 ASPECT_TOLERANCE = 0.01
 
 
@@ -72,14 +75,27 @@ def crop_to(im: Image.Image, width: int, height: int, focus_x: float) -> Image.I
     return im.crop(box).resize((width, height), Image.Resampling.LANCZOS)
 
 
+def _avif(im: Image.Image, q: int) -> bytes:
+    buf = io.BytesIO()
+    im.save(buf, "AVIF", quality=q, speed=AVIF_SPEED)
+    return buf.getvalue()
+
+
 def encode(im: Image.Image, max_bytes: int) -> tuple[bytes, int]:
-    for q in QUALITIES:
-        buf = io.BytesIO()
-        im.save(buf, "WEBP", quality=q, method=6)
-        data = buf.getvalue()
-        if len(data) <= max_bytes:
-            return data, q
-    raise ValueError(f"oltre {max_bytes} B anche a q{QUALITIES[-1]}")
+    """Qualità più alta di QUALITIES entro `max_bytes`. Ricerca binaria (il peso cresce con la qualità), poi si
+    risale finché il gradino sopra rientra ancora: il risultato è lo stesso della scansione lineare."""
+    lo, hi = 0, len(QUALITIES) - 1  # indici: 0 = qualità più alta
+    if len(_avif(im, QUALITIES[hi])) > max_bytes:
+        raise ValueError(f"oltre {max_bytes} B anche a q{QUALITIES[hi]}")
+    while lo < hi:  # primo indice che rientra
+        mid = (lo + hi) // 2
+        if len(_avif(im, QUALITIES[mid])) <= max_bytes:
+            hi = mid
+        else:
+            lo = mid + 1
+    while lo > 0 and len(_avif(im, QUALITIES[lo - 1])) <= max_bytes:
+        lo -= 1
+    return _avif(im, QUALITIES[lo]), QUALITIES[lo]
 
 
 def variants_for(master: Image.Image) -> list[tuple[dict, bytes, int]]:
@@ -103,6 +119,8 @@ def check_existing(slug: str) -> list[str]:
         if size > v["maxBytes"]:
             problems.append(f"{slug}/{v['file']} pesa {size} B (> {v['maxBytes']})")
         with Image.open(f) as im:
+            if im.format != "AVIF":
+                problems.append(f"{slug}/{v['file']} è {im.format}, atteso AVIF")
             if im.size != (v["width"], v["height"]):
                 problems.append(f"{slug}/{v['file']} è {im.width}×{im.height}, atteso {v['width']}×{v['height']}")
     return problems

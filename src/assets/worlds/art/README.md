@@ -28,19 +28,24 @@ varianti.
 
 ## Specifica delle varianti
 
-La specifica è in `scripts/world-art-variants.json`. Tutti i file sono WebP e ciascuno resta entro 64 KiB, il
+La specifica è in `scripts/world-art-variants.json`. Tutti i file sono AVIF e ciascuno resta entro 64 KiB, il
 budget immagini della home.
 
 | File | Misure | Uso | Tetto |
 |---|---|---|---|
-| `hero-640x800.webp` | 640×800 (4:5) | Hero sotto i 640 px | 28 000 B |
-| `hero-1280x550.webp` | 1280×550 (21:9) | Hero tablet e desktop | 45 000 B |
-| `hero-1920x820.webp` | 1920×820 (21:9) | Hero su schermi grandi e ad alta densità | 64 000 B |
-| `card-480x270.webp` | 480×270 (16:9) | Card del catalogo | 22 000 B |
-| `card-960x540.webp` | 960×540 (16:9) | Card in evidenza, tessera Discover, card ad alta densità | 45 000 B |
+| `hero-640x800.avif` | 640×800 (4:5) | Hero sotto i 640 px | 28 000 B |
+| `hero-1280x550.avif` | 1280×550 (21:9) | Hero tablet e desktop | 45 000 B |
+| `hero-1920x820.avif` | 1920×820 (21:9) | Hero su schermi grandi e ad alta densità | 64 000 B |
+| `card-480x270.avif` | 480×270 (16:9) | Card del catalogo | 22 000 B |
+| `card-960x540.avif` | 960×540 (16:9) | Card in evidenza, tessera Discover, card ad alta densità | 45 000 B |
 
-Lo script sceglie la qualità più alta, da 86 in giù, che rispetta il tetto. Se anche q50 non basta si ferma: in quel
+Lo script sceglie la qualità AVIF più alta, da 80 in giù, che rispetta il tetto. Se anche q20 non basta si ferma: in quel
 caso va ripreso il master, non compresso oltre.
+
+Perché AVIF e non WebP (decisione dell'owner, 14 dicembre 2026): con i master della prima serie, ricchi di texture fini,
+il WebP rientrava nei tetti solo a q2-q26 sulle Hero (SSIM 0,74-0,91, blocchi visibili). L'AVIF, agli stessi tetti,
+resta a q24-q48 (SSIM 0,78-0,94): l'immagine è più morbida ma pulita. I browser senza AVIF (Safari prima della 16.4,
+circa il 5% del traffico) non mostrano l'artwork: al suo posto resta il gradiente del mondo, con il testo leggibile.
 
 ## Requisiti del master
 
@@ -67,17 +72,44 @@ Compila una riga per ogni master **prima** di pubblicarlo. Per le immagini gener
 - la sintesi del prompt, che non deve citare artisti viventi né immagini ufficiali;
 - i termini d'uso dello strumento al momento della generazione.
 
-| Mondo (slug) | Master | Autore / approvazione | Strumento | Data | Sintesi del prompt | Diritti / licenza | Stato |
+| Mondo (slug) | Master (SHA-256) | Autore / approvazione | Strumento | Data | Soggetto | Diritti / licenza | Stato |
 |---|---|---|---|---|---|---|---|
-| attackontitan | — | — | — | — | — | — | in attesa |
-| blackclover | — | — | — | — | — | — | in attesa |
-| bleach | — | — | — | — | — | — | in attesa |
-| dragonball | — | — | — | — | — | — | in attesa |
-| fullmetalalchemist | — | — | — | — | — | — | in attesa |
-| hunterxhunter | — | — | — | — | — | — | in attesa |
-| jujutsukaisen | — | — | — | — | — | — | in attesa |
-| naruto | — | — | — | — | — | — | in attesa |
-| onepiece | — | — | — | — | — | — | in attesa |
-| sololeveling | — | — | — | — | — | — | in attesa |
+| attackontitan | `attackontitan.png` 2400×1350, `15b67763ab1954bd…` | generata su richiesta dell'owner, approvata dall'owner | ChatGPT, generazione immagini OpenAI (versione non verificata) | 2026-12-14 | Città medievale con mura e portone monumentali. | non verificata (vedi sotto) | master verificato, 5 varianti AVIF generate e verificate (tetti, dimensioni, ritagli) |
+| blackclover | `blackclover.png` 2400×1350, `8218edfd8969f581…` | generata su richiesta dell'owner, approvata dall'owner | ChatGPT, generazione immagini OpenAI (versione non verificata) | 2026-12-14 | Capitale fantasy, castello e simboli del trifoglio. | non verificata (vedi sotto) | master verificato, 5 varianti AVIF generate e verificate (tetti, dimensioni, ritagli) |
+| bleach | `bleach.png` 2400×1350, `eeb9b8819ea0e55c…` | generata su richiesta dell'owner, approvata dall'owner | ChatGPT, generazione immagini OpenAI (versione non verificata) | 2026-12-14 | Seireitei, mura bianche e architettura tradizionale. | non verificata (vedi sotto) | master verificato, 5 varianti AVIF generate e verificate (tetti, dimensioni, ritagli) |
+| dragonball | `dragonball.png` 2400×1350, `39f8e63bd941b737…` | generata su richiesta dell'owner, approvata dall'owner | ChatGPT, generazione immagini OpenAI (versione non verificata) | 2026-12-14 | Torre di Karin, santuario sospeso e architettura a cupola. | non verificata (vedi sotto) | master verificato, 5 varianti AVIF generate e verificate (tetti, dimensioni, ritagli) |
+| fullmetalalchemist | `fullmetalalchemist.png` 2400×1350, `238e511a18bbc145…` | generata su richiesta dell'owner, approvata dall'owner | ChatGPT, generazione immagini OpenAI (versione non verificata) | 2026-12-14 | Amestris, ferrovia a vapore e motivi alchemici. | non verificata (vedi sotto) | master verificato, 5 varianti AVIF generate e verificate (tetti, dimensioni, ritagli) |
+| hunterxhunter | `hunterxhunter.png` 2400×1350, `d2f194f3d03a13ed…` | generata su richiesta dell'owner, approvata dall'owner | ChatGPT, generazione immagini OpenAI (versione non verificata) | 2026-12-14 | Albero del Mondo e frontiera inesplorata. | non verificata (vedi sotto) | master verificato, 5 varianti AVIF generate e verificate (tetti, dimensioni, ritagli) |
+| jujutsukaisen | `jujutsukaisen.png` 2400×1350, `2f9e1fe2a2da3e8d…` | generata su richiesta dell'owner, approvata dall'owner | ChatGPT, generazione immagini OpenAI (versione non verificata) | 2026-12-14 | Tokyo, torii e atmosfera di energia maledetta. | non verificata (vedi sotto) | master verificato, 5 varianti AVIF generate e verificate (tetti, dimensioni, ritagli) |
+| naruto | `naruto.png` 2400×1350, `caf5db7eb08b1bc1…` | generata su richiesta dell'owner, approvata dall'owner | ChatGPT, generazione immagini OpenAI (versione non verificata) | 2026-12-14 | Villaggio di Konoha e monumento degli Hokage. | non verificata (vedi sotto) | master verificato, 5 varianti AVIF generate e verificate (tetti, dimensioni, ritagli) |
+| onepiece | `onepiece.png` 2400×1350, `a1ac700658852c4a…` | generata su richiesta dell'owner, approvata dall'owner | ChatGPT, generazione immagini OpenAI (versione non verificata) | 2026-12-14 | Porto insulare al tramonto, nave ispirata alla Thousand Sunny. | non verificata (vedi sotto) | master verificato, 5 varianti AVIF generate e verificate (tetti, dimensioni, ritagli) |
+| sololeveling | `sololeveling.png` 2400×1350, `366cb5991ab5dfc4…` | generata su richiesta dell'owner, approvata dall'owner | ChatGPT, generazione immagini OpenAI (versione non verificata) | 2026-12-14 | Seoul notturna e grande portale dimensionale. | non verificata (vedi sotto) | master verificato, 5 varianti AVIF generate e verificate (tetti, dimensioni, ritagli) |
+
+Note sulla serie del 14 dicembre 2026 (dal documento di consegna dell'owner, `PROVENIENZA.md`):
+
+- **Origine**: illustrazioni generate a 1672×941 (RGB, senza profilo ICC), portate a 2400×1350 con interpolazione
+  Lanczos, ritaglio centrale minimo per il 16:9 e profilo sRGB assegnato. Nessun dettaglio nativo aggiunto.
+- **Prompt**: il testo dei prompt non è stato consegnato; la colonna «Soggetto» riporta la sintesi del soggetto.
+- **Diritti**: nessuna licenza è attribuita qui. Sono composizioni originali generate con IA, non screenshot né
+  immagini ufficiali, ma richiamano mondi, luoghi e simboli di franchise preesistenti. In alcuni master compaiono
+  elementi riconoscibili, in contrasto con i requisiti sopra («niente personaggi, loghi»):
+  - `naruto`: volti del monumento degli Hokage e simbolo della Foglia;
+  - `onepiece`: polena della nave ispirata alla Thousand Sunny;
+  - `blackclover`: trifoglio su stendardi e scudi.
+  I diritti d'uso vanno verificati dall'owner prima della pubblicazione in produzione. Il documento di consegna
+  non costituisce una licenza dei franchise. Termini dello strumento da verificare:
+  https://openai.com/policies/terms-of-use/.
+- **Master**: non sono nel repository (≈ 45 MB). L'owner conserva il pacchetto originale. Le varianti si rigenerano
+  con `python3 scripts/world-art.py --masters <cartella>`; l'impronta SHA-256 completa identifica ogni master:
+  - `attackontitan.png`: `15b67763ab1954bd34680da9a47324d4845d30f6526ac53a83acdb4cc55d027b`
+  - `blackclover.png`: `8218edfd8969f581d237f3acff7f97e95d33ac984d9ba8c01b5343a52e441733`
+  - `bleach.png`: `eeb9b8819ea0e55c1503acf29d7d98f308b5902906431931dd5eec0f4e8808f0`
+  - `dragonball.png`: `39f8e63bd941b7379d20d839d38dbae5bda3f93bc820627e3d5310478daf8de9`
+  - `fullmetalalchemist.png`: `238e511a18bbc14533808367c6fb808eed8d7f8b707f2bf1af3421ad0a7c27d3`
+  - `hunterxhunter.png`: `d2f194f3d03a13ed56580f7101e576b4bd7c1e09e7304750869b0a535884bc55`
+  - `jujutsukaisen.png`: `2f9e1fe2a2da3e8d91baef254d0e4e3c95790fb9f816298696762f54eec60326`
+  - `naruto.png`: `caf5db7eb08b1bc1c6da577fb1342ed674acb18cf79ac76e8612ac91c3dc0cd8`
+  - `onepiece.png`: `a1ac700658852c4aab0c070b7ead5c11a0a104836f3878d144c77c8b6c83f57d`
+  - `sololeveling.png`: `366cb5991ab5dfc4e73c2a7a8902a38259a57c9535a47fb1d4a8bfc3a267bd98`
 
 Gli asset del Social Engine (`tools/social-engine/`) sono separati e questa cartella non li modifica.
