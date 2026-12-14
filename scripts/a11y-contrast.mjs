@@ -84,6 +84,22 @@ const SCENARIOS = [
   { name: 'home + cookie banner', viewports: ALL, init: onboardingOnly,
     run: async (p) => { await p.goto(BASE + '/en', { waitUntil: 'networkidle' }); return visible(p, 'text=/accept all/i'); } },
   { name: 'home', viewports: ALL, run: async (p) => { await p.goto(BASE + '/en', { waitUntil: 'networkidle' }); return visible(p, 'main h1'); } },
+  // Multiverso (M4): vista interattiva caricata, mondo disponibile selezionato (etichette, pannello con CTA) e poi
+  // nodo bloccato con la ricerca attiva (nodi attenuati, badge del conteggio, pannello "In arrivo").
+  ...[['multiverso: anteprima mondo', false], ['multiverso: nodo bloccato + ricerca', true]].map(([name, locked]) => ({
+    name, viewports: PHONE_DESKTOP,
+    run: async (p) => {
+      await p.goto(BASE + '/en', { waitUntil: 'networkidle' });
+      await p.locator('#multiverse-heading').scrollIntoViewIfNeeded();
+      if (!(await visible(p, '[data-mv-node]'))) return false;
+      if (locked) await p.locator('#multiverse-search').fill('a');
+      const node = p.locator(locked ? '[data-mv-node][aria-label*="locked"]' : '[data-mv-node]:not([aria-label*="locked"])').first();
+      await node.focus();
+      await p.keyboard.press('Enter');
+      await p.waitForTimeout(400);
+      await p.locator('section[aria-labelledby="multiverse-heading"] aside').scrollIntoViewIfNeeded();
+      return (await node.getAttribute('aria-pressed')) === 'true' && visible(p, 'section[aria-labelledby="multiverse-heading"] aside h3, section[aria-labelledby="multiverse-heading"] aside [tabindex="-1"]');
+    } })),
   { name: 'skip link (focus da tastiera)', viewports: PHONE_DESKTOP, focusOnly: true,
     run: async (p) => {
       await p.goto(BASE + '/en/naruto', { waitUntil: 'networkidle' });

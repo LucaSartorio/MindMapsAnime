@@ -236,7 +236,7 @@ export function DiscoverSection() {
     <section aria-labelledby={HOME_DISCOVER_ID} className="border-t border-line bg-page">
       <div className="max-w-[82rem] mx-auto px-6 py-14 flex flex-col gap-8">
         <SectionHead
-          index="02"
+          index="03"
           eyebrow={t('home.discoverEyebrow')}
           id={HOME_DISCOVER_ID}
           title={t('home.discoverHeading')}

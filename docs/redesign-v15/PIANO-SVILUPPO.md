@@ -608,6 +608,65 @@ Review indipendente: approvata con note. La nota sulla striscia sottile è stata
     senza JS;
   - test del posizionamento, review QA.
 
+### Esito M4 (14 dicembre 2026, in attesa di revisione dell'owner sulla Preview)
+
+**Fatto.**
+- **Sezione Multiverso** tra catalogo e Discover (`MultiverseSection.tsx`, shell nell'HTML prerenderizzato). Contiene:
+  - titolo con ancora `#multiverse-heading` e area con dimensioni riservate;
+  - alternativa testuale: `<details>` con 33 link reali, i mondi in arrivo verso la loro pagina Coming Soon.
+- **Vista interattiva** (`multiverse/MultiverseView.tsx`): chunk caricato a 400 px dalla sezione o al primo
+  focus/puntatore. Contiene:
+  - nodi SVG focalizzabili, logo 320w o monogramma, accento del mondo;
+  - nodi bloccati con lucchetto, contorno tratteggiato e "(coming soon, locked)" nel nome accessibile;
+  - zoom, spostamento e reset; Ctrl/⌘ + rotella; pizzico; un dito sposta solo a vista ingrandita;
+  - tastiera: frecce, +/−, 0, Esc;
+  - ricerca sui soli titoli (lingua corrente + inglese), mondo casuale;
+  - pannello di anteprima laterale (sotto su mobile); nessun fullscreen; orbite statiche.
+- **Posizionamento** `src/lib/multiverseLayout.ts`, deterministico e ordinato per id.
+  - Test `scripts/multiverse-layout.test.ts`: 7/7, con 10, 33, 50, 100 e 400 mondi sintetici.
+  - Misure: viewBox 450 / 566 / 606 unità con 33 / 50 / 100 mondi; raggio del nodo 22 (18 oltre i 60 mondi).
+- **Header:** link Multiverse (ancora, nessuna nuova URL); 23 chiavi nuove in tutte e sei le lingue.
+
+**Verifiche (stato `05ab188a20db47b8221d`).**
+- `npx tsc -b` 0, `validate:i18n` 0.
+- `npm run smoke` EXIT 0, 0 scenari falliti. Lo scenario del multiverso verifica:
+  - 33/33 link nell'HTML e chunk assente al caricamento; altezza della sezione 868 → 868 px;
+  - 33 nodi, di cui 23 bloccati; zoom e reset; rotella che scorre e Ctrl + rotella che zooma;
+  - ricerca "one" → One Piece; Invio ed Esc; nodo bloccato che porta solo alla pagina Coming Soon;
+  - 0 chiamate fullscreen;
+  - focus di nuovo sul nodo alla chiusura, nodo raggiunto col Tab visibile anche a vista ingrandita, barra dentro
+    lo schermo a 320 px. Questi tre controlli falliscono sulla build precedente alle correzioni.
+- Pizzico via CDP touch a 390 px: viewBox da 450 a 150 unità, nessun salto quando si solleva un dito.
+- `audit:a11y`: 50/50 scenari (2 nuovi sul multiverso), 0 violazioni in entrambi i temi.
+- `audit:contrast`: 81/81 scenari, 0 insufficienti e 0 da verificare in entrambi i temi.
+  - Etichette dei nodi: sono nel livello SVG `aria-hidden` e l'audit le dà come esenti, quindi le ho misurate a
+    parte sui colori calcolati: 14,6–16,0:1 (scuro) e 14,7–18,3:1 (chiaro), alone uguale allo sfondo. Badge del
+    conteggio 14,1 / 15,8:1.
+- `perf:budget` OK.
+  - JS critico della home 172,1 KB (era 171,0, budget 175); CSS 12,9 su 13 KB (era 12,7: margine 0,1 KB).
+  - Fuori dalla copertura del controllo: chunk del multiverso 18,4 KB raw / 6,3 KB brotli; 13 loghi, circa
+    160–190 KB, scaricati solo dopo il montaggio della vista.
+- Review indipendente (`qa-performance-engineer`): primo giro approvato con note, 4 correzioni chieste (barra a
+  320 px, focus perso alla chiusura, focus fuori vista con lo zoom, salto dopo il pizzico), tutte applicate.
+  Secondo giro sulle correzioni: approvato con note, nessun blocco.
+
+**Limiti e decisioni aperte per l'owner.**
+- **Focus alla selezione da tastiera:** oggi resta sul nodo. L'anteprima si raggiunge col pulsante "Vai
+  all'anteprima", dopo i 33 nodi nell'ordine del Tab. La review propone di spostare il focus sul titolo del
+  pannello solo con Invio/Spazio. Decisione dell'owner.
+- **33 fermate del Tab tra i nodi:** con molti più mondi conviene un roving tabindex; l'elenco in `<details>`
+  resta l'alternativa.
+- **Area di tocco a 50–100 mondi:** nessuna sovrapposizione, ma a 320 px il nodo scende a circa 21 px (50 mondi) e
+  16 px (100) senza zoom. Zoom, ricerca ed elenco restano disponibili. Va rivalutato prima di superare circa 45
+  mondi, con un'area più alta o un'altra disposizione.
+- **CSS al limite** (0,1 KB): la prossima aggiunta deve riusare classi esistenti (`.btn-*`) o compensare.
+- **Peso dei loghi** caricati dopo (circa 160–190 KB): da rivalutare in M9 insieme alle varianti dei loghi.
+- **Caso residuo:** una pressione del mouse rilasciata fuori dall'area, su dispositivi ibridi mouse + touch, può
+  lasciare un puntatore fantasma fino al tocco successivo.
+- **Monogrammi dei mondi in arrivo:** opacità 0,55, sostituiscono un logo. Il nome vero è nell'etichetta e nel
+  nome accessibile.
+- **Traduzioni es/fr/de/ja** delle chiavi nuove: da far rileggere a un madrelingua.
+
 ## Milestone applicative (solo dopo gate M0/M1)
 
 | M | Scope | Owner/reviewer | Gate aggiuntivo |

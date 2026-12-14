@@ -455,7 +455,135 @@ async function main() {
       );
     }
 
-    // Header V15 (M3): link di sezione Home / Worlds / Discover fuori dai mondi (desktop). Da una pagina interna
+    // Multiverso (M4). HTML prerenderato: titolo e alternativa testuale con un link per ogni mondo (crawlabile e usabile
+    // senza JS). Il chunk interattivo arriva solo vicino alla sezione, senza cambiare l'altezza (nessun CLS). Poi:
+    // nodi = mondi registrati (bloccati = in arrivo), zoom/reset sul viewBox, Ctrl+rotella zooma e la rotella da sola
+    // scorre la pagina, ricerca sui soli titoli ("one" → One Piece per primo), tastiera (Invio seleziona, Esc chiude),
+    // nodo bloccato → pagina Coming Soon, nessuna richiesta di fullscreen.
+    {
+      const html = await (await fetch(`${BASE}/en`)).text();
+      const at = html.indexOf('id="multiverse-heading"');
+      const ssr = at > 0 ? html.slice(at, html.indexOf('</section>', at)) : '';
+      const ssrLinks = (ssr.match(/<a [^>]*href="\/en\/[^"#]+"/g) ?? []).length;
+      const registered = animeWorlds.length;
+      const locked = animeWorlds.filter((w) => w.status !== 'available').length;
+      // Contesto separato: lo stub di requestFullscreen non deve toccare gli scenari successivi (fullscreen mappe).
+      const mvCtx = await browser.newContext({ viewport: { width: 1366, height: 900 } });
+      await mvCtx.addInitScript(`try {
+        localStorage.setItem('animeInteractiveMaps.cookieConsent', JSON.stringify({ necessary: true, analytics: false, timestamp: new Date().toISOString(), version: 2 }));
+      } catch (e) {}`);
+      const page = await mvCtx.newPage();
+      page.on('pageerror', (e) => consoleErrors.push(`pageerror (multiverso): ${e.message}`));
+      await page.addInitScript(() => {
+        (window as unknown as { __fs: number }).__fs = 0;
+        Element.prototype.requestFullscreen = function () {
+          (window as unknown as { __fs: number }).__fs += 1;
+          return Promise.resolve();
+        };
+      });
+      await page.goto(`${BASE}/en`, { waitUntil: 'networkidle', timeout: 30_000 });
+      const chunk = () =>
+        page.evaluate(() => performance.getEntriesByType('resource').some((r) => r.name.includes('MultiverseView')));
+      const lazyAtLoad = !(await chunk());
+      const section = page.locator('section[aria-labelledby="multiverse-heading"]');
+      const h0 = (await section.boundingBox())?.height ?? 0;
+      await section.scrollIntoViewIfNeeded();
+      await page.waitForSelector('[data-mv-node]', { timeout: 15_000 }).catch(() => {});
+      await page.waitForTimeout(300);
+      const h1 = (await section.boundingBox())?.height ?? -1;
+      const nodes = await page.locator('[data-mv-node]').count();
+      const lockedNodes = await page.locator('[data-mv-node][aria-label*="locked"]').count();
+      const svg = section.locator('svg:has([data-mv-node])');
+      const vb = () => svg.getAttribute('viewBox');
+      const vb0 = await vb();
+      await section.getByRole('button', { name: 'Zoom in' }).click();
+      await page.waitForTimeout(300);
+      const zoomed = (await vb()) !== vb0;
+      await section.getByRole('button', { name: 'Reset view' }).click();
+      await page.waitForTimeout(300);
+      const reset = (await vb()) === vb0;
+      const box = await svg.boundingBox();
+      let wheelScrolls = false;
+      let ctrlWheelZooms = false;
+      if (box) {
+        await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2);
+        const top = () => page.evaluate(() => document.getElementById('app-scroll')?.scrollTop ?? window.scrollY);
+        const t0 = await top();
+        await page.mouse.wheel(0, 120);
+        await page.waitForTimeout(250);
+        wheelScrolls = (await top()) > t0 && (await vb()) === vb0;
+        await page.keyboard.down('Control');
+        await page.mouse.wheel(0, -240);
+        await page.keyboard.up('Control');
+        await page.waitForTimeout(300);
+        ctrlWheelZooms = (await vb()) !== vb0;
+        await section.getByRole('button', { name: 'Reset view' }).click();
+      }
+      await page.locator('#multiverse-search').fill('one');
+      await page.waitForTimeout(200);
+      await page.locator('#multiverse-search').press('Enter');
+      await page.waitForTimeout(300);
+      const searchPick = await page.locator('[data-mv-node][aria-pressed="true"]').getAttribute('data-mv-node').catch(() => null);
+      const panelLinks = await section.locator('aside a').evaluateAll((as) => as.map((a) => a.getAttribute('href')));
+      await page.locator('#multiverse-search').fill('');
+      await page.keyboard.press('Escape');
+      const node = page.locator('[data-mv-node]:not([aria-label*="locked"])').nth(1);
+      await node.focus();
+      await page.keyboard.press('Enter');
+      await page.waitForTimeout(250);
+      const kbSelected = (await node.getAttribute('aria-pressed')) === 'true';
+      await page.keyboard.press('Escape');
+      await page.waitForTimeout(150);
+      const escCleared = (await page.locator('[data-mv-node][aria-pressed="true"]').count()) === 0;
+      const lockedNode = page.locator('[data-mv-node][aria-label*="locked"]').first();
+      await lockedNode.focus();
+      await page.keyboard.press('Enter');
+      await page.waitForTimeout(250);
+      const lockedId = await lockedNode.getAttribute('data-mv-node');
+      const lockedWorld = animeWorlds.find((w) => w.id === lockedId);
+      const lockedHref = lockedWorld ? `/en/${getWorldUrlSlug(lockedWorld)}` : '?';
+      const lockedLinks = await section.locator('aside a').evaluateAll((as) => as.map((a) => a.getAttribute('href')));
+      const lockedOk = lockedLinks.length === 1 && lockedLinks[0] === lockedHref && !lockedLinks.some((h) => h?.endsWith('/map'));
+      // Review M4: chiudere l'anteprima riporta il focus sul nodo (non su <body>); con lo zoom il Tab porta la vista sul
+      // nodo raggiunto (focus sempre visibile); a 320 px la barra strumenti resta nello schermo (WCAG 1.4.10).
+      await section.getByRole('button', { name: 'Close preview' }).click();
+      await page.waitForTimeout(200);
+      const closeFocus = await page.evaluate(() => document.activeElement?.getAttribute('data-mv-node') ?? document.activeElement?.tagName ?? '');
+      const closeOk = closeFocus === lockedId;
+      for (let i = 0; i < 4; i++) await section.getByRole('button', { name: 'Zoom in' }).click();
+      await page.waitForTimeout(300);
+      await page.locator('[data-mv-node]').first().focus();
+      for (let i = 0; i < 6; i++) await page.keyboard.press('Tab');
+      await page.waitForTimeout(450);
+      const tabInView = await page.evaluate(() => {
+        const el = document.activeElement;
+        const canvas = el?.closest('[role="group"]');
+        if (!el?.hasAttribute('data-mv-node') || !canvas) return false;
+        const a = el.getBoundingClientRect();
+        const c = canvas.getBoundingClientRect();
+        return a.left >= c.left && a.right <= c.right && a.top >= c.top && a.bottom <= c.bottom;
+      });
+      await page.setViewportSize({ width: 320, height: 640 });
+      await page.waitForTimeout(300);
+      const reflowOk = await section.evaluate((sec) => {
+        const vw = document.documentElement.clientWidth;
+        const buttons = [...sec.querySelectorAll('button')].filter((b) => b.getBoundingClientRect().width > 0);
+        return buttons.length > 0 && buttons.every((b) => b.getBoundingClientRect().right <= vw + 0.5);
+      });
+      const fullscreen = await page.evaluate(() => (window as unknown as { __fs: number }).__fs);
+      await mvCtx.close();
+      const ok =
+        ssrLinks === registered && lazyAtLoad && Math.abs(h1 - h0) < 1 && nodes === registered && lockedNodes === locked &&
+        zoomed && reset && wheelScrolls && ctrlWheelZooms && searchPick === 'world-onepiece' &&
+        panelLinks.includes('/en/one-piece') && kbSelected && escCleared && lockedOk && fullscreen === 0 &&
+        closeOk && tabInView && reflowOk;
+      if (!ok) failures += 1;
+      console.log(
+        `${ok ? '✓' : '✗'} multiverso: link SSR ${ssrLinks}/${registered} · chunk lazy=${lazyAtLoad} · altezza ${h0.toFixed(0)}→${h1.toFixed(0)} · nodi ${nodes} (bloccati ${lockedNodes}/${locked}) · zoom=${zoomed} reset=${reset} · rotella scorre=${wheelScrolls} ctrl+rotella zoom=${ctrlWheelZooms} · ricerca "one"→${searchPick} · tastiera=${kbSelected} esc=${escCleared} · bloccato→${lockedLinks.join(',')} (${lockedOk}) · chiudi→focus ${closeFocus} (${closeOk}) · Tab con zoom in vista=${tabInView} · 320 px barra nello schermo=${reflowOk} · fullscreen=${fullscreen}`,
+      );
+    }
+
+    // Header V15 (M3, M4): link di sezione Home / Worlds / Multiverse / Discover fuori dai mondi (desktop). Da una pagina interna
     // "Discover" riporta alla sezione della home nella stessa lingua e la porta in vista; Home è la pagina corrente.
     {
       // Viewport predefinito (1280×720, desktop): i link di sezione sono visibili da `md`.
@@ -464,6 +592,7 @@ async function main() {
       const hasLinks =
         (await page.locator('header a[href="/it"]').count()) >= 1 &&
         (await page.locator('header a[href="/it#worlds-heading"]').count()) >= 1 &&
+        (await page.locator('header a[href="/it#multiverse-heading"]').count()) >= 1 &&
         (await nav.count()) === 1;
       if (hasLinks) await nav.click();
       await page.waitForURL('**/it#discover-heading', { timeout: 10_000 }).catch(() => {});

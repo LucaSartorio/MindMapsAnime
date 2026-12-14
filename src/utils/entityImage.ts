@@ -80,6 +80,14 @@ export function resolveWorldLogoSrcSet(slug: string): string | undefined {
   return entries.map(([w, url]) => `${url} ${w}w`).join(', ');
 }
 
+/** Logo piccolo per i nodi del Multiverso: variante 320w se esiste, altrimenti l'originale; `null` senza logo. */
+export function resolveWorldLogoThumb(slug: string): string | null {
+  for (const [path, url] of Object.entries(WORLD_LOGO_VARIANTS)) {
+    if (path.endsWith(`/${slug}-320w.webp`)) return url;
+  }
+  return resolveWorldLogo(slug);
+}
+
 /** Larghezza massima del logo nella card (px CSS) per `sizes`: `max-w-[86%]` dell'area interna (card - 56 px). */
 export const WORLD_LOGO_SIZES_ATTR = '(min-width: 1024px) 255px, (min-width: 640px) 36vw, calc(86vw - 89px)';
 

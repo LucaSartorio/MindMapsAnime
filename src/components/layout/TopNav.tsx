@@ -14,7 +14,7 @@ import { WorldTabs, type WorldTab } from '@/components/layout/WorldTabs';
 import { ThemeSwitcher } from '@/components/theme/ThemeSwitcher';
 import { LanguageSwitcher } from '@/components/i18n/LanguageSwitcher';
 import { useSeoLang } from '@/seo/useSeoLang';
-import { categoryPath, homeDiscoverPath, homePath, homeWorldsPath, langFromPath, mapPath, parseSeoPath, staticPagePath, worldPath } from '@/seo/paths';
+import { categoryPath, homeDiscoverPath, homeMultiversePath, homePath, homeWorldsPath, langFromPath, mapPath, parseSeoPath, staticPagePath, worldPath } from '@/seo/paths';
 import { worldHasCategory } from '@/seo/metadata';
 
 /** Evento con cui altri componenti (bottom bar mobile) chiedono l'apertura della ricerca dell'header. */
@@ -172,10 +172,11 @@ export function TopNav() {
         ]
       : [];
   const activeKey = inWorld ? activeWorldTabKey(parsed) : null;
-  // Sezioni del sito: Home / Mondi / Scopri (le ultime due sono ancore della home).
+  // Sezioni del sito: Home / Mondi / Multiverso / Scopri (le ultime tre sono ancore della home).
   const siteItems = [
     { key: 'home', to: homePath(lang), label: t('nav.homeShort'), current: parsed.kind === 'home' },
     { key: 'worlds', to: homeWorldsPath(lang), label: t('nav.worlds'), current: false },
+    { key: 'multiverse', to: homeMultiversePath(lang), label: t('nav.multiverse'), current: false },
     { key: 'discover', to: homeDiscoverPath(lang), label: t('nav.discover'), current: false },
   ];
 
