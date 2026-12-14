@@ -795,6 +795,57 @@ approvati.
 - Filtro a 320 px in fr, de, ja ed es: nessun testo tagliato né uscita dallo schermo.
 - Contrasto delle pillole su area scura: testo `#f8fafc` / `#cbd5e1` su `rgb(6 13 24 / .88)`, circa 18:1 / 13:1.
 
+#### Approvazione dell'owner (commit `e69e7b1`)
+
+**Approvato:** revisione grafica M4. Preview `mind-maps-anime-h0gpsg68w`: deployment Vercel `Preview` con sha
+`e69e7b13bd9b8629f8446ef32d4fb77f7ef88469`, stato `success`.
+
+**Accettati:**
+- JS critico della home 172,4 KiB, CSS 12,9 KiB, chunk lazy del multiverso 8,9 KiB;
+- disposizione delle orbite, gerarchia tra mondi disponibili e in arrivo, etichette dinamiche;
+- filtri e anteprima iniziale.
+
+Nessuna altra ottimizzazione in M4.
+
+**Conteggio dello smoke (117 contro 141 di M3):** il numero è più basso solo perché è contato in modo diverso.
+- 141 contava tutte le righe con ✓, comprese le sotto-verifiche indentate.
+- 117 conta solo le righe che iniziano con ✓.
+- Con lo stesso metodo la serie è:
+
+  | Momento | Righe con ✓ | Righe che iniziano con ✓ |
+  |---|---|---|
+  | M3 | 141 | 114 |
+  | M4 | 142 | 115 |
+  | Correzione del focus | 143 | 116 |
+  | Revisione grafica | 144 | 117 |
+
+**Nessun controllo è stato rimosso:**
+- Il confronto delle etichette dei controlli tra il log di M3 e quello attuale non ha differenze, a parte 3 righe
+  nuove del multiverso: principale, focus e filtro.
+- Da `915ff0c` a oggi `scripts/smoke.ts` ha 255 righe aggiunte e 1 rimossa: un commento dell'header, aggiornato per
+  includere il link al Multiverso.
+
+**Limiti residui:** questi aggiornano i "Limiti registrati" di M4 sopra; i monogrammi dei mondi in arrivo non ci sono
+più, al loro posto c'è il lucchetto.
+- **Etichette su mobile:** con 33 mondi a 320–390 px entrano solo 3–6 etichette. Le altre compaiono al passaggio
+  del mouse, al focus, con la ricerca e con lo zoom ≥ 1,6; il nome del mondo selezionato è nel pannello.
+- **Molti mondi su mobile:** con 50 o più mondi il contenuto cresce oltre il riquadro. A vista intera i nodi
+  scendono sotto i 24 px finché non si ingrandisce.
+  - Dimensione dei nodi da rivalutare prima di circa 45 mondi.
+  - Restano i test a 50, 100 e 400 mondi.
+- **Desktop oltre 50 mondi:** i disponibili passano da 72 a 48 px.
+- **Annuncio del filtro:** riusa "Mondi trovati: N", che è più adatto alla ricerca che al filtro. Una chiave dedicata
+  va valutata con la revisione linguistica.
+- **CSS:** resta 0,1 KB di margine.
+- **Pillole delle etichette:** colori fissi, corretti perché l'area è sempre scura.
+
+**Rinviato a M9** (oltre all'elenco M4 sopra):
+- revisione linguistica delle 5 chiavi nuove (`multiverseFilterLabel`, `multiverseFilterAll`, `multiverseAvailable`,
+  `multiverseAvailableWorld`, `multiverseLegendNote`) in es/fr/de/ja;
+- testo dell'annuncio del filtro;
+- verifica su dispositivi fisici delle etichette mobili e del filtro;
+- rivalutazione della dimensione dei nodi prima di circa 45 mondi.
+
 ## Milestone applicative (solo dopo gate M0/M1)
 
 | M | Scope | Owner/reviewer | Gate aggiuntivo |
@@ -806,7 +857,7 @@ approvati.
 | 6 | MapShell, timeline, pannelli, touch e link 3D | map-engineer + frontend in sequenza / QA + 3D | coordinate e percorsi identici, livelli e marker, deep links, no Three.js eager |
 | 7 | Ricerca globale, My Universe, backup, Surprise Me | frontend / QA + security | indice lazy, alias/locali, spoiler, storage versionato e input non fidato |
 | 8 | What's New/Roadmap, partners, community, PWA | frontend / QA + SEO + security | link reali, form esistenti, disclosure, cache e deploy isolation |
-| 9 | Preview integrata e regressione completa | orchestratore / specialist review | tutti i gate, confronto baseline, revisione owner con dati reali; Lighthouse e dispositivi reali, decodifica AVIF, variante card 720 px (risparmio per DPR), metadati artwork prima di circa 60 mondi; multiverso: roving tabindex, peso dei loghi, revisione linguistica es/fr/de/ja, puntatore residuo su dispositivi ibridi, dispositivi fisici |
+| 9 | Preview integrata e regressione completa | orchestratore / specialist review | tutti i gate, confronto baseline, revisione owner con dati reali; Lighthouse e dispositivi reali, decodifica AVIF, variante card 720 px (risparmio per DPR), metadati artwork prima di circa 60 mondi; multiverso: roving tabindex, peso dei loghi, revisione linguistica es/fr/de/ja (incluse le 5 chiavi della revisione grafica e il testo dell'annuncio del filtro), puntatore residuo su dispositivi ibridi, dispositivi fisici (etichette mobili e filtro inclusi), dimensione dei nodi prima di circa 45 mondi |
 | 10 | Rilascio | owner | approvazione esplicita distinta; piano rollback, verifica post-deploy |
 
 Sequenziare scritture sulle stesse aree. Milestone con commit coerenti, test mirati prima del gate completo. Non introdurre feature flag permanente o framework nuovo senza motivazione. Sincronizzare main senza perdere aggiornamenti social, verificare conflitti e aggiornare baseline solo per cambi indipendenti documentati. Preview privata/non indicizzabile mediante configurazione verificata, senza applicare noindex alle pagine di produzione. Non creare deploy, progetto Vercel o nuovi permessi senza richiesta.
