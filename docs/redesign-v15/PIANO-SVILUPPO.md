@@ -846,6 +846,67 @@ più, al loro posto c'è il lucchetto.
 - verifica su dispositivi fisici delle etichette mobili e del filtro;
 - rivalutazione della dimensione dei nodi prima di circa 45 mondi.
 
+## Piano M5 — Pagine dei mondi, Bento, navigazione, enciclopedie (avviato dall'owner il 14 dicembre 2026)
+
+**Stato di partenza, rilevato su `6ba2c1b`:**
+- **Panoramica** (`WorldLandingPage`): titolo SEO in maiuscoletto Cinzel, miniatura della mappa, `FactList` e un
+  lungo indice con link interni reali: mappe, regioni, 12 luoghi, 12 personaggi, archi, viaggi, fazioni, abilità.
+  Nessuna Hero con artwork, nessuna Bento Grid.
+- **Navigazione:**
+  - le schede del mondo sono nell'header sticky solo da `md` (decisione M2);
+  - su mobile sono solo nel menu ☰.
+- **Enciclopedie** (`src/components/archive/`): card in stile legacy, `<select>` nativi o pillole fatte a mano,
+  nessun cambio griglia/elenco; anteprima rapida tramite `CardLink` (link reale, clic semplice apre la modale).
+- **Schede** (`EntityPage`): `PageShell` legacy, sezioni in elenco verticale. Il grafo delle relazioni è solo nella
+  modale lazy.
+- **Spoiler:** l'unico filtro è il "momento della storia" della mappa (in memoria). I dati non hanno campi spoiler.
+- **Dati:** la pagina mondo carica tutto il dataset (chunk per mondo, `fetchpriority="low"` fuori da `/map`).
+- **Budget:** JS critico della pagina mondo 221,6 KiB su 230 (**margine 8,4**); CSS 12,9 su 13.
+
+**Decisioni dell'owner:**
+1. Panoramica con Hero V15, statistiche e Bento Grid in alto; sotto, l'indice attuale ristilizzato V15 con tutti i
+   link reali (nessuna perdita SEO).
+2. H1 con lo stesso testo di oggi: il nome del mondo grande in Cinzel e la parte descrittiva ("Interactive map:
+   locations & characters") come riga più piccola dentro lo stesso H1. Title, meta e testo SEO invariati.
+3. Su mobile, barra orizzontale scorrevole delle sezioni del mondo sotto l'header, solo nelle pagine dei mondi e non
+   sulla mappa. Il menu ☰ resta.
+4. Spoiler: nessun nuovo meccanismo in M5. Bento e anteprime mostrano solo contenuti già visibili oggi, verificato
+   con test. La preferenza globale e persistente va in M7.
+
+**Sotto-fasi** (commit separati, una alla volta con `frontend-specialist`):
+- **M5-A — Panoramica e navigazione mobile.**
+  - Hero con l'artwork AVIF esistente (`src/assets/worlds/art/<slug>/hero-*`), fallback sull'anteprima della mappa.
+  - "Start exploring" scorre alla Bento con il focus; statistiche dal dataset.
+  - Bento: anteprima della mappa in evidenza e moduli personaggi, luoghi, archi, viaggi, fazioni, abilità, con
+    termini da `WorldConfig` e solo i dati già presenti nell'indice.
+  - Indice ristilizzato.
+  - Barra mobile delle sezioni del mondo.
+- **M5-B — Elenchi delle enciclopedie.**
+  - Intestazione V15 e barra filtri coerente (ricerca, select stilizzate, conteggio).
+  - Card adattive: verticali per i personaggi, panoramiche per i luoghi, compatte per fazioni e abilità.
+  - Cambio griglia/elenco con `aria-pressed` (stato locale, griglia nel primo render).
+  - Anteprima rapida e link alla scheda completa invariati.
+- **M5-C — Schede.**
+  - Intestazione con ritratto, eyebrow, H1, sintesi e CTA.
+  - Sezioni in pannelli (biografia, profilo, fazioni, abilità, archi, luoghi, relazioni con il pulsante del grafo,
+    correlati).
+  - Stesso contenuto e stessi link di oggi.
+
+**Vincoli:**
+- URL, slug, canonical, hreflang, metadata, structured data e indicizzazione invariati;
+- nessun dataset modificato; budget invariati (ogni aggiunta al bundle della pagina mondo va compensata o resa lazy);
+- sei lingue; primo render identico su server e client;
+- nessun 3D in più; mappa interna fuori ambito (M6).
+
+**Gate:**
+- **Durante il lavoro:** `npx tsc -b`, `npm run validate:data`, `npm run test:seo`.
+- **A chiusura di ogni sotto-fase:** `npm run smoke`, `node scripts/perf-budget.mjs --report`.
+- **A chiusura di M5:**
+  - `audit:a11y` e `audit:contrast` in entrambi i temi, su tutti i mondi disponibili;
+  - confronto degli screenshot con V15 a 320, 390, 768, 1366 e 2560 px;
+  - review QA e SEO;
+  - confronto dell'inventario SEO (`seo:check` sulla baseline esistente, mai `seo:baseline`).
+
 ## Milestone applicative (solo dopo gate M0/M1)
 
 | M | Scope | Owner/reviewer | Gate aggiuntivo |
