@@ -31,18 +31,23 @@ export function setLocaleNow(locale: SupportedLocale): void {
   if (useLocaleStore.getState().locale !== locale) useLocaleStore.setState({ locale });
 }
 
+/** Ultima richiesta di cambio lingua: una risposta più lenta di una scelta successiva non la sovrascrive. */
+let latestRequest = 0;
+
 /**
  * Carica le risorse e poi cambia lingua. Se il chunk non arriva (dopo il nuovo tentativo di
  * `ensureLocaleResources`) resta attiva la lingua precedente, già caricata: mai chiavi al posto dei testi, nessun
  * retry automatico. La scelta successiva dell'utente (o la prossima navigazione verso un URL in quella lingua)
- * riprova. La preferenza si salva solo a caricamento riuscito.
+ * riprova. La preferenza si salva solo a caricamento riuscito, e solo per l'ultima richiesta.
  */
 async function applyLocale(locale: SupportedLocale, persist: boolean): Promise<void> {
+  const request = ++latestRequest;
   try {
     await ensureLocaleResources(locale);
   } catch {
     return;
   }
+  if (request !== latestRequest) return;
   if (persist) persistLocale(locale);
   setLocaleNow(locale);
 }

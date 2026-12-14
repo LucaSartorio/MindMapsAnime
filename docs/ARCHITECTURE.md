@@ -565,10 +565,13 @@ on any missing or orphan key. Every locale is a chunk of its own loaded by `ensu
 (`scripts/prerender.ts`, counted as critical JS by `perf:budget`): a visitor downloads only the language in use
 (home critical JS 172.3 → 164.3 KB brotli, 2026-12-13). **When a locale chunk does not arrive** the UI never shows
 keys: `ensureLocaleResources` retries once (600 ms) and then rejects; at boot `src/main.tsx` keeps the pre-rendered
-HTML untouched (readable, real links) and hydrates only when the strings arrive (attempts at 3 / 15 / 60 s and on
-`online`, then it stops: no loop, and an untouched DOM means no hydration mismatch); a failed language change keeps
-the previous language and does not store the preference (`useLocaleStore`). Smoke scenarios "i18n chunk non
-disponibile" abort the chunk requests to verify all of this. The **URL language** (`/it`, `/en`) decides the content language; the stored
+HTML untouched (readable, real links) when the strings or the route chunk/dataset are missing, and hydrates only when
+they arrive (attempts at 3 / 15 / 60 s and on every `online` event, one at a time: no loop, and an untouched DOM means
+no hydration mismatch); a failed language change keeps the previous language and URL and does not store the
+preference (`LanguageSwitcher` navigates only after the chunk arrives; the latest request wins in
+`useLocaleStore`). Smoke scenarios "chunk non disponibile (rete)" abort the requests to verify all of this. Limit:
+retrying a failed `import()` is browser behaviour (verified in Chromium); a browser that caches the failure keeps the
+static page until the next full navigation, still without keys. The **URL language** (`/it`, `/en`) decides the content language; the stored
 UI preference is applied only when compatible (e.g. `ja` on `/en`), see `src/main.tsx`.
 
 **Source vs UI languages.** Datasets are authored only in the `SOURCE_LOCALES` (`it`/`en`); the four

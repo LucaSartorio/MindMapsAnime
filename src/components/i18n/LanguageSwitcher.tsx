@@ -3,6 +3,7 @@ import { useTranslation } from 'react-i18next';
 import { useLocation, useNavigate } from 'react-router-dom';
 import { seoLocaleFor } from '@/seo/config';
 import { langFromPath, swapLangInPath, worldOfPath } from '@/seo/paths';
+import { ensureLocaleResources } from '@/i18n';
 import { useLocaleStore } from '@/store/useLocaleStore';
 import { LOCALE_META, SUPPORTED_LOCALES, type SupportedLocale } from '@/types/i18n';
 import { cn } from '@/lib/cn';
@@ -95,17 +96,25 @@ export function LanguageSwitcher() {
   }, [open]);
 
   function handleSelect(code: SupportedLocale) {
-    setLocale(code);
     setOpen(false);
-    // La lingua dei CONTENUTI è nell'URL (/it · /en · /es): se la lingua scelta
-    // corrisponde a un altro prefisso PER QUESTA PAGINA (lo spagnolo solo sui
-    // mondi tradotti), passa alla stessa pagina in quella lingua (è anche la
-    // sua alternativa hreflang). Query e hash conservati.
-    const target = seoLocaleFor(code, worldOfPath(location.pathname));
-    const current = langFromPath(location.pathname);
-    if (current && current !== target) {
-      navigate(`${swapLangInPath(location.pathname, target)}${location.search}${location.hash}`);
-    }
+    // Prima le stringhe della lingua scelta: se il chunk non arriva restano lingua e URL attuali (coerenti, nessuna
+    // chiave). Poi, come sempre, lingua e navigazione insieme.
+    const { pathname, search, hash } = location;
+    void ensureLocaleResources(code).then(
+      () => {
+        setLocale(code);
+        // La lingua dei CONTENUTI è nell'URL (/it · /en · /es): se la lingua scelta
+        // corrisponde a un altro prefisso PER QUESTA PAGINA (lo spagnolo solo sui
+        // mondi tradotti), passa alla stessa pagina in quella lingua (è anche la
+        // sua alternativa hreflang). Query e hash conservati.
+        const target = seoLocaleFor(code, worldOfPath(pathname));
+        const current = langFromPath(pathname);
+        if (current && current !== target) {
+          navigate(`${swapLangInPath(pathname, target)}${search}${hash}`);
+        }
+      },
+      () => undefined,
+    );
   }
 
   return (

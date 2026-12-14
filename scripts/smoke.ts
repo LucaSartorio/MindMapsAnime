@@ -18,6 +18,7 @@ import { animeWorlds, getWorldUrlSlug } from '../src/data/worlds';
 import { worldsWithMap } from '../src/seo/worldLinks';
 import { en as EN_UI } from '../src/i18n/resources/en';
 import { ja as JA_UI } from '../src/i18n/resources/ja';
+import { it as IT_UI } from '../src/i18n/resources/it';
 
 const PORT = 4188;
 const BASE = `http://localhost:${PORT}`;
@@ -863,7 +864,7 @@ async function main() {
       const hydratedNow = async (p: import('playwright').Page) => ((await themeLabel(p)) ?? '').includes(':');
       const report = (ok: boolean, msg: string) => {
         if (!ok) failures += 1;
-        console.log(`${ok ? '✓' : '✗'} i18n chunk non disponibile: ${msg}`);
+        console.log(`${ok ? '✓' : '✗'} chunk non disponibile (rete): ${msg}`);
       };
       const path = '/en/naruto';
 
@@ -962,6 +963,62 @@ async function main() {
           .then(() => true, () => false);
         const stored2 = await p.evaluate(() => localStorage.getItem('animeInteractiveMaps.locale'));
         report(switched && stored2 === 'ja' && errs.length === 0, `nuova scelta con la rete tornata: giapponese attivo ${switched}, preferenza ${stored2}`);
+        await ctx.close();
+      }
+
+      // D. Cambio lingua che cambia URL (/it → /en) con il chunk inglese non disponibile: restano URL e lingua
+      //    attuali (coerenti); con la rete tornata la stessa scelta porta a /en con l'interfaccia in inglese.
+      {
+        const ctx = await browser.newContext({ viewport: { width: 1366, height: 800 } });
+        await ctx.addInitScript({ content: consent });
+        const p = await ctx.newPage();
+        const errs: string[] = [];
+        p.on('pageerror', (e) => errs.push(e.message));
+        let blocked = true;
+        await p.route(chunkOf('en'), (r) => (blocked ? r.abort('internetdisconnected') : r.continue()));
+        await p.goto(`${BASE}/it/naruto`, { waitUntil: 'networkidle', timeout: 30_000 });
+        await p.waitForFunction(() => [...document.querySelectorAll('button[aria-haspopup="listbox"]')].some((b) => (b.getAttribute('aria-label') ?? '').includes(':')), null, { timeout: 15_000 });
+        const choose = async () => {
+          await p.locator(`button[aria-haspopup="listbox"][aria-label="${EN_UI.languageSwitcher.label}"], button[aria-haspopup="listbox"][aria-label="${IT_UI.languageSwitcher.label}"]`).first().click();
+          await p.getByRole('option', { name: EN_UI.languageSwitcher.english }).click();
+        };
+        await choose();
+        await p.waitForTimeout(2_000);
+        const url1 = new URL(p.url()).pathname;
+        const label1 = await p.locator(`button[aria-haspopup="listbox"][aria-label^="${IT_UI.theme.label}:"]`).first().getAttribute('aria-label', { timeout: 5_000 }).catch(() => null);
+        report(url1 === '/it/naruto' && label1 !== null && errs.length === 0, `cambio /it → /en fallito: restano ${url1} e l'interfaccia italiana (${label1}), errori ${errs.length}`);
+        blocked = false;
+        await choose();
+        const ok = await p.waitForURL(/\/en\/naruto$/, { timeout: 10_000 }).then(() => true, () => false);
+        const label2 = await p
+          .waitForFunction((l) => [...document.querySelectorAll('button[aria-haspopup="listbox"]')].some((b) => (b.getAttribute('aria-label') ?? '').startsWith(`${l}:`)), EN_UI.theme.label, { timeout: 10_000 })
+          .then(() => true, () => false);
+        report(ok && label2 && errs.length === 0, `con la rete tornata: URL ${new URL(p.url()).pathname}, interfaccia inglese ${label2}`);
+        await ctx.close();
+      }
+
+      // E. Al boot manca il chunk della rotta (non quello della lingua): stessa protezione, HTML intatto e recupero.
+      {
+        const ctx = await browser.newContext();
+        await ctx.addInitScript({ content: consent + snapshot });
+        const p = await ctx.newPage();
+        const errs: string[] = [];
+        p.on('pageerror', (e) => errs.push(e.message));
+        let blocked = true;
+        await p.route(/\/assets\/SeoPageSwitch-[\w-]+\.js$/, (r) => (blocked ? r.abort('internetdisconnected') : r.continue()));
+        await p.goto(`${BASE}${path}`, { waitUntil: 'load', timeout: 30_000 });
+        await p.waitForTimeout(2_000);
+        const kept = await p.evaluate(() => {
+          const r = document.getElementById('root')!;
+          return r.innerHTML === (window as unknown as { __ssrHtml: string }).__ssrHtml && (r.firstElementChild as { __ssr?: boolean } | null)?.__ssr === true;
+        });
+        blocked = false;
+        await p.evaluate(() => window.dispatchEvent(new Event('online')));
+        const recovered = await p
+          .waitForFunction((l) => [...document.querySelectorAll('button[aria-haspopup="listbox"]')].some((b) => (b.getAttribute('aria-label') ?? '').startsWith(`${l}:`)), EN_UI.theme.label, { timeout: 15_000 })
+          .then(() => true, () => false);
+        const node = await p.evaluate(() => (document.getElementById('root')!.firstElementChild as { __ssr?: boolean } | null)?.__ssr === true);
+        report(kept && recovered && node && errs.length === 0, `chunk della rotta assente al boot: HTML intatto ${kept}, poi idratato ${recovered} senza mismatch ${node}, errori ${errs.length}`);
         await ctx.close();
       }
     }

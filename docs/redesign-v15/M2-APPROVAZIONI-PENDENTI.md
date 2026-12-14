@@ -1,13 +1,16 @@
-# M2 — testi e diff in attesa di approvazione (NON applicati)
+# M2 — testi e diff approvati dall'owner (applicati il 14 dicembre 2026)
 
-Stato al 2026-12-13, branch `claude/elegant-hypatia-4rlcaw`. Nulla di questo file è applicato: ogni voce richiede l'approvazione esplicita dell'owner.
+Proposte del 2026-12-13, approvate dall'owner il 2026-12-14 e applicate sul branch `claude/elegant-hypatia-4rlcaw`:
+§1 in `f42b0c7`, con la precisazione richiesta (con «Automatico» non viene salvata **la preferenza del tema**, non
+"nulla"); §2 e `test:audits` in `41dff9b` (diff identico, postura verificata prima della scrittura). Le tabelle sotto
+restano la proposta originale; il testo applicato della nuova voce della cookie policy è in fondo a §1.
 
 ## 1. Privacy e cookie policy: testi attuali → proposti (6 lingue)
 
 Comportamento reale verificato nel codice (`src/lib/theme.ts`, script inline di `index.html`):
 
 - chiave `localStorage` `animeInteractiveMaps.theme`, scritta **solo** quando l'utente sceglie Chiaro o Scuro (`light`/`dark`);
-- «Automatico» **rimuove** la chiave: il tema segue `prefers-color-scheme` del dispositivo, letto localmente, nulla salvato;
+- «Automatico» **rimuove** la chiave: il tema segue `prefers-color-scheme` del dispositivo, letto localmente; la preferenza del tema non viene salvata;
 - letta solo dallo script inline in `<head>` (prima del paint) e dal selettore; mai trasmessa (nessuna richiesta di rete, nessun cookie HTTP);
 - preferenza esplicitamente richiesta dall'utente → stessa categoria «necessari» di lingua e consenso (nessun consenso aggiuntivo).
 
@@ -68,6 +71,23 @@ Legenda: **grassetto** = testo aggiunto; `+` = nuova voce dell'elenco. Nessun te
 | 707 プライバシー › ローカル設定 | ローカルに保存される設定: 選択された言語およびクッキーに関する選択。localStorage によりブラウザーに保存され、管理者や第三者に送信されることはありません。 | ローカルに保存される設定: 選択された言語、**表示テーマ（選択した場合のライトまたはダーク）**およびクッキーに関する選択。localStorage によりブラウザーに保存され、管理者や第三者に送信されることはありません。 |
 | 716 プライバシー › 法的根拠 | 設定（言語、クッキー同意）の保存: 利用者が求めるサービスの提供に必要です。 | 設定（言語、**表示テーマ**、クッキー同意）の保存: 利用者が求めるサービスの提供に必要です。 |
 | 806 クッキーポリシー › 一覧（新しい項目） | 利用者が選択した言語を保存すること; | 利用者が選択した言語を保存すること;<br>**+ 利用者が選択した表示テーマを保存すること（ライトまたはダーク。「自動」の場合は何も保存されません）;** |
+
+### Testo applicato della nuova voce (precisazione dell'owner, 14 dicembre 2026)
+
+Le altre tre righe per lingua sono applicate come proposto. La nuova voce dice che con «Automatico» non viene salvata la
+**preferenza del tema** (non «nulla»):
+
+| Lingua | Voce applicata |
+|---|---|
+| it | memorizzare il tema grafico scelto dall’utente (chiaro o scuro; con «Automatico» la preferenza del tema non viene salvata); |
+| en | store the colour theme chosen by the user (light or dark; with "Automatic" the theme preference is not stored); |
+| es | recordar el tema visual elegido por el usuario (claro u oscuro; con «Automático» no se guarda la preferencia de tema); |
+| fr | mémoriser le thème d’affichage choisi par l’utilisateur (clair ou sombre ; avec « Automatique », la préférence de thème n’est pas enregistrée) ; |
+| de | das von der Nutzerin oder dem Nutzer gewählte Farbschema zu speichern (hell oder dunkel; bei „Automatisch“ wird die Farbschema-Einstellung nicht gespeichert); |
+| ja | 利用者が選択した表示テーマを保存すること（ライトまたはダーク。「自動」の場合、テーマの設定は保存されません）; |
+
+Verifica (build di `dbc0f89`): la preferenza non compare in nessuna richiesta (URL, header, corpo) con il consenso
+analytics attivo, nessun cookie; Vercel Analytics/Speed Insights e il modulo di segnalazione non la leggono.
 
 ## 2. Diff protetti (CLAUDE.md, `.claude/settings.json`, `frontend.md`, `seo.md`, posture)
 
