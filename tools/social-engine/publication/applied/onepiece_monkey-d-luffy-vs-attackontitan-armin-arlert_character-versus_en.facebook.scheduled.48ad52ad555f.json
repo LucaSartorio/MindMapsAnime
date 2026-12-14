@@ -1,0 +1,31 @@
+{
+  "receiptId": "onepiece_monkey-d-luffy-vs-attackontitan-armin-arlert_character-versus_en.facebook.scheduled.48ad52ad555f",
+  "outcome": "applied",
+  "transition": {
+    "from": "notScheduled",
+    "to": "scheduled"
+  },
+  "note": null,
+  "appliedAt": "2026-12-14T06:25:15.870Z",
+  "sourceFile": "20261214T061605Z-onepiece_luffy-vs-armin_en-facebook-scheduled.json",
+  "run": {
+    "runId": "49226802410",
+    "runAttempt": "1",
+    "runUrl": "https://github.com/LucaSartorio/MindMapsAnime/actions/runs/49226802410",
+    "workflow": "Social publication state"
+  },
+  "receipt": {
+    "receiptVersion": 1,
+    "renderId": "character-versus:onepiece:monkey-d-luffy-vs-attackontitan-armin-arlert@en",
+    "platform": "facebook",
+    "provider": "metricool",
+    "status": "scheduled",
+    "scheduledFor": "2026-12-14T09:00:00+01:00",
+    "providerPostId": "467150269",
+    "providerPostUuid": "7528372339238980322",
+    "plannerUrl": "https://app.metricool.com/planner/calendar?blogId=6468337&openWithPostUuid=7528372339238980322",
+    "recordedAt": "2026-12-14T06:16:05.674Z",
+    "recordedBy": "chatgpt-work-publishing-agent",
+    "notes": "Verified audio-only am_fenrir distribution derivative; original CI video stream unchanged. Same narration asset distributed to all target platforms; private source/request/report mapping preserved."
+  }
+}

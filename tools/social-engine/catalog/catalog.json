@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-14T05:07:00.967Z",
+  "generatedAt": "2026-12-14T06:25:15.897Z",
   "locales": [
     "en",
     "it"
@@ -25262,7 +25262,9 @@
           "renderedLocales": [
             "en"
           ],
-          "scheduledLocales": [],
+          "scheduledLocales": [
+            "en"
+          ],
           "publishedLocales": [],
           "queuedLocales": [],
           "renderedBefore": true,
@@ -25272,12 +25274,12 @@
               "renderId": "character-versus:onepiece:monkey-d-luffy-vs-attackontitan-armin-arlert@en",
               "locale": "en",
               "variant": null,
-              "status": "notPublished",
+              "status": "scheduled",
               "platforms": {
-                "instagram": "notScheduled",
-                "facebook": "notScheduled",
-                "tiktok": "notScheduled",
-                "youtube": "notScheduled"
+                "instagram": "scheduled",
+                "facebook": "scheduled",
+                "tiktok": "scheduled",
+                "youtube": "scheduled"
               }
             }
           ],
@@ -31140,69 +31142,13 @@
     "summary": {
       "rendered": 87,
       "unavailable": 5,
-      "notPublished": 6,
-      "scheduled": 75,
+      "notPublished": 5,
+      "scheduled": 76,
       "partiallyPublished": 3,
       "published": 3,
       "failed": 0
     },
-    "ready": [
-      {
-        "renderId": "character-versus:onepiece:monkey-d-luffy-vs-attackontitan-armin-arlert@en",
-        "contentId": "character-versus:onepiece:monkey-d-luffy-vs-attackontitan-armin-arlert",
-        "anime": "onepiece",
-        "subject": "monkey-d-luffy-vs-attackontitan-armin-arlert",
-        "subjectName": "Monkey D. Luffy vs Armin Arlert",
-        "locale": "en",
-        "variant": null,
-        "segment": null,
-        "partNumber": null,
-        "partCount": null,
-        "renderedAt": "2026-12-14T05:06:59.673Z",
-        "durationSeconds": 22,
-        "publicationStatus": "notPublished",
-        "platforms": {
-          "instagram": "notScheduled",
-          "facebook": "notScheduled",
-          "tiktok": "notScheduled",
-          "youtube": "notScheduled"
-        },
-        "artifact": {
-          "name": "animapverse-social-render-49216824609-1",
-          "runId": "49216824609",
-          "runAttempt": "1",
-          "runUrl": "https://github.com/LucaSartorio/MindMapsAnime/actions/runs/49216824609",
-          "video": "videos/onepiece_monkey-d-luffy-vs-attackontitan-armin-arlert_character-versus_en.mp4",
-          "manifest": "manifests/onepiece_monkey-d-luffy-vs-attackontitan-armin-arlert_character-versus_en.manifest.json",
-          "sha256": "9ad13766d3237f8cb95fe5cdf5fead837b2c8378f997a004dfa7aa7ae34e0071",
-          "cover": "covers/onepiece_monkey-d-luffy-vs-attackontitan-armin-arlert_character-versus_en.cover.png",
-          "expiresAt": "2027-01-13T05:06:59.673Z"
-        },
-        "contentType": "character-versus",
-        "platformMetadata": {
-          "instagramCaption": "Monkey D. Luffy vs Armin Arlert: whose journey is bigger?\n\nMonkey D. Luffy (One Piece) vs Armin Arlert (Attack on Titan): every place on the map, one winner.\n\nMonkey D. Luffy or Armin Arlert? Pick a side 👇\n\nSave it for your next rewatch.\n\n#onepiece #attackontitan #aot #monkeydluffy #arminarlert #anime #animemap #AniMapVerse",
-          "tiktokCaption": "Monkey D. Luffy vs Armin Arlert: whose journey is bigger? Monkey D. Luffy or Armin Arlert? Pick a side 👇 #onepiece #attackontitan #aot #monkeydluffy #arminarlert",
-          "youtubeTitle": "Monkey D. Luffy vs Armin Arlert: Who Travelled More? 🏴‍☠️",
-          "youtubeDescription": "Monkey D. Luffy vs Armin Arlert: whose journey is bigger?\n\nMonkey D. Luffy (One Piece) vs Armin Arlert (Attack on Titan): every place on the map, one winner.\n\nMonkey D. Luffy or Armin Arlert? Pick a side 👇\n\nInteractive map: https://animapverse.com\n\n#onepiece #attackontitan #aot",
-          "facebookCaption": "Monkey D. Luffy vs Armin Arlert: whose journey is bigger?\n\nMonkey D. Luffy (One Piece) vs Armin Arlert (Attack on Titan): every place on the map, one winner.\n\nMonkey D. Luffy or Armin Arlert? Pick a side 👇\n\nInteractive map: https://animapverse.com",
-          "hashtags": [
-            "#onepiece",
-            "#attackontitan",
-            "#aot",
-            "#monkeydluffy",
-            "#arminarlert",
-            "#anime",
-            "#animemap",
-            "#AniMapVerse"
-          ],
-          "youtube": {
-            "madeForKids": false
-          },
-          "madeForKids": false
-        },
-        "waitFor": {}
-      }
-    ],
+    "ready": [],
     "unavailable": [
       {
         "renderId": "character-journey:naruto:itachi-uchiha@it",

@@ -9174,7 +9174,7 @@
       "segment": null,
       "segmentFingerprint": null,
       "createdAt": "2026-12-14T05:06:01.243Z",
-      "updatedAt": "2026-12-14T05:06:59.673Z",
+      "updatedAt": "2026-12-14T06:25:15.870Z",
       "renderStatus": "rendered",
       "renderedAt": "2026-12-14T05:06:59.673Z",
       "outputFile": "tools/social-engine/output/onepiece_monkey-d-luffy-vs-attackontitan-armin-arlert_character-versus_en.mp4",
@@ -9243,9 +9243,86 @@
           "madeForKids": false
         }
       },
-      "publicationStatus": "notPublished",
+      "publicationStatus": "scheduled",
       "publishedAt": null,
-      "platforms": []
+      "platforms": [
+        {
+          "platform": "instagram",
+          "provider": "metricool",
+          "status": "scheduled",
+          "scheduledFor": "2026-12-14T09:00:00+01:00",
+          "scheduledAt": "2026-12-14T06:16:05.674Z",
+          "publishedAt": null,
+          "failedAt": null,
+          "providerPostId": "467150210",
+          "providerPostUuid": "51641829397316618",
+          "plannerUrl": "https://app.metricool.com/planner/calendar?blogId=6468337&openWithPostUuid=51641829397316618",
+          "publicUrl": null,
+          "lastError": null,
+          "attempts": 1,
+          "receipts": [
+            "onepiece_monkey-d-luffy-vs-attackontitan-armin-arlert_character-versus_en.instagram.scheduled.46a932f3c2f0"
+          ],
+          "updatedAt": "2026-12-14T06:25:15.870Z"
+        },
+        {
+          "platform": "facebook",
+          "provider": "metricool",
+          "status": "scheduled",
+          "scheduledFor": "2026-12-14T09:00:00+01:00",
+          "scheduledAt": "2026-12-14T06:16:05.674Z",
+          "publishedAt": null,
+          "failedAt": null,
+          "providerPostId": "467150269",
+          "providerPostUuid": "7528372339238980322",
+          "plannerUrl": "https://app.metricool.com/planner/calendar?blogId=6468337&openWithPostUuid=7528372339238980322",
+          "publicUrl": null,
+          "lastError": null,
+          "attempts": 1,
+          "receipts": [
+            "onepiece_monkey-d-luffy-vs-attackontitan-armin-arlert_character-versus_en.facebook.scheduled.48ad52ad555f"
+          ],
+          "updatedAt": "2026-12-14T06:25:15.870Z"
+        },
+        {
+          "platform": "tiktok",
+          "provider": "metricool",
+          "status": "scheduled",
+          "scheduledFor": "2026-12-14T09:00:00+01:00",
+          "scheduledAt": "2026-12-14T06:16:05.674Z",
+          "publishedAt": null,
+          "failedAt": null,
+          "providerPostId": "467150351",
+          "providerPostUuid": "-663971822204596677",
+          "plannerUrl": "https://app.metricool.com/planner/calendar?blogId=6468337&openWithPostUuid=-663971822204596677",
+          "publicUrl": null,
+          "lastError": null,
+          "attempts": 1,
+          "receipts": [
+            "onepiece_monkey-d-luffy-vs-attackontitan-armin-arlert_character-versus_en.tiktok.scheduled.1d51a60e776a"
+          ],
+          "updatedAt": "2026-12-14T06:25:15.870Z"
+        },
+        {
+          "platform": "youtube",
+          "provider": "metricool",
+          "status": "scheduled",
+          "scheduledFor": "2026-12-14T09:00:00+01:00",
+          "scheduledAt": "2026-12-14T06:16:05.674Z",
+          "publishedAt": null,
+          "failedAt": null,
+          "providerPostId": "467150317",
+          "providerPostUuid": "-2063126927828695538",
+          "plannerUrl": "https://app.metricool.com/planner/calendar?blogId=6468337&openWithPostUuid=-2063126927828695538",
+          "publicUrl": null,
+          "lastError": null,
+          "attempts": 1,
+          "receipts": [
+            "onepiece_monkey-d-luffy-vs-attackontitan-armin-arlert_character-versus_en.youtube.scheduled.078e08912607"
+          ],
+          "updatedAt": "2026-12-14T06:25:15.870Z"
+        }
+      ]
     },
     "character-versus:onepiece:sanji-vs-blackclover-yami-sukehiro@en": {
       "renderId": "character-versus:onepiece:sanji-vs-blackclover-yami-sukehiro@en",
