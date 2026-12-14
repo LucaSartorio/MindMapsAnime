@@ -17,6 +17,10 @@ logo. Nessun mondo resta senza immagine.
 3. Registra la provenienza nella tabella qui sotto. È obbligatoria, come per ogni immagine del repository.
 4. Esegui `npm run build`. `scripts/home-data.ts` verifica la serie: se è incompleta, se un file ha misure diverse
    dalla specifica o supera il suo tetto, il build si ferma.
+5. Prima del commit, verifica il contrasto del testo sopra l'artwork reale in entrambi i temi
+   (`npm run preview:static`, poi `npm run audit:contrast` e `COLOR_SCHEME=light npm run audit:contrast`): Hero
+   mobile e desktop, sottotitolo e badge delle card. Gli scrim sono tarati per tenere l'AA anche su zone chiare,
+   ma la misura va fatta sui pixel veri. Controlla anche la resa a occhio a 390, 1440 e 3440 px.
 
 Il master non viene pubblicato: la home importa solo le varianti. Se un master pesa troppo per il repository, puoi
 tenerlo altrove e passarlo con `--masters <cartella>`. In quel caso `--check` verifica solo misure e pesi delle

@@ -24,6 +24,7 @@ import { animeWorlds } from '../src/data/worlds';
 import { hasWorldDataset, loadWorldDatasetWithTranslations } from '../src/data/registry';
 import { getEntityDisplayName, getLocalizedText } from '../src/utils/localization';
 import { entitySlug } from '../src/seo/slug';
+import { imageSize } from './image-size';
 import { SEO_LOCALES, worldHasSeoLocale } from '../src/seo/config';
 import { entityPath } from '../src/seo/paths';
 import { isIndexable, resolveSeoPath } from '../src/seo/metadata';
@@ -50,7 +51,7 @@ const PREVIEW_DIR = join(WORLD_ASSETS, 'map-previews');
 /** Artwork del restyling V15 (`scripts/world-art.py`): `src/assets/worlds/art/<slug>/<variante>.webp`. */
 const ART_DIR = join(WORLD_ASSETS, 'art');
 const ART_SPEC = JSON.parse(readFileSync(join(ROOT, 'scripts', 'world-art-variants.json'), 'utf8')) as {
-  variants: { key: keyof WorldArt; file: string; maxBytes: number }[];
+  variants: { key: keyof WorldArt; file: string; width: number; height: number; maxBytes: number }[];
 };
 /** Tetto di ogni immagine linkata dalla home (budget immagini esistente, `scripts/perf-budget.mjs`). */
 const IMAGE_MAX_BYTES = 64 * 1024;
@@ -144,6 +145,12 @@ function worldArt(slug: string): Record<keyof WorldArt, string> | null {
     const size = statSync(f.path).size;
     if (size > f.maxBytes || size > IMAGE_MAX_BYTES) {
       throw new Error(`home-data: ${slug}/${f.file} is ${size} B (> ${Math.min(f.maxBytes, IMAGE_MAX_BYTES)}); regenerate it`);
+    }
+    // width/height dei tag sono quelli della specifica: un file di altre misure verrebbe solo ritagliato.
+    const dim = imageSize(readFileSync(f.path));
+    if (dim?.format !== 'webp' || dim.width !== f.width || dim.height !== f.height) {
+      const got = dim ? `${dim.format} ${dim.width}×${dim.height}` : 'unreadable';
+      throw new Error(`home-data: ${slug}/${f.file} is ${got}, expected webp ${f.width}×${f.height}; run scripts/world-art.py`);
     }
   }
   return Object.fromEntries(files.map((f) => [f.key, f.path])) as Record<keyof WorldArt, string>;
