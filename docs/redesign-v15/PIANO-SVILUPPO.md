@@ -608,7 +608,7 @@ Review indipendente: approvata con note. La nota sulla striscia sottile è stata
     senza JS;
   - test del posizionamento, review QA.
 
-### Esito M4 (14 dicembre 2026, in attesa di revisione dell'owner sulla Preview)
+### Esito M4 (14 dicembre 2026, risultati tecnici approvati dall'owner; revisione visiva sulla Preview all'owner)
 
 **Fatto.**
 - **Sezione Multiverso** tra catalogo e Discover (`MultiverseSection.tsx`, shell nell'HTML prerenderizzato). Contiene:
@@ -650,22 +650,54 @@ Review indipendente: approvata con note. La nota sulla striscia sottile è stata
   320 px, focus perso alla chiusura, focus fuori vista con lo zoom, salto dopo il pizzico), tutte applicate.
   Secondo giro sulle correzioni: approvato con note, nessun blocco.
 
-**Limiti e decisioni aperte per l'owner.**
-- **Focus alla selezione da tastiera:** oggi resta sul nodo. L'anteprima si raggiunge col pulsante "Vai
-  all'anteprima", dopo i 33 nodi nell'ordine del Tab. La review propone di spostare il focus sul titolo del
-  pannello solo con Invio/Spazio. Decisione dell'owner.
-- **33 fermate del Tab tra i nodi:** con molti più mondi conviene un roving tabindex; l'elenco in `<details>`
-  resta l'alternativa.
-- **Area di tocco a 50–100 mondi:** nessuna sovrapposizione, ma a 320 px il nodo scende a circa 21 px (50 mondi) e
-  16 px (100) senza zoom. Zoom, ricerca ed elenco restano disponibili. Va rivalutato prima di superare circa 45
-  mondi, con un'area più alta o un'altra disposizione.
+**Decisioni dell'owner dopo il gate tecnico (14 dicembre 2026).** Risultati tecnici e compromessi di performance
+approvati.
+- Accettati: JS critico della home 172,1 KiB, CSS 12,9 KiB, chunk lazy del multiverso 6,3 KiB (brotli).
+- Budget invariati; nessun altro ciclo di ottimizzazione generale in M4.
+
+**Focus da tastiera (proposta della QA, approvata e applicata).**
+- **Selezione da tastiera** (Invio/Spazio su un nodo, Invio nella ricerca, "Mondo casuale" attivato da tastiera): il
+  focus passa al titolo del pannello di anteprima, focalizzabile solo da script e con contorno di focus visibile.
+  - Un contatore di richieste, non un flag sulla selezione, così anche Invio su un mondo già selezionato porta il
+    focus al pannello.
+- **Mouse e touch:** nessuno spostamento di focus.
+- **Chiusura** (pulsante o Esc dal pannello): il focus torna sul nodo selezionato. La vista lo riporta al centro se
+  è fuori, anche con lo zoom attivo.
+- `setPointerCapture` protetto da try/catch: lanciava un'eccezione con un puntatore non più attivo.
+- **Test:** controllo "multiverso focus" nello smoke.
+  - Copre: Spazio a zoom ×4 → titolo; vista spostata con un trascinamento sintetico, focus ancora sul titolo, Esc →
+    nodo focalizzato e dentro l'area; ricerca Invio → titolo, anche sullo stesso mondo; casuale da tastiera →
+    titolo, col mouse il focus resta sul pulsante; clic del mouse su un nodo → selezione senza spostare il focus.
+  - Sulla build precedente (`45428bf`) i 5 controlli da tastiera falliscono e i 2 del mouse passano.
+- **Verifiche** (stato `253bbe261a1f989dfece`):
+  - `npx tsc -b` 0; test del posizionamento 7/7;
+  - `npm run smoke` EXIT 0, tutti gli scenari verdi;
+  - `perf:budget` OK: home 172,1 KB, CSS 12,9 KB; chunk 18,8 KB raw / 6,4 KB brotli.
+- **Review indipendente mirata** (`qa-performance-engineer`, terzo giro): approvata con note, nessun blocco e
+  nessuna correzione richiesta. Note:
+  - possibile doppio annuncio per i lettori di schermo (regione live "Selezionato X" + titolo con il focus): non
+    riprodotto, da verificare in M9 sui dispositivi;
+  - dopo "Mondo casuale" o Invio nella ricerca il focus lascia il controllo: per sceglierne un altro si torna con
+    Shift+Tab, come da specifica;
+  - la chiusura col mouse o col touch riporta il focus sul nodo e la pagina sull'area del multiverso;
+  - non coperti dai test: Invio per deselezionare, chiusura da tastiera, Esc da un pulsante della barra.
+- **Riusati senza ripeterli**: `audit:a11y` e `audit:contrast`. La modifica non cambia colori, testi o struttura
+  della pagina: aggiunge solo il contorno di focus già usato altrove.
+
+**Limiti registrati.**
+- **Dimensione dei nodi:** da rivalutare **prima di raggiungere circa 45 mondi**.
+  - Oggi nessuna sovrapposizione; a 320 px senza zoom il nodo scende a circa 21 px con 50 mondi e 16 px con 100,
+    sotto i 24 px minimi per il tocco.
+  - I test sintetici a 50, 100 e 400 mondi restano.
+- **Per M9:**
+  - valutazione del roving tabindex (oggi 33 fermate del Tab; l'elenco in `<details>` resta l'alternativa);
+  - ottimizzazione del peso dei loghi caricati dopo (circa 160–190 KB);
+  - revisione linguistica delle chiavi nuove in es/fr/de/ja;
+  - gestione del puntatore residuo sui dispositivi ibridi mouse + touch (pressione rilasciata fuori dall'area);
+  - verifiche su dispositivi fisici (touch, pizzico, lettori di schermo).
 - **CSS al limite** (0,1 KB): la prossima aggiunta deve riusare classi esistenti (`.btn-*`) o compensare.
-- **Peso dei loghi** caricati dopo (circa 160–190 KB): da rivalutare in M9 insieme alle varianti dei loghi.
-- **Caso residuo:** una pressione del mouse rilasciata fuori dall'area, su dispositivi ibridi mouse + touch, può
-  lasciare un puntatore fantasma fino al tocco successivo.
 - **Monogrammi dei mondi in arrivo:** opacità 0,55, sostituiscono un logo. Il nome vero è nell'etichetta e nel
   nome accessibile.
-- **Traduzioni es/fr/de/ja** delle chiavi nuove: da far rileggere a un madrelingua.
 
 ## Milestone applicative (solo dopo gate M0/M1)
 
@@ -678,7 +710,7 @@ Review indipendente: approvata con note. La nota sulla striscia sottile è stata
 | 6 | MapShell, timeline, pannelli, touch e link 3D | map-engineer + frontend in sequenza / QA + 3D | coordinate e percorsi identici, livelli e marker, deep links, no Three.js eager |
 | 7 | Ricerca globale, My Universe, backup, Surprise Me | frontend / QA + security | indice lazy, alias/locali, spoiler, storage versionato e input non fidato |
 | 8 | What's New/Roadmap, partners, community, PWA | frontend / QA + SEO + security | link reali, form esistenti, disclosure, cache e deploy isolation |
-| 9 | Preview integrata e regressione completa | orchestratore / specialist review | tutti i gate, confronto baseline, revisione owner con dati reali; Lighthouse e dispositivi reali, decodifica AVIF, variante card 720 px (risparmio per DPR), metadati artwork prima di circa 60 mondi |
+| 9 | Preview integrata e regressione completa | orchestratore / specialist review | tutti i gate, confronto baseline, revisione owner con dati reali; Lighthouse e dispositivi reali, decodifica AVIF, variante card 720 px (risparmio per DPR), metadati artwork prima di circa 60 mondi; multiverso: roving tabindex, peso dei loghi, revisione linguistica es/fr/de/ja, puntatore residuo su dispositivi ibridi, dispositivi fisici |
 | 10 | Rilascio | owner | approvazione esplicita distinta; piano rollback, verifica post-deploy |
 
 Sequenziare scritture sulle stesse aree. Milestone con commit coerenti, test mirati prima del gate completo. Non introdurre feature flag permanente o framework nuovo senza motivazione. Sincronizzare main senza perdere aggiornamenti social, verificare conflitti e aggiornare baseline solo per cambi indipendenti documentati. Preview privata/non indicizzabile mediante configurazione verificata, senza applicare noindex alle pagine di produzione. Non creare deploy, progetto Vercel o nuovi permessi senza richiesta.

@@ -563,6 +563,81 @@ async function main() {
         const c = canvas.getBoundingClientRect();
         return a.left >= c.left && a.right <= c.right && a.top >= c.top && a.bottom <= c.bottom;
       });
+      // Focus (decisione dell'owner, M4): la selezione da tastiera (Invio/Spazio sul nodo, Invio nella ricerca, "Mondo
+      // casuale" da tastiera) porta il focus sul titolo dell'anteprima; mouse e touch non spostano il focus. Esc dal
+      // titolo torna al nodo selezionato, riportato in vista anche se la vista è ingrandita e spostata altrove.
+      const headingFocused = () =>
+        page.evaluate(() => {
+          const el = document.activeElement;
+          return !!el && el.tagName === 'H3' && !!el.closest('aside') && (el.textContent ?? '').trim().length > 0;
+        });
+      const focusedNode = () => page.evaluate(() => document.activeElement?.getAttribute('data-mv-node') ?? null);
+      const nodeInCanvas = (id: string) =>
+        page.evaluate((nid) => {
+          const el = document.querySelector(`[data-mv-node="${nid}"]`);
+          const canvas = el?.closest('[role="group"]');
+          if (!el || !canvas) return false;
+          const a = el.getBoundingClientRect();
+          const c = canvas.getBoundingClientRect();
+          return a.left >= c.left && a.right <= c.right && a.top >= c.top && a.bottom <= c.bottom;
+        }, id);
+      // 1. Spazio su un nodo (vista ancora ingrandita ×4): focus sul titolo.
+      const kbNodeId = await focusedNode();
+      await page.keyboard.press('Space');
+      await page.waitForTimeout(350);
+      const spaceToHeading = !!kbNodeId && (await headingFocused());
+      // 2. La vista si sposta altrove (trascinamento sintetico: nessun cambio di focus), poi Esc dal titolo.
+      // (niente funzioni con nome dentro evaluate: tsx aggiungerebbe `__name`, assente nella pagina)
+      await page.evaluate(() => {
+        const region = document.querySelector('[role="group"]:has([data-mv-node])') as HTMLElement;
+        const r = region.getBoundingClientRect();
+        const base = { bubbles: true, pointerId: 7, pointerType: 'mouse', isPrimary: true, button: 0, clientY: r.top + r.height / 2 };
+        region.dispatchEvent(new PointerEvent('pointerdown', { ...base, clientX: r.left + 20 }));
+        for (let x = r.left + 30; x <= r.right - 20; x += 40) region.dispatchEvent(new PointerEvent('pointermove', { ...base, clientX: x }));
+        region.dispatchEvent(new PointerEvent('pointerup', { ...base, clientX: r.right - 20 }));
+      });
+      await page.waitForTimeout(250);
+      const movedAway = kbNodeId ? !(await nodeInCanvas(kbNodeId)) : false;
+      const stillOnHeading = await headingFocused();
+      await page.keyboard.press('Escape');
+      await page.waitForTimeout(450);
+      const escBackToNode = (await focusedNode()) === kbNodeId && (await nodeInCanvas(kbNodeId ?? ''));
+      // 3. Invio nella ricerca: focus sul titolo; di nuovo Invio sullo stesso mondo (selezione invariata): ancora lì.
+      const searchBox = page.locator('#multiverse-search');
+      await searchBox.fill('naruto');
+      await searchBox.press('Enter');
+      await page.waitForTimeout(350);
+      const searchToHeading = await headingFocused();
+      await searchBox.focus();
+      await searchBox.press('Enter');
+      await page.waitForTimeout(350);
+      const searchAgainToHeading = await headingFocused();
+      await searchBox.fill('');
+      await page.keyboard.press('Escape');
+      // 4. Mondo casuale: da tastiera → titolo; col mouse → il focus resta sul pulsante.
+      const randomBtn = section.getByRole('button', { name: 'Random world' });
+      await randomBtn.focus();
+      await page.keyboard.press('Enter');
+      await page.waitForTimeout(350);
+      const randomKbToHeading = await headingFocused();
+      await randomBtn.click();
+      await page.waitForTimeout(350);
+      const randomMouseStays = await randomBtn.evaluate((b) => document.activeElement === b);
+      // 5. Clic del mouse su un nodo: selezionato, ma il focus non va al pannello.
+      await section.getByRole('button', { name: 'Reset view' }).click();
+      await page.keyboard.press('Escape'); // nessuna selezione attiva: il clic seleziona, non deseleziona
+      await page.waitForTimeout(300);
+      const clickNode = page.locator('[data-mv-node]:not([aria-label*="locked"])').nth(2);
+      await clickNode.click();
+      await page.waitForTimeout(350);
+      const mouseNoMove = (await clickNode.getAttribute('aria-pressed')) === 'true' && !(await headingFocused());
+      const focusOk =
+        spaceToHeading && movedAway && stillOnHeading && escBackToNode && searchToHeading && searchAgainToHeading &&
+        randomKbToHeading && randomMouseStays && mouseNoMove;
+      console.log(
+        `${focusOk ? '✓' : '✗'} multiverso focus: Spazio→titolo=${spaceToHeading} · vista spostata=${movedAway} titolo=${stillOnHeading} · Esc→nodo in vista=${escBackToNode} · ricerca Invio→titolo=${searchToHeading} (stesso mondo ${searchAgainToHeading}) · casuale tastiera→titolo=${randomKbToHeading} mouse resta=${randomMouseStays} · clic mouse nessuno spostamento=${mouseNoMove}`,
+      );
+      if (!focusOk) failures += 1;
       await page.setViewportSize({ width: 320, height: 640 });
       await page.waitForTimeout(300);
       const reflowOk = await section.evaluate((sec) => {

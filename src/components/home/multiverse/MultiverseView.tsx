@@ -124,7 +124,8 @@ interface NodeProps {
   dimmed: boolean;
   matched: boolean;
   keyboardFocus: boolean;
-  onActivate: (id: string) => void;
+  /** `keyboard`: attivato con Invio/Spazio (il focus passa al titolo dell'anteprima), non con mouse o touch. */
+  onActivate: (id: string, keyboard: boolean) => void;
   onHover: (id: string | null) => void;
   onFocusNode: (id: string | null, visible: boolean) => void;
 }
@@ -152,7 +153,7 @@ const Node = memo(function Node({
     if (e.key === 'Enter' || e.key === ' ') {
       e.preventDefault();
       e.stopPropagation();
-      onActivate(id);
+      onActivate(id, true);
     }
   };
   return (
@@ -166,7 +167,7 @@ const Node = memo(function Node({
       transform={`translate(${x} ${y})`}
       style={accent}
       className={cn('cursor-pointer outline-none transition-opacity duration-150 motion-reduce:transition-none', dark && 'theme-dark', dimmed && 'opacity-30')}
-      onClick={() => onActivate(id)}
+      onClick={() => onActivate(id, false)}
       onKeyDown={onKeyDown}
       onPointerEnter={() => onHover(id)}
       onPointerLeave={() => onHover(null)}
@@ -261,7 +262,7 @@ const Preview = memo(function Preview({ world, headingRef }: { world: AnimeWorld
         {world.subtitle && (
           <p className="font-mono text-[11px] uppercase tracking-[0.08em] text-fg">{getLocalizedText(world.subtitle, locale)}</p>
         )}
-        <h3 ref={headingRef} tabIndex={-1} className="font-sans text-xl font-bold leading-tight text-fg-strong outline-none">
+        <h3 ref={headingRef} tabIndex={-1} className={`font-sans text-xl font-bold leading-tight text-fg-strong outline-none ${FOCUS}`}>
           {title}
         </h3>
       </div>
@@ -446,7 +447,11 @@ export function MultiverseView() {
       if (Math.hypot(dx, dy) < DRAG_THRESHOLD) return;
       drag.active = true;
       movedRef.current = true;
-      e.currentTarget.setPointerCapture(e.pointerId);
+      try {
+        e.currentTarget.setPointerCapture(e.pointerId);
+      } catch {
+        /* puntatore già rilasciato o non catturabile: il pan continua senza cattura */
+      }
     }
     drag.x = e.clientX;
     drag.y = e.clientY;
@@ -541,10 +546,27 @@ export function MultiverseView() {
     [goTo, locale, t],
   );
 
+  /**
+   * Selezione da tastiera (Invio/Spazio su un nodo, Invio nella ricerca, "Mondo casuale" attivato da tastiera): dopo il
+   * render il focus passa al titolo dell'anteprima. Mouse e touch non spostano il focus.
+   */
+  // Contatore e non flag: anche Invio su un mondo già selezionato (selezione invariata) deve portare il focus.
+  const [panelFocusTick, setPanelFocusTick] = useState(0);
+  const requestPanelFocus = () => setPanelFocusTick((n) => n + 1);
+  useEffect(() => {
+    if (!panelFocusTick) return;
+    const heading = headingRef.current;
+    if (!heading) return;
+    heading.focus({ preventScroll: true });
+    heading.scrollIntoView({ block: 'nearest' });
+  }, [panelFocusTick]);
+
   const activate = useCallback(
-    (id: string) => {
+    (id: string, keyboard: boolean) => {
       if (movedRef.current) return;
-      select(selectedId === id ? null : id);
+      const next = selectedId === id ? null : id;
+      select(next);
+      if (keyboard && next !== null) requestPanelFocus();
     },
     [select, selectedId],
   );
@@ -561,20 +583,26 @@ export function MultiverseView() {
 
   /**
    * Chiude l'anteprima. Se il focus è nel pannello o sul pulsante "Vai all'anteprima" (che spariscono), torna sul
-   * nodo che era selezionato invece di cadere su `<body>`.
+   * nodo che era selezionato invece di cadere su `<body>`, e la vista lo riporta al centro se è fuori (zoom > 1).
    */
   const clearSelection = () => {
     const id = selectedId;
     const active = document.activeElement;
     const keep = active instanceof HTMLInputElement || (active instanceof Element && active.hasAttribute('data-mv-node'));
-    if (id && !keep) regionRef.current?.querySelector<SVGGElement>(`[data-mv-node="${id}"]`)?.focus({ preventScroll: true });
+    const node = id ? NODES_BY_ID.get(id) : null;
+    if (id && node && !keep) {
+      regionRef.current?.querySelector<SVGGElement>(`[data-mv-node="${id}"]`)?.focus({ preventScroll: true });
+      if (isOffView(node)) goTo({ ...viewRef.current, cx: node.x, cy: node.y });
+      regionRef.current?.scrollIntoView({ block: 'nearest' });
+    }
     select(null);
   };
 
-  const random = () => {
+  const random = (keyboard: boolean) => {
     const pool = AVAILABLE_IDS.filter((id) => id !== selectedId);
     if (pool.length === 0) return;
     select(pool[Math.floor(Math.random() * pool.length)], { center: true, zoom: SEARCH_ZOOM });
+    if (keyboard) requestPanelFocus();
   };
 
   const onRootKeyDown = (e: ReactKeyboardEvent<HTMLDivElement>) => {
@@ -624,6 +652,7 @@ export function MultiverseView() {
                 if (e.key === 'Enter' && !e.nativeEvent.isComposing && matches[0]) {
                   e.preventDefault();
                   select(matches[0], { center: true, zoom: SEARCH_ZOOM });
+                  requestPanelFocus();
                 }
               }}
               placeholder={t('home.multiverseSearchPlaceholder')}
@@ -647,7 +676,7 @@ export function MultiverseView() {
                 <path d="M4.6 14a8 8 0 1 0 1.4-7.6L4 10" />
               </svg>
             </button>
-            <button type="button" onClick={random} className={`inline-flex h-11 w-11 shrink-0 items-center justify-center gap-2 rounded-lg sm:w-auto border border-line bg-surface px-3 text-sm font-semibold text-fg-strong hover:border-interactive ${FOCUS}`}>
+            <button type="button" onClick={(e) => random(e.detail === 0)} className={`inline-flex h-11 w-11 shrink-0 items-center justify-center gap-2 rounded-lg sm:w-auto border border-line bg-surface px-3 text-sm font-semibold text-fg-strong hover:border-interactive ${FOCUS}`}>
               <svg {...ICON_PROPS} className="h-4 w-4">
                 <rect x="4" y="4" width="16" height="16" rx="3" />
                 <circle cx="9" cy="9" r="1" fill="currentColor" />
