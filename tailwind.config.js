@@ -89,7 +89,8 @@ export default {
         // `panel` = superfici floating sopra la mappa; `pop` = popover/menu;
         // `focus` = anello morbido riusabile su chip/toggle.
         panel: '0 8px 30px -12px rgba(0,0,0,0.6)',
-        pop: '0 12px 40px -8px rgba(0,0,0,0.7)',
+        // Nel tema chiaro `--pop-a` è 0: l'ombra scura scuriva il testo d'accento sotto i menu aperti (audit:contrast M5).
+        pop: '0 12px 40px -8px rgb(0 0 0 / var(--pop-a))',
         focus: '0 0 0 3px rgba(76,182,255,0.35)',
       },
       backgroundImage: {

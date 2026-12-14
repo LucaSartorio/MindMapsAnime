@@ -121,7 +121,7 @@ export function EntityPage({
   const charLink = (cid: string, label: string): ReactNode => {
     const href = link('characters', cid);
     return href ? (
-      <Link to={href} className="text-wa-text hover:underline">
+      <Link to={href} className="text-wa-text underline underline-offset-2">
         {label}
       </Link>
     ) : (
@@ -133,7 +133,7 @@ export function EntityPage({
     const href = link(cat, targetId);
     const label = seoEntityName(dataset, cat, targetId, locale);
     return href ? (
-      <Link to={href} className="text-wa-text hover:underline">
+      <Link to={href} className="text-wa-text underline underline-offset-2">
         {label}
       </Link>
     ) : undefined;
@@ -366,7 +366,7 @@ export function EntityPage({
                     renderName={(cid, label) => {
                       const href = link('characters', cid);
                       return href ? (
-                        <Link to={href} className="text-wa-text hover:underline">
+                        <Link to={href} className="text-wa-text underline underline-offset-2">
                           {label}
                         </Link>
                       ) : (
@@ -496,7 +496,7 @@ export function EntityPage({
                     </p>
                     {loc && withPage.has(loc.id) && (
                       <p>
-                        <Link to={link('locations', loc.id)!} className="text-wa-text hover:underline">
+                        <Link to={link('locations', loc.id)!} className="text-wa-text underline underline-offset-2">
                           {getEntityDisplayName(loc, locale)}
                         </Link>
                         {s.approximateTimeLabel && <span className="text-fg"> · {text(s.approximateTimeLabel)}</span>}

@@ -37,7 +37,7 @@
  */
 import { chromium } from 'playwright';
 import { PNG } from 'pngjs';
-import { readFileSync, writeFileSync } from 'node:fs';
+import { existsSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { launchChromium } from './chromium-launch.mjs';
 import { measurePass, resetScan, collectRecords } from './a11y-contrast-scan.mjs';
 
@@ -56,6 +56,11 @@ const VIEWPORTS = {
 };
 const ALL = Object.keys(VIEWPORTS);
 const PHONE_DESKTOP = ['m390', 'd1366'];
+/** Mondi disponibili = cartelle di `dist/en` con una pagina mappa prerenderizzata (nessuna lista da mantenere a mano). */
+const WORLD_PATHS = existsSync('dist/en')
+  ? readdirSync('dist/en', { withFileTypes: true }).filter((d) => d.isDirectory() && existsSync(`dist/en/${d.name}/map/index.html`)).map((d) => d.name).sort()
+  : ['naruto'];
+if (!existsSync('dist/en')) console.warn('ATTENZIONE: dist/en assente, scenari per mondo ridotti a naruto (esegui dalla radice dopo la build).');
 
 /** Stato iniziale: consenso cookie dato e onboarding visto (salvo dove serve il banner). */
 const consentScript = `try {
@@ -114,6 +119,21 @@ const SCENARIOS = [
     name: `personaggio Itachi /${lang}`, viewports: lang === 'en' ? ALL : PHONE_DESKTOP,
     run: async (p) => { await p.goto(`${BASE}/${lang}/naruto/characters/itachi-uchiha`, { waitUntil: 'networkidle' }); return visible(p, 'main h1'); },
   })),
+  // M5: panoramica V15 (hero, CTA e Bento con l'accento del mondo) e scheda personaggio per ogni mondo disponibile,
+  // perché testi, link e controlli prendono i token d'accento del mondo (Naruto è già coperto sopra in 4 lingue).
+  ...WORLD_PATHS.filter((w) => w !== 'naruto').map((w) => ({
+    name: `landing ${w}`, viewports: PHONE_DESKTOP,
+    run: async (p) => { await p.goto(`${BASE}/en/${w}`, { waitUntil: 'networkidle' }); return visible(p, 'main h1'); },
+  })),
+  ...WORLD_PATHS.map((w) => ({
+    name: `scheda personaggio ${w}`, viewports: ['d1366'],
+    run: async (p) => {
+      await p.goto(`${BASE}/en/${w}/characters`, { waitUntil: 'networkidle' });
+      const href = await p.locator(`main a[href*="/${w}/characters/"]`).first().getAttribute('href');
+      if (!href) return false;
+      await p.goto(BASE + href, { waitUntil: 'networkidle' });
+      return visible(p, 'main h1');
+    } })),
   { name: 'abilità (Rasengan)', viewports: PHONE_DESKTOP,
     run: async (p) => { await p.goto(BASE + '/en/naruto/abilities/rasengan', { waitUntil: 'networkidle' }); return visible(p, 'main h1'); } },
   { name: 'fazione (Akatsuki)', viewports: PHONE_DESKTOP,

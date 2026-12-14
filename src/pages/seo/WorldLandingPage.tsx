@@ -153,6 +153,8 @@ export function WorldLandingPage({ resolved, dataset }: { resolved: ResolvedPage
           )
         )}
         <div aria-hidden className="absolute inset-0 -z-10 lg:hidden" style={{ background: SCRIM_MOBILE }} />
+        {/* Su mobile lo scrim è leggero in alto: una banda tiene leggibile la breadcrumb su qualunque artwork. */}
+        <div aria-hidden className="absolute inset-0 -z-10 lg:hidden" style={{ background: 'linear-gradient(to bottom, rgb(var(--c-page) / 0.9) 0, rgb(var(--c-page) / 0.9) 4.5rem, rgb(var(--c-page) / 0) 8rem)' }} />
         <div aria-hidden className="absolute inset-0 -z-10 hidden lg:block" style={{ background: SCRIM_DESKTOP }} />
 
         <div className="relative mx-auto w-full max-w-6xl px-4 py-8 sm:px-6 lg:py-16">
@@ -171,8 +173,8 @@ export function WorldLandingPage({ resolved, dataset }: { resolved: ResolvedPage
             )}
           </h1>
           {subtitle && (
-            <p className="mt-5 flex items-center gap-2.5 font-mono text-sm uppercase tracking-[0.16em] text-wa-text">
-              <Dash />
+            <p className="mt-5 flex items-center gap-2.5 font-mono text-sm uppercase tracking-[0.16em] text-fg-strong">
+              <Dash className="w-6 text-wa-text" />
               {subtitle}
             </p>
           )}
@@ -234,12 +236,20 @@ export function WorldLandingPage({ resolved, dataset }: { resolved: ResolvedPage
               )}
               {/* Velo solo nella metà bassa: la mappa resta leggibile, il testo in basso ha il contrasto del velo. */}
               <span aria-hidden className="absolute inset-0 -z-10" style={{ background: 'linear-gradient(to top, rgb(6 13 24 / 0.94) 0%, rgb(6 13 24 / 0.82) 38%, rgb(6 13 24 / 0.15) 70%, rgb(6 13 24 / 0) 100%)' }} />
+              {/* Il velo segue l'altezza reale del testo (titoli su più righe): contrasto garantito sui pixel della mappa. */}
+              <span
+                className="flex flex-col"
+                style={{ margin: '0 -1.25rem -1.25rem', padding: '2.5rem 1.25rem 1.25rem', background: 'linear-gradient(to top, rgb(6 13 24 / 0.9) 0, rgb(6 13 24 / 0.86) calc(100% - 2.5rem), rgb(6 13 24 / 0) 100%)' }}
+              >
               <span className="font-mono text-[11px] uppercase tracking-[0.13em] text-wa-text">{t('nav.map')}</span>
               <span className="mt-1 font-sans text-2xl font-bold leading-tight text-fg-strong">{mapCta}</span>
               <span className="mt-1 text-sm text-fg">
-                {t('seoPages.mapCount', { count: mapLevels.length })} · {t('modals.locationCount', { count: places.length })}
+                {/* Il conteggio delle mappe compare solo se sono più d'una (le chiavi non hanno forme plurali). */}
+                {mapLevels.length > 1 && `${t('seoPages.mapCount', { count: mapLevels.length })} · `}
+                {t('modals.locationCount', { count: places.length })}
               </span>
               <span className="mt-3 text-sm font-semibold text-wa-text">{t('seoPages.seeAll')} →</span>
+              </span>
             </Link>
             {modules.map((m, i) => (
               <ModuleTile key={m.key} m={m} format={numberFormat} seeAll={t('seoPages.seeAll')} span={moduleSpan(i, modules.length)} />

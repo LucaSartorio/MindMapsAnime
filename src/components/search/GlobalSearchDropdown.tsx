@@ -267,7 +267,7 @@ export function GlobalSearchDropdown({
         )}
       </div>
       {open && query && (
-        <div className="absolute z-[55] mt-2 left-0 right-0 panel overflow-hidden">
+        <div className="absolute z-[55] mt-2 left-0 right-0 panel bg-ink-900 overflow-hidden">
           <div className="max-h-80 overflow-auto">
             <SearchResults
               results={results}

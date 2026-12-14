@@ -95,6 +95,7 @@ html[data-cookie-consent] [data-cookie-banner-prerender] {
 :root,
 .theme-dark {
   color-scheme: dark;
+  --pop-a:.7;
   --ink-950:7 7 9;
   --ink-900:12 13 17;
   --ink-800:19 21 27;
@@ -158,6 +159,7 @@ html[data-cookie-consent] [data-cookie-banner-prerender] {
 }
 :root[data-theme="light"] {
   color-scheme: light;
+  --pop-a:0;
   --ink-950:244 246 248;
   --ink-900:255 255 255;
   --ink-800:235 241 244;

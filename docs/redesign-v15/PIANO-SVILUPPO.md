@@ -907,6 +907,85 @@ più, al loro posto c'è il lucchetto.
   - review QA e SEO;
   - confronto dell'inventario SEO (`seo:check` sulla baseline esistente, mai `seo:baseline`).
 
+### Esito M5 (14 dicembre 2026, in attesa della revisione dell'owner)
+
+**Commit:**
+- `a0e3313` M5-A: panoramica V15 (Hero con artwork AVIF, H1 diviso, statistiche, Bento) e barra mobile delle sezioni.
+- `6ee5ffc` M5-B: elenchi delle enciclopedie (intestazione, barra filtri, conteggio `role=status`, griglia/elenco).
+- `df4ab40` M5-C: schede entità (ritratto a sinistra, fatti a tessere, sezioni in pannelli su due colonne da `lg`).
+- Commit del gate: correzioni emerse da audit e review, nuovi scenari di contrasto, questo esito.
+
+**Correzioni dal gate:**
+- **Contrasto su immagine** (`audit:contrast`, entrambi i temi, 19 scenari falliti alla prima corsa, tutti causati da M5):
+  - etichetta «Map» della tessera mappa sopra i pixel non velati della mappa (fino a 1,02:1): il blocco di testo ha ora
+    un velo proprio, alto quanto il testo, che resta valido anche quando i titoli vanno a capo;
+  - breadcrumb della Hero su mobile (lo scrim mobile è al 40% in alto): banda scura sotto la breadcrumb, solo sotto `lg`;
+  - sottotitolo della Hero in accento (4,2–4,49:1 sullo scrim): testo neutro `fg-strong`, trattino decorativo
+    nell'accento;
+  - tendina della ricerca traslucida (`.panel`) sopra l'artwork: fondo opaco `bg-ink-900`, come il selettore anime;
+    sottotitolo dei risultati `ink-200` (la riga attiva era a 3,5:1);
+  - tema chiaro, menu aperti: l'ombra `shadow-pop` (nero al 70%) scuriva le etichette d'accento sotto il menu fino a
+    3,2:1. `--pop-a` vale 0,7 nel tema scuro e negli scope `.theme-dark`, 0 nel tema chiaro: lì il menu è separato
+    solo dal bordo.
+- **Link nel testo** (`audit:a11y`, `link-in-text-block`, scheda Akatsuki): in M5-C i nomi linkati erano passati
+  all'accento del mondo, che non si distingue dal testo circostante. Ora hanno la sottolineatura permanente
+  (`underline underline-offset-2`), perché l'accento cambia per mondo.
+- **«1 maps»** sui mondi con una sola mappa (review QA): il conteggio delle mappe nella tessera compare solo se le
+  mappe sono più di una. Le chiavi i18n non hanno forme plurali; `modals.locationCount` ha lo stesso limite, che resta
+  da M1.
+- **Audit esteso, non indebolito:** `audit:contrast` ha ora la panoramica di ogni mondo disponibile (390 e 1366 px) e
+  una scheda personaggio per mondo (1366 px). I mondi sono letti da `dist/en/*/map`, senza una lista da mantenere a
+  mano; se `dist/en` manca, l'audit lo segnala.
+
+**Risultati finali (stesso albero, dopo le correzioni):**
+- `npm run smoke`: EXIT 0, 118 righe che iniziano con ✓ (145 ✓ in totale), 0 ✗. Su M4 erano 117 e 144: il blocco
+  «M5-A» aggiunge una riga. Nessun controllo rimosso.
+- `seo:check` invariato: 17.267 pagine, 15.896 indicizzabili (3.974 per lingua), 428 canonicalizzate, 1.040.166 link
+  interni. Mai eseguito `seo:baseline`.
+- `perf:budget` OK, budget invariati:
+  - JS critico home 172,6 KiB / 175; mondo 226,4 KiB / 230 (era 221,6 a inizio M5); mappa 514,6 KiB / 540;
+  - CSS 13.281 B brotli su 13.312 (**31 B di margine**); DOM massimo 12.508 / 15.500.
+- `audit:a11y`:
+  - scuro: 50 scenari, 0 violazioni;
+  - chiaro: 50 scenari, una violazione `color-contrast` nel drawer «livelli» della mappa (codice non toccato in M5).
+    Ripetuto da solo 3 volte: 0 violazioni su 3. È instabilità della misura durante l'animazione del drawer, da seguire
+    in M6.
+- `audit:contrast`: scuro e chiaro, 109 scenari ciascuno, tutti eseguiti; 0 testi insufficienti e 0 da verificare.
+- LCP reale `/en/one-piece` (Chromium, CPU 4×, mediana di 5 a rotazione, build pre-M5 `0aa6961` contro M5):
+  - mobile (1,6 Mbps / 150 ms): da 2.708 a 2.788 ms (+80 ms), FCP da 2.684 a 2.788 ms;
+  - l'elemento LCP mobile passa dall'anteprima della mappa all'artwork `hero-640x800.avif`; immagini al caricamento da
+    39 a 66 KB;
+  - desktop (10 Mbps / 40 ms): da 608 a 676 ms (+68 ms); l'elemento LCP resta il titolo (h1);
+  - CLS ≤ 0,002 in entrambe le build.
+- Screenshot di panoramica (One Piece, Jujutsu Kaisen), elenco personaggi, scheda personaggio, scheda fazione e
+  directory dei luoghi:
+  - 320, 390, 768, 1366 e 2560 px nel tema scuro; 390 e 1366 px nel tema chiaro;
+  - nessun overflow orizzontale della pagina e un solo h1 per pagina.
+  - Gli elementi oltre il bordo a 320 px erano card `cv-auto` non ancora renderizzate (dimensione intrinseca
+    segnaposto). Lo stesso succede prima di M5; a schermo le card sono nei margini.
+- Review:
+  - SEO (`seo-growth-engineer`): PASS, nessun blocco;
+  - QA (`qa-performance-engineer`): nessun blocco; il bug «1 maps» è corretto, le note sono qui sotto.
+
+**Limiti residui e attività rinviate:**
+- **CSS a 31 B dal budget.** M6 (mappa) dovrà compensare ogni classe nuova o recuperare margine prima (unificare i
+  `tracking-[…]` arbitrari condivisi con la home; migrare i componenti legacy e poi eliminare le palette).
+  Il budget non va alzato.
+- **Componenti legacy dentro le schede:** `BattleList`, `FamilyTreeSvg`, `FactionStructure` e `TournamentView` (ink,
+  chakra, Cinzel); i badge `bg-chakra-500/20` delle tappe; il bordo hover di `RefLinks`. Da M9, oppure quando
+  l'owner lo chiede.
+- **Altri residui grafici:** `Badge` con la palette legacy; Cinzel nei titoli di gruppo delle directory e nelle tessere
+  `FeaturedStrip`; chip griglia/elenco a 36 px (≥ 24 px, WCAG 2.2 AA rispettato).
+- **«Start exploring»** è un `<button>` e prima dell'idratazione non fa nulla; la pagina resta comunque leggibile
+  scorrendo. Diventare un `<a href="#world-overview">` cambierebbe il conteggio dei link e il test dello smoke: M9.
+- **Tessera mappa del Bento:** finisce con «See all →» come le altre (nota QA, cosmetica).
+- **Titolo della panoramica** «Your journey starts here»: è uguale per ogni mondo (nota SEO, opportunità bassa).
+  Cambiarlo richiede un testo i18n nuovo: decisione dell'owner.
+- **Revisione linguistica (M9):** le chiavi nuove `seoPages.{startExploring,overviewEyebrow,overviewTitle,mapCount}`,
+  `nav.worldSections` e `archive.{count,view,viewGrid,viewList}` in es, fr, de e ja.
+- **Regola protetta `.claude/rules/frontend.md`:** la barra mobile delle sezioni non è documentata. Il diff esatto
+  è proposto all'owner nel report M5 e non è applicato.
+
 ## Milestone applicative (solo dopo gate M0/M1)
 
 | M | Scope | Owner/reviewer | Gate aggiuntivo |
