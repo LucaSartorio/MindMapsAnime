@@ -1,31 +1,105 @@
+import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
+import homeData from 'virtual:home-data';
+import { animeWorlds } from '@/data/worlds';
+import { useLocaleStore } from '@/store/useLocaleStore';
+import { getLocalizedText } from '@/utils/localization';
+import { resolveWorldLogo, resolveWorldLogoSize } from '@/utils/entityImage';
+import { worldPath } from '@/seo/paths';
+import { useSeoLang } from '@/seo/useSeoLang';
 
+/**
+ * Anteprime mappa usabili come sfondo della Hero: il plugin dati sceglie al build la variante più grande ≤ 64 KiB
+ * (`homeData.heroPreview.file`); qui basta risolvere il nome in URL. Solo 480w/800w: le varianti pesanti non entrano.
+ */
+const HERO_PREVIEWS = import.meta.glob('../../assets/worlds/map-previews/*-{480w,800w}.webp', {
+  eager: true,
+  query: '?url',
+  import: 'default',
+}) as Record<string, string>;
+
+function previewUrl(file: string): string | undefined {
+  for (const [path, url] of Object.entries(HERO_PREVIEWS)) {
+    if (path.endsWith(`/${file}.webp`)) return url;
+  }
+  return undefined;
+}
+
+/**
+ * Hero V15. Il mondo è fisso per build (`homeData.heroWorldId`, data UTC del build): nessuno swap sul client, una
+ * sola immagine prioritaria (l'anteprima mappa se esiste, altrimenti il logo). Lo scope `theme-dark` mantiene i
+ * token chiari/scuri costanti sotto il testo: il contrasto non dipende dal tema.
+ */
 export function HeroSection() {
   const { t } = useTranslation();
-  return (
-    <section className="relative overflow-hidden">
-      {/* Strato grafico decorativo */}
-      <div
-        aria-hidden
-        className="absolute inset-0 grid-bg opacity-40 animate-drift"
-      />
-      <div
-        aria-hidden
-        className="absolute inset-0 bg-gradient-to-b from-transparent via-ink-950/40 to-ink-950"
-      />
+  const locale = useLocaleStore((s) => s.locale);
+  const lang = useSeoLang();
+  const world = animeWorlds.find((w) => w.id === homeData.heroWorldId);
+  const preview = homeData.heroPreview ? previewUrl(homeData.heroPreview.file) : undefined;
+  const logo = world ? resolveWorldLogo(world.slug) : null;
+  const logoSize = world ? resolveWorldLogoSize(world.slug) : null;
+  const title = world ? getLocalizedText(world.title, locale) : '';
 
-      <div className="relative max-w-6xl mx-auto px-6 pt-24 pb-16 sm:pt-32 sm:pb-24 text-center">
-        <p className="font-mono text-xs uppercase tracking-[0.3em] text-chakra-300 mb-4">
+  return (
+    <section className="theme-dark relative isolate overflow-hidden bg-page flex items-center min-h-[26rem] md:min-h-[65vh] landscape:max-md:min-h-0">
+      {world && (
+        <div
+          aria-hidden
+          className="absolute inset-0 -z-10"
+          style={{
+            background: `radial-gradient(ellipse at 50% 30%, ${world.theme.primary} 0%, ${world.theme.accent}59 55%, #070709 100%)`,
+          }}
+        />
+      )}
+      {preview && homeData.heroPreview && (
+        <img
+          src={preview}
+          alt=""
+          width={homeData.heroPreview.width}
+          height={homeData.heroPreview.height}
+          fetchPriority="high"
+          loading="eager"
+          decoding="async"
+          className="absolute inset-0 -z-10 h-full w-full object-cover opacity-25"
+        />
+      )}
+      {/* Scrim: porta lo sfondo a un valore scuro sotto il testo (AA in entrambi i temi). */}
+      <div aria-hidden className="absolute inset-0 -z-10 bg-gradient-to-b from-page/75 via-page/70 to-page" />
+
+      <div className="relative w-full max-w-6xl mx-auto px-6 pt-20 pb-12 sm:pt-24 sm:pb-16 landscape:max-md:pt-10 landscape:max-md:pb-8 text-center">
+        <p className="font-mono text-xs uppercase tracking-[0.3em] text-brand mb-4">
           {t('app.title')} · {t('app.eyebrow')}
         </p>
-        {/* H1 descrittivo (dice a utenti e crawler cos'è il sito); il brand
-            AniMapVerse resta nell'eyebrow, nell'header e nel <title>. */}
-        <h1 className="font-display text-4xl sm:text-6xl md:text-7xl font-bold text-ink-100 leading-tight">
+        {/* H1 descrittivo (dice a utenti e crawler cos'è il sito); il brand AniMapVerse resta nell'eyebrow,
+            nell'header e nel <title>. Lo slogan è la riga di impatto subito sotto. */}
+        <h1 className="font-display text-3xl sm:text-5xl md:text-6xl font-bold text-fg-strong leading-tight">
           {t('home.heroTitle')}
         </h1>
-        <p className="mt-6 text-base sm:text-lg md:text-xl text-ink-200 max-w-2xl mx-auto leading-relaxed">
-          {t('app.tagline')}
-        </p>
+        <p className="mt-4 font-display text-xl sm:text-3xl text-fg-strong">{t('home.heroSlogan')}</p>
+        <p className="mt-4 text-base sm:text-lg text-fg max-w-2xl mx-auto leading-relaxed">{t('app.tagline')}</p>
+
+        {world && (
+          <Link
+            to={worldPath(lang, world)}
+            className="mt-8 inline-flex min-h-11 items-center gap-3 rounded-full border border-line bg-page/70 px-4 py-2 text-sm text-fg hover:text-fg-strong hover:border-interactive"
+          >
+            {logo && (
+              <img
+                src={logo}
+                alt=""
+                width={logoSize?.width}
+                height={logoSize?.height}
+                fetchPriority={preview ? undefined : 'high'}
+                loading="eager"
+                decoding="async"
+                className="h-7 w-auto max-w-[8rem] object-contain"
+              />
+            )}
+            <span>
+              {t('home.heroWorldOfDay')}: <span className="font-semibold text-fg-strong">{title}</span>
+            </span>
+          </Link>
+        )}
       </div>
     </section>
   );

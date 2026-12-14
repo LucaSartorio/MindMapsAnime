@@ -89,6 +89,14 @@ export const it = {
   },
   home: {
     heroTitle: 'Mappe interattive dei mondi anime e manga',
+    heroSlogan: 'Esplora i mondi che ami.',
+    heroWorldOfDay: 'Mondo del giorno',
+    statsLabel: 'Numeri di tutti i mondi disponibili',
+    statWorlds: 'Mondi',
+    statCharacters: 'Personaggi',
+    statLocations: 'Luoghi',
+    statArcs: 'Archi narrativi',
+    statEvents: 'Eventi della cronologia',
     worldsHeading: 'Mondi disponibili',
     worldsLead:
       'Apri una mappa interattiva e inizia a esplorare.',

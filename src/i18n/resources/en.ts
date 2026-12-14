@@ -87,6 +87,14 @@ export const en = {
   },
   home: {
     heroTitle: 'Interactive maps of anime & manga worlds',
+    heroSlogan: 'Explore the worlds you love.',
+    heroWorldOfDay: 'World of the day',
+    statsLabel: 'Numbers across all available worlds',
+    statWorlds: 'Worlds',
+    statCharacters: 'Characters',
+    statLocations: 'Places',
+    statArcs: 'Story arcs',
+    statEvents: 'Timeline events',
     worldsHeading: 'Available worlds',
     worldsLead:
       'Open an interactive map and start exploring.',

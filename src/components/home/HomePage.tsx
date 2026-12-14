@@ -5,6 +5,7 @@ import { useTranslation } from 'react-i18next';
 import { animeWorlds } from '@/data/worlds';
 import { searchWorlds } from '@/lib/search';
 import { HeroSection } from './HeroSection';
+import { StatsBand } from './StatsBand';
 import { WorldGrid } from './WorldGrid';
 import { EmptyState } from '@/components/common/EmptyState';
 import { Card } from '@/components/common/Card';
@@ -55,8 +56,10 @@ export function HomePage() {
     <div>
       <Seo />
       <HeroSection />
+      <StatsBand />
 
-      <div className="max-w-6xl mx-auto px-6 pb-24">
+
+      <div className="max-w-6xl mx-auto px-6 pt-12 pb-24">
         <section aria-labelledby="worlds-heading" className="flex flex-col gap-6">
           <header className="flex items-end justify-between flex-wrap gap-4">
             <div>
