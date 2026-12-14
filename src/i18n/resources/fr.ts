@@ -460,6 +460,12 @@ export const fr = {
     race: 'Race',
     transformations: 'Transformations & Montées en puissance',
   },
+  archive: {
+    view: 'Affichage',
+    viewGrid: 'Grille',
+    viewList: 'Liste',
+    count: '{{shown}} sur {{total}}',
+  },
   characters: {
     archiveTitle: 'Archives des personnages',
     archiveLead:

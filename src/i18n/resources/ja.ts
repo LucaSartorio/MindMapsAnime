@@ -458,6 +458,12 @@ export const ja = {
     race: '種族',
     transformations: '変身 & パワーアップ',
   },
+  archive: {
+    view: '表示',
+    viewGrid: 'グリッド',
+    viewList: 'リスト',
+    count: '{{shown}} / {{total}} 件',
+  },
   characters: {
     archiveTitle: 'キャラクター名鑑',
     archiveLead: '主要キャラクターのカード。クリックで詳細を開きます。',

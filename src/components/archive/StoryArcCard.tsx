@@ -1,6 +1,5 @@
 import { memo } from 'react';
 import type { StoryArc, WorldDataset } from '@/types';
-import { Card } from '@/components/common/Card';
 import { Badge } from '@/components/common/Badge';
 import { CanonPill, ReferencePill } from '@/components/common/StatusPill';
 import { cn } from '@/lib/cn';
@@ -39,28 +38,21 @@ function StoryArcCardComponent({
   ].filter((x): x is string => !!x);
 
   return (
-    <Card
-      interactive
-      className={cn(
-        'p-4 h-full',
-        active && 'border-ember-500/70 shadow-ember',
-      )}
+    <CardLink
+      href={entityPath(lang, dataset, 'arcs', arc.id)!}
+      onOpen={() => onSelect(arc.id)}
+      className={cn('flex h-full flex-col gap-2 overflow-hidden rounded-xl border border-line bg-surface p-3 text-left transition hover:border-wa-ui', active && 'border-wa-ui')}
     >
-      <CardLink
-        href={entityPath(lang, dataset, 'arcs', arc.id)!}
-        onOpen={() => onSelect(arc.id)}
-        className="text-left w-full flex flex-col gap-3"
-      >
-        <div className="flex items-center justify-between text-[10px] uppercase tracking-widest text-ink-300 font-mono">
-          <span>#{arc.order}</span>
-          {saga && <span>{saga}</span>}
-        </div>
-        <h3 className="font-display text-lg text-ink-100">{name}</h3>
-        <p className="text-sm text-ink-300 leading-relaxed line-clamp-3">
+      <div className="flex items-center justify-between font-mono text-[11px] uppercase tracking-widest text-fg">
+        <span className="font-bold text-wa-text">#{arc.order}</span>
+        {saga && <span>{saga}</span>}
+      </div>
+      <h3 className="font-sans text-base font-bold leading-tight text-fg-strong">{name}</h3>
+        <p className="text-sm leading-relaxed text-fg line-clamp-3">
           {getLocalizedText(arc.description, locale)}
         </p>
-        {media.length > 0 && <p className="text-xs text-ink-300">{media.join(' · ')}</p>}
-        <div className="flex flex-wrap items-center gap-1.5 mt-1">
+        {media.length > 0 && <p className="text-xs text-fg">{media.join(' · ')}</p>}
+        <div className="mt-auto flex flex-wrap items-center gap-1.5">
           <CanonPill canon={arc.canon} />
           {arc.referenceStatus && (
             <ReferencePill status={arc.referenceStatus} />
@@ -73,8 +65,7 @@ function StoryArcCardComponent({
             <Badge>{t('modals.characterCount', { count: charCount })}</Badge>
           )}
         </div>
-      </CardLink>
-    </Card>
+    </CardLink>
   );
 }
 

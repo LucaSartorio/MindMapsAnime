@@ -8,6 +8,8 @@ import { ClanFactionCard } from './ClanFactionCard';
 import { FeaturedStrip, type FeaturedTile } from './FeaturedStrip';
 import { EntityImage } from '@/components/common/EntityImage';
 import { EmptyState } from '@/components/common/EmptyState';
+import { ArchiveHead, ArchiveToolbar, archiveGridClass, type ArchiveView } from './ArchiveParts';
+import { FilterChip } from '@/components/filters/FilterChip';
 import { SourceNotice } from '@/components/common/SourceNotice';
 import { useMapStore, useUiStore } from '@/store';
 import { useLocaleStore } from '@/store/useLocaleStore';
@@ -49,6 +51,7 @@ export function ClansAndFactionsPage({ dataset, resolved }: ClansAndFactionsPage
   const initialId = params.get('id');
   const [filter, setFilter] = useState<string>('');
   const [query, setQuery] = useState('');
+  const [view, setView] = useState<ArchiveView>('grid');
   // Differita: i tasti dipingono subito, il refiltro gira a bassa priorità.
   const deferredQuery = useDeferredValue(query);
   const openFactionModal = useUiStore((s) => s.openFactionModal);
@@ -134,48 +137,32 @@ export function ClansAndFactionsPage({ dataset, resolved }: ClansAndFactionsPage
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 py-8 space-y-6">
       {resolved && <Breadcrumbs resolved={resolved} />}
-      <header className="space-y-2">
-        <p className="font-mono text-xs uppercase tracking-widest text-chakra-300">
-          {getLocalizedText(dataset.world.title, locale)}
-        </p>
-        <h1 className="font-display text-3xl text-ink-100">
-          {t('seoPages.factionsH1', {
-            world: getLocalizedText(dataset.world.title, locale),
-            term: getFactionsTerm(dataset.world, locale, t('clans.archiveTitle')),
-          })}
-        </h1>
-        <p className="text-sm text-ink-300 max-w-2xl">{t('clans.archiveLead')}</p>
-      </header>
+      <ArchiveHead
+        eyebrow={getLocalizedText(dataset.world.title, locale)}
+        title={t('seoPages.factionsH1', {
+          world: getLocalizedText(dataset.world.title, locale),
+          term: getFactionsTerm(dataset.world, locale, t('clans.archiveTitle')),
+        })}
+        lead={t('clans.archiveLead')}
+      />
 
-      <div className="flex flex-wrap items-center gap-3">
-        <input
-          type="search"
-          placeholder={t('clans.searchPlaceholder')}
-          value={query}
-          onChange={(e) => setQuery(e.target.value)}
-          className="panel-soft px-3 py-2 text-sm flex-1 min-w-[200px]"
-        />
-        <div className="flex flex-wrap gap-1.5">
+      <ArchiveToolbar
+        query={query}
+        onQuery={setQuery}
+        placeholder={t('clans.searchPlaceholder')}
+        shown={items.length}
+        total={dataset.factions.length}
+        view={view}
+        onView={setView}
+      >
+        <div role="group" aria-label={t('clans.archiveTitle')} className="flex flex-wrap gap-1.5">
           {typeOptions.map((tk) => (
-            <button
-              key={tk.value || 'all'}
-              type="button"
-              onClick={() => setFilter(tk.value)}
-              aria-pressed={filter === tk.value}
-              className={
-                'px-3 py-1.5 rounded-full text-xs transition border ' +
-                (filter === tk.value
-                  ? 'bg-chakra-600 text-white border-chakra-400'
-                  : 'border-ink-600/60 text-ink-200 hover:border-chakra-500/50')
-              }
-            >
+            <FilterChip key={tk.value || 'all'} active={filter === tk.value} onToggle={() => setFilter(tk.value)}>
               {tk.label}
-            </button>
+            </FilterChip>
           ))}
         </div>
-      </div>
-
-      <SourceNotice compact />
+      </ArchiveToolbar>
 
       <FeaturedStrip
         title={t('clans.featuredTitle')}
@@ -189,7 +176,7 @@ export function ClansAndFactionsPage({ dataset, resolved }: ClansAndFactionsPage
           description={t('clans.emptyDescription')}
         />
       ) : (
-        <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        <ul className={archiveGridClass(view, 'sm:grid-cols-2 lg:grid-cols-3')}>
           {items.map((f) => (
             <li key={f.id} className="cv-auto">
               <ClanFactionCard
@@ -201,6 +188,8 @@ export function ClansAndFactionsPage({ dataset, resolved }: ClansAndFactionsPage
           ))}
         </ul>
       )}
+
+      <SourceNotice />
     </div>
   );
 }

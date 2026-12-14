@@ -460,6 +460,12 @@ export const es = {
     race: 'Raza',
     transformations: 'Transformaciones y mejoras de poder',
   },
+  archive: {
+    view: 'Vista',
+    viewGrid: 'Cuadrícula',
+    viewList: 'Lista',
+    count: '{{shown}} de {{total}}',
+  },
   characters: {
     archiveTitle: 'Archivo de personajes',
     archiveLead:

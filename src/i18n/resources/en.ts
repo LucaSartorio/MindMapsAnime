@@ -462,6 +462,12 @@ export const en = {
     race: 'Race',
     transformations: 'Transformations & Power-ups',
   },
+  archive: {
+    view: 'View',
+    viewGrid: 'Grid',
+    viewList: 'List',
+    count: '{{shown}} of {{total}}',
+  },
   characters: {
     archiveTitle: 'Characters archive',
     archiveLead:

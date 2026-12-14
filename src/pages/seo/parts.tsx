@@ -45,12 +45,9 @@ export function PageShell({
       <Breadcrumbs resolved={resolved} />
       <header className={cn('grid gap-6', media && 'md:grid-cols-[minmax(0,1fr)_14rem] md:items-start')}>
         <div className="space-y-3 min-w-0">
-          {eyebrow && (
-            <p className="font-mono text-xs uppercase tracking-widest text-chakra-300">{eyebrow}</p>
-          )}
-          <h1 className="font-display text-3xl sm:text-4xl text-ink-100 leading-tight">{title}</h1>
-          {subtitle && <p className="text-sm text-ink-300 italic">{subtitle}</p>}
-          {lead && <div className="text-base text-ink-200 leading-relaxed max-w-3xl space-y-3">{lead}</div>}
+          <SectionHeading as="h1" large eyebrow={eyebrow} id="page-title" title={title} />
+          {subtitle && <p className="text-sm text-fg italic">{subtitle}</p>}
+          {lead && <div className="text-base text-fg leading-relaxed max-w-3xl space-y-3">{lead}</div>}
           {actions && <div className="flex flex-wrap gap-3 pt-1">{actions}</div>}
         </div>
         {media}
@@ -132,11 +129,14 @@ export function RefLinks({
 /** Elenco "ricco": link + una riga di descrizione (per indici e landing). */
 export function LinkCards({
   items,
+  list,
 }: {
   items: { key: string; href: string; title: string; description?: string; meta?: string }[];
+  /** Vista a elenco (una colonna): stesso markup, altra griglia. */
+  list?: boolean;
 }) {
   return (
-    <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+    <ul className={cn('grid gap-3', !list && 'sm:grid-cols-2 lg:grid-cols-3')}>
       {items.map((it) => (
         <li key={it.key} className="cv-auto">
           <Link

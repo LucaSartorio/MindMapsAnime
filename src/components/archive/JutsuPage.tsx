@@ -8,6 +8,7 @@ import { JutsuCard } from './JutsuCard';
 import { FeaturedStrip, type FeaturedTile } from './FeaturedStrip';
 import { EntityImage } from '@/components/common/EntityImage';
 import { EmptyState } from '@/components/common/EmptyState';
+import { ArchiveHead, ArchiveToolbar, ARCHIVE_SELECT, archiveGridClass, type ArchiveView } from './ArchiveParts';
 import { SourceNotice } from '@/components/common/SourceNotice';
 import { useMapStore, useUiStore } from '@/store';
 import { useLocaleStore } from '@/store/useLocaleStore';
@@ -40,6 +41,7 @@ export function JutsuPage({ dataset, resolved }: JutsuPageProps) {
   const [params] = useSearchParams();
   const initialId = params.get('id');
   const [query, setQuery] = useState('');
+  const [view, setView] = useState<ArchiveView>('grid');
   // Differita: i tasti dipingono subito, il refiltro pesante gira a bassa priorità.
   const deferredQuery = useDeferredValue(query);
   const [filterType, setFilterType] = useState<string>('');
@@ -140,28 +142,25 @@ export function JutsuPage({ dataset, resolved }: JutsuPageProps) {
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 py-8 space-y-6">
       {resolved && <Breadcrumbs resolved={resolved} />}
-      <header className="space-y-2">
-        <p className="font-mono text-xs uppercase tracking-widest text-chakra-300">
-          {getLocalizedText(dataset.world.title, locale)}
-        </p>
-        <h1 className="font-display text-3xl text-ink-100">
-          {t('seoPages.abilitiesH1', { world: getLocalizedText(dataset.world.title, locale), term })}
-        </h1>
-        <p className="text-sm text-ink-300 max-w-2xl">{t('jutsu.archiveLead')}</p>
-      </header>
+      <ArchiveHead
+        eyebrow={getLocalizedText(dataset.world.title, locale)}
+        title={t('seoPages.abilitiesH1', { world: getLocalizedText(dataset.world.title, locale), term })}
+        lead={t('jutsu.archiveLead')}
+      />
 
-      <div className="flex flex-wrap items-center gap-3">
-        <input
-          type="search"
-          placeholder={t('jutsu.searchPlaceholder', { term })}
-          value={query}
-          onChange={(e) => setQuery(e.target.value)}
-          className="panel-soft px-3 py-2 text-sm flex-1 min-w-[200px]"
-        />
+      <ArchiveToolbar
+        query={query}
+        onQuery={setQuery}
+        placeholder={t('jutsu.searchPlaceholder', { term })}
+        shown={filtered.length}
+        total={allJutsu.length}
+        view={view}
+        onView={setView}
+      >
         <select
           value={filterType}
           onChange={(e) => setFilterType(e.target.value)}
-          className="panel-soft px-3 py-2 text-sm"
+          className={ARCHIVE_SELECT}
           aria-label={getAbilityCategoryTerm(
             dataset.world,
             locale,
@@ -179,7 +178,7 @@ export function JutsuPage({ dataset, resolved }: JutsuPageProps) {
           <select
             value={filterNature}
             onChange={(e) => setFilterNature(e.target.value)}
-            className="panel-soft px-3 py-2 text-sm"
+            className={ARCHIVE_SELECT}
             aria-label={attribute.term}
           >
             <option value="">{t('jutsu.natureFilterAll')}</option>
@@ -190,9 +189,7 @@ export function JutsuPage({ dataset, resolved }: JutsuPageProps) {
             ))}
           </select>
         )}
-      </div>
-
-      <SourceNotice compact />
+      </ArchiveToolbar>
 
       <FeaturedStrip
         title={t('jutsu.featuredTitle')}
@@ -206,7 +203,7 @@ export function JutsuPage({ dataset, resolved }: JutsuPageProps) {
           description={t('jutsu.emptyDescription')}
         />
       ) : (
-        <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+        <ul className={archiveGridClass(view, 'sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4')}>
           {filtered.map((j) => (
             <li key={j.id} className="cv-auto">
               <JutsuCard
@@ -218,6 +215,8 @@ export function JutsuPage({ dataset, resolved }: JutsuPageProps) {
           ))}
         </ul>
       )}
+
+      <SourceNotice />
     </div>
   );
 }

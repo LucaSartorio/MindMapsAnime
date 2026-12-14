@@ -460,6 +460,12 @@ export const de = {
     race: 'Rasse',
     transformations: 'Verwandlungen & Power-ups',
   },
+  archive: {
+    view: 'Ansicht',
+    viewGrid: 'Raster',
+    viewList: 'Liste',
+    count: '{{shown}} von {{total}}',
+  },
   characters: {
     archiveTitle: 'Charakterarchiv',
     archiveLead:

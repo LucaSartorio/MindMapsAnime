@@ -1057,6 +1057,59 @@ async function main() {
       await hp.close();
     }
 
+    // ── M5-A: panoramica del mondo V15 e barra mobile delle sezioni ─────────────
+    // H1 con lo stesso testo di prima (SEO), artwork Hero come LCP (AVIF, priorità alta), "Start exploring" porta il
+    // focus alla panoramica; su mobile la barra delle sezioni del mondo c'è sulle pagine del mondo (scheda attiva
+    // marcata) e non sulla mappa; nessuno scroll orizzontale della pagina.
+    {
+      const CONSENT = `try{localStorage.setItem('animeInteractiveMaps.cookieConsent',JSON.stringify({necessary:true,analytics:false,timestamp:new Date().toISOString(),version:2}));localStorage.setItem('animeInteractiveMaps.onboarding.v1','1')}catch(e){}`;
+      const dctx = await browser.newContext({ viewport: { width: 1366, height: 900 } });
+      await dctx.addInitScript(CONSENT);
+      const dp = await dctx.newPage();
+      await dp.goto(`${BASE}/en/one-piece`, { waitUntil: 'networkidle' });
+      const hero = await dp.evaluate(() => {
+        const h1s = document.querySelectorAll('h1');
+        const img = document.querySelector('main img[fetchpriority="high"]');
+        const srcset = [img?.getAttribute('srcset') ?? '', ...[...(img?.closest('picture')?.querySelectorAll('source') ?? [])].map((s) => s.getAttribute('srcset') ?? '')].join(' ');
+        return { h1s: h1s.length, h1: (h1s[0]?.textContent ?? '').replace(/\s+/g, ' ').trim(), avif: /\.avif/.test(srcset) };
+      });
+      await dp.getByRole('button', { name: 'Start exploring' }).click();
+      await dp.waitForTimeout(900);
+      const startFocus = await dp.evaluate(() => {
+        const el = document.activeElement;
+        if (el?.id !== 'world-overview') return false;
+        const r = el.getBoundingClientRect();
+        return r.top >= 0 && r.top < window.innerHeight;
+      });
+      await dctx.close();
+      const mctx = await browser.newContext({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true });
+      await mctx.addInitScript(CONSENT);
+      const mp = await mctx.newPage();
+      const bar = async (path: string) => {
+        await mp.goto(`${BASE}${path}`, { waitUntil: 'networkidle' });
+        await mp.waitForTimeout(300);
+        return mp.evaluate(() => {
+          // Le schede desktop (nascoste sotto md) hanno la stessa etichetta: conta solo la barra visibile.
+          const nav = [...document.querySelectorAll('header nav[aria-label="World sections"]')].find((n) => n.getBoundingClientRect().height > 0);
+          const visible = !!nav;
+          const current = nav?.querySelector('a[aria-current="page"]')?.getAttribute('href') ?? null;
+          return { visible, current, overflow: document.documentElement.scrollWidth > document.documentElement.clientWidth };
+        });
+      };
+      const onOverview = await bar('/en/one-piece');
+      const onChars = await bar('/en/one-piece/characters');
+      const onMap = await bar('/en/one-piece/map');
+      await mctx.close();
+      const ok =
+        hero.h1s === 1 && hero.h1 === 'One Piece interactive map: locations & characters' && hero.avif && startFocus &&
+        onOverview.visible && onOverview.current === '/en/one-piece' && !onOverview.overflow &&
+        onChars.visible && onChars.current === '/en/one-piece/characters' && !onChars.overflow && !onMap.visible;
+      if (!ok) failures += 1;
+      console.log(
+        `${ok ? '✓' : '✗'} M5-A panoramica: h1 "${hero.h1}" (${hero.h1s}) · artwork AVIF=${hero.avif} · Start exploring→focus=${startFocus} · barra mobile panoramica=${onOverview.visible}/${onOverview.current} personaggi=${onChars.visible}/${onChars.current} mappa=${onMap.visible} · overflow=${onOverview.overflow || onChars.overflow}`,
+      );
+    }
+
     // ── UX-02: prima visita mobile, footer/bottom nav, pin della mappa ─────────
     {
       const RETURNING = `try{localStorage.setItem('animeInteractiveMaps.cookieConsent',JSON.stringify({necessary:true,analytics:false,timestamp:new Date().toISOString(),version:2}));localStorage.setItem('animeInteractiveMaps.onboarding.v1','1')}catch(e){}`;

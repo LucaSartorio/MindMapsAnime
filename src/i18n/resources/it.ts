@@ -465,6 +465,12 @@ export const it = {
     race: 'Razza',
     transformations: 'Trasformazioni & Power-up',
   },
+  archive: {
+    view: 'Vista',
+    viewGrid: 'Griglia',
+    viewList: 'Elenco',
+    count: '{{shown}} di {{total}}',
+  },
   characters: {
     archiveTitle: 'Archivio personaggi',
     archiveLead:
