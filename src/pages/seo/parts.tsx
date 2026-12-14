@@ -29,6 +29,7 @@ export function PageShell({
   lead,
   actions,
   media,
+  mediaFirst,
   children,
 }: {
   resolved: ResolvedPage;
@@ -38,19 +39,27 @@ export function PageShell({
   lead?: ReactNode;
   actions?: ReactNode;
   media?: ReactNode;
+  /** Ritratto a sinistra (schede entità V15); impilato sopra su mobile. */
+  mediaFirst?: boolean;
   children?: ReactNode;
 }) {
   return (
     <article className="max-w-6xl mx-auto px-4 sm:px-6 py-8 space-y-8">
       <Breadcrumbs resolved={resolved} />
-      <header className={cn('grid gap-6', media && 'md:grid-cols-[minmax(0,1fr)_14rem] md:items-start')}>
+      <header
+        className={cn(
+          'grid gap-6',
+          media && (mediaFirst ? 'md:grid-cols-[16rem_minmax(0,1fr)] md:items-start md:gap-8' : 'md:grid-cols-[minmax(0,1fr)_14rem] md:items-start'),
+        )}
+      >
+        {mediaFirst && media}
         <div className="space-y-3 min-w-0">
           <SectionHeading as="h1" large eyebrow={eyebrow} id="page-title" title={title} />
           {subtitle && <p className="text-sm text-fg italic">{subtitle}</p>}
-          {lead && <div className="text-base text-fg leading-relaxed max-w-3xl space-y-3">{lead}</div>}
+          {lead && <div className="text-base text-fg leading-relaxed max-w-[70ch] space-y-3">{lead}</div>}
           {actions && <div className="flex flex-wrap gap-3 pt-1">{actions}</div>}
         </div>
-        {media}
+        {!mediaFirst && media}
       </header>
       {children}
     </article>
@@ -64,6 +73,9 @@ export function Section({
   children,
   more,
   eyebrow,
+  panel,
+  wide,
+  className,
 }: {
   id: string;
   title: string;
@@ -72,16 +84,32 @@ export function Section({
   more?: ReactNode;
   /** Se presente: testata V15 (eyebrow + titolo sans); altrimenti la testata Cinzel delle altre pagine. */
   eyebrow?: string;
+  /** Scheda V15: sezione come pannello a token (griglia a 2 colonne nelle schede entità). */
+  panel?: boolean;
+  /** Con `panel`: occupa entrambe le colonne. */
+  wide?: boolean;
+  className?: string;
 }) {
   return (
-    <section aria-labelledby={`${id}-title`} className="space-y-3">
+    <section
+      aria-labelledby={`${id}-title`}
+      className={cn(
+        'space-y-3',
+        panel && 'min-w-0 rounded-xl border border-line bg-surface p-5',
+        panel && wide && 'lg:col-span-2',
+        className,
+      )}
+    >
       <div className="flex flex-wrap items-end justify-between gap-2">
         {eyebrow ? (
           <SectionHeading eyebrow={eyebrow} id={`${id}-title`} title={title} count={count} />
         ) : (
-          <h2 id={`${id}-title`} className="font-display text-xl text-ink-100">
+          <h2
+            id={`${id}-title`}
+            className={panel ? 'font-sans text-xl font-bold tracking-tight text-fg-strong' : 'font-display text-xl text-ink-100'}
+          >
             {title}
-            {count != null && <span className="ml-2 text-sm font-sans text-ink-300">({count})</span>}
+            {count != null && <span className={panel ? 'ml-2 text-sm font-medium text-fg' : 'ml-2 text-sm font-sans text-ink-300'}>({count})</span>}
           </h2>
         )}
         {more}
@@ -159,20 +187,26 @@ export function FactList({ items }: { items: { label: string; value: ReactNode }
   const shown = items.filter((i) => i.value !== undefined && i.value !== null && i.value !== '');
   if (shown.length === 0) return null;
   return (
-    <dl className="grid gap-x-6 gap-y-2 sm:grid-cols-2 text-sm">
+    <dl className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3 text-sm">
       {shown.map((i) => (
-        <div key={i.label} className="flex gap-2 border-b border-ink-800/70 pb-2">
-          <dt className="text-ink-300 shrink-0">{i.label}</dt>
-          <dd className="text-ink-100 min-w-0">{i.value}</dd>
+        <div key={i.label} className="min-w-0 rounded-lg border border-line bg-surface px-3 py-2">
+          <dt className="font-mono text-[11px] uppercase tracking-wide text-fg">{i.label}</dt>
+          <dd className="mt-0.5 min-w-0 font-medium text-fg-strong [&_a]:text-wa-text [&_a]:hover:underline">{i.value}</dd>
         </div>
       ))}
     </dl>
   );
 }
 
-export function MapCta({ to, label, secondary }: { to: string; label: string; secondary?: boolean }) {
+export function MapCta({ to, label, secondary, accent }: { to: string; label: string; secondary?: boolean; accent?: boolean }) {
   return (
-    <Link to={to} className={cn(secondary ? 'btn-ghost' : 'btn-primary', 'inline-flex items-center gap-2')}>
+    <Link
+      to={to}
+      className={cn(
+        accent ? 'btn bg-wa-fill text-wa-on hover:brightness-110' : secondary ? 'btn-ghost' : 'btn-primary',
+        'inline-flex items-center gap-2',
+      )}
+    >
       <span aria-hidden>◈</span> {label}
     </Link>
   );
