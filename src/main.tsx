@@ -79,7 +79,13 @@ async function boot() {
   watchSystemTheme();
   // Risorse lingua + chunk/dataset della rotta PRIMA del primo render: così il
   // primo render client coincide con l'HTML pre-renderizzato (idratazione).
-  const load = () => Promise.all([ensureLocaleResources(locale), preloadRoute(window.location.pathname, locale)]);
+  const load = () =>
+    Promise.all([
+      ensureLocaleResources(locale),
+      preloadRoute(window.location.pathname, locale).then((ok) => {
+        if (!ok) throw new Error('route resources unavailable');
+      }),
+    ]);
   const ready = await load().then(
     () => true,
     () => false,

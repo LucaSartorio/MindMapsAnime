@@ -20,9 +20,17 @@ export function lazyWithPreload<P>(
   let Loaded: ComponentType<P> | undefined;
   let pending: Promise<void> | undefined;
   const load = () => {
-    pending ??= factory().then((C) => {
-      Loaded = C;
-    });
+    // Se il chunk non arriva la promessa fallita non resta in cache: la chiamata successiva riprova
+    // (recupero del boot in `src/main.tsx`, navigazioni successive).
+    pending ??= factory().then(
+      (C) => {
+        Loaded = C;
+      },
+      (err: unknown) => {
+        pending = undefined;
+        throw err;
+      },
+    );
     return pending;
   };
   const Lazy = lazy(() => load().then(() => ({ default: Loaded! })));
