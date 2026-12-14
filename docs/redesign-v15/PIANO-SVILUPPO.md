@@ -389,12 +389,107 @@ Oggi controlla solo `<img src>`. Il diff è nel report di chiusura; è stato pro
 
 **Limiti e note per le milestone successive:**
 - Il master sintetico è di luminosità media (picco 173/255). Prima di committare gli artwork reali va ripetuta la
-  verifica del contrasto sui pixel veri (passo 5 del README).
+  verifica del contrasto sui pixel veri (passo 5 del README). Fatto con gli artwork reali: vedi "Integrazione degli artwork reali".
 - `virtual:home-data` contiene gli URL di tutti gli artwork, nel JS critico. Con molti mondi conviene spostare nel
   chunk lazy quelli diversi dalla Hero (stima: il budget si avvicina tra 60 e 100 mondi).
 - Gli occhielli JetBrains Mono e Inter non hanno un fallback metrico. Il CLS misurato è nullo nel primo viewport.
 - Discover sul client in un giorno diverso dal build: le altezze sono minime, non fisse. Un cambio di composizione
   può spostare la sezione se è nel viewport (caso raro, non misurato).
+
+### Integrazione degli artwork reali (14 dicembre 2026, commit `99a6431`)
+
+**Master e provenienza.**
+- 10 master PNG 2400×1350 sRGB, uno per mondo `available`. SHA-256, slug e risoluzione sono stati verificati
+  sul documento di provenienza dell'owner.
+- I master restano fuori dal repository e dal sito (circa 45 MB).
+- Il registro in `src/assets/worlds/art/README.md` riporta autore e approvazione dell'owner, lo strumento (generazione
+  immagini OpenAI, versione non verificata), la data e il soggetto.
+- I diritti restano **non verificati**: nessuna licenza è stata attribuita. Il registro elenca gli elementi
+  riconducibili ai franchise (volti degli Hokage, polena tipo Sunny, quadrifoglio).
+
+**Formato: AVIF, decisione dell'owner.** A tetti invariati (28/45/64/22/45 kB) il WebP rientrava solo a q2-q26 sulle
+Hero, con SSIM 0,74-0,91 e blocchi visibili. L'AVIF (Pillow, speed 4, qualità da 80 a 20) rientra a q22-q62:
+
+| Variante | Qualità | Peso (kB) | SSIM |
+|---|---|---|---|
+| Hero 640×800 | q22-q34 | 25,9-27,8 | 0,778 (naruto)-0,876 |
+| Hero 1280×550 | q36-q44 | 41,5-44,3 | 0,878-0,927 |
+| Hero 1920×820 | q30-q38 | 59,7-63,5 | 0,884-0,931 |
+| Card 480×270 | q54-q62 | 20,0-22,0 | 0,946-0,967 |
+| Card 960×540 | q42-q48 | 40,2-44,8 | 0,896-0,935 |
+
+- Le 50 varianti pesano in tutto 1,96 MB. Nessuna supera il tetto, quindi nessuna è stata documentata come fuori
+  requisito.
+- La più morbida è la Hero mobile di Naruto: a 2× si nota, ma sta sotto il velo della Hero, che copre dal 40 al 98%.
+- Senza supporto AVIF (Safari < 16,4, circa 5%) l'immagine non si decodifica: restano il gradiente e il velo, il
+  testo resta leggibile e non compare l'icona di immagine rotta.
+- Il build verifica formato e misure: il parser ISOBMFF percorre `meta` → `iprp` → `ipco` → `ispe` ed è coperto
+  dai test. `world-art.py --check` rifiuta i file che non sono AVIF.
+
+**Correzioni di contrasto emerse sui pixel reali.**
+- Hero: composizione verticale con il velo mobile fino a `lg`. A 768 px il velo orizzontale dava 2,72:1 su Bleach.
+- Discover: un velo sotto il testo della tessera mondo. A 320 px l'occhiello dava 2,43:1 su Fullmetal Alchemist.
+
+**Verifica per mondo.** Ogni mondo è stato forzato come Hero con una build di test (`HOME_DAY`, mai committata).
+- Contrasto sui pixel reali per ciascuno dei 10 mondi:
+  - temi scuro e chiaro;
+  - viewport dell'audit e 640/1024/1180/1280;
+  - Discover con il mondo del giorno;
+  - telefono e tablet in orizzontale: 844×390, 932×430, 1023×768.
+- Risultato: 30/30 scenari superati per ogni mondo, 0 testi insufficienti. Il margine minimo della Hero è 5,4:1
+  (Black Clover, 320 px); lo slogan oro grande arriva a 3,52:1 (Bleach, 1024 px; la soglia è 3:1).
+- Screenshot di Hero (390, 1440, 3440), catalogo e Discover in entrambi i temi, consegnati all'owner e non committati.
+
+**Gate (stato `99a6431`).**
+- `npm run smoke`: 0 ✗.
+- `seo:check` OK: 17.267 pagine, 15.896 indicizzabili, invariate.
+- `test:seo` 30/30.
+- `perf:budget` OK con budget invariati: JS critico home 171,0 kB, CSS 12,7 kB, nessuna immagine della home oltre i
+  64 kB.
+- `audit:a11y`: 0 violazioni in entrambi i temi.
+- `audit:contrast`: scuro 0 insufficienti; chiaro 1, il falso positivo noto (vedi sotto).
+- Review indipendenti approvate con note:
+  - SEO: head, H1, `og:image` PNG, alt vuoti e link invariati;
+  - QA: parser e controllo del formato irrobustiti come suggerito.
+
+**LCP reale** (Chromium, CPU 4×, 1,6 Mbps/150 ms, brotli, 7 giri alternati), stessa build con e senza artwork:
+
+| | senza artwork | con artwork AVIF |
+|---|---|---|
+| mobile (ms) | 1092 | 1112 |
+| desktop (ms) | 424 | 456 |
+
+- Le distribuzioni si sovrappongono e il CLS resta ≤ 0,0002.
+- Su mobile l'elemento LCP è la Hero AVIF da 26 kB.
+- Le copertine delle card sono lazy, ma sul mobile 1,75× scelgono correttamente la 960×540. Le immagini scaricate
+  vicino al viewport passano da 178 a 371 kB, dopo l'LCP.
+- **Proposta, non applicata:** una variante card a 720 px dimezzerebbe quel peso.
+
+**CLS di Discover al cambio di data.** Misurato con l'orologio del client spostato di un giorno: 0,0000 su mobile,
+≤ 0,0004 su desktop. Il chunk `virtual:home-discovery` si carica solo quando la data cambia.
+
+**Scalabilità dei metadati artwork nel JS critico** (brotli):
+
+| Mondi | Mappa artwork | HTML delle card |
+|---|---|---|
+| 10 | ~0,7 kB | 0,35 kB |
+| 50 | ~2,7 kB | 0,98 kB |
+| 100 | ~5,1 kB | 1,77 kB |
+
+- Oggi il margine della home è di 4,1 kB: verrebbe superato verso i 100 mondi, perché gli hash degli URL non si
+  comprimono.
+- **Proposta, non applicata:** nel JS critico solo l'artwork della Hero, il resto nel chunk lazy (oppure percorsi
+  deterministici con una sola versione di build).
+
+**Falso positivo del contrasto: causa individuata.**
+- Lo scenario è il menu lingua aperto, tema chiaro, 390 px.
+- La griglia di occlusione 5×2 campiona solo i centri delle celle. Il pannello del menu copre i 5 px superiori del
+  titolo "Solo Leveling", sopra la prima fila di centri, quindi il testo risulta tutto visibile e il ritaglio
+  include il bianco del pannello (1:1).
+- **Proposta, non applicata, l'audit è invariato:** sondare i bordi del testo a 1 px, una sonda per colonna, e
+  restringere il ritaglio con la ricerca binaria esistente.
+- Provata sull'audit chiaro: "Solo Leveling" viene misurato sulla parte visibile a 18,53:1 e gli altri scenari
+  provati restano invariati. È più precisa, non più permissiva.
 
 ## Milestone applicative (solo dopo gate M0/M1)
 
