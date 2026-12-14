@@ -12278,7 +12278,7 @@
       "segment": null,
       "segmentFingerprint": null,
       "createdAt": "2026-12-14T15:04:59.206Z",
-      "updatedAt": "2026-12-14T15:05:51.794Z",
+      "updatedAt": "2026-12-14T16:29:04.589Z",
       "renderStatus": "rendered",
       "renderedAt": "2026-12-14T15:05:51.794Z",
       "outputFile": "tools/social-engine/output/naruto_kakashi-hatake_guess-character_en.mp4",
@@ -12341,9 +12341,86 @@
           "madeForKids": false
         }
       },
-      "publicationStatus": "notPublished",
+      "publicationStatus": "scheduled",
       "publishedAt": null,
-      "platforms": []
+      "platforms": [
+        {
+          "platform": "instagram",
+          "provider": "metricool",
+          "status": "scheduled",
+          "scheduledFor": "2026-12-14T20:00:00+01:00",
+          "scheduledAt": "2026-12-14T16:16:06.680Z",
+          "publishedAt": null,
+          "failedAt": null,
+          "providerPostId": "467987282",
+          "providerPostUuid": "-3821969991864663697",
+          "plannerUrl": "https://app.metricool.com/planner/calendar?blogId=6468337&openWithPostUuid=-3821969991864663697",
+          "publicUrl": null,
+          "lastError": null,
+          "attempts": 1,
+          "receipts": [
+            "naruto_kakashi-hatake_guess-character_en.instagram.scheduled.c97296ff2698"
+          ],
+          "updatedAt": "2026-12-14T16:29:04.589Z"
+        },
+        {
+          "platform": "facebook",
+          "provider": "metricool",
+          "status": "scheduled",
+          "scheduledFor": "2026-12-14T20:00:00+01:00",
+          "scheduledAt": "2026-12-14T16:16:06.680Z",
+          "publishedAt": null,
+          "failedAt": null,
+          "providerPostId": "467987407",
+          "providerPostUuid": "-6865329961794056785",
+          "plannerUrl": "https://app.metricool.com/planner/calendar?blogId=6468337&openWithPostUuid=-6865329961794056785",
+          "publicUrl": null,
+          "lastError": null,
+          "attempts": 1,
+          "receipts": [
+            "naruto_kakashi-hatake_guess-character_en.facebook.scheduled.fe1385f1dfe0"
+          ],
+          "updatedAt": "2026-12-14T16:29:04.589Z"
+        },
+        {
+          "platform": "tiktok",
+          "provider": "metricool",
+          "status": "scheduled",
+          "scheduledFor": "2026-12-14T20:00:00+01:00",
+          "scheduledAt": "2026-12-14T16:16:06.680Z",
+          "publishedAt": null,
+          "failedAt": null,
+          "providerPostId": "467987734",
+          "providerPostUuid": "-7335009883840034232",
+          "plannerUrl": "https://app.metricool.com/planner/calendar?blogId=6468337&openWithPostUuid=-7335009883840034232",
+          "publicUrl": null,
+          "lastError": null,
+          "attempts": 1,
+          "receipts": [
+            "naruto_kakashi-hatake_guess-character_en.tiktok.scheduled.70d5cfbdccbc"
+          ],
+          "updatedAt": "2026-12-14T16:29:04.589Z"
+        },
+        {
+          "platform": "youtube",
+          "provider": "metricool",
+          "status": "scheduled",
+          "scheduledFor": "2026-12-14T20:00:00+01:00",
+          "scheduledAt": "2026-12-14T16:16:06.680Z",
+          "publishedAt": null,
+          "failedAt": null,
+          "providerPostId": "467987586",
+          "providerPostUuid": "-3222917679067935530",
+          "plannerUrl": "https://app.metricool.com/planner/calendar?blogId=6468337&openWithPostUuid=-3222917679067935530",
+          "publicUrl": null,
+          "lastError": null,
+          "attempts": 1,
+          "receipts": [
+            "naruto_kakashi-hatake_guess-character_en.youtube.scheduled.67aec2d60920"
+          ],
+          "updatedAt": "2026-12-14T16:29:04.589Z"
+        }
+      ]
     },
     "guess-character:naruto:madara-uchiha@en": {
       "renderId": "guess-character:naruto:madara-uchiha@en",

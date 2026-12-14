@@ -1,0 +1,31 @@
+{
+  "receiptId": "naruto_kakashi-hatake_guess-character_en.tiktok.scheduled.70d5cfbdccbc",
+  "outcome": "applied",
+  "transition": {
+    "from": "notScheduled",
+    "to": "scheduled"
+  },
+  "note": null,
+  "appliedAt": "2026-12-14T16:29:04.589Z",
+  "sourceFile": "20261214T161606Z-naruto_kakashi-hatake_guess-character_en-tiktok-scheduled.json",
+  "run": {
+    "runId": "49335253862",
+    "runAttempt": "1",
+    "runUrl": "https://github.com/LucaSartorio/MindMapsAnime/actions/runs/49335253862",
+    "workflow": "Social publication state"
+  },
+  "receipt": {
+    "receiptVersion": 1,
+    "renderId": "guess-character:naruto:kakashi-hatake@en",
+    "platform": "tiktok",
+    "provider": "metricool",
+    "status": "scheduled",
+    "scheduledFor": "2026-12-14T20:00:00+01:00",
+    "providerPostId": "467987734",
+    "providerPostUuid": "-7335009883840034232",
+    "plannerUrl": "https://app.metricool.com/planner/calendar?blogId=6468337&openWithPostUuid=-7335009883840034232",
+    "recordedAt": "2026-12-14T16:16:06.680Z",
+    "recordedBy": "chatgpt-work-publishing-agent",
+    "notes": "Verified audio-only am_fenrir distribution derivative; original CI video stream unchanged. Same narration asset distributed to all target platforms; private source/request/report mapping preserved."
+  }
+}
