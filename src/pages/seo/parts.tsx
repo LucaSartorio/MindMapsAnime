@@ -7,6 +7,7 @@ import { entityRefLabel } from '@/lib/graphRefs';
 import { getLocalizedText } from '@/utils/localization';
 import { useLocaleStore } from '@/store/useLocaleStore';
 import { Breadcrumbs } from '@/components/seo/Breadcrumbs';
+import { SectionHeading } from '@/components/seo/SectionHeading';
 import { cn } from '@/lib/cn';
 import { refPath } from '@/seo/links';
 import type { ResolvedPage } from '@/seo/metadata';
@@ -65,20 +66,27 @@ export function Section({
   count,
   children,
   more,
+  eyebrow,
 }: {
   id: string;
   title: string;
   count?: number;
   children: ReactNode;
   more?: ReactNode;
+  /** Se presente: testata V15 (eyebrow + titolo sans); altrimenti la testata Cinzel delle altre pagine. */
+  eyebrow?: string;
 }) {
   return (
     <section aria-labelledby={`${id}-title`} className="space-y-3">
-      <div className="flex flex-wrap items-baseline justify-between gap-2">
-        <h2 id={`${id}-title`} className="font-display text-xl text-ink-100">
-          {title}
-          {count != null && <span className="ml-2 text-sm font-sans text-ink-300">({count})</span>}
-        </h2>
+      <div className="flex flex-wrap items-end justify-between gap-2">
+        {eyebrow ? (
+          <SectionHeading eyebrow={eyebrow} id={`${id}-title`} title={title} count={count} />
+        ) : (
+          <h2 id={`${id}-title`} className="font-display text-xl text-ink-100">
+            {title}
+            {count != null && <span className="ml-2 text-sm font-sans text-ink-300">({count})</span>}
+          </h2>
+        )}
         {more}
       </div>
       {children}
@@ -133,12 +141,12 @@ export function LinkCards({
         <li key={it.key} className="cv-auto">
           <Link
             to={it.href}
-            className="panel-soft block h-full p-4 transition hover:border-chakra-500/60"
+            className="block h-full rounded-xl border border-line bg-surface p-4 transition hover:border-wa-ui"
           >
-            <span className="block font-display text-base text-ink-100">{it.title}</span>
-            {it.meta && <span className="block text-[11px] font-mono uppercase tracking-wide text-ink-300 mt-0.5">{it.meta}</span>}
+            <span className="block font-sans text-base font-bold text-fg-strong">{it.title}</span>
+            {it.meta && <span className="block text-[11px] font-mono uppercase tracking-wide text-wa-text mt-0.5">{it.meta}</span>}
             {it.description && (
-              <span className="block text-sm text-ink-300 leading-relaxed mt-1.5 line-clamp-3">{it.description}</span>
+              <span className="block text-sm text-fg leading-relaxed mt-1.5 line-clamp-3">{it.description}</span>
             )}
           </Link>
         </li>
@@ -179,12 +187,12 @@ export function SourceNote({ dataset }: { dataset: WorldDataset }) {
   const md = dataset.world.metadata ?? {};
   const owners = [md.author, md.publisher].filter((x): x is string => typeof x === 'string').join(' / ');
   return (
-    <aside className="text-xs text-ink-300 leading-relaxed border-t border-ink-800/70 pt-4">
+    <aside className="text-xs text-fg leading-relaxed border-t border-line pt-4">
       {t('seoPages.sourceNote', { world: title, owners: owners || title })}{' '}
       <Link
         to={aboutCorrectionsPath(lang)}
         onClick={() => useReportStore.getState().setSourcePage(window.location.href)}
-        className="text-chakra-300 underline hover:text-chakra-200"
+        className="text-wa-text underline"
       >
         {t('seoPages.reportError')}
       </Link>
@@ -195,7 +203,7 @@ export function SourceNote({ dataset }: { dataset: WorldDataset }) {
 /** Link "vedi tutti" verso un indice. */
 export function SeeAll({ to, label }: { to: string; label: string }) {
   return (
-    <Link to={to} className="text-sm text-chakra-300 hover:underline">
+    <Link to={to} className="text-sm font-semibold text-wa-text hover:underline">
       {label} →
     </Link>
   );

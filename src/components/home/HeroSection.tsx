@@ -6,17 +6,7 @@ import { useLocaleStore } from '@/store/useLocaleStore';
 import { getLocalizedText } from '@/utils/localization';
 import { homeWorldsPath, worldPath } from '@/seo/paths';
 import { useSeoLang } from '@/seo/useSeoLang';
-import { Dash } from './homeStyle';
-
-/**
- * Scrim V15 (stile inline: valori una tantum, fuori dal CSS bloccante). Fino a lg (tablet in verticale compreso): testo
- * in basso → gradiente dal basso. Da lg: testo a sinistra → gradiente da sinistra + base scura. A 768 px il layout da
- * sinistra copriva quasi tutta la larghezza, oltre la parte scura del velo: misurato 2,7:1 sugli artwork reali.
- */
-const SCRIM_MOBILE =
-  'linear-gradient(0deg, rgb(var(--c-page) / 0.98) 0%, rgb(var(--c-page) / 0.9) 45%, rgb(var(--c-page) / 0.8) 80%, rgb(var(--c-page) / 0.4) 100%)';
-const SCRIM_DESKTOP =
-  'linear-gradient(90deg, rgb(var(--c-page) / 0.96) 0%, rgb(var(--c-page) / 0.86) 28%, rgb(var(--c-page) / 0.35) 65%, rgb(var(--c-page) / 0.08) 100%), linear-gradient(0deg, rgb(var(--c-page)) 0%, transparent 45%)';
+import { Dash, SCRIM_DESKTOP, SCRIM_MOBILE } from './homeStyle';
 
 /**
  * Hero V15. Il mondo è fisso per build (`homeData.heroWorldId`, data UTC del build): nessuno swap sul client e una

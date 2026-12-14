@@ -11,6 +11,7 @@ import { cn } from '@/lib/cn';
 import { GlobalSearchDropdown } from '@/components/search/GlobalSearchDropdown';
 import { WorldSwitcher } from '@/components/layout/WorldSwitcher';
 import { WorldTabs, type WorldTab } from '@/components/layout/WorldTabs';
+import { WorldSectionBar } from '@/components/layout/WorldSectionBar';
 import { ThemeSwitcher } from '@/components/theme/ThemeSwitcher';
 import { LanguageSwitcher } from '@/components/i18n/LanguageSwitcher';
 import { useSeoLang } from '@/seo/useSeoLang';
@@ -329,6 +330,9 @@ export function TopNav() {
           </button>
         </div>
       </div>
+
+      {/* Sezioni del mondo su mobile (V15): mai sulla mappa (lì c'è la ToolRail), mai su desktop. */}
+      {inWorld && parsed.kind !== 'map' && <WorldSectionBar tabs={worldItems} activeKey={activeKey} />}
 
       {/* Menu mobile: voci del mondo (se presente) + About + Segnala + link legali.
           I link legali stanno anche qui perché sulla mappa mobile il footer è

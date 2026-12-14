@@ -15,3 +15,13 @@ export const LOGO_LEGIBILITY: CSSProperties = {
 export function Dash({ className = 'w-6' }: { className?: string }) {
   return <span aria-hidden className={`h-px shrink-0 bg-current ${className}`} />;
 }
+
+/**
+ * Scrim V15 (stile inline: valori una tantum, fuori dal CSS bloccante). Fino a lg (tablet in verticale compreso): testo
+ * in basso → gradiente dal basso. Da lg: testo a sinistra → gradiente da sinistra + base scura. A 768 px il layout da
+ * sinistra copriva quasi tutta la larghezza, oltre la parte scura del velo: misurato 2,7:1 sugli artwork reali.
+ */
+export const SCRIM_MOBILE =
+  'linear-gradient(0deg, rgb(var(--c-page) / 0.98) 0%, rgb(var(--c-page) / 0.9) 45%, rgb(var(--c-page) / 0.8) 80%, rgb(var(--c-page) / 0.4) 100%)';
+export const SCRIM_DESKTOP =
+  'linear-gradient(90deg, rgb(var(--c-page) / 0.96) 0%, rgb(var(--c-page) / 0.86) 28%, rgb(var(--c-page) / 0.35) 65%, rgb(var(--c-page) / 0.08) 100%), linear-gradient(0deg, rgb(var(--c-page)) 0%, transparent 45%)';
