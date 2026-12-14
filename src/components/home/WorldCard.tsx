@@ -168,7 +168,7 @@ export function WorldCard({ world, eager, featured, hidden, index }: WorldCardPr
         >
           <WorldCover world={world} eager={eager} featured={featured} />
           {has3d && (
-            <span className="absolute left-3 top-3 rounded border border-line bg-page/80 px-1.5 py-0.5 font-mono text-[10px] font-medium uppercase tracking-[0.08em] text-fg-strong">
+            <span className="absolute left-3 top-3 rounded border border-line bg-page/80 px-1.5 py-0.5 font-mono text-[10px] uppercase tracking-[0.08em] text-fg-strong">
               {t('home.card3dBadge')}
             </span>
           )}

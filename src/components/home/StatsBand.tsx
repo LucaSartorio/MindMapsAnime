@@ -12,7 +12,8 @@ const SVG = {
   strokeLinecap: 'round',
   strokeLinejoin: 'round',
   'aria-hidden': true,
-  className: 'h-6 w-6 md:h-7 md:w-7 shrink-0 text-interactive',
+  // Assoluta rispetto alla voce: dentro <dl> un <div> può contenere solo <dt>/<dd>.
+  className: 'absolute left-3 top-1/2 -translate-y-1/2 h-6 w-6 md:h-7 md:w-7 text-interactive',
 } as const;
 
 const ICONS: Record<string, ReactNode> = {
@@ -65,7 +66,7 @@ export function StatsBand() {
             <div
               key={key}
               className={cn(
-                'flex items-center gap-3 px-3 py-4 md:py-5 border-line',
+                'relative flex flex-col-reverse justify-center pl-12 pr-3 md:pl-[3.25rem] py-4 md:py-5 border-line',
                 // Mobile 2×2: bordo destro sulle colonne di sinistra, inferiore sulla prima riga.
                 i % 2 === 0 && 'border-r',
                 i < 2 && 'border-b md:border-b-0',
@@ -73,13 +74,11 @@ export function StatsBand() {
                 i === ITEMS.length - 1 ? 'md:border-r-0' : 'md:border-r',
               )}
             >
-              {ICONS[key]}
-              <div className="flex flex-col-reverse">
-                <dt className="text-xs text-fg">{t(label)}</dt>
-                <dd className="font-sans font-bold text-2xl md:text-[2.125rem] leading-[1.12] tracking-tight tabular-nums text-interactive">
-                  {format.format(homeData.stats[key])}
-                </dd>
-              </div>
+              <dt className="text-xs text-fg">{t(label)}</dt>
+              <dd className="font-sans font-bold text-2xl md:text-[2.125rem] leading-[1.12] tracking-tight tabular-nums text-interactive">
+                {ICONS[key]}
+                {format.format(homeData.stats[key])}
+              </dd>
             </div>
           ))}
         </dl>

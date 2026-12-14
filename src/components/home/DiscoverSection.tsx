@@ -14,7 +14,7 @@ import { Dash, LOGO_LEGIBILITY } from './homeStyle';
 
 const FOCUS_RING =
   'focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-interactive';
-const EYEBROW = 'flex items-center gap-2 font-mono text-xs font-medium uppercase tracking-[0.17em]';
+const EYEBROW = 'flex items-center gap-2 font-mono text-xs uppercase tracking-[0.17em]';
 
 /** Immagine del tile: foto/placeholder a tutta area, oppure ritaglio CSS dell'anteprima mappa con un pin sul punto. */
 function TileImage({ image }: { image: DiscoverImage | undefined }) {

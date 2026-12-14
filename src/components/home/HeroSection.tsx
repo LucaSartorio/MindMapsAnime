@@ -13,7 +13,7 @@ import { Dash } from './homeStyle';
  * Da md: testo a sinistra → gradiente da sinistra + base scura. Tiene il testo AA sulla parte più chiara dell'immagine.
  */
 const SCRIM_MOBILE =
-  'linear-gradient(0deg, rgb(var(--c-page) / 0.98) 0%, rgb(var(--c-page) / 0.85) 38%, rgb(var(--c-page) / 0.25) 100%)';
+  'linear-gradient(0deg, rgb(var(--c-page) / 0.98) 0%, rgb(var(--c-page) / 0.9) 45%, rgb(var(--c-page) / 0.8) 80%, rgb(var(--c-page) / 0.4) 100%)';
 const SCRIM_DESKTOP =
   'linear-gradient(90deg, rgb(var(--c-page) / 0.96) 0%, rgb(var(--c-page) / 0.86) 28%, rgb(var(--c-page) / 0.35) 65%, rgb(var(--c-page) / 0.08) 100%), linear-gradient(0deg, rgb(var(--c-page)) 0%, transparent 45%)';
 
@@ -80,7 +80,7 @@ export function HeroSection() {
           (render identico). `max-md` non basta: quei telefoni sono larghi più di 768 px. */}
       <div className="relative w-full max-w-[82rem] mx-auto px-6 pt-20 pb-10 md:py-16 md:self-stretch md:flex md:flex-col md:justify-center text-left [@media(orientation:landscape)_and_(max-height:500px)]:py-5">
         {/* H1 descrittivo (SEO): eyebrow dorato; il brand è nell'header e nel <title>. */}
-        <h1 className="flex items-center gap-2.5 font-mono text-[0.8125rem] sm:text-sm font-medium uppercase tracking-[0.16em] text-brand">
+        <h1 className="flex items-center gap-2.5 font-mono text-sm uppercase tracking-[0.16em] text-brand">
           <Dash />
           {t('home.heroTitle')}
         </h1>
