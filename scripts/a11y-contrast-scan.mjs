@@ -139,6 +139,11 @@ export function scanVisibleText(opts) {
     const need = large || symbol ? 3 : 4.5;
     const rec = { scenario: opts.scenario, viewport: opts.viewport, text: text.slice(0, 60), where: label(el), size: Math.round(size * 10) / 10, weight, need };
 
+    if (el.closest('[aria-hidden="true"]')) rec.exempt = 'aria-hidden (decorativo)';
+    else if (el.closest('[role="img"]')) rec.exempt = 'testo dentro un\'immagine (role="img")';
+    // (UX-02) Nessuna eccezione per i pin attenuati dalla modalità focus. `rec.known` resta il meccanismo per
+    // eventuali non conformità note future (oggi nessuna).
+    else if (el.closest(':disabled, [aria-disabled="true"]')) rec.exempt = 'controllo disabilitato';
     // Occlusione su una griglia 5×2 della parte visibile: celle sotto un pannello opaco = non visibili.
     const COLS = 5, ROWS = 2;
     const cw = (r - l) / COLS, ch = (b - t) / ROWS;
@@ -203,16 +208,74 @@ export function scanVisibleText(opts) {
       if (sub.right < r - 0.5) sub.right -= 1;
       if (sub.left > l + 0.5) sub.left += 1;
     }
-    const partial = clipped || visCount < grid.length;
+    // Fasce di bordo (ultima occlusione parziale non vista): la griglia campiona solo i centri delle celle, quindi un
+    // pannello o un velo che copre la fascia fra il bordo del testo e la prima fila di centri (meno di mezza cella)
+    // sfugge: i pixel di un pannello finirebbero nella foto, un velo non entrerebbe nel caso peggiore. Si sonda ogni
+    // bordo della porzione a 1 px: prima sopra e sotto (una sonda per colonna), poi a sinistra e a destra (una per
+    // riga) sulla porzione già ristretta:
+    //  - pannello opaco: la ricerca binaria trova il suo bordo partendo dal centro della porzione e la porzione si
+    //    ferma 1 px prima, come per le celle coperte;
+    //  - velo: la sua configurazione si aggiunge a quelle misurate (caso peggiore);
+    //  - sonda coperta anche al centro della porzione: lì c'è un occlusore che attraversa il testo (un'icona sopra
+    //    l'etichetta), gestito come oggi dalla griglia e dal campionamento dei pixel; se però TUTTE le sonde di un
+    //    lato sono così, una fascia attraversa il testo fino al centro e la porzione visibile non è determinabile:
+    //    riprovato nei passaggi successivi, poi "da verificare", mai "ok";
+    //  - porzione che le sonde riducono sotto 2 px: trattata come coperta in questo passaggio.
+    // Nessuna eccezione per pagina, componente o testo.
+    const edgeVeils = [];
+    let edgeHit = false, edgeUnresolved = false;
+    const pre = { w: sub.right - sub.left, h: sub.bottom - sub.top };
+    {
+      const probe = (x, y) => above(el, Math.min(Math.max(x, 0), vw - 1), Math.min(Math.max(y, 0), vh - 1));
+      const lastFree = (inside, outside, at) => { // ultimo punto libero fra `inside` (libero) e `outside` (coperto)
+        let a = inside, z = outside;
+        for (let k = 0; k < 7; k++) { const m = (a + z) / 2; if (!probe(...at(m)).opaque) a = m; else z = m; }
+        return a;
+      };
+      // Un lato: sonde sul bordo; dove il bordo è coperto, il nuovo limite (verso l'interno di 1 px) dalla sonda.
+      const side = (probes) => {
+        let hit = 0, through = 0, limit = null;
+        for (const pr of probes) {
+          const res = probe(...pr.at);
+          if (!res.opaque) { if (res.veils.length) edgeVeils.push(res.veils); continue; }
+          hit++;
+          if (probe(...pr.centre).opaque) { through++; continue; }
+          const v = lastFree(pr.from, pr.to, pr.move) + pr.inward;
+          limit = limit === null ? v : pr.inward > 0 ? Math.max(limit, v) : Math.min(limit, v);
+        }
+        if (hit) edgeHit = true;
+        if (through === probes.length) edgeUnresolved = true;
+        return limit;
+      };
+      const cols = () => [...Array(COLS)].map((_, i) => sub.left + ((sub.right - sub.left) / COLS) * (i + 0.5));
+      const rows = () => [...Array(ROWS)].map((_, j) => sub.top + ((sub.bottom - sub.top) / ROWS) * (j + 0.5));
+      const cy = (sub.top + sub.bottom) / 2;
+      const [st, sb] = [sub.top, sub.bottom];
+      const top = side(cols().map((x) => ({ at: [x, st + 1], centre: [x, cy], move: (m) => [x, m], from: cy, to: st, inward: 1 })));
+      const bottom = side(cols().map((x) => ({ at: [x, sb - 1], centre: [x, cy], move: (m) => [x, m], from: cy, to: sb, inward: -1 })));
+      if (top !== null) sub.top = Math.max(sub.top, top);
+      if (bottom !== null) sub.bottom = Math.min(sub.bottom, bottom);
+      const cx = (sub.left + sub.right) / 2;
+      const [sl, sr] = [sub.left, sub.right];
+      const left = side(rows().map((y) => ({ at: [sl + 1, y], centre: [cx, y], move: (m) => [m, y], from: cx, to: sl, inward: 1 })));
+      const right = side(rows().map((y) => ({ at: [sr - 1, y], centre: [cx, y], move: (m) => [m, y], from: cx, to: sr, inward: -1 })));
+      if (left !== null) sub.left = Math.max(sub.left, left);
+      if (right !== null) sub.right = Math.min(sub.right, right);
+    }
+    if (edgeUnresolved && !rec.exempt) {
+      // Come per i testi coperti: si riprova nei passaggi successivi; se non si risolve mai, resta "da verificare".
+      coveredMap.set(el, { ...rec, partial: true, status: 'da verificare', reason: 'pannello opaco su un bordo del testo, porzione visibile non determinabile' });
+      continue;
+    }
+    if ((pre.w >= 2 && sub.right - sub.left < 2) || (pre.h >= 2 && sub.bottom - sub.top < 2)) {
+      if (!coveredMap.has(el)) coveredMap.set(el, { ...rec, status: 'coperto', reason: 'coperto da un pannello opaco in ogni passaggio' });
+      continue;
+    }
+    const partial = clipped || visCount < grid.length || edgeHit;
     seen.add(el);
     coveredMap.delete(el);
     if (partial) rec.partial = true;
     if (symbol) rec.symbol = true;
-    if (el.closest('[aria-hidden="true"]')) rec.exempt = 'aria-hidden (decorativo)';
-    else if (el.closest('[role="img"]')) rec.exempt = 'testo dentro un\'immagine (role="img")';
-    // (UX-02) Nessuna eccezione per i pin attenuati dalla modalità focus. `rec.known` resta il meccanismo per
-    // eventuali non conformità note future (oggi nessuna).
-    else if (el.closest(':disabled, [aria-disabled="true"]')) rec.exempt = 'controllo disabilitato';
 
     const x = Math.min(Math.max((sub.left + sub.right) / 2, 0), vw - 1);
     const y = Math.min(Math.max((sub.top + sub.bottom) / 2, 0), vh - 1);
@@ -221,6 +284,7 @@ export function scanVisibleText(opts) {
     // peggiore fra le configurazioni trovate (senza velo, con un velo, con due…).
     const configs = new Map();
     for (const c of grid) if (c.vis) configs.set(c.veils.map((v) => v.desc).join(' + '), c.veils);
+    for (const veils of edgeVeils) configs.set(veils.map((v) => v.desc).join(' + '), veils); // veli sui bordi
     const veiled = [...configs.keys()].filter(Boolean);
     if (veiled.length) rec.overlay = veiled.join(' | ') + (configs.has('') ? ' (su parte del testo)' : '');
     // Sfondo: elementi sotto il testo, dall'alto, fino al primo opaco. Ogni livello è un colore pieno (con alpha)

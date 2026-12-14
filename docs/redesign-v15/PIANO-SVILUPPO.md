@@ -235,7 +235,7 @@ i mondi, nessun cambio di URL o metadata; H1 descrittivo invariato); spoiler in 
 
 **Fasi:** A) plugin dati + statistiche + Hero; B) catalogo + Coming Soon + Discover; poi QA e review SEO, gate M3.
 
-### Esito M3 (14 dicembre 2026, in attesa di revisione dell'owner)
+### Esito M3 (14 dicembre 2026, chiusa: vedi «Chiusura definitiva M3»)
 
 **Commit:** `f7bece0` (dati al build, statistiche, Hero) · `04ebe7e` · `e4c0b8d` (catalogo, Coming Soon, Discover) ·
 `a904c6b` + `77dc0a6` (correzioni dal gate: LCP mobile, Hero in orizzontale).
@@ -508,15 +508,67 @@ Hero, con SSIM 0,74-0,91 e blocchi visibili. L'AVIF (Pillow, speed 4, qualità d
 - **Diritti degli artwork.** Non verificati, da chiarire prima del rilascio pubblico (M10). Nessuna licenza è
   attribuita: il registro elenca gli elementi riconducibili ai franchise.
 
-**Falso positivo del contrasto: causa individuata.**
-- Lo scenario è il menu lingua aperto, tema chiaro, 390 px.
+**Falso positivo del contrasto: causa e correzione del validator (approvata dall'owner).**
+
+*Causa.*
+- Scenario: menu lingua aperto, tema chiaro, 390 px.
 - La griglia di occlusione 5×2 campiona solo i centri delle celle. Il pannello del menu copre i 5 px superiori del
-  titolo "Solo Leveling", sopra la prima fila di centri, quindi il testo risulta tutto visibile e il ritaglio
-  include il bianco del pannello (1:1).
-- **Correzione: principio approvato dall'owner, diff esatto in attesa di approvazione** (l'audit è invariato fino ad allora): sondare i bordi del testo a 1 px, una sonda per colonna, e
-  restringere il ritaglio con la ricerca binaria esistente.
-- Provata sull'audit chiaro: "Solo Leveling" viene misurato sulla parte visibile a 18,53:1 e gli altri scenari
-  provati restano invariati. È più precisa, non più permissiva.
+  titolo "Solo Leveling", sopra la prima fila di centri: il testo risultava tutto visibile e il ritaglio includeva il
+  bianco del pannello (1:1).
+
+*Correzione* (`scripts/a11y-contrast-scan.mjs`): sonde sui bordi del testo a 1 px, una per colonna sopra e sotto, poi
+una per riga a sinistra e a destra sulla porzione già ristretta.
+- Pannello opaco: la ricerca binaria esistente ferma la porzione 1 px prima.
+- Velo: entra nel caso peggiore.
+- Lato coperto fino al centro in tutte le sonde: "da verificare", mai "ok".
+- Porzione ridotta dalle sonde sotto 2 px: coperta.
+
+Restano invariati soglie WCAG, regola del 10° percentile, esenzioni, stati e ogni altro validator. Non ci sono
+eccezioni per testi, mondi, componenti o pagine.
+
+*Test di regressione* (`scripts/a11y-contrast-scan.test.mjs`): 7 nuovi, 23 in tutto. `test:audits` dà 36/36; 6 dei
+7 nuovi falliscono sullo scanner precedente. Coprono:
+- fasce sui quattro bordi con pannello opaco e quasi opaco;
+- contrasto davvero insufficiente su sfondo pieno e su immagine;
+- velo traslucido sulla fascia;
+- fascia fino al centro, che dà "da verificare";
+- icona su una sola colonna;
+- occlusione su metà lato, con le colonne visibili misurate e un problema reale rilevato;
+- striscia sottile, che non dà mai "ok".
+
+*Audit completo* (stessa build, entrambi i temi): 77/77 scenari, 0 insufficienti, 0 da verificare. Confronto testo per
+testo con il validator precedente:
+- unico passaggio a "ok": il falso positivo, misurato a 18,53:1 sulla porzione visibile;
+- "Long Ring Long Land" (etichetta della mappa sotto un altro pannello, striscia visibile sotto i 2 px) passa da
+  "ok" a "coperto";
+- nessun altro cambio di stato;
+- 4 nomi dell'archivio personaggi restano "ok" con un rapporto più basso, perché il velo di bordo ora entra nel caso
+  peggiore.
+
+*Caso intermedio risolto* (`/en/dragon-ball/map`, 1366 px, pannelli aperti, etichetta del pin "Future Trunks' Time
+Machine").
+- Il pallino di un secondo pin sovrapposto copre i 2/3 alti del testo su una sola colonna; la sua etichetta copre la
+  parte destra.
+- La seconda versione della proposta lo dava "da verificare". La regola finale tratta un occlusore su una sola colonna
+  come oggi.
+- L'esito è "ok" a 8,72:1, su evidenza analitica: lo sfondo proprio dell'etichetta all'80% garantisce il rapporto
+  qualunque sia l'immagine sotto.
+
+*Limite documentato.* La porzione misurata resta un rettangolo.
+- Con un pannello che copre la fascia solo su una parte del lato, si esclude la fascia (meno di mezza riga) su tutta
+  la larghezza, più 1 px di margine. Le colonne visibili restano misurate (test).
+- Sull'audit reale le sonde escludono una mediana dell'8% dei punti visibili (p90 23%). La quota è maggiore sui glifi
+  minuscoli, per via del margine.
+- Prima quei pixel erano misurati mescolati con quelli del pannello.
+- Il campionamento con maschera dei soli pixel visibili è un'evoluzione possibile, non necessaria ora.
+
+Review indipendente: approvata con note. La nota sulla striscia sottile è stata recepita con un test.
+
+**Chiusura definitiva M3 (14 dicembre 2026).**
+- Home, artwork reali, contatori, catalogo, Daily Discovery e correzione dell'audit di contrasto completati.
+- Tutti i gate sono verdi con budget invariati.
+- Restano aperte la revisione visiva della Preview da parte dell'owner e le voci registrate per M9 e M10 (sopra).
+- M4 non è avviata: la avvia l'owner.
 
 ## Milestone applicative (solo dopo gate M0/M1)
 

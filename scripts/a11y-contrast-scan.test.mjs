@@ -255,3 +255,179 @@ test('coperto in un passaggio e visibile dopo lo scroll: misurato, non "coperto"
   const rec = (await collectRecords(page)).find((r) => r.text === 'Dopo lo scroll');
   assert.equal(rec.status, 'ok');
 });
+
+// Fasce di bordo: un pannello o un velo che copre il testo dal bordo fino a meno della prima fila (o colonna) di
+// centri della griglia 5×2 (righe al 25/75 %, colonne al 10/30/50/70/90 %) non tocca nessun centro. Prima della sonda
+// sui bordi la griglia lo ignorava: i pixel del pannello entravano nella foto, il velo non entrava nel caso peggiore.
+// `band(side, r, cover)` è il rettangolo del pannello: dal bordo `side` del testo fino a `cover` px prima della prima
+// fila/colonna di centri.
+const band = {
+  top: (r, g) => ({ left: '0px', width: '800px', top: '0px', height: `${r.top + r.height * 0.25 - g}px` }),
+  bottom: (r, g) => ({ left: '0px', width: '800px', top: `${r.bottom - r.height * 0.25 + g}px`, height: '600px' }),
+  left: (r, g) => ({ top: '0px', height: '600px', left: '0px', width: `${r.left + r.width * 0.1 - g}px` }),
+  right: (r, g) => ({ top: '0px', height: '600px', left: `${r.right - r.width * 0.1 + g}px`, width: '800px' }),
+};
+
+/** Pagina con il testo `text` dentro `inner` e un pannello `#p` (stile `panelCss`) posato sulla fascia `side`. */
+async function bandRecord(inner, text, side, panelCss, gap = 2) {
+  await page.setContent(BASE_CSS + inner + `<div id="p" style="position:fixed;${panelCss};left:0;top:600px;width:10px;height:10px"></div>`);
+  await page.evaluate(
+    ([fn, g]) => {
+      const n = [...document.querySelectorAll('p')].find((p) => p.dataset.t === '1').firstChild;
+      const rg = document.createRange();
+      rg.selectNodeContents(n);
+      const r = rg.getClientRects()[0];
+      Object.assign(document.querySelector('#p').style, new Function('r', 'g', `return (${fn})(r, g)`)(r, g));
+    },
+    [band[side].toString(), gap],
+  );
+  await resetScan(page);
+  await measurePass(page, { scenario: 'fixture', viewport: 'test', focusOnly: false }, PNG);
+  const rec = (await collectRecords(page)).find((x) => x.text === text);
+  assert.ok(rec, `${side}: nessun record`);
+  return rec;
+}
+
+const ON_IMAGE = (color, text) =>
+  `<div style="position:absolute;top:40px;left:0;width:600px;height:60px;background-image:${DARK_IMG};background-size:cover">` +
+  `<p class="t" data-t="1" style="color:${color};width:600px;font-size:20px">${text}</p></div>`;
+
+test('fascia di bordo sotto un pannello opaco, sui quattro lati: misurata solo la porzione visibile', async () => {
+  // Testo chiaro su immagine scura (≈ 16:1). Con i pixel del pannello bianco nella foto risultava "insufficiente".
+  for (const side of Object.keys(band)) {
+    for (const panel of ['background:#fff', 'background:rgba(255,255,255,.95)']) {
+      const rec = await bandRecord(ON_IMAGE('#f4f4f4', 'Titolo sopra la copertina'), 'Titolo sopra la copertina', side, panel);
+      assert.equal(rec.partial, true, `${side} ${panel}: ${JSON.stringify(rec)}`);
+      assert.equal(rec.status, 'ok', `${side} ${panel}: ${JSON.stringify(rec)}`);
+      assert.match(rec.bg, /porzione visibile/, `${side} ${panel}`);
+    }
+  }
+});
+
+test('fascia di bordo coperta, contrasto realmente insufficiente: resta "insufficiente" sui quattro lati', async () => {
+  for (const side of Object.keys(band)) {
+    // Sfondo noto (colore pieno): il calcolo non dipende dai pixel.
+    const solid = await bandRecord('<p class="t" data-t="1" style="color:#777;background:#888;width:600px;margin-top:40px">Grigio su grigio</p>', 'Grigio su grigio', side, 'background:#000');
+    assert.equal(solid.partial, true, `${side}: ${JSON.stringify(solid)}`);
+    assert.equal(solid.status, 'insufficiente', `${side}: ${JSON.stringify(solid)}`);
+    // Sfondo ignoto (immagine scura) campionato dai pixel: testo scuro, il pannello bianco non lo "salva".
+    const img = await bandRecord(ON_IMAGE('#333', 'Scuro su scuro'), 'Scuro su scuro', side, 'background:#fff');
+    assert.equal(img.partial, true, `${side}: ${JSON.stringify(img)}`);
+    assert.equal(img.status, 'insufficiente', `${side}: ${JSON.stringify(img)}`);
+  }
+});
+
+test('velo traslucido solo sulla fascia di bordo: entra nel caso peggiore, sui quattro lati', async () => {
+  // Bianco su #101418 (≈ 18:1) ma un velo bianco all'85 % copre la fascia: lì il testo è quasi invisibile.
+  // Il velo entra sempre fra le configurazioni misurate; l'esito segue poi la regola esistente dei pixel reali
+  // (10° percentile): la fascia alta/bassa (≈ 20 % dell'area) decide, quella laterale (< 10 % per costruzione)
+  // resta sotto la tolleranza ma il pixel peggiore la registra.
+  for (const side of Object.keys(band)) {
+    const rec = await bandRecord('<p class="t" data-t="1" style="color:#fff;background:#101418;width:600px;margin-top:40px">Sotto il velo</p>', 'Sotto il velo', side, 'background:rgba(255,255,255,.85)');
+    assert.match(rec.overlay ?? '', /α0\.85/, `${side}: ${JSON.stringify(rec)}`);
+    assert.ok(rec.sampledMin < 4.5, `${side}: ${JSON.stringify(rec)}`);
+    if (side === 'top' || side === 'bottom') assert.equal(rec.status, 'insufficiente', `${side}: ${JSON.stringify(rec)}`);
+  }
+  // Un velo leggero sulla fascia (nero al 20 % su testo nero su bianco) non rende insufficiente un testo conforme.
+  for (const side of Object.keys(band)) {
+    const rec = await bandRecord('<p class="t" data-t="1" style="color:#111;background:#fff;width:600px;margin-top:40px">Velo leggero</p>', 'Velo leggero', side, 'background:rgba(0,0,0,.2)');
+    assert.equal(rec.status, 'ok', `${side}: ${JSON.stringify(rec)}`);
+  }
+});
+
+test('bordo coperto e centro della porzione coperto (porzione non determinabile): "da verificare", mai "ok"', async () => {
+  // Due pannelli: fascia alta (sotto il 25 %) e fascia centrale (45-55 %). I centri della griglia (25/75 %) restano
+  // liberi, ma il bordo alto non si può risolvere partendo dal centro della porzione.
+  await page.setContent(
+    BASE_CSS + ON_IMAGE('#f4f4f4', 'Frammentato') +
+      '<div id="a" style="position:fixed;background:#fff;left:0;width:800px"></div><div id="b" style="position:fixed;background:#fff;left:0;width:800px"></div>',
+  );
+  await page.evaluate(() => {
+    const rg = document.createRange();
+    rg.selectNodeContents(document.querySelector('p').firstChild);
+    const r = rg.getClientRects()[0];
+    Object.assign(document.querySelector('#a').style, { top: '0px', height: `${r.top + r.height * 0.25 - 2}px` });
+    Object.assign(document.querySelector('#b').style, { top: `${r.top + r.height * 0.45}px`, height: `${r.height * 0.1}px` });
+  });
+  await resetScan(page);
+  await measurePass(page, { scenario: 'fixture', viewport: 'test', focusOnly: false }, PNG);
+  const rec = (await collectRecords(page)).find((x) => x.text === 'Frammentato');
+  assert.equal(rec.status, 'da verificare', JSON.stringify(rec));
+});
+
+test('icona stretta sopra l\'etichetta, dal bordo fin oltre il centro, su una sola colonna: misurata come oggi, non "da verificare"', async () => {
+  // Una sola sonda del bordo alto è coperta fino al centro: è un occlusore che attraversa il testo, non una fascia.
+  // L'esito resta quello del caso senza icona (sfondo pieno noto, contrasto alto).
+  await page.setContent(
+    BASE_CSS + '<p class="t" style="color:#fff;background:#101418;width:600px;margin-top:40px">Etichetta con icona</p>' +
+      '<div id="i" style="position:fixed;background:#fff;width:8px"></div>',
+  );
+  await page.evaluate(() => {
+    const rg = document.createRange();
+    rg.selectNodeContents(document.querySelector('p').firstChild);
+    const r = rg.getClientRects()[0];
+    // Fra il centro della 4ª e della 5ª colonna (70 % e 90 %), dal bordo alto fino al 70 % dell'altezza.
+    Object.assign(document.querySelector('#i').style, { left: `${r.left + r.width * 0.8}px`, top: '0px', height: `${r.top + r.height * 0.7}px` });
+  });
+  await resetScan(page);
+  await measurePass(page, { scenario: 'fixture', viewport: 'test', focusOnly: false }, PNG);
+  const rec = (await collectRecords(page)).find((x) => x.text === 'Etichetta con icona');
+  assert.equal(rec.status, 'ok', JSON.stringify(rec));
+});
+
+test('fascia coperta su metà del lato alto: le colonne visibili restano misurate (problema reale a destra rilevato)', async () => {
+  // Testo chiaro; sotto la metà sinistra del testo un'immagine scura, sotto la metà destra un'immagine chiara (lì il
+  // contrasto è insufficiente). Il pannello copre la fascia alta (sotto la prima fila di centri) solo sulla metà
+  // sinistra. La porzione misurata perde la fascia, non le colonne di destra: il problema reale resta
+  // "insufficiente". Con la metà destra scura lo stesso testo è "ok".
+  const LIGHT_IMG = `url('data:image/svg+xml,${encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="8" height="8"><rect width="8" height="8" fill="#e8e8e8"/></svg>')}')`;
+  for (const [right, expected] of [[LIGHT_IMG, 'insufficiente'], [DARK_IMG, 'ok']]) {
+    await page.setContent(
+      BASE_CSS +
+        `<div id="bg" style="position:absolute;top:40px;left:0;width:600px;height:60px;background-image:${DARK_IMG},${right};background-repeat:no-repeat">` +
+        '<p class="t" style="color:#f4f4f4;font-size:20px">Metà lato coperto</p></div>' +
+        '<div id="p" style="position:fixed;background:#fff;left:0;top:0"></div>',
+    );
+    await page.evaluate(() => {
+      const rg = document.createRange();
+      rg.selectNodeContents(document.querySelector('p').firstChild);
+      const r = rg.getClientRects()[0];
+      const mid = r.left + r.width / 2;
+      document.querySelector('#bg').style.backgroundSize = `${mid}px 60px, 600px 60px`;
+      Object.assign(document.querySelector('#p').style, { width: `${mid}px`, height: `${r.top + r.height * 0.25 - 2}px` });
+    });
+    await resetScan(page);
+    await measurePass(page, { scenario: 'fixture', viewport: 'test', focusOnly: false }, PNG);
+    const rec = (await collectRecords(page)).find((x) => x.text === 'Metà lato coperto');
+    assert.equal(rec.partial, true, JSON.stringify(rec));
+    assert.equal(rec.status, expected, JSON.stringify(rec));
+  }
+});
+
+test('striscia visibile sottile fra due pannelli: mai "ok"; striscia ampia: misurata', async () => {
+  // Pannello A: fascia alta fino a 1 px sopra il centro della riga alta (25 %, la griglia non lo vede). Pannello B:
+  // copre la riga bassa a partire da `bTop` (frazione dell'altezza). Con B subito sotto il centro della riga alta resta
+  // una striscia di ~1 px: la porzione non è determinabile ("da verificare") o è coperta, mai "ok". Con B al 60 % il
+  // centro della porzione è libero: le sonde tolgono la fascia di A e il testo è misurato ("ok", parziale). La regola
+  // "porzione ridotta sotto 2 px → coperto" scatta quando il centro è libero ma i limiti trovati da colonne diverse si
+  // incrociano (caso reale: etichetta di mappa sotto un altro pannello nell'audit completo).
+  for (const [bTop, accepted] of [[0.25, ['da verificare', 'coperto']], [0.6, ['ok']]]) {
+    await page.setContent(
+      BASE_CSS + '<p class="t" style="color:#111;background:#fff;font-size:40px;margin-top:40px">Striscia</p>' +
+        '<div id="a" style="position:fixed;background:#000;left:0;top:0;width:800px"></div>' +
+        '<div id="b" style="position:fixed;background:#000;left:0;width:800px;height:400px"></div>',
+    );
+    await page.evaluate((f) => {
+      const rg = document.createRange();
+      rg.selectNodeContents(document.querySelector('p').firstChild);
+      const r = rg.getClientRects()[0];
+      document.querySelector('#a').style.height = `${r.top + r.height * 0.25 - 1}px`;
+      document.querySelector('#b').style.top = `${r.top + r.height * f + (f === 0.25 ? 1.2 : 0)}px`;
+    }, bTop);
+    await resetScan(page);
+    await measurePass(page, { scenario: 'fixture', viewport: 'test', focusOnly: false }, PNG);
+    const rec = (await collectRecords(page)).find((x) => x.text === 'Striscia');
+    assert.ok(accepted.includes(rec.status), `${bTop}: ${JSON.stringify(rec)}`);
+    if (bTop === 0.6) assert.equal(rec.partial, true, JSON.stringify(rec));
+  }
+});
