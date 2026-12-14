@@ -271,6 +271,16 @@ i mondi, nessun cambio di URL o metadata; H1 descrittivo invariato); spoiler in 
 - Screenshot della QA visiva valutati con metriche, non rivisti a occhio: la revisione visiva resta all'owner
   sulla Preview.
 
+**Registrazioni dell'owner dopo l'approvazione tecnica di M3 (14 dicembre 2026):**
+- **Rotazione della Hero: implementazione parziale.** La specifica §3 chiede un artwork di un mondo diverso ogni
+  giorno; oggi la Hero cambia solo a ogni build (data UTC del build), quindi resta ferma nei giorni senza deploy.
+  Va rivalutata prima del rilascio (M9, al più tardi prima di M10), con le opzioni della decisione aperta 1.
+- **Riga Coming Soon: temporanea.** In M8 viene sostituita dal collegamento alla Roadmap previsto dalla V15
+  (tab Roadmap della pagina What's New), raggiungibile anche dal footer; i nodi bloccati restano nel multiverso (M4).
+- **Revisione visiva:** la Preview `0a014d5` è protetta da Vercel Authentication; gli screenshot di revisione sono
+  stati presi dalla build locale dello stesso commit (servita con le regole Vercel). Il prototipo V15 non è nel
+  repository: il confronto visivo diretto con il prototipo resta all'owner.
+
 ## Milestone applicative (solo dopo gate M0/M1)
 
 | M | Scope | Owner/reviewer | Gate aggiuntivo |
