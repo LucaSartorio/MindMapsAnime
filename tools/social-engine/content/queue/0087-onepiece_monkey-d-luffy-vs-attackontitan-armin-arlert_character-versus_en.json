@@ -1,0 +1,22 @@
+{
+  "$schema": "../../schemas/social-content.schema.json",
+  "template": "characterVersus",
+  "anime": "onepiece",
+  "subject": "monkey-d-luffy",
+  "opponent": {
+    "anime": "attackontitan",
+    "subject": "armin-arlert"
+  },
+  "locale": "en",
+  "hook": "Monkey D. Luffy vs Armin Arlert: whose journey is bigger?",
+  "hookType": "versus",
+  "hookId": "cv-versus-2",
+  "cta": "Monkey D. Luffy or Armin Arlert? Tell us.",
+  "ctaType": "comment-pick-side",
+  "selection": {
+    "mode": "coldstart",
+    "score": 91.98,
+    "seed": "feed81:character-journey:dragonball:gohan:part-01@en:samples0"
+  },
+  "notes": "growth selector (coldstart): coldstart: novelty +24.0, jitter +6.0; +12 main character"
+}
