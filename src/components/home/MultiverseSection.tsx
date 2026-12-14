@@ -7,7 +7,19 @@ import { useSeoLang } from '@/seo/useSeoLang';
 import { useLocaleStore } from '@/store/useLocaleStore';
 import { getLocalizedText } from '@/utils/localization';
 import { SectionHead } from './SectionHead';
-import { MV_CANVAS, MV_GRID, MV_LEFT, MV_PANEL, MV_TOOLBAR, MV_TOOLBAR_BUTTONS, MV_TOOLBAR_SEARCH } from './multiverse/shared';
+import {
+  MV_CANVAS,
+  MV_CANVAS_STYLE,
+  MV_GRID,
+  MV_LEFT,
+  MV_PANEL,
+  MV_TOOLBAR,
+  MV_TOOLBAR_BUTTONS,
+  MV_TOOLBAR_FILTER,
+  MV_TOOLBAR_ROW,
+  MV_TOOLBAR_SEARCH,
+  MultiverseLegend,
+} from './multiverse/shared';
 
 const LINK =
   'inline-flex min-h-6 items-center text-sm text-interactive underline underline-offset-2 hover:text-fg-strong focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-interactive';
@@ -89,18 +101,18 @@ export function MultiverseSection() {
             <div className={MV_GRID}>
               <div className={MV_LEFT}>
                 <div aria-hidden className={MV_TOOLBAR}>
-                  <div className={MV_TOOLBAR_SEARCH} />
+                  <div className={MV_TOOLBAR_ROW}>
+                    <div className={MV_TOOLBAR_SEARCH} />
+                    <div className={MV_TOOLBAR_FILTER} />
+                  </div>
                   <div className={MV_TOOLBAR_BUTTONS} />
                 </div>
-                <div aria-hidden className={`${MV_CANVAS} flex items-center justify-center`}>
-                  <div className="absolute left-1/2 top-1/2 h-24 w-24 -translate-x-1/2 -translate-y-1/2 rounded-full border border-line sm:h-40 sm:w-40" />
-                  <div className="absolute left-1/2 top-1/2 h-48 w-48 -translate-x-1/2 -translate-y-1/2 rounded-full border border-dashed border-line sm:h-72 sm:w-72" />
+                <div aria-hidden style={MV_CANVAS_STYLE} className={`${MV_CANVAS} flex items-center justify-center`}>
                   <p className="relative rounded-md bg-surface px-3 py-1 text-sm text-fg">{t('home.multiverseLoading')}</p>
                 </div>
+                <MultiverseLegend />
               </div>
-              <div className={MV_PANEL}>
-                <p className="text-sm text-fg">{t('home.multiversePreviewEmpty')}</p>
-              </div>
+              <div aria-hidden className={MV_PANEL} />
             </div>
           )}
 

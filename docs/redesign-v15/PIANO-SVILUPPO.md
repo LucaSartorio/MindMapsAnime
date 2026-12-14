@@ -739,6 +739,62 @@ approvati.
   a 400 mondi.
 - **Invariati:** budget, dataset e funzionalità di M4.
 
+#### Esito della revisione grafica
+
+**Implementazione:** `frontend-specialist`, poi correzioni nella sessione principale dopo la review QA.
+- **Layout ellittico in pixel del contenitore** (`layoutMultiverse(nodes, {width, height})`, ricalcolato con
+  `ResizeObserver`).
+  - Disponibili al 58% dei semiassi (62% su mobile), in arrivo al 90%.
+  - Se i nodi minimi (44 / 24 px) non entrano, il contenuto cresce oltre il riquadro e la vista lo adatta.
+- **Nodi misurati:**
+
+  | Riquadro | 10 mondi | 33 mondi | 50 mondi | 100 mondi |
+  |---|---|---|---|---|
+  | 896×560 (1366 e 2560, contenitore 82rem) | 72 / 30 px | 72 / 30 px | 48 / 24 px | 48 / 24 px, contenuto 1075×672 |
+  | 390 px | | 52 / 24 px | | |
+  | 320 px | | 48 / 24 px | | |
+
+- **Etichette:** pillole da 12 px mai troncate, con controllo delle collisioni sotto, sopra e di lato.
+  - Desktop, 33 mondi: 27 etichette su 33 visibili, tutte e 10 quelle dei disponibili.
+  - Mobile, 33 mondi: 3–6 etichette visibili. Le altre compaiono su hover, focus, ricerca e zoom ≥ 1,6.
+  - La sola selezione non forza l'etichetta: su mobile copriva i nodi vicini, e il nome è già nel pannello.
+- **Area e pannello:**
+  - area sempre scura (`theme-dark`), raggi tratteggiati, orbite visibili, simbolo centrale con alone, 64 stelle
+    statiche con seme fisso;
+  - filtro con `aria-pressed`; legenda condivisa tra guscio e vista;
+  - anteprima iniziale del mondo della Hero, senza focus, centratura o annuncio, con artwork AVIF `card480/960`,
+    statistiche, CTA e link alla mappa.
+- **i18n:** 5 chiavi nuove nelle 6 lingue. Le traduzioni es/fr/de/ja vanno nella revisione linguistica di M9.
+
+**Review QA indipendente:** esito approve-with-notes, nessun blocker. Corretti nella sessione principale:
+1. **Etichette con contenuto più grande del riquadro.** Il layout calcolava le collisioni a 1 px per unità, mentre le
+   pillole hanno dimensione di schermo costante. Ora `labelScale` le misura in unità di contenuto.
+   - Il test delle etichette ora copre anche 400 mondi.
+   - Il test fallisce senza la correzione (verificato).
+2. **Invio o clic sul mondo dell'anteprima iniziale.** Prima chiudeva l'anteprima; ora la conferma e, da tastiera,
+   porta il focus al titolo.
+   - Nuova asserzione nello smoke.
+   - Gli script `audit:a11y` e `audit:contrast` tornano identici a prima: il filtro `:not([aria-pressed])`
+     dell'agente non serve più, e nello scenario di contrasto puntava a un altro nodo dopo Invio.
+3. **Cambio di filtro:** la regione live annuncia il numero di mondi, con la chiave esistente `multiverseSearchCount`.
+4. **Smoke:** l'anteprima iniziale deve usare l'artwork AVIF. La "nessuna centratura" è coperta dal reset, che deve
+   tornare al viewBox iniziale.
+
+**Verifiche:**
+- `tsc` 0; test di layout 9/9; `validate:i18n` OK.
+- Smoke EXIT 0, 117 ✓ e 0 ✗.
+  - Multiverso: filtro, focus, anteprima iniziale, Invio sul mondo iniziale verso il titolo.
+  - 33/33 link SSR; altezza della sezione 912 → 912.
+- Perf: JS critico della home 172,4 KiB; CSS 12,9 KiB; chunk lazy 26,2 KB grezzo / 8,9 KB brotli (prima
+  6,4 KB). Budget invariati.
+- `audit:a11y`: 50/50 scenari e 0 violazioni in entrambi i temi.
+- `audit:contrast`, entrambi i temi: 19.059 testi, 0 insufficienti, 0 da verificare.
+  - 2 scenari "anteprima mondo" non sono stati eseguiti con il selettore dell'agente (vedi punto 2 della review).
+  - Rieseguiti con gli script ripristinati (`ONLY=multiverso`): 4/4 scenari di contrasto e 2/2 di a11y in entrambi
+    i temi, 0 insufficienti e 0 violazioni.
+- Filtro a 320 px in fr, de, ja ed es: nessun testo tagliato né uscita dallo schermo.
+- Contrasto delle pillole su area scura: testo `#f8fafc` / `#cbd5e1` su `rgb(6 13 24 / .88)`, circa 18:1 / 13:1.
+
 ## Milestone applicative (solo dopo gate M0/M1)
 
 | M | Scope | Owner/reviewer | Gate aggiuntivo |

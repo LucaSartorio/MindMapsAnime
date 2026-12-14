@@ -491,6 +491,24 @@ async function main() {
       await page.waitForSelector('[data-mv-node]', { timeout: 15_000 }).catch(() => {});
       await page.waitForTimeout(300);
       const h1 = (await section.boundingBox())?.height ?? -1;
+      // Anteprima iniziale (decisione dell'owner, M4 grafica): il mondo della Hero è già selezionato (aria-pressed), con
+      // titolo e immagine nel pannello, senza spostare il focus (resta su <body>) e senza annuncio nella regione live.
+      const initial = await page.evaluate(() => {
+        const sel = document.querySelectorAll('[data-mv-node][aria-pressed="true"]');
+        const aside = document.querySelector('section[aria-labelledby="multiverse-heading"] aside');
+        const live = document.querySelector('section[aria-labelledby="multiverse-heading"] [role="status"]');
+        const active = document.activeElement;
+        return {
+          one: sel.length === 1,
+          title: (aside?.querySelector('h3')?.textContent ?? '').trim().length > 0,
+          art: /\.avif/.test(aside?.querySelector('img')?.getAttribute('srcset') ?? ''),
+          focusFree: !!active && !active.closest('section[aria-labelledby="multiverse-heading"]'),
+          silent: (live?.textContent ?? '').trim() === '',
+          cta: !!aside?.querySelector('a[href]'),
+        };
+      });
+      // "Nessuna centratura" è coperto da `reset` più sotto: il viewBox iniziale deve coincidere con quello del reset.
+      const initialOk = initial.one && initial.title && initial.art && initial.cta && initial.focusFree && initial.silent;
       const nodes = await page.locator('[data-mv-node]').count();
       const lockedNodes = await page.locator('[data-mv-node][aria-label*="locked"]').count();
       const svg = section.locator('svg:has([data-mv-node])');
@@ -519,6 +537,20 @@ async function main() {
         ctrlWheelZooms = (await vb()) !== vb0;
         await section.getByRole('button', { name: 'Reset view' }).click();
       }
+      // Filtro Tutti / Disponibili / In arrivo: i nodi esclusi non sono renderizzati, gli altri restano dove sono.
+      const filterGroup = section.getByRole('group', { name: 'Show worlds' });
+      const pos0 = await page.locator('[data-mv-node]').evaluateAll((els) => els.map((e) => `${e.getAttribute('data-mv-node')}@${e.getAttribute('transform')}`));
+      await filterGroup.getByRole('button', { name: 'Coming soon', exact: true }).click();
+      const soonCount = await page.locator('[data-mv-node]').count();
+      const soonPressed = (await filterGroup.getByRole('button', { name: 'Coming soon', exact: true }).getAttribute('aria-pressed')) === 'true';
+      await filterGroup.getByRole('button', { name: 'Available', exact: true }).click();
+      const availCount = await page.locator('[data-mv-node]').count();
+      const availOnly = (await page.locator('[data-mv-node][aria-label*="locked"]').count()) === 0;
+      await filterGroup.getByRole('button', { name: 'All', exact: true }).click();
+      const pos1 = await page.locator('[data-mv-node]').evaluateAll((els) => els.map((e) => `${e.getAttribute('data-mv-node')}@${e.getAttribute('transform')}`));
+      const filterOk = soonCount === locked && soonPressed && availCount === registered - locked && availOnly && JSON.stringify(pos0) === JSON.stringify(pos1);
+      if (!filterOk) failures += 1;
+      console.log(`${filterOk ? '✓' : '✗'} multiverso filtro: in arrivo=${soonCount}/${locked} disponibili=${availCount}/${registered - locked} (solo disponibili ${availOnly}) · posizioni invariate=${JSON.stringify(pos0) === JSON.stringify(pos1)}`);
       await page.locator('#multiverse-search').fill('one');
       await page.waitForTimeout(200);
       await page.locator('#multiverse-search').press('Enter');
@@ -646,15 +678,33 @@ async function main() {
         return buttons.length > 0 && buttons.every((b) => b.getBoundingClientRect().right <= vw + 0.5);
       });
       const fullscreen = await page.evaluate(() => (window as unknown as { __fs: number }).__fs);
+      // Invio sul nodo dell'anteprima iniziale (pagina nuova): conferma il mondo e porta il focus al titolo, non lo chiude.
+      const hp2 = await mvCtx.newPage();
+      await hp2.goto(`${BASE}/en`, { waitUntil: 'domcontentloaded' });
+      await hp2.locator('section[aria-labelledby="multiverse-heading"]').scrollIntoViewIfNeeded();
+      await hp2.waitForSelector('[data-mv-node][aria-pressed="true"]', { timeout: 15_000 }).catch(() => {});
+      const heroId = await hp2.locator('[data-mv-node][aria-pressed="true"]').first().getAttribute('data-mv-node').catch(() => null);
+      let heroEnterOk = false;
+      if (heroId) {
+        await hp2.locator(`[data-mv-node="${heroId}"]`).focus();
+        await hp2.keyboard.press('Enter');
+        await hp2.waitForTimeout(300);
+        heroEnterOk = await hp2.evaluate((id) => {
+          const el = document.activeElement;
+          const pressed = document.querySelector(`[data-mv-node="${id}"]`)?.getAttribute('aria-pressed') === 'true';
+          return pressed && !!el && el.tagName === 'H3' && !!el.closest('aside');
+        }, heroId);
+      }
+      await hp2.close();
       await mvCtx.close();
       const ok =
         ssrLinks === registered && lazyAtLoad && Math.abs(h1 - h0) < 1 && nodes === registered && lockedNodes === locked &&
         zoomed && reset && wheelScrolls && ctrlWheelZooms && searchPick === 'world-onepiece' &&
         panelLinks.includes('/en/one-piece') && kbSelected && escCleared && lockedOk && fullscreen === 0 &&
-        closeOk && tabInView && reflowOk;
+        closeOk && tabInView && reflowOk && initialOk && heroEnterOk;
       if (!ok) failures += 1;
       console.log(
-        `${ok ? '✓' : '✗'} multiverso: link SSR ${ssrLinks}/${registered} · chunk lazy=${lazyAtLoad} · altezza ${h0.toFixed(0)}→${h1.toFixed(0)} · nodi ${nodes} (bloccati ${lockedNodes}/${locked}) · zoom=${zoomed} reset=${reset} · rotella scorre=${wheelScrolls} ctrl+rotella zoom=${ctrlWheelZooms} · ricerca "one"→${searchPick} · tastiera=${kbSelected} esc=${escCleared} · bloccato→${lockedLinks.join(',')} (${lockedOk}) · chiudi→focus ${closeFocus} (${closeOk}) · Tab con zoom in vista=${tabInView} · 320 px barra nello schermo=${reflowOk} · fullscreen=${fullscreen}`,
+        `${ok ? '✓' : '✗'} multiverso: link SSR ${ssrLinks}/${registered} · chunk lazy=${lazyAtLoad} · altezza ${h0.toFixed(0)}→${h1.toFixed(0)} · nodi ${nodes} (bloccati ${lockedNodes}/${locked}) · zoom=${zoomed} reset=${reset} · rotella scorre=${wheelScrolls} ctrl+rotella zoom=${ctrlWheelZooms} · ricerca "one"→${searchPick} · tastiera=${kbSelected} esc=${escCleared} · bloccato→${lockedLinks.join(',')} (${lockedOk}) · chiudi→focus ${closeFocus} (${closeOk}) · Tab con zoom in vista=${tabInView} · 320 px barra nello schermo=${reflowOk} · fullscreen=${fullscreen} · anteprima iniziale=${initialOk} (${JSON.stringify(initial)}) · Invio sul mondo iniziale→titolo=${heroEnterOk}`,
       );
     }
 
