@@ -15,6 +15,10 @@ import { animeWorlds } from '../src/data/worlds';
 import { hasWorldDataset, loadWorldDatasetWithTranslations } from '../src/data/registry';
 import { getEntityDisplayName, getLocalizedText } from '../src/utils/localization';
 import { entitySlug } from '../src/seo/slug';
+import { SEO_LOCALES, worldHasSeoLocale } from '../src/seo/config';
+import { entityPath } from '../src/seo/paths';
+import { isIndexable, resolveSeoPath } from '../src/seo/metadata';
+import type { AnimeWorld } from '../src/types';
 import {
   pickDiscoverToday,
   pickHeroWorldId,
@@ -28,6 +32,20 @@ import {
 const PER_KIND_CAP = 24;
 const PREVIEW_MAX_BYTES = 64 * 1024;
 const PREVIEW_DIR = join(dirname(fileURLToPath(import.meta.url)), '..', 'src', 'assets', 'worlds', 'map-previews');
+
+/**
+ * La home linka solo pagine indicizzabili: l'entità deve esistere ed essere `isIndexable` in ogni lingua SEO in cui
+ * il mondo ha pagine (es/fr solo se tradotto; altrimenti i link ricadono su /en tramite `worldPath`).
+ */
+function indexableEverywhere(w: AnimeWorld, d: WorldDataset, category: 'characters' | 'locations', id: string): boolean {
+  for (const lang of SEO_LOCALES) {
+    if (!worldHasSeoLocale(w, lang)) continue;
+    const path = entityPath(lang, d, category, id);
+    const resolved = path ? resolveSeoPath(path, (slug) => (slug === w.slug ? d : undefined)) : null;
+    if (!resolved || !isIndexable(resolved)) return false;
+  }
+  return true;
+}
 
 function arg(name: string): string | undefined {
   const i = process.argv.indexOf(name);
@@ -119,13 +137,13 @@ async function main() {
     const safeCount = Math.max(3, Math.ceil(ordered.length * 0.2));
 
     const chars: Character[] = d.characters
-      .filter((c) => isSafe(c, rank, safeCount) && entitySlug(d, 'characters', c.id))
+      .filter((c) => isSafe(c, rank, safeCount) && entitySlug(d, 'characters', c.id) && indexableEverywhere(w, d, 'characters', c.id))
       // Cap deterministico: prima chi ha curiosità (altrimenti Discover non le mostrerebbe mai), poi per id.
       .sort((a, b) => Number(!a.trivia?.length) - Number(!b.trivia?.length) || (a.id < b.id ? -1 : 1))
       .slice(0, PER_KIND_CAP)
       .sort((a, b) => (a.id < b.id ? -1 : 1));
     const locs: Location[] = d.locations
-      .filter((l) => isSafe(l, rank, safeCount) && entitySlug(d, 'locations', l.id))
+      .filter((l) => isSafe(l, rank, safeCount) && entitySlug(d, 'locations', l.id) && indexableEverywhere(w, d, 'locations', l.id))
       .sort((a, b) => (a.id < b.id ? -1 : 1))
       .slice(0, PER_KIND_CAP);
 

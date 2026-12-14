@@ -102,27 +102,26 @@ export const fr = {
     emptyTitle: 'Aucun monde trouvé',
     emptyDescription:
       'Essayez un autre terme de recherche ou explorez tous les mondes disponibles.',
-    featureMapTitle: 'Des cartes comme des récits',
-    featureMapBody:
-      'Chaque monde est un atlas interactif : nations, villages, trajets et lieux emblématiques reliés aux événements du récit.',
-    featureTimelineTitle: 'Chronologie et arcs',
-    featureTimelineBody:
-      'Visualisez la chronologie des arcs narratifs, filtrez par personnage ou par nation, mettez en avant les événements canon.',
-    featureExtensibleTitle: 'Extensible',
-    featureExtensibleBody:
-      'Ajouter un nouvel anime revient simplement à créer un nouveau jeu de données. Le reste de la plateforme s’adapte automatiquement.',
+    filtersLabel: 'Filtrer les mondes',
+    filter3d: 'Scènes 3D disponibles',
+    clearFilters: 'Effacer les filtres',
+    resultCount: '{{count}} mondes affichés',
+    showMore: 'Afficher plus ({{count}})',
+    cardCharacters: '{{n}} personnages',
+    cardLocations: '{{n}} lieux',
+    cardOpen: 'Explorer le monde',
+    cardMap: 'Carte',
+    comingSoonLabel: 'Bientôt disponible :',
+    discoverHeading: 'À découvrir aujourd’hui',
+    discoverLead: 'Une nouvelle sélection chaque jour : des noms, sans spoilers.',
+    discoverWorld: 'Monde',
+    discoverCharacter: 'Personnage',
+    discoverPlace: 'Lieu',
+    discoverCuriosity: 'Le saviez-vous ?',
+    discoverAbout: 'À propos de',
     aboutCta: 'Consultez la page À propos pour en savoir plus sur le projet.',
     exploreMap: 'Explorer la carte',
     comingSoon: 'Bientôt disponible',
-    showAll: 'Afficher tous les mondes ({{count}})',
-    showLess: 'Afficher moins',
-  },
-  worldCard: {
-    explore: 'Explorer la carte →',
-    inArrivo: 'Bientôt disponible',
-  },
-  coming: {
-    badge: 'Bientôt disponible',
   },
   map: {
     levels: {

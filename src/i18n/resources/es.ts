@@ -102,27 +102,26 @@ export const es = {
     emptyTitle: 'No se ha encontrado ningún mundo',
     emptyDescription:
       'Prueba con otro término de búsqueda o explora todos los mundos disponibles.',
-    featureMapTitle: 'Mapas como historias',
-    featureMapBody:
-      'Cada mundo es un atlas interactivo: naciones, aldeas, recorridos y lugares emblemáticos conectados con los eventos de la historia.',
-    featureTimelineTitle: 'Cronología y arcos',
-    featureTimelineBody:
-      'Visualiza la cronología de los arcos narrativos, filtra por personaje o nación y destaca los eventos canon.',
-    featureExtensibleTitle: 'Ampliable',
-    featureExtensibleBody:
-      'Añadir un anime nuevo consiste solo en crear un nuevo conjunto de datos. El resto de la plataforma se adapta automáticamente.',
+    filtersLabel: 'Filtrar los mundos',
+    filter3d: 'Escenas 3D disponibles',
+    clearFilters: 'Quitar filtros',
+    resultCount: '{{count}} mundos mostrados',
+    showMore: 'Mostrar más ({{count}})',
+    cardCharacters: '{{n}} personajes',
+    cardLocations: '{{n}} lugares',
+    cardOpen: 'Explorar el mundo',
+    cardMap: 'Mapa',
+    comingSoonLabel: 'Próximamente:',
+    discoverHeading: 'Descubre hoy',
+    discoverLead: 'Cada día una nueva selección: solo nombres, sin spoilers.',
+    discoverWorld: 'Mundo',
+    discoverCharacter: 'Personaje',
+    discoverPlace: 'Lugar',
+    discoverCuriosity: '¿Sabías que…?',
+    discoverAbout: 'Sobre',
     aboutCta: 'Visita la página Acerca de para saber más sobre el proyecto.',
     exploreMap: 'Explorar mapa',
     comingSoon: 'Próximamente',
-    showAll: 'Mostrar todos los mundos ({{count}})',
-    showLess: 'Mostrar menos',
-  },
-  worldCard: {
-    explore: 'Explorar mapa →',
-    inArrivo: 'Próximamente',
-  },
-  coming: {
-    badge: 'Próximamente',
   },
   map: {
     levels: {

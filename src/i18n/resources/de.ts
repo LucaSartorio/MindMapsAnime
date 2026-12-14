@@ -102,27 +102,26 @@ export const de = {
     emptyTitle: 'Keine Welt gefunden',
     emptyDescription:
       'Versuche einen anderen Suchbegriff oder erkunde alle verfügbaren Welten.',
-    featureMapTitle: 'Karten als Geschichten',
-    featureMapBody:
-      'Jede Welt ist ein interaktiver Atlas: Nationen, Dörfer, Routen und markante Orte, verknüpft mit den Ereignissen der Handlung.',
-    featureTimelineTitle: 'Zeitleiste und Handlungsbögen',
-    featureTimelineBody:
-      'Zeige die Chronologie der Handlungsbögen, filtere nach Charakter oder Nation und hebe Kanon-Ereignisse hervor.',
-    featureExtensibleTitle: 'Erweiterbar',
-    featureExtensibleBody:
-      'Einen neuen Anime hinzuzufügen bedeutet nur, einen neuen Datensatz anzulegen. Der Rest der Plattform passt sich automatisch an.',
+    filtersLabel: 'Welten filtern',
+    filter3d: '3D-Szenen verfügbar',
+    clearFilters: 'Filter zurücksetzen',
+    resultCount: '{{count}} Welten angezeigt',
+    showMore: 'Mehr anzeigen ({{count}})',
+    cardCharacters: '{{n}} Figuren',
+    cardLocations: '{{n}} Orte',
+    cardOpen: 'Welt erkunden',
+    cardMap: 'Karte',
+    comingSoonLabel: 'Demnächst:',
+    discoverHeading: 'Heute entdecken',
+    discoverLead: 'Jeden Tag eine neue Auswahl: nur Namen, keine Spoiler.',
+    discoverWorld: 'Welt',
+    discoverCharacter: 'Figur',
+    discoverPlace: 'Ort',
+    discoverCuriosity: 'Wusstest du schon?',
+    discoverAbout: 'Zu',
     aboutCta: 'Mehr über das Projekt erfährst du auf der Seite „Über das Projekt“.',
     exploreMap: 'Karte erkunden',
     comingSoon: 'Demnächst',
-    showAll: 'Alle Welten anzeigen ({{count}})',
-    showLess: 'Weniger anzeigen',
-  },
-  worldCard: {
-    explore: 'Karte erkunden →',
-    inArrivo: 'Demnächst',
-  },
-  coming: {
-    badge: 'Demnächst',
   },
   map: {
     levels: {

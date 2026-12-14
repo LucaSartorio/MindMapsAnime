@@ -1,14 +1,14 @@
 import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
+import homeData from 'virtual:home-data';
 import type { AnimeWorld } from '@/types';
-import { Card } from '@/components/common/Card';
-import { ComingSoonBadge } from './ComingSoonBadge';
 import { useLocaleStore } from '@/store/useLocaleStore';
 import { getLocalizedText } from '@/utils/localization';
 import { WORLD_LOGO_SIZES_ATTR, resolveWorldLogo, resolveWorldLogoSize, resolveWorldLogoSrcSet } from '@/utils/entityImage';
 import { loadWorldDataset } from '@/data/registry';
 import { getTagLabel } from '@/lib/tagLabels';
-import { getWorldUrlSlug } from '@/data/worlds';
+import { CATALOG_GENRE_TAGS } from '@/lib/homeCatalog';
+import { cn } from '@/lib/cn';
 import { mapPath, worldPath } from '@/seo/paths';
 import { useSeoLang } from '@/seo/useSeoLang';
 import { WorldRoute } from '@/routes/lazyPages';
@@ -17,6 +17,12 @@ interface WorldCardProps {
   world: AnimeWorld;
   /** Le prime card sono sopra la piega: il logo non va caricato in lazy. */
   eager?: boolean;
+  /** Mondo in evidenza (quello della Hero): occupa 2 colonne da lg. */
+  featured?: boolean;
+  /** Card oltre le prime 12: presente nell'HTML (SSR incluso) ma `hidden` finché non si preme "Mostra altri". */
+  hidden?: boolean;
+  /** Posizione nell'elenco ordinato: serve a spostare il focus sulla prima card rivelata. */
+  index: number;
 }
 
 /**
@@ -25,12 +31,11 @@ interface WorldCardProps {
  * in assenza resta il solo sfondo tematico.
  */
 function WorldCover({ world, eager }: { world: AnimeWorld; eager?: boolean }) {
-  const locale = useLocaleStore((s) => s.locale);
   const { primary, accent } = world.theme;
   const logo = resolveWorldLogo(world.slug);
   const logoSize = resolveWorldLogoSize(world.slug);
   const logoSrcSet = resolveWorldLogoSrcSet(world.slug);
-  const title = getLocalizedText(world.title, locale);
+  // Logo decorativo: il titolo è già testo nella card (stesso link).
   return (
     <div className="absolute inset-0">
       <svg
@@ -58,7 +63,7 @@ function WorldCover({ world, eager }: { world: AnimeWorld; eager?: boolean }) {
             src={logo}
             srcSet={logoSrcSet}
             sizes={logoSrcSet ? WORLD_LOGO_SIZES_ATTR : undefined}
-            alt={`${title} logo`}
+            alt=""
             width={logoSize?.width}
             height={logoSize?.height}
             loading={eager ? 'eager' : 'lazy'}
@@ -76,102 +81,88 @@ function WorldCover({ world, eager }: { world: AnimeWorld; eager?: boolean }) {
   );
 }
 
-export function WorldCard({ world, eager }: WorldCardProps) {
+/**
+ * Card di un mondo disponibile. Struttura (pronta per il pulsante "salva" di M7):
+ *   <li>  (contenitore relativo, bordo e hover)
+ *     <Link>  UN solo link nativo che copre la card → landing del mondo (tasto centrale / nuova scheda ok)
+ *     <Link>  "Mappa": link diretto a `/map` (SEO-05), FRATELLO del precedente, mai annidato
+ *   </li>
+ * Un futuro pulsante "salva" sarà un altro fratello nello stesso angolo.
+ */
+export function WorldCard({ world, eager, featured, hidden, index }: WorldCardProps) {
   const { t } = useTranslation();
   const lang = useSeoLang();
-  const href = worldPath(lang, world);
   const locale = useLocaleStore((s) => s.locale);
-  const isAvailable = world.status === 'available';
   const title = getLocalizedText(world.title, locale);
-  const description = getLocalizedText(world.description, locale);
-  // Prefetch del chunk dataset al primo hover/touch: al click la mappa
+  const counts = homeData.counts[world.id];
+  const genres = world.tags.filter((tag) => (CATALOG_GENRE_TAGS as readonly string[]).includes(tag)).slice(0, 3);
+  const format = new Intl.NumberFormat(locale);
+  // Prefetch del chunk dataset al primo hover/focus/touch: al click la mappa
   // apre senza attesa (il loader ha cache + dedup, chiamarlo più volte è ok).
   const prefetch = () => {
     void loadWorldDataset(world.slug).catch(() => {});
     void WorldRoute.preload().catch(() => {});
   };
-  const inner = (
-    <Card interactive className="relative overflow-hidden flex flex-1 flex-col">
-      {isAvailable && (
-        // Mondo disponibile: DUE link reali, mai annidati (SEO-05). Questo copre
-        // l'intera card e porta alla landing (testo = nome del mondo); la CTA
-        // "Esplora la mappa" in basso porta direttamente a `/map` e sta sopra
-        // (z-[2]). Dentro la Card, così l'hover della card resta attivo; anello
-        // di focus interno perché `overflow-hidden` taglierebbe quello esterno.
-        <Link
-          to={href}
-          className="absolute inset-0 z-[1] rounded-xl focus-visible:ring-inset focus-visible:ring-offset-0"
-          onMouseEnter={prefetch}
-          onTouchStart={prefetch}
-          onFocus={prefetch}
-        >
-          <span className="sr-only">{title}</span>
-        </Link>
+  const handlers = { onMouseEnter: prefetch, onTouchStart: prefetch, onFocus: prefetch };
+
+  return (
+    <li
+      hidden={hidden}
+      data-catalog-index={index}
+      className={cn(
+        'relative rounded-xl border border-line bg-surface transition hover:border-interactive hover:-translate-y-0.5 motion-reduce:transition-none motion-reduce:hover:translate-y-0',
+        featured && 'lg:col-span-2',
       )}
-      {/* Fondo scuro proprio (come FeaturedStrip): il gradiente radiale della copertina è semitrasparente al centro e
-          nel tema chiaro lasciava trasparire la card bianca (alone chiaro sotto il titolo, 2,84:1 a 320 px). */}
-      <div className="theme-dark relative aspect-[16/9] overflow-hidden rounded-t-xl shrink-0 bg-ink-900">
-        <WorldCover world={world} eager={eager} />
-        {world.status === 'coming_soon' && <ComingSoonBadge />}
-        <div className="absolute bottom-0 inset-x-0 p-4 bg-gradient-to-t from-ink-950/95 via-ink-950/70 to-transparent">
-          <p className="font-display text-2xl text-white drop-shadow-lg">
-            {title}
-          </p>
-          {world.subtitle && (
-            <p className="text-xs font-mono text-ink-200 tracking-wide">
-              {getLocalizedText(world.subtitle, locale)}
+    >
+      <Link to={worldPath(lang, world)} className="group flex h-full flex-col rounded-xl" {...handlers}>
+        {/* Fondo scuro proprio: la copertina è semitrasparente e nel tema chiaro lascerebbe trasparire la card. */}
+        <div
+          className={cn(
+            'theme-dark relative aspect-[16/9] shrink-0 overflow-hidden rounded-t-xl bg-page',
+            featured && 'lg:aspect-[21/9]',
+          )}
+        >
+          <WorldCover world={world} eager={eager} />
+          <div className="absolute bottom-0 inset-x-0 bg-gradient-to-t from-page/95 via-page/70 to-transparent p-4">
+            <h3 className="font-display text-2xl text-fg-strong drop-shadow-lg">{title}</h3>
+            {world.subtitle && (
+              <p className="text-xs font-mono tracking-wide text-fg">{getLocalizedText(world.subtitle, locale)}</p>
+            )}
+          </div>
+        </div>
+        <div className="flex flex-1 flex-col gap-3 p-4">
+          {genres.length > 0 && (
+            <div className="flex flex-wrap gap-1.5">
+              {genres.map((tag) => (
+                <span
+                  key={tag}
+                  className="rounded-full border border-line bg-surface-raised px-2.5 py-0.5 text-[11px] font-medium uppercase text-fg"
+                >
+                  {getTagLabel(tag, locale)}
+                </span>
+              ))}
+            </div>
+          )}
+          {counts && (
+            <p className="text-sm text-fg">
+              {t('home.cardCharacters', { n: format.format(counts.characters) })}
+              {' · '}
+              {t('home.cardLocations', { n: format.format(counts.locations) })}
             </p>
           )}
-        </div>
-      </div>
-      <div className="p-5 flex flex-1 flex-col gap-4">
-        <p className="text-sm text-ink-300 leading-relaxed line-clamp-3">
-          {description}
-        </p>
-        <div className="flex flex-wrap gap-1.5">
-          {world.tags.slice(0, 4).map((tag) => (
-            <span key={tag} className="chip text-[10px] uppercase">
-              {getTagLabel(tag, locale)}
-            </span>
-          ))}
-        </div>
-        <div className="mt-auto flex items-center justify-between">
-          {isAvailable ? (
-            // Link diretto alla mappa (SEO-05): sopra il link-copertura della card.
-            <Link
-              to={mapPath(lang, world)}
-              className="btn-primary relative z-[2] px-4 py-2 text-sm"
-              onMouseEnter={prefetch}
-              onTouchStart={prefetch}
-              onFocus={prefetch}
-            >
-              {t('worldCard.explore')}
-              <span className="sr-only"> — {title}</span>
-            </Link>
-          ) : (
-            <span className="btn-disabled px-4 py-2 text-sm">
-              {t('worldCard.inArrivo')}
-            </span>
-          )}
-          <span className="text-[10px] uppercase tracking-widest font-mono text-ink-300">
-            /{getWorldUrlSlug(world)}
+          <span className="mt-auto pt-1 text-sm font-semibold text-interactive group-hover:underline">
+            {t('home.cardOpen')} <span aria-hidden>→</span>
           </span>
         </div>
-      </div>
-    </Card>
-  );
-
-  if (!isAvailable) {
-    return (
-      <Link
-        to={href}
-        aria-label={`${title} · ${t('coming.badge')}`}
-        className="flex flex-1 flex-col focus:outline-none"
-      >
-        {inner}
       </Link>
-    );
-  }
-
-  return <div className="flex flex-1 flex-col">{inner}</div>;
+      <Link
+        to={mapPath(lang, world)}
+        className="absolute bottom-3 right-3 inline-flex min-h-9 items-center rounded-lg border border-line bg-surface-raised px-3 text-sm font-semibold text-fg-strong hover:border-interactive"
+        {...handlers}
+      >
+        {t('home.cardMap')}
+        <span className="sr-only"> — {title}</span>
+      </Link>
+    </li>
+  );
 }

@@ -105,27 +105,26 @@ export const it = {
     emptyTitle: 'Nessun mondo trovato',
     emptyDescription:
       'Prova un altro termine di ricerca o esplora tutti i mondi disponibili.',
-    featureMapTitle: 'Mappe come storie',
-    featureMapBody:
-      'Ogni mondo è un atlante interattivo: nazioni, villaggi, percorsi e luoghi simbolo collegati agli eventi narrativi.',
-    featureTimelineTitle: 'Timeline e archi',
-    featureTimelineBody:
-      'Visualizza la cronologia degli archi narrativi, filtra per personaggio o nazione, evidenzia eventi canon.',
-    featureExtensibleTitle: 'Estendibile',
-    featureExtensibleBody:
-      'Aggiungere un nuovo anime significa solo creare un nuovo dataset. Il resto della piattaforma si adatta automaticamente.',
+    filtersLabel: 'Filtra i mondi',
+    filter3d: 'Scene 3D disponibili',
+    clearFilters: 'Azzera i filtri',
+    resultCount: '{{count}} mondi mostrati',
+    showMore: 'Mostra altri ({{count}})',
+    cardCharacters: '{{n}} personaggi',
+    cardLocations: '{{n}} luoghi',
+    cardOpen: 'Esplora il mondo',
+    cardMap: 'Mappa',
+    comingSoonLabel: 'In arrivo:',
+    discoverHeading: 'Scopri oggi',
+    discoverLead: 'Ogni giorno una nuova scelta: solo nomi, niente spoiler.',
+    discoverWorld: 'Mondo',
+    discoverCharacter: 'Personaggio',
+    discoverPlace: 'Luogo',
+    discoverCuriosity: 'Lo sapevi?',
+    discoverAbout: 'Su',
     aboutCta: 'Vai alla pagina About per saperne di più sul progetto.',
     exploreMap: 'Esplora mappa',
     comingSoon: 'In arrivo',
-    showAll: 'Mostra tutti i mondi ({{count}})',
-    showLess: 'Mostra meno',
-  },
-  worldCard: {
-    explore: 'Esplora mappa →',
-    inArrivo: 'In arrivo',
-  },
-  coming: {
-    badge: 'In arrivo',
   },
   map: {
     levels: {

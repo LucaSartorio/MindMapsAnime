@@ -399,18 +399,41 @@ async function main() {
       console.log(`${ok ? '✓' : '✗'} HTTP 404=${r404.status} · legacy ${legacy.status} → ${legacy.headers.get('location')}`);
     }
 
-    // Interazione: "Mostra tutti" in homepage espande i mondi "in arrivo".
+    // Interazione: filtri del catalogo in homepage (M3; il vecchio "Mostra tutti" dei mondi "in arrivo" non esiste
+    // più: i Coming Soon sono una riga di link). Un filtro attivo restringe le card visibili e si annulla con un
+    // secondo clic; la riga Coming Soon resta fatta di link reali. "12 + Mostra altri" è coperto da
+    // scripts/home-catalog.test.ts (oggi i mondi disponibili sono meno di 12).
     {
       await page.goto(`${BASE}/en`, { waitUntil: 'networkidle', timeout: 30_000 });
-      const cards = page.locator('section[aria-labelledby="worlds-heading"] li a[href^="/en/"]');
-      const before = await cards.count();
-      const toggle = page.locator('section[aria-labelledby="worlds-heading"] button[aria-expanded]');
-      await toggle.click();
-      await page.waitForTimeout(150);
-      const after = await cards.count();
-      const ok = before >= 5 && after > before;
+      const section = page.locator('section[aria-labelledby="worlds-heading"]');
+      const visibleCards = section.locator('ul.grid > li:not([hidden])');
+      const before = await visibleCards.count();
+      const chips = section.locator('[role="group"] button[aria-pressed]');
+      let narrowed = -1;
+      let pressed = '';
+      let restored = -1;
+      for (let i = 0; i < (await chips.count()); i++) {
+        const chip = chips.nth(i);
+        await chip.click();
+        await page.waitForTimeout(150);
+        const n = await visibleCards.count();
+        if (n > 0 && n < before) {
+          narrowed = n;
+          pressed = (await chip.getAttribute('aria-pressed')) ?? '';
+          await chip.click();
+          await page.waitForTimeout(150);
+          restored = await visibleCards.count();
+          break;
+        }
+        await chip.click();
+        await page.waitForTimeout(150);
+      }
+      const comingSoonLinks = await section.locator('a[href^="/en/"]:not([href$="/map"])').count();
+      const ok = before >= 5 && narrowed > 0 && pressed === 'true' && restored === before && comingSoonLinks > before;
       if (!ok) failures += 1;
-      console.log(`${ok ? '✓' : '✗'} homepage "mostra tutti": ${before} → ${after}`);
+      console.log(
+        `${ok ? '✓' : '✗'} homepage filtri catalogo: ${before} → ${narrowed} (aria-pressed=${pressed}) → ${restored} · link mondi + in arrivo ${comingSoonLinks}`,
+      );
     }
 
     // Selettore lingua: dalla pagina entità EN a quella IT equivalente.

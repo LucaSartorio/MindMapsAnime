@@ -103,27 +103,26 @@ export const en = {
     emptyTitle: 'No world found',
     emptyDescription:
       'Try a different search term or explore all available worlds.',
-    featureMapTitle: 'Maps as stories',
-    featureMapBody:
-      'Every world is an interactive atlas: nations, villages, journeys and iconic landmarks linked to narrative events.',
-    featureTimelineTitle: 'Timeline and arcs',
-    featureTimelineBody:
-      'Visualize the chronology of story arcs, filter by character or nation, highlight canon events.',
-    featureExtensibleTitle: 'Extensible',
-    featureExtensibleBody:
-      'Adding a new anime is just creating a new dataset. The rest of the platform adapts automatically.',
+    filtersLabel: 'Filter the worlds',
+    filter3d: '3D scenes available',
+    clearFilters: 'Clear filters',
+    resultCount: '{{count}} worlds shown',
+    showMore: 'Show more ({{count}})',
+    cardCharacters: '{{n}} characters',
+    cardLocations: '{{n}} places',
+    cardOpen: 'Explore the world',
+    cardMap: 'Map',
+    comingSoonLabel: 'Coming soon:',
+    discoverHeading: 'Discover today',
+    discoverLead: 'A new pick every day: just names, no spoilers.',
+    discoverWorld: 'World',
+    discoverCharacter: 'Character',
+    discoverPlace: 'Place',
+    discoverCuriosity: 'Did you know?',
+    discoverAbout: 'About',
     aboutCta: 'Go to the About page to learn more about the project.',
     exploreMap: 'Explore map',
     comingSoon: 'Coming soon',
-    showAll: 'Show all worlds ({{count}})',
-    showLess: 'Show less',
-  },
-  worldCard: {
-    explore: 'Explore map →',
-    inArrivo: 'Coming soon',
-  },
-  coming: {
-    badge: 'Coming soon',
   },
   map: {
     levels: {
