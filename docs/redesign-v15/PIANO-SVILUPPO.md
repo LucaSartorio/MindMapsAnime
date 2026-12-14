@@ -203,6 +203,38 @@ Branch `claude/elegant-hypatia-4rlcaw` (nessuna PR, nessun merge, `main` intatto
   Risolto dopo la chiusura: la regola `.claude/rules/i18n.md` ora descrive il caricamento reale (sei lingue in chunk
   lazy, ruoli delle lingue, i due fallback, il recupero).
 
+## Piano M3 — Home, artwork, contatori, catalogo, Daily Discovery (avviato dall'owner il 14 dicembre 2026)
+
+**Decisioni dell'owner all'avvio (14 dicembre 2026):**
+- Hero: solo asset già presenti nel repository (colori del mondo, logo, anteprima della mappa dove esiste); nessun
+  nuovo artwork finché l'owner non fornisce file con licenza.
+- Preferiti: in M3 la card è un unico link nativo, predisposta per un pulsante separato; il pulsante "salva", lo
+  storage versionato e il filtro Preferiti arrivano in M7.
+- Coming Soon: nessuna griglia in home; una riga compatta di link HTML alle pagine "in arrivo" esistenti sotto il
+  catalogo, che in M8 punterà alla Roadmap.
+- Curiosità di Discover: mostrata solo se il mondo del giorno ha `trivia` verificate; altrimenti assente.
+
+**Scelte tecniche (decisioni aperte 1–3):**
+- Dati generati al build da un plugin Vite (`virtual:home-data`, piccolo, nel bundle della home;
+  `virtual:home-discovery`, il pool completo, chunk lazy). Nessun file generato committato, nessun dataset
+  importato in home, server e client identici.
+- Hero: mondo scelto in base alla data UTC del build, senza swap sul client (una sola richiesta per l'immagine);
+  ruota quindi a ogni build. Immagine: la variante più grande dell'anteprima mappa ≤ 64 KiB, come `src`
+  (nessuna variante più pesante in `srcset`); altrimenti gradiente + logo.
+- Discover: le scelte del giorno del build sono nel primo render; dopo l'hydration, se il giorno UTC del client è
+  diverso, carica il pool lazy e aggiorna solo il contenuto, con dimensioni riservate. Pool: personaggi e luoghi
+  verificati, canon, apparsi nei primi archi del mondo (protezione spoiler); solo nome, tipo, mondo e link.
+- Catalogo: ordine alfabetico, filtri combinabili solo con dati reali (genere dai `tags`, scene 3D da
+  `countWorldScenes`); tipo e "aggiunti di recente" nascosti; primi 12, poi "Mostra altri" con le card in eccesso
+  `hidden` sia in SSR sia sul client; mondo in evidenza = mondo della Hero; 4/3/2/1 colonne.
+- Statistiche reali dei mondi disponibili (mondi, personaggi, luoghi, archi, eventi) calcolate al build.
+
+**Rischi:** LCP della home (la Hero diventa l'elemento LCP; misura prima/dopo, mediana di 3); margine JS critico
+home (164,8 su 175 KiB); hydration identica (dati del build, mai `Date` nel render); SEO della home (link HTML a tutti
+i mondi, nessun cambio di URL o metadata; H1 descrittivo invariato); spoiler in Discover.
+
+**Fasi:** A) plugin dati + statistiche + Hero; B) catalogo + Coming Soon + Discover; poi QA e review SEO, gate M3.
+
 ## Milestone applicative (solo dopo gate M0/M1)
 
 | M | Scope | Owner/reviewer | Gate aggiuntivo |
