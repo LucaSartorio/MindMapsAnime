@@ -281,6 +281,121 @@ i mondi, nessun cambio di URL o metadata; H1 descrittivo invariato); spoiler in 
   stati presi dalla build locale dello stesso commit (servita con le regole Vercel). Il prototipo V15 non è nel
   repository: il confronto visivo diretto con il prototipo resta all'owner.
 
+### Revisione grafica M3 (14 dicembre 2026, decisioni dell'owner dopo il confronto con il prototipo V15)
+
+**Decisioni dell'owner:**
+- **Tipografia:** Cinzel per lo slogan della Hero, con la seconda riga in oro e senza corsivo. Inter 700 per i titoli
+  di sezione, i titoli delle card e le statistiche. Inter per il testo. JetBrains Mono per occhielli, numerazioni e
+  sottotitoli tecnici. Font self-hosted e al massimo due preload.
+- **Hero:**
+  - testo a sinistra, occhiello oro con trattino;
+  - slogan su due righe traducibili (`heroSloganLead` + `heroSloganAccent`), CTA "Explore worlds";
+  - didascalia "Daily artwork" con link al mondo, artwork a tutta larghezza in tema scuro locale;
+  - Hero compatta in orizzontale; Surprise Me rinviato a M7;
+  - H1 descrittivo invariato e visibile.
+- **Statistiche:** quattro (Mondi, Personaggi, Luoghi, **Mappe interattive**). Si contano i livelli di mappa con uno
+  sfondo e almeno un pin: oggi 82 su 10 mondi. 4 colonne su desktop, 2×2 su mobile.
+- **Catalogo:**
+  - contenitore 82rem, intestazioni V15, ricerca a tutta larghezza, filtri solo su dati reali;
+  - card panoramiche con copertina uniforme;
+  - card in evidenza più larga e non più alta, terza su desktop anche con filtri attivi;
+  - sottotitolo reale, conteggi con icone, CTA "Explore world" e link mappa separato;
+  - slot per il cuore (M7).
+- **Coming Soon:** `<details>` nativo con i link nell'HTML prerenderizzato. In M8 lo sostituisce la Roadmap.
+- **Daily Discovery a Bento:**
+  - mondo con descrizione e immagine;
+  - personaggio con ritratto o placeholder esistente;
+  - luogo con immagine esistente o ritaglio della mappa;
+  - curiosità solo se verificata, CTA per tipo e filtri anti-spoiler invariati;
+  - "Continua a esplorare" in M7.
+- **Header:** Home, Mondi, Scopri con ancore reali nella lingua corrente. Multiverse arriva in M4, What's New in M8.
+- **Artwork:**
+  - i 10 master sono approvati e vengono generati a parte;
+  - qui ci sono solo pipeline, fallback e registro della provenienza;
+  - nessun artwork del prototipo, nessuna immagine ufficiale, Social Engine intatto.
+
+**Commit:** `d80a41c` (pipeline artwork) · `99331d6` (Hero, statistiche, catalogo, Discover, header) · `b7c5729`
+(`<dl>` delle statistiche, contrasto H1 mobile, peso dei font) · `750984d` (card oltre le 12 davvero nascoste, focus
+dalle ancore) · `997d7f0` (il build verifica le misure delle varianti).
+
+**Artwork: pipeline e fallback.**
+- `scripts/world-art.py` trasforma un master 2400×1350 in cinque WebP: Hero 640×800, 1280×550 e 1920×820; card
+  480×270 e 960×540.
+- La specifica è in `scripts/world-art-variants.json`. Ogni variante ha un tetto di peso (28/45/64/22/45 kB) e la
+  qualità più alta che lo rispetta.
+- Lo script è deterministico e ha un `--check`. Il registro di provenienza, autore, strumento e diritti è in
+  `src/assets/worlds/art/README.md`.
+- Al build, `scripts/home-data.ts` ferma la compilazione se una serie è incompleta, troppo pesante o di misure
+  diverse dalla specifica.
+- Senza artwork:
+  - la Hero usa l'anteprima sfocata della mappa;
+  - le card usano gradiente e logo;
+  - Discover usa l'anteprima della mappa del mondo.
+- Oggi nessun mondo ha artwork. La pipeline è stata provata con un master sintetico, mai committato.
+
+**Gate sul commit `997d7f0`:**
+- `npm run smoke`: 141 ✓ / 0 ✗, stesso fingerprint dall'inizio alla fine.
+  - Nuovi controlli: `<details>` chiuso con i link presenti, card nascoste con `display:none`, link di sezione
+    dell'header con focus sulla sezione.
+- `seo:check` OK: 17.267 pagine, 15.896 indicizzabili, invariate.
+- Home prerenderizzata en/it/es/fr confrontata con M3: title, description, canonical, robots, hreflang, OG, JSON-LD,
+  H1 e H2 identici. Link interni unici 50 → 51 (il link "Trova sulla mappa", query non indicizzabile).
+- `perf:budget` OK, budget invariati:
+
+  | | M1 | M2 | M3 | finale |
+  |---|---|---|---|---|
+  | JS critico home (KiB) | 170,6 | 164,8 | 167,5 | 170,2 |
+  | CSS (KiB) | 11,4 | 12,1 | 12,2 | 12,7 |
+
+  World 219,4, map 507,6. Il CSS è tornato sotto 13 spostando i valori una tantum in stile inline (consentito
+  dalla CSP esistente) e sostituendo le pseudo-classi con elementi reali.
+- `audit:a11y`: 0 violazioni in entrambi i temi.
+- `audit:contrast`:
+  - tema scuro: 0 insufficienti;
+  - tema chiaro: 1 falso positivo, il titolo "Solo Leveling" con il menu lingua aperto a 390 px. Il pannello bianco
+    del menu copre in parte il titolo, e lo scanner ne usa i pixel come sfondo (`elementsFromPoint` mette il menu
+    sopra l'H3). La resa reale è bianco su copertina scura;
+  - con l'artwork sintetico, gli scenari home in entrambi i temi danno 0 insufficienti.
+- LCP reale `/en` (Chromium, CPU 4×, 1,6 Mbps/150 ms, 412×823 DPR 1,75, mediana di 5 a rotazione):
+
+  | | M1 | M2 | M3 | finale | finale + artwork sintetico |
+  |---|---|---|---|---|---|
+  | mobile (ms) | 972 | 1008 | 984 | 1032 | 1072 |
+  | desktop (ms) | 368 | 376 | 352 | 408 | 400 |
+
+  Obiettivo provvisorio mobile ≤ ~1104 ms, rispettato. CLS ≤ 0,0002.
+- Traffico iniziale mobile rispetto a M3: circa +30 kB.
+  - +24,7 kB per Inter 700, richiesto a ~880 ms, dopo l'LCP e senza preload (i preload restano due);
+  - +2,6 kB di JS, +2 kB di HTML, +0,5 kB di CSS;
+  - JetBrains Mono 500 eliminato: gli occhielli sono a 400 (−22 kB).
+  - Lo scroll scarica le copertine lazy (200 kB contro 159 in M3).
+- A 1440×900 la prima riga di card è sotto la piega; a 3440×1440 è visibile. Le copertine restano lazy: l'LCP è la
+  Hero e il CLS è nullo.
+- Lighthouse 12.8.2 (throttling simulato, mediana di 3):
+  - mobile: 82 in M3 e nel finale (LCP 3,98 → 4,07 s; 4,15 s con l'artwork sintetico);
+  - desktop: 99 in entrambi;
+  - CLS ≤ 0,0002, TBT 59 → 71 ms.
+  - Come in M3, la misura reale fa da riferimento per l'obiettivo LCP.
+- Review indipendenti, tutte con note:
+  - SEO approvato: H1 a 14 px anche su mobile, applicato;
+  - QA approvato:
+    - corretta la card oltre la 12ª che restava visibile con `hidden` (latente con più di 12 mondi);
+    - aggiunto il focus sulla sezione raggiunta dalle ancore;
+    - aggiunto il controllo delle misure degli artwork.
+
+**Proposta, non applicata:** estendere `perf:budget` a tutte le varianti `srcset` e `<picture><source>` della home.
+Oggi controlla solo `<img src>`. Il diff è nel report di chiusura; è stato provato su una variante gonfiata a 68 KB
+(intercettata) e sulla build reale (OK).
+
+**Limiti e note per le milestone successive:**
+- Il master sintetico è di luminosità media (picco 173/255). Prima di committare gli artwork reali va ripetuta la
+  verifica del contrasto sui pixel veri (passo 5 del README).
+- `virtual:home-data` contiene gli URL di tutti gli artwork, nel JS critico. Con molti mondi conviene spostare nel
+  chunk lazy quelli diversi dalla Hero (stima: il budget si avvicina tra 60 e 100 mondi).
+- Gli occhielli JetBrains Mono e Inter non hanno un fallback metrico. Il CLS misurato è nullo nel primo viewport.
+- Discover sul client in un giorno diverso dal build: le altezze sono minime, non fisse. Un cambio di composizione
+  può spostare la sezione se è nel viewport (caso raro, non misurato).
+
 ## Milestone applicative (solo dopo gate M0/M1)
 
 | M | Scope | Owner/reviewer | Gate aggiuntivo |
