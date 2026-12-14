@@ -42,7 +42,7 @@ export function HeroSection() {
   const title = world ? getLocalizedText(world.title, locale) : '';
 
   return (
-    <section className="theme-dark relative isolate overflow-hidden bg-page flex items-center min-h-[26rem] md:min-h-[65vh] landscape:max-md:min-h-0">
+    <section className="theme-dark relative isolate overflow-hidden bg-page flex items-center min-h-[26rem] md:min-h-[65vh] [@media(orientation:landscape)_and_(max-height:500px)]:min-h-0">
       {world && (
         <div
           aria-hidden
@@ -67,23 +67,24 @@ export function HeroSection() {
       {/* Scrim: porta lo sfondo a un valore scuro sotto il testo (AA in entrambi i temi). */}
       <div aria-hidden className="absolute inset-0 -z-10 bg-gradient-to-b from-page/75 via-page/70 to-page" />
 
-      {/* Telefono in orizzontale (844×390): tipografia e spaziature compatte, solo CSS (render identico). */}
-      <div className="relative w-full max-w-6xl mx-auto px-6 pt-20 pb-12 sm:pt-24 sm:pb-16 landscape:max-md:pt-10 landscape:max-md:pb-8 text-center">
-        <p className="font-mono text-xs uppercase tracking-[0.3em] text-brand mb-4 landscape:max-md:mb-2">
+      {/* Telefono in orizzontale (altezza ≤ 500 px, es. 844×390 o 932×430): tipografia e spaziature compatte, solo CSS
+          (render identico). `max-md` non basta: quei telefoni sono larghi più di 768 px. */}
+      <div className="relative w-full max-w-6xl mx-auto px-6 pt-20 pb-12 sm:pt-24 sm:pb-16 [@media(orientation:landscape)_and_(max-height:500px)]:pt-10 [@media(orientation:landscape)_and_(max-height:500px)]:pb-8 text-center">
+        <p className="font-mono text-xs uppercase tracking-[0.3em] text-brand mb-4 [@media(orientation:landscape)_and_(max-height:500px)]:mb-2">
           {t('app.title')} · {t('app.eyebrow')}
         </p>
         {/* H1 descrittivo (dice a utenti e crawler cos'è il sito); il brand AniMapVerse resta nell'eyebrow,
             nell'header e nel <title>. Lo slogan è la riga di impatto subito sotto. */}
-        <h1 className="font-display text-3xl sm:text-5xl md:text-6xl landscape:max-md:text-3xl font-bold text-fg-strong leading-tight">
+        <h1 className="font-display text-3xl sm:text-5xl md:text-6xl [@media(orientation:landscape)_and_(max-height:500px)]:text-3xl font-bold text-fg-strong leading-tight">
           {t('home.heroTitle')}
         </h1>
-        <p className="mt-4 font-display text-xl sm:text-3xl landscape:max-md:mt-2 landscape:max-md:text-xl text-fg-strong">{t('home.heroSlogan')}</p>
-        <p className="mt-4 text-base sm:text-lg landscape:max-md:mt-2 landscape:max-md:text-sm text-fg max-w-2xl mx-auto leading-relaxed">{t('app.tagline')}</p>
+        <p className="mt-4 font-display text-xl sm:text-3xl [@media(orientation:landscape)_and_(max-height:500px)]:mt-2 [@media(orientation:landscape)_and_(max-height:500px)]:text-xl text-fg-strong">{t('home.heroSlogan')}</p>
+        <p className="mt-4 text-base sm:text-lg [@media(orientation:landscape)_and_(max-height:500px)]:mt-2 [@media(orientation:landscape)_and_(max-height:500px)]:text-sm text-fg max-w-2xl mx-auto leading-relaxed">{t('app.tagline')}</p>
 
         {world && (
           <Link
             to={worldPath(lang, world)}
-            className="mt-8 landscape:max-md:mt-4 inline-flex min-h-11 items-center gap-3 rounded-full border border-line bg-page/70 px-4 py-2 text-sm text-fg hover:text-fg-strong hover:border-interactive"
+            className="mt-8 [@media(orientation:landscape)_and_(max-height:500px)]:mt-4 inline-flex min-h-11 items-center gap-3 rounded-full border border-line bg-page/70 px-4 py-2 text-sm text-fg hover:text-fg-strong hover:border-interactive"
           >
             {logo && (
               <img
