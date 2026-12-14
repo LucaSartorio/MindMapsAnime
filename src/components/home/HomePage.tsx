@@ -13,7 +13,11 @@ export function HomePage() {
   // Il router non scorre alle ancore: footer e bottom bar puntano alle sezioni mondi e Discover.
   useEffect(() => {
     const id = [HOME_WORLDS_ID, HOME_DISCOVER_ID].find((anchor) => location.hash === `#${anchor}`);
-    if (id) document.getElementById(id)?.scrollIntoView({ block: 'start' });
+    const heading = id ? document.getElementById(id) : null;
+    if (!heading) return;
+    heading.scrollIntoView({ block: 'start' });
+    // Sposta anche il punto di partenza del Tab: da tastiera si prosegue dalla sezione, non dall'header.
+    heading.focus({ preventScroll: true });
   }, [location.key, location.hash]);
 
   return (

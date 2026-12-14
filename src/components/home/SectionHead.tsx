@@ -21,6 +21,8 @@ export function SectionHead({ index, eyebrow, id, title, lead }: SectionHeadProp
         </p>
         <h2
           id={id}
+          // Bersaglio delle ancore dell'header: focalizzabile solo via script (HomePage), mai nel Tab.
+          tabIndex={-1}
           className="mt-2.5 font-sans font-bold text-3xl md:text-[2.5rem] leading-[1.08] tracking-tight text-fg-strong scroll-mt-20"
         >
           {title}

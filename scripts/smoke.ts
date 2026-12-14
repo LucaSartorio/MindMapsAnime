@@ -435,12 +435,23 @@ async function main() {
       await details.locator('summary').click();
       const opened = await details.evaluate((d) => (d as HTMLDetailsElement).open);
       const linkVisible = linksInDetails > 0 && (await details.locator('a[href^="/en/"]').first().isVisible());
+      // Card oltre le prime 12: `hidden` deve nascondere davvero (`flex` sulla card vincerebbe sul [hidden] del
+      // preflight). Le card nascoste reali (> 12 mondi) e una sonda con le stesse classi devono avere display:none.
+      const hiddenOk = await section.locator('ul.grid').first().evaluate((ul) => {
+        const real = [...ul.querySelectorAll(':scope > li[hidden]')].every((li) => getComputedStyle(li).display === 'none');
+        const probe = document.createElement('li');
+        probe.className = 'relative flex flex-col hidden';
+        ul.appendChild(probe);
+        const hidden = getComputedStyle(probe).display === 'none';
+        probe.remove();
+        return real && hidden;
+      });
       const ok =
         before >= 5 && narrowed > 0 && pressed === 'true' && restored === before && comingSoonLinks > before &&
-        closedAtLoad && linksInDetails >= 1 && opened && linkVisible;
+        closedAtLoad && linksInDetails >= 1 && opened && linkVisible && hiddenOk;
       if (!ok) failures += 1;
       console.log(
-        `${ok ? '✓' : '✗'} homepage filtri catalogo: ${before} → ${narrowed} (aria-pressed=${pressed}) → ${restored} · link mondi + in arrivo ${comingSoonLinks} · in arrivo <details> chiuso=${closedAtLoad} link=${linksInDetails} aperto=${opened}/${linkVisible}`,
+        `${ok ? '✓' : '✗'} homepage filtri catalogo: ${before} → ${narrowed} (aria-pressed=${pressed}) → ${restored} · link mondi + in arrivo ${comingSoonLinks} · in arrivo <details> chiuso=${closedAtLoad} link=${linksInDetails} aperto=${opened}/${linkVisible} · card nascoste=${hiddenOk}`,
       );
     }
 
@@ -465,9 +476,11 @@ async function main() {
         })
         .catch(() => false);
       const homeCurrent = await page.locator('header nav[aria-label] a[href="/it"][aria-current="page"]').count();
-      const ok = hasLinks && inView && homeCurrent === 1;
+      // Il Tab successivo parte dalla sezione: il focus è sul suo titolo.
+      const focused = await page.evaluate(() => document.activeElement?.id ?? '');
+      const ok = hasLinks && inView && homeCurrent === 1 && focused === 'discover-heading';
       if (!ok) failures += 1;
-      console.log(`${ok ? '✓' : '✗'} header sezioni: link=${hasLinks} · Discover in vista=${inView} · Home corrente=${homeCurrent}`);
+      console.log(`${ok ? '✓' : '✗'} header sezioni: link=${hasLinks} · Discover in vista=${inView} · Home corrente=${homeCurrent} · focus=${focused || '-'}`);
     }
 
     // Selettore lingua: dalla pagina entità EN a quella IT equivalente.

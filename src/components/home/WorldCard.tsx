@@ -152,6 +152,8 @@ export function WorldCard({ world, eager, featured, hidden, index }: WorldCardPr
       className={cn(
         'relative flex flex-col overflow-hidden rounded-xl border border-line bg-surface transition hover:border-interactive hover:-translate-y-0.5 motion-reduce:transition-none motion-reduce:hover:translate-y-0',
         featured && 'sm:col-span-2',
+        // `flex` vincerebbe sul [hidden] del preflight (stessa specificità, dichiarato dopo): serve la classe.
+        hidden && 'hidden',
       )}
     >
       <Link
