@@ -1,0 +1,18 @@
+{
+  "$schema": "../../schemas/social-content.schema.json",
+  "template": "guessCharacter",
+  "anime": "naruto",
+  "subject": "kakashi-hatake",
+  "locale": "en",
+  "hook": "Can you guess this Naruto character?",
+  "hookType": "question",
+  "hookId": "gc-question-2",
+  "cta": "How many places did you recognize?",
+  "ctaType": "comment-guess",
+  "selection": {
+    "mode": "coldstart",
+    "score": 91.48,
+    "seed": "feed82:h97445ed5:samples0"
+  },
+  "notes": "growth selector (coldstart): coldstart: novelty +23.5, jitter +6.0; +12 main character"
+}
