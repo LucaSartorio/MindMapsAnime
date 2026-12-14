@@ -570,6 +570,44 @@ Review indipendente: approvata con note. La nota sulla striscia sottile è stata
 - Restano aperte la revisione visiva della Preview da parte dell'owner e le voci registrate per M9 e M10 (sopra).
 - M4 non è avviata: la avvia l'owner.
 
+## Piano M4 — Multiverso SVG (avviato dall'owner il 14 dicembre 2026)
+
+**Decisioni dell'owner (14 dicembre 2026, prima delle modifiche):**
+- **Anteprima:** pannello laterale a destra del multiverso su desktop, scheda sotto l'area SVG su mobile. CTA verso la
+  Overview, più il link alla mappa se il mondo ne ha una.
+- **Nodo bloccato** (mondo in arrivo): lucchetto, raggiungibile da tastiera. L'anteprima dice "In arrivo" e linka la
+  pagina Coming Soon già esistente del mondo.
+- **Immagini dei nodi:** logo esistente nella variante 320w, caricato solo con la parte interattiva. Monogramma con
+  accento per i mondi senza logo (20 su 33). Nessun nuovo asset.
+- **Orbite statiche:** solo transizioni brevi su selezione, zoom e hover; nessuna rotazione continua.
+
+**Piano:**
+- **Posizionamento:** modulo puro `src/lib/multiverseLayout.ts` a orbite concentriche. I disponibili stanno sulle
+  orbite interne, i mondi in arrivo su orbite esterne separate; l'ordine segue gli id, uguale in ogni lingua.
+  - Test `scripts/multiverse-layout.test.ts` con 10, 33, 50 e 100 mondi sintetici: nessuna sovrapposizione,
+    separazione delle orbite, contenuto nell'area, determinismo.
+  - I dati sintetici restano nel test.
+- **Sezione** tra catalogo e Discover. L'HTML prerenderizzato contiene:
+  - titolo con ancora;
+  - area con dimensioni riservate;
+  - alternativa testuale con link reali a tutti i mondi.
+
+  La parte interattiva (SVG, zoom, spostamento, ricerca, mondo casuale, pannello) è un chunk caricato dopo
+  l'hydration, quando la sezione si avvicina allo schermo. Il JS critico della home non cresce oltre poche centinaia
+  di byte. Il peso del chunk e dei loghi è fuori dalla copertura di `perf:budget`: va misurato e riportato.
+- **Interazione:**
+  - Ctrl/⌘ + rotella per lo zoom; la rotella da sola scorre la pagina;
+  - trascinamento con un dito solo a mappa ingrandita;
+  - tastiera: frecce, +/−, 0;
+  - nessuna modalità fullscreen;
+  - `prefers-reduced-motion` rispettato.
+- **Header:** link "Multiverse" (solo un'ancora, nessuna nuova URL), chiavi di testo nelle sei lingue.
+- **Gate:**
+  - `npx tsc -b`, `npm run audit:a11y` e `npm run audit:contrast` in entrambi i temi;
+  - `npm run smoke` con scenari sul multiverso: tastiera, zoom/pan, nodo bloccato, nessun fullscreen, alternativa
+    senza JS;
+  - test del posizionamento, review QA.
+
 ## Milestone applicative (solo dopo gate M0/M1)
 
 | M | Scope | Owner/reviewer | Gate aggiuntivo |
