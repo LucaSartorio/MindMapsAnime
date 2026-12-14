@@ -1,0 +1,11 @@
+{
+  "$comment": "Varianti pubblicate degli artwork del restyling V15 (una serie per mondo disponibile). Letto da scripts/world-art.py (generazione) e scripts/home-data.ts (verifica al build). maxBytes: tetto di peso di ogni file, sempre <= 64 KiB (budget immagini della home). focusX: centro orizzontale del ritaglio (0-1) quando il formato è più stretto del master 16:9.",
+  "master": { "width": 2400, "height": 1350 },
+  "variants": [
+    { "key": "heroMobile", "file": "hero-640x800.webp", "width": 640, "height": 800, "maxBytes": 28000, "focusX": 0.62 },
+    { "key": "hero1280", "file": "hero-1280x550.webp", "width": 1280, "height": 550, "maxBytes": 45000, "focusX": 0.5 },
+    { "key": "hero1920", "file": "hero-1920x820.webp", "width": 1920, "height": 820, "maxBytes": 64000, "focusX": 0.5 },
+    { "key": "card480", "file": "card-480x270.webp", "width": 480, "height": 270, "maxBytes": 22000, "focusX": 0.5 },
+    { "key": "card960", "file": "card-960x540.webp", "width": 960, "height": 540, "maxBytes": 45000, "focusX": 0.5 }
+  ]
+}
