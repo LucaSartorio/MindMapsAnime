@@ -57,7 +57,7 @@ export function HeroSection() {
           alt=""
           width={homeData.heroPreview.width}
           height={homeData.heroPreview.height}
-          fetchPriority="high"
+          {...({ fetchpriority: 'high' } as Record<string, string>)}
           loading="eager"
           decoding="async"
           className="absolute inset-0 -z-10 h-full w-full object-cover opacity-25"
@@ -89,7 +89,7 @@ export function HeroSection() {
                 alt=""
                 width={logoSize?.width}
                 height={logoSize?.height}
-                fetchPriority={preview ? undefined : 'high'}
+                {...(preview ? {} : ({ fetchpriority: 'high' } as Record<string, string>))}
                 loading="eager"
                 decoding="async"
                 className="h-7 w-auto max-w-[8rem] object-contain"
