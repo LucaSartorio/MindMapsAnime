@@ -1329,6 +1329,90 @@ sei lingue, i due script in `package.json` senza cambiare la catena di `build`):
 3. `package.json` (file protetto): aggiungere `test:search-index` e `test:my-universe` agli script, ed eventualmente
    alla catena di `build`.
 
+## Piano M8 — Novità, Roadmap, community, PWA (avviato dall'owner il 15 dicembre 2026)
+
+**Decisioni dell'owner:**
+1. **URL indicizzabili:** `/{lang}/whats-new` e `/{lang}/roadmap` in it/en/es/fr, con canonical, hreflang e sitemap; un
+   test impedisce che un mondo usi gli stessi nomi; `seo:check` deve passare senza aggiornare la baseline
+   (aggiornarla è una decisione separata dell'owner).
+2. **Novità:** solo aggiornamenti reali e pubblicati, ricavati dalla storia di `main`, in un file strutturato letto al
+   build; il testo nelle sei lingue si presenta all'owner prima del commit.
+3. **Partner:** rimandato finché l'owner non fornisce URL reale, condizioni e testo di disclosure; nessun segnaposto.
+4. **PWA, «SW prudente»:** solo produzione; navigazioni dalla rete con pagina offline di riserva; cache solo degli
+   asset con hash, versionata; nessun precache di mappe, mondi o scene; aggiornamento automatico a ogni deploy; mai
+   in cache form o API esterne.
+
+### Esito M8 (15 dicembre 2026; in attesa dell'approvazione dell'owner)
+
+**Commit:**
+- `df22977` M8-A: hub Novità + Roadmap, footer con la colonna Community, link della home alla Roadmap.
+- Commit M8-B: service worker prudente, correzioni dalle review e questo esito.
+
+**Novità e Roadmap (M8-A):**
+- due URL indicizzabili per lingua SEO in un unico chunk lazy con due tab (link reali, `aria-current`); de e ja
+  usano gli URL inglesi;
+- Novità: 8 aggiornamenti reali di `main` (`src/data/updates.ts`), testi approvati dall'owner nelle sei lingue in
+  `src/pages/updatesTexts.ts`, fuori dalle risorse i18n per non pesare sul JS della home (completezza verificata da
+  `test:seo`);
+- Roadmap: mondi pubblicati e in programma, tutti link reali; il blocco «In arrivo» della home è sostituito da un
+  link alla Roadmap (i 23 mondi in arrivo sono `noindex`: nessuna perdita di link utili, profondità da 1 a 2);
+- header: «What's New» da 1024 px in su e nel menu ☰; footer a colonne Explore / Project / Community (Discord,
+  «Segnala un errore», «Suggerisci un mondo», questi due aprono il modulo di segnalazione esistente);
+- correzione WCAG 2.4.11 trovata dall'audit: sotto 768 px il controllo con il focus poteva restare sotto la barra
+  mobile fissa (`scroll-padding-bottom` su `#app-scroll`).
+
+**Service worker (M8-B):**
+- `dist/sw.js` generato al build client di produzione (`scripts/vite/serviceWorkerPlugin.ts`), registrato da
+  `src/main.tsx` dopo `load`; mai in dev né in SSR;
+- navigazioni sempre dalla rete (navigation preload), risposte intatte (404 compresi), nessun HTML in cache; solo se
+  la rete fallisce: pagina offline sintetica (503, `no-store`, `nosniff`, CSP propria senza `unsafe-inline`, nessuno
+  script), lingua dal prefisso dell'URL, testi in `src/pwa/offlineTexts.ts`;
+- cache `amv-assets-<hash del build>` solo per GET same-origin `/assets/<nome>-<hash>.(js|css|woff2)`, cache-first,
+  massimo 80 voci, scrittura in background e mai bloccante; immagini, `/assets/worlds/**`, mappe, 3D, JSON,
+  cross-origin (Web3Forms), non-GET e Range non passano dalla cache;
+- `skipWaiting` + `clients.claim`; `activate` elimina le altre cache `amv-*`;
+- kill-switch: build con `VITE_SW_KILL=1` (variabile Vercel dell'ambiente Production + redeploy) → `sw.js` che
+  svuota le cache e si disregistra, e il sito smette di registrarlo (`docs/ARCHITECTURE.md`).
+
+**Correzioni dalle review (in sola lettura):**
+- `security-devops` (nessun problema critico o alto): cache mai fatale; sostituzione letterale dell'URL nel link
+  «Riprova» e una sola barra iniziale (niente link verso altri siti); CSP della pagina offline più stretta;
+  risposte reindirizzate escluse dalla cache;
+- QA: `test:3d` blocca il service worker nei suoi contesti (misurano la rete e usano `route.abort`, che non vede le
+  richieste del service worker), come i 6 scenari di rete di `smoke`; test di cache-first reale, risposte non
+  `basic`, rete assente, navigation preload; registrazione anche se `load` è già passato;
+- SEO: test dei nomi riservati esteso a tutte le pagine statiche.
+Ogni nuovo test di `scripts/test-sw.ts` è stato verificato fallire su una versione rotta del service worker.
+
+**Verifiche (stato `df5675077bcd19e8ef8e`):**
+- `npx tsc -b` pass; `npm run test:seo` 32 test; `scripts/test-sw.ts` pass;
+- `npm run test:3d` 48/48;
+- `npm run smoke` EXIT 0, 154 ✓, 0 ✗ (nuovi: hub Novità + Roadmap, service worker);
+- `seo:check` OK: 17.275 pagine, 15.904 indicizzabili (+8), 8 note «nuovo gruppo», baseline non aggiornata;
+- `perf:budget` OK: home 174,8 KiB su 175 (**margine 0,2**), mondo 228,8 su 230, mappa 517,0 su 540; CSS 13.103 B
+  su 13.312. Budget invariati;
+- `audit:a11y` 56/56 scenari, 0 violazioni, nei due temi (nuovi: Novità, Roadmap, Roadmap mobile); lo scenario
+  «footer: navigazione da tastiera @390» falliva prima della correzione dello `scroll-padding`;
+- `audit:contrast` 117/117 scenari, 0 testi insufficienti, nei due temi (nuovi: Novità, Roadmap); 1 testo «da
+  verificare a mano» (vedi rischi), per cui lo script esce con codice 1;
+- screenshot di Novità e Roadmap nei due temi a 1366 e 390 px e della pagina offline (nello scratchpad, non committati).
+
+**Limiti e rischi residui:**
+- margine del JS della home quasi esaurito (0,2 KiB): M9 deve recuperare spazio prima di aggiungere codice eager;
+- «What's New» non è nell'header tra 768 e 1023 px (solo footer e menu);
+- testi de/ja delle Novità da far rivedere a un madrelingua; i testi delle Novità e della pagina offline sono fuori
+  da `validate:i18n` (completezza delle Novità controllata da `test:seo`);
+- `perf:interactions` e Lighthouse ora girano con il service worker attivo: i confronti con la baseline M1 in M9 vanno
+  letti tenendone conto;
+- `audit:contrast` segnala 1 testo «da verificare a mano» (nota del mondo Naruto sul bordo del pannello di ricerca a
+  390 px, sfondo non determinabile): verificato conforme nello scenario «landing Naruto»; l'audit esce con codice 1;
+- comportamento del service worker su Vercel (CSP reale, offline) da verificare a mano sulla Preview;
+- pagina Partner rimandata (decisione dell'owner).
+
+**Punti per l'owner:** vedi il report di chiusura M8 (diff proposti per file protetti: `package.json` `test:sw`,
+`vercel.json` `Cache-Control` per `/sw.js`, `scripts/seo-baseline.ts` gruppi delle pagine statiche; riga facoltativa
+nella cookie policy sulla cache tecnica).
+
 ## Milestone applicative (solo dopo gate M0/M1)
 
 | M | Scope | Owner/reviewer | Gate aggiuntivo |

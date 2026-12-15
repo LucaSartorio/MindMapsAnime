@@ -167,7 +167,9 @@ const probe = (page: Page) => page.evaluate(() => {
 const stats = (page: Page) => page.evaluate(() => (window as unknown as { __explorer3d: { stats: () => Stats } }).__explorer3d.stats());
 
 async function newPage(browser: Browser, opts: Parameters<Browser['newContext']>[0] = {}): Promise<{ context: BrowserContext; page: Page; requests: string[]; errors: string[] }> {
-  const context = await browser.newContext({ viewport: { width: 1366, height: 800 }, ...opts });
+  // serviceWorkers 'block': questi scenari misurano la rete (richieste 3D contate, `route.abort` sui chunk delle scene)
+  // e `route` non intercetta le richieste servite dal service worker di produzione (M8-B).
+  const context = await browser.newContext({ viewport: { width: 1366, height: 800 }, serviceWorkers: 'block', ...opts });
   // tsx compiles with esbuild `keepNames`: functions serialized into the page call `__name()`.
   await context.addInitScript({ content: 'window.__name = (f) => f;' });
   await context.addInitScript(INSTRUMENT);

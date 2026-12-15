@@ -121,4 +121,11 @@ function mount(container: HTMLElement, locale: SupportedLocale) {
   }
 }
 
+// Service worker prudente (M8-B, docs/ARCHITECTURE.md): solo produzione, dopo `load`, errori ignorati.
+if (import.meta.env.PROD && import.meta.env.VITE_SW_KILL !== '1' && 'serviceWorker' in navigator) {
+  const registerSw = () => void navigator.serviceWorker.register('/sw.js', { scope: '/' }).catch(() => {});
+  if (document.readyState === 'complete') registerSw();
+  else window.addEventListener('load', registerSw, { once: true });
+}
+
 void boot();

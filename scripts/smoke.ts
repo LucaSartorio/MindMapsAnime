@@ -615,6 +615,58 @@ async function main() {
       console.log(`${ok ? '✓' : '✗'} novità/roadmap: header=${headerLink} schede=${hrefs.join('|')} attiva=${currentA} → ${currentB} · prima voce=${firstDate} · h1=${h1}`);
     }
 
+    // Service worker prudente (M8-B): registrato in produzione con scope `/` e controlla la pagina dopo il reload; cache
+    // SOLO di asset con hash (mai HTML, mondi, cross-origin); offline → pagina sintetica localizzata con CSP propria e
+    // senza script; i POST non passano dal SW; online → pagina vera. Contesto separato (il SW vive per origine).
+    {
+      const swCtx = await browser.newContext({ viewport: { width: 1280, height: 800 } });
+      await swCtx.addInitScript(`try { localStorage.setItem('animeInteractiveMaps.cookieConsent', JSON.stringify({ necessary: true, analytics: false, timestamp: new Date().toISOString(), version: 2 })); } catch (e) {}`);
+      const sp = await swCtx.newPage();
+      await sp.goto(`${BASE}/en`, { waitUntil: 'networkidle', timeout: 30_000 });
+      const scope = await sp.evaluate(async () => (await navigator.serviceWorker.ready).scope);
+      await sp.reload({ waitUntil: 'networkidle', timeout: 30_000 });
+      const controlled = await sp.evaluate(() => navigator.serviceWorker.controller !== null);
+      // POST same-origin: il SW non risponde e non mette nulla in cache.
+      await sp.evaluate(() => fetch('/en/about', { method: 'POST', body: 'x' }).catch(() => undefined));
+      const cached = await sp.evaluate(async () => {
+        const out: { cache: string; url: string }[] = [];
+        for (const name of await caches.keys()) for (const r of await (await caches.open(name)).keys()) out.push({ cache: name, url: r.url });
+        return out;
+      });
+      const names = [...new Set(cached.map((c) => c.cache))];
+      const hashed = /^\/assets\/[^/]+-[A-Za-z0-9_-]{8,}\.(js|css|woff2)$/;
+      const badKeys = cached.filter((c) => { const u = new URL(c.url); return u.origin !== BASE || !hashed.test(u.pathname) || u.pathname.startsWith('/assets/worlds/'); });
+      const namesOk = names.length === 1 && /^amv-assets-[0-9a-f]{12}$/.test(names[0]!);
+      const swSrc = await (await fetch(`${BASE}/sw.js`)).text();
+      const swHeader = (await fetch(`${BASE}/sw.js`)).headers.get('content-type') ?? '';
+      await swCtx.setOffline(true);
+      const offIt = await sp.goto(`${BASE}/it/roadmap`, { timeout: 15_000 }).catch(() => null);
+      const itText = (await sp.textContent('body')) ?? '';
+      const itCsp = offIt?.headers()['content-security-policy'] ?? '';
+      const itScripts = await sp.locator('script').count();
+      const retryHref = await sp.locator('main a').first().getAttribute('href');
+      const offFr = await sp.goto(`${BASE}/fr/naruto`, { timeout: 15_000 }).catch(() => null);
+      const frText = (await sp.textContent('body')) ?? '';
+      const offXx = await sp.goto(`${BASE}/zz`, { timeout: 15_000 }).catch(() => null);
+      const xxText = (await sp.textContent('body')) ?? '';
+      await swCtx.setOffline(false);
+      const online = await sp.goto(`${BASE}/it/roadmap`, { waitUntil: 'networkidle', timeout: 30_000 });
+      const onlineH1 = await sp.locator('main h1').count();
+      const notFound = await sp.goto(`${BASE}/en/does-not-exist`, { waitUntil: 'networkidle', timeout: 30_000 });
+      const ok =
+        scope === `${BASE}/` && controlled && cached.length > 0 && namesOk && badKeys.length === 0 &&
+        /javascript/.test(swHeader) && swSrc.includes("request.method !== 'GET'") &&
+        offIt?.status() === 503 && itText.includes('Sei offline') && itCsp.includes("default-src 'none'") && !itCsp.includes('unsafe-inline') &&
+        itScripts === 0 && retryHref === '/it/roadmap' &&
+        offFr?.status() === 503 && frText.includes('hors ligne') && offXx?.status() === 503 && xxText.includes("You're offline") &&
+        online?.status() === 200 && onlineH1 === 1 && notFound?.status() === 404;
+      if (!ok) failures += 1;
+      console.log(
+        `${ok ? '✓' : '✗'} service worker: scope=${scope} controllo=${controlled} cache=${names.join(',')} (${cached.length} voci, fuori regola ${badKeys.length}${badKeys[0] ? ` es. ${badKeys[0].url}` : ''}) · offline it=${offIt?.status()} csp=${itCsp ? 'sì' : 'no'} script=${itScripts} fr=${offFr?.status()} fallback=en:${offXx?.status()} · online=${online?.status()} 404=${notFound?.status()}`,
+      );
+      await swCtx.close();
+    }
+
     // Multiverso (M4). HTML prerenderato: titolo e alternativa testuale con un link per ogni mondo (crawlabile e usabile
     // senza JS). Il chunk interattivo arriva solo vicino alla sezione, senza cambiare l'altezza (nessun CLS). Poi:
     // nodi = mondi registrati (bloccati = in arrivo), zoom/reset sul viewBox, Ctrl+rotella zooma e la rotella da sola
@@ -973,7 +1025,7 @@ async function main() {
             .catch(() => null);
           await staticCtx.close();
 
-          const ctx = await browser.newContext(opts);
+          const ctx = await browser.newContext({ ...opts, serviceWorkers: 'block' });
           // Stringa, non funzione: tsx (esbuild keepNames) inietterebbe `__name()`,
           // che nel browser non esiste e interromperebbe lo script.
           await ctx.addInitScript(`
@@ -1407,7 +1459,8 @@ async function main() {
 
       // A. Il chunk della lingua non arriva mai al boot, poi la rete torna.
       {
-        const ctx = await browser.newContext();
+        // serviceWorkers 'block': scenario sulla rete (route/conteggi richieste), il SW non c'entra.
+        const ctx = await browser.newContext({ serviceWorkers: 'block' });
         await ctx.addInitScript({ content: consent + snapshot });
         const p = await ctx.newPage();
         const errs: string[] = [];
@@ -1448,7 +1501,7 @@ async function main() {
       // B. Errore passeggero: falliscono il modulepreload e il primo `import()` (che altrimenti riuserebbe la richiesta
       //    del preload); solo il nuovo tentativo di `ensureLocaleResources` riesce, la pagina parte normalmente.
       {
-        const ctx = await browser.newContext();
+        const ctx = await browser.newContext({ serviceWorkers: 'block' });
         await ctx.addInitScript({ content: consent + snapshot });
         const p = await ctx.newPage();
         const errs: string[] = [];
@@ -1471,7 +1524,7 @@ async function main() {
       // C. Cambio lingua con il chunk non disponibile: resta la lingua precedente, la preferenza non cambia; quando la
       //    rete torna, la stessa scelta riesce.
       {
-        const ctx = await browser.newContext({ viewport: { width: 1366, height: 800 } });
+        const ctx = await browser.newContext({ serviceWorkers: 'block', viewport: { width: 1366, height: 800 } });
         await ctx.addInitScript({ content: consent });
         const p = await ctx.newPage();
         const errs: string[] = [];
@@ -1506,7 +1559,7 @@ async function main() {
       // D. Cambio lingua che cambia URL (/it → /en) con il chunk inglese non disponibile: restano URL e lingua
       //    attuali (coerenti); con la rete tornata la stessa scelta porta a /en con l'interfaccia in inglese.
       {
-        const ctx = await browser.newContext({ viewport: { width: 1366, height: 800 } });
+        const ctx = await browser.newContext({ serviceWorkers: 'block', viewport: { width: 1366, height: 800 } });
         await ctx.addInitScript({ content: consent });
         const p = await ctx.newPage();
         const errs: string[] = [];
@@ -1537,7 +1590,7 @@ async function main() {
 
       // E. Al boot manca il chunk della rotta (non quello della lingua): stessa protezione, HTML intatto e recupero.
       {
-        const ctx = await browser.newContext();
+        const ctx = await browser.newContext({ serviceWorkers: 'block' });
         await ctx.addInitScript({ content: consent + snapshot });
         const p = await ctx.newPage();
         const errs: string[] = [];

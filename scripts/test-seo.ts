@@ -545,9 +545,10 @@ async function main() {
   });
 
   test('hub Novità + Roadmap: URL riservati, risolvibili e indicizzabili in tutte le lingue SEO', () => {
-    // Nomi riservati: nessun mondo può usare lo stesso segmento (slug o urlSlug).
-    for (const page of INFO_HUB_PAGES) {
-      assert.ok((STATIC_PAGES as readonly string[]).includes(page), `${page} non è una pagina statica`);
+    // Nomi riservati: nessun mondo può usare lo stesso segmento (slug o urlSlug) di una pagina statica, hub inclusi
+    // (parseSeoPath risolve le pagine statiche prima dei mondi: la landing del mondo sparirebbe).
+    for (const page of INFO_HUB_PAGES) assert.ok((STATIC_PAGES as readonly string[]).includes(page), `${page} non è una pagina statica`);
+    for (const page of STATIC_PAGES) {
       for (const w of animeWorlds) {
         assert.notEqual(w.slug, page, `il mondo ${w.slug} collide con /${page}`);
         assert.notEqual(w.urlSlug ?? w.slug, page, `il mondo ${w.slug} ha urlSlug riservato /${page}`);
