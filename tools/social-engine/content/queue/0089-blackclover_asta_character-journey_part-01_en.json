@@ -1,0 +1,19 @@
+{
+  "$schema": "../../schemas/social-content.schema.json",
+  "template": "characterJourney",
+  "anime": "blackclover",
+  "subject": "asta",
+  "segment": "part-01",
+  "locale": "en",
+  "hook": "Asta's journey is bigger than you remember.",
+  "hookType": "curiosity",
+  "hookId": "cj-curiosity-1",
+  "cta": "Follow for Part 2.",
+  "ctaType": "follow-next-part",
+  "selection": {
+    "mode": "coldstart",
+    "score": 94.66,
+    "seed": "feed83:guess-character:naruto:kakashi-hatake@en:samples0"
+  },
+  "notes": "growth selector (coldstart): coldstart: novelty +23.0, jitter +5.7; +12 main character; +4 format below its target share (40% < 50%)"
+}
