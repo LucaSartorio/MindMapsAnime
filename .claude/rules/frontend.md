@@ -48,7 +48,9 @@ How it works (decisions, measurements): `docs/ARCHITECTURE.md` › Frontend. Vis
   scroll container (`#app-scroll` in `AppShell`, holding `<main>` and the footer; on `/map` `<main>` scrolls and the
   wrapper is `display: contents`), no document scroll behind it; content that a fixed bar can cover keeps room for
   it (footer `max-md:pb-*`), so a focused control is never hidden (WCAG 2.4.11, `audit:a11y` footer scenarios);
-  long titles wrap in all six locales, never clipped.
+  long titles wrap in all six locales, never clipped. Below `md`, world pages (never `/map`) show `WorldSectionBar`
+  inside the sticky header: one horizontally scrollable row of the same items and active key as `WorldTabs` (real
+  links, ≥ 44 px, `aria-current`, active item scrolled into view after hydration), no new state; the ☰ menu stays.
 - **Map shell**: tools live in `ToolRail` (desktop rail below the zoom `<Controls>`, mobile bottom nav ≥ 44 px, `aria-pressed`);
   no "reset view" tool (fit-view exists). On mobile closed pills are hidden (`max-md:hidden`), one floating panel
   at a time (`onMobileToolClick`), footer and site bottom bar hidden on `/map` (links in the ☰ menu); the sticky header

@@ -907,7 +907,7 @@ più, al loro posto c'è il lucchetto.
   - review QA e SEO;
   - confronto dell'inventario SEO (`seo:check` sulla baseline esistente, mai `seo:baseline`).
 
-### Esito M5 (14 dicembre 2026, in attesa della revisione dell'owner)
+### Esito M5 (14 dicembre 2026; risultati tecnici e compromessi di performance approvati dall'owner il 15 dicembre)
 
 **Commit:**
 - `a0e3313` M5-A: panoramica V15 (Hero con artwork AVIF, H1 diviso, statistiche, Bento) e barra mobile delle sezioni.
@@ -979,12 +979,50 @@ più, al loro posto c'è il lucchetto.
 - **«Start exploring»** è un `<button>` e prima dell'idratazione non fa nulla; la pagina resta comunque leggibile
   scorrendo. Diventare un `<a href="#world-overview">` cambierebbe il conteggio dei link e il test dello smoke: M9.
 - **Tessera mappa del Bento:** finisce con «See all →» come le altre (nota QA, cosmetica).
-- **Titolo della panoramica** «Your journey starts here»: è uguale per ogni mondo (nota SEO, opportunità bassa).
-  Cambiarlo richiede un testo i18n nuovo: decisione dell'owner.
 - **Revisione linguistica (M9):** le chiavi nuove `seoPages.{startExploring,overviewEyebrow,overviewTitle,mapCount}`,
   `nav.worldSections` e `archive.{count,view,viewGrid,viewList}` in es, fr, de e ja.
-- **Regola protetta `.claude/rules/frontend.md`:** la barra mobile delle sezioni non è documentata. Il diff esatto
-  è proposto all'owner nel report M5 e non è applicato.
+
+**Decisioni dell'owner alla chiusura (15 dicembre 2026):**
+- **Regola `.claude/rules/frontend.md`:** applicato esattamente il diff proposto, che documenta `WorldSectionBar` nel
+  punto «Mobile navigation». Nessun'altra regola, permesso, hook o configurazione protetta è stata toccata.
+  `claude:validate` 541 test superati, `claude:bench` senza flag, review `configuration-reviewer`: approve.
+- **Titolo della panoramica:** il titolo generico «Your journey starts here» è sostituito da un titolo con il nome
+  reale del mondo, sulla stessa chiave condivisa `seoPages.overviewTitle` con il parametro `{{worldName}}` (il titolo
+  localizzato del mondo), senza testi nei dataset:
+  - it: «Esplora il mondo di {{worldName}}»; en: «Explore the world of {{worldName}}»;
+  - es: «Explora el mondo de {{worldName}}»; fr: «Explorez le monde de {{worldName}}»;
+  - de: «Entdecke die Welt von {{worldName}}»; ja: «{{worldName}}の世界を探索しよう».
+  H1, title, description, canonical, hreflang, slug e dati strutturati invariati.
+  Resa su mobile verificata: 120 titoli (10 mondi × 6 lingue × 320 e 390 px), nessun ritaglio né overflow, al
+  massimo 3 righe a 320 px (fr «L’Attaque des Titans», de «Fullmetal Alchemist», ja «Solo Leveling»).
+  `seo:check` invariato rispetto allo stesso giorno di build: 0 pagine con link diversi su 17.267. Il valore
+  1.040.161 contro 1.040.166 dipende dalla rotazione giornaliera della home (Hero e Discover); lo stesso commit
+  `54d11ee` dà 1.040.166 il 14 dicembre e 1.040.161 il 15.
+
+**Prima attività tecnica di M6: recupero del margine CSS** (31 B su 13.312 alla chiusura di M5). Budget e
+performance guard invariati: nessun aumento e nessun aggiramento. Priorità, in quest'ordine:
+1. riuso delle classi esistenti al posto di classi nuove;
+2. eliminazione degli stili effettivamente inutilizzati, verificata sul CSS generato;
+3. unificazione delle classi arbitrarie equivalenti (per esempio i `tracking-[…]` condivisi con la home);
+4. sostituzione progressiva degli stili legacy (`ink`, `chakra`, `panel-soft`) con i token, poi rimozione delle
+   palette rimaste senza uso;
+5. caricamento differito degli stili specifici, solo dove compatibile con SSR (primo render identico, nessun flash
+   senza stile) e accessibilità.
+
+**Da verificare in M6: violazione intermittente `color-contrast` del drawer «livelli» nel tema chiaro.** Comparsa
+una volta in `audit:a11y` (1280 px, testo `text-chakra-300` «Naruto»), 0 su 3 ripetendo lo scenario da solo. Va
+misurata sia durante l'animazione di apertura sia a fine animazione. Non si considera un falso positivo senza evidenze.
+
+**Attività registrate per M9** (in aggiunta ai limiti elencati sopra, che restano tutti):
+- migrazione dei componenti legacy delle schede (`BattleList`, `FamilyTreeSvg`, `FactionStructure`,
+  `TournamentView`, badge delle tappe, `RefLinks`, `Badge`);
+- «Start exploring» funzionante anche prima dell'idratazione;
+- revisione linguistica delle chiavi nuove in es, fr, de e ja, incluso il nuovo titolo della panoramica. Con i nomi
+  che iniziano con un articolo il testo approvato non si contrae: «Esplora il mondo di L’Attacco dei Giganti»
+  (it, corretto sarebbe «dell’»), «Explorez le monde de L’Attaque des Titans» (fr). Serve una decisione dell'owner
+  sul testo, non una correzione nei dataset;
+- ottimizzazioni AVIF e LCP (LCP mobile della panoramica +80 ms in M5; decodifica AVIF su dispositivi lenti);
+- verifiche su dispositivi fisici (barra delle sezioni, Hero, Bento, schede).
 
 ## Milestone applicative (solo dopo gate M0/M1)
 

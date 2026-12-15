@@ -966,7 +966,7 @@ export const it = {
     worldTimeline: 'Cronologia di {{world}}',
     startExploring: 'Inizia a esplorare',
     overviewEyebrow: 'Panoramica del mondo',
-    overviewTitle: 'Il tuo viaggio comincia qui',
+    overviewTitle: 'Esplora il mondo di {{worldName}}',
     mapCount: '{{count}} mappe',
     mapsTitle: 'Le mappe del mondo di {{world}}',
     mapsLead: 'L’atlante interattivo di {{world}} è composto da {{count}} mappe: la mappa del mondo e le sottomappe che si aprono dai suoi luoghi.',

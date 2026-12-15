@@ -958,7 +958,7 @@ export const ja = {
     worldTimeline: '{{world}}の年表',
     startExploring: '探索を始める',
     overviewEyebrow: 'ワールド概要',
-    overviewTitle: 'ここから旅が始まる',
+    overviewTitle: '{{worldName}}の世界を探索しよう',
     mapCount: 'マップ{{count}}件',
     mapsTitle: '{{world}}の世界の地図',
     mapsLead: '{{world}}のインタラクティブ地図帳は{{count}}枚の地図で構成：世界地図と、その場所から開くサブマップ。',

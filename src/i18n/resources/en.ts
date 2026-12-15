@@ -961,7 +961,7 @@ export const en = {
     worldTimeline: '{{world}} timeline',
     startExploring: 'Start exploring',
     overviewEyebrow: 'World overview',
-    overviewTitle: 'Your journey starts here',
+    overviewTitle: 'Explore the world of {{worldName}}',
     mapCount: '{{count}} maps',
     mapsTitle: 'Maps of the {{world}} world',
     mapsLead: '{{count}} maps make up the interactive {{world}} atlas: the world map and the sub-maps that open from its places.',

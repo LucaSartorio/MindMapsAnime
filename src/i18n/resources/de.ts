@@ -960,7 +960,7 @@ export const de = {
     worldTimeline: 'Zeitleiste von {{world}}',
     startExploring: 'Jetzt erkunden',
     overviewEyebrow: 'Überblick über die Welt',
-    overviewTitle: 'Deine Reise beginnt hier',
+    overviewTitle: 'Entdecke die Welt von {{worldName}}',
     mapCount: '{{count}} Karten',
     mapsTitle: 'Die Karten der Welt von {{world}}',
     mapsLead: 'Der interaktive Atlas von {{world}} besteht aus {{count}} Karten: der Weltkarte und den Unterkarten, die sich von ihren Orten aus öffnen.',

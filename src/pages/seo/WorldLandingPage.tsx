@@ -199,7 +199,7 @@ export function WorldLandingPage({ resolved, dataset }: { resolved: ResolvedPage
 
       <div className="mx-auto max-w-6xl space-y-8 px-4 py-8 sm:px-6">
         <section aria-labelledby="world-overview" className="space-y-5">
-          <SectionHeading eyebrow={t('seoPages.overviewEyebrow')} id="world-overview" title={t('seoPages.overviewTitle')} large focusable />
+          <SectionHeading eyebrow={t('seoPages.overviewEyebrow')} id="world-overview" title={t('seoPages.overviewTitle', { worldName: title })} large focusable />
 
           {stats.length > 0 && (
             <dl className="grid grid-cols-2 gap-3 md:grid-cols-4">

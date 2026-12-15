@@ -960,7 +960,7 @@ export const es = {
     worldTimeline: 'Cronología de {{world}}',
     startExploring: 'Empieza a explorar',
     overviewEyebrow: 'Resumen del mundo',
-    overviewTitle: 'Tu viaje empieza aquí',
+    overviewTitle: 'Explora el mundo de {{worldName}}',
     mapCount: '{{count}} mapas',
     mapsTitle: 'Los mapas del mundo de {{world}}',
     mapsLead: 'El atlas interactivo de {{world}} se compone de {{count}} mapas: el mapa del mundo y los submapas que se abren desde sus lugares.',
