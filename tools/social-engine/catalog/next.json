@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-15T15:16:21.473Z",
-  "status": "backlog",
+  "generatedAt": "2026-12-15T16:27:04.769Z",
+  "status": "ready",
   "feedTail": [
     {
       "renderId": "guess-character:naruto:madara-uchiha@en",
@@ -92,28 +92,501 @@
     "error": null
   },
   "backlog": {
-    "unpublished": [
-      {
-        "renderId": "character-versus:bleach:rukia-kuchiki-vs-sololeveling-sung-jinwoo@en",
-        "contentType": "character-versus",
-        "renderedAt": "2026-12-15T15:16:20.626Z",
-        "missing": [
-          "instagram",
-          "facebook",
-          "tiktok",
-          "youtube"
-        ]
-      }
-    ],
+    "unpublished": [],
     "unfinished": [],
     "inProgress": []
   },
   "mode": "coldstart",
-  "seed": "",
-  "reason": "publish the existing render first: character-versus:bleach:rukia-kuchiki-vs-sololeveling-sung-jinwoo@en (it counts as today's video; no new content)",
-  "alternatives": [],
-  "rejected": {},
-  "considered": 0,
-  "eligible": 0,
-  "trace": null
+  "seed": "feed85:h5458a353:samples0",
+  "rejected": {
+    "JOURNEY_PART_ORDER": 33,
+    "MAX_SAME_CHARACTER_STREAK": 47,
+    "JOURNEY_PART_SPACING": 1
+  },
+  "considered": 735,
+  "trace": {
+    "traceVersion": 1,
+    "mode": "coldstart",
+    "seed": "feed85:h5458a353:samples0",
+    "analytics": {
+      "coldStart": true,
+      "samples": 0,
+      "contents": 0,
+      "minimumSamples": 8
+    },
+    "recent": [
+      {
+        "renderId": "guess-character:naruto:madara-uchiha@en",
+        "contentType": "guess-character",
+        "animes": [
+          "naruto"
+        ],
+        "characters": [
+          "naruto:madara-uchiha"
+        ]
+      },
+      {
+        "renderId": "character-journey:dragonball:gohan:part-01@en",
+        "contentType": "character-journey",
+        "animes": [
+          "dragonball"
+        ],
+        "characters": [
+          "dragonball:gohan"
+        ]
+      },
+      {
+        "renderId": "character-versus:onepiece:monkey-d-luffy-vs-attackontitan-armin-arlert@en",
+        "contentType": "character-versus",
+        "animes": [
+          "onepiece",
+          "attackontitan"
+        ],
+        "characters": [
+          "onepiece:monkey-d-luffy",
+          "attackontitan:armin-arlert"
+        ]
+      },
+      {
+        "renderId": "guess-character:naruto:kakashi-hatake@en",
+        "contentType": "guess-character",
+        "animes": [
+          "naruto"
+        ],
+        "characters": [
+          "naruto:kakashi-hatake"
+        ]
+      },
+      {
+        "renderId": "character-journey:blackclover:asta:part-01@en",
+        "contentType": "character-journey",
+        "animes": [
+          "blackclover"
+        ],
+        "characters": [
+          "blackclover:asta"
+        ]
+      },
+      {
+        "renderId": "character-versus:bleach:rukia-kuchiki-vs-sololeveling-sung-jinwoo@en",
+        "contentType": "character-versus",
+        "animes": [
+          "bleach",
+          "sololeveling"
+        ],
+        "characters": [
+          "bleach:rukia-kuchiki",
+          "sololeveling:sung-jinwoo"
+        ]
+      }
+    ],
+    "constraints": {
+      "sameAnimeStreak": {
+        "animes": [
+          "bleach",
+          "sololeveling"
+        ],
+        "length": 1
+      },
+      "forcedAnimeRotation": false,
+      "blockedAnimes": [],
+      "blockedCharacters": [
+        "bleach:rukia-kuchiki",
+        "sololeveling:sung-jinwoo"
+      ],
+      "characterCooldown": [
+        "naruto:madara-uchiha",
+        "dragonball:gohan",
+        "onepiece:monkey-d-luffy",
+        "attackontitan:armin-arlert",
+        "naruto:kakashi-hatake",
+        "blackclover:asta",
+        "bleach:rukia-kuchiki",
+        "sololeveling:sung-jinwoo"
+      ],
+      "contentTypeStreak": {
+        "contentType": "character-versus",
+        "length": 1
+      }
+    },
+    "hardRulesTriggered": {
+      "JOURNEY_PART_ORDER": 33,
+      "MAX_SAME_CHARACTER_STREAK": 47,
+      "JOURNEY_PART_SPACING": 1
+    },
+    "candidates": {
+      "considered": 735,
+      "eligible": 656,
+      "byContentType": {
+        "character-journey": {
+          "considered": 412,
+          "eligible": 376
+        },
+        "guess-character": {
+          "considered": 71,
+          "eligible": 69
+        },
+        "character-versus": {
+          "considered": 252,
+          "eligible": 211
+        }
+      }
+    },
+    "excluded": [
+      {
+        "renderId": "character-journey:bleach:rukia-kuchiki:part-01@en",
+        "contentType": "character-journey",
+        "animes": [
+          "bleach"
+        ],
+        "characters": [
+          "bleach:rukia-kuchiki"
+        ],
+        "reasons": [
+          "MAX_SAME_CHARACTER_STREAK"
+        ],
+        "messages": [
+          "character streak: bleach:rukia-kuchiki is in the last 1 item(s) (max 1)"
+        ],
+        "potentialScore": 62
+      },
+      {
+        "renderId": "character-journey:bleach:rukia-kuchiki:part-02@en",
+        "contentType": "character-journey",
+        "animes": [
+          "bleach"
+        ],
+        "characters": [
+          "bleach:rukia-kuchiki"
+        ],
+        "reasons": [
+          "JOURNEY_PART_ORDER",
+          "MAX_SAME_CHARACTER_STREAK"
+        ],
+        "messages": [
+          "sequence: Part 2 before Part 1 (never publish parts out of order)",
+          "character streak: bleach:rukia-kuchiki is in the last 1 item(s) (max 1)"
+        ],
+        "potentialScore": 62
+      },
+      {
+        "renderId": "character-journey:bleach:rukia-kuchiki:part-03@en",
+        "contentType": "character-journey",
+        "animes": [
+          "bleach"
+        ],
+        "characters": [
+          "bleach:rukia-kuchiki"
+        ],
+        "reasons": [
+          "JOURNEY_PART_ORDER",
+          "MAX_SAME_CHARACTER_STREAK"
+        ],
+        "messages": [
+          "sequence: Part 3 before Part 2 (never publish parts out of order)",
+          "character streak: bleach:rukia-kuchiki is in the last 1 item(s) (max 1)"
+        ],
+        "potentialScore": 62
+      },
+      {
+        "renderId": "character-journey:sololeveling:sung-jinwoo@en",
+        "contentType": "character-journey",
+        "animes": [
+          "sololeveling"
+        ],
+        "characters": [
+          "sololeveling:sung-jinwoo"
+        ],
+        "reasons": [
+          "MAX_SAME_CHARACTER_STREAK"
+        ],
+        "messages": [
+          "character streak: sololeveling:sung-jinwoo is in the last 1 item(s) (max 1)"
+        ],
+        "potentialScore": 62
+      },
+      {
+        "renderId": "character-versus:attackontitan:armin-arlert-vs-bleach-rukia-kuchiki@en",
+        "contentType": "character-versus",
+        "animes": [
+          "attackontitan",
+          "bleach"
+        ],
+        "characters": [
+          "attackontitan:armin-arlert",
+          "bleach:rukia-kuchiki"
+        ],
+        "reasons": [
+          "MAX_SAME_CHARACTER_STREAK"
+        ],
+        "messages": [
+          "character streak: bleach:rukia-kuchiki is in the last 1 item(s) (max 1)"
+        ],
+        "potentialScore": 62
+      },
+      {
+        "renderId": "character-versus:attackontitan:armin-arlert-vs-sololeveling-sung-jinwoo@en",
+        "contentType": "character-versus",
+        "animes": [
+          "attackontitan",
+          "sololeveling"
+        ],
+        "characters": [
+          "attackontitan:armin-arlert",
+          "sololeveling:sung-jinwoo"
+        ],
+        "reasons": [
+          "MAX_SAME_CHARACTER_STREAK"
+        ],
+        "messages": [
+          "character streak: sololeveling:sung-jinwoo is in the last 1 item(s) (max 1)"
+        ],
+        "potentialScore": 62
+      },
+      {
+        "renderId": "character-versus:attackontitan:mikasa-ackerman-vs-bleach-rukia-kuchiki@en",
+        "contentType": "character-versus",
+        "animes": [
+          "attackontitan",
+          "bleach"
+        ],
+        "characters": [
+          "attackontitan:mikasa-ackerman",
+          "bleach:rukia-kuchiki"
+        ],
+        "reasons": [
+          "MAX_SAME_CHARACTER_STREAK"
+        ],
+        "messages": [
+          "character streak: bleach:rukia-kuchiki is in the last 1 item(s) (max 1)"
+        ],
+        "potentialScore": 62
+      },
+      {
+        "renderId": "character-versus:attackontitan:mikasa-ackerman-vs-sololeveling-sung-jinwoo@en",
+        "contentType": "character-versus",
+        "animes": [
+          "attackontitan",
+          "sololeveling"
+        ],
+        "characters": [
+          "attackontitan:mikasa-ackerman",
+          "sololeveling:sung-jinwoo"
+        ],
+        "reasons": [
+          "MAX_SAME_CHARACTER_STREAK"
+        ],
+        "messages": [
+          "character streak: sololeveling:sung-jinwoo is in the last 1 item(s) (max 1)"
+        ],
+        "potentialScore": 62
+      },
+      {
+        "renderId": "character-versus:attackontitan:reiner-braun-vs-bleach-rukia-kuchiki@en",
+        "contentType": "character-versus",
+        "animes": [
+          "attackontitan",
+          "bleach"
+        ],
+        "characters": [
+          "attackontitan:reiner-braun",
+          "bleach:rukia-kuchiki"
+        ],
+        "reasons": [
+          "MAX_SAME_CHARACTER_STREAK"
+        ],
+        "messages": [
+          "character streak: bleach:rukia-kuchiki is in the last 1 item(s) (max 1)"
+        ],
+        "potentialScore": 62
+      },
+      {
+        "renderId": "character-versus:attackontitan:reiner-braun-vs-sololeveling-sung-jinwoo@en",
+        "contentType": "character-versus",
+        "animes": [
+          "attackontitan",
+          "sololeveling"
+        ],
+        "characters": [
+          "attackontitan:reiner-braun",
+          "sololeveling:sung-jinwoo"
+        ],
+        "reasons": [
+          "MAX_SAME_CHARACTER_STREAK"
+        ],
+        "messages": [
+          "character streak: sololeveling:sung-jinwoo is in the last 1 item(s) (max 1)"
+        ],
+        "potentialScore": 62
+      }
+    ],
+    "status": "selected",
+    "selectedId": "character-journey:onepiece:tony-tony-chopper:part-01",
+    "renderId": "character-journey:onepiece:tony-tony-chopper:part-01@en",
+    "contentType": "character-journey",
+    "animes": [
+      "onepiece"
+    ],
+    "characters": [
+      "onepiece:tony-tony-chopper"
+    ],
+    "score": 93,
+    "base": 77,
+    "reasons": [
+      "coldstart: novelty +21.5, jitter +5.5",
+      "+12 main character",
+      "+4 format below its target share (40% < 50%)"
+    ],
+    "ranked": [
+      {
+        "renderId": "character-journey:onepiece:tony-tony-chopper:part-01@en",
+        "contentType": "character-journey",
+        "animes": [
+          "onepiece"
+        ],
+        "score": 93,
+        "reasons": [
+          "coldstart: novelty +21.5, jitter +5.5",
+          "+12 main character",
+          "+4 format below its target share (40% < 50%)"
+        ]
+      },
+      {
+        "renderId": "character-journey:naruto:obito-uchiha:part-01@en",
+        "contentType": "character-journey",
+        "animes": [
+          "naruto"
+        ],
+        "score": 92.89,
+        "reasons": [
+          "coldstart: novelty +21.0, jitter +5.9",
+          "+12 main character",
+          "+4 format below its target share (40% < 50%)"
+        ]
+      },
+      {
+        "renderId": "character-journey:dragonball:frieza@en",
+        "contentType": "character-journey",
+        "animes": [
+          "dragonball"
+        ],
+        "score": 92.83,
+        "reasons": [
+          "coldstart: novelty +21.0, jitter +5.8",
+          "+12 main character",
+          "+4 format below its target share (40% < 50%)"
+        ]
+      },
+      {
+        "renderId": "character-journey:hunterxhunter:kurapika@en",
+        "contentType": "character-journey",
+        "animes": [
+          "hunterxhunter"
+        ],
+        "score": 92.72,
+        "reasons": [
+          "coldstart: novelty +22.0, jitter +4.7",
+          "+12 main character",
+          "+4 format below its target share (40% < 50%)"
+        ]
+      },
+      {
+        "renderId": "character-journey:attackontitan:eren-yeager@en",
+        "contentType": "character-journey",
+        "animes": [
+          "attackontitan"
+        ],
+        "score": 92.4,
+        "reasons": [
+          "coldstart: novelty +21.0, jitter +5.4",
+          "+12 main character",
+          "+4 format below its target share (40% < 50%)"
+        ]
+      },
+      {
+        "renderId": "character-journey:blackclover:noelle-silva:part-01@en",
+        "contentType": "character-journey",
+        "animes": [
+          "blackclover"
+        ],
+        "score": 91.95,
+        "reasons": [
+          "coldstart: novelty +22.0, jitter +4.0",
+          "+12 main character",
+          "+4 format below its target share (40% < 50%)"
+        ]
+      }
+    ],
+    "explanation": [
+      "Cold start: 0 scored video(s) < minimumSamples 8 → editorial/variety selection (performance not used yet).",
+      "bleach:rukia-kuchiki, sololeveling:sung-jinwoo excluded in every format (maxSameCharacterStreak 1).",
+      "1 series part(s) wait for spacing (≥ 2 items between parts).",
+      "Selected character-journey:onepiece:tony-tony-chopper:part-01@en (character-journey, onepiece) — coldstart, score 93 among 656 valid candidate(s)."
+    ]
+  },
+  "pick": {
+    "contentId": "character-journey:onepiece:tony-tony-chopper:part-01",
+    "renderId": "character-journey:onepiece:tony-tony-chopper:part-01@en",
+    "contentType": "character-journey",
+    "animes": [
+      "onepiece"
+    ],
+    "characters": [
+      "onepiece:tony-tony-chopper"
+    ],
+    "part": 1,
+    "partCount": 2,
+    "score": 93,
+    "reasons": [
+      "coldstart: novelty +21.5, jitter +5.5",
+      "+12 main character",
+      "+4 format below its target share (40% < 50%)"
+    ]
+  },
+  "request": {
+    "template": "characterJourney",
+    "anime": "onepiece",
+    "subject": "tony-tony-chopper",
+    "segment": "part-01",
+    "locale": "en",
+    "hook": "Tony Tony Chopper visited 10 places across One Piece.",
+    "hookType": "fact",
+    "hookId": "cj-fact-1",
+    "cta": "Follow for Part 2.",
+    "ctaType": "follow-next-part",
+    "selection": {
+      "mode": "coldstart",
+      "score": 93,
+      "seed": "feed85:h5458a353:samples0"
+    },
+    "notes": "growth selector (coldstart): coldstart: novelty +21.5, jitter +5.5; +12 main character; +4 format below its target share (40% < 50%)"
+  },
+  "alternatives": [
+    {
+      "renderId": "character-journey:naruto:obito-uchiha:part-01@en",
+      "contentType": "character-journey",
+      "score": 92.89
+    },
+    {
+      "renderId": "character-journey:dragonball:frieza@en",
+      "contentType": "character-journey",
+      "score": 92.83
+    },
+    {
+      "renderId": "character-journey:hunterxhunter:kurapika@en",
+      "contentType": "character-journey",
+      "score": 92.72
+    },
+    {
+      "renderId": "character-journey:attackontitan:eren-yeager@en",
+      "contentType": "character-journey",
+      "score": 92.4
+    },
+    {
+      "renderId": "character-journey:blackclover:noelle-silva:part-01@en",
+      "contentType": "character-journey",
+      "score": 91.95
+    }
+  ],
+  "eligible": 656
 }

@@ -6747,7 +6747,7 @@
       "segment": null,
       "segmentFingerprint": null,
       "createdAt": "2026-12-15T15:15:41.971Z",
-      "updatedAt": "2026-12-15T15:16:20.626Z",
+      "updatedAt": "2026-12-15T16:27:04.738Z",
       "renderStatus": "rendered",
       "renderedAt": "2026-12-15T15:16:20.626Z",
       "outputFile": "tools/social-engine/output/bleach_rukia-kuchiki-vs-sololeveling-sung-jinwoo_character-versus_en.mp4",
@@ -6815,9 +6815,86 @@
           "madeForKids": false
         }
       },
-      "publicationStatus": "notPublished",
+      "publicationStatus": "scheduled",
       "publishedAt": null,
-      "platforms": []
+      "platforms": [
+        {
+          "platform": "instagram",
+          "provider": "metricool",
+          "status": "scheduled",
+          "scheduledFor": "2026-12-15T20:00:00+01:00",
+          "scheduledAt": "2026-12-15T16:17:14.714Z",
+          "publishedAt": null,
+          "failedAt": null,
+          "providerPostId": "469734732",
+          "providerPostUuid": "8045436774891409241",
+          "plannerUrl": "https://app.metricool.com/planner/calendar?blogId=6468337&openWithPostUuid=8045436774891409241",
+          "publicUrl": null,
+          "lastError": null,
+          "attempts": 1,
+          "receipts": [
+            "bleach_rukia-kuchiki-vs-sololeveling-sung-jinwoo_character-versus_en.instagram.scheduled.46f4df08b0e9"
+          ],
+          "updatedAt": "2026-12-15T16:27:04.738Z"
+        },
+        {
+          "platform": "facebook",
+          "provider": "metricool",
+          "status": "scheduled",
+          "scheduledFor": "2026-12-15T20:00:00+01:00",
+          "scheduledAt": "2026-12-15T16:17:14.714Z",
+          "publishedAt": null,
+          "failedAt": null,
+          "providerPostId": "469734804",
+          "providerPostUuid": "1198360879237121394",
+          "plannerUrl": "https://app.metricool.com/planner/calendar?blogId=6468337&openWithPostUuid=1198360879237121394",
+          "publicUrl": null,
+          "lastError": null,
+          "attempts": 1,
+          "receipts": [
+            "bleach_rukia-kuchiki-vs-sololeveling-sung-jinwoo_character-versus_en.facebook.scheduled.d084d73698ce"
+          ],
+          "updatedAt": "2026-12-15T16:27:04.738Z"
+        },
+        {
+          "platform": "tiktok",
+          "provider": "metricool",
+          "status": "scheduled",
+          "scheduledFor": "2026-12-15T20:00:00+01:00",
+          "scheduledAt": "2026-12-15T16:17:14.714Z",
+          "publishedAt": null,
+          "failedAt": null,
+          "providerPostId": "469734955",
+          "providerPostUuid": "1928114776208263084",
+          "plannerUrl": "https://app.metricool.com/planner/calendar?blogId=6468337&openWithPostUuid=1928114776208263084",
+          "publicUrl": null,
+          "lastError": null,
+          "attempts": 1,
+          "receipts": [
+            "bleach_rukia-kuchiki-vs-sololeveling-sung-jinwoo_character-versus_en.tiktok.scheduled.22bd4421a9d8"
+          ],
+          "updatedAt": "2026-12-15T16:27:04.738Z"
+        },
+        {
+          "platform": "youtube",
+          "provider": "metricool",
+          "status": "scheduled",
+          "scheduledFor": "2026-12-15T20:00:00+01:00",
+          "scheduledAt": "2026-12-15T16:17:14.714Z",
+          "publishedAt": null,
+          "failedAt": null,
+          "providerPostId": "469734879",
+          "providerPostUuid": "3138992513178289612",
+          "plannerUrl": "https://app.metricool.com/planner/calendar?blogId=6468337&openWithPostUuid=3138992513178289612",
+          "publicUrl": null,
+          "lastError": null,
+          "attempts": 1,
+          "receipts": [
+            "bleach_rukia-kuchiki-vs-sololeveling-sung-jinwoo_character-versus_en.youtube.scheduled.5f55da4a8861"
+          ],
+          "updatedAt": "2026-12-15T16:27:04.738Z"
+        }
+      ]
     },
     "character-versus:bleach:yasutora-chad-sado-vs-blackclover-asta@en": {
       "renderId": "character-versus:bleach:yasutora-chad-sado-vs-blackclover-asta@en",

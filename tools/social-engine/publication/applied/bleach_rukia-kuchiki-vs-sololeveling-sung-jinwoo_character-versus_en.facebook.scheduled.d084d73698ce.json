@@ -1,0 +1,31 @@
+{
+  "receiptId": "bleach_rukia-kuchiki-vs-sololeveling-sung-jinwoo_character-versus_en.facebook.scheduled.d084d73698ce",
+  "outcome": "applied",
+  "transition": {
+    "from": "notScheduled",
+    "to": "scheduled"
+  },
+  "note": null,
+  "appliedAt": "2026-12-15T16:27:04.738Z",
+  "sourceFile": "20261215T161714Z-bleach_rukia-kuchiki-vs-sololeveling-sung-jinwoo_character-versus_en-facebook-scheduled.json",
+  "run": {
+    "runId": "49589287948",
+    "runAttempt": "1",
+    "runUrl": "https://github.com/LucaSartorio/MindMapsAnime/actions/runs/49589287948",
+    "workflow": "Social publication state"
+  },
+  "receipt": {
+    "receiptVersion": 1,
+    "renderId": "character-versus:bleach:rukia-kuchiki-vs-sololeveling-sung-jinwoo@en",
+    "platform": "facebook",
+    "provider": "metricool",
+    "status": "scheduled",
+    "scheduledFor": "2026-12-15T20:00:00+01:00",
+    "providerPostId": "469734804",
+    "providerPostUuid": "1198360879237121394",
+    "plannerUrl": "https://app.metricool.com/planner/calendar?blogId=6468337&openWithPostUuid=1198360879237121394",
+    "recordedAt": "2026-12-15T16:17:14.714Z",
+    "recordedBy": "chatgpt-work-publishing-agent",
+    "notes": "Verified Fenrir adaptive-v1 SUCCESS/PASS, am_fenrir AAC 22s; source and derivative hashes and unchanged encoded video stream checked. Same narrated MP4 verified on five Metricool CDN assets. Original CI preserved; mapping retained privately. Scheduled means pending, not published."
+  }
+}
