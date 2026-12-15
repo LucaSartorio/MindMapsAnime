@@ -6736,6 +6736,89 @@
         }
       ]
     },
+    "character-versus:bleach:rukia-kuchiki-vs-sololeveling-sung-jinwoo@en": {
+      "renderId": "character-versus:bleach:rukia-kuchiki-vs-sololeveling-sung-jinwoo@en",
+      "contentId": "character-versus:bleach:rukia-kuchiki-vs-sololeveling-sung-jinwoo",
+      "template": "characterVersus",
+      "anime": "bleach",
+      "subject": "rukia-kuchiki-vs-sololeveling-sung-jinwoo",
+      "locale": "en",
+      "variant": null,
+      "segment": null,
+      "segmentFingerprint": null,
+      "createdAt": "2026-12-15T15:15:41.971Z",
+      "updatedAt": "2026-12-15T15:16:20.626Z",
+      "renderStatus": "rendered",
+      "renderedAt": "2026-12-15T15:16:20.626Z",
+      "outputFile": "tools/social-engine/output/bleach_rukia-kuchiki-vs-sololeveling-sung-jinwoo_character-versus_en.mp4",
+      "manifestFile": "tools/social-engine/output/bleach_rukia-kuchiki-vs-sololeveling-sung-jinwoo_character-versus_en.manifest.json",
+      "sourceFile": "0090-bleach_rukia-kuchiki_vs_sololeveling_sung-jinwoo_character-versus_en.json",
+      "durationSeconds": 22,
+      "attempts": 1,
+      "lastError": null,
+      "artifact": {
+        "name": "animapverse-social-render-49573382457-1",
+        "runId": "49573382457",
+        "runAttempt": "1",
+        "runUrl": "https://github.com/LucaSartorio/MindMapsAnime/actions/runs/49573382457",
+        "video": "videos/bleach_rukia-kuchiki-vs-sololeveling-sung-jinwoo_character-versus_en.mp4",
+        "manifest": "manifests/bleach_rukia-kuchiki-vs-sololeveling-sung-jinwoo_character-versus_en.manifest.json",
+        "sha256": "b9210c9abfb10e9a8070daa350e0ba2e39e6fd57a592fb5f9be18e04e2600b26",
+        "cover": "covers/bleach_rukia-kuchiki-vs-sololeveling-sung-jinwoo_character-versus_en.cover.png",
+        "expiresAt": "2027-01-14T15:16:20.626Z"
+      },
+      "social": {
+        "contentType": "character-versus",
+        "animes": [
+          "bleach",
+          "sololeveling"
+        ],
+        "characters": [
+          "bleach:rukia-kuchiki",
+          "sololeveling:sung-jinwoo"
+        ],
+        "characterNames": [
+          "Rukia Kuchiki",
+          "Sung Jinwoo"
+        ],
+        "part": null,
+        "partCount": null,
+        "hookType": "challenge",
+        "hookId": "cv-challenge-1",
+        "hook": "Pick your side before the reveal: Rukia Kuchiki or Sung Jinwoo?",
+        "ctaType": "comment-pick-side",
+        "cta": "Rukia Kuchiki or Sung Jinwoo? Tell us.",
+        "durationSeconds": 22,
+        "selection": {
+          "mode": "coldstart",
+          "score": 92.23,
+          "seed": "feed84:character-journey:blackclover:asta:part-01@en:samples0"
+        },
+        "platformMetadata": {
+          "instagramCaption": "Pick your side before the reveal: Rukia Kuchiki or Sung Jinwoo?\n\nRukia Kuchiki (Bleach) vs Sung Jinwoo (Solo Leveling): every place on the map, one winner.\n\nRukia Kuchiki or Sung Jinwoo? Pick a side 👇\n\nSave it for your next rewatch.\n\n#bleach #sololeveling #rukiakuchiki #sungjinwoo #anime #animemap #AniMapVerse",
+          "tiktokCaption": "Pick your side before the reveal: Rukia Kuchiki or Sung Jinwoo? Rukia Kuchiki or Sung Jinwoo? Pick a side 👇 #bleach #sololeveling #rukiakuchiki #sungjinwoo #anime",
+          "youtubeTitle": "Rukia Kuchiki vs Sung Jinwoo: Who Travelled More? ⚔️",
+          "youtubeDescription": "Pick your side before the reveal: Rukia Kuchiki or Sung Jinwoo?\n\nRukia Kuchiki (Bleach) vs Sung Jinwoo (Solo Leveling): every place on the map, one winner.\n\nRukia Kuchiki or Sung Jinwoo? Pick a side 👇\n\nInteractive map: https://animapverse.com\n\n#bleach #sololeveling #rukiakuchiki",
+          "facebookCaption": "Pick your side before the reveal: Rukia Kuchiki or Sung Jinwoo?\n\nRukia Kuchiki (Bleach) vs Sung Jinwoo (Solo Leveling): every place on the map, one winner.\n\nRukia Kuchiki or Sung Jinwoo? Pick a side 👇\n\nInteractive map: https://animapverse.com",
+          "hashtags": [
+            "#bleach",
+            "#sololeveling",
+            "#rukiakuchiki",
+            "#sungjinwoo",
+            "#anime",
+            "#animemap",
+            "#AniMapVerse"
+          ],
+          "youtube": {
+            "madeForKids": false
+          },
+          "madeForKids": false
+        }
+      },
+      "publicationStatus": "notPublished",
+      "publishedAt": null,
+      "platforms": []
+    },
     "character-versus:bleach:yasutora-chad-sado-vs-blackclover-asta@en": {
       "renderId": "character-versus:bleach:yasutora-chad-sado-vs-blackclover-asta@en",
       "contentId": "character-versus:bleach:yasutora-chad-sado-vs-blackclover-asta",

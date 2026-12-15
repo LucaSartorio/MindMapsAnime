@@ -1,19 +1,8 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-15T15:01:53.641Z",
-  "status": "ready",
+  "generatedAt": "2026-12-15T15:16:21.473Z",
+  "status": "backlog",
   "feedTail": [
-    {
-      "renderId": "character-journey:attackontitan:erwin-smith@en",
-      "contentType": "character-journey",
-      "animes": [
-        "attackontitan"
-      ],
-      "characters": [
-        "attackontitan:erwin-smith"
-      ],
-      "part": null
-    },
     {
       "renderId": "guess-character:naruto:madara-uchiha@en",
       "contentType": "guess-character",
@@ -70,6 +59,19 @@
         "blackclover:asta"
       ],
       "part": 1
+    },
+    {
+      "renderId": "character-versus:bleach:rukia-kuchiki-vs-sololeveling-sung-jinwoo@en",
+      "contentType": "character-versus",
+      "animes": [
+        "bleach",
+        "sololeveling"
+      ],
+      "characters": [
+        "bleach:rukia-kuchiki",
+        "sololeveling:sung-jinwoo"
+      ],
+      "part": null
     }
   ],
   "rules": {
@@ -90,504 +92,28 @@
     "error": null
   },
   "backlog": {
-    "unpublished": [],
+    "unpublished": [
+      {
+        "renderId": "character-versus:bleach:rukia-kuchiki-vs-sololeveling-sung-jinwoo@en",
+        "contentType": "character-versus",
+        "renderedAt": "2026-12-15T15:16:20.626Z",
+        "missing": [
+          "instagram",
+          "facebook",
+          "tiktok",
+          "youtube"
+        ]
+      }
+    ],
     "unfinished": [],
     "inProgress": []
   },
   "mode": "coldstart",
-  "seed": "feed84:character-journey:blackclover:asta:part-01@en:samples0",
-  "rejected": {
-    "JOURNEY_PART_ORDER": 33,
-    "JOURNEY_PART_SPACING": 1,
-    "MAX_SAME_CHARACTER_STREAK": 23
-  },
-  "considered": 736,
-  "trace": {
-    "traceVersion": 1,
-    "mode": "coldstart",
-    "seed": "feed84:character-journey:blackclover:asta:part-01@en:samples0",
-    "analytics": {
-      "coldStart": true,
-      "samples": 0,
-      "contents": 0,
-      "minimumSamples": 8
-    },
-    "recent": [
-      {
-        "renderId": "character-journey:attackontitan:erwin-smith@en",
-        "contentType": "character-journey",
-        "animes": [
-          "attackontitan"
-        ],
-        "characters": [
-          "attackontitan:erwin-smith"
-        ]
-      },
-      {
-        "renderId": "guess-character:naruto:madara-uchiha@en",
-        "contentType": "guess-character",
-        "animes": [
-          "naruto"
-        ],
-        "characters": [
-          "naruto:madara-uchiha"
-        ]
-      },
-      {
-        "renderId": "character-journey:dragonball:gohan:part-01@en",
-        "contentType": "character-journey",
-        "animes": [
-          "dragonball"
-        ],
-        "characters": [
-          "dragonball:gohan"
-        ]
-      },
-      {
-        "renderId": "character-versus:onepiece:monkey-d-luffy-vs-attackontitan-armin-arlert@en",
-        "contentType": "character-versus",
-        "animes": [
-          "onepiece",
-          "attackontitan"
-        ],
-        "characters": [
-          "onepiece:monkey-d-luffy",
-          "attackontitan:armin-arlert"
-        ]
-      },
-      {
-        "renderId": "guess-character:naruto:kakashi-hatake@en",
-        "contentType": "guess-character",
-        "animes": [
-          "naruto"
-        ],
-        "characters": [
-          "naruto:kakashi-hatake"
-        ]
-      },
-      {
-        "renderId": "character-journey:blackclover:asta:part-01@en",
-        "contentType": "character-journey",
-        "animes": [
-          "blackclover"
-        ],
-        "characters": [
-          "blackclover:asta"
-        ]
-      }
-    ],
-    "constraints": {
-      "sameAnimeStreak": {
-        "animes": [
-          "blackclover"
-        ],
-        "length": 1
-      },
-      "forcedAnimeRotation": false,
-      "blockedAnimes": [],
-      "blockedCharacters": [
-        "blackclover:asta"
-      ],
-      "characterCooldown": [
-        "attackontitan:erwin-smith",
-        "naruto:madara-uchiha",
-        "dragonball:gohan",
-        "onepiece:monkey-d-luffy",
-        "attackontitan:armin-arlert",
-        "naruto:kakashi-hatake",
-        "blackclover:asta"
-      ],
-      "contentTypeStreak": {
-        "contentType": "character-journey",
-        "length": 1
-      }
-    },
-    "hardRulesTriggered": {
-      "JOURNEY_PART_ORDER": 33,
-      "JOURNEY_PART_SPACING": 1,
-      "MAX_SAME_CHARACTER_STREAK": 23
-    },
-    "candidates": {
-      "considered": 736,
-      "eligible": 681,
-      "byContentType": {
-        "character-journey": {
-          "considered": 412,
-          "eligible": 378
-        },
-        "guess-character": {
-          "considered": 71,
-          "eligible": 71
-        },
-        "character-versus": {
-          "considered": 253,
-          "eligible": 232
-        }
-      }
-    },
-    "excluded": [
-      {
-        "renderId": "character-journey:blackclover:asta:part-02@en",
-        "contentType": "character-journey",
-        "animes": [
-          "blackclover"
-        ],
-        "characters": [
-          "blackclover:asta"
-        ],
-        "reasons": [
-          "JOURNEY_PART_SPACING",
-          "MAX_SAME_CHARACTER_STREAK"
-        ],
-        "messages": [
-          "journey spacing: only 0 item(s) since Part 1 (min 2)",
-          "character streak: blackclover:asta is in the last 1 item(s) (max 1)"
-        ],
-        "potentialScore": 62
-      },
-      {
-        "renderId": "character-journey:blackclover:asta:part-03@en",
-        "contentType": "character-journey",
-        "animes": [
-          "blackclover"
-        ],
-        "characters": [
-          "blackclover:asta"
-        ],
-        "reasons": [
-          "JOURNEY_PART_ORDER",
-          "MAX_SAME_CHARACTER_STREAK"
-        ],
-        "messages": [
-          "sequence: Part 3 before Part 2 (never publish parts out of order)",
-          "character streak: blackclover:asta is in the last 1 item(s) (max 1)"
-        ],
-        "potentialScore": 62
-      },
-      {
-        "renderId": "character-versus:attackontitan:armin-arlert-vs-blackclover-asta@en",
-        "contentType": "character-versus",
-        "animes": [
-          "attackontitan",
-          "blackclover"
-        ],
-        "characters": [
-          "attackontitan:armin-arlert",
-          "blackclover:asta"
-        ],
-        "reasons": [
-          "MAX_SAME_CHARACTER_STREAK"
-        ],
-        "messages": [
-          "character streak: blackclover:asta is in the last 1 item(s) (max 1)"
-        ],
-        "potentialScore": 62
-      },
-      {
-        "renderId": "character-versus:attackontitan:mikasa-ackerman-vs-blackclover-asta@en",
-        "contentType": "character-versus",
-        "animes": [
-          "attackontitan",
-          "blackclover"
-        ],
-        "characters": [
-          "attackontitan:mikasa-ackerman",
-          "blackclover:asta"
-        ],
-        "reasons": [
-          "MAX_SAME_CHARACTER_STREAK"
-        ],
-        "messages": [
-          "character streak: blackclover:asta is in the last 1 item(s) (max 1)"
-        ],
-        "potentialScore": 62
-      },
-      {
-        "renderId": "character-versus:attackontitan:reiner-braun-vs-blackclover-asta@en",
-        "contentType": "character-versus",
-        "animes": [
-          "attackontitan",
-          "blackclover"
-        ],
-        "characters": [
-          "attackontitan:reiner-braun",
-          "blackclover:asta"
-        ],
-        "reasons": [
-          "MAX_SAME_CHARACTER_STREAK"
-        ],
-        "messages": [
-          "character streak: blackclover:asta is in the last 1 item(s) (max 1)"
-        ],
-        "potentialScore": 62
-      },
-      {
-        "renderId": "character-versus:blackclover:asta-vs-sololeveling-sung-jinwoo@en",
-        "contentType": "character-versus",
-        "animes": [
-          "blackclover",
-          "sololeveling"
-        ],
-        "characters": [
-          "blackclover:asta",
-          "sololeveling:sung-jinwoo"
-        ],
-        "reasons": [
-          "MAX_SAME_CHARACTER_STREAK"
-        ],
-        "messages": [
-          "character streak: blackclover:asta is in the last 1 item(s) (max 1)"
-        ],
-        "potentialScore": 62
-      },
-      {
-        "renderId": "character-versus:bleach:ichigo-kurosaki-vs-blackclover-asta@en",
-        "contentType": "character-versus",
-        "animes": [
-          "bleach",
-          "blackclover"
-        ],
-        "characters": [
-          "bleach:ichigo-kurosaki",
-          "blackclover:asta"
-        ],
-        "reasons": [
-          "MAX_SAME_CHARACTER_STREAK"
-        ],
-        "messages": [
-          "character streak: blackclover:asta is in the last 1 item(s) (max 1)"
-        ],
-        "potentialScore": 62
-      },
-      {
-        "renderId": "character-versus:bleach:rukia-kuchiki-vs-blackclover-asta@en",
-        "contentType": "character-versus",
-        "animes": [
-          "bleach",
-          "blackclover"
-        ],
-        "characters": [
-          "bleach:rukia-kuchiki",
-          "blackclover:asta"
-        ],
-        "reasons": [
-          "MAX_SAME_CHARACTER_STREAK"
-        ],
-        "messages": [
-          "character streak: blackclover:asta is in the last 1 item(s) (max 1)"
-        ],
-        "potentialScore": 62
-      },
-      {
-        "renderId": "character-versus:dragonball:goku-vs-blackclover-asta@en",
-        "contentType": "character-versus",
-        "animes": [
-          "dragonball",
-          "blackclover"
-        ],
-        "characters": [
-          "dragonball:goku",
-          "blackclover:asta"
-        ],
-        "reasons": [
-          "MAX_SAME_CHARACTER_STREAK"
-        ],
-        "messages": [
-          "character streak: blackclover:asta is in the last 1 item(s) (max 1)"
-        ],
-        "potentialScore": 62
-      },
-      {
-        "renderId": "character-versus:dragonball:piccolo-vs-blackclover-asta@en",
-        "contentType": "character-versus",
-        "animes": [
-          "dragonball",
-          "blackclover"
-        ],
-        "characters": [
-          "dragonball:piccolo",
-          "blackclover:asta"
-        ],
-        "reasons": [
-          "MAX_SAME_CHARACTER_STREAK"
-        ],
-        "messages": [
-          "character streak: blackclover:asta is in the last 1 item(s) (max 1)"
-        ],
-        "potentialScore": 62
-      }
-    ],
-    "status": "selected",
-    "selectedId": "character-versus:bleach:rukia-kuchiki-vs-sololeveling-sung-jinwoo",
-    "renderId": "character-versus:bleach:rukia-kuchiki-vs-sololeveling-sung-jinwoo@en",
-    "contentType": "character-versus",
-    "animes": [
-      "bleach",
-      "sololeveling"
-    ],
-    "characters": [
-      "bleach:rukia-kuchiki",
-      "sololeveling:sung-jinwoo"
-    ],
-    "score": 92.23,
-    "base": 80.23,
-    "reasons": [
-      "coldstart: novelty +24.5, jitter +5.7",
-      "+12 main character"
-    ],
-    "ranked": [
-      {
-        "renderId": "character-versus:bleach:rukia-kuchiki-vs-sololeveling-sung-jinwoo@en",
-        "contentType": "character-versus",
-        "animes": [
-          "bleach",
-          "sololeveling"
-        ],
-        "score": 92.23,
-        "reasons": [
-          "coldstart: novelty +24.5, jitter +5.7",
-          "+12 main character"
-        ]
-      },
-      {
-        "renderId": "guess-character:sololeveling:sung-jinwoo@en",
-        "contentType": "guess-character",
-        "animes": [
-          "sololeveling"
-        ],
-        "score": 92.05,
-        "reasons": [
-          "coldstart: novelty +24.5, jitter +5.6",
-          "+12 main character"
-        ]
-      },
-      {
-        "renderId": "character-versus:onepiece:roronoa-zoro-vs-bleach-rukia-kuchiki@en",
-        "contentType": "character-versus",
-        "animes": [
-          "onepiece",
-          "bleach"
-        ],
-        "score": 91.79,
-        "reasons": [
-          "coldstart: novelty +24.0, jitter +5.8",
-          "+12 main character"
-        ]
-      },
-      {
-        "renderId": "character-versus:hunterxhunter:gon-freecss-vs-bleach-yasutora-chad-sado@en",
-        "contentType": "character-versus",
-        "animes": [
-          "hunterxhunter",
-          "bleach"
-        ],
-        "score": 91.62,
-        "reasons": [
-          "coldstart: novelty +24.5, jitter +5.1",
-          "+12 main character"
-        ]
-      },
-      {
-        "renderId": "character-versus:onepiece:sanji-vs-fullmetalalchemist-scar@en",
-        "contentType": "character-versus",
-        "animes": [
-          "onepiece",
-          "fullmetalalchemist"
-        ],
-        "score": 91.54,
-        "reasons": [
-          "coldstart: novelty +24.0, jitter +5.5",
-          "+12 main character"
-        ]
-      },
-      {
-        "renderId": "character-versus:dragonball:goku-vs-sololeveling-sung-jinwoo@en",
-        "contentType": "character-versus",
-        "animes": [
-          "dragonball",
-          "sololeveling"
-        ],
-        "score": 91.5,
-        "reasons": [
-          "coldstart: novelty +23.5, jitter +6.0",
-          "+12 main character"
-        ]
-      }
-    ],
-    "explanation": [
-      "Cold start: 0 scored video(s) < minimumSamples 8 → editorial/variety selection (performance not used yet).",
-      "blackclover:asta excluded in every format (maxSameCharacterStreak 1).",
-      "1 series part(s) wait for spacing (≥ 2 items between parts).",
-      "Selected character-versus:bleach:rukia-kuchiki-vs-sololeveling-sung-jinwoo@en (character-versus, bleach + sololeveling) — coldstart, score 92.23 among 681 valid candidate(s)."
-    ]
-  },
-  "pick": {
-    "contentId": "character-versus:bleach:rukia-kuchiki-vs-sololeveling-sung-jinwoo",
-    "renderId": "character-versus:bleach:rukia-kuchiki-vs-sololeveling-sung-jinwoo@en",
-    "contentType": "character-versus",
-    "animes": [
-      "bleach",
-      "sololeveling"
-    ],
-    "characters": [
-      "bleach:rukia-kuchiki",
-      "sololeveling:sung-jinwoo"
-    ],
-    "part": null,
-    "partCount": null,
-    "score": 92.23,
-    "reasons": [
-      "coldstart: novelty +24.5, jitter +5.7",
-      "+12 main character"
-    ]
-  },
-  "request": {
-    "template": "characterVersus",
-    "anime": "bleach",
-    "subject": "rukia-kuchiki",
-    "opponent": {
-      "anime": "sololeveling",
-      "subject": "sung-jinwoo"
-    },
-    "locale": "en",
-    "hook": "Pick your side before the reveal: Rukia Kuchiki or Sung Jinwoo?",
-    "hookType": "challenge",
-    "hookId": "cv-challenge-1",
-    "cta": "Rukia Kuchiki or Sung Jinwoo? Tell us.",
-    "ctaType": "comment-pick-side",
-    "selection": {
-      "mode": "coldstart",
-      "score": 92.23,
-      "seed": "feed84:character-journey:blackclover:asta:part-01@en:samples0"
-    },
-    "notes": "growth selector (coldstart): coldstart: novelty +24.5, jitter +5.7; +12 main character"
-  },
-  "alternatives": [
-    {
-      "renderId": "guess-character:sololeveling:sung-jinwoo@en",
-      "contentType": "guess-character",
-      "score": 92.05
-    },
-    {
-      "renderId": "character-versus:onepiece:roronoa-zoro-vs-bleach-rukia-kuchiki@en",
-      "contentType": "character-versus",
-      "score": 91.79
-    },
-    {
-      "renderId": "character-versus:hunterxhunter:gon-freecss-vs-bleach-yasutora-chad-sado@en",
-      "contentType": "character-versus",
-      "score": 91.62
-    },
-    {
-      "renderId": "character-versus:onepiece:sanji-vs-fullmetalalchemist-scar@en",
-      "contentType": "character-versus",
-      "score": 91.54
-    },
-    {
-      "renderId": "character-versus:dragonball:goku-vs-sololeveling-sung-jinwoo@en",
-      "contentType": "character-versus",
-      "score": 91.5
-    }
-  ],
-  "eligible": 681
+  "seed": "",
+  "reason": "publish the existing render first: character-versus:bleach:rukia-kuchiki-vs-sololeveling-sung-jinwoo@en (it counts as today's video; no new content)",
+  "alternatives": [],
+  "rejected": {},
+  "considered": 0,
+  "eligible": 0,
+  "trace": null
 }
