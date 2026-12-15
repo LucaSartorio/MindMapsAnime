@@ -1342,7 +1342,7 @@ sei lingue, i due script in `package.json` senza cambiare la catena di `build`):
    asset con hash, versionata; nessun precache di mappe, mondi o scene; aggiornamento automatico a ogni deploy; mai
    in cache form o API esterne.
 
-### Esito M8 (15 dicembre 2026; in attesa dell'approvazione dell'owner)
+### Esito M8 (15 dicembre 2026; approvato dall'owner il 15 dicembre)
 
 **Commit:**
 - `df22977` M8-A: hub Novità + Roadmap, footer con la colonna Community, link della home alla Roadmap.
@@ -1409,7 +1409,8 @@ Ogni nuovo test di `scripts/test-sw.ts` è stato verificato fallire su una versi
 - comportamento del service worker su Vercel (CSP reale, offline) da verificare a mano sulla Preview;
 - pagina Partner rimandata (decisione dell'owner).
 
-**Punti per l'owner:** vedi il report di chiusura M8 (diff proposti per file protetti: `package.json` `test:sw`,
+**Punti per l'owner** (M8 approvato il 15 dicembre; le proposte sui file protetti restano in sospeso, non applicate):
+vedi il report di chiusura M8 (diff proposti per file protetti: `package.json` `test:sw`,
 `vercel.json` `Cache-Control` per `/sw.js`, `scripts/seo-baseline.ts` gruppi delle pagine statiche; riga facoltativa
 nella cookie policy sulla cache tecnica).
 
