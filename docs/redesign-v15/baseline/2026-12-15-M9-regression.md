@@ -62,16 +62,18 @@ Condizioni:
 - Chromium con CPU 4× e rete 1,6 Mbps / 150 ms (CDP).
 - Viewport 412×823, DPR 1,75, proxy brotli.
 - 5 giri alternati, mediana.
+- Consenso cookie e onboarding già dati, con le stesse chiavi di `perf:interactions`. Una prima serie con chiavi
+  errate (banner visibile su entrambe le build) dava valori entro ±25 ms da questi.
 
 Questa misura fa da riferimento nel PIANO, perché il throttling simulato di Lighthouse conta come costo ogni richiesta
 partita prima dell'LCP.
 
 | Pagina | LCP M1 | LCP M9 | Esito |
 |---|---|---|---|
-| `/en` | 976 ms | 1.068 ms | ▼ +92 ms (Hero AVIF, noto da M3) |
-| `/en/one-piece` | 2.028 ms | 1.768 ms | ▲ −260 ms |
-| `/en/one-piece/map`, anteprima 800w | 2.052 ms | 2.564 ms | ▼ +512 ms |
-| `/en/one-piece/map`, LCP finale | anteprima, nessun candidato successivo | raster completo da 738 KB, 315.592 px, a ~9,1 s | ▼ **regressione di campo** |
+| `/en` | 968 ms | 1.052 ms | ▼ +84 ms (Hero AVIF, noto da M3) |
+| `/en/one-piece` | 2.028 ms | 1.776 ms | ▲ −252 ms |
+| `/en/one-piece/map`, anteprima 800w | 2.028 ms | 2.564 ms | ▼ +536 ms |
+| `/en/one-piece/map`, LCP finale | anteprima, nessun candidato successivo | raster completo da 738 KB, 315.592 px, a ~9,2 s | ▼ **regressione di campo** |
 
 ### Interazioni (`perf:interactions`, INP-like)
 
@@ -98,13 +100,22 @@ L'inquadratura verticale "fill height" porta lo zoom iniziale da 0,20 a 0,77 e i
 - **LCP finale:** il raster completo, mostrato più grande dell'anteprima 800w ingrandita, diventa il nuovo candidato
   LCP solo a download finito.
 
-A parità di zoom iniziale (~0,72-0,77, 91-97 nodi), lo zoom costa comunque 136 → 176 ms. Il trace CDP mostra:
+A parità di zoom iniziale (~0,72-0,77, 91-97 nodi), lo zoom costa comunque 128 → 176 ms. Il trace CDP mostra:
 - `RunTask` 164 → 283 ms;
 - `EventDispatch` 43 → 73 ms;
 - `FunctionCall` 56 → 85 ms;
 - ricalcolo stile 23 → 35 ms.
 
-C'è quindi anche più JavaScript per ogni zoom, che va profilato con una build non minificata.
+C'è quindi anche più JavaScript per ogni zoom.
+
+La review indipendente non trova codice per-zoom cambiato in `src/components/map`: `mapZoomScale`, nodi, cluster e
+selettore dello zoom sono invariati, e la minimappa non è montata su mobile. Le cause probabili sono due:
+- **Churn dei cluster:** dipende dallo zoom di partenza, perché i passi quantizzati sono diversi (vedi
+  `docs/performance/2026-12-11-map-zoom-cluster-churn.md`).
+- **Shell V15 più grande:** spiega parte del ricalcolo stile.
+
+Il test che le distingue: nodi montati e rimossi per click a zoom identici impostati con `setViewport`, più una build
+con `fitView`.
 
 Proposte per l'owner, da affidare al `map-engineer` con misura A/B:
 - una variante intermedia del raster per telefoni (ad esempio ~1600w);
@@ -119,7 +130,10 @@ subito). Altri due contributi:
 - in Lighthouse, la richiesta di `icon-192.png` per il manifest PWA (M8).
 
 Nella misura reale l'LCP cresce di +92 ms (Hero AVIF, già accettato in M3). Lighthouse simulato pesa di più perché
-conta i byte delle copertine partite prima dell'LCP. La proposta "variante card 720w" (−13,6 KB per card,
+conta i byte delle copertine partite prima dell'LCP.
+
+Il punto resta da confermare: in M1, M2 e dopo M2 l'LCP Lighthouse della home era stabile (3.760 ms), quindi il
++905 ms è probabilmente reale nel modello simulato. La proposta "variante card 720w" (−13,6 KB per card,
 stimati) resta il primo intervento consigliato.
 
 ### 3. Pagina mondo (M5)
@@ -161,3 +175,39 @@ Preview Vercel reale (con la protezione SSO) e su dispositivi fisici:
   - `font-display` in timeline, altre mappe e modali.
 - **Soglie di scala non ancora raggiunte:** metadati artwork (~60 mondi), dimensione dei nodi del multiverso
   (~45 mondi).
+
+## Review finali
+
+- **`/code-review`:** 1 nota importante e 7 minori. Correzioni applicate:
+  - scenario smoke delle navigazioni rapide;
+  - click con tasti modificatori;
+  - gesto del multiverso;
+  - token del testo informativo;
+  - codice morto.
+
+  La nota importante riguarda la cache di un `import()` fallito nei motori non Chromium. È documentata come verifica
+  aperta: l'HTML di server e prerender non ne dipende.
+- **`/security-review`:** su tutta la diff del branch contro `main` nessuna vulnerabilità sopra soglia.
+  - Nessun sink HTML nuovo.
+  - CSP invariata salvo l'hash dello script del tema.
+  - Il SW mette in cache solo asset con hash, mai HTML.
+  - L'import di My Universe è validato e limitato a 256 KB.
+- **`/audit-animapverse release`:** tutti i passi verdi.
+  - `claude:validate`, `test:ci-scope`, `social:validate`, smoke con build, a11y e contrasto.
+  - Nessun `dist/`, `.env` o lockfile nella diff.
+  - `main` ha solo commit social successivi.
+- **Review indipendente `qa-performance-engineer` (sola lettura): GO per M10, nessun blocco.** Note recepite:
+  1. Lo scenario smoke "navigazioni rapide" non distingueva il ticket, perché l'ultima scrittura era comunque
+     corretta.
+     - Ora registra ogni scrittura di `document.title` dopo il rilascio del chunk.
+     - **Controllo negativo eseguito:** senza il ticket lo smoke fallisce con le scritture obsolete «Interactive Maps
+       | Naruto — Overview | One Piece — Overview».
+     - Con il ticket passa, con 0 scritture obsolete.
+  2. Gli script A/B usavano chiavi di consenso errate. Le misure sono state ripetute con le chiavi corrette: i
+     valori in tabella sono quelli ripetuti, e le conclusioni non cambiano.
+  3. Un errore di `syncHead` diventa un rejection non gestito invece di risalire all'effetto. È un'informazione, non
+     un problema: il comportamento è voluto e annotato.
+  4. Da riportare nelle note di rilascio:
+     - LCP e TBT mobile in laboratorio sopra M1;
+     - `map:zoom-in` 96-104 → 160-176 ms;
+     - variante card 720w.

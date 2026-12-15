@@ -1616,7 +1616,8 @@ Report completo con la tabella M1 → M9: `docs/redesign-v15/baseline/2026-12-15
   successiva o all'evento `online`. Un ticket a livello di modulo fa scrivere la head solo all'ultima richiesta:
   copre chunk lenti, navigazioni rapide, smontaggio e cambio lingua. Gli errori di `syncHead` non vengono ritentati.
 - **Prova delle protezioni:** smoke "runtime SEO: retry" e "navigazioni rapide". Il secondo trattiene il chunk finché
-  le tre navigazioni non sono partite, dopo la `/code-review`.
+  le tre navigazioni non sono partite e registra ogni scrittura di `document.title`.
+  - Controllo negativo: senza il ticket lo smoke fallisce con 3 scritture obsolete.
 - **Server e prerender invariati:** head e body identici su 17.276 pagine.
 - **Bundle della pagina mondo:** `src/seo/pages.ts` è stato separato da `metadata.ts` (riesportato). JS critico mondo
   229,2 → 219,9 KiB; home 164,5 KiB, P1 preservato.
@@ -1649,7 +1650,8 @@ Report completo con la tabella M1 → M9: `docs/redesign-v15/baseline/2026-12-15
 - **Review e audit:**
   - `/security-review`: nessuna vulnerabilità sopra soglia;
   - `/audit-animapverse release`: tutti i passi verdi;
-  - review indipendente finale `qa-performance-engineer`: vedi il report.
+  - review indipendente finale `qa-performance-engineer`: GO per M10, nessun blocco; note recepite (scenario smoke reso
+    discriminante, misure A/B ripetute con le chiavi di consenso corrette).
 - **Informativa privacy:** data 15 dicembre 2026 in tutte e 6 le lingue, coerente con l'ultima modifica dei testi
   legali (testo SW, M8). In M9 nessun testo legale è cambiato.
 
@@ -1659,15 +1661,15 @@ Report completo con la tabella M1 → M9: `docs/redesign-v15/baseline/2026-12-15
   - overview One Piece 73 → 70;
   - mappa 66 → 58 (TBT 120 → 307 ms).
 - **Mappa su telefono (LCP reale):**
-  - l'anteprima arriva +512 ms più tardi;
-  - il raster completo diventa l'LCP finale (~9,1 s in throttling), effetto dell'inquadratura verticale M6.
+  - l'anteprima arriva +536 ms più tardi;
+  - il raster completo diventa l'LCP finale (~9,2 s in throttling), effetto dell'inquadratura verticale M6.
 - **`map:zoom-in`:** 104 → 168 ms (+64 ms, sotto i 200 ms). Contano l'inquadratura M6 e più JavaScript per ogni zoom.
 - **`map:pin-open`:** +16-24 ms.
 
 **Miglioramenti**
 - JS critico della home −6,1 KiB rispetto a M1.
 - DOM massimo 14.103 → 12.516.
-- LCP reale dell'overview −260 ms.
+- LCP reale dell'overview −252 ms.
 - `menu-open` e `nav-related` −8 ms.
 - Più copertura di a11y, contrasto e smoke.
 

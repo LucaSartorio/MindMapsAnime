@@ -1649,10 +1649,23 @@ async function main() {
         for (const mode of ['retry', 'rapide'] as const) {
           const ctx = await browser.newContext({ serviceWorkers: 'block' });
           await ctx.addInitScript({ content: consent });
+          // Registra ogni scrittura di document.title: senza il ticket, al rilascio del chunk ogni navigazione
+          // scriverebbe la propria head (Naruto, One Piece, Bleach) e la finale sarebbe comunque corretta.
+          await ctx.addInitScript(() => {
+            const d = Object.getOwnPropertyDescriptor(Document.prototype, 'title')!;
+            const w = window as unknown as { __titles: string[] };
+            w.__titles = [];
+            Object.defineProperty(Document.prototype, 'title', {
+              configurable: true,
+              get: d.get,
+              set(v: string) { w.__titles.push(v); d.set!.call(this, v); },
+            });
+          });
           const p = await ctx.newPage();
           const errs: string[] = [];
           p.on('pageerror', (e) => errs.push(e.message));
           let seen = 0;
+          let stale: string[] = [];
           let blocked = mode === 'retry';
           // «rapide»: il chunk resta in sospeso finché le tre navigazioni non sono partite (gara reale, non a tempo).
           let release = () => {};
@@ -1684,7 +1697,13 @@ async function main() {
               await p.evaluate((x) => { history.pushState({}, '', x); window.dispatchEvent(new PopStateEvent('popstate')); }, h);
             }
             await p.waitForTimeout(300);
+            const mark = await p.evaluate(() => (window as unknown as { __titles: string[] }).__titles.length);
             release();
+            await p.waitForTimeout(1_000);
+            stale = await p.evaluate(
+              (m) => (window as unknown as { __titles: string[] }).__titles.slice(m).filter((x) => !x.includes('Bleach')),
+              mark,
+            );
           }
           const last = mode === 'retry' ? '/en/naruto' : links[links.length - 1];
           const ok = await p
@@ -1693,7 +1712,7 @@ async function main() {
           await p.waitForTimeout(mode === 'retry' ? 0 : 3_000);
           const after = await headOf(p);
           const stable = after.canonical.endsWith(last);
-          report(clicked && ok && stable && errs.length === 0, `runtime SEO: ${mode === 'retry' ? 'retry' : 'navigazioni rapide'} (richieste al chunk ${seen}, canonical ${after.canonical}, titolo «${after.title}», errori ${errs.length})`);
+          report(clicked && ok && stable && stale.length === 0 && errs.length === 0, `runtime SEO: ${mode === 'retry' ? 'retry' : 'navigazioni rapide'} (richieste al chunk ${seen}, canonical ${after.canonical}, titolo «${after.title}», scritture obsolete ${stale.length ? stale.join(' | ') : 0}, errori ${errs.length})`);
           await ctx.close();
         }
       }
