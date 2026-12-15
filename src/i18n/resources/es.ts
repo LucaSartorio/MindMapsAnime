@@ -333,6 +333,14 @@ export const es = {
     relatedTo: 'Relacionado con {{title}}',
     emptyTitle: 'Sin resultados',
     emptyDescription: 'Prueba con otro término.',
+    labelAll: 'Buscar en todos los mundos',
+    placeholderAll: 'Buscar personajes, lugares, habilidades…',
+    loading: 'Cargando el índice de búsqueda…',
+    loadError: 'No se pudo cargar el índice de búsqueda. Inténtalo de nuevo.',
+    groups: {
+      worlds: 'Mundos',
+      abilities: 'Habilidades',
+    },
     kinds: {
       world: 'Mundo',
       location: 'Lugar',

@@ -333,6 +333,14 @@ export const de = {
     relatedTo: 'Verwandt mit {{title}}',
     emptyTitle: 'Keine Ergebnisse',
     emptyDescription: 'Versuche einen anderen Begriff.',
+    labelAll: 'In allen Welten suchen',
+    placeholderAll: 'Figuren, Orte, Fähigkeiten suchen…',
+    loading: 'Suchindex wird geladen…',
+    loadError: 'Der Suchindex konnte nicht geladen werden. Bitte erneut versuchen.',
+    groups: {
+      worlds: 'Welten',
+      abilities: 'Fähigkeiten',
+    },
     kinds: {
       world: 'Welt',
       location: 'Ort',

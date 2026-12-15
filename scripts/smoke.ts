@@ -387,6 +387,59 @@ async function main() {
       console.log(`${homeOk && guideOk ? '✓' : '✗'} navigazione: home → /en/naruto/map (${homeOk}) · guida → /en/one-piece/map (${guideOk})`);
     }
 
+    // Ricerca globale (M7-A): lente in home, nessun indice scaricato prima dell'intento, refuso di una lettera,
+    // gruppo Personaggi, href reale `/en/...` che risponde 200 e apre la pagina (Invio).
+    {
+      const sctx = await browser.newContext({ viewport: { width: 1280, height: 800 } });
+      await sctx.addInitScript(
+        `try{localStorage.setItem('animeInteractiveMaps.cookieConsent',JSON.stringify({necessary:true,analytics:false,timestamp:new Date().toISOString(),version:2}));localStorage.setItem('animeInteractiveMaps.onboarding.v1','1')}catch(e){}`,
+      );
+      const sp = await sctx.newPage();
+      const indexRequests: string[] = [];
+      sp.on('request', (r) => {
+        if (/search-index\./.test(r.url())) indexRequests.push(r.url());
+      });
+      await sp.goto(`${BASE}/en`, { waitUntil: 'networkidle', timeout: 30_000 });
+      const idleRequests = indexRequests.length;
+      const lens = sp.getByRole('button', { name: 'Search all worlds' });
+      await lens.hover();
+      await lens.click();
+      await sp.fill('#global-search', 'itachy');
+      const option = sp.locator('#search-listbox [role="option"]', { hasText: 'Itachi Uchiha' }).first();
+      const found = await option.waitFor({ timeout: 10_000 }).then(() => true, () => false);
+      let group = '';
+      let navigated = false;
+      let status = 0;
+      if (found) {
+        group = await sp.evaluate(() => {
+          const sel = document.querySelector('#search-listbox [role="option"][aria-selected="true"]');
+          let el = sel?.previousElementSibling ?? null;
+          while (el && el.getAttribute('role') !== 'presentation') el = el.previousElementSibling;
+          return el?.textContent ?? '';
+        });
+        await option.hover();
+        const groupOfHovered = await option.evaluate((o) => {
+          let el = o.previousElementSibling;
+          while (el && el.getAttribute('role') !== 'presentation') el = el.previousElementSibling;
+          return el?.textContent ?? '';
+        });
+        group = groupOfHovered || group;
+        await sp.keyboard.press('Enter');
+        await sp.waitForURL('**/en/naruto/characters/itachi-uchiha', { timeout: 10_000 }).catch(() => {});
+        navigated = sp.url() === `${BASE}/en/naruto/characters/itachi-uchiha`;
+        status = (await fetch(`${BASE}/en/naruto/characters/itachi-uchiha`)).status;
+        if (navigated) {
+          navigated = await sp.locator('h1', { hasText: 'Itachi' }).first().waitFor({ timeout: 10_000 }).then(() => true, () => false);
+        }
+      }
+      await sctx.close();
+      const ok = idleRequests === 0 && indexRequests.length >= 1 && found && group === 'Characters' && navigated && status === 200;
+      if (!ok) failures += 1;
+      console.log(
+        `${ok ? '✓' : '✗'} ricerca globale: indice prima dell'intento=${idleRequests} · dopo=${indexRequests.length} · "itachy" → gruppo "${group}" · /en/naruto/characters/itachi-uchiha ${status} (${navigated ? 'aperta' : 'non aperta'})`,
+      );
+    }
+
     // HTTP: 404 reale (niente soft-404) e redirect legacy.
     {
       const r404 = await fetch(`${BASE}/questo-url-non-esiste-123`, { redirect: 'manual' });

@@ -3,6 +3,7 @@ import react from '@vitejs/plugin-react';
 import path from 'node:path';
 import { explorer3dGuard } from './scripts/vite/explorer3dGuard';
 import { homeData } from './scripts/vite/homeDataPlugin';
+import { searchIndex } from './scripts/vite/searchIndexPlugin';
 
 // Configurazione Vite per Mappe Interattive
 export default defineConfig(({ command, isSsrBuild }) => {
@@ -12,7 +13,7 @@ export default defineConfig(({ command, isSsrBuild }) => {
   const explorerPrototypes = command === 'serve' || process.env.VITE_EXPLORER_3D === '1';
 
   return {
-    plugins: [react(), homeData({ root: __dirname, build: isBuild, ssr: !!isSsrBuild }), explorer3dGuard({ enabled: explorerPrototypes, ssr: !!isSsrBuild, root: __dirname })],
+    plugins: [react(), homeData({ root: __dirname, build: isBuild, ssr: !!isSsrBuild }), searchIndex({ root: __dirname }), explorer3dGuard({ enabled: explorerPrototypes, ssr: !!isSsrBuild, root: __dirname })],
     define: {
       __EXPLORER_3D_PROTOTYPES__: JSON.stringify(explorerPrototypes),
     },

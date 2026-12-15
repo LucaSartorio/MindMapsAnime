@@ -334,6 +334,14 @@ export const en = {
     relatedTo: 'Related to {{title}}',
     emptyTitle: 'No results',
     emptyDescription: 'Try a different term.',
+    labelAll: 'Search all worlds',
+    placeholderAll: 'Search characters, places, abilities…',
+    loading: 'Loading search index…',
+    loadError: 'Could not load the search index. Try again.',
+    groups: {
+      worlds: 'Worlds',
+      abilities: 'Abilities',
+    },
     kinds: {
       world: 'World',
       location: 'Location',

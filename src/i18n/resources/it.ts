@@ -337,6 +337,14 @@ export const it = {
     relatedTo: 'Correlate a {{title}}',
     emptyTitle: 'Nessun risultato',
     emptyDescription: 'Prova con un altro termine.',
+    labelAll: 'Cerca in tutti i mondi',
+    placeholderAll: 'Cerca personaggi, luoghi, abilità…',
+    loading: 'Caricamento dell\'indice di ricerca…',
+    loadError: 'Impossibile caricare l\'indice di ricerca. Riprova.',
+    groups: {
+      worlds: 'Mondi',
+      abilities: 'Abilità',
+    },
     kinds: {
       world: 'Mondo',
       location: 'Luogo',

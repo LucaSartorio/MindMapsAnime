@@ -1,14 +1,14 @@
-import { useEffect, useRef, useState } from 'react';
+import { Suspense, useEffect, useRef, useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { useUiStore, useWorldStore } from '@/store';
 import { useReportStore } from '@/store/useReportStore';
 import { useCookieConsent } from '@/store/useCookieConsent';
 import { useLocaleStore } from '@/store/useLocaleStore';
-import { getLocalizedText } from '@/utils/localization';
 import { getAbilityTerm, getFactionsTerm } from '@/lib/worldConfig';
 import { cn } from '@/lib/cn';
-import { GlobalSearchDropdown } from '@/components/search/GlobalSearchDropdown';
+import { lazyWithPreload } from '@/lib/lazyWithPreload';
+import type { SeoLocale } from '@/seo/config';
 import { WorldSwitcher } from '@/components/layout/WorldSwitcher';
 import { WorldTabs, type WorldTab } from '@/components/layout/WorldTabs';
 import { WorldSectionBar } from '@/components/layout/WorldSectionBar';
@@ -20,6 +20,15 @@ import { worldHasCategory } from '@/seo/metadata';
 
 /** Evento con cui altri componenti (bottom bar mobile) chiedono l'apertura della ricerca dell'header. */
 export const OPEN_SEARCH_EVENT = 'animapverse:open-search';
+
+/** Ricerca (UI + motore + indice): chunk lazy, mai nel JS critico; l'indice si scarica all'apertura. */
+const GlobalSearchDropdown = lazyWithPreload(() =>
+  import('@/components/search/GlobalSearchDropdown').then((m) => m.GlobalSearchDropdown),
+);
+function prefetchSearch(lang: SeoLocale) {
+  GlobalSearchDropdown.preload().catch(() => undefined);
+  import('@/components/search/searchIndexClient').then((m) => m.prefetchSearchIndex(lang), () => undefined);
+}
 
 type ParsedPath = ReturnType<typeof parseSeoPath>;
 
@@ -114,9 +123,8 @@ export function TopNav() {
     return () => document.removeEventListener('mousedown', onDown);
   }, [searchOpen]);
 
-  // Scorciatoia "/" per aprire la ricerca, Esc per chiuderla (solo nei mondi).
+  // Scorciatoia "/" per aprire la ricerca, Esc per chiuderla (in tutte le pagine, home compresa).
   useEffect(() => {
-    if (!inWorld) return;
     function onKey(e: KeyboardEvent) {
       const tag = (e.target as HTMLElement | null)?.tagName;
       if (
@@ -139,15 +147,14 @@ export function TopNav() {
     }
     document.addEventListener('keydown', onKey);
     return () => document.removeEventListener('keydown', onKey);
-  }, [inWorld]);
+  }, []);
 
   // La bottom bar mobile apre la stessa ricerca dell'header (evento, nessuno stato condiviso).
   useEffect(() => {
-    if (!inWorld) return;
     const open = () => setSearchOpen(true);
     document.addEventListener(OPEN_SEARCH_EVENT, open);
     return () => document.removeEventListener(OPEN_SEARCH_EVENT, open);
-  }, [inWorld]);
+  }, []);
 
   // Navigazione del mondo: link HTML reali (crawlabili) verso landing, mappa e
   // indici — solo le categorie che il mondo possiede davvero.
@@ -248,13 +255,15 @@ export function TopNav() {
 
         {/* DESTRA: ricerca + utility compatte + lingua + menu mobile. */}
         <div className="ml-[var(--hdr-gap)] flex shrink-0 items-center gap-1">
-          {inWorld && dataset && (
-            <div ref={searchRef} className="relative">
+          {/* Ricerca unica: lente in ogni pagina (home e mondi). */}
+            <div ref={searchRef} className="md:relative">
               <button
                 type="button"
                 onClick={() => setSearchOpen((v) => !v)}
+                onPointerEnter={() => prefetchSearch(lang)}
+                onFocus={() => prefetchSearch(lang)}
                 aria-expanded={searchOpen}
-                aria-label={t('search.label', { world: getLocalizedText(dataset.world.title, locale) })}
+                aria-label={t('search.labelAll')}
                 title={t('search.kbHint')}
                 className={iconClass}
               >
@@ -276,22 +285,24 @@ export function TopNav() {
               {searchMounted && (
                 <div
                   className={cn(
-                    'absolute right-0 top-full z-50 mt-2 w-[min(88vw,20rem)] origin-top-right transition duration-150 ease-out',
+                    // Mobile: ancorata all'header (larghezza piena); da md in su sotto la lente. La lente può non essere a destra (home).
+                    'absolute top-full z-50 mt-2 origin-top-right transition duration-150 ease-out max-md:inset-x-2 md:right-0 md:w-[min(88vw,22rem)]',
                     searchShown
                       ? 'opacity-100 scale-100 translate-y-0'
                       : 'pointer-events-none opacity-0 scale-95 -translate-y-1',
                   )}
                 >
-                  <GlobalSearchDropdown
-                    dataset={dataset}
-                    autoFocus
-                    showKbHint
-                    onClose={() => setSearchOpen(false)}
-                  />
+                  <Suspense fallback={null}>
+                    <GlobalSearchDropdown
+                      dataset={inWorld ? dataset : null}
+                      autoFocus
+                      showKbHint
+                      onClose={() => setSearchOpen(false)}
+                    />
+                  </Suspense>
                 </div>
               )}
             </div>
-          )}
           <Link
             to={staticPagePath(lang, 'about')}
             aria-label={t('nav.about')}

@@ -331,6 +331,14 @@ export const ja = {
     relatedTo: '{{title}} の関連項目',
     emptyTitle: '結果がありません',
     emptyDescription: '別のキーワードでお試しください。',
+    labelAll: 'すべての世界を検索',
+    placeholderAll: 'キャラクター、場所、能力を検索…',
+    loading: '検索インデックスを読み込み中…',
+    loadError: '検索インデックスを読み込めませんでした。もう一度お試しください。',
+    groups: {
+      worlds: '世界',
+      abilities: '能力',
+    },
     kinds: {
       world: 'ワールド',
       location: '場所',

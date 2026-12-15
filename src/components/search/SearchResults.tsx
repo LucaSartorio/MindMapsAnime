@@ -15,6 +15,8 @@ interface SearchResultsProps {
   optionId?: (index: number) => string;
   /** Aggiorna l'indice attivo al passaggio del mouse. */
   onActiveIndexChange?: (index: number) => void;
+  /** L'indice globale è ancora in download: nessun «nessun risultato» prematuro. */
+  pending?: boolean;
 }
 
 export function SearchResults({
@@ -24,6 +26,7 @@ export function SearchResults({
   activeIndex = 0,
   optionId,
   onActiveIndexChange,
+  pending = false,
 }: SearchResultsProps) {
   const { t } = useTranslation();
   const listRef = useRef<HTMLDivElement>(null);
@@ -35,6 +38,9 @@ export function SearchResults({
       ?.scrollIntoView({ block: 'nearest' });
   }, [activeIndex, results]);
 
+  if (results.length === 0 && pending) {
+    return <div className="p-4 text-sm text-ink-200">{t('search.loading')}</div>;
+  }
   if (results.length === 0) {
     return (
       <div className="p-4">
@@ -57,8 +63,17 @@ export function SearchResults({
         const active = i === activeIndex;
         // Intestazione "Correlate a …" prima del primo risultato di relazione.
         const showRelatedHeader = !!r.relatedTo && !results[i - 1]?.relatedTo;
+        const showGroupHeader = !!r.group && r.group !== results[i - 1]?.group;
         return (
-          <Fragment key={`${r.kind}-${r.id}`}>
+          <Fragment key={`${r.worldId ?? ''}-${r.kind}-${r.id}-${r.href ?? ''}`}>
+            {showGroupHeader && (
+              <div
+                role="presentation"
+                className="bg-ink-900/50 px-3 py-1.5 text-[10px] font-display uppercase tracking-widest text-ink-300"
+              >
+                {r.group}
+              </div>
+            )}
             {showRelatedHeader && (
               <div
                 role="presentation"
@@ -86,7 +101,7 @@ export function SearchResults({
                 )}
               </span>
               <span className="chip text-[10px] uppercase tracking-widest">
-                {t(`search.kinds.${r.kind}`, { term: techniqueTerm ?? 'Jutsu' })}
+                {r.kindLabel ?? t(`search.kinds.${r.kind}`, { term: techniqueTerm ?? 'Jutsu' })}
               </span>
             </button>
           </Fragment>

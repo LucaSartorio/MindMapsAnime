@@ -10,3 +10,9 @@ declare module 'virtual:home-discovery' {
   const pool: DiscoverPool;
   export default pool;
 }
+
+// Generato da `scripts/vite/searchIndexPlugin.ts`: URL (asset con hash) dell'indice di ricerca per lingua SEO.
+declare module 'virtual:search-index' {
+  const urls: Record<'it' | 'en' | 'es' | 'fr', string>;
+  export default urls;
+}
