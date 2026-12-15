@@ -174,6 +174,13 @@ export const en = {
       resetSelections: 'Reset selections',
       filters: 'Filters',
       filtersAria: 'Open map filters',
+      fitView: 'Fit map to view',
+      fullscreenEnter: 'Enter full screen',
+      fullscreenExit: 'Exit full screen',
+    },
+    minimap: {
+      toggle: 'Minimap',
+      label: 'Overview map of the whole map',
     },
     tools: {
       rail: 'Map tools',

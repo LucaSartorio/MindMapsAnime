@@ -173,6 +173,13 @@ export const es = {
       resetSelections: 'Restablecer selección',
       filters: 'Filtros',
       filtersAria: 'Abrir los filtros del mapa',
+      fitView: 'Ajustar el mapa a la vista',
+      fullscreenEnter: 'Pantalla completa',
+      fullscreenExit: 'Salir de pantalla completa',
+    },
+    minimap: {
+      toggle: 'Minimapa',
+      label: 'Mapa general del mapa completo',
     },
     tools: {
       rail: 'Herramientas del mapa',

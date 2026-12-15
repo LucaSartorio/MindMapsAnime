@@ -1,4 +1,4 @@
-import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
+import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import {
   Background,
   BackgroundVariant,
@@ -36,6 +36,9 @@ import { MapEdge, type MapEdgeData } from './MapEdge';
 import { WorldMapBackground } from './WorldMapBackground';
 import { MapBoundaryOverlay } from './MapBoundaryOverlay';
 import { MapLabelsLayer } from './MapLabelsLayer';
+import { MapFitButton } from './MapFitButton';
+import { MapFullscreenButton } from './MapFullscreenButton';
+import { MapMiniMap, minimapImageUrl } from './MapMiniMap';
 import { markedPlaceIds } from '@/lib/mapMarkers';
 import { afterNextPaint } from '@/lib/afterNextPaint';
 import { MapPinFocusContext, createMapPinFocusStore } from './mapPinFocus';
@@ -45,6 +48,9 @@ import {
   MAP_FIT_PADDING,
   MAP_MAX_ZOOM,
   MAP_MIN_ZOOM,
+  fillHeightViewport,
+  isPhonePortrait,
+  phonePortraitMinZoom,
 } from '@/lib/mapViewport';
 
 const NODE_TYPES: NodeTypes = {
@@ -133,7 +139,8 @@ function InteractiveWorldMapInner({ dataset }: InteractiveWorldMapProps) {
   const resetSelections = useMapStore((s) => s.resetSelections);
   const setHoveredBoundary = useMapStore((s) => s.setHoveredBoundary);
   const openLocationModal = useUiStore((s) => s.openLocationModal);
-  const { fitView, setCenter, getZoom, fitBounds } = useReactFlow();
+  const { fitView, setViewport, setCenter, getZoom, fitBounds } = useReactFlow();
+  const containerRef = useRef<HTMLDivElement>(null);
   // Zoom corrente per il clustering. Quantizzato a passi di 0.05 così i cluster
   // si ricalcolano solo a soglie discrete (non a ogni frame di zoom/pinch). Il
   // selettore restituisce già il valore quantizzato: `useViewport` ri-renderizzava
@@ -442,16 +449,34 @@ function InteractiveWorldMapInner({ dataset }: InteractiveWorldMapProps) {
     return out;
   }, [route, dataset.locations, activeLevel.id, filters.showRoutes, visibleLayers, locale]);
 
-  // fitView al cambio level
-  useEffect(() => {
-    const id = setTimeout(() => fitView(FIT_VIEW_OPTIONS), 80);
-    return () => clearTimeout(id);
-  }, [activeLevel.id, fitView]);
+  // Inquadra il piano della mappa. Telefono in verticale: riempie l'altezza (vedi `fillHeightViewport`);
+  // altrove (desktop, landscape) resta il fitView di React Flow, invariato.
+  // Dimensioni del piano in un ref: `fitMap` resta stabile (gli effetti sotto non si rieseguono a ogni livello).
+  const levelDims = useRef({ width: activeLevel.width, height: activeLevel.height });
+  levelDims.current = { width: activeLevel.width, height: activeLevel.height };
+  const fitMap = useCallback(() => {
+    const el = containerRef.current;
+    if (el && isPhonePortrait()) {
+      const { width, height } = levelDims.current;
+      void setViewport(
+        fillHeightViewport(Math.round(width), Math.round(height), el.clientWidth, el.clientHeight),
+        { duration: FIT_VIEW_OPTIONS.duration },
+      );
+      return;
+    }
+    void fitView(FIT_VIEW_OPTIONS);
+  }, [fitView, setViewport]);
 
-  // fitView su reset esplicito
+  // fit al cambio level
   useEffect(() => {
-    fitView(FIT_VIEW_OPTIONS);
-  }, [viewportResetKey, fitView]);
+    const id = setTimeout(fitMap, 80);
+    return () => clearTimeout(id);
+  }, [activeLevel.id, fitMap]);
+
+  // fit su reset esplicito
+  useEffect(() => {
+    fitMap();
+  }, [viewportResetKey, fitMap]);
 
   // fitBounds sui nodi del percorso selezionato
   useEffect(() => {
@@ -566,11 +591,26 @@ function InteractiveWorldMapInner({ dataset }: InteractiveWorldMapProps) {
   // la stessa funzione del fitView di React Flow. Piano arrotondato al pixel come la
   // misura DOM del nodo di sfondo (es. 882.2204 → 882): così il fitView successivo
   // ritrova la stessa vista e non anima uno spostamento sub-pixel.
-  const containerRef = useRef<HTMLDivElement>(null);
   const [initialViewport, setInitialViewport] = useState<Viewport | null>(null);
+  // Telefono in verticale: decisa al mount (il `fitView` automatico di React Flow adatterebbe la larghezza)
+  // e zoom minimo abbassato quanto serve a vedere l'intera mappa più larga. `null` altrove: nessuna differenza.
+  const [phoneMinZoom, setPhoneMinZoom] = useState<number | null>(null);
   useLayoutEffect(() => {
     const el = containerRef.current;
     if (!el || initialViewport) return;
+    if (isPhonePortrait()) {
+      const widest = Math.max(...dataset.mapLevels.map((l) => Math.round(l.width)));
+      setPhoneMinZoom(phonePortraitMinZoom(widest, el.clientWidth));
+      setInitialViewport(
+        fillHeightViewport(
+          Math.round(activeLevel.width),
+          Math.round(activeLevel.height),
+          el.clientWidth,
+          el.clientHeight,
+        ),
+      );
+      return;
+    }
     setInitialViewport(
       getViewportForBounds(
         { x: 0, y: 0, width: Math.round(activeLevel.width), height: Math.round(activeLevel.height) },
@@ -581,7 +621,16 @@ function InteractiveWorldMapInner({ dataset }: InteractiveWorldMapProps) {
         MAP_FIT_PADDING,
       ),
     );
-  }, [initialViewport, activeLevel.width, activeLevel.height]);
+  }, [initialViewport, activeLevel.width, activeLevel.height, dataset.mapLevels]);
+
+  // Miniatura per la minimappa: raster del livello (la più piccola anteprima, se esiste); niente per i livelli senza immagine.
+  const levelAssetUrl = activeLevel.backgroundAssetId
+    ? dataset.assets.find((a) => a.id === activeLevel.backgroundAssetId)?.url
+    : undefined;
+  const minimapImage = useMemo(
+    () => (levelAssetUrl ? minimapImageUrl(levelAssetUrl, activeLevel.width, activeLevel.height) : undefined),
+    [levelAssetUrl, activeLevel.width, activeLevel.height],
+  );
 
   // Contro-scala dei pin: scritta sul DOM dei wrapper a ogni passo di zoom, non un re-render per pin.
   const [zoomScale] = useState(createMapZoomScale);
@@ -603,9 +652,9 @@ function InteractiveWorldMapInner({ dataset }: InteractiveWorldMapProps) {
           onNodeMouseEnter={handleNodeMouseEnter}
           onNodeMouseLeave={handleNodeMouseLeave}
           defaultViewport={initialViewport}
-          fitView
+          fitView={phoneMinZoom === null}
           fitViewOptions={FIT_VIEW_OPTIONS}
-          minZoom={MAP_MIN_ZOOM}
+          minZoom={phoneMinZoom ?? MAP_MIN_ZOOM}
           maxZoom={MAP_MAX_ZOOM}
           defaultEdgeOptions={{ type: 'map-edge' }}
           proOptions={{ hideAttribution: true }}
@@ -624,10 +673,15 @@ function InteractiveWorldMapInner({ dataset }: InteractiveWorldMapProps) {
           <Controls
             showInteractive={false}
             fitViewOptions={FIT_VIEW_OPTIONS}
+            showFitView={phoneMinZoom === null}
             position="top-left"
             className="!shadow-none"
             style={{ marginTop: 56 }}
-          />
+          >
+            {phoneMinZoom !== null && <MapFitButton onFit={fitMap} />}
+            <MapFullscreenButton />
+          </Controls>
+          <MapMiniMap imageUrl={minimapImage} />
         </ReactFlow>
       )}
     </div>

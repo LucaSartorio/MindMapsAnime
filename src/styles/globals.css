@@ -404,6 +404,14 @@ body,
     --map-pad-y: round(down, calc((100cqh - 100cqh / 1.18) / 2), 1px);
   }
 }
+/* Telefono in verticale: la mappa riempie l'altezza (stessa regola di `fillHeightViewport` in mapViewport.ts). */
+@media (max-width: 767.98px) and (orientation: portrait) {
+  @supports (width: 1cqw) {
+    .map-preview-img {
+      width: clamp(calc(var(--map-w) * 0.2px), calc(100cqh * var(--map-w) / var(--map-h)), calc(var(--map-w) * 3px));
+    }
+  }
+}
 
 /* Banner cookie aperto (UX-02): l'elemento del contenuto che riceve il focus
    viene portato sopra il banner, non lasciato sotto (WCAG 2.4.11). La variabile è

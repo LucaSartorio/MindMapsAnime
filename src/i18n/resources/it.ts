@@ -176,6 +176,13 @@ export const it = {
       resetSelections: 'Reset selezioni',
       filters: 'Filtri',
       filtersAria: 'Apri filtri mappa',
+      fitView: 'Inquadra la mappa',
+      fullscreenEnter: 'Schermo intero',
+      fullscreenExit: 'Esci da schermo intero',
+    },
+    minimap: {
+      toggle: 'Minimappa',
+      label: "Panoramica dell'intera mappa",
     },
     tools: {
       rail: 'Strumenti mappa',

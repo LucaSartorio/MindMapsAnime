@@ -88,7 +88,7 @@ export function ToolRail() {
           zoom) così non si sovrappone alla legenda in basso a sinistra. */}
       <nav
         aria-label={t('map.tools.rail')}
-        className="pointer-events-auto absolute left-3 top-36 z-10 hidden md:block"
+        className="pointer-events-auto absolute left-3 top-44 z-10 hidden md:block"
       >
         <div className="panel flex flex-col gap-1 p-1 shadow-panel">
           {panelTools.map((tool) => (

@@ -173,6 +173,13 @@ export const de = {
       resetSelections: 'Auswahl zurücksetzen',
       filters: 'Filter',
       filtersAria: 'Kartenfilter öffnen',
+      fitView: 'Karte einpassen',
+      fullscreenEnter: 'Vollbild',
+      fullscreenExit: 'Vollbild beenden',
+    },
+    minimap: {
+      toggle: 'Minikarte',
+      label: 'Übersichtskarte der gesamten Karte',
     },
     tools: {
       rail: 'Kartenwerkzeuge',

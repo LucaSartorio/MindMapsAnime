@@ -171,6 +171,13 @@ export const ja = {
       resetSelections: '選択をリセット',
       filters: 'フィルター',
       filtersAria: 'マップのフィルターを開く',
+      fitView: 'マップを画面に合わせる',
+      fullscreenEnter: '全画面表示',
+      fullscreenExit: '全画面表示を終了',
+    },
+    minimap: {
+      toggle: 'ミニマップ',
+      label: 'マップ全体の概観ミニマップ',
     },
     tools: {
       rail: 'マップツール',
