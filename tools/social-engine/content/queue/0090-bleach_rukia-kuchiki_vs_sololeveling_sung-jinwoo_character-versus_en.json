@@ -1,0 +1,22 @@
+{
+  "$schema": "../../schemas/social-content.schema.json",
+  "template": "characterVersus",
+  "anime": "bleach",
+  "subject": "rukia-kuchiki",
+  "opponent": {
+    "anime": "sololeveling",
+    "subject": "sung-jinwoo"
+  },
+  "locale": "en",
+  "hook": "Pick your side before the reveal: Rukia Kuchiki or Sung Jinwoo?",
+  "hookType": "challenge",
+  "hookId": "cv-challenge-1",
+  "cta": "Rukia Kuchiki or Sung Jinwoo? Tell us.",
+  "ctaType": "comment-pick-side",
+  "selection": {
+    "mode": "coldstart",
+    "score": 92.23,
+    "seed": "feed84:character-journey:blackclover:asta:part-01@en:samples0"
+  },
+  "notes": "growth selector (coldstart): coldstart: novelty +24.5, jitter +5.7; +12 main character"
+}
