@@ -109,20 +109,20 @@ export function StoryModePanel({ dataset }: StoryModePanelProps) {
     // Tab ma nascosti (UX-02). Tra sm e md lascia libera la bottom nav.
     <section
       aria-label={t('map.story.title')}
-      className="panel pointer-events-auto fixed z-[55] flex flex-col bg-ink-900/90 shadow-pop inset-x-0 bottom-0 max-h-[72vh] rounded-t-2xl border-t animate-slideUp sm:absolute sm:inset-x-auto sm:right-0 sm:top-0 sm:bottom-20 sm:max-h-none sm:w-[22rem] sm:rounded-none sm:rounded-l-2xl sm:border-l sm:border-t-0 sm:animate-slideInRight md:bottom-0"
+      className="panel pointer-events-auto fixed z-[55] flex flex-col bg-overlay shadow-pop inset-x-0 bottom-0 max-h-[72vh] rounded-t-2xl border-t animate-slideUp sm:absolute sm:inset-x-auto sm:right-0 sm:top-0 sm:bottom-20 sm:max-h-none sm:w-[22rem] sm:rounded-none sm:rounded-l-2xl sm:border-l sm:border-t-0 sm:animate-slideInRight md:bottom-0"
     >
-      <header className="flex shrink-0 items-start justify-between gap-3 border-b border-ink-700/60 px-4 py-3">
+      <header className="flex shrink-0 items-start justify-between gap-3 border-b border-line px-4 py-3">
         <div className="min-w-0">
-          <p className="font-mono text-[10px] uppercase tracking-widest text-chakra-300">
+          <p className="font-mono text-[10px] uppercase tracking-widest text-interactive">
             {t('map.story.title')}
           </p>
-          <h2 className="truncate font-display text-base text-ink-100">{arcName}</h2>
+          <h2 className="truncate font-display text-base text-fg">{arcName}</h2>
         </div>
         <button
           type="button"
           onClick={closeStory}
           aria-label={t('map.story.close')}
-          className="grid h-9 w-9 shrink-0 place-items-center rounded-md text-ink-300 transition hover:bg-ink-800/70 hover:text-fg-strong"
+          className="grid h-9 w-9 shrink-0 place-items-center rounded-md text-fg-muted transition hover:bg-surface-raised hover:text-fg-strong"
         >
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden>
             <line x1="18" y1="6" x2="6" y2="18" />
@@ -132,16 +132,16 @@ export function StoryModePanel({ dataset }: StoryModePanelProps) {
       </header>
 
       {events.length === 0 || !ev ? (
-        <div className="flex-1 p-4 text-sm text-ink-300">{t('map.story.empty')}</div>
+        <div className="flex-1 p-4 text-sm text-fg-muted">{t('map.story.empty')}</div>
       ) : (
         <div className="flex-1 overflow-auto px-4 py-4" aria-live="polite">
-          <p className="font-mono text-[10px] uppercase tracking-widest text-ink-300">
+          <p className="font-mono text-[10px] uppercase tracking-widest text-fg-muted">
             #{ev.order} · {getLocalizedText(ev.period, locale)}
           </p>
-          <h3 className="mt-1 font-display text-lg leading-tight text-ink-100">
+          <h3 className="mt-1 font-display text-lg leading-tight text-fg">
             {getLocalizedText(ev.title, locale)}
           </h3>
-          <p className="mt-2 text-sm leading-relaxed text-ink-200">
+          <p className="mt-2 text-sm leading-relaxed text-fg">
             {getLocalizedText(ev.description, locale)}
           </p>
 
@@ -149,14 +149,14 @@ export function StoryModePanel({ dataset }: StoryModePanelProps) {
             <button
               type="button"
               onClick={() => openLocation(loc.id)}
-              className="chip mt-3 hover:border-chakra-500/70 hover:text-fg-strong"
+              className="chip mt-3 hover:border-interactive hover:text-fg-strong"
             >
-              <span aria-hidden className="text-chakra-300">⌖</span>{' '}
+              <span aria-hidden className="text-interactive">⌖</span>{' '}
               {getLocalizedText(loc.localizedName, locale) || loc.name}
             </button>
           )}
           {!loc && (
-            <p className="mt-3 text-[11px] italic text-ink-300">{t('map.story.noLocation')}</p>
+            <p className="mt-3 text-[11px] italic text-fg-muted">{t('map.story.noLocation')}</p>
           )}
 
           {chars.length > 0 && (
@@ -166,7 +166,7 @@ export function StoryModePanel({ dataset }: StoryModePanelProps) {
                   key={c.id}
                   type="button"
                   onClick={() => openCharacter(c.id)}
-                  className="chip hover:border-chakra-500/70 hover:text-fg-strong"
+                  className="chip hover:border-interactive hover:text-fg-strong"
                 >
                   {getEntityDisplayName(c, locale)}
                 </button>
@@ -177,16 +177,16 @@ export function StoryModePanel({ dataset }: StoryModePanelProps) {
           <button
             type="button"
             onClick={() => openEvent(ev.id)}
-            className="mt-4 text-xs text-chakra-300 underline-offset-2 hover:text-chakra-200 hover:underline"
+            className="mt-4 text-xs text-interactive underline-offset-2 hover:text-fg-strong hover:underline"
           >
             {t('modals.eventLink')} →
           </button>
         </div>
       )}
 
-      <footer className="shrink-0 space-y-2 border-t border-ink-700/60 px-4 py-3">
+      <footer className="shrink-0 space-y-2 border-t border-line px-4 py-3">
         <div
-          className="h-1 overflow-hidden rounded-full bg-ink-700/60"
+          className="h-1 overflow-hidden rounded-full bg-line"
           role="progressbar"
           aria-label={t('map.story.title')}
           aria-valuemin={1}
@@ -194,12 +194,12 @@ export function StoryModePanel({ dataset }: StoryModePanelProps) {
           aria-valuenow={index + 1}
         >
           <div
-            className="h-full rounded-full bg-chakra-500 transition-all"
+            className="h-full rounded-full bg-interactive transition-all"
             style={{ width: `${((index + 1) / Math.max(1, events.length)) * 100}%` }}
           />
         </div>
         <div className="flex items-center gap-1.5">
-          <span className="mr-auto tabular-nums text-[11px] text-ink-300">
+          <span className="mr-auto tabular-nums text-[11px] text-fg-muted">
             {index + 1} / {events.length}
           </span>
           <button
@@ -207,7 +207,7 @@ export function StoryModePanel({ dataset }: StoryModePanelProps) {
             onClick={() => go(index - 1)}
             disabled={atStart}
             aria-label={t('map.story.prev')}
-            className="grid h-8 w-8 place-items-center rounded-md border border-ink-600/70 text-ink-100 transition hover:bg-ink-800/70 disabled:cursor-not-allowed disabled:opacity-40"
+            className="grid h-8 w-8 place-items-center rounded-md border border-line text-fg transition hover:bg-surface-raised disabled:cursor-not-allowed disabled:opacity-40"
           >
             <span aria-hidden>‹</span>
           </button>
@@ -227,7 +227,7 @@ export function StoryModePanel({ dataset }: StoryModePanelProps) {
             onClick={() => go(index + 1)}
             disabled={atEnd}
             aria-label={t('map.story.next')}
-            className="grid h-8 w-8 place-items-center rounded-md border border-ink-600/70 text-ink-100 transition hover:bg-ink-800/70 disabled:cursor-not-allowed disabled:opacity-40"
+            className="grid h-8 w-8 place-items-center rounded-md border border-line text-fg transition hover:bg-surface-raised disabled:cursor-not-allowed disabled:opacity-40"
           >
             <span aria-hidden>›</span>
           </button>

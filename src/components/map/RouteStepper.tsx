@@ -99,21 +99,21 @@ export function RouteStepper({
   return (
     <div className="panel-soft space-y-2 p-3">
       <div className="flex items-center justify-between gap-2">
-        <span className="font-mono text-[10px] uppercase tracking-widest text-chakra-300">
+        <span className="font-mono text-[10px] uppercase tracking-widest text-interactive">
           {t('modals.stepperTitle')}
         </span>
-        <span className="tabular-nums text-[11px] text-ink-300">
+        <span className="tabular-nums text-[11px] text-fg-muted">
           {index + 1} / {steps.length}
         </span>
       </div>
 
-      <p className="truncate text-sm text-ink-100">
-        <span className="mr-1.5 font-mono text-[11px] text-ink-300">#{current.order}</span>
+      <p className="truncate text-sm text-fg">
+        <span className="mr-1.5 font-mono text-[11px] text-fg-muted">#{current.order}</span>
         {currentName}
       </p>
 
       <div
-        className="h-1 overflow-hidden rounded-full bg-ink-700/60"
+        className="h-1 overflow-hidden rounded-full bg-line"
         role="progressbar"
         aria-label={t('modals.stepperTitle')}
         aria-valuemin={1}
@@ -121,7 +121,7 @@ export function RouteStepper({
         aria-valuenow={index + 1}
       >
         <div
-          className="h-full rounded-full bg-chakra-500 transition-all"
+          className="h-full rounded-full bg-interactive transition-all"
           style={{ width: `${((index + 1) / steps.length) * 100}%` }}
         />
       </div>
@@ -132,7 +132,7 @@ export function RouteStepper({
           onClick={() => go(index - 1)}
           disabled={atStart}
           aria-label={t('modals.stepperPrev')}
-          className="grid h-8 w-8 place-items-center rounded-md border border-ink-600/70 text-ink-100 transition hover:bg-ink-800/70 disabled:cursor-not-allowed disabled:opacity-40"
+          className="grid h-8 w-8 place-items-center rounded-md border border-line text-fg transition hover:bg-surface-raised disabled:cursor-not-allowed disabled:opacity-40"
         >
           <span aria-hidden>‹</span>
         </button>
@@ -152,7 +152,7 @@ export function RouteStepper({
           onClick={() => go(index + 1)}
           disabled={atEnd}
           aria-label={t('modals.stepperNext')}
-          className="grid h-8 w-8 place-items-center rounded-md border border-ink-600/70 text-ink-100 transition hover:bg-ink-800/70 disabled:cursor-not-allowed disabled:opacity-40"
+          className="grid h-8 w-8 place-items-center rounded-md border border-line text-fg transition hover:bg-surface-raised disabled:cursor-not-allowed disabled:opacity-40"
         >
           <span aria-hidden>›</span>
         </button>
