@@ -31,6 +31,7 @@ import {
   PAGINATED_CATEGORIES,
   categoryEntities,
   seoLocations,
+  worldHasCategory,
   type SeoCategory,
 } from './categories';
 import {
@@ -87,10 +88,8 @@ export function pageCountFor(dataset: WorldDataset, category: SeoCategory | 'tim
   return Math.max(1, Math.ceil(categoryEntities(dataset, category).length / DIRECTORY_PAGE_SIZE));
 }
 
-/** Una categoria esiste (indice + pagine) solo se il mondo ha almeno un'entità. */
-export function worldHasCategory(dataset: WorldDataset, category: SeoCategory): boolean {
-  return categoryEntities(dataset, category).length > 0;
-}
+// `worldHasCategory` vive in `categories.ts` (leggero: l'header lo usa senza trascinare questo modulo nell'entry).
+export { worldHasCategory };
 
 /** Path canonico di una pagina risolta. */
 export function pathOf(lang: SeoLocale, page: SeoPage): string {

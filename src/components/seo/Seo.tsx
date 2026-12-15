@@ -1,17 +1,9 @@
-import { useEffect, useMemo } from 'react';
+import { useEffect } from 'react';
 import { useLocation } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { useLocaleStore } from '@/store/useLocaleStore';
-import { getLoadedWorldDataset } from '@/data/registry';
 import { LOCALE_META } from '@/types/i18n';
-import {
-  buildPageMeta,
-  notFoundMeta,
-  resolveSeoPath,
-  type ResolvedPage,
-} from '@/seo/metadata';
-import { applyHead } from '@/seo/head';
-import { buildTabTitle } from '@/seo/tabTitle';
+import type { ResolvedPage } from '@/seo/metadata';
 import { useSeoLang } from '@/seo/useSeoLang';
 
 interface SeoProps {
@@ -28,6 +20,11 @@ interface SeoProps {
  * (`src/seo/metadata.ts`), la stessa funzione che il pre-rendering usa per
  * scrivere l'HTML statico — quindi title/canonical/hreflang coincidono sempre
  * fra HTML iniziale e DOM renderizzato. Non renderizza nulla.
+ *
+ * Il runtime (`src/seo/runtime.ts`) è un chunk separato caricato nell'effetto: non serve al primo render (il `<head>`
+ * è già nell'HTML) e resta fuori dal JavaScript critico. Un caricamento superato da una navigazione successiva
+ * viene scartato. Se il chunk non arriva (rete), il `<head>` resta quello della pagina precedente fino alla
+ * navigazione successiva, che lo richiede di nuovo: l'HTML servito ai crawler non ne dipende.
  */
 export function Seo({ resolved, notFound }: SeoProps) {
   const { pathname } = useLocation();
@@ -35,18 +32,18 @@ export function Seo({ resolved, notFound }: SeoProps) {
   const uiLocale = useLocaleStore((s) => s.locale);
   const { t } = useTranslation();
 
-  const page = useMemo(() => {
-    if (notFound) return null;
-    return resolved === undefined ? resolveSeoPath(pathname, getLoadedWorldDataset) : resolved;
-  }, [notFound, resolved, pathname]);
-  const meta = useMemo(() => (page ? buildPageMeta(page) : notFoundMeta(lang)), [page, lang]);
-  // Titolo della scheda del browser: breve, per sezione, nella lingua UI.
-  const tabTitle = useMemo(() => (page ? buildTabTitle(page, uiLocale, t) : null), [page, uiLocale, t]);
-
   useEffect(() => {
-    // `lang` dell'<html>: la lingua in cui l'utente legge l'interfaccia.
-    applyHead(meta, LOCALE_META[uiLocale].htmlLang, tabTitle);
-  }, [meta, uiLocale, tabTitle]);
+    let live = true;
+    import('@/seo/runtime').then(
+      (m) => {
+        if (live) m.syncHead({ pathname, lang, uiLocale, htmlLang: LOCALE_META[uiLocale].htmlLang, t, resolved, notFound });
+      },
+      () => undefined,
+    );
+    return () => {
+      live = false;
+    };
+  }, [pathname, lang, uiLocale, t, resolved, notFound]);
 
   return null;
 }

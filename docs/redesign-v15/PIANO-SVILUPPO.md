@@ -1562,7 +1562,49 @@ l'entry (164,1 KB brotli) più il chunk della lingua (15,1 KB).
 - P1+P2 insieme: 151,8 KB (−23,1, misurato).
 - Ordine consigliato: P1, poi la parte legale di P3, P2 in una milestone successiva.
 - **Con 12 B di margine, qualunque nuovo byte nel critico della home fa fallire `perf:budget`: almeno P1 va applicata
-  prima di aggiungere funzioni alla home.**
+  prima di aggiungere funzioni alla home.** (P1 applicata: vedi sotto.)
+
+### Ottimizzazione P1 del bundle della home (15 dicembre 2026, approvata dall'owner: «Applica P1»)
+
+**Applicata:**
+- Il runtime SEO del client (`resolveSeoPath`, `buildPageMeta`, `buildTabTitle`, `applyHead` e i moduli che
+  trascinano: stringhe, descrizioni, indici di traduzione) esce dall'entry.
+  - `<Seo>` lo carica con `import('@/seo/runtime')` nell'effetto, dopo l'idratazione, e scarta un caricamento
+    superato da una navigazione successiva.
+  - La logica è la stessa, spostata in `src/seo/runtime.ts`; `entry-server` e il prerender non cambiano.
+- `worldHasCategory` è ora in `src/seo/categories.ts`. `metadata.ts` lo importa e lo riesporta, così gli altri
+  import non cambiano; l'header lo prende da `categories.ts`.
+
+**Verifiche:**
+- `tsc -b` pulito; `test:seo` superato.
+- `npm run smoke` EXIT 0 (155 ✓, 0 ✗), con build completa:
+  - `seo:check` OK (17.275 pagine, 15.904 indicizzabili);
+  - `perf:budget` OK.
+- JavaScript critico (brotli):
+
+  | Tipo di pagina | Prima | Dopo | Budget |
+  |---|---|---|---|
+  | home | 175,0 | **164,3** (`/it`: 168.235 B, margine **10.965 B**) | 175 |
+  | mondo | 229,0 | 229,2 | 230 |
+  | mappa | 517,2 | 517,3 | 540 |
+
+  Il nuovo chunk condiviso `metadata` è precaricato dalle pagine dei mondi.
+- Ricostruzione completa del commit precedente confrontata con P1 su 17.276 file HTML: `<head>` (esclusi i tag
+  `modulepreload`/`script` dei moduli e gli hash degli asset) e `<body>` **identici byte per byte**.
+- Navigazione SPA con Playwright su 7 rotte (mondo, categoria, scheda, 404, about, mappa `/it`, home): canonical,
+  robots, description e hreflang dopo la navigazione client uguali all'HTML prerenderizzato; 0 errori di pagina.
+- Compromesso noto: durante la navigazione SPA il `<head>` si aggiorna un attimo dopo (il tempo di un `import()`,
+  in cache dopo la prima volta). Non tocca l'HTML servito ai crawler.
+- Review indipendente `seo-growth-engineer`: approva con note.
+  - Verificati: metadati solo da `buildPageMeta`, sicurezza SSR, 404, nessun import circolare, gestione delle
+    navigazioni rapide.
+  - Note recepite: documentazione aggiornata (`docs/ARCHITECTURE.md`, `docs/SEO.md`); compromesso del chunk non
+    caricato annotato in `Seo.tsx`. Se manca la rete, il `<head>` resta quello della pagina precedente fino alla
+    navigazione successiva; l'HTML servito ai crawler non cambia.
+  - Lasciata aperta: retry o `vite:preloadError`, da valutare in M9.
+- Non eseguiti:
+  - `perf:interactions` e Lighthouse (non sono gate; da includere nel confronto M9 con la baseline M1);
+  - audit a11y: l'interfaccia non è cambiata.
 
 ## Milestone applicative (solo dopo gate M0/M1)
 

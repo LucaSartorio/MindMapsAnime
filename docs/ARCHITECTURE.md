@@ -699,7 +699,8 @@ metadata, and every indexable entity has a stable URL. The whole layer lives in 
   sitemap all use it. Unknown paths must render `NotFoundPage` (real 404 via `404.html`) — never a
   silent `<Navigate>` to the map (soft-404).
 - **Metadata** come only from `buildPageMeta` (title/description in `src/seo/strings.ts`, IT/EN),
-  applied by `<Seo resolved=… />` on the client and `renderHeadHtml` at build. Do not add
+  applied by `<Seo resolved=… />` on the client (through the lazy `src/seo/runtime.ts` chunk, loaded in its effect
+  after hydration so the SEO runtime stays out of the home entry) and `renderHeadHtml` at build. Do not add
   `<title>`/meta/canonical tags anywhere else (managed tags carry `data-seo`).
   **Browser-tab title** (`buildTabTitle`, `src/seo/tabTitle.ts`): after hydration `<Seo>` sets `document.title`
   to a short, per-section label in the UI language ("Mappe interattive" on the home, "Naruto — Mappa",

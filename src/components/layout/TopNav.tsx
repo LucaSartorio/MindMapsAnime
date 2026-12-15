@@ -16,7 +16,7 @@ import { ThemeSwitcher } from '@/components/theme/ThemeSwitcher';
 import { LanguageSwitcher } from '@/components/i18n/LanguageSwitcher';
 import { useSeoLang } from '@/seo/useSeoLang';
 import { HOME_DISCOVER_ID, HOME_MULTIVERSE_ID, HOME_WORLDS_ID, categoryPath, homeDiscoverPath, homeMultiversePath, homePath, homeWorldsPath, isInfoHubPage, langFromPath, mapPath, parseSeoPath, staticPagePath, worldPath } from '@/seo/paths';
-import { worldHasCategory } from '@/seo/metadata';
+import { worldHasCategory } from '@/seo/categories';
 
 /** Evento con cui altri componenti (bottom bar mobile) chiedono l'apertura della ricerca dell'header. */
 export const OPEN_SEARCH_EVENT = 'animapverse:open-search';
