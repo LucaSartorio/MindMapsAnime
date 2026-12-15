@@ -1631,6 +1631,66 @@ async function main() {
         report(kept && recovered && node && errs.length === 0, `chunk della rotta assente al boot: HTML intatto ${kept}, poi idratato ${recovered} senza mismatch ${node}, errori ${errs.length}`);
         await ctx.close();
       }
+
+      // F. Runtime SEO (chunk lazy): i primi caricamenti falliscono, poi riesce (retry controllato); il <head> segue la
+      //    navigazione client-side. G. Chunk lento + tre navigazioni rapide: vale solo l'ultima, anche dopo l'arrivo
+      //    ritardato delle risposte (nessuna scrittura obsoleta).
+      {
+        const runtimeChunk = /\/assets\/runtime-[\w-]+\.js$/;
+        const headOf = (p: import('playwright').Page) =>
+          p.evaluate(() => ({ canonical: document.querySelector('link[rel="canonical"]')?.getAttribute('href') ?? '', title: document.title }));
+        const goClient = (p: import('playwright').Page, href: string) =>
+          p.evaluate((h) => {
+            const a = [...document.querySelectorAll('a[href]')].find((x) => x.getAttribute('href') === h) as HTMLElement | undefined;
+            a?.click();
+            return !!a;
+          }, href);
+        for (const mode of ['retry', 'rapide'] as const) {
+          const ctx = await browser.newContext({ serviceWorkers: 'block' });
+          await ctx.addInitScript({ content: consent });
+          const p = await ctx.newPage();
+          const errs: string[] = [];
+          p.on('pageerror', (e) => errs.push(e.message));
+          let seen = 0;
+          let blocked = mode === 'retry';
+          await p.route(runtimeChunk, async (r) => {
+            seen += 1;
+            if (mode === 'retry') return blocked ? r.abort('internetdisconnected') : r.continue();
+            await new Promise((res) => setTimeout(res, 1_500));
+            return r.continue().catch(() => undefined);
+          });
+          await p.goto(`${BASE}/en`, { waitUntil: 'load', timeout: 30_000 });
+          await p.waitForFunction(
+            (l) => [...document.querySelectorAll('button[aria-haspopup="listbox"]')].some((b) => (b.getAttribute('aria-label') ?? '').startsWith(`${l}:`)),
+            EN_UI.theme.label,
+            { timeout: 15_000 },
+          );
+          const links = ['/en/naruto', '/en/one-piece', '/en/bleach'];
+          let clicked = true;
+          if (mode === 'retry') {
+            clicked = await goClient(p, '/en/naruto');
+            await p.waitForTimeout(300); // il primo tentativo della navigazione è già fallito: la rete torna ora
+            blocked = false;
+          }
+          else {
+            // Tre navigazioni client ravvicinate (history + popstate, intercettate dal router) anche senza link comuni.
+            clicked = await goClient(p, links[0]);
+            for (const h of links.slice(1)) {
+              await p.waitForTimeout(150);
+              await p.evaluate((x) => { history.pushState({}, '', x); window.dispatchEvent(new PopStateEvent('popstate')); }, h);
+            }
+          }
+          const last = mode === 'retry' ? '/en/naruto' : links[links.length - 1];
+          const ok = await p
+            .waitForFunction((x) => document.querySelector('link[rel="canonical"]')?.getAttribute('href')?.endsWith(x), last, { timeout: 8_000 })
+            .then(() => true, () => false);
+          await p.waitForTimeout(mode === 'retry' ? 0 : 3_000);
+          const after = await headOf(p);
+          const stable = after.canonical.endsWith(last);
+          report(clicked && ok && stable && errs.length === 0, `runtime SEO: ${mode === 'retry' ? 'retry' : 'navigazioni rapide'} (richieste al chunk ${seen}, canonical ${after.canonical}, titolo «${after.title}», errori ${errs.length})`);
+          await ctx.close();
+        }
+      }
     }
 
     // Scene 3D pubbliche (`available`) nella build di produzione: pulsante nella scheda, nessun byte 3D prima del

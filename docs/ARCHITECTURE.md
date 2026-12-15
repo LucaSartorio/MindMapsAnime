@@ -700,7 +700,7 @@ metadata, and every indexable entity has a stable URL. The whole layer lives in 
   silent `<Navigate>` to the map (soft-404).
 - **Metadata** come only from `buildPageMeta` (title/description in `src/seo/strings.ts`, IT/EN),
   applied by `<Seo resolved=… />` on the client (through the lazy `src/seo/runtime.ts` chunk, loaded in its effect
-  after hydration so the SEO runtime stays out of the home entry) and `renderHeadHtml` at build. Do not add
+  after hydration so the SEO runtime stays out of the home entry; a failed load is retried at 600 ms and 3 s, then on the next navigation and on `online`, and a ticket counter lets only the latest request write the head) and `renderHeadHtml` at build. Do not add
   `<title>`/meta/canonical tags anywhere else (managed tags carry `data-seo`).
   **Browser-tab title** (`buildTabTitle`, `src/seo/tabTitle.ts`): after hydration `<Seo>` sets `document.title`
   to a short, per-section label in the UI language ("Mappe interattive" on the home, "Naruto — Mappa",

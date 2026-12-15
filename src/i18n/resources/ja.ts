@@ -144,7 +144,7 @@ export const ja = {
     multiverseRandom: 'ランダムな世界',
     multiverseSearchLabel: 'マルチバース内の世界を探す',
     multiverseSearchPlaceholder: '世界を探す…',
-    multiverseSearchCount: '見つかった世界: {{count}}',
+    multiverseSearchCount: '見つかった世界: {{count}} 件',
     multiverseSearchNone: '世界が見つかりません',
     multiverseLockedName: '{{name}}（近日公開・ロック中）',
     multiversePreview: '世界のプレビュー',

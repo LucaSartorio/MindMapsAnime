@@ -13,6 +13,47 @@ interface SeoProps {
   notFound?: boolean;
 }
 
+type Runtime = typeof import('@/seo/runtime');
+type SyncInput = Parameters<Runtime['syncHead']>[0];
+
+const RETRY_MS = [600, 3000];
+let cached: Promise<Runtime> | null = null;
+let ticket = 0;
+let retryLater: (() => void) | null = null;
+let listening = false;
+
+const loadRuntime = () =>
+  (cached ??= import('@/seo/runtime').catch((e) => {
+    cached = null; // un import() fallito va richiesto da capo
+    throw e;
+  }));
+
+function requestSync(input: SyncInput) {
+  const mine = ++ticket;
+  if (!listening) {
+    listening = true;
+    window.addEventListener('online', () => retryLater?.());
+  }
+  const run = async () => {
+    retryLater = null;
+    for (let i = 0; mine === ticket; i++) {
+      let m: Runtime;
+      try {
+        m = await loadRuntime();
+      } catch {
+        // Solo il caricamento si ritenta; un errore di `syncHead` risale come prima.
+        if (i >= RETRY_MS.length) break;
+        await new Promise((r) => setTimeout(r, RETRY_MS[i]));
+        continue;
+      }
+      if (mine === ticket) m.syncHead(input);
+      return;
+    }
+    if (mine === ticket) retryLater = run;
+  };
+  void run();
+}
+
 /**
  * Sincronizza il `<head>` con la pagina corrente durante la navigazione SPA.
  *
@@ -22,9 +63,10 @@ interface SeoProps {
  * fra HTML iniziale e DOM renderizzato. Non renderizza nulla.
  *
  * Il runtime (`src/seo/runtime.ts`) è un chunk separato caricato nell'effetto: non serve al primo render (il `<head>`
- * è già nell'HTML) e resta fuori dal JavaScript critico. Un caricamento superato da una navigazione successiva
- * viene scartato. Se il chunk non arriva (rete), il `<head>` resta quello della pagina precedente fino alla
- * navigazione successiva, che lo richiede di nuovo: l'HTML servito ai crawler non ne dipende.
+ * è già nell'HTML) e resta fuori dal JavaScript critico. Se il caricamento fallisce (rete) si riprova con attese
+ * crescenti (600 ms, 3 s), poi alla navigazione successiva e al ritorno online. Ogni richiesta prende un ticket: solo
+ * l'ultima può scrivere il `<head>`, quindi un caricamento lento, un retry tardivo o uno smontaggio non applicano
+ * mai metadati obsoleti. L'HTML servito ai crawler non dipende da questo modulo.
  */
 export function Seo({ resolved, notFound }: SeoProps) {
   const { pathname } = useLocation();
@@ -33,15 +75,10 @@ export function Seo({ resolved, notFound }: SeoProps) {
   const { t } = useTranslation();
 
   useEffect(() => {
-    let live = true;
-    import('@/seo/runtime').then(
-      (m) => {
-        if (live) m.syncHead({ pathname, lang, uiLocale, htmlLang: LOCALE_META[uiLocale].htmlLang, t, resolved, notFound });
-      },
-      () => undefined,
-    );
+    requestSync({ pathname, lang, uiLocale, htmlLang: LOCALE_META[uiLocale].htmlLang, t, resolved, notFound });
     return () => {
-      live = false;
+      ticket++;
+      retryLater = null;
     };
   }, [pathname, lang, uiLocale, t, resolved, notFound]);
 

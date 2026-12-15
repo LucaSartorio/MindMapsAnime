@@ -160,7 +160,7 @@ export const fr = {
     multiverseFilterAll: 'Tous',
     multiverseAvailable: 'Disponibles',
     multiverseAvailableWorld: 'Monde disponible',
-    multiverseLegendNote: 'Orbites visuelles, pas des liens canoniques',
+    multiverseLegendNote: 'Orbites visuelles, pas de liens canoniques',
     aboutCta: 'Consultez la page À propos pour en savoir plus sur le projet.',
     exploreMap: 'Explorer la carte',
     comingSoon: 'Bientôt disponible',

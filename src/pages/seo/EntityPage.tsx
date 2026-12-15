@@ -45,7 +45,7 @@ import {
 import { EntityImage } from '@/components/common/EntityImage';
 import type { EntityImageKind } from '@/utils/entityImage';
 import { CATEGORY_ENTITY_TYPE, seoLocations, type SeoCategory } from '@/seo/categories';
-import { getSeoEntity, seoEntityName, type ResolvedPage } from '@/seo/metadata';
+import { getSeoEntity, seoEntityName, type ResolvedPage } from '@/seo/pages';
 import { categoryPath, entityPath, mapDeepLink } from '@/seo/paths';
 import { eventPath, refPath, sortedEvents } from '@/seo/links';
 import { markerEventsAt, presentMapMarkers } from '@/lib/mapMarkers';
