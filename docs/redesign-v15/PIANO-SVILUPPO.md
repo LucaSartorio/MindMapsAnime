@@ -1093,6 +1093,113 @@ misurata sia durante l'animazione di apertura sia a fine animazione. Non si cons
   - screenshot a 320, 390, 768, 1366 e 2560 px e su mobile in orizzontale, confrontati con V15;
   - review QA e verifica in sola lettura del collegamento 3D (`3d-world-engineer`).
 
+### Esito M6 (15 dicembre 2026; in attesa dell'approvazione dell'owner)
+
+**Commit:**
+- `52f590a` M6-0: recupero del margine CSS, senza cambi visivi.
+- `0d56124` M6-A: inquadratura in verticale, schermo intero, minimappa, contrasto del drawer.
+- `8d0a218` M6-B1: barra degli strumenti, selettore dei livelli, indicatori, legenda, percorsi, drawer e controlli in
+  token V15.
+- `30f4563` M6-B2: timeline, stepper dei percorsi, modalità storia, scheda del luogo e guida della mappa in token V15.
+- `a262bdf` Correzioni dalla review QA.
+- Commit di chiusura: questo esito.
+
+**M6-0 — margine CSS** (CSS bloccante da 13.281 a 12.952 B brotli; margine da 31 a 360 B):
+- rimossi `MapControls` e `IconButton`, non montati da nessuna parte;
+- riformulati due commenti che facevano generare classi Tailwind inesistenti nel markup;
+- `max-w-[48rem]` → `max-w-3xl` e `max-w-[24rem]` → `max-w-sm` (valori identici);
+- gli stili del canvas React Flow (override, pin attenuati, controlli, minimappa) sono in `src/styles/map-canvas.css`,
+  caricato con il chunk lazy di React Flow. Il canvas monta solo dopo il boot e l'HTML pre-renderizzato non ha nodi
+  React Flow; ciò che l'SSR rende resta in `globals.css`;
+- 24 screenshot prima/dopo identici al pixel (due temi, 1366 e 390 px; mappa, luogo, grafo delle relazioni, home,
+  panoramica, elenco); regole spostate verificate attive a runtime.
+
+**Contrasto intermittente del drawer «livelli» nel tema chiaro: causa trovata, non un falso positivo.**
+- Misura: axe `color-contrast` a 0, 50, 100, 200 e 400 ms dall'apertura e a riposo, 20 corse per istante
+  (`/en/naruto/map`, 1280 px, tema chiaro).
+- Prima: violazioni in 0/20, 8/20, 20/20, 19/20, 0/20 e 0/20 corse. Le intestazioni delle sezioni scendevano a
+  2,41:1 (#8a90a3 su #525356) e l'eyebrow a 3,45:1.
+- Causa: il pannello `.panel` era traslucido (`ink-900/70`) sopra lo scrim in dissolvenza, sopra una mappa chiara; a
+  metà dissolvenza il fondo composto è un grigio intermedio. L'audit lo coglieva solo quando misurava durante
+  l'animazione.
+- Correzione: pannello del `Drawer` opaco (`bg-overlay`), come vuole `frontend.md` per i pannelli sopra la mappa.
+  Dopo: 0 violazioni su 120 campioni; `ONLY='layers drawer'` 6 corse su 6 pulite. L'audit non è stato modificato.
+
+**Mappa:**
+- **Telefono in verticale:** la vista iniziale, il cambio di livello e il pulsante «inquadra» riempiono l'altezza,
+  centrata, con pan per il resto (`fillHeightViewport` in `mapViewport.ts`). Lo zoom minimo scende sotto 0,2 solo
+  quanto serve a vedere per intero la mappa più larga sul lato corto. L'anteprima statica occupa lo stesso rettangolo
+  (scarto massimo 0,2 px). Desktop e orizzontale invariati: geometria dei 10 mondi identica byte per byte al
+  riferimento, sia nella vista iniziale sia con un percorso aperto (`?route=`).
+- **Schermo intero:** ultimo pulsante dei controlli di zoom, su `documentElement` (barra, pannelli e modali restano
+  usabili), reso solo dove l'API esiste (non su iPhone Safari) e dopo l'idratazione; etichetta entra/esci.
+- **Minimappa:** solo da 1024×600 in su, quindi non sui telefoni in orizzontale; aperta all'avvio da 1280×720,
+  altrimenti chiusa; pulsante con `aria-expanded`. Mostra il raster del livello e il riquadro della vista, non i pin.
+- **Controlli:** etichette di zoom, inquadra e minimappa nelle sei lingue (prima i tre pulsanti di React Flow erano in
+  inglese in ogni lingua); pulsanti a 44 px sotto `md`.
+- **Barra degli strumenti desktop:** 32 px più in basso per i quattro pulsanti di zoom; sugli schermi bassi il
+  pannello scorre, così ogni strumento resta raggiungibile. Prima, a 844×390, «Aiuto» e «Deseleziona» erano già fuori
+  dallo schermo.
+
+**Interfaccia V15** (token semantici al posto di `ink`/`chakra`/`ember`; struttura, ARIA, chiavi i18n, posizioni e
+dimensioni invariate):
+- barra degli strumenti, selettore dei livelli, indicatore di modalità, breadcrumb del focus;
+- `FloatingPanel`, legenda, percorsi, drawer di filtri e livelli, controlli React Flow;
+- timeline e bottom sheet, card degli eventi, stepper dei percorsi, modalità storia, scheda del luogo, guida della
+  mappa;
+- pannelli sopra la mappa opachi (`bg-overlay`); accento `interactive`, percorsi in `brand`;
+- testo informativo in `fg`, `fg-muted` solo per icone e righe attenuate (regola di `frontend.md`);
+- la card attiva della timeline ha un anello di 2 px e `aria-current`, quindi lo stato non è solo cromatico;
+- invariati: simboli narrativi, `LOCATION_TYPE_COLOR`, badge del Poneglyph, ordine di tappe ed eventi, launcher 3D;
+- la mappa resta uno scope `.theme-dark`, scura nei due temi del sito. Le primitive condivise `.btn-*`, `.chip` e
+  `.panel-soft` sono ancora legacy e migrano con le primitive.
+
+**Risultati finali (albero `a262bdf`):**
+- `npm run smoke`: EXIT 0, 145 ✓, 0 ✗.
+- `seo:check` invariato: 17.267 pagine, 15.896 indicizzabili, 1.040.161 link interni (stesso valore del giorno, vedi
+  M5). Mai eseguito `seo:baseline`.
+- `perf:budget` OK, budget invariati:
+  - JS critico home 172,7 KiB / 175, mondo 226,5 / 230, mappa 514,7 / 540;
+  - CSS 13.012 B brotli su 13.312 (300 B di margine; inizio M6: 13.281, margine 31 B);
+  - CSS lazy della mappa 3.051 B brotli.
+- `audit:a11y`: 50/50 scenari senza violazioni nel tema scuro e nel chiaro.
+- `audit:contrast`: 0 testi insufficienti e 0 da verificare nei due temi.
+- `validate:i18n`, `validate:3d`, `tsc -b` OK; `npm run test:3d`: 48/48 (build con le scene 3D attive).
+- Geometria della mappa (nodi, pin, confini, tracciati) dei 10 mondi a 1366×860, vista iniziale e `?route=`:
+  identica al riferimento registrato su `a41e03f`.
+- Latenza delle interazioni A/B (CPU 4×, mobile 412×823, due round alternati da 3 corse, `a41e03f` contro M6,
+  mediane):
+
+  | Scenario | `a41e03f` | M6 |
+  |---|---|---|
+  | apertura pin | 152 e 160 ms | 168 e 152 ms |
+  | zoom | 112 e 120 ms | 176 e 176 ms |
+  | entità → mappa | 64 e 56 ms | 48 e 64 ms |
+  | hub → mappa | 48 e 48 ms | 48 e 48 ms |
+
+  Lo zoom su telefono costa circa 60 ms in più, tutti nel paint (presentation da circa 100 a 165 ms; elaborazione JS
+  4–5 ms contro 6–7). Causa: con la vista che riempie l'altezza, lo stesso raster (2977 px) è dipinto a 1532 px di
+  larghezza invece di 400 (circa 14 volte i pixel), mentre i nodi visibili scendono da 30 a 26. È l'effetto diretto
+  della decisione 3 dell'owner; resta sotto i 200 ms. Desktop non misurato da questo script (vista invariata).
+- Screenshot del gate a 320, 390, 768, 1366 e 2560 px e a 844×390, nei due temi (scratchpad, non committati).
+
+**Review:**
+- QA: nessun blocco. Corretti 1 (inquadratura dopo una rotazione), 3 (minimappa), 4 (etichette in inglese),
+  5 (stato solo cromatico), 6 (`fg-muted` su testo informativo), 7 (schermo intero); 2 (barra fuori schermo su schermi
+  bassi, preesistente) mitigato con lo scorrimento.
+- 3D (sola lettura): PASS. Nessun import di Three.js fuori dal launcher; il pulsante 3D della scheda luogo è invariato e
+  carica il viewer solo al clic. Nota: con la mappa a schermo intero il primo Esc esce dallo schermo intero e il
+  secondo chiude il viewer; il pulsante di chiusura funziona sempre.
+
+**Da decidere o verificare (owner):**
+- Su telefono in verticale `?route=` ora inquadra il percorso; prima il fit generale lo sovrascriveva, e su desktop
+  succede ancora (comportamento invariato, confermato dalla geometria).
+- Il costo di paint dello zoom su telefono (+60 ms) è il prezzo della vista a tutta altezza.
+- La minimappa da 1280×720 è aperta all'avvio e copre l'angolo in alto a destra del piano; nessun pin coperto nella
+  vista iniziale.
+- Restano per M9: test su dispositivi fisici (schermo intero su Safari, rotazione, Esc), migrazione delle primitive
+  legacy condivise.
+
 ## Milestone applicative (solo dopo gate M0/M1)
 
 | M | Scope | Owner/reviewer | Gate aggiuntivo |
