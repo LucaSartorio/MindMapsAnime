@@ -1093,7 +1093,7 @@ misurata sia durante l'animazione di apertura sia a fine animazione. Non si cons
   - screenshot a 320, 390, 768, 1366 e 2560 px e su mobile in orizzontale, confrontati con V15;
   - review QA e verifica in sola lettura del collegamento 3D (`3d-world-engineer`).
 
-### Esito M6 (15 dicembre 2026; in attesa dell'approvazione dell'owner)
+### Esito M6 (15 dicembre 2026; approvato dall'owner il 15 dicembre, inclusi i tre punti «Da decidere»)
 
 **Commit:**
 - `52f590a` M6-0: recupero del margine CSS, senza cambi visivi.
@@ -1191,7 +1191,7 @@ dimensioni invariate):
   carica il viewer solo al clic. Nota: con la mappa a schermo intero il primo Esc esce dallo schermo intero e il
   secondo chiude il viewer; il pulsante di chiusura funziona sempre.
 
-**Da decidere o verificare (owner):**
+**Punti sottoposti all'owner (approvati con M6):**
 - Su telefono in verticale `?route=` ora inquadra il percorso; prima il fit generale lo sovrascriveva, e su desktop
   succede ancora (comportamento invariato, confermato dalla geometria).
 - Il costo di paint dello zoom su telefono (+60 ms) è il prezzo della vista a tutta altezza.
