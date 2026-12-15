@@ -13,6 +13,7 @@ import { Breadcrumbs } from '@/components/seo/Breadcrumbs';
 import { SectionHeading } from '@/components/seo/SectionHeading';
 import { Dash, SCRIM_DESKTOP, SCRIM_MOBILE } from '@/components/home/homeStyle';
 import { cn } from '@/lib/cn';
+import { useRecordVisit } from '@/components/myuniverse/FavouriteButton';
 import { LinkCards, Section, SeeAll, SourceNote } from './parts';
 import { worldHeroArt } from './worldHeroArt';
 import { OtherWorldMaps } from '@/components/seo/OtherWorldMaps';
@@ -32,6 +33,8 @@ export function WorldLandingPage({ resolved, dataset }: { resolved: ResolvedPage
   const lang = resolved.lang;
   const world = dataset.world;
   const title = getLocalizedText(world.title, locale);
+  // Cronologia di My Universe: dopo l'idratazione, in un effect.
+  useRecordVisit({ path: resolved.path, kind: 'world', worldId: world.id, slug: '', name: title });
   const factionsTerm = getFactionsTerm(world, locale, t('nav.clansFactions'));
   const abilityTerm = getAbilityTerm(world, locale);
   const image = worldMapImage(dataset);

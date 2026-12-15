@@ -13,6 +13,7 @@ import { cn } from '@/lib/cn';
 import { mapPath, worldPath } from '@/seo/paths';
 import { useSeoLang } from '@/seo/useSeoLang';
 import { WorldRoute } from '@/routes/lazyPages';
+import { FavouriteButton } from '@/components/myuniverse/FavouriteButton';
 import { LOGO_LEGIBILITY } from './homeStyle';
 
 interface WorldCardProps {
@@ -121,12 +122,12 @@ function WorldCover({ world, eager, featured }: { world: AnimeWorld; eager?: boo
 }
 
 /**
- * Card di un mondo disponibile. Struttura (pronta per il pulsante "salva" di M7):
+ * Card di un mondo disponibile. Struttura:
  *   <li>  (contenitore relativo, bordo e hover)
  *     <Link>  UN solo link nativo che copre la card → landing del mondo (tasto centrale / nuova scheda ok)
+ *     <button>  "preferito" (M7-B): FRATELLO del link, angolo in alto a destra 44×44; neutro fino all'idratazione
  *     <Link>  "Mappa": link diretto a `/map` (SEO-05), FRATELLO del precedente, mai annidato
  *   </li>
- * Un futuro pulsante "salva" sarà un altro fratello nello stesso angolo.
  */
 export function WorldCard({ world, eager, featured, hidden, index }: WorldCardProps) {
   const { t } = useTranslation();
@@ -174,7 +175,6 @@ export function WorldCard({ world, eager, featured, hidden, index }: WorldCardPr
               {t('home.card3dBadge')}
             </span>
           )}
-          {/* Angolo in alto a destra (44×44) lasciato vuoto: riservato al pulsante "preferito" di M7. */}
           <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-page via-page/75 to-transparent px-4 pb-3 pt-10">
             {world.subtitle && (
               <p className="font-mono text-[11px] uppercase tracking-[0.08em] text-fg line-clamp-1">
@@ -213,6 +213,8 @@ export function WorldCard({ world, eager, featured, hidden, index }: WorldCardPr
           </div>
         </div>
       </Link>
+      {/* Preferito: angolo 44×44 riservato (alto a destra della copertina), FRATELLO del link — mai annidato. */}
+      <FavouriteButton category="worlds" worldId={world.id} name={title} variant="card" />
       <Link
         to={mapPath(lang, world)}
         className="absolute bottom-3 right-3 inline-flex h-9 w-9 items-center justify-center rounded-lg border border-line bg-surface-raised text-fg-strong hover:border-interactive focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-interactive"

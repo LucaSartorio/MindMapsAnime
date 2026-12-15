@@ -56,6 +56,9 @@ import { FamilyTreeSvg } from '@/components/family/FamilyTreeSvg';
 import { FactionGroups, FactionSuccessions } from '@/components/factions/FactionStructure';
 import { characterBattles } from '@/lib/battles';
 import { familyTree } from '@/lib/familyTree';
+import { FavouriteButton, useRecordVisit } from '@/components/myuniverse/FavouriteButton';
+import type { FavCategory, HistoryKind } from '@/lib/myUniverseCore';
+import { entitySlug } from '@/seo/slug';
 import { FactList, MapCta, PageShell, RefLinks, Section, SourceNote } from './parts';
 
 const MAP_KIND = {
@@ -74,6 +77,14 @@ const IMAGE_KIND: Partial<Record<SeoCategory, EntityImageKind>> = {
   factions: 'clan',
   arcs: 'arc',
   abilities: 'jutsu',
+};
+
+/** Categorie con preferito e cronologia (My Universe): categoria SEO → categoria preferiti e tipo di cronologia. */
+const MY_UNIVERSE: Partial<Record<SeoCategory, { fav: FavCategory; kind: HistoryKind }>> = {
+  characters: { fav: 'characters', kind: 'character' },
+  locations: { fav: 'locations', kind: 'location' },
+  factions: { fav: 'factions', kind: 'faction' },
+  abilities: { fav: 'abilities', kind: 'ability' },
 };
 
 const REL_LIMIT = 80;
@@ -111,6 +122,10 @@ export function EntityPage({
   const world = dataset.world;
   const worldTitle = getLocalizedText(world.title, locale);
   const name = seoEntityName(dataset, category, id, locale);
+  const mine = MY_UNIVERSE[category];
+  const mySlug = mine ? entitySlug(dataset, category, id) : undefined;
+  // Cronologia (solo dopo l'idratazione, in un effect): la pagina visitata entra nella cronologia di My Universe.
+  useRecordVisit(mine && mySlug ? { path: resolved.path, kind: mine.kind, worldId: world.id, slug: mySlug, name } : null);
   const graph = buildWorldGraph(dataset);
   const ctx = getGraphContextForEntity(graph, { type: CATEGORY_ENTITY_TYPE[category], id });
   const text = (v: Localizable | undefined) => getLocalizedText(v, locale);
@@ -596,6 +611,7 @@ export function EntityPage({
           <Link to={categoryPath(lang, dataset, category)} className="btn border border-line bg-surface text-fg-strong hover:border-wa-ui inline-flex">
             {t('seoPages.allOf', { label: pluralLabel })}
           </Link>
+          {mine && mySlug && <FavouriteButton category={mine.fav} worldId={world.id} slug={mySlug} name={name} variant="inline" />}
         </>
       }
       mediaFirst

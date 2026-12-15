@@ -440,6 +440,55 @@ async function main() {
       );
     }
 
+    // My Universe (M7-B): preferito su una card mondo (fratello del link), persistenza dopo il reload, pannello lazy
+    // (nessun chunk prima dell'intento), mondo elencato nel pannello, Esc → focus sull'icona.
+    {
+      const mctx = await browser.newContext({ viewport: { width: 1280, height: 800 } });
+      await mctx.addInitScript(
+        `try{localStorage.setItem('animeInteractiveMaps.cookieConsent',JSON.stringify({necessary:true,analytics:false,timestamp:new Date().toISOString(),version:2}));localStorage.setItem('animeInteractiveMaps.onboarding.v1','1')}catch(e){}`,
+      );
+      const mp = await mctx.newPage();
+      const drawerRequests: string[] = [];
+      mp.on('request', (r) => {
+        if (/MyUniverseDrawer/.test(r.url())) drawerRequests.push(r.url());
+      });
+      await mp.goto(`${BASE}/en`, { waitUntil: 'networkidle', timeout: 30_000 });
+      const idleDrawer = drawerRequests.length;
+      const card = mp.locator('li[data-catalog-index] button[aria-pressed]').first();
+      await card.waitFor({ timeout: 10_000 });
+      const neutralFirst = (await card.getAttribute('aria-pressed')) === 'false';
+      const sibling = await card.evaluate((b) => !b.closest('a') && !!b.parentElement?.querySelector(':scope > a'));
+      const box = await card.boundingBox();
+      const targetOk = !!box && box.width >= 44 && box.height >= 44;
+      const label = (await card.getAttribute('aria-label')) ?? '';
+      const worldTitle = label.replace(/^Favourite:\s*/, '');
+      await card.click();
+      const pressed = (await card.getAttribute('aria-pressed')) === 'true';
+      await mp.reload({ waitUntil: 'networkidle' });
+      const again = mp.locator('li[data-catalog-index] button[aria-pressed]').first();
+      const persisted = await again.waitFor({ timeout: 10_000 }).then(
+        async () => {
+          await mp.waitForFunction(() => document.querySelector('li[data-catalog-index] button[aria-pressed="true"]'), null, { timeout: 5_000 }).catch(() => {});
+          return (await again.getAttribute('aria-pressed')) === 'true';
+        },
+        () => false,
+      );
+      const opener = mp.getByRole('button', { name: 'My Universe' });
+      await opener.hover();
+      await opener.click();
+      const dialog = mp.getByRole('dialog', { name: 'My Universe' });
+      const opened = await dialog.waitFor({ state: 'visible', timeout: 10_000 }).then(() => true, () => false);
+      const listed = opened && (await dialog.getByRole('link', { name: worldTitle }).first().waitFor({ timeout: 10_000 }).then(() => true, () => false));
+      await mp.keyboard.press('Escape');
+      const closedFocus = await mp.waitForFunction(() => document.activeElement?.getAttribute('aria-label') === 'My Universe', null, { timeout: 5_000 }).then(() => true, () => false);
+      await mctx.close();
+      const ok = idleDrawer === 0 && drawerRequests.length >= 1 && neutralFirst && sibling && targetOk && pressed && persisted && opened && listed && closedFocus;
+      if (!ok) failures += 1;
+      console.log(
+        `${ok ? '✓' : '✗'} My Universe: chunk prima dell'intento=${idleDrawer} · dopo=${drawerRequests.length} · card neutra=${neutralFirst} fratello del link=${sibling} 44px=${targetOk} · premuto=${pressed} dopo reload=${persisted} · pannello=${opened} elenca "${worldTitle}"=${listed} · Esc→focus icona=${closedFocus}`,
+      );
+    }
+
     // HTTP: 404 reale (niente soft-404) e redirect legacy.
     {
       const r404 = await fetch(`${BASE}/questo-url-non-esiste-123`, { redirect: 'manual' });

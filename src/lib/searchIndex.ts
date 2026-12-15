@@ -35,6 +35,9 @@ export function decodeSlug(slug: string | number, name: string, aliases?: string
   return slug === '' ? slugify(name) : slug;
 }
 
+/** Tipi proponibili da "Sorprendimi" (M7-B): mondi, personaggi, luoghi, abilità. */
+export const SURPRISE_KINDS: readonly IndexKind[] = ['world', 'character', 'location', 'jutsu'];
+
 export interface SearchIndexWorld {
   id: string;
   title: string;
@@ -49,6 +52,11 @@ export interface SearchIndexFile {
   lang: string;
   worlds: SearchIndexWorld[];
   e: IndexEntryRaw[];
+  /**
+   * Pagine di `SURPRISE_KINDS` ESCLUSE da "Sorprendimi" perché non `isIndexable` nella lingua dell'indice (deciso al
+   * build, mai a runtime): indici di `e` crescenti, codificati a differenze dal precedente. Assente = nessuna esclusa.
+   */
+  x?: number[];
 }
 
 interface PreparedKey {
@@ -63,6 +71,10 @@ interface PreparedEntry {
   worldIdx: number;
   name: string;
   href: string;
+  /** Slug pubblicato dell'entità (`''` per un mondo). */
+  slug: string;
+  /** Pagina indicizzabile e di un tipo di `SURPRISE_KINDS` (complemento del marcatore `x` dell'indice). */
+  eligible: boolean;
   keys: PreparedKey[];
 }
 
@@ -163,7 +175,13 @@ function prepKey(raw: string, weight: number): PreparedKey | null {
 /** Normalizza l'indice scaricato una volta sola (nomi e alias già piegati per il confronto). */
 export function prepareIndex(file: SearchIndexFile): PreparedIndex {
   const entries: PreparedEntry[] = [];
-  for (const [k, w, name, slug, aliases] of file.e) {
+  const excluded = new Set<number>();
+  let acc = 0;
+  for (const d of file.x ?? []) {
+    acc += d;
+    excluded.add(acc);
+  }
+  for (const [i, [k, w, name, slug, aliases]] of file.e.entries()) {
     const world = file.worlds[w];
     const kind = INDEX_KINDS[k];
     if (!world || !kind) continue;
@@ -174,7 +192,18 @@ export function prepareIndex(file: SearchIndexFile): PreparedIndex {
       const key = prepKey(a, ALIAS_WEIGHT);
       if (key && !keys.some((x) => x.text === key.text)) keys.push(key);
     }
-    if (keys.length) entries.push({ kind, worldIdx: w, name, href: kind === 'world' ? world.base : `${world.base}/${INDEX_CATEGORY[kind]}/${decodeSlug(slug, name, aliases)}`, keys });
+    if (keys.length) {
+      const slugText = kind === 'world' ? '' : decodeSlug(slug, name, aliases);
+      entries.push({
+        kind,
+        worldIdx: w,
+        name,
+        href: kind === 'world' ? world.base : `${world.base}/${INDEX_CATEGORY[kind]}/${slugText}`,
+        slug: slugText,
+        eligible: SURPRISE_KINDS.includes(kind) && !excluded.has(i),
+        keys,
+      });
+    }
   }
   return { worlds: file.worlds, entries };
 }

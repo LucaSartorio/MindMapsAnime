@@ -30,6 +30,14 @@ function prefetchSearch(lang: SeoLocale) {
   import('@/components/search/searchIndexClient').then((m) => m.prefetchSearchIndex(lang), () => undefined);
 }
 
+/** My Universe (M7-B): pannello laterale lazy, caricato solo al clic (hover/focus sull'icona lo anticipano). */
+const MyUniverseDrawer = lazyWithPreload(() =>
+  import('@/components/myuniverse/MyUniverseDrawer').then((m) => m.MyUniverseDrawer),
+);
+const prefetchUniverse = () => {
+  MyUniverseDrawer.preload().catch(() => undefined);
+};
+
 type ParsedPath = ReturnType<typeof parseSeoPath>;
 
 /**
@@ -85,6 +93,9 @@ export function TopNav() {
   const [searchMounted, setSearchMounted] = useState(false);
   const [searchShown, setSearchShown] = useState(false);
   const searchRef = useRef<HTMLDivElement>(null);
+  // My Universe: montato al primo clic (chunk lazy), poi resta nel DOM `inert` quando è chiuso.
+  const [universeMounted, setUniverseMounted] = useState(false);
+  const [universeOpen, setUniverseOpen] = useState(false);
 
   const lang = useSeoLang();
   const parsed = parseSeoPath(location.pathname);
@@ -189,6 +200,7 @@ export function TopNav() {
   ];
 
   return (
+    <>
     <header className="app-header sticky top-0 z-30 border-b border-line bg-nav/90 backdrop-blur-md">
       <div className="topnav-bar mx-auto flex w-full max-w-[1920px] items-center py-2.5">
         {/* SINISTRA: logo + selettore universo (mai compressi). */}
@@ -303,6 +315,24 @@ export function TopNav() {
                 </div>
               )}
             </div>
+          <button
+            type="button"
+            onClick={() => {
+              setUniverseMounted(true);
+              setUniverseOpen(true);
+            }}
+            onPointerEnter={prefetchUniverse}
+            onFocus={prefetchUniverse}
+            aria-haspopup="dialog"
+            aria-expanded={universeOpen}
+            aria-label={t('myUniverse.open')}
+            title={t('myUniverse.open')}
+            className={iconClass}
+          >
+            <svg aria-hidden viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" className="h-[18px] w-[18px]">
+              <path d="M6 3h12v18l-6-4-6 4z" />
+            </svg>
+          </button>
           <Link
             to={staticPagePath(lang, 'about')}
             aria-label={t('nav.about')}
@@ -315,17 +345,6 @@ export function TopNav() {
               <circle cx="12" cy="7.75" r="0.6" fill="currentColor" />
             </svg>
           </Link>
-          <button
-            type="button"
-            onClick={openReport}
-            aria-label={t('nav.report')}
-            title={t('nav.reportTitle')}
-            className={cn(iconClass, 'max-md:hidden')}
-          >
-            <svg aria-hidden viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" className="h-[18px] w-[18px]">
-              <path d="M5 21V4h11l-1.5 4L16 12H5" />
-            </svg>
-          </button>
           <ThemeSwitcher />
           <LanguageSwitcher />
           <button
@@ -455,5 +474,12 @@ export function TopNav() {
         </nav>
       )}
     </header>
+    {/* Fuori dall'<header> (backdrop-filter crea un contenitore per i `fixed`): il pannello copre il viewport. */}
+    {universeMounted && (
+      <Suspense fallback={null}>
+        <MyUniverseDrawer open={universeOpen} onClose={() => setUniverseOpen(false)} />
+      </Suspense>
+    )}
+    </>
   );
 }

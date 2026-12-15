@@ -3,6 +3,8 @@ import { useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import type { WorldDataset } from '@/types';
 import { Modal } from '@/components/common/Modal';
+import { FavouriteButton } from '@/components/myuniverse/FavouriteButton';
+import { entitySlug } from '@/seo/slug';
 import { Tabs, type TabItem } from '@/components/common/Tabs';
 import { Badge } from '@/components/common/Badge';
 import { Button } from '@/components/common/Button';
@@ -460,6 +462,16 @@ export function LocationDetailsModal({
       }
       footer={
         <>
+          {/* Luogo preferito (My Universe): stessa chiave della pagina del luogo (slug pubblicato). */}
+          {entitySlug(dataset, 'locations', location.id) && (
+            <FavouriteButton
+              category="locations"
+              worldId={dataset.world.id}
+              slug={entitySlug(dataset, 'locations', location.id)}
+              name={locName}
+              variant="inline"
+            />
+          )}
           {/* Renders only for locations with an enabled 3D scene (none in production builds today). */}
           <Explorer3DButton worldId={dataset.world.id} locationId={location.id} onOpen={close} />
           {location.subMapLevelId && (

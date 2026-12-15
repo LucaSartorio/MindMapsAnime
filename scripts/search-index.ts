@@ -23,10 +23,10 @@ import { getEntityDisplayName, getLocalizedText } from '../src/utils/localizatio
 import { SEO_LOCALES, type SeoLocale } from '../src/seo/config';
 import { categoryEntities, type SeoCategory } from '../src/seo/categories';
 import { entityPath, worldPath } from '../src/seo/paths';
-import { resolveSeoPath } from '../src/seo/metadata';
+import { isIndexable, resolveSeoPath } from '../src/seo/metadata';
 import { getAbilityTerm } from '../src/lib/worldConfig';
 import { slugify } from '../src/seo/slug';
-import { INDEX_CATEGORY, decodeSlug, INDEX_KINDS, foldText, type IndexEntryRaw, type IndexKind, type SearchIndexFile } from '../src/lib/searchIndex';
+import { INDEX_CATEGORY, SURPRISE_KINDS, decodeSlug, INDEX_KINDS, foldText, type IndexEntryRaw, type IndexKind, type SearchIndexFile } from '../src/lib/searchIndex';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const OUT_DIR = join(ROOT, 'node_modules', '.cache', 'animapverse', 'search-index');
@@ -101,8 +101,17 @@ async function main() {
     const file: SearchIndexFile = { v: 1, lang, worlds: [], e: [] };
     const counts: Record<string, number> = {};
     let skipped = 0;
-    const exists = (path: string, d: WorldDataset | undefined) =>
-      !!resolveSeoPath(path, (slug) => (d && slug === d.world.slug ? d : undefined));
+    // Indici (in `file.e`) delle pagine di `SURPRISE_KINDS` NON `isIndexable` (stessa regola di sitemap/home:
+    // contenuto sufficiente e testo davvero nella lingua della pagina): sono la minoranza, quindi l'elenco è corto.
+    const excluded: number[] = [];
+    let eligible = 0;
+    const resolve = (path: string, d: WorldDataset | undefined) =>
+      resolveSeoPath(path, (slug) => (d && slug === d.world.slug ? d : undefined));
+    const exists = (path: string, d: WorldDataset | undefined) => !!resolve(path, d);
+    const indexable = (path: string, d: WorldDataset | undefined) => {
+      const r = resolve(path, d);
+      return !!r && isIndexable(r);
+    };
 
     worlds.forEach((w, wi) => {
       const d = datasets.get(w.id)!;
@@ -110,6 +119,8 @@ async function main() {
       file.worlds.push({ id: w.id, title: getLocalizedText(w.title, lang), term: getAbilityTerm(w, lang), base });
       if (exists(base, d)) {
         const k = INDEX_KINDS.indexOf('world');
+        if (indexable(base, d)) eligible += 1;
+        else excluded.push(file.e.length);
         file.e.push([k, wi, getLocalizedText(w.title, lang), '', aliasesOf({ name: w.title, title: w.title }, getLocalizedText(w.title, lang), lang)]);
         counts.world = (counts.world ?? 0) + 1;
       } else skipped += 1;
@@ -136,12 +147,19 @@ async function main() {
           const code: string | number = slugify(name) === slug ? '' : ai >= 0 ? ai : slug;
           const row: IndexEntryRaw = aliases.length ? [INDEX_KINDS.indexOf(kind), wi, name, code, aliases] : [INDEX_KINDS.indexOf(kind), wi, name, code];
           if (decodeSlug(code, name, aliases) !== slug) throw new Error(`search-index: slug codec mismatch for ${path}`);
+          if ((SURPRISE_KINDS as readonly IndexKind[]).includes(kind)) {
+            if (indexable(path, d)) eligible += 1;
+            else excluded.push(file.e.length);
+          }
           file.e.push(row);
           counts[kind] = (counts[kind] ?? 0) + 1;
         }
       }
     });
 
+    // `x`: indici delle pagine NON candidate, a differenze (crescenti): compatto e senza ripetere i nomi.
+    file.x = excluded.map((v, i) => v - (i ? excluded[i - 1] : 0));
+    counts.surprise = eligible;
     const json = JSON.stringify(file);
     const path = join(OUT_DIR, `search-index.${lang}.json`);
     writeFileSync(path, json);

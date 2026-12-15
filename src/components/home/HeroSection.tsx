@@ -6,6 +6,7 @@ import { useLocaleStore } from '@/store/useLocaleStore';
 import { getLocalizedText } from '@/utils/localization';
 import { homeWorldsPath, worldPath } from '@/seo/paths';
 import { useSeoLang } from '@/seo/useSeoLang';
+import { SurpriseButton } from '@/components/myuniverse/SurpriseButton';
 import { Dash, SCRIM_DESKTOP, SCRIM_MOBILE } from './homeStyle';
 
 /**
@@ -89,6 +90,7 @@ export function HeroSection() {
           >
             {t('home.heroCta')} <span aria-hidden>→</span>
           </Link>
+          <SurpriseButton className="inline-flex min-h-11 items-center gap-2 rounded-lg border border-line bg-page/80 px-5 font-semibold text-fg-strong hover:border-interactive focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-interactive" />
         </div>
 
         {world && (
