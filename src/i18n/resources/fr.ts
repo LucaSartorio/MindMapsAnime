@@ -804,7 +804,7 @@ export const fr = {
         bullets: [
           'Données de navigation : les systèmes informatiques et les procédures logicielles nécessaires au fonctionnement du site acquièrent, dans le cadre de leur exploitation normale, certaines données dont la transmission est implicite à l’usage des protocoles Internet (par ex. adresses IP, type de navigateur, système d’exploitation, date et heure de la requête). Ces données sont traitées par l’hébergeur à des fins techniques et de sécurité.',
           'Données recueillies via les outils d’analyse : uniquement avec votre consentement, des statistiques agrégées et anonymes sur l’utilisation des pages (Vercel Analytics et Speed Insights).',
-          'Préférences enregistrées localement : la langue sélectionnée, le thème d’affichage (clair ou sombre, s’il est choisi) et les choix relatifs aux cookies, conservés dans le navigateur via localStorage ; ils ne sont transmis ni au responsable ni à des tiers.',
+          'Préférences et données enregistrées localement : la langue sélectionnée, le thème d’affichage (clair ou sombre, s’il est choisi), les choix relatifs aux cookies et, si vous utilisez My Universe, vos favoris et l’historique des 30 dernières fiches consultées (désactivable et effaçable à tout moment), conservés dans le navigateur via localStorage ; ils ne sont transmis ni au responsable ni à des tiers. La sauvegarde au format JSON est créée et lue uniquement sur votre appareil.',
           'Données fournies via le formulaire de signalement (« Signaler un bug / proposer une amélioration ») : nom (facultatif), adresse e-mail (facultative) et contenu du signalement, fournis volontairement par l’utilisateur.',
         ],
       },
@@ -905,7 +905,9 @@ export const fr = {
         bullets: [
           'mémoriser la langue sélectionnée par l’utilisateur ;',
           'mémoriser le thème d’affichage choisi par l’utilisateur (clair ou sombre ; avec « Automatique », la préférence de thème n’est pas enregistrée) ;',
-          'mémoriser les choix exprimés en matière de cookies, afin de ne pas réafficher la bannière à chaque visite.',
+          'mémoriser les choix exprimés en matière de cookies, afin de ne pas réafficher la bannière à chaque visite ;',
+          'conserver les favoris enregistrés dans My Universe ;',
+          'conserver l’historique des 30 dernières fiches consultées, que vous pouvez désactiver ou effacer dans My Universe.',
         ],
       },
       {

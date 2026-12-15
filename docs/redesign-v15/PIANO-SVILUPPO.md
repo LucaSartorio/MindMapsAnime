@@ -1321,7 +1321,8 @@ resta nell'header perché il footer sottile di `/map` non lo contiene.
   storia è attivo (scelta prudente anti-spoiler);
 - un preferito il cui slug venisse ritirato resta visibile come slug, senza link, e si può rimuovere.
 
-**Punti sottoposti all'owner** (M7 approvata, inclusa la modifica all'header; i punti 1 e 3 restano da confermare):
+**Punti sottoposti all'owner** (tutti approvati il 15 dicembre: M7, header, testo privacy e cookie applicato nelle
+sei lingue, i due script in `package.json` senza cambiare la catena di `build`):
 1. testo aggiornato di informativa privacy e cookie policy (sei lingue) per preferiti e cronologia: non ancora
    applicato, in attesa di approvazione;
 2. header: icona About sostituita da My Universe, «Segnala» mantenuto;

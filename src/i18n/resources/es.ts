@@ -804,7 +804,7 @@ export const es = {
         bullets: [
           'Datos de navegación: los sistemas informáticos y los procedimientos de software que hacen funcionar el sitio adquieren, en su funcionamiento normal, ciertos datos cuya transmisión es implícita en el uso de los protocolos de Internet (por ejemplo, direcciones IP, tipo de navegador, sistema operativo, fecha y hora de la solicitud). Estos datos son tratados por el proveedor de alojamiento con fines técnicos y de seguridad.',
           'Datos recogidos mediante herramientas de análisis: solo con tu consentimiento, estadísticas agregadas y anónimas sobre el uso de las páginas (Vercel Analytics y Speed Insights).',
-          'Preferencias guardadas localmente: el idioma seleccionado, el tema visual (claro u oscuro, si se elige) y las decisiones sobre cookies, almacenadas en el navegador mediante localStorage; no se transmiten al responsable ni a terceros.',
+          'Preferencias y datos guardados localmente: el idioma seleccionado, el tema visual (claro u oscuro, si se elige), las decisiones sobre cookies y, si usas My Universe, tus favoritos y el historial de las últimas 30 fichas visitadas (puede desactivarse y borrarse en cualquier momento), almacenados en el navegador mediante localStorage; no se transmiten al responsable ni a terceros. La copia de seguridad en JSON se crea y se lee solo en tu dispositivo.',
           'Datos facilitados a través del formulario de reporte («Reportar un error / proponer una mejora»): nombre (opcional), dirección de correo electrónico (opcional) y el contenido del reporte, proporcionados voluntariamente por el usuario.',
         ],
       },
@@ -905,7 +905,9 @@ export const es = {
         bullets: [
           'recordar el idioma seleccionado por el usuario;',
           'recordar el tema visual elegido por el usuario (claro u oscuro; con «Automático» no se guarda la preferencia de tema);',
-          'recordar las decisiones tomadas en materia de cookies, para no volver a mostrar el aviso en cada visita.',
+          'recordar las decisiones tomadas en materia de cookies, para no volver a mostrar el aviso en cada visita;',
+          'guardar los favoritos guardados en My Universe;',
+          'guardar el historial de las últimas 30 fichas visitadas, que puedes desactivar o borrar en My Universe.',
         ],
       },
       {

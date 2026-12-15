@@ -810,7 +810,7 @@ export const it = {
         bullets: [
           'Dati di navigazione: i sistemi informatici e le procedure software preposte al funzionamento del sito acquisiscono, nel normale esercizio, alcuni dati la cui trasmissione è implicita nell’uso dei protocolli di Internet (es. indirizzi IP, tipo di browser, sistema operativo, data e ora della richiesta). Tali dati sono trattati dal fornitore di hosting per finalità tecniche e di sicurezza.',
           'Dati raccolti tramite strumenti di analisi: solo previo consenso, statistiche aggregate e anonime sull’utilizzo delle pagine (Vercel Analytics e Speed Insights).',
-          'Preferenze salvate localmente: lingua selezionata, tema grafico (chiaro o scuro, se scelto) e scelte sui cookie, memorizzate nel browser tramite localStorage; non vengono trasmesse al Titolare né a terzi.',
+          'Preferenze e dati salvati localmente: lingua selezionata, tema grafico (chiaro o scuro, se scelto), scelte sui cookie e, se usi My Universe, i preferiti e la cronologia delle ultime 30 schede visitate (disattivabile e cancellabile in qualsiasi momento), memorizzati nel browser tramite localStorage; non vengono trasmessi al Titolare né a terzi. Il backup in formato JSON viene creato e letto solo sul tuo dispositivo.',
           'Dati conferiti tramite il modulo di segnalazione ("Segnala un bug / Proponi miglioria"): nome (facoltativo), indirizzo email (facoltativo) e il contenuto della segnalazione, forniti volontariamente dall’utente.',
         ],
       },
@@ -911,7 +911,9 @@ export const it = {
         bullets: [
           'memorizzare la lingua selezionata dall’utente;',
           'memorizzare il tema grafico scelto dall’utente (chiaro o scuro; con «Automatico» la preferenza del tema non viene salvata);',
-          'memorizzare le scelte espresse in materia di cookie, per non riproporre il banner ad ogni visita.',
+          'memorizzare le scelte espresse in materia di cookie, per non riproporre il banner ad ogni visita;',
+          'memorizzare i preferiti salvati in My Universe;',
+          'memorizzare la cronologia delle ultime 30 schede visitate, che puoi disattivare o cancellare in My Universe.',
         ],
       },
       {

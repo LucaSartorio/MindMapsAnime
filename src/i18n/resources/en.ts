@@ -805,7 +805,7 @@ export const en = {
         bullets: [
           'Browsing data: the computer systems and software procedures used to operate the site acquire, during their normal operation, certain data whose transmission is implicit in the use of Internet protocols (e.g. IP addresses, browser type, operating system, date and time of the request). Such data is processed by the hosting provider for technical and security purposes.',
           'Data collected through analytics tools: only with your consent, aggregated and anonymous statistics on page usage (Vercel Analytics and Speed Insights).',
-          'Preferences stored locally: the selected language, the colour theme (light or dark, if chosen) and cookie choices, stored in the browser via localStorage; they are not transmitted to the Controller or to third parties.',
+          'Preferences and data stored locally: the selected language, the colour theme (light or dark, if chosen), cookie choices and, if you use My Universe, your favourites and the history of the last 30 pages visited (it can be turned off and cleared at any time), stored in the browser via localStorage; they are not transmitted to the Controller or to third parties. The JSON backup is created and read only on your device.',
           'Data provided through the report form ("Report a bug / suggest an improvement"): name (optional), email address (optional) and the content of the report, provided voluntarily by the user.',
         ],
       },
@@ -906,7 +906,9 @@ export const en = {
         bullets: [
           'store the language selected by the user;',
           'store the colour theme chosen by the user (light or dark; with "Automatic" the theme preference is not stored);',
-          'store the choices made regarding cookies, so the banner is not shown again on every visit.',
+          'store the choices made regarding cookies, so the banner is not shown again on every visit;',
+          'store the favourites saved in My Universe;',
+          'store the history of the last 30 pages visited, which you can turn off or clear in My Universe.',
         ],
       },
       {
