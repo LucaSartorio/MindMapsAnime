@@ -501,7 +501,7 @@ export function EntityPage({
               const title = text(s.title ?? s.label) || getEntityDisplayName(loc, locale);
               return (
                 <li key={`${s.order}-${s.locationId}`} className="flex gap-3 rounded-lg border border-line bg-page p-3">
-                  <span aria-hidden className="grid h-7 w-7 shrink-0 place-items-center rounded-full bg-chakra-500/20 text-xs text-chakra-100">
+                  <span aria-hidden className="grid h-7 w-7 shrink-0 place-items-center rounded-full bg-interactive/20 text-xs text-fg-strong">
                     {s.order}
                   </span>
                   <div className="min-w-0 text-sm space-y-0.5">

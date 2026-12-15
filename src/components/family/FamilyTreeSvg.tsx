@@ -86,7 +86,7 @@ export function FamilyTreeSvg({
         marriage.push(`M${row[i].x + BOX_W},${row[i].y + BOX_H / 2} H${row[i + 1].x}`);
 
   return (
-    <div className="overflow-x-auto rounded-lg border border-ink-700/60 bg-ink-950/60 p-2">
+    <div className="overflow-x-auto rounded-lg border border-line bg-page p-2">
       <svg
         viewBox={`0 0 ${width} ${height}`}
         width={width}
@@ -95,8 +95,8 @@ export function FamilyTreeSvg({
         aria-label={t('familyTree.aria', { name: name(tree.self) })}
         role="group"
       >
-        <path d={lines.join(' ')} fill="none" className="stroke-ink-600" strokeWidth={1.5} />
-        <path d={marriage.join(' ')} fill="none" className="stroke-ember-500" strokeWidth={1.5} strokeDasharray="4 3" />
+        <path d={lines.join(' ')} fill="none" className="stroke-line" strokeWidth={1.5} />
+        <path d={marriage.join(' ')} fill="none" className="stroke-brand" strokeWidth={1.5} strokeDasharray="4 3" />
         {boxes.flat().map((b) => {
           const isSelf = b.id === tree.self;
           const label = name(b.id);
@@ -108,7 +108,7 @@ export function FamilyTreeSvg({
                 width={BOX_W}
                 height={BOX_H}
                 rx={6}
-                className={isSelf ? 'fill-ember-900 stroke-ember-500' : 'fill-ink-900 stroke-ink-600'}
+                className={isSelf ? 'fill-surface-raised stroke-brand' : 'fill-surface stroke-line'}
                 strokeWidth={isSelf ? 1.5 : 1}
               />
               <text
@@ -117,7 +117,7 @@ export function FamilyTreeSvg({
                 textAnchor="middle"
                 fontSize={12}
                 fontWeight={isSelf ? 700 : 400}
-                className={isSelf ? 'fill-ember-100' : 'fill-ink-100'}
+                className={isSelf ? 'fill-fg-strong' : 'fill-fg'}
               >
                 {clip(label)}
               </text>
@@ -130,7 +130,7 @@ export function FamilyTreeSvg({
             <a
               key={b.id}
               href={href}
-              className="cursor-pointer [&_rect]:hover:stroke-chakra-400 focus:outline-none [&_rect]:focus-visible:stroke-chakra-300"
+              className="cursor-pointer [&_rect]:hover:stroke-interactive focus:outline-none [&_rect]:focus-visible:stroke-interactive"
               onClick={(e) => {
                 if (!onSelect) return;
                 e.preventDefault();

@@ -76,7 +76,7 @@ export function FeaturedStrip({ title, hint, items }: FeaturedStripProps) {
                     {t.caption}
                   </p>
                 )}
-                <h3 className="font-display text-base sm:text-lg leading-tight line-clamp-2 drop-shadow">
+                <h3 className="font-sans font-bold text-base sm:text-lg leading-tight line-clamp-2 drop-shadow">
                   {t.title}
                 </h3>
                 {t.subtitle && (

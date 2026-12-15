@@ -540,6 +540,9 @@ export function MultiverseView() {
 
   const onPointerDown = (e: ReactPointerEvent<HTMLDivElement>) => {
     if (e.pointerType === 'mouse' && e.button !== 0) return;
+    // Un puntatore primario arriva solo quando non ce n'è nessun altro attivo: voci rimaste (pressione rilasciata
+    // fuori dall'area, mouse + touch sui dispositivi ibridi) sono residui e non devono trasformare un tocco in pinch.
+    if (e.isPrimary) pointers.current.clear();
     pointers.current.set(e.pointerId, { x: e.clientX, y: e.clientY });
     movedRef.current = false;
     cancelAnimationFrame(tweenRef.current);
@@ -558,6 +561,8 @@ export function MultiverseView() {
   const onPointerMove = (e: ReactPointerEvent<HTMLDivElement>) => {
     const tracked = pointers.current.get(e.pointerId);
     if (!tracked) return;
+    // Mouse rilasciato fuori dall'area (nessun pointerup qui): senza tasto premuto non si trascina.
+    if (e.pointerType === 'mouse' && e.buttons === 0) return onPointerEnd(e);
     pointers.current.set(e.pointerId, { x: e.clientX, y: e.clientY });
     if (pointers.current.size === 2) {
       const [a, b] = [...pointers.current.values()];

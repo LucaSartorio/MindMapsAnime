@@ -47,23 +47,23 @@ export function BattleList({
 
   return (
     <div className="space-y-2">
-      <p className="text-sm text-ink-200">{t('battles.record', record)}</p>
+      <p className="text-sm text-fg">{t('battles.record', record)}</p>
       <ol className="space-y-1.5">
         {battles.map((b) => (
-          <li key={b.event.id} className="flex items-start gap-2 text-sm text-ink-200">
+          <li key={b.event.id} className="flex items-start gap-2 text-sm text-fg">
             <Badge variant={VARIANT[b.result]} className="shrink-0 mt-0.5">
               {t(`battles.${b.result}`)}
             </Badge>
             <span className="min-w-0">
               {renderEvent(b.event, getLocalizedText(b.event.title, locale))}
               {b.opponents.length > 0 && (
-                <span className="text-ink-300">
+                <span className="text-fg-muted">
                   {' '}
                   · {t('battles.vs')} {names(b.opponents)}
                 </span>
               )}
               {b.allies.length > 0 && (
-                <span className="text-ink-300">
+                <span className="text-fg-muted">
                   {' '}
                   · {t('battles.with')} {names(b.allies)}
                 </span>
@@ -101,12 +101,12 @@ export function BattleOutcomeLine({
         </span>
       ));
   return (
-    <p className="text-sm text-ink-200">
-      <strong className="text-ember-300">{t('battles.outcome')}:</strong>{' '}
+    <p className="text-sm text-fg">
+      <strong className="text-brand">{t('battles.outcome')}:</strong>{' '}
       {b.winner !== undefined ? (
         <>
           {t('battles.wins')} {side(b.sides[b.winner])}
-          <span className="text-ink-300">
+          <span className="text-fg-muted">
             {' '}
             ({t('battles.vs')} {side(b.sides.filter((_, i) => i !== b.winner).flat())})
           </span>
@@ -114,7 +114,7 @@ export function BattleOutcomeLine({
       ) : (
         <>
           {t(`battles.${b.result === 'interrupted' ? 'interrupted' : 'draw'}`)}
-          <span className="text-ink-300">
+          <span className="text-fg-muted">
             {' '}
             ({b.sides.map((s, i) => (
               <span key={i}>
@@ -125,7 +125,7 @@ export function BattleOutcomeLine({
           </span>
         </>
       )}
-      {b.note && <span className="text-ink-300"> — {getLocalizedText(b.note, locale)}</span>}
+      {b.note && <span className="text-fg-muted"> — {getLocalizedText(b.note, locale)}</span>}
     </p>
   );
 }

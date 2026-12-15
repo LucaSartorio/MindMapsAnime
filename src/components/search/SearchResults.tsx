@@ -39,7 +39,7 @@ export function SearchResults({
   }, [activeIndex, results]);
 
   if (results.length === 0 && pending) {
-    return <div className="p-4 text-sm text-ink-200">{t('search.loading')}</div>;
+    return <div className="p-4 text-sm text-fg">{t('search.loading')}</div>;
   }
   if (results.length === 0) {
     return (
@@ -57,7 +57,7 @@ export function SearchResults({
       ref={listRef}
       id="search-listbox"
       role="listbox"
-      className="divide-y divide-ink-700/40"
+      className="divide-y divide-line"
     >
       {results.map((r, i) => {
         const active = i === activeIndex;
@@ -69,7 +69,7 @@ export function SearchResults({
             {showGroupHeader && (
               <div
                 role="presentation"
-                className="bg-ink-900/50 px-3 py-1.5 text-[10px] font-display uppercase tracking-widest text-ink-300"
+                className="bg-page px-3 py-1.5 text-[10px] font-sans font-semibold uppercase tracking-widest text-fg-muted"
               >
                 {r.group}
               </div>
@@ -77,7 +77,7 @@ export function SearchResults({
             {showRelatedHeader && (
               <div
                 role="presentation"
-                className="bg-ink-900/50 px-3 py-1.5 text-[10px] font-display uppercase tracking-widest text-ink-300"
+                className="bg-page px-3 py-1.5 text-[10px] font-sans font-semibold uppercase tracking-widest text-fg-muted"
               >
                 {t('search.relatedTo', { title: r.relatedTo })}
               </div>
@@ -91,13 +91,13 @@ export function SearchResults({
               onMouseMove={() => onActiveIndexChange?.(i)}
               className={cn(
                 'flex w-full items-center justify-between gap-3 px-3 py-2.5 text-left',
-                active ? 'bg-chakra-500/20' : 'hover:bg-chakra-500/10',
+                active ? 'bg-interactive/20' : 'hover:bg-interactive/10',
               )}
             >
               <span className="flex min-w-0 flex-col">
-                <span className="truncate text-sm text-ink-100">{r.title}</span>
+                <span className="truncate text-sm text-fg">{r.title}</span>
                 {r.subtitle && (
-                  <span className="truncate text-xs text-ink-200">{r.subtitle}</span>
+                  <span className="truncate text-xs text-fg">{r.subtitle}</span>
                 )}
               </span>
               <span className="chip text-[10px] uppercase tracking-widest">

@@ -106,10 +106,10 @@ export function Section({
         ) : (
           <h2
             id={`${id}-title`}
-            className={panel ? 'font-sans text-xl font-bold tracking-tight text-fg-strong' : 'font-display text-xl text-ink-100'}
+            className={panel ? 'font-sans text-xl font-bold tracking-tight text-fg-strong' : 'font-sans text-xl font-bold tracking-tight text-fg-strong'}
           >
             {title}
-            {count != null && <span className={panel ? 'ml-2 text-sm font-medium text-fg' : 'ml-2 text-sm font-sans text-ink-300'}>({count})</span>}
+            {count != null && <span className={panel ? 'ml-2 text-sm font-medium text-fg' : 'ml-2 text-sm font-medium text-fg'}>({count})</span>}
           </h2>
         )}
         {more}
@@ -141,7 +141,7 @@ export function RefLinks({
         return (
           <li key={`${ref.type}:${ref.id}`}>
             {href ? (
-              <Link to={href} className="chip hover:border-chakra-500/60 hover:text-fg-strong">
+              <Link to={href} className="chip hover:border-interactive hover:text-fg-strong">
                 {label}
               </Link>
             ) : (

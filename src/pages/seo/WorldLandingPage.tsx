@@ -1,3 +1,4 @@
+import type { MouseEvent } from 'react';
 import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import type { WorldDataset } from '@/types';
@@ -100,9 +101,10 @@ export function WorldLandingPage({ resolved, dataset }: { resolved: ResolvedPage
     { key: 'abilities', icon: 'abilities', kicker: abilityTerm, to: categoryPath(lang, dataset, 'abilities'), count: abilityCount, name: abilities[0] && getEntityDisplayName(abilities[0], locale) },
   ] as BentoModule[]).filter((m) => m.name && worldHasCategory(dataset, m.key));
 
-  const startExploring = () => {
+  const startExploring = (e: MouseEvent<HTMLAnchorElement>) => {
     const heading = document.getElementById('world-overview');
     if (!heading) return;
+    e.preventDefault();
     const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     heading.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
     heading.focus({ preventScroll: true });
@@ -185,9 +187,9 @@ export function WorldLandingPage({ resolved, dataset }: { resolved: ResolvedPage
             <p>{getLocalizedText(world.description, locale)}</p>
           </div>
           <div className="mt-8 flex flex-wrap items-center gap-3">
-            <button type="button" onClick={startExploring} className={`${heroBtn} bg-wa-fill text-wa-on hover:brightness-110`}>
+            <a href="#world-overview" onClick={startExploring} className={`${heroBtn} bg-wa-fill text-wa-on hover:brightness-110`}>
               {t('seoPages.startExploring')} <span aria-hidden>↓</span>
-            </button>
+            </a>
             <Link to={mapPath(lang, dataset)} className={heroGhost}>
               <span aria-hidden>◈</span> {mapCta}
             </Link>

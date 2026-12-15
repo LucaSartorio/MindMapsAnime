@@ -276,7 +276,7 @@ export function GlobalSearchDropdown({
       <div className="relative">
         <span
           aria-hidden
-          className="absolute left-3 top-1/2 -translate-y-1/2 text-ink-400"
+          className="absolute left-3 top-1/2 -translate-y-1/2 text-fg-muted"
         >
           ⌕
         </span>
@@ -292,7 +292,7 @@ export function GlobalSearchDropdown({
           onFocus={() => setOpen(true)}
           onKeyDown={handleKeyDown}
           placeholder={t('search.placeholderAll')}
-          className="w-full panel-soft pl-8 pr-10 py-2 text-sm placeholder-ink-300 focus:border-chakra-500"
+          className="w-full panel-soft pl-8 pr-10 py-2 text-sm placeholder-fg-muted focus:border-interactive"
           role="combobox"
           aria-autocomplete="list"
           aria-expanded={open && results.length > 0}
@@ -304,14 +304,14 @@ export function GlobalSearchDropdown({
         {showKbHint && !query && (
           <kbd
             aria-hidden
-            className="hidden sm:inline-block absolute right-2 top-1/2 -translate-y-1/2 text-[10px] font-mono text-ink-300 border border-ink-700 px-1.5 py-0.5 rounded"
+            className="hidden sm:inline-block absolute right-2 top-1/2 -translate-y-1/2 text-[10px] font-mono text-fg-muted border border-line px-1.5 py-0.5 rounded"
           >
             /
           </kbd>
         )}
       </div>
       {open && query && (
-        <div className="absolute z-[55] mt-2 left-0 right-0 panel bg-ink-900 overflow-hidden">
+        <div className="absolute z-[55] mt-2 left-0 right-0 panel bg-overlay overflow-hidden">
           <div className="max-h-80 overflow-auto">
             <SearchResults
               results={results}
@@ -323,11 +323,11 @@ export function GlobalSearchDropdown({
               onActiveIndexChange={setActiveIndex}
             />
           </div>
-          <div aria-live="polite" className="px-3 py-1.5 text-xs text-ink-200 empty:hidden">
+          <div aria-live="polite" className="px-3 py-1.5 text-xs text-fg empty:hidden">
             {indexError ? t('search.loadError') : indexPending && results.length > 0 ? t('search.loading') : null}
           </div>
           {results.length > 0 && (
-            <div className="hidden border-t border-ink-700/50 px-3 py-1.5 font-mono text-[10px] text-ink-300 sm:block">
+            <div className="hidden border-t border-line px-3 py-1.5 font-mono text-[10px] text-fg-muted sm:block">
               {t('search.navHint')}
             </div>
           )}

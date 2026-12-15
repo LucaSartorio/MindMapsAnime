@@ -31,7 +31,7 @@ export function ToggleRow({
       role="switch"
       aria-checked={checked}
       onClick={() => onChange(!checked)}
-      className="flex w-full items-center gap-3 rounded-lg px-1 py-1.5 text-left transition hover:bg-ink-800/40"
+      className="flex w-full items-center gap-3 rounded-lg px-1 py-1.5 text-left transition hover:bg-surface-raised"
     >
       <span
         aria-hidden
@@ -39,22 +39,22 @@ export function ToggleRow({
           'relative h-5 w-9 shrink-0 rounded-full border transition',
           checked
             ? accent === 'ember'
-              ? 'border-ember-400 bg-ember-500/80'
-              : 'border-chakra-400 bg-chakra-500/80'
-            : 'border-ink-600 bg-ink-700/60',
+              ? 'border-brand bg-brand'
+              : 'border-interactive bg-interactive'
+            : 'border-line bg-surface-raised',
         )}
       >
         <span
           className={cn(
-            'absolute top-0.5 h-3.5 w-3.5 rounded-full bg-white shadow transition-all',
-            checked ? 'left-[1.125rem]' : 'left-0.5',
+            'absolute top-0.5 h-3.5 w-3.5 rounded-full shadow transition-all',
+            checked ? 'left-[1.125rem] bg-on-interactive' : 'left-0.5 bg-fg',
           )}
         />
       </span>
       <span className="min-w-0 flex-1">
-        <span className="block text-sm text-ink-100">{label}</span>
+        <span className="block text-sm text-fg">{label}</span>
         {description && (
-          <span className="block text-[11px] leading-snug text-ink-300">
+          <span className="block text-[11px] leading-snug text-fg-muted">
             {description}
           </span>
         )}

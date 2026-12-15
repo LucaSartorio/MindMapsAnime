@@ -836,9 +836,10 @@ async function main() {
         const region = document.querySelector('[role="group"]:has([data-mv-node])') as HTMLElement;
         const r = region.getBoundingClientRect();
         const base = { bubbles: true, pointerId: 7, pointerType: 'mouse', isPrimary: true, button: 0, clientY: r.top + r.height / 2 };
-        region.dispatchEvent(new PointerEvent('pointerdown', { ...base, clientX: r.left + 20 }));
-        for (let x = r.left + 30; x <= r.right - 20; x += 40) region.dispatchEvent(new PointerEvent('pointermove', { ...base, clientX: x }));
-        region.dispatchEvent(new PointerEvent('pointerup', { ...base, clientX: r.right - 20 }));
+        // `buttons: 1` come un mouse reale che trascina: senza tasto premuto il multiverso non trascina (M9).
+        region.dispatchEvent(new PointerEvent('pointerdown', { ...base, buttons: 1, clientX: r.left + 20 }));
+        for (let x = r.left + 30; x <= r.right - 20; x += 40) region.dispatchEvent(new PointerEvent('pointermove', { ...base, buttons: 1, clientX: x }));
+        region.dispatchEvent(new PointerEvent('pointerup', { ...base, buttons: 0, clientX: r.right - 20 }));
       });
       await page.waitForTimeout(250);
       const movedAway = kbNodeId ? !(await nodeInCanvas(kbNodeId)) : false;
@@ -1304,7 +1305,7 @@ async function main() {
         const srcset = [img?.getAttribute('srcset') ?? '', ...[...(img?.closest('picture')?.querySelectorAll('source') ?? [])].map((s) => s.getAttribute('srcset') ?? '')].join(' ');
         return { h1s: h1s.length, h1: (h1s[0]?.textContent ?? '').replace(/\s+/g, ' ').trim(), avif: /\.avif/.test(srcset) };
       });
-      await dp.getByRole('button', { name: 'Start exploring' }).click();
+      await dp.getByRole('link', { name: 'Start exploring' }).click();
       await dp.waitForTimeout(900);
       const startFocus = await dp.evaluate(() => {
         const el = document.activeElement;

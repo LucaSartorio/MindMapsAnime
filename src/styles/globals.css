@@ -291,13 +291,13 @@ body,
     @apply rounded-xl border border-ink-700/40 bg-ink-800/40 backdrop-blur-sm;
   }
   .chip {
-    @apply inline-flex items-center gap-1 rounded-full border border-ink-600/60 bg-ink-800/60 px-2.5 py-0.5 text-xs font-medium text-ink-200;
+    @apply inline-flex items-center gap-1 rounded-full border border-line bg-surface-raised px-2.5 py-0.5 text-xs font-medium text-fg;
   }
   .chip-accent {
-    @apply chip border-chakra-600/50 bg-chakra-900/40 text-chakra-100;
+    @apply chip border-interactive/40 bg-interactive/10 text-fg-strong;
   }
   .chip-ember {
-    @apply chip border-ember-600/50 bg-ember-900/40 text-ember-100;
+    @apply chip border-brand/40 bg-brand/10 text-brand;
   }
   .chip-warning {
     @apply chip border-yellow-700/50 bg-yellow-900/30 text-yellow-200;
