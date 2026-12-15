@@ -1433,9 +1433,10 @@ nella cookie policy sulla cache tecnica).
 - causa: l'audit scorre a passi dell'85 % dell'altezza; con il footer più alto, la nota (115 px) cade in ogni
   passaggio a cavallo del pannello di ricerca o della barra in basso, quindi lo sfondo resta indeterminato;
 - misura diretta sui pixel reali con la nota nella fascia libera: 16,90:1 (scuro) e 14,46:1 (chiaro), minimo 4,5:1;
-- correzione proposta all'owner, NON applicata (validator protetto): un secondo giro sfalsato di mezzo passo solo
-  quando restano testi «da verificare»; provata su una copia temporanea: lo scenario passa a 0 «da verificare» nei
-  due temi e misura più testi (497 invece di 320).
+- correzione dell'audit approvata dall'owner e applicata (`scripts/a11y-contrast.mjs`): un secondo giro sfalsato di
+  mezzo passo, solo quando restano testi «da verificare» dopo il primo; nessuna eccezione per pagina o testo;
+- risultato: `audit:contrast` exit 0 nei due temi, 117/117 scenari, 25.860 testi controllati (prima 25.683), 0
+  insufficienti, 0 da verificare; test dell'audit (`a11y-contrast-scan`, `a11y-own-checks`) 36/36.
 
 **Verifiche (stato `68cbda232b96862de69d`):** JSON di `vercel.json` valido; `validate:i18n` exit 0; `tsc -b` pass;
 `test:seo` 32 test; `test:sw` pass; `test:ci-scope` 9/9; `claude:validate` exit 0; `npm run smoke` EXIT 0, 154 ✓,

@@ -355,6 +355,35 @@ async function scanScenario(page, scenario, viewport) {
         await measurePass(page, opts, PNG);
       }
     }
+    // Testi rimasti "da verificare" (pannello opaco su un bordo in ogni passaggio): un secondo giro sfalsato di mezzo
+    // passo, con gli stessi contenitori e la stessa misura, prima di lasciarli "da verificare". Nessuna eccezione per
+    // pagina, componente o testo; i testi già misurati non cambiano (restano "visti").
+    const unresolved = () => page.evaluate(() => [...window.__contrastCovered.entries()].some(([el, r]) => !window.__contrastSeen.has(el) && r.status === 'da verificare'));
+    if (await unresolved()) {
+      for (const sel of scrollers) {
+        const start = await page.evaluate((s) => {
+          const el = s ? document.querySelector(s) : document.scrollingElement;
+          if (!el || el.scrollHeight <= el.clientHeight + 2) return false;
+          el.scrollTop = el.clientHeight * 0.425;
+          return true;
+        }, sel);
+        if (!start) continue;
+        await page.waitForTimeout(60);
+        await measurePass(page, opts, PNG);
+        for (let i = 0; i < 40; i++) {
+          const moved = await page.evaluate((s) => {
+            const el = s ? document.querySelector(s) : document.scrollingElement;
+            const before = el.scrollTop;
+            el.scrollTop = before + el.clientHeight * 0.85;
+            return el.scrollTop !== before;
+          }, sel);
+          if (!moved) break;
+          await page.waitForTimeout(60);
+          await measurePass(page, opts, PNG);
+        }
+        if (!(await unresolved())) break;
+      }
+    }
   }
   await page.evaluate(() => document.querySelector('style[data-contrast-scan]')?.remove());
   return collectRecords(page);
