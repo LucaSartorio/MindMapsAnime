@@ -1,0 +1,14 @@
+{
+  "receiptVersion": 1,
+  "renderId": "character-journey:blackclover:asta:part-01@en",
+  "platform": "facebook",
+  "provider": "metricool",
+  "status": "scheduled",
+  "scheduledFor": "2026-12-15T10:45:00+01:00",
+  "providerPostId": "469120883",
+  "providerPostUuid": "-971064289825371555",
+  "plannerUrl": "https://app.metricool.com/planner/calendar?blogId=6468337&openWithPostUuid=-971064289825371555",
+  "recordedAt": "2026-12-15T09:27:00Z",
+  "recordedBy": "chatgpt-work-publishing-agent",
+  "notes": "Recovered AM slot on user request. Verified adaptive-v1 Fenrir SUCCESS/PASS, AAC 27s, original encoded video unchanged, source and derivative hashes match Drive metadata and source artifact. Same narrated asset on five networks."
+}
