@@ -203,12 +203,12 @@ export function FiltersDrawer({ dataset }: FiltersDrawerProps) {
     >
       {everOpenedRef.current && (
         <div className="flex h-full flex-col">
-          <header className="flex shrink-0 items-center justify-between gap-2 border-b border-ink-700/60 px-4 py-3">
+          <header className="flex shrink-0 items-center justify-between gap-2 border-b border-line px-4 py-3">
             <div>
-              <p className="font-mono text-[10px] uppercase tracking-widest text-chakra-300">
+              <p className="font-mono text-[10px] uppercase tracking-widest text-interactive">
                 {getLocalizedText(dataset.world.title, locale)}
               </p>
-              <h2 className="font-display text-base text-ink-100">
+              <h2 className="font-display text-base text-fg">
                 {t('filters.title')}
               </h2>
             </div>
@@ -216,7 +216,7 @@ export function FiltersDrawer({ dataset }: FiltersDrawerProps) {
               type="button"
               onClick={close}
               aria-label={t('filters.close')}
-              className="grid h-9 w-9 place-items-center rounded-md text-ink-300 transition hover:bg-ink-800/70 hover:text-fg-strong"
+              className="grid h-9 w-9 place-items-center rounded-md text-fg-muted transition hover:bg-surface-raised hover:text-fg-strong"
             >
               <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden>
                 <line x1="18" y1="6" x2="6" y2="18" />
@@ -226,7 +226,7 @@ export function FiltersDrawer({ dataset }: FiltersDrawerProps) {
           </header>
 
           {/* Riepilogo filtri attivi + conteggio risultati */}
-          <div className="shrink-0 border-b border-ink-700/40 px-4 py-3">
+          <div className="shrink-0 border-b border-line px-4 py-3">
             <ActiveFilterBar dataset={dataset} variant="inline" />
           </div>
 
@@ -238,7 +238,7 @@ export function FiltersDrawer({ dataset }: FiltersDrawerProps) {
                 hint={t('storyMoment.hint')}
               >
                 <label className="block space-y-1.5">
-                  <span className="text-xs text-ink-300">
+                  <span className="text-xs text-fg-muted">
                     {momentIndex < momentArcs.length
                       ? t('storyMoment.token', { arc: getEntityDisplayName(momentArcs[momentIndex], locale) })
                       : t('storyMoment.all')}
@@ -259,7 +259,7 @@ export function FiltersDrawer({ dataset }: FiltersDrawerProps) {
                       const i = Number(e.target.value);
                       setFilters({ untilArcId: i < momentArcs.length ? momentArcs[i].id : null });
                     }}
-                    className="h-6 w-full accent-chakra-400"
+                    className="h-6 w-full accent-interactive"
                   />
                 </label>
               </FilterSection>
@@ -308,12 +308,12 @@ export function FiltersDrawer({ dataset }: FiltersDrawerProps) {
               <ul className="space-y-0.5">
                 {dataset.nations.map((n) => (
                   <li key={n.id}>
-                    <label className="flex cursor-pointer items-center gap-2 rounded-md px-1 py-1 text-ink-200 transition hover:bg-ink-800/40">
+                    <label className="flex cursor-pointer items-center gap-2 rounded-md px-1 py-1 text-fg transition hover:bg-surface-raised">
                       <input
                         type="checkbox"
                         checked={filters.nationIds.includes(n.id)}
                         onChange={() => toggleNation(n.id)}
-                        className="h-4 w-4 accent-chakra-500"
+                        className="h-4 w-4 accent-interactive"
                       />
                       <span
                         aria-hidden
@@ -345,7 +345,7 @@ export function FiltersDrawer({ dataset }: FiltersDrawerProps) {
                   </div>
                 )}
                 {filteredVillages.length === 0 ? (
-                  <p className="px-1 py-2 text-xs text-ink-300">{t('filters.noMatches')}</p>
+                  <p className="px-1 py-2 text-xs text-fg-muted">{t('filters.noMatches')}</p>
                 ) : (
                   <div className="flex max-h-48 flex-wrap gap-1.5 overflow-auto pr-1">
                     {filteredVillages.map((v) => (
@@ -398,7 +398,7 @@ export function FiltersDrawer({ dataset }: FiltersDrawerProps) {
                 </div>
               )}
               {filteredCharacters.length === 0 ? (
-                <p className="px-1 py-2 text-xs text-ink-300">{t('filters.noMatches')}</p>
+                <p className="px-1 py-2 text-xs text-fg-muted">{t('filters.noMatches')}</p>
               ) : (
                 <div className="flex max-h-48 flex-wrap gap-1.5 overflow-auto pr-1">
                   {filteredCharacters.map((c) => (
@@ -432,7 +432,7 @@ export function FiltersDrawer({ dataset }: FiltersDrawerProps) {
                   </div>
                 )}
                 {filteredFactions.length === 0 ? (
-                  <p className="px-1 py-2 text-xs text-ink-300">{t('filters.noMatches')}</p>
+                  <p className="px-1 py-2 text-xs text-fg-muted">{t('filters.noMatches')}</p>
                 ) : (
                   <div className="flex max-h-48 flex-wrap gap-1.5 overflow-auto pr-1">
                     {filteredFactions.map((f) => (
@@ -510,8 +510,8 @@ export function FiltersDrawer({ dataset }: FiltersDrawerProps) {
             </FilterSection>
           </div>
 
-          <footer className="flex shrink-0 items-center gap-2 border-t border-ink-700/60 px-4 py-3">
-            <span className="mr-auto text-xs text-ink-300" aria-live="polite">
+          <footer className="flex shrink-0 items-center gap-2 border-t border-line px-4 py-3">
+            <span className="mr-auto text-xs text-fg-muted" aria-live="polite">
               {t('filters.resultsCount', { count: resultCount })}
             </span>
             <Button variant="ghost" onClick={() => resetFilters()}>

@@ -66,14 +66,14 @@ export function MapLegendFloating({ dataset }: MapLegendFloatingProps) {
           <button
             type="button"
             onClick={() => setFilters({ locationTypes: [] })}
-            className="rounded px-2 py-0.5 text-[11px] text-ink-300 transition hover:text-fg-strong"
+            className="rounded px-2 py-0.5 text-[11px] text-fg-muted transition hover:text-fg-strong"
           >
             {t('map.legend.showAll')}
           </button>
         ) : undefined
       }
     >
-      <div className="space-y-2 p-3 text-[11px] text-ink-200">
+      <div className="space-y-2 p-3 text-[11px] text-fg">
         <ul className="space-y-0.5" aria-label={t('map.legend.title')}>
           {types.map((type) => {
             const active = activeTypes.includes(type);
@@ -87,8 +87,8 @@ export function MapLegendFloating({ dataset }: MapLegendFloatingProps) {
                   aria-pressed={active}
                   onClick={() => toggleType(type)}
                   className={cn(
-                    'flex w-full items-center gap-2 rounded-md px-1.5 py-1 text-left transition hover:bg-ink-800/50',
-                    active && 'bg-chakra-500/15',
+                    'flex w-full items-center gap-2 rounded-md px-1.5 py-1 text-left transition hover:bg-surface-raised',
+                    active && 'bg-interactive/15',
                   )}
                 >
                   <span
@@ -102,9 +102,9 @@ export function MapLegendFloating({ dataset }: MapLegendFloatingProps) {
                   >
                     {LOCATION_TYPE_ICON[type]}
                   </span>
-                  <span className={cn('truncate', dim && 'text-ink-300')}>{getLocationTypeLabel(type, locale)}</span>
+                  <span className={cn('truncate', dim && 'text-fg-muted')}>{getLocationTypeLabel(type, locale)}</span>
                   {active && (
-                    <span aria-hidden className="ml-auto text-chakra-300">
+                    <span aria-hidden className="ml-auto text-interactive">
                       ✓
                     </span>
                   )}
@@ -115,7 +115,7 @@ export function MapLegendFloating({ dataset }: MapLegendFloatingProps) {
         </ul>
 
         {(hasSubMaps || hasRoutes || hasEvents) && (
-          <ul className="space-y-1 border-t border-ink-700/40 pt-2 text-ink-300">
+          <ul className="space-y-1 border-t border-line pt-2 text-fg-muted">
             {hasSubMaps && (
               <li>
                 <span className="mr-2 inline-block w-4 text-center text-scroll-200">⤢</span>{' '}
@@ -146,7 +146,7 @@ export function MapLegendFloating({ dataset }: MapLegendFloatingProps) {
           </ul>
         )}
 
-        <p className="border-t border-ink-700/40 pt-2 leading-relaxed text-ink-300">
+        <p className="border-t border-line pt-2 leading-relaxed text-fg-muted">
           {t('map.legend.filterHint')}
         </p>
       </div>

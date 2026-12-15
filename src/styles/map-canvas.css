@@ -110,20 +110,27 @@
   }
 }
 .react-flow__controls {
-  background: rgb(var(--ink-900) / 0.9) !important;
-  border: 1px solid rgb(var(--ink-600) / 0.7) !important;
+  background: rgb(var(--c-overlay)) !important;
+  border: 1px solid rgb(var(--c-line)) !important;
   border-radius: 10px;
   overflow: hidden;
 }
 .react-flow__controls-button {
   background: transparent !important;
   border: none !important;
-  border-bottom: 1px solid rgb(var(--ink-600) / 0.6) !important;
-  color: rgb(var(--ink-200)) !important;
+  border-bottom: 1px solid rgb(var(--c-line)) !important;
+  color: rgb(var(--c-fg)) !important;
+}
+.react-flow__controls-button svg {
+  fill: currentColor;
 }
 .react-flow__controls-button:hover {
-  background: rgba(31, 154, 255, 0.15) !important;
-  color: #fff !important;
+  background: rgb(var(--c-surface-raised)) !important;
+  color: rgb(var(--c-fg-strong)) !important;
+}
+.react-flow__controls-button:focus-visible {
+  outline: 2px solid rgb(var(--c-focus));
+  outline-offset: -2px;
 }
 
 /* Telefono: i pulsanti dei Controls (zoom, fit, schermo intero) hanno target da 44 px. */
