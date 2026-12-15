@@ -1024,6 +1024,75 @@ misurata sia durante l'animazione di apertura sia a fine animazione. Non si cons
 - ottimizzazioni AVIF e LCP (LCP mobile della panoramica +80 ms in M5; decodifica AVIF su dispositivi lenti);
 - verifiche su dispositivi fisici (barra delle sezioni, Hero, Bento, schede).
 
+## Piano M6 — Mappe interattive (avviato dall'owner il 15 dicembre 2026)
+
+**Stato di partenza, rilevato su `a41e03f`:**
+- **Mappa:** immersiva a tutto schermo.
+  - Strumenti in `ToolRail`: barra a sinistra su desktop, barra inferiore su mobile.
+  - Livello in una pillola in alto, guida della mappa in alto a destra.
+  - Legenda, timeline e percorsi in pillole in basso.
+  - Scheda del luogo in `Modal` ancorato, bottom sheet su mobile; accesso 3D dalla scheda luogo (launcher lazy).
+- **Funzioni:** cluster e contro-scala dei pin già adattivi allo zoom; nessuna minimappa e nessuno schermo intero.
+- **Grafica legacy** (`ink`/`chakra`) in 15 componenti della mappa, dei drawer e della timeline (fino a 26 classi
+  per file: `StoryModePanel`, `TimelineBottomSheet`, `MapNode`, `RoutesFloatingPanel`, `FiltersDrawer`…).
+- **Mobile in verticale:** la mappa si adatta alla larghezza e lascia fasce vuote sopra e sotto.
+- **Budget:** JS della mappa 514,6 KiB su 540 (**margine 25,4**); CSS 13.281 B su 13.312 (**margine 31 B**).
+- **Riferimenti registrati per il gate** (scratchpad di sessione, non committati):
+  - geometria della mappa a 1366×860 per i 10 mondi: nodi, pin, confini e tracciati di un percorso per mondo.
+    Deterministica: due corse identiche byte per byte.
+  - latenza delle interazioni (CPU 4×, mobile, mediana di 3): apertura pin 128 ms, zoom 160 ms, entità → mappa
+    48 ms, hub → mappa 48 ms.
+
+**Decisioni dell'owner:**
+1. **Layout:** resta immersivo con la `ToolRail` attuale; la regola «Map shell» di `frontend.md` è invariata. Si
+   rifanno in stile V15, con i token nei due temi, controlli, pannelli, drawer, timeline, stepper e scheda luogo.
+2. **Funzioni nuove:**
+   - schermo intero con la Fullscreen API, nascosto dove non è supportato;
+   - minimappa di React Flow, solo da desktop e richiudibile, tenuta solo se rientra nel budget della mappa;
+   - niente bussola decorativa.
+3. **Mobile in verticale:** l'inquadratura iniziale riempie l'altezza, centrata, con pan per il resto. Coordinate, pin
+   e percorsi invariati: cambia solo la vista iniziale.
+4. **Luoghi preferiti:** rinviati a M7, con lo store versionato di My Universe.
+
+**Sotto-fasi** (commit separati, scritture in sequenza):
+- **M6-0 — Recupero del margine CSS** (prima attività, decisa alla chiusura di M5). Nell'ordine:
+  1. riuso delle classi esistenti;
+  2. eliminazione degli stili inutilizzati, verificata sul CSS generato;
+  3. unificazione delle classi arbitrarie equivalenti;
+  4. sostituzione progressiva degli stili legacy;
+  5. caricamento differito degli stili specifici, solo se compatibile con SSR e accessibilità.
+
+  Obiettivo: un margine misurato che finanzi M6, senza cambi visivi (screenshot prima e dopo). Budget invariato.
+- **M6-A — Motore della mappa** (`map-engineer`):
+  - inquadratura iniziale su mobile in verticale;
+  - schermo intero;
+  - minimappa (peso misurato);
+  - verifica del `color-contrast` intermittente del drawer «livelli» nel tema chiaro, durante e dopo l'animazione,
+    senza dichiararlo falso positivo senza evidenze.
+- **M6-B — Interfaccia V15 della mappa** (`frontend-specialist`):
+  - `ToolRail`, controlli, selettore del livello, indicatore di modalità, breadcrumb del focus, guida;
+  - pannelli flottanti di legenda, percorsi e timeline; bottom sheet della timeline; stepper dei percorsi;
+    modalità storia; drawer filtri e livelli; scheda del luogo;
+  - i simboli narrativi dei pin e i colori per tipo (`LOCATION_TYPE_COLOR`) restano.
+
+**Vincoli:**
+- coordinate, percorsi, livelli, marker, cluster e deep link identici;
+- nessun dataset modificato; nessun Three.js eager (`validate:3d`, guardia di build, `test:3d`);
+- budget invariati; sei lingue; primo render identico su server e client;
+- regole `maps.md` e `frontend.md` rispettate (eventuali modifiche solo come diff protetto da approvare);
+- touch verificato con test sintetici: i dispositivi fisici restano in M9.
+
+**Gate:**
+- **Durante il lavoro:** `npx tsc -b`, `npm run validate:data`, `npm run validate:3d`.
+- **A chiusura di ogni sotto-fase:** `npm run smoke`, `node scripts/perf-budget.mjs --report`.
+- **A chiusura di M6:**
+  - `npm run test:3d`;
+  - geometria identica al riferimento sui 10 mondi;
+  - `audit:a11y` e `audit:contrast` nei due temi;
+  - latenza delle interazioni A/B sugli stessi scenari;
+  - screenshot a 320, 390, 768, 1366 e 2560 px e su mobile in orizzontale, confrontati con V15;
+  - review QA e verifica in sola lettura del collegamento 3D (`3d-world-engineer`).
+
 ## Milestone applicative (solo dopo gate M0/M1)
 
 | M | Scope | Owner/reviewer | Gate aggiuntivo |
