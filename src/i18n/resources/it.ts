@@ -825,6 +825,7 @@ export const it = {
           'Dati di navigazione: i sistemi informatici e le procedure software preposte al funzionamento del sito acquisiscono, nel normale esercizio, alcuni dati la cui trasmissione è implicita nell’uso dei protocolli di Internet (es. indirizzi IP, tipo di browser, sistema operativo, data e ora della richiesta). Tali dati sono trattati dal fornitore di hosting per finalità tecniche e di sicurezza.',
           'Dati raccolti tramite strumenti di analisi: solo previo consenso, statistiche aggregate e anonime sull’utilizzo delle pagine (Vercel Analytics e Speed Insights).',
           'Preferenze e dati salvati localmente: lingua selezionata, tema grafico (chiaro o scuro, se scelto), scelte sui cookie e, se usi My Universe, i preferiti e la cronologia delle ultime 30 schede visitate (disattivabile e cancellabile in qualsiasi momento), memorizzati nel browser tramite localStorage; non vengono trasmessi al Titolare né a terzi. Il backup in formato JSON viene creato e letto solo sul tuo dispositivo.',
+          'Risorse tecniche memorizzate localmente: il sito utilizza un service worker che conserva nella cache del browser (Cache Storage) solo i file tecnici del sito (codice, stili e caratteri), per velocizzare il caricamento e mostrare un avviso quando sei offline. Queste risorse non contengono dati personali né le pagine visitate e non vengono trasmesse al Titolare né a terzi; le versioni precedenti vengono eliminate quando il sito viene aggiornato e puoi cancellarle in qualsiasi momento eliminando i dati del sito dalle impostazioni del browser (vedi anche la Cookie Policy).',
           'Dati conferiti tramite il modulo di segnalazione ("Segnala un bug / Proponi miglioria"): nome (facoltativo), indirizzo email (facoltativo) e il contenuto della segnalazione, forniti volontariamente dall’utente.',
         ],
       },
@@ -907,7 +908,7 @@ export const it = {
   cookiePolicy: {
     eyebrow: 'informativa · cookie',
     title: 'Cookie Policy',
-    lastUpdated: 'Ultimo aggiornamento: 16 giugno 2026',
+    lastUpdated: 'Ultimo aggiornamento: 15 dicembre 2026',
     intro:
       'La presente Cookie Policy spiega cosa sono i cookie e le tecnologie analoghe, quali vengono utilizzati su questo sito e come gestire le tue preferenze, in conformità al GDPR, alla Direttiva ePrivacy 2002/58/CE e alle Linee guida del Garante Privacy del 10 giugno 2021.',
     sections: [

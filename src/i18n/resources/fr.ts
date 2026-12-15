@@ -819,6 +819,7 @@ export const fr = {
           'Données de navigation : les systèmes informatiques et les procédures logicielles nécessaires au fonctionnement du site acquièrent, dans le cadre de leur exploitation normale, certaines données dont la transmission est implicite à l’usage des protocoles Internet (par ex. adresses IP, type de navigateur, système d’exploitation, date et heure de la requête). Ces données sont traitées par l’hébergeur à des fins techniques et de sécurité.',
           'Données recueillies via les outils d’analyse : uniquement avec votre consentement, des statistiques agrégées et anonymes sur l’utilisation des pages (Vercel Analytics et Speed Insights).',
           'Préférences et données enregistrées localement : la langue sélectionnée, le thème d’affichage (clair ou sombre, s’il est choisi), les choix relatifs aux cookies et, si vous utilisez My Universe, vos favoris et l’historique des 30 dernières fiches consultées (désactivable et effaçable à tout moment), conservés dans le navigateur via localStorage ; ils ne sont transmis ni au responsable ni à des tiers. La sauvegarde au format JSON est créée et lue uniquement sur votre appareil.',
+          'Ressources techniques enregistrées localement : le site utilise un service worker qui conserve dans le cache du navigateur (Cache Storage) uniquement les fichiers techniques du site (code, styles et polices), afin d’accélérer le chargement et d’afficher un avis lorsque vous êtes hors ligne. Ces ressources ne contiennent ni données personnelles ni pages consultées et ne sont transmises ni au responsable ni à des tiers ; les versions précédentes sont supprimées lors des mises à jour du site et vous pouvez les effacer à tout moment en supprimant les données du site dans les paramètres du navigateur (voir aussi la Politique relative aux cookies).',
           'Données fournies via le formulaire de signalement (« Signaler un bug / proposer une amélioration ») : nom (facultatif), adresse e-mail (facultative) et contenu du signalement, fournis volontairement par l’utilisateur.',
         ],
       },
@@ -901,7 +902,7 @@ export const fr = {
   cookiePolicy: {
     eyebrow: 'informations · cookies',
     title: 'Politique relative aux cookies',
-    lastUpdated: 'Dernière mise à jour : 16 juin 2026',
+    lastUpdated: 'Dernière mise à jour : 15 décembre 2026',
     intro:
       'La présente Politique relative aux cookies explique ce que sont les cookies et les technologies analogues, lesquels sont utilisés sur ce site et comment gérer vos préférences, conformément au RGPD, à la Directive ePrivacy 2002/58/CE et aux lignes directrices de l’Autorité italienne de protection des données du 10 juin 2021.',
     sections: [

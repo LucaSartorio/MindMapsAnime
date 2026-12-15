@@ -819,6 +819,7 @@ export const es = {
           'Datos de navegación: los sistemas informáticos y los procedimientos de software que hacen funcionar el sitio adquieren, en su funcionamiento normal, ciertos datos cuya transmisión es implícita en el uso de los protocolos de Internet (por ejemplo, direcciones IP, tipo de navegador, sistema operativo, fecha y hora de la solicitud). Estos datos son tratados por el proveedor de alojamiento con fines técnicos y de seguridad.',
           'Datos recogidos mediante herramientas de análisis: solo con tu consentimiento, estadísticas agregadas y anónimas sobre el uso de las páginas (Vercel Analytics y Speed Insights).',
           'Preferencias y datos guardados localmente: el idioma seleccionado, el tema visual (claro u oscuro, si se elige), las decisiones sobre cookies y, si usas My Universe, tus favoritos y el historial de las últimas 30 fichas visitadas (puede desactivarse y borrarse en cualquier momento), almacenados en el navegador mediante localStorage; no se transmiten al responsable ni a terceros. La copia de seguridad en JSON se crea y se lee solo en tu dispositivo.',
+          'Recursos técnicos guardados localmente: el sitio utiliza un service worker que conserva en la caché del navegador (Cache Storage) solo los archivos técnicos del sitio (código, estilos y fuentes), para acelerar la carga y mostrar un aviso cuando no tienes conexión. Estos recursos no contienen datos personales ni las páginas visitadas y no se transmiten al responsable ni a terceros; las versiones anteriores se eliminan cuando se actualiza el sitio y puedes borrarlas en cualquier momento eliminando los datos del sitio en la configuración del navegador (consulta también la Política de cookies).',
           'Datos facilitados a través del formulario de reporte («Reportar un error / proponer una mejora»): nombre (opcional), dirección de correo electrónico (opcional) y el contenido del reporte, proporcionados voluntariamente por el usuario.',
         ],
       },
@@ -901,7 +902,7 @@ export const es = {
   cookiePolicy: {
     eyebrow: 'información · cookies',
     title: 'Política de Cookies',
-    lastUpdated: 'Última actualización: 16 de junio de 2026',
+    lastUpdated: 'Última actualización: 15 de diciembre de 2026',
     intro:
       'Esta Política de Cookies explica qué son las cookies y las tecnologías análogas, cuáles se utilizan en este sitio y cómo gestionar tus preferencias, de conformidad con el RGPD, la Directiva ePrivacy 2002/58/CE y las Directrices de la Autoridad italiana de protección de datos de 10 de junio de 2021.',
     sections: [

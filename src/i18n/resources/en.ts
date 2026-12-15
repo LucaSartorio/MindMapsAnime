@@ -820,6 +820,7 @@ export const en = {
           'Browsing data: the computer systems and software procedures used to operate the site acquire, during their normal operation, certain data whose transmission is implicit in the use of Internet protocols (e.g. IP addresses, browser type, operating system, date and time of the request). Such data is processed by the hosting provider for technical and security purposes.',
           'Data collected through analytics tools: only with your consent, aggregated and anonymous statistics on page usage (Vercel Analytics and Speed Insights).',
           'Preferences and data stored locally: the selected language, the colour theme (light or dark, if chosen), cookie choices and, if you use My Universe, your favourites and the history of the last 30 pages visited (it can be turned off and cleared at any time), stored in the browser via localStorage; they are not transmitted to the Controller or to third parties. The JSON backup is created and read only on your device.',
+          'Technical resources stored locally: the site uses a service worker that keeps only the technical files of the site (code, styles and fonts) in the browser cache (Cache Storage), to speed up loading and show a notice when you are offline. These resources contain no personal data or visited pages and are not transmitted to the Controller or to third parties; previous versions are deleted when the site is updated, and you can clear them at any time by deleting the site data in your browser settings (see also the Cookie Policy).',
           'Data provided through the report form ("Report a bug / suggest an improvement"): name (optional), email address (optional) and the content of the report, provided voluntarily by the user.',
         ],
       },
@@ -902,7 +903,7 @@ export const en = {
   cookiePolicy: {
     eyebrow: 'notice · cookies',
     title: 'Cookie Policy',
-    lastUpdated: 'Last updated: 16 June 2026',
+    lastUpdated: 'Last updated: 15 December 2026',
     intro:
       'This Cookie Policy explains what cookies and similar technologies are, which ones are used on this website and how to manage your preferences, in compliance with the GDPR, the ePrivacy Directive 2002/58/EC and the Italian Data Protection Authority’s guidelines of 10 June 2021.',
     sections: [

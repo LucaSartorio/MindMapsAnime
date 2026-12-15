@@ -1444,6 +1444,29 @@ nella cookie policy sulla cache tecnica).
 mondo 228,8, mappa 517,0, CSS 12,8 KiB); `audit:a11y` della cookie policy senza violazioni nei due temi; review
 indipendente `security-devops` dei file protetti senza problemi critici o alti.
 
+### Interventi documentali finali di M8 (15 dicembre 2026, autorizzati dall'owner)
+
+L'owner ha approvato in via definitiva la correzione di `audit:contrast` e i risultati del commit `30a0a28`.
+
+**Applicati, nelle sei lingue:**
+1. Cookie policy: data «Ultimo aggiornamento» portata al 15 dicembre 2026 (data effettiva delle modifiche).
+2. Informativa privacy, sezione 2 («Tipologie di dati trattati»): voce «Risorse tecniche memorizzate localmente» sul
+   service worker, coerente con la cookie policy e con il codice (solo file tecnici `js`/`css`/`woff2` con hash, nessun
+   dato personale né pagina visitata, nulla trasmesso al Titolare o a terzi, versioni precedenti eliminate agli
+   aggiornamenti, cancellabile dalle impostazioni del browser). Nessuna base giuridica aggiunta in sezione 3.
+- Versione del consenso invariata (2). La data «Ultimo aggiornamento» dell'informativa privacy resta 16 giugno 2026:
+  non era tra gli interventi autorizzati (decisione dell'owner).
+- In giapponese «ブラウザ» uniformato a «ブラウザー» nel paragrafo della cookie policy, come nel resto del testo.
+
+**Verifiche:** `validate:i18n` exit 0; `tsc -b` pass; `npm run build` EXIT 0 (`test:seo` 32, `i18n:audit`, `seo:check`
+OK con 15.904 indicizzabili, `perf:budget` OK: home **174,9 KiB su 175, margine 0,1**, mondo 229,0, mappa 517,1);
+`audit:a11y` delle pagine privacy e cookie policy senza violazioni nei due temi; testi presenti nell'HTML prerenderizzato.
+Riutilizzati, perché il solo testo dei documenti legali non li tocca: smoke di `981151e` (154 ✓), audit completi di
+`30a0a28`, `test:3d` di M8-B.
+
+**Controllo manuale del service worker:** registrato come obbligatorio prima del rilascio in «Gate tecnici»; NON
+ancora eseguito.
+
 ## Milestone applicative (solo dopo gate M0/M1)
 
 | M | Scope | Owner/reviewer | Gate aggiuntivo |
@@ -1495,6 +1518,17 @@ script (159,0 / 11,1 KiB, non più attuali):
 - Social: `npm run social:validate`; dry-run ammessi da regole correnti, confrontare asset e contract, nessuna modifica a history, queue, catalog, receipts, publication, analytics, token, orari o automazioni. Nessun import Remotion da src.
 - 3D: `npm run test:3d` quando l'area è coinvolta, verificare lazy loading esplicito, lifecycle e screenshot. Non introdurre 3D in home.
 - PWA: manifest, scope e HTTPS; SW non cachea segreti/form, versionamento cache e update, non cachea tutte le mappe. Test aggiornamento release, offline fallback, rotte localizzate e 404. Nessun offline esteso richiesto.
+- **Controllo manuale obbligatorio prima del rilascio (registrato il 15 dicembre 2026, NON ancora eseguito):**
+  verifica del service worker su una Preview Vercel reale, da loggati (le Preview sono protette da SSO e non sono
+  raggiungibili dalla sessione). Da registrare con data ed esito solo quando eseguito:
+  - DevTools → Application → Service Workers: `/sw.js` attivo con scope `/`; risposta di `/sw.js` con
+    `Cache-Control: no-cache` e le intestazioni di sicurezza globali (CSP compresa);
+  - Cache Storage: una sola cache `amv-assets-<hash>` con soli file `/assets/…-<hash>.(js|css|woff2)`, nessuna pagina,
+    immagine o risorsa di altri domini;
+  - rete offline (DevTools → Network → Offline): una pagina `/it/…` mostra la pagina offline in italiano, senza errori
+    CSP in console; tornati online la pagina vera si carica;
+  - un URL inesistente risponde ancora 404; il modulo di segnalazione funziona (richiesta a Web3Forms non intercettata);
+  - dopo un nuovo deploy la cache precedente viene sostituita.
 - Security: validazione backup JSON con schema/versione/limite/ID, no HTML/codice, prototype-pollution e input malformati; form, consenso, legale e link affiliate conservati.
 - Report di ogni milestone: STATUS, SHA, file, prove reali, test skipped/why, rischi, owner steps. Non inventare PASS; stop e diagnosi secondo CLAUDE.md.
 

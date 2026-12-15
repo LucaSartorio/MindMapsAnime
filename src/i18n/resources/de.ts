@@ -819,6 +819,7 @@ export const de = {
           'Navigationsdaten: Die für den Betrieb der Website eingesetzten IT-Systeme und Softwareverfahren erfassen im Normalbetrieb bestimmte Daten, deren Übermittlung bei der Nutzung von Internetprotokollen implizit ist (z. B. IP-Adressen, Browsertyp, Betriebssystem, Datum und Uhrzeit der Anfrage). Diese Daten werden vom Hosting-Anbieter zu technischen und Sicherheitszwecken verarbeitet.',
           'Über Analysewerkzeuge erhobene Daten: nur mit deiner Einwilligung, aggregierte und anonyme Statistiken zur Seitennutzung (Vercel Analytics und Speed Insights).',
           'Lokal gespeicherte Einstellungen und Daten: die gewählte Sprache, das Farbschema (hell oder dunkel, falls gewählt), die Cookie-Entscheidungen und, wenn Sie My Universe nutzen, Ihre Favoriten sowie der Verlauf der letzten 30 besuchten Seiten (jederzeit abschaltbar und löschbar), im Browser über localStorage gespeichert; sie werden weder an den Verantwortlichen noch an Dritte übermittelt. Die JSON-Sicherung wird ausschließlich auf Ihrem Gerät erstellt und gelesen.',
+          'Lokal gespeicherte technische Ressourcen: Die Website verwendet einen Service Worker, der nur die technischen Dateien der Website (Code, Stile und Schriftarten) im Browser-Cache (Cache Storage) ablegt, um das Laden zu beschleunigen und einen Hinweis anzuzeigen, wenn Sie offline sind. Diese Ressourcen enthalten weder personenbezogene Daten noch besuchte Seiten und werden weder an den Verantwortlichen noch an Dritte übermittelt; frühere Versionen werden bei Aktualisierungen der Website gelöscht, und Sie können sie jederzeit entfernen, indem Sie die Website-Daten in den Browsereinstellungen löschen (siehe auch die Cookie-Richtlinie).',
           'Über das Meldeformular („Fehler melden / Verbesserung vorschlagen“) bereitgestellte Daten: Name (optional), E-Mail-Adresse (optional) und der Inhalt der Meldung, freiwillig von der Nutzerin oder dem Nutzer angegeben.',
         ],
       },
@@ -901,7 +902,7 @@ export const de = {
   cookiePolicy: {
     eyebrow: 'Hinweis · Cookies',
     title: 'Cookie-Richtlinie',
-    lastUpdated: 'Zuletzt aktualisiert: 16. Juni 2026',
+    lastUpdated: 'Zuletzt aktualisiert: 15. Dezember 2026',
     intro:
       'Diese Cookie-Richtlinie erklärt, was Cookies und ähnliche Technologien sind, welche davon auf dieser Website verwendet werden und wie du deine Einstellungen verwalten kannst – im Einklang mit der DSGVO, der ePrivacy-Richtlinie 2002/58/EG und den Leitlinien der italienischen Datenschutzbehörde vom 10. Juni 2021.',
     sections: [
