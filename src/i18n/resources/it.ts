@@ -915,6 +915,7 @@ export const it = {
         heading: '1. Cosa sono i cookie',
         paragraphs: [
           'I cookie sono piccoli file di testo che i siti visitati inviano al dispositivo dell’utente, dove vengono memorizzati per essere ritrasmessi agli stessi siti alla visita successiva. Tecnologie analoghe (es. localStorage) consentono di memorizzare informazioni nel browser per finalità simili.',
+          'Il sito utilizza inoltre un service worker, che conserva nella cache del browser (Cache Storage) solo i file tecnici del sito, cioè codice, stili e caratteri, per velocizzare il caricamento e mostrare un avviso quando sei offline. Le pagine visitate e i dati personali non vengono salvati; le versioni precedenti della cache vengono eliminate quando il sito viene aggiornato e puoi cancellarla in qualsiasi momento eliminando i dati del sito dalle impostazioni del browser.',
         ],
       },
       {

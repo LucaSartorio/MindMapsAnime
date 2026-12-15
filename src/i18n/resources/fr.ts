@@ -909,6 +909,7 @@ export const fr = {
         heading: '1. Que sont les cookies',
         paragraphs: [
           'Les cookies sont de petits fichiers texte que les sites visités envoient à l’appareil de l’utilisateur, où ils sont stockés pour être renvoyés à ces mêmes sites lors de la visite suivante. Des technologies analogues (par ex. localStorage) permettent de conserver des informations dans le navigateur à des fins similaires.',
+          'Le site utilise également un service worker, qui conserve dans le cache du navigateur (Cache Storage) uniquement les fichiers techniques du site (code, styles et polices), afin d’accélérer le chargement et d’afficher un avis lorsque vous êtes hors ligne. Les pages consultées et les données personnelles ne sont pas enregistrées ; les versions précédentes du cache sont supprimées lors des mises à jour du site et vous pouvez le vider à tout moment en effaçant les données du site dans les paramètres du navigateur.',
         ],
       },
       {

@@ -910,6 +910,7 @@ export const en = {
         heading: '1. What cookies are',
         paragraphs: [
           'Cookies are small text files that the websites you visit send to your device, where they are stored and sent back to the same sites on your next visit. Similar technologies (e.g. localStorage) allow information to be stored in the browser for comparable purposes.',
+          'The site also uses a service worker, which keeps only the technical files of the site (code, styles and fonts) in the browser cache (Cache Storage), to speed up loading and show a notice when you are offline. Visited pages and personal data are not stored; previous versions of the cache are deleted when the site is updated, and you can clear it at any time by deleting the site data in your browser settings.',
         ],
       },
       {

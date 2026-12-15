@@ -1414,6 +1414,35 @@ vedi il report di chiusura M8 (diff proposti per file protetti: `package.json` `
 `vercel.json` `Cache-Control` per `/sw.js`, `scripts/seo-baseline.ts` gruppi delle pagine statiche; riga facoltativa
 nella cookie policy sulla cache tecnica).
 
+### Interventi dopo l'approvazione di M8 (15 dicembre 2026, autorizzati esplicitamente dall'owner)
+
+**Applicati:**
+1. `package.json`: script `test:sw` (fuori dalla catena di `build`).
+2. `vercel.json`: `Cache-Control: no-cache` per `/sw.js`; le intestazioni globali (CSP compresa) restano invariate.
+3. `scripts/seo-baseline.ts`: `groupOf` ricava le pagine statiche da `STATIC_PAGES`; Novità e Roadmap sono nel gruppo
+   `<lingua>|-|static` invece di comparire come mondi. Test di regressione in `test-seo` (ogni pagina statica in ogni
+   lingua SEO), verificato fallire con la lista precedente. Soglie invariate, baseline non rigenerata: `seo:check`
+   non mostra più le 8 note «nuovo gruppo».
+4. Cookie policy, sei lingue: un paragrafo nella sezione 1 («Cosa sono i cookie») descrive la cache tecnica del
+   service worker (solo file tecnici; niente pagine né dati personali; versioni precedenti eliminate a ogni
+   aggiornamento; cancellabile dalle impostazioni del browser). Volutamente fuori dall'elenco della sezione 2, che
+   cita l'esenzione dal consenso dell'art. 122: nessuna nuova affermazione legale. Versione del consenso (2) e data
+   «Ultimo aggiornamento» invariate.
+
+**Caso indeterminato di `audit:contrast` (nota del mondo Naruto, ricerca aperta a 390 px):**
+- causa: l'audit scorre a passi dell'85 % dell'altezza; con il footer più alto, la nota (115 px) cade in ogni
+  passaggio a cavallo del pannello di ricerca o della barra in basso, quindi lo sfondo resta indeterminato;
+- misura diretta sui pixel reali con la nota nella fascia libera: 16,90:1 (scuro) e 14,46:1 (chiaro), minimo 4,5:1;
+- correzione proposta all'owner, NON applicata (validator protetto): un secondo giro sfalsato di mezzo passo solo
+  quando restano testi «da verificare»; provata su una copia temporanea: lo scenario passa a 0 «da verificare» nei
+  due temi e misura più testi (497 invece di 320).
+
+**Verifiche (stato `68cbda232b96862de69d`):** JSON di `vercel.json` valido; `validate:i18n` exit 0; `tsc -b` pass;
+`test:seo` 32 test; `test:sw` pass; `test:ci-scope` 9/9; `claude:validate` exit 0; `npm run smoke` EXIT 0, 154 ✓,
+0 ✗; `seo:check` OK (15.904 indicizzabili, nessuna nota); `perf:budget` OK con budget invariati (home 174,8 KiB,
+mondo 228,8, mappa 517,0, CSS 12,8 KiB); `audit:a11y` della cookie policy senza violazioni nei due temi; review
+indipendente `security-devops` dei file protetti senza problemi critici o alti.
+
 ## Milestone applicative (solo dopo gate M0/M1)
 
 | M | Scope | Owner/reviewer | Gate aggiuntivo |

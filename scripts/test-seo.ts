@@ -695,6 +695,10 @@ async function main() {
   test('baseline SEO: gruppi derivati dall\'URL', () => {
     assert.equal(groupOf('/en'), 'en|-|static');
     assert.equal(groupOf('/it/about'), 'it|-|static');
+    // Regressione M8: gli hub Novità/Roadmap (e ogni pagina statica) sono `static`, mai una landing di mondo.
+    assert.equal(groupOf('/en/roadmap'), 'en|-|static');
+    assert.equal(groupOf('/it/whats-new'), 'it|-|static');
+    for (const page of STATIC_PAGES) for (const lang of SEO_LOCALES) assert.equal(groupOf(`/${lang}/${page}`), `${lang}|-|static`, page);
     assert.equal(groupOf('/en/naruto'), 'en|naruto|landing');
     assert.equal(groupOf('/en/naruto/map'), 'en|naruto|map');
     assert.equal(groupOf('/en/naruto/timeline/page/2'), 'en|naruto|timeline');
