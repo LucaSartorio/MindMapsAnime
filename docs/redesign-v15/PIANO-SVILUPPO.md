@@ -1255,6 +1255,79 @@ dimensioni invariate):
   - latenza dell'apertura della ricerca;
   - screenshot nei due temi.
 
+### Esito M7 (15 dicembre 2026; in attesa dell'approvazione dell'owner)
+
+**Commit:**
+- `e2168e6` M7-A: ricerca globale in tutte le pagine, con indice per lingua caricato su richiesta.
+- `2280f6c` M7-B: preferiti, cronologia, pannello My Universe, backup, Surprise Me.
+- `ce35cfd` Correzioni dalle review QA e `security-devops`, scenari aggiunti agli audit.
+- Commit di chiusura: questo esito.
+
+**Ricerca globale (M7-A):**
+- lente, «/» e ⌘K in ogni pagina, home compresa; dropdown e client dell'indice in chunk lazy, scaricati al
+  passaggio o al focus sulla lente (0 richieste prima dell'intento, verificato da `smoke`);
+- indice sintetico per lingua SEO generato al build (`scripts/search-index.ts`, plugin Vite): nomi, alias, tipo e
+  slug, senza descrizioni; ogni URL è verificato con `resolveSeoPath`; 4.102 voci per lingua; brotli it 63,8 KB, en
+  48,8, es 64,4, fr 64,8 (obiettivo ~60 KB superato su it/es/fr perché ogni indice contiene anche i nomi inglesi);
+  de e ja usano l'indice en, che contiene anche i loro nomi;
+- ranking: accenti, alias, un refuso (Damerau-Levenshtein), il mondo corrente per primo nelle sue pagine;
+- latenza (telefono 412 px, CPU 4×, rete 1,6 Mbps / 150 ms, mediana di 3): campo pronto 428 ms e primo risultato per
+  «itachi» 1.839 ms a freddo; 294 / 1.721 ms dopo il prefetch da hover o focus.
+
+**My Universe (M7-B):**
+- store solo nel browser (`animapverse.myUniverse.v1`), letto dopo l'idratazione: primo render identico;
+- preferiti in cinque categorie: card mondo (pulsante 44×44 fratello del link), schede di personaggi, luoghi,
+  fazioni e abilità, scheda del luogo sulla mappa;
+- cronologia delle ultime 30 pagine, attiva per default, svuotabile e disattivabile (spegnerla la svuota); la stessa
+  pagina in un'altra lingua è una sola voce;
+- pannello laterale lazy dall'icona dell'header (primitiva `Drawer`), senza nuovi URL;
+- backup JSON: export locale; import trattato come input non fidato (dimensione massima prima della lettura, schema
+  e versione esatti, charset e ID noti tramite l'indice, percorsi relativi ricostruiti dagli helper, limiti, solo
+  oggetti nuovi); l'import unisce, non sovrascrive mai;
+- Surprise Me nella Hero e nel pannello: scelta al clic dopo l'idratazione, solo pagine indicizzabili (marcatore
+  calcolato al build con `isIndexable`), rispetta il momento della storia; se il momento è attivo ma il suo mondo non
+  è in memoria propone solo mondi.
+
+**Correzioni dalle review:**
+- `security-devops` (nessun problema critico o alto): lo store non sovrascrive più dati salvati che non riesce a
+  leggere (chunk del validatore non scaricato, formato più recente); href dell'indice validati anche a runtime; filtro
+  sugli eventi `storage`; revoca dell'URL del backup differita;
+- QA: momento della storia rispettato fuori dalla pagina del mondo; cronologia senza doppioni tra lingue; «/» e ⌘K
+  inattivi con un dialogo modale aperto; Esc riporta il focus sulla lente; ricerca e pannello si chiudono a ogni
+  navigazione, avanti/indietro compresi; scenario Surprise Me in `smoke`; test del filtro anti-spoiler sul dataset
+  Naruto. Ogni nuovo test è stato verificato fallire sul comportamento precedente.
+
+**Header:** l'icona di My Universe ha preso il posto dell'icona «About» (About resta nel footer, anche in quello
+sottile di `/map`, e nel menu ☰). Un'icona in più fa comparire «Altro» a 1366 px su molte pagine: misurato su 3 delle 5
+rotte di `smoke` e, sulle mappe, su 9 dei 10 mondi in almeno una lingua (su 7 dei 10 compare già oggi). «Segnala»
+resta nell'header perché il footer sottile di `/map` non lo contiene.
+
+**Verifiche (stato `04b8327d1eedb562acaa`, poi commit `ce35cfd`):**
+- `npx tsc -b` pass; `npm run validate:i18n` exit 0;
+- `scripts/test-search-index.ts` e `scripts/test-my-universe.ts` pass;
+- `npm run smoke` EXIT 0, 148 ✓ (nuovi: ricerca globale, My Universe, Sorprendimi);
+- `perf:budget` OK: home 173,7 KiB su 175 (margine 1,3), mondo 227,7 su 230 (2,3), mappa 515,9 su 540; CSS 13.070 B
+  su 13.312 (242 B). Budget invariati;
+- `audit:a11y` 53/53 scenari, 0 violazioni, nei due temi (nuovi: ricerca globale dalla home, pannello My Universe
+  desktop e mobile);
+- `audit:contrast` 113/113 scenari, 0 testi insufficienti, nei due temi (nuovi: ricerca globale, pannello);
+- screenshot della ricerca e del pannello nei due temi a 1366 e 390 px (nello scratchpad, non committati).
+
+**Limiti e rischi residui:**
+- margini di budget sottili: home 1,3 KiB, CSS 242 B;
+- il dropdown della ricerca resta un componente legacy (`bg-ink-900`, scuro anche nel tema chiaro; contrasto
+  conforme): da migrare con gli altri legacy in M9; anche `ToggleRow` usa ancora la palette legacy;
+- personaggi senza `arcIds` e abilità senza utilizzatori non vengono proposti da Surprise Me quando il momento della
+  storia è attivo (scelta prudente anti-spoiler);
+- un preferito il cui slug venisse ritirato resta visibile come slug, senza link, e si può rimuovere.
+
+**Punti sottoposti all'owner:**
+1. testo aggiornato di informativa privacy e cookie policy (sei lingue) per preferiti e cronologia: non ancora
+   applicato, in attesa di approvazione;
+2. header: icona About sostituita da My Universe, «Segnala» mantenuto;
+3. `package.json` (file protetto): aggiungere `test:search-index` e `test:my-universe` agli script, ed eventualmente
+   alla catena di `build`.
+
 ## Milestone applicative (solo dopo gate M0/M1)
 
 | M | Scope | Owner/reviewer | Gate aggiuntivo |
