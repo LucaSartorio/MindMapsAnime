@@ -1654,10 +1654,13 @@ async function main() {
           p.on('pageerror', (e) => errs.push(e.message));
           let seen = 0;
           let blocked = mode === 'retry';
+          // «rapide»: il chunk resta in sospeso finché le tre navigazioni non sono partite (gara reale, non a tempo).
+          let release = () => {};
+          const held = new Promise<void>((res) => (release = res));
           await p.route(runtimeChunk, async (r) => {
             seen += 1;
             if (mode === 'retry') return blocked ? r.abort('internetdisconnected') : r.continue();
-            await new Promise((res) => setTimeout(res, 1_500));
+            await held;
             return r.continue().catch(() => undefined);
           });
           await p.goto(`${BASE}/en`, { waitUntil: 'load', timeout: 30_000 });
@@ -1680,6 +1683,8 @@ async function main() {
               await p.waitForTimeout(150);
               await p.evaluate((x) => { history.pushState({}, '', x); window.dispatchEvent(new PopStateEvent('popstate')); }, h);
             }
+            await p.waitForTimeout(300);
+            release();
           }
           const last = mode === 'retry' ? '/en/naruto' : links[links.length - 1];
           const ok = await p

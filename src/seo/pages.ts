@@ -41,12 +41,6 @@ import { entityIdFromSlug, getSlugIndex } from './slug';
 import type { ArcMedia, MapFacts, WorldFacts } from './strings';
 import type { Crumb } from './schema';
 
-/**
- * Risoluzione dei path e dati di pagina usati dall'interfaccia al primo render (WorldRoute, breadcrumb, pagine SEO):
- * nessun builder di `<head>`, testi SEO o schema JSON-LD. Quelli stanno in `metadata.ts`, raggiunto dal client solo
- * tramite il runtime caricato dopo l'idratazione (`runtime.ts`).
- */
-
 /* ------------------------------------------------------------------ */
 /* Pagine risolte                                                       */
 /* ------------------------------------------------------------------ */

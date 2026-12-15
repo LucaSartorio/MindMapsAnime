@@ -19,7 +19,7 @@ function Member({
   return (
     <>
       {c ? renderName(c.id, label || getEntityDisplayName(c, locale)) : <span className="text-fg">{label}</span>}
-      {member.role && <span className="text-fg-muted"> · {getLocalizedText(member.role, locale)}</span>}
+      {member.role && <span className="text-fg"> · {getLocalizedText(member.role, locale)}</span>}
     </>
   );
 }
@@ -50,7 +50,7 @@ export function FactionGroups({
               </li>
             ))}
           </ul>
-          {g.note && <p className="mt-1 text-xs text-fg-muted">{getLocalizedText(g.note, locale)}</p>}
+          {g.note && <p className="mt-1 text-xs text-fg">{getLocalizedText(g.note, locale)}</p>}
         </li>
       ))}
     </ul>
@@ -73,7 +73,7 @@ export function FactionSuccessions({
     <div className="space-y-3">
       {faction.succession.map((sc, si) => (
         <div key={si}>
-          <p className="text-[11px] font-semibold uppercase tracking-wide text-fg-muted">
+          <p className="text-[11px] font-semibold uppercase tracking-wide text-fg">
             {getLocalizedText(sc.title, locale)}
           </p>
           <ol className="mt-1 flex flex-wrap items-center gap-1 text-sm text-fg">
@@ -85,7 +85,7 @@ export function FactionSuccessions({
                   </span>
                 )}
                 <span className="rounded-md border border-line bg-surface px-2 py-0.5">
-                  <span className="mr-1 font-mono text-[11px] text-fg-muted">{hi + 1}.</span>
+                  <span className="mr-1 font-mono text-[11px] text-fg">{hi + 1}.</span>
                   <Member dataset={dataset} member={h} renderName={renderName} />
                 </span>
               </li>

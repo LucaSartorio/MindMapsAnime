@@ -102,6 +102,8 @@ export function WorldLandingPage({ resolved, dataset }: { resolved: ResolvedPage
   ] as BentoModule[]).filter((m) => m.name && worldHasCategory(dataset, m.key));
 
   const startExploring = (e: MouseEvent<HTMLAnchorElement>) => {
+    // Ctrl/⌘/Shift/Alt o tasto non principale: comportamento nativo del link (nuova scheda/finestra).
+    if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
     const heading = document.getElementById('world-overview');
     if (!heading) return;
     e.preventDefault();

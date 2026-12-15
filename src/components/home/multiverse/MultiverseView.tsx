@@ -542,7 +542,12 @@ export function MultiverseView() {
     if (e.pointerType === 'mouse' && e.button !== 0) return;
     // Un puntatore primario arriva solo quando non ce n'è nessun altro attivo: voci rimaste (pressione rilasciata
     // fuori dall'area, mouse + touch sui dispositivi ibridi) sono residui e non devono trasformare un tocco in pinch.
-    if (e.isPrimary) pointers.current.clear();
+    if (e.isPrimary) {
+      pointers.current.clear();
+      cancelAnimationFrame(pending.current.raf);
+      pending.current = { dx: 0, dy: 0, raf: 0 };
+      pinchDist.current = 0;
+    }
     pointers.current.set(e.pointerId, { x: e.clientX, y: e.clientY });
     movedRef.current = false;
     cancelAnimationFrame(tweenRef.current);

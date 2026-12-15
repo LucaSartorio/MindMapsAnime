@@ -106,10 +106,10 @@ export function Section({
         ) : (
           <h2
             id={`${id}-title`}
-            className={panel ? 'font-sans text-xl font-bold tracking-tight text-fg-strong' : 'font-sans text-xl font-bold tracking-tight text-fg-strong'}
+            className="font-sans text-xl font-bold tracking-tight text-fg-strong"
           >
             {title}
-            {count != null && <span className={panel ? 'ml-2 text-sm font-medium text-fg' : 'ml-2 text-sm font-medium text-fg'}>({count})</span>}
+            {count != null && <span className="ml-2 text-sm font-medium text-fg">({count})</span>}
           </h2>
         )}
         {more}

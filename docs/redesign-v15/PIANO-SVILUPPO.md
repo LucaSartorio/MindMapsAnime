@@ -1606,6 +1606,88 @@ l'entry (164,1 KB brotli) più il chunk della lingua (15,1 KB).
   - `perf:interactions` e Lighthouse (non sono gate; da includere nel confronto M9 con la baseline M1);
   - audit a11y: l'interfaccia non è cambiata.
 
+## Esito M9: regressione completa (15 dicembre 2026; avviato dall'owner, in attesa della sua revisione)
+
+Report completo con la tabella M1 → M9: `docs/redesign-v15/baseline/2026-12-15-M9-regression.md`. La baseline M1 non
+è stata modificata; budget e baseline SEO invariati.
+
+**Interventi**
+- **Runtime SEO** (`Seo.tsx`): `import()` in cache con retry limitato (600 ms e 3 s), poi riprova alla navigazione
+  successiva o all'evento `online`. Un ticket a livello di modulo fa scrivere la head solo all'ultima richiesta:
+  copre chunk lenti, navigazioni rapide, smontaggio e cambio lingua. Gli errori di `syncHead` non vengono ritentati.
+- **Prova delle protezioni:** smoke "runtime SEO: retry" e "navigazioni rapide". Il secondo trattiene il chunk finché
+  le tre navigazioni non sono partite, dopo la `/code-review`.
+- **Server e prerender invariati:** head e body identici su 17.276 pagine.
+- **Bundle della pagina mondo:** `src/seo/pages.ts` è stato separato da `metadata.ts` (riesportato). JS critico mondo
+  229,2 → 219,9 KiB; home 164,5 KiB, P1 preservato.
+- **Analisi del resto del bundle:** le altre proposte (chunk di rotta a bassa priorità, split di `EntityImage` e
+  `SeoPageSwitch`, sezioni della home lazy) non sono consigliate. Il chunk `WorldRoute` non è in modulepreload (vedi
+  "Decisioni aperte").
+- **Voci M9 registrate:**
+  - componenti legacy migrati ai token semantici;
+  - "Start exploring" diventa un link reale prima dell'idratazione (Ctrl/⌘-click nativo);
+  - puntatore del multiverso: il rilascio fuori dall'area e il puntatore ibrido azzerano il gesto, compresi il pan
+    in coda e il pinch;
+  - correzioni linguistiche fr/ja.
+- **Esito della `/code-review`, tutte le correzioni applicate:**
+  - testo informativo da `text-fg-muted` a `text-fg` (regola `frontend.md`);
+  - titolo dei risultati di ricerca in `text-fg-strong`;
+  - codice morto rimosso.
+- **`perf:interactions`:** lo scenario `entity:search-open` riconosce anche il pulsante della ricerca globale (M7).
+
+**Controlli eseguiti sull'albero finale (risultati reali)**
+- **Smoke e build:** smoke 157 ✓ 0 ✗.
+  - `perf:budget` OK: home 164,5, mondo 219,9, mappa 508,1, CSS 12,8 KiB, DOM 12.516.
+  - `seo:check` OK: 17.275 pagine, 15.904 indicizzabili.
+- **Accessibilità e contrasto:** `audit:a11y` 56/56 con 0 violazioni; `audit:contrast` 117/117 con 0 testi
+  insufficienti, in entrambi i temi.
+- **Altri gate:**
+  - `check-sw` 12/12, `test:sw` OK, `test:3d` 48/48;
+  - `claude:validate` 541, `test:ci-scope` 9/9;
+  - `social:validate` 141 + 34 test, `social:agent:dry` OK;
+  - `validate:data` e `validate:i18n` OK.
+- **Review e audit:**
+  - `/security-review`: nessuna vulnerabilità sopra soglia;
+  - `/audit-animapverse release`: tutti i passi verdi;
+  - review indipendente finale `qa-performance-engineer`: vedi il report.
+- **Informativa privacy:** data 15 dicembre 2026 in tutte e 6 le lingue, coerente con l'ultima modifica dei testi
+  legali (testo SW, M8). In M9 nessun testo legale è cambiato.
+
+**Peggioramenti misurati** (non sono gate; dettagli e cause nel report)
+- **Lighthouse mobile simulato:**
+  - home 84 → 77;
+  - overview One Piece 73 → 70;
+  - mappa 66 → 58 (TBT 120 → 307 ms).
+- **Mappa su telefono (LCP reale):**
+  - l'anteprima arriva +512 ms più tardi;
+  - il raster completo diventa l'LCP finale (~9,1 s in throttling), effetto dell'inquadratura verticale M6.
+- **`map:zoom-in`:** 104 → 168 ms (+64 ms, sotto i 200 ms). Contano l'inquadratura M6 e più JavaScript per ogni zoom.
+- **`map:pin-open`:** +16-24 ms.
+
+**Miglioramenti**
+- JS critico della home −6,1 KiB rispetto a M1.
+- DOM massimo 14.103 → 12.516.
+- LCP reale dell'overview −260 ms.
+- `menu-open` e `nav-related` −8 ms.
+- Più copertura di a11y, contrasto e smoke.
+
+**Decisioni aperte per l'owner (prima di M10)**
+1. Mappa su telefono, da affidare al `map-engineer` con A/B:
+   - raster intermedio per i telefoni, oppure raster completo solo oltre una soglia di zoom;
+   - profilo del JavaScript dello zoom.
+   Va deciso se è un prerequisito di M10.
+2. Variante `card-720` delle copertine della home (−13,6 KB stimati per card su mobile DPR 1,5-2).
+3. Preload del chunk `WorldRoute`: non è in modulepreload; aggiungerlo supererebbe il budget mondo di 230 KiB.
+4. Peso dei loghi del multiverso.
+5. Contrazione dell'articolo ("di L’Attacco dei Giganti").
+6. Token semantici di stato (badge success/danger e `.chip-warning`); `.panel`.
+
+**Verifiche manuali ancora aperte**
+- Controlli SW su Preview reale e dispositivi (elenco nel report).
+- Decodifica AVIF su dispositivi lenti.
+- Invio reale Web3Forms.
+- Retry del runtime SEO fuori da Chromium.
+
 ## Milestone applicative (solo dopo gate M0/M1)
 
 | M | Scope | Owner/reviewer | Gate aggiuntivo |

@@ -69,7 +69,7 @@ export function SearchResults({
             {showGroupHeader && (
               <div
                 role="presentation"
-                className="bg-page px-3 py-1.5 text-[10px] font-sans font-semibold uppercase tracking-widest text-fg-muted"
+                className="bg-page px-3 py-1.5 text-[10px] font-sans font-semibold uppercase tracking-widest text-fg"
               >
                 {r.group}
               </div>
@@ -77,7 +77,7 @@ export function SearchResults({
             {showRelatedHeader && (
               <div
                 role="presentation"
-                className="bg-page px-3 py-1.5 text-[10px] font-sans font-semibold uppercase tracking-widest text-fg-muted"
+                className="bg-page px-3 py-1.5 text-[10px] font-sans font-semibold uppercase tracking-widest text-fg"
               >
                 {t('search.relatedTo', { title: r.relatedTo })}
               </div>
@@ -95,7 +95,7 @@ export function SearchResults({
               )}
             >
               <span className="flex min-w-0 flex-col">
-                <span className="truncate text-sm text-fg">{r.title}</span>
+                <span className="truncate text-sm text-fg-strong">{r.title}</span>
                 {r.subtitle && (
                   <span className="truncate text-xs text-fg">{r.subtitle}</span>
                 )}
