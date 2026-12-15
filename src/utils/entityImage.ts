@@ -88,7 +88,7 @@ export function resolveWorldLogoThumb(slug: string): string | null {
   return resolveWorldLogo(slug);
 }
 
-/** Larghezza massima del logo nella card (px CSS) per `sizes`: `max-w-[86%]` dell'area interna (card - 56 px). */
+/** Larghezza massima del logo nella card (px CSS) per `sizes`: larghezza massima 86% dell'area interna (card - 56 px). */
 export const WORLD_LOGO_SIZES_ATTR = '(min-width: 1024px) 255px, (min-width: 640px) 36vw, calc(86vw - 89px)';
 
 /** Dimensioni intrinseche del logo (da `scripts/world-logo-sizes.ts`), per width/height sull'`<img>`. */

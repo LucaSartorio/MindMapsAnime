@@ -75,7 +75,7 @@ export function HeroSection() {
           <Dash />
           {t('home.heroTitle')}
         </h1>
-        <p className="mt-5 max-w-[48rem] font-display font-bold text-[clamp(2.35rem,5vw+1.1rem,5.5rem)] leading-[1.02] tracking-tight text-fg-strong [@media(orientation:landscape)_and_(max-height:500px)]:mt-2 [@media(orientation:landscape)_and_(max-height:500px)]:text-3xl">
+        <p className="mt-5 max-w-3xl font-display font-bold text-[clamp(2.35rem,5vw+1.1rem,5.5rem)] leading-[1.02] tracking-tight text-fg-strong [@media(orientation:landscape)_and_(max-height:500px)]:mt-2 [@media(orientation:landscape)_and_(max-height:500px)]:text-3xl">
           <span className="block">{t('home.heroSloganLead')}</span>{' '}
           <span className="block text-brand">{t('home.heroSloganAccent')}</span>
         </p>

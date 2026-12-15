@@ -181,7 +181,7 @@ export function DiscoverSection() {
             <h3 className="mt-3 font-sans font-bold text-3xl md:text-4xl leading-tight text-fg-strong">
               {getLocalizedText(world.title, locale)}
             </h3>
-            <p className="mt-3 max-w-[24rem] text-sm text-fg line-clamp-3">{getLocalizedText(world.description, locale)}</p>
+            <p className="mt-3 max-w-sm text-sm text-fg line-clamp-3">{getLocalizedText(world.description, locale)}</p>
             <span className="mt-4 inline-block text-sm font-semibold text-interactive group-hover:underline">
               {t('home.cardOpen')} <span aria-hidden>→</span>
             </span>

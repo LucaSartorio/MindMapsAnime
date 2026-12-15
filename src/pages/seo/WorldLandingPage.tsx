@@ -159,7 +159,7 @@ export function WorldLandingPage({ resolved, dataset }: { resolved: ResolvedPage
 
         <div className="relative mx-auto w-full max-w-6xl px-4 py-8 sm:px-6 lg:py-16">
           <Breadcrumbs resolved={resolved} />
-          <h1 className="mt-4 max-w-[48rem] font-display font-bold leading-[1.02] tracking-tight text-fg-strong">
+          <h1 className="mt-4 max-w-3xl font-display font-bold leading-[1.02] tracking-tight text-fg-strong">
             {h1Split ? (
               <>
                 <span className="block text-[clamp(2.35rem,5vw+1.1rem,5.5rem)]">{title}</span>

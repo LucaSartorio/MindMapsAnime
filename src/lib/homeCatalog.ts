@@ -52,7 +52,7 @@ export function filterCatalog<T extends CatalogWorld>(
 /**
  * Posizione della card in evidenza (V15: terza). Occupa 2 colonne: nella griglia a 4 colonne completa la prima riga
  * (card, card, evidenza), in quella a 2 colonne ha una riga tutta sua dopo le prime due. Stessa posizione nel DOM a
- * ogni larghezza: ordine di lettura e di tabulazione = ordine visivo (nessun `order` CSS, nessun `grid-flow-dense`).
+ * ogni larghezza: ordine di lettura e di tabulazione = ordine visivo (nessun `order` CSS, nessun auto-flow denso).
  */
 export const CATALOG_FEATURED_INDEX = 2;
 

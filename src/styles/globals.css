@@ -405,78 +405,11 @@ body,
   }
 }
 
-/* Override leggero per React Flow */
-.react-flow__attribution {
-  display: none !important;
-}
-.react-flow__background {
-  background: transparent !important;
-}
-.react-flow__node {
-  font-family: 'Inter', sans-serif;
-}
-/* Pin e cluster sono a dimensione COSTANTE: il contenuto è contro-scalato di
-   1/zoom, ma il box di layout del nodo resta a grandezza naturale, quindi a zoom
-   alto il wrapper React Flow diventa un enorme rettangolo trasparente che
-   intercetterebbe i click (bloccando mappa e altri pin). Lo rendiamo trasparente
-   agli eventi: solo il contenuto visibile (pointer-events:auto, vedi MapNode /
-   MapClusterNode) è cliccabile, e il click risale comunque a onNodeClick. */
-.react-flow__node-map-node,
-.react-flow__node-map-cluster {
-  pointer-events: none !important;
-}
 /* Banner cookie aperto (UX-02): l'elemento del contenuto che riceve il focus
    viene portato sopra il banner, non lasciato sotto (WCAG 2.4.11). La variabile è
    impostata da CookieConsent solo mentre il banner è visibile. */
 #main-content {
   scroll-padding-bottom: var(--cookie-banner-h, 0px);
-}
-/* Focus mode (UX-02): i pin non collegati restano leggibili. Si attenuano solo
-   pallino e icona di tipo; l'etichetta passa a un fondo più scuro con testo
-   ink-200 (≥ 4.5:1 anche sopra le zone chiare della mappa). I pin marcati
-   (Poneglyph, marcatori di mondo) tengono la loro etichetta rossa. Hover e focus
-   da tastiera sul nodo React Flow ripristinano l'enfasi piena. */
-.map-pin[data-dimmed] .map-pin-dot,
-.map-pin[data-dimmed] .map-pin-icon {
-  opacity: 0.4;
-}
-.map-pin[data-dimmed]:not([data-marked]) .map-pin-label {
-  background-color: theme('colors.ink.950 / 88%');
-  border-color: theme('colors.ink.600 / 35%');
-  color: theme('colors.ink.200');
-}
-.map-pin[data-dimmed]:hover .map-pin-dot,
-.map-pin[data-dimmed]:hover .map-pin-icon,
-.react-flow__node:focus-visible .map-pin[data-dimmed] .map-pin-dot,
-.react-flow__node:focus-visible .map-pin[data-dimmed] .map-pin-icon {
-  opacity: 1;
-}
-.map-pin[data-dimmed]:not([data-marked]):hover .map-pin-label,
-.react-flow__node:focus-visible .map-pin[data-dimmed]:not([data-marked]) .map-pin-label {
-  background-color: theme('colors.ink.900 / 80%');
-  border-color: theme('colors.chakra.500 / 60%'); /* come group-hover:border-chakra-500/60 */
-  color: theme('colors.ink.100');
-}
-.react-flow__minimap {
-  background: rgb(var(--ink-900) / 0.85) !important;
-  border: 1px solid rgb(var(--ink-600) / 0.7) !important;
-  border-radius: 8px;
-}
-.react-flow__controls {
-  background: rgb(var(--ink-900) / 0.9) !important;
-  border: 1px solid rgb(var(--ink-600) / 0.7) !important;
-  border-radius: 10px;
-  overflow: hidden;
-}
-.react-flow__controls-button {
-  background: transparent !important;
-  border: none !important;
-  border-bottom: 1px solid rgb(var(--ink-600) / 0.6) !important;
-  color: rgb(var(--ink-200)) !important;
-}
-.react-flow__controls-button:hover {
-  background: rgba(31, 154, 255, 0.15) !important;
-  color: #fff !important;
 }
 
 /* ------------------------------------------------------------------ *

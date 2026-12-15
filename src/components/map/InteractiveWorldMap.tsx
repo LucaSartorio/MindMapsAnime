@@ -15,6 +15,7 @@ import {
   type Viewport,
 } from '@xyflow/react';
 import '@xyflow/react/dist/style.css';
+import '@/styles/map-canvas.css';
 import type { Location, Route, WorldDataset } from '@/types';
 import { useMapStore, useUiStore } from '@/store';
 import { useLocaleStore } from '@/store/useLocaleStore';

@@ -60,7 +60,7 @@ function MapNodeBase({ id, data }: NodeProps) {
   // Focus mode (UX-02): si attenuano solo il pallino e l'icona di tipo; il testo
   // dell'etichetta resta a contrasto AA (WCAG 1.4.3) e il pin resta un nodo
   // focusabile e cliccabile con il suo nome. Hover e focus da tastiera
-  // ripristinano l'enfasi piena (regole `.map-pin[data-dimmed]` in globals.css).
+  // ripristinano l'enfasi piena (regole `.map-pin[data-dimmed]` in styles/map-canvas.css).
   const dimmed = focus === 'dimmed' && !d.highlighted;
   // Dimensione COSTANTE a schermo: React Flow scala i nodi con lo zoom, quindi
   // le etichette crescevano insieme allo zoom e si sovrapponevano sempre
