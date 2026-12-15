@@ -113,6 +113,12 @@ async function main() {
       tags.push(`<link rel="modulepreload" crossorigin href="/${f}" />`);
     }
     const p = r?.page;
+    if (p?.kind === 'static' && (p.page === 'whats-new' || p.page === 'roadmap')) {
+      for (const f of chunkFiles(manifest, 'src/pages/InfoHubPage.tsx', entryFiles)) {
+        tags.push(`<link rel="modulepreload" crossorigin href="/${f}" />`);
+      }
+      return tags;
+    }
     if (!p || p.kind === 'home' || p.kind === 'static') return tags;
     const keys = ['src/routes/WorldRoute.tsx'];
     const dataset = p.dataset;

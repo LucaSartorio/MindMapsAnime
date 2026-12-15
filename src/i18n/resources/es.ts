@@ -30,6 +30,8 @@ export const es = {
     multiverse: 'Multiverso',
     discover: 'Descubre',
     sections: 'Secciones del sitio',
+    whatsNew: 'Novedades',
+    roadmap: 'Hoja de ruta',
     search: 'Buscar',
     bottomNav: 'Navegación principal',
     worldSections: 'Secciones del mundo',
@@ -120,7 +122,7 @@ export const es = {
     cardOpen: 'Explorar el mundo',
     cardMap: 'Mapa',
     card3dBadge: '3D',
-    comingSoonSummary: 'Ver los próximos mundos ({{count}})',
+    comingSoonRoadmap: '{{count}} mundos próximamente · ver la hoja de ruta',
     discoverHeading: 'Descubre hoy',
     discoverLead: 'Cada día una nueva selección de mundos, personajes y lugares, sin spoilers.',
     discoverWorld: 'Mundo',
@@ -733,6 +735,16 @@ export const es = {
   a11y: {
     skipToContent: 'Saltar al contenido principal',
   },
+  updates: {
+    tabsLabel: 'Novedades y hoja de ruta',
+    whatsNewTitle: 'Novedades de AniMapVerse',
+    whatsNewLead: 'Nuevos mundos, exploraciones 3D e idiomas, de lo más reciente a lo más antiguo.',
+    roadmapTitle: 'Hoja de ruta de AniMapVerse',
+    roadmapLead: 'Los mundos ya disponibles y los que están en preparación.',
+    releasedHeading: 'Publicados ({{count}})',
+    plannedHeading: 'Planificados ({{count}})',
+    worldsLabel: 'Mundos:',
+  },
   footer: {
     rights: 'Todos los derechos reservados.',
     legalNav: 'Enlaces legales',
@@ -744,6 +756,8 @@ export const es = {
     explore: 'Explorar',
     project: 'Proyecto',
     community: 'Comunidad',
+    reportError: 'Informar de un error',
+    suggestWorld: 'Sugerir un mundo',
   },
   support: {
     eyebrow: 'apoyo',

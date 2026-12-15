@@ -9,6 +9,7 @@ import { useSeoLang } from '@/seo/useSeoLang';
 
 const CURRENT_YEAR = new Date().getFullYear();
 const OWNER = 'Luca Sartorio';
+const DISCORD = SOCIAL_LINKS.find((l) => l.key === 'discord' && l.href);
 
 /**
  * Footer globale sottile: una sola riga con copyright, social, link "Sostieni"
@@ -38,12 +39,19 @@ export function Footer() {
             {
               id: 'footer-explore',
               heading: t('footer.explore'),
-              items: [{ to: homeWorldsPath(lang), label: t('home.worldsHeading') }],
+              items: [
+                { to: homeWorldsPath(lang), label: t('home.worldsHeading') },
+                { to: staticPagePath(lang, 'whats-new'), label: t('nav.whatsNew') },
+                { to: staticPagePath(lang, 'roadmap'), label: t('nav.roadmap') },
+              ],
             },
             {
               id: 'footer-project',
               heading: t('footer.project'),
-              items: [{ to: staticPagePath(lang, 'about'), label: t('nav.about') }],
+              items: [
+                { to: staticPagePath(lang, 'about'), label: t('nav.about') },
+                { to: staticPagePath(lang, 'support'), label: t('footer.support'), heart: true },
+              ],
             },
           ].map((g) => (
             <nav key={g.id} aria-labelledby={g.id}>
@@ -53,7 +61,15 @@ export function Footer() {
               <ul className="space-y-1">
                 {g.items.map((i) => (
                   <li key={i.to}>
-                    <Link to={i.to} className="inline-flex min-h-6 items-center text-sm text-fg-muted hover:text-interactive hover:underline">
+                    <Link
+                      to={i.to}
+                      className={
+                        'heart' in i
+                          ? 'inline-flex min-h-6 items-center gap-1 text-sm font-medium text-brand hover:underline'
+                          : 'inline-flex min-h-6 items-center text-sm text-fg hover:text-interactive hover:underline'
+                      }
+                    >
+                      {'heart' in i && <span aria-hidden>♥</span>}
                       {i.label}
                     </Link>
                   </li>
@@ -67,22 +83,26 @@ export function Footer() {
             </p>
             <ul className="space-y-1">
               <li>
-                <button
-                  type="button"
-                  onClick={openReport}
-                  className="inline-flex min-h-6 items-center text-left text-sm text-fg-muted hover:text-interactive hover:underline"
+                <a
+                  href={DISCORD?.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex min-h-6 items-center text-sm text-fg hover:text-interactive hover:underline"
                 >
-                  {t('nav.reportTitle')}
-                </button>
+                  {DISCORD?.label}
+                </a>
               </li>
-              <li>
-                <Link
-                  to={staticPagePath(lang, 'support')}
-                  className="inline-flex min-h-6 items-center gap-1 text-sm font-medium text-brand hover:underline"
-                >
-                  <span aria-hidden>♥</span> {t('footer.support')}
-                </Link>
-              </li>
+              {[t('footer.reportError'), t('footer.suggestWorld')].map((label) => (
+                <li key={label}>
+                  <button
+                    type="button"
+                    onClick={openReport}
+                    className="inline-flex min-h-6 items-center text-left text-sm text-fg hover:text-interactive hover:underline"
+                  >
+                    {label}
+                  </button>
+                </li>
+              ))}
             </ul>
           </nav>
         </div>

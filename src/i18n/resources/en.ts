@@ -30,6 +30,8 @@ export const en = {
     multiverse: 'Multiverse',
     discover: 'Discover',
     sections: 'Site sections',
+    whatsNew: 'What\'s New',
+    roadmap: 'Roadmap',
     search: 'Search',
     bottomNav: 'Main navigation',
     worldSections: 'World sections',
@@ -121,7 +123,7 @@ export const en = {
     cardOpen: 'Explore the world',
     cardMap: 'Map',
     card3dBadge: '3D',
-    comingSoonSummary: 'See upcoming worlds ({{count}})',
+    comingSoonRoadmap: '{{count}} worlds coming soon · see the Roadmap',
     discoverHeading: 'Discover today',
     discoverLead: 'A new pick of worlds, characters and places every day – spoiler-free.',
     discoverWorld: 'World',
@@ -735,6 +737,16 @@ export const en = {
   a11y: {
     skipToContent: 'Skip to main content',
   },
+  updates: {
+    tabsLabel: 'Updates and roadmap',
+    whatsNewTitle: 'What\'s New on AniMapVerse',
+    whatsNewLead: 'New worlds, 3D explorations and languages, newest first.',
+    roadmapTitle: 'AniMapVerse Roadmap',
+    roadmapLead: 'The worlds already available and the ones in preparation.',
+    releasedHeading: 'Released ({{count}})',
+    plannedHeading: 'Planned ({{count}})',
+    worldsLabel: 'Worlds:',
+  },
   footer: {
     rights: 'All rights reserved.',
     legalNav: 'Legal links',
@@ -746,6 +758,8 @@ export const en = {
     explore: 'Explore',
     project: 'Project',
     community: 'Community',
+    reportError: 'Report an error',
+    suggestWorld: 'Suggest a world',
   },
   support: {
     eyebrow: 'support',

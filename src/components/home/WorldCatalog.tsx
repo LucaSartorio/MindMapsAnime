@@ -14,7 +14,7 @@ import {
   orderCatalog,
   sliceCatalog,
 } from '@/lib/homeCatalog';
-import { HOME_WORLDS_ID, worldPath } from '@/seo/paths';
+import { HOME_WORLDS_ID, staticPagePath } from '@/seo/paths';
 import { useSeoLang } from '@/seo/useSeoLang';
 import { useLocaleStore } from '@/store/useLocaleStore';
 import { getLocalizedText } from '@/utils/localization';
@@ -191,36 +191,16 @@ export function WorldCatalog() {
         )}
 
         {COMING_SOON.length > 0 && (
-          // Disclosure nativa: i link restano nell'HTML prerenderato e funzionano senza JS. Temporanea fino a M8 (tab Roadmap).
-          <details className="group rounded-xl border border-line bg-surface">
-            <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between gap-3 px-4 text-sm font-semibold text-fg-strong [&::-webkit-details-marker]:hidden">
-              {t('home.comingSoonSummary', { count: COMING_SOON.length })}
-              <svg
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth={2}
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                aria-hidden
-                className="h-4 w-4 shrink-0 transition group-open:rotate-180 motion-reduce:transition-none"
-              >
-                <path d="M6 9l6 6 6-6" />
-              </svg>
-            </summary>
-            <ul className="flex flex-wrap gap-x-4 gap-y-2 px-4 pb-4">
-              {COMING_SOON.map((w) => (
-                <li key={w.id}>
-                  <Link
-                    to={worldPath(lang, w)}
-                    className="inline-flex min-h-6 items-center text-sm text-interactive underline underline-offset-2 hover:text-fg-strong"
-                  >
-                    {getLocalizedText(w.title, locale)}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </details>
+          // Collegamento leggero alla Roadmap: lì i mondi in arrivo hanno i loro link (crawlabili, nell'HTML prerenderato).
+          <p className="flex justify-center">
+            <Link
+              to={staticPagePath(lang, 'roadmap')}
+              className="inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-interactive underline underline-offset-2 hover:text-fg-strong"
+            >
+              {t('home.comingSoonRoadmap', { count: COMING_SOON.length })}
+              <span aria-hidden>→</span>
+            </Link>
+          </p>
         )}
       </section>
     </div>

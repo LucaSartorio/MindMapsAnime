@@ -485,7 +485,7 @@ export function noindexReason(resolved: ResolvedPage): NoindexReason | null {
   const { page, lang } = resolved;
   switch (page.kind) {
     case 'static':
-      return page.page === 'about' || page.page === 'support' ? null : 'legal_page';
+      return page.page === 'privacy' || page.page === 'cookie-policy' ? 'legal_page' : null;
     case 'world':
       return page.dataset ? null : 'coming_soon'; // i mondi "in arrivo" non hanno ancora contenuto
     case 'entity':
@@ -542,7 +542,7 @@ export function buildPageMeta(resolved: ResolvedPage): PageMeta {
       break;
     }
     case 'static': {
-      const key = page.page === 'cookie-policy' ? 'cookies' : page.page;
+      const key = page.page === 'cookie-policy' ? 'cookies' : page.page === 'whats-new' ? 'whatsNew' : page.page;
       title = S[key].title;
       description = S[key].description;
       jsonLd.push(

@@ -14,7 +14,7 @@ import { findWorldBySlug } from '@/data/worlds';
 import { isSeoLocale, seoLocaleFor } from '@/seo/config';
 import { worldOfPath, worldPath } from '@/seo/paths';
 import { useIsomorphicLayoutEffect } from '@/lib/useHydrated';
-import { WorldRoute } from './lazyPages';
+import { InfoHub, WorldRoute } from './lazyPages';
 
 /**
  * Albero delle rotte (condiviso da client e pre-rendering: il router lo
@@ -125,6 +125,22 @@ function LangRoutes() {
       <Route index element={<HomePage />} />
       <Route path="about" element={<AboutPage />} />
       <Route path="support" element={<SupportPage />} />
+      <Route
+        path="whats-new"
+        element={
+          <LazyBoundary>
+            <InfoHub tab="whats-new" />
+          </LazyBoundary>
+        }
+      />
+      <Route
+        path="roadmap"
+        element={
+          <LazyBoundary>
+            <InfoHub tab="roadmap" />
+          </LazyBoundary>
+        }
+      />
       <Route path="privacy" element={<PrivacyPolicyPage />} />
       <Route path="cookie-policy" element={<CookiePolicyPage />} />
       <Route

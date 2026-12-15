@@ -57,7 +57,10 @@ import {
 } from '../src/data/registry';
 import { SEO_CATEGORIES, categoryEntities } from '../src/seo/categories';
 import { getSlugIndex, slugify, RESERVED_SLUGS } from '../src/seo/slug';
-import { absoluteUrl, langFromPath, mapPath, parseSeoPath, swapLangInPath, worldPath } from '../src/seo/paths';
+import { INFO_HUB_PAGES, STATIC_PAGES, absoluteUrl, langFromPath, mapPath, parseSeoPath, staticPagePath, swapLangInPath, worldPath } from '../src/seo/paths';
+import { UPDATES } from '../src/data/updates';
+import { UPDATE_TEXTS } from '../src/pages/updatesTexts';
+import { SUPPORTED_LOCALES } from '../src/types/i18n';
 import { otherWorldMaps, worldsWithMap } from '../src/seo/worldLinks';
 import { buildPageMeta, canonicalTargetPath, getSeoEntity, resolveSeoPath, isIndexable } from '../src/seo/metadata';
 import {
@@ -539,6 +542,62 @@ async function main() {
     assert.equal(problems.length, 0, `${problems.length} description non valide, es.:\n    ${problems.slice(0, 5).join('\n    ')}`);
     // Ultima risorsa (prima frase > SOFT_MAX): tollerata, ma deve restare rara.
     assert.ok(lastResort / checked < 0.06, `troppe description di ultima risorsa: ${lastResort}/${checked}`);
+  });
+
+  test('hub Novità + Roadmap: URL riservati, risolvibili e indicizzabili in tutte le lingue SEO', () => {
+    // Nomi riservati: nessun mondo può usare lo stesso segmento (slug o urlSlug).
+    for (const page of INFO_HUB_PAGES) {
+      assert.ok((STATIC_PAGES as readonly string[]).includes(page), `${page} non è una pagina statica`);
+      for (const w of animeWorlds) {
+        assert.notEqual(w.slug, page, `il mondo ${w.slug} collide con /${page}`);
+        assert.notEqual(w.urlSlug ?? w.slug, page, `il mondo ${w.slug} ha urlSlug riservato /${page}`);
+      }
+    }
+    const sitemap = new Set(buildSitemaps(pages).flatMap((f) => f.urls));
+    for (const lang of SEO_LOCALES) {
+      for (const page of INFO_HUB_PAGES) {
+        const path = staticPagePath(lang, page);
+        assert.equal(path, `/${lang}/${page}`);
+        const parsed = parseSeoPath(path);
+        assert.ok(parsed.kind === 'static' && parsed.page === page && parsed.lang === lang, `parse ${path}`);
+        const resolved = resolveSeoPath(path, (s) => datasets.get(s));
+        assert.ok(resolved && resolved.path === path, `resolve ${path}`);
+        assert.ok(isIndexable(resolved!), `${path} non indicizzabile`);
+        const meta = buildPageMeta(resolved!);
+        assert.equal(meta.canonical, absoluteUrl(path));
+        assert.deepEqual(
+          meta.alternates.map((a) => a.hreflang).sort(),
+          [...SEO_LOCALES, 'x-default'].sort(),
+          `hreflang di ${path}`,
+        );
+        assert.ok(sitemap.has(absoluteUrl(path)), `${path} manca dalla sitemap`);
+      }
+    }
+    assert.equal(resolveSeoPath('/en/whats-new/extra', (s) => datasets.get(s)), null, 'sotto-percorso: 404 reale');
+    assert.equal(resolveSeoPath('/de/roadmap', (s) => datasets.get(s)), null, 'de non ha URL');
+  });
+
+  test('Novità: id unici, date valide dalla più recente, mondi esistenti e disponibili, testi (updatesTexts) nelle 6 lingue', () => {
+    assert.ok(UPDATES.length > 0);
+    assert.equal(new Set(UPDATES.map((u) => u.id)).size, UPDATES.length, 'id duplicati');
+    for (let i = 0; i < UPDATES.length; i++) {
+      const u = UPDATES[i];
+      assert.match(u.date, /^\d{4}-\d{2}-\d{2}$/, `${u.id}: data`);
+      assert.ok(!Number.isNaN(Date.parse(`${u.date}T00:00:00Z`)), `${u.id}: data non valida`);
+      if (i > 0) assert.ok(UPDATES[i - 1].date >= u.date, `${u.id}: non in ordine dalla più recente`);
+      for (const id of u.worldIds ?? []) {
+        const w = animeWorlds.find((x) => x.id === id);
+        assert.ok(w, `${u.id}: mondo inesistente ${id}`);
+        assert.equal(w!.status, 'available', `${u.id}: ${id} non è disponibile`);
+      }
+      for (const lang of SUPPORTED_LOCALES) {
+        const item = UPDATE_TEXTS[lang][u.id];
+        assert.ok(item?.title && item?.body, `${u.id}: testo mancante in ${lang}`);
+      }
+    }
+    for (const lang of SUPPORTED_LOCALES) {
+      assert.deepEqual(Object.keys(UPDATE_TEXTS[lang]).sort(), UPDATES.map((u) => u.id).sort(), `testi ${lang} senza dati`);
+    }
   });
 
   test('sitemap: niente duplicati/noindex/route tecniche, copertura completa', () => {

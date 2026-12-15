@@ -118,6 +118,9 @@ const CHECKS: Check[] = [
   { path: '/it/one-piece/locations/page/2', anyOf: ['One Piece'], selector: 'main article a[href^="/it/one-piece/locations/"]', minCount: 20, hydrated: true },
   { path: '/en/naruto/timeline', anyOf: ['Naruto'], selector: 'li[id^="event-"]', minCount: 10, hydrated: true },
   { path: '/en/about', anyOf: ['AniMapVerse'] },
+  // Hub Novità + Roadmap (M8): due URL, un layout lazy; i link ai mondi in arrivo vivono nella Roadmap.
+  { path: '/en/whats-new', anyOf: ['AniMapVerse'], selector: 'main ol > li', minCount: 8, hydrated: true },
+  { path: '/it/roadmap', anyOf: ['AniMapVerse'], selector: 'main section a[href^="/it/"]', minCount: 10, hydrated: true },
   // Spagnolo: home e pagine dei mondi tradotti (overlay applicato prima dell'idratazione).
   { path: '/es', anyOf: ['AniMapVerse'], selector: 'a[href^="/es/naruto"]', minCount: 1, hydrated: true },
   { path: '/es/naruto/characters/itachi-uchiha', anyOf: ['Genio Uchiha'], selector: 'nav[aria-label] ol li', minCount: 3, hydrated: true },
@@ -529,8 +532,8 @@ async function main() {
     }
 
     // Interazione: filtri del catalogo in homepage (M3). Un filtro attivo restringe le card visibili e si annulla con
-    // un secondo clic. I Coming Soon sono un <details> nativo (fino a M8): chiuso al caricamento, con i link reali già
-    // nell'HTML (crawlabili senza JS), e si apre al clic sul summary. "12 + Mostra altri" è coperto da
+    // un secondo clic. I Coming Soon non sono più nella home: un solo link leggero alla Roadmap (href reale, nell'HTML
+    // prerenderato, 200) e i link ai mondi in arrivo stanno lì (crawlabili). "12 + Mostra altri" è coperto da
     // scripts/home-catalog.test.ts (oggi i mondi disponibili sono meno di 12).
     {
       await page.goto(`${BASE}/en`, { waitUntil: 'networkidle', timeout: 30_000 });
@@ -557,13 +560,18 @@ async function main() {
         await chip.click();
         await page.waitForTimeout(150);
       }
-      const comingSoonLinks = await section.locator('a[href^="/en/"]:not([href$="/map"])').count();
-      const details = section.locator('details');
-      const closedAtLoad = (await details.count()) === 1 && !(await details.evaluate((d) => (d as HTMLDetailsElement).open));
-      const linksInDetails = await details.locator('a[href^="/en/"]').count();
-      await details.locator('summary').click();
-      const opened = await details.evaluate((d) => (d as HTMLDetailsElement).open);
-      const linkVisible = linksInDetails > 0 && (await details.locator('a[href^="/en/"]').first().isVisible());
+      const soonCount = animeWorlds.filter((w) => w.status === 'coming_soon').length;
+      const roadmapLinks = section.locator('a[href="/en/roadmap"]');
+      const roadmapLinkCount = await roadmapLinks.count();
+      const roadmapLinkVisible = roadmapLinkCount === 1 && (await roadmapLinks.first().isVisible());
+      const noDetails = (await section.locator('details').count()) === 0;
+      const homeRes = await fetch(`${BASE}/en`);
+      const homeHtml = await homeRes.text();
+      const roadmapInHtml = /<a [^>]*href="\/en\/roadmap"/.test(homeHtml);
+      const roadmapRes = await fetch(`${BASE}/en/roadmap`);
+      const roadmapHtml = await roadmapRes.text();
+      const soonSlugs = animeWorlds.filter((w) => w.status === 'coming_soon').map((w) => getWorldUrlSlug(w));
+      const soonInRoadmap = soonSlugs.filter((u) => roadmapHtml.includes(`href="/en/${u}"`)).length;
       // Card oltre le prime 12: `hidden` deve nascondere davvero (`flex` sulla card vincerebbe sul [hidden] del
       // preflight). Le card nascoste reali (> 12 mondi) e una sonda con le stesse classi devono avere display:none.
       const hiddenOk = await section.locator('ul.grid').first().evaluate((ul) => {
@@ -576,12 +584,35 @@ async function main() {
         return real && hidden;
       });
       const ok =
-        before >= 5 && narrowed > 0 && pressed === 'true' && restored === before && comingSoonLinks > before &&
-        closedAtLoad && linksInDetails >= 1 && opened && linkVisible && hiddenOk;
+        before >= 5 && narrowed > 0 && pressed === 'true' && restored === before && soonCount > 0 &&
+        roadmapLinkVisible && roadmapInHtml && noDetails && homeRes.status === 200 && roadmapRes.status === 200 &&
+        soonInRoadmap === soonSlugs.length && hiddenOk;
       if (!ok) failures += 1;
       console.log(
-        `${ok ? '✓' : '✗'} homepage filtri catalogo: ${before} → ${narrowed} (aria-pressed=${pressed}) → ${restored} · link mondi + in arrivo ${comingSoonLinks} · in arrivo <details> chiuso=${closedAtLoad} link=${linksInDetails} aperto=${opened}/${linkVisible} · card nascoste=${hiddenOk}`,
+        `${ok ? '✓' : '✗'} homepage filtri catalogo: ${before} → ${narrowed} (aria-pressed=${pressed}) → ${restored} · link Roadmap=${roadmapLinkCount}/${roadmapLinkVisible} (HTML=${roadmapInHtml}, /en/roadmap ${roadmapRes.status}) · mondi in arrivo nella Roadmap ${soonInRoadmap}/${soonSlugs.length} · niente <details>=${noDetails} · card nascoste=${hiddenOk}`,
       );
+    }
+
+    // Hub Novità + Roadmap (M8): due schede come link reali (`aria-current` sulla pagina attiva), navigazione SPA tra
+    // i due URL, voce "What's New" nell'header (da lg), e date/ordine della cronologia.
+    {
+      await page.goto(`${BASE}/en`, { waitUntil: 'networkidle', timeout: 30_000 });
+      const headerLink = await page.locator('header nav[aria-label] a[href="/en/whats-new"]').first().isVisible();
+      await page.goto(`${BASE}/en/whats-new`, { waitUntil: 'networkidle', timeout: 30_000 });
+      const tabs = page.locator('main nav[aria-label] a');
+      const hrefs = await tabs.evaluateAll((els) => els.map((e) => e.getAttribute('href')));
+      const currentA = await page.locator('main nav a[aria-current="page"]').getAttribute('href');
+      const firstDate = await page.locator('main ol > li time').first().getAttribute('datetime');
+      await page.locator('main nav a[href="/en/roadmap"]').click();
+      await page.waitForURL('**/en/roadmap', { timeout: 10_000 }).catch(() => {});
+      await page.waitForSelector('main nav a[aria-current="page"][href="/en/roadmap"]', { timeout: 10_000 }).catch(() => {});
+      const currentB = await page.locator('main nav a[aria-current="page"]').getAttribute('href');
+      const h1 = await page.locator('main h1').count();
+      const ok =
+        headerLink && hrefs.join() === '/en/whats-new,/en/roadmap' && currentA === '/en/whats-new' &&
+        firstDate === '2026-12-11' && currentB === '/en/roadmap' && h1 === 1;
+      if (!ok) failures += 1;
+      console.log(`${ok ? '✓' : '✗'} novità/roadmap: header=${headerLink} schede=${hrefs.join('|')} attiva=${currentA} → ${currentB} · prima voce=${firstDate} · h1=${h1}`);
     }
 
     // Multiverso (M4). HTML prerenderato: titolo e alternativa testuale con un link per ogni mondo (crawlabile e usabile

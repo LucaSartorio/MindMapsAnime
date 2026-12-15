@@ -30,6 +30,8 @@ export const ja = {
     multiverse: 'マルチバース',
     discover: '発見',
     sections: 'サイトのセクション',
+    whatsNew: '新着情報',
+    roadmap: 'ロードマップ',
     search: '検索',
     bottomNav: 'メインナビゲーション',
     worldSections: 'ワールドのセクション',
@@ -118,7 +120,7 @@ export const ja = {
     cardOpen: 'ワールドを探索',
     cardMap: 'マップ',
     card3dBadge: '3D',
-    comingSoonSummary: '公開予定の世界を見る（{{count}}）',
+    comingSoonRoadmap: '公開予定の世界 {{count}} 件 · ロードマップを見る',
     discoverHeading: '今日の発見',
     discoverLead: '世界・キャラクター・場所を毎日ピックアップ。ネタバレはありません。',
     discoverWorld: 'ワールド',
@@ -727,6 +729,16 @@ export const ja = {
   a11y: {
     skipToContent: 'メインコンテンツにスキップ',
   },
+  updates: {
+    tabsLabel: '新着情報とロードマップ',
+    whatsNewTitle: 'AniMapVerse の新着情報',
+    whatsNewLead: '新しい世界、3D 探索、対応言語を新しい順に掲載します。',
+    roadmapTitle: 'AniMapVerse ロードマップ',
+    roadmapLead: '公開済みの世界と、準備中の世界の一覧です。',
+    releasedHeading: '公開済み（{{count}}）',
+    plannedHeading: '公開予定（{{count}}）',
+    worldsLabel: '世界:',
+  },
   footer: {
     rights: '無断転載を禁じます。',
     legalNav: '法的情報リンク',
@@ -738,6 +750,8 @@ export const ja = {
     explore: '探索',
     project: 'プロジェクト',
     community: 'コミュニティ',
+    reportError: '誤りを報告する',
+    suggestWorld: '世界を提案する',
   },
   support: {
     eyebrow: '支援',

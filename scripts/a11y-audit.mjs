@@ -173,6 +173,10 @@ const scenarios = [
   { name: 'privacy', go: async (p) => { await p.goto(BASE + '/en/privacy'); }, expect: h1 },
   { name: 'cookie-policy', go: async (p) => { await p.goto(BASE + '/en/cookie-policy'); }, expect: h1 },
   { name: 'support', go: async (p) => { await p.goto(BASE + '/en/support'); }, expect: h1 },
+  // M8: hub informativo (due tab con link reali) e footer con le colonne Explore/Project/Community.
+  { name: "what's new", go: async (p) => { await p.goto(BASE + '/en/whats-new'); }, expect: h1 },
+  { name: 'roadmap', go: async (p) => { await p.goto(BASE + '/it/roadmap'); }, expect: h1 },
+  { name: 'roadmap (mobile)', vp: MOBILE, go: async (p) => { await p.goto(BASE + '/en/roadmap'); }, expect: h1 },
   { name: 'arcs archive', go: async (p) => { await p.goto(BASE + '/en/black-clover/arcs'); }, expect: h1 },
   { name: 'characters', go: async (p) => { await p.goto(BASE + '/en/naruto/characters'); }, expect: h1 },
   { name: 'factions', go: async (p) => { await p.goto(BASE + '/en/one-piece/factions'); }, expect: h1 },

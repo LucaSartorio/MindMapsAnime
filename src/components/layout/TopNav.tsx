@@ -15,7 +15,7 @@ import { WorldSectionBar } from '@/components/layout/WorldSectionBar';
 import { ThemeSwitcher } from '@/components/theme/ThemeSwitcher';
 import { LanguageSwitcher } from '@/components/i18n/LanguageSwitcher';
 import { useSeoLang } from '@/seo/useSeoLang';
-import { categoryPath, homeDiscoverPath, homeMultiversePath, homePath, homeWorldsPath, langFromPath, mapPath, parseSeoPath, staticPagePath, worldPath } from '@/seo/paths';
+import { categoryPath, homeDiscoverPath, homeMultiversePath, homePath, homeWorldsPath, isInfoHubPage, langFromPath, mapPath, parseSeoPath, staticPagePath, worldPath } from '@/seo/paths';
 import { worldHasCategory } from '@/seo/metadata';
 
 /** Evento con cui altri componenti (bottom bar mobile) chiedono l'apertura della ricerca dell'header. */
@@ -211,6 +211,14 @@ export function TopNav() {
     { key: 'worlds', to: homeWorldsPath(lang), label: t('nav.worlds'), current: false },
     { key: 'multiverse', to: homeMultiversePath(lang), label: t('nav.multiverse'), current: false },
     { key: 'discover', to: homeDiscoverPath(lang), label: t('nav.discover'), current: false },
+    // Hub Novità + Roadmap (due URL): attiva su entrambi. Nell'header solo da `lg` (a 768px non c'è posto); sotto,
+    // nel menu ☰ e nel footer.
+    {
+      key: 'whatsnew',
+      to: staticPagePath(lang, 'whats-new'),
+      label: t('nav.whatsNew'),
+      current: parsed.kind === 'static' && isInfoHubPage(parsed.page),
+    },
   ];
 
   return (
@@ -258,7 +266,7 @@ export function TopNav() {
           <nav aria-label={t('nav.sections')} className="hidden min-w-0 flex-1 justify-center md:flex">
             <ul className="flex items-center gap-6">
               {siteItems.map((item) => (
-                <li key={item.key}>
+                <li key={item.key} className={item.key === 'whatsnew' ? 'max-lg:hidden' : undefined}>
                   <Link
                     to={item.to}
                     aria-current={item.current ? 'page' : undefined}

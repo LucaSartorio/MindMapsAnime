@@ -419,6 +419,13 @@ body,
 #main-content {
   scroll-padding-bottom: var(--cookie-banner-h, 0px);
 }
+/* Barra mobile fissa (MobileBottomBar, md:hidden): il controllo che riceve il focus da tastiera viene portato sopra
+   la barra, non lasciato sotto (WCAG 2.4.11). Stessa altezza riservata dal padding del footer. */
+@media (max-width: 767.98px) {
+  #app-scroll {
+    scroll-padding-bottom: calc(3.75rem + env(safe-area-inset-bottom));
+  }
+}
 
 /* ------------------------------------------------------------------ *
  * Cursore tematico per mondo (approccio ibrido)

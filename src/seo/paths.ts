@@ -8,7 +8,7 @@ import { entitySlug } from './slug';
  * Costruttori e parser degli URL pubblici. Convenzione (vedi docs/SEO.md):
  *
  *   /{lang}                                   home
- *   /{lang}/about | /support | /privacy | /cookie-policy
+ *   /{lang}/about | /support | /whats-new | /roadmap | /privacy | /cookie-policy
  *   /{lang}/{world}                           landing del mondo
  *   /{lang}/{world}/map                       mappa interattiva
  *   /{lang}/{world}/{category}                indice di categoria
@@ -19,8 +19,12 @@ import { entitySlug } from './slug';
  * Minuscolo, senza slash finale, senza query. Gli URL sono PERMANENTI.
  */
 
-export type StaticPage = 'about' | 'support' | 'privacy' | 'cookie-policy';
-export const STATIC_PAGES: readonly StaticPage[] = ['about', 'support', 'privacy', 'cookie-policy'];
+export type StaticPage = 'about' | 'support' | 'whats-new' | 'roadmap' | 'privacy' | 'cookie-policy';
+export const STATIC_PAGES: readonly StaticPage[] = ['about', 'support', 'whats-new', 'roadmap', 'privacy', 'cookie-policy'];
+/** Hub informativo (Novità + Roadmap): due URL distinti, un solo layout lazy. */
+export const INFO_HUB_PAGES = ['whats-new', 'roadmap'] as const satisfies readonly StaticPage[];
+export type InfoHubPage = (typeof INFO_HUB_PAGES)[number];
+export const isInfoHubPage = (page: string): page is InfoHubPage => (INFO_HUB_PAGES as readonly string[]).includes(page);
 
 type WorldLike = AnimeWorld | WorldDataset;
 const worldOf = (w: WorldLike): AnimeWorld => ('world' in w ? w.world : w);

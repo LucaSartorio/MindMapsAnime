@@ -89,6 +89,9 @@ const SCENARIOS = [
   { name: 'home + cookie banner', viewports: ALL, init: onboardingOnly,
     run: async (p) => { await p.goto(BASE + '/en', { waitUntil: 'networkidle' }); return visible(p, 'text=/accept all/i'); } },
   { name: 'home', viewports: ALL, run: async (p) => { await p.goto(BASE + '/en', { waitUntil: 'networkidle' }); return visible(p, 'main h1'); } },
+  // M8: hub informativo (What's New e Roadmap) con il footer completo.
+  { name: "what's new", viewports: PHONE_DESKTOP, run: async (p) => { await p.goto(BASE + '/en/whats-new', { waitUntil: 'networkidle' }); return visible(p, 'main h1'); } },
+  { name: 'roadmap', viewports: PHONE_DESKTOP, run: async (p) => { await p.goto(BASE + '/en/roadmap', { waitUntil: 'networkidle' }); return visible(p, 'main h1'); } },
   // Multiverso (M4): vista interattiva caricata, mondo disponibile selezionato (etichette, pannello con CTA) e poi
   // nodo bloccato con la ricerca attiva (nodi attenuati, badge del conteggio, pannello "In arrivo").
   ...[['multiverso: anteprima mondo', false], ['multiverso: nodo bloccato + ricerca', true]].map(([name, locked]) => ({
