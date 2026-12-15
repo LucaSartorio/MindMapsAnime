@@ -1200,6 +1200,61 @@ dimensioni invariate):
 - Restano per M9: test su dispositivi fisici (schermo intero su Safari, rotazione, Esc), migrazione delle primitive
   legacy condivise.
 
+## Piano M7 — Ricerca globale, My Universe, backup, Surprise Me (avviato dall'owner il 15 dicembre 2026)
+
+**Stato di partenza, rilevato su `d1e8be4`:**
+- **Ricerca:** la lente compare solo nelle pagine di un mondo e cerca solo nel dataset caricato (`src/lib/search.ts`,
+  `GlobalSearchDropdown`, combobox con `aria-activedescendant`). Nessun indice globale.
+- **Preferiti e cronologia:** non esistono. L'angolo 44×44 delle card mondo è già riservato al pulsante preferito.
+- **Spoiler:** esiste il «momento della storia» (`src/lib/storyMoment.ts`, `filters.untilArcId`), usato da mappa e
+  timeline.
+- **Archiviazione locale:** lingua, tema e consenso cookie; l'informativa privacy cita solo questi.
+- **Budget:** JS critico home 172,7 KiB su 175 (**margine 2,3**), mondo 226,5 su 230 (**3,5**), mappa 514,7 su 540;
+  CSS 13.012 B su 13.312 (**300 B**).
+
+**Decisioni dell'owner:**
+1. **My Universe** in un pannello laterale aperto da un'icona dell'header e caricato solo al clic: nessun URL nuovo,
+   nessun cambio a SEO, sitemap o baseline.
+2. **Cronologia** attiva, con un limite di 30 elementi e solo nel browser; si può svuotare e disattivare.
+   L'informativa privacy va aggiornata nelle sei lingue: il testo si presenta all'owner prima del commit.
+3. **Ricerca** unica in tutte le pagine, home compresa:
+   - indice sintetico per lingua generato al build e scaricato all'apertura;
+   - contiene nomi, alias e tipo, senza descrizioni;
+   - nelle pagine di un mondo quel mondo è il primo gruppo; ⌘K resta.
+4. **Surprise Me** nella home e in My Universe:
+   - propone mondi, personaggi, luoghi e abilità, solo tra le pagine indicizzabili;
+   - rispetta il momento della storia dove è attivo;
+   - la scelta avviene dopo l'idratazione.
+
+**Sotto-fasi** (commit separati, scritture in sequenza):
+- **M7-A — Ricerca globale** (`frontend-specialist`):
+  - indice per lingua al build, caricato su richiesta;
+  - risultati per categoria, ranking locale, tolleranza a piccoli errori, accenti e alias;
+  - stessa navigazione di oggi verso schede, mappa e modali;
+  - nessun JS dell'indice nel critico.
+- **M7-B — Preferiti, cronologia, My Universe, backup, Surprise Me** (`frontend-specialist`):
+  - store versionato con `useHydrated` e primo render identico;
+  - pulsanti preferito su card mondo, schede e scheda luogo;
+  - pannello lazy;
+  - export/import JSON con schema, versione, dimensione massima, validazione di tipi e ID, niente HTML;
+  - informativa privacy da approvare.
+
+**Vincoli:**
+- budget invariati: il JS nuovo va in chunk lazy, nella home e nelle pagine mondo entra solo il minimo (pulsanti e
+  store);
+- primo render identico su server e client; sei lingue; nessun backend, account o dato personale non necessario;
+- `audit:contrast` e `audit:a11y` nei due temi; nessun URL nuovo.
+
+**Gate:**
+- **Durante il lavoro:** `npx tsc -b`, `npm run validate:i18n`.
+- **A chiusura di ogni sotto-fase:** `npm run smoke`, `node scripts/perf-budget.mjs --report`.
+- **A chiusura di M7:**
+  - `audit:a11y` e `audit:contrast` nei due temi;
+  - test mirati: indice (alias, accenti, refusi), import di file malformati, troppo grandi, con HTML o ID sconosciuti;
+  - review QA e `security-devops` in sola lettura (storage e input non fidato);
+  - latenza dell'apertura della ricerca;
+  - screenshot nei due temi.
+
 ## Milestone applicative (solo dopo gate M0/M1)
 
 | M | Scope | Owner/reviewer | Gate aggiuntivo |
