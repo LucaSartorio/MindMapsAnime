@@ -157,6 +157,84 @@
         }
       ]
     },
+    "character-journey:blackclover:asta:part-01@en": {
+      "renderId": "character-journey:blackclover:asta:part-01@en",
+      "contentId": "character-journey:blackclover:asta:part-01",
+      "template": "characterJourney",
+      "anime": "blackclover",
+      "subject": "asta",
+      "locale": "en",
+      "variant": null,
+      "segment": "part-01",
+      "segmentFingerprint": "ccd57199",
+      "createdAt": "2026-12-15T05:11:12.136Z",
+      "updatedAt": "2026-12-15T05:12:20.124Z",
+      "renderStatus": "rendered",
+      "renderedAt": "2026-12-15T05:12:20.124Z",
+      "outputFile": "tools/social-engine/output/blackclover_asta_character-journey_part-01_en.mp4",
+      "manifestFile": "tools/social-engine/output/blackclover_asta_character-journey_part-01_en.manifest.json",
+      "sourceFile": "0089-blackclover_asta_character-journey_part-01_en.json",
+      "durationSeconds": 27,
+      "attempts": 1,
+      "lastError": null,
+      "artifact": {
+        "name": "animapverse-social-render-49468860438-1",
+        "runId": "49468860438",
+        "runAttempt": "1",
+        "runUrl": "https://github.com/LucaSartorio/MindMapsAnime/actions/runs/49468860438",
+        "video": "videos/blackclover_asta_character-journey_part-01_en.mp4",
+        "manifest": "manifests/blackclover_asta_character-journey_part-01_en.manifest.json",
+        "sha256": "67e022d945e25da3ed5a05be30ff4b0475bc8b2bf95d3f7dbf65ea28ecaa6f3f",
+        "cover": "covers/blackclover_asta_character-journey_part-01_en.cover.png",
+        "expiresAt": "2027-01-14T05:12:20.124Z"
+      },
+      "social": {
+        "contentType": "character-journey",
+        "animes": [
+          "blackclover"
+        ],
+        "characters": [
+          "blackclover:asta"
+        ],
+        "characterNames": [
+          "Asta"
+        ],
+        "part": 1,
+        "partCount": 3,
+        "hookType": "curiosity",
+        "hookId": "cj-curiosity-1",
+        "hook": "Asta's journey is bigger than you remember.",
+        "ctaType": "follow-next-part",
+        "cta": "Follow for Part 2.",
+        "durationSeconds": 27,
+        "selection": {
+          "mode": "coldstart",
+          "score": 94.66,
+          "seed": "feed83:guess-character:naruto:kakashi-hatake@en:samples0"
+        },
+        "platformMetadata": {
+          "instagramCaption": "Asta's journey is bigger than you remember.\n\nAsta's journey across Black Clover — Part 1/3: 16 places on the world map.\n\nFollow for Part 2.\n\nSave it for your next rewatch.\n\n#blackclover #asta #anime #animemap #AniMapVerse",
+          "tiktokCaption": "Asta's journey is bigger than you remember. Follow for Part 2. #blackclover #asta #anime #animemap #AniMapVerse",
+          "youtubeTitle": "Every Place Asta Visited 📖 | Black Clover Journey Part 1 of 3",
+          "youtubeDescription": "Asta's journey is bigger than you remember.\n\nAsta's journey across Black Clover — Part 1/3: 16 places on the world map.\n\nSubscribe for Part 2.\n\nInteractive map: https://animapverse.com/en/black-clover/characters/asta\n\n#blackclover #asta #anime",
+          "facebookCaption": "Asta's journey is bigger than you remember.\n\nAsta's journey across Black Clover — Part 1/3: 16 places on the world map.\n\nFollow for Part 2.\n\nInteractive map: https://animapverse.com/en/black-clover/characters/asta",
+          "hashtags": [
+            "#blackclover",
+            "#asta",
+            "#anime",
+            "#animemap",
+            "#AniMapVerse"
+          ],
+          "youtube": {
+            "madeForKids": false
+          },
+          "madeForKids": false
+        }
+      },
+      "publicationStatus": "notPublished",
+      "publishedAt": null,
+      "platforms": []
+    },
     "character-journey:blackclover:yuno-grinberryall:part-01@en": {
       "renderId": "character-journey:blackclover:yuno-grinberryall:part-01@en",
       "contentId": "character-journey:blackclover:yuno-grinberryall:part-01",

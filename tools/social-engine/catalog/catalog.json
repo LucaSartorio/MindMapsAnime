@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-14T16:29:04.608Z",
+  "generatedAt": "2026-12-15T05:12:21.059Z",
   "locales": [
     "en",
     "it"
@@ -14941,13 +14941,28 @@
             "arcs": 4,
             "journeyArcs": 14
           },
-          "renderedLocales": [],
+          "renderedLocales": [
+            "en"
+          ],
           "scheduledLocales": [],
           "publishedLocales": [],
           "queuedLocales": [],
-          "renderedBefore": false,
+          "renderedBefore": true,
           "publishedBefore": false,
-          "publication": []
+          "publication": [
+            {
+              "renderId": "character-journey:blackclover:asta:part-01@en",
+              "locale": "en",
+              "variant": null,
+              "status": "notPublished",
+              "platforms": {
+                "instagram": "notScheduled",
+                "facebook": "notScheduled",
+                "tiktok": "notScheduled",
+                "youtube": "notScheduled"
+              }
+            }
+          ]
         },
         {
           "id": "character-journey:blackclover:asta:part-02",
@@ -31157,15 +31172,68 @@
       "metricool"
     ],
     "summary": {
-      "rendered": 88,
+      "rendered": 89,
       "unavailable": 5,
-      "notPublished": 5,
+      "notPublished": 6,
       "scheduled": 77,
       "partiallyPublished": 3,
       "published": 3,
       "failed": 0
     },
-    "ready": [],
+    "ready": [
+      {
+        "renderId": "character-journey:blackclover:asta:part-01@en",
+        "contentId": "character-journey:blackclover:asta:part-01",
+        "anime": "blackclover",
+        "subject": "asta",
+        "subjectName": "Asta",
+        "locale": "en",
+        "variant": null,
+        "segment": "part-01",
+        "partNumber": 1,
+        "partCount": 3,
+        "renderedAt": "2026-12-15T05:12:20.124Z",
+        "durationSeconds": 27,
+        "publicationStatus": "notPublished",
+        "platforms": {
+          "instagram": "notScheduled",
+          "facebook": "notScheduled",
+          "tiktok": "notScheduled",
+          "youtube": "notScheduled"
+        },
+        "artifact": {
+          "name": "animapverse-social-render-49468860438-1",
+          "runId": "49468860438",
+          "runAttempt": "1",
+          "runUrl": "https://github.com/LucaSartorio/MindMapsAnime/actions/runs/49468860438",
+          "video": "videos/blackclover_asta_character-journey_part-01_en.mp4",
+          "manifest": "manifests/blackclover_asta_character-journey_part-01_en.manifest.json",
+          "sha256": "67e022d945e25da3ed5a05be30ff4b0475bc8b2bf95d3f7dbf65ea28ecaa6f3f",
+          "cover": "covers/blackclover_asta_character-journey_part-01_en.cover.png",
+          "expiresAt": "2027-01-14T05:12:20.124Z"
+        },
+        "contentType": "character-journey",
+        "platformMetadata": {
+          "instagramCaption": "Asta's journey is bigger than you remember.\n\nAsta's journey across Black Clover — Part 1/3: 16 places on the world map.\n\nFollow for Part 2.\n\nSave it for your next rewatch.\n\n#blackclover #asta #anime #animemap #AniMapVerse",
+          "tiktokCaption": "Asta's journey is bigger than you remember. Follow for Part 2. #blackclover #asta #anime #animemap #AniMapVerse",
+          "youtubeTitle": "Every Place Asta Visited 📖 | Black Clover Journey Part 1 of 3",
+          "youtubeDescription": "Asta's journey is bigger than you remember.\n\nAsta's journey across Black Clover — Part 1/3: 16 places on the world map.\n\nSubscribe for Part 2.\n\nInteractive map: https://animapverse.com/en/black-clover/characters/asta\n\n#blackclover #asta #anime",
+          "facebookCaption": "Asta's journey is bigger than you remember.\n\nAsta's journey across Black Clover — Part 1/3: 16 places on the world map.\n\nFollow for Part 2.\n\nInteractive map: https://animapverse.com/en/black-clover/characters/asta",
+          "hashtags": [
+            "#blackclover",
+            "#asta",
+            "#anime",
+            "#animemap",
+            "#AniMapVerse"
+          ],
+          "youtube": {
+            "madeForKids": false
+          },
+          "madeForKids": false
+        },
+        "waitFor": {}
+      }
+    ],
     "unavailable": [
       {
         "renderId": "character-journey:naruto:itachi-uchiha@it",
