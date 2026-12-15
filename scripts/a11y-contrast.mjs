@@ -267,6 +267,24 @@ const SCENARIOS = [
       await input.fill('ita');
       return visible(p, '[role="listbox"] [role="option"]');
     } },
+  // M7: ricerca globale dalla home e pannello My Universe con un preferito.
+  { name: 'ricerca globale dalla home', viewports: PHONE_DESKTOP,
+    run: async (p) => {
+      await p.goto(BASE + '/en', { waitUntil: 'networkidle' });
+      await p.getByRole('button', { name: 'Search all worlds' }).first().click();
+      const input = p.getByRole('combobox').first();
+      await input.waitFor({ state: 'visible', timeout: 8_000 });
+      await input.fill('itachi');
+      return visible(p, '[role="listbox"] [role="option"]');
+    } },
+  { name: 'pannello My Universe (con preferito)', viewports: PHONE_DESKTOP,
+    run: async (p) => {
+      await p.goto(BASE + '/en', { waitUntil: 'networkidle' });
+      await p.locator('li[data-catalog-index] button[aria-pressed]').first().click();
+      await p.waitForFunction(() => document.querySelector('li[data-catalog-index] button[aria-pressed="true"]'), null, { timeout: 5_000 }).catch(() => {});
+      await p.getByRole('button', { name: 'My Universe', exact: true }).first().click();
+      return visible(p, '[role="dialog"]:has-text("Favourites")');
+    } },
   { name: 'menu lingua aperto', viewports: PHONE_DESKTOP,
     run: async (p) => {
       await p.goto(BASE + '/en', { waitUntil: 'networkidle' });

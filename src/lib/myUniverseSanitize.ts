@@ -12,6 +12,7 @@ import {
   HISTORY_KINDS,
   HISTORY_MAX,
   cleanName,
+  historyId,
   emptyData,
   type FavCategory,
   type HistoryItem,
@@ -95,11 +96,11 @@ export function sanitizeData(raw: unknown, opts: SanitizeOptions = {}): Sanitize
     const seen = new Set<string>();
     for (const r of hist) {
       const item = sanitizeHistoryItem(r);
-      if (!item || seen.has(item.path) || data.history.length >= HISTORY_MAX || (opts.knownHistory && !opts.knownHistory(item))) {
+      if (!item || seen.has(historyId(item)) || data.history.length >= HISTORY_MAX || (opts.knownHistory && !opts.knownHistory(item))) {
         skipped += 1;
         continue;
       }
-      seen.add(item.path);
+      seen.add(historyId(item));
       data.history.push(item);
       accepted += 1;
     }

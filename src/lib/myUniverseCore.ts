@@ -52,10 +52,17 @@ export function cleanName(v: unknown): string {
   return v.trim().slice(0, NAME_MAX);
 }
 
-/** Aggiunge in testa `item` a `history` (senza doppioni per percorso, max `HISTORY_MAX`); no-op se la cronologia è spenta. */
+/** Identità di una voce di cronologia: la stessa pagina in un'altra lingua (slug permanenti) è la STESSA voce. */
+export const historyId = (h: Pick<HistoryItem, 'kind' | 'worldId' | 'slug'>): string => `${h.kind}|${h.worldId}|${h.slug}`;
+
+/**
+ * Aggiunge in testa `item` a `history` (senza doppioni per pagina, qualunque sia la lingua: resta il percorso più
+ * recente; max `HISTORY_MAX`); no-op se la cronologia è spenta.
+ */
 export function pushHistory(data: MyUniverseData, item: HistoryItem): MyUniverseData {
   if (!data.historyEnabled) return data;
-  const history = [item, ...data.history.filter((h) => h.path !== item.path)].slice(0, HISTORY_MAX);
+  const id = historyId(item);
+  const history = [item, ...data.history.filter((h) => historyId(h) !== id)].slice(0, HISTORY_MAX);
   return { ...data, history };
 }
 

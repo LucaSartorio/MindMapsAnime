@@ -66,6 +66,8 @@ export function MyUniverseDrawer({ open, onClose }: { open: boolean; onClose: ()
   useEffect(() => useMyUniverse.getState().load(), []);
 
   const exportBackup = () => {
+    // Prima della lettura dei dati salvati si esporterebbe un backup vuoto.
+    if (!useMyUniverse.getState().loaded) return;
     const { favourites, history, historyEnabled } = useMyUniverse.getState();
     const now = new Date();
     const blob = new Blob([JSON.stringify(buildBackup({ favourites, history, historyEnabled }, now), null, 2)], { type: 'application/json' });
@@ -76,7 +78,8 @@ export function MyUniverseDrawer({ open, onClose }: { open: boolean; onClose: ()
     document.body.appendChild(a);
     a.click();
     a.remove();
-    URL.revokeObjectURL(url);
+    // Revoca differita: alcuni browser annullano il download se l'URL viene revocato nello stesso tick.
+    setTimeout(() => URL.revokeObjectURL(url), 0);
   };
 
   // Selettore file creato al clic e MAI inserito nel DOM: così non entra nel ciclo del Tab del pannello.
@@ -93,7 +96,8 @@ export function MyUniverseDrawer({ open, onClose }: { open: boolean; onClose: ()
     const fail = (key: string) => setNotice({ kind: 'error', text: t(key) });
     // Dimensione controllata PRIMA di leggere il contenuto.
     if (file.size > BACKUP_MAX_BYTES) return fail('myUniverse.error.tooLarge');
-    if (!lookup) return fail('myUniverse.error.noIndex');
+    // Indice dei nomi non ancora scaricato o dati salvati non ancora letti: mai fondere con uno stato vuoto.
+    if (!lookup || !useMyUniverse.getState().loaded) return fail('myUniverse.error.noIndex');
     let text: string;
     try {
       text = await file.text();

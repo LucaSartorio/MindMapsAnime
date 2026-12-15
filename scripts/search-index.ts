@@ -116,6 +116,7 @@ async function main() {
     worlds.forEach((w, wi) => {
       const d = datasets.get(w.id)!;
       const base = worldPath(lang, w);
+      if (!/^\/(?:it|en|es|fr)\/[a-z0-9]+(?:-[a-z0-9]+)*$/.test(base)) throw new Error(`search-index: unexpected world url ${base}`);
       file.worlds.push({ id: w.id, title: getLocalizedText(w.title, lang), term: getAbilityTerm(w, lang), base });
       if (exists(base, d)) {
         const k = INDEX_KINDS.indexOf('world');
@@ -142,6 +143,8 @@ async function main() {
           const prefix = `${base}/${INDEX_CATEGORY[kind]}/`;
           if (INDEX_CATEGORY[kind] !== category || !path.startsWith(prefix)) throw new Error(`search-index: unexpected url ${path}`);
           const slug = path.slice(prefix.length);
+          // Lo stesso controllo di `prepareIndex` (runtime): un override di slug fuori charset sparirebbe in silenzio.
+          if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(slug)) throw new Error(`search-index: slug outside the kebab-case charset ${path}`);
           const aliases = aliasesOf(fields, name, lang);
           const ai = aliases.findIndex((a) => slugify(a) === slug);
           const code: string | number = slugify(name) === slug ? '' : ai >= 0 ? ai : slug;

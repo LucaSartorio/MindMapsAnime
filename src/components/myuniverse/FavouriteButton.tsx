@@ -13,9 +13,9 @@ interface FavouriteButtonProps {
   name: string;
   /**
    * `card` = angolo 44×44 riservato sulla card mondo (FRATELLO del link, mai annidato); `inline` = pulsante con testo
-   * nelle azioni di una scheda; `compact` = solo icona (intestazione di una scheda).
+   * nelle azioni di una scheda (e nel pannello del luogo sulla mappa).
    */
-  variant: 'card' | 'inline' | 'compact';
+  variant: 'card' | 'inline';
 }
 
 const HEART = 'M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1.1L12 21.3l7.8-7.8 1-1.1a5.5 5.5 0 0 0 0-7.8z';
@@ -49,13 +49,6 @@ export function FavouriteButton({ category, worldId, slug, name, variant }: Favo
     return (
       <button {...common} className={cn('theme-dark absolute right-0 top-0 z-10 grid h-11 w-11 place-items-center rounded-lg bg-transparent text-fg-strong', FOCUS)}>
         <span className="grid h-9 w-9 place-items-center rounded-full border border-line bg-page/80">{heart}</span>
-      </button>
-    );
-  }
-  if (variant === 'compact') {
-    return (
-      <button {...common} className={cn('grid h-11 w-11 shrink-0 place-items-center rounded-lg border border-line bg-surface text-fg-strong hover:border-interactive', FOCUS)}>
-        {heart}
       </button>
     );
   }

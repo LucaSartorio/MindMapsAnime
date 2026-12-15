@@ -229,6 +229,13 @@ const scenarios = [
     expect: async (p) => { await visible(p, '[role="menu"]', 'menu dei mondi aperto'); } },
   { name: 'search overlay open', go: async (p) => { await openMap(p, '/en/naruto/map'); await p.getByRole('button', { name: /search/i }).first().click(); },
     expect: async (p) => { await visible(p, '[role="combobox"]', 'campo di ricerca'); } },
+  // M7: ricerca globale dalla home (indice lazy, gruppi per tipo) e pannello My Universe con un preferito.
+  { name: 'global search open (home, results)', go: async (p) => { await p.goto(BASE + '/en'); await h1(p); await p.getByRole('button', { name: 'Search all worlds' }).first().click(); await p.getByRole('combobox').first().fill('itachi'); },
+    expect: async (p) => { await visible(p, '[role="listbox"] [role="option"]', 'risultati della ricerca globale'); } },
+  { name: 'My Universe drawer (with favourite)', go: async (p) => { await p.goto(BASE + '/en', { waitUntil: 'networkidle' }); await h1(p); const fav = p.locator('li[data-catalog-index] button[aria-pressed]').first(); await fav.click(); await p.waitForFunction(() => document.querySelector('li[data-catalog-index] button[aria-pressed="true"]'), null, { timeout: 5_000 }); await p.getByRole('button', { name: 'My Universe', exact: true }).first().click(); },
+    expect: async (p) => { await visible(p, '[role="dialog"]:has-text("Favourites")', 'pannello My Universe aperto'); } },
+  { name: 'My Universe drawer (mobile)', vp: MOBILE, go: async (p) => { await p.goto(BASE + '/en'); await h1(p); await p.getByRole('button', { name: 'My Universe', exact: true }).first().click(); },
+    expect: async (p) => { await visible(p, '[role="dialog"]:has-text("Favourites")', 'pannello My Universe aperto'); } },
 ];
 
 async function runAxe(page) {

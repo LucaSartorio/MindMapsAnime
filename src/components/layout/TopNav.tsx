@@ -93,6 +93,7 @@ export function TopNav() {
   const [searchMounted, setSearchMounted] = useState(false);
   const [searchShown, setSearchShown] = useState(false);
   const searchRef = useRef<HTMLDivElement>(null);
+  const lensRef = useRef<HTMLButtonElement>(null);
   // My Universe: montato al primo clic (chunk lazy), poi resta nel DOM `inert` quando è chiuso.
   const [universeMounted, setUniverseMounted] = useState(false);
   const [universeOpen, setUniverseOpen] = useState(false);
@@ -105,9 +106,10 @@ export function TopNav() {
     parsed.world.slug === worldSlug &&
     !!langFromPath(location.pathname);
 
-  // Chiudi la ricerca quando cambia pagina.
+  // Chiudi ricerca e My Universe quando cambia pagina (anche con avanti/indietro del browser).
   useEffect(() => {
     setSearchOpen(false);
+    setUniverseOpen(false);
   }, [location.pathname]);
 
   // Mount/animate in & out (durata ~150ms; ridotta da prefers-reduced-motion).
@@ -134,14 +136,21 @@ export function TopNav() {
     return () => document.removeEventListener('mousedown', onDown);
   }, [searchOpen]);
 
-  // Scorciatoia "/" per aprire la ricerca, Esc per chiuderla (in tutte le pagine, home compresa).
+  // Scorciatoia "/" per aprire la ricerca, Esc per chiuderla (in tutte le pagine, home compresa). Mai mentre un
+  // dialogo modale aperto (Drawer, Modal: quelli chiusi sono `inert`) tiene il focus: la ricerca gli resterebbe dietro.
   useEffect(() => {
     function onKey(e: KeyboardEvent) {
-      const tag = (e.target as HTMLElement | null)?.tagName;
+      if (e.defaultPrevented) return;
+      const target = e.target as HTMLElement | null;
+      const tag = target?.tagName;
+      const modalOpen = [...document.querySelectorAll('[aria-modal="true"]')].some((el) => !el.closest('[inert]'));
       if (
         e.key === '/' &&
+        !modalOpen &&
         tag !== 'INPUT' &&
         tag !== 'TEXTAREA' &&
+        tag !== 'SELECT' &&
+        !target?.isContentEditable &&
         !e.metaKey &&
         !e.ctrlKey
       ) {
@@ -150,11 +159,16 @@ export function TopNav() {
       }
       // ⌘K / Ctrl+K: apre la ricerca da qualsiasi punto del mondo (funziona
       // anche mentre si è dentro un input, come nei palette da tastiera).
-      if ((e.metaKey || e.ctrlKey) && (e.key === 'k' || e.key === 'K')) {
+      if ((e.metaKey || e.ctrlKey) && (e.key === 'k' || e.key === 'K') && !modalOpen) {
         e.preventDefault();
         setSearchOpen(true);
       }
-      if (e.key === 'Escape') setSearchOpen(false);
+      if (e.key === 'Escape') {
+        // Focus nella ricerca: alla chiusura torna sulla lente (mai sul <body>).
+        const inSearch = !!searchRef.current?.contains(document.activeElement);
+        setSearchOpen(false);
+        if (inSearch) requestAnimationFrame(() => lensRef.current?.focus());
+      }
     }
     document.addEventListener('keydown', onKey);
     return () => document.removeEventListener('keydown', onKey);
@@ -270,6 +284,7 @@ export function TopNav() {
           {/* Ricerca unica: lente in ogni pagina (home e mondi). */}
             <div ref={searchRef} className="md:relative">
               <button
+                ref={lensRef}
                 type="button"
                 onClick={() => setSearchOpen((v) => !v)}
                 onPointerEnter={() => prefetchSearch(lang)}
@@ -333,18 +348,20 @@ export function TopNav() {
               <path d="M6 3h12v18l-6-4-6 4z" />
             </svg>
           </button>
-          <Link
-            to={staticPagePath(lang, 'about')}
-            aria-label={t('nav.about')}
-            title={t('nav.about')}
+          {/* Segnala (M7): resta nell'header perché su /map da desktop il footer sottile non ha "Segnala" e il menu ☰
+              è solo mobile; "About" è nel footer (anche quello sottile di /map) e nel menu ☰. Lo spazio della sua icona
+              va a My Universe senza far comparire "Altro" a 1366px. */}
+          <button
+            type="button"
+            onClick={openReport}
+            aria-label={t('nav.report')}
+            title={t('nav.reportTitle')}
             className={cn(iconClass, 'max-md:hidden')}
           >
-            <svg aria-hidden viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" className="h-[18px] w-[18px]">
-              <circle cx="12" cy="12" r="9" />
-              <line x1="12" y1="11" x2="12" y2="16.5" />
-              <circle cx="12" cy="7.75" r="0.6" fill="currentColor" />
+            <svg aria-hidden viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" className="h-[18px] w-[18px]">
+              <path d="M5 21V4h11l-1.5 4L16 12H5" />
             </svg>
-          </Link>
+          </button>
           <ThemeSwitcher />
           <LanguageSwitcher />
           <button

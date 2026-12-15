@@ -489,6 +489,33 @@ async function main() {
       );
     }
 
+    // Sorprendimi (M7-B): dalla Hero della home porta, dopo l'idratazione, a una pagina reale (200), indicizzabile
+    // (nessun noindex) e diversa dalla home (il filtro del momento della storia è coperto da test-my-universe).
+    {
+      const sctx = await browser.newContext({ viewport: { width: 1280, height: 800 } });
+      await sctx.addInitScript(
+        `try{localStorage.setItem('animeInteractiveMaps.cookieConsent',JSON.stringify({necessary:true,analytics:false,timestamp:new Date().toISOString(),version:2}));localStorage.setItem('animeInteractiveMaps.onboarding.v1','1')}catch(e){}`,
+      );
+      const sp = await sctx.newPage();
+      const results: string[] = [];
+      let ok = true;
+      for (let i = 0; i < 3; i += 1) {
+        await sp.goto(`${BASE}/en`, { waitUntil: 'networkidle', timeout: 30_000 });
+        await sp.locator('main').getByRole('button', { name: 'Surprise me' }).first().click();
+        const moved = await sp.waitForURL((u) => u.pathname !== '/en' && u.pathname !== '/en/', { timeout: 15_000 }).then(() => true, () => false);
+        const path = new URL(sp.url()).pathname;
+        const h1 = moved ? await sp.locator('main h1').first().waitFor({ timeout: 10_000 }).then(() => true, () => false) : false;
+        const res = moved ? await fetch(`${BASE}${path}`) : null;
+        const html = res ? await res.text() : '';
+        const indexable = !!res && res.status === 200 && !/<meta[^>]+name="robots"[^>]+noindex/i.test(html);
+        if (!(moved && h1 && indexable && path.startsWith('/en/'))) ok = false;
+        results.push(`${path}${indexable ? '' : ' (non indicizzabile!)'}`);
+      }
+      await sctx.close();
+      if (!ok) failures += 1;
+      console.log(`${ok ? '✓' : '✗'} Sorprendimi dalla home: ${results.join(' · ')}`);
+    }
+
     // HTTP: 404 reale (niente soft-404) e redirect legacy.
     {
       const r404 = await fetch(`${BASE}/questo-url-non-esiste-123`, { redirect: 'manual' });

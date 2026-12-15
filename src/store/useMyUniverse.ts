@@ -37,16 +37,28 @@ const pick = (s: MyUniverseData): MyUniverseData => ({
   historyEnabled: s.historyEnabled,
 });
 
-/** Legge e valida i dati salvati; il validatore è un chunk lazy (nessun byte nel JS critico finché non serve). */
-async function read(): Promise<MyUniverseData> {
+/**
+ * Legge e valida i dati salvati; il validatore è un chunk lazy (nessun byte nel JS critico finché non serve).
+ * `null` = dati NON leggibili ora (chunk del validatore non scaricato, formato di una versione più recente): lo store
+ * resta non caricato e non scrive nulla, così i dati salvati non vengono mai sovrascritti; il prossimo `load()` riprova.
+ * Solo dati davvero corrotti (JSON non valido, formato sconosciuto) ripartono da vuoto.
+ */
+async function read(): Promise<MyUniverseData | null> {
+  let parsed: unknown;
   try {
     const raw = localStorage.getItem(MY_UNIVERSE_KEY);
     if (!raw) return emptyData();
-    const parsed: unknown = JSON.parse(raw);
-    if (typeof parsed !== 'object' || parsed === null || (parsed as { v?: unknown }).v !== 1) return emptyData();
-    return (await import('@/lib/myUniverseSanitize')).sanitizeData(parsed).data;
+    parsed = JSON.parse(raw);
   } catch {
     return emptyData();
+  }
+  const v = typeof parsed === 'object' && parsed !== null ? (parsed as { v?: unknown }).v : undefined;
+  if (typeof v === 'number' && v > 1) return null;
+  if (v !== 1) return emptyData();
+  try {
+    return (await import('@/lib/myUniverseSanitize')).sanitizeData(parsed).data;
+  } catch {
+    return null;
   }
 }
 
@@ -73,14 +85,18 @@ export const useMyUniverse = create<MyUniverseState>()((set, get) => {
       if (get().loaded || loading) return;
       loading = true;
       void read().then((data) => {
+        loading = false;
         // Un'azione già avvenuta nel frattempo non può esistere: i pulsanti sono neutri finché `loaded` è false.
-        set({ ...data, loaded: true });
+        if (data) set({ ...data, loaded: true });
       });
       if (!listening && typeof window !== 'undefined') {
         listening = true;
         // Altre schede: stato sempre allineato (nessuna scrittura di ritorno).
         window.addEventListener('storage', (e) => {
-          if (e.key === MY_UNIVERSE_KEY || e.key === null) void read().then((d) => set(d));
+          if (e.storageArea !== localStorage || (e.key !== MY_UNIVERSE_KEY && e.key !== null)) return;
+          void read().then((d) => {
+            if (d) set(d);
+          });
         });
       }
     },
@@ -91,6 +107,7 @@ export const useMyUniverse = create<MyUniverseState>()((set, get) => {
       if (next !== cur) commit(next);
     },
     remove: (category, key) => {
+      if (!get().loaded) return;
       const cur = pick(get());
       if (cur.favourites[category].includes(key)) commit(toggleFav(cur, category, key));
     },
@@ -100,8 +117,14 @@ export const useMyUniverse = create<MyUniverseState>()((set, get) => {
       const next = pushHistory(cur, item);
       if (next !== cur && cur.history[0]?.path !== item.path) commit(next);
     },
-    clearHistory: () => commit({ ...pick(get()), history: [] }),
-    setHistoryEnabled: (enabled) => commit(setHistoryEnabled(pick(get()), enabled)),
-    replace: (data) => commit(data),
+    clearHistory: () => {
+      if (get().loaded) commit({ ...pick(get()), history: [] });
+    },
+    setHistoryEnabled: (enabled) => {
+      if (get().loaded) commit(setHistoryEnabled(pick(get()), enabled));
+    },
+    replace: (data) => {
+      if (get().loaded) commit(data);
+    },
   };
 });

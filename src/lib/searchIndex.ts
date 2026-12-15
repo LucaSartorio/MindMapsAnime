@@ -172,6 +172,10 @@ function prepKey(raw: string, weight: number): PreparedKey | null {
   return text ? { raw, text, tokens: text.split(' '), weight } : null;
 }
 
+/** Difesa in profondità: href solo interni (`/lingua/mondo…`, kebab-case), mai schema, `//`, query o hash. */
+const SAFE_BASE = /^\/(?:it|en|es|fr)\/[a-z0-9]+(?:-[a-z0-9]+)*$/;
+const SAFE_SLUG = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
+
 /** Normalizza l'indice scaricato una volta sola (nomi e alias già piegati per il confronto). */
 export function prepareIndex(file: SearchIndexFile): PreparedIndex {
   const entries: PreparedEntry[] = [];
@@ -184,7 +188,7 @@ export function prepareIndex(file: SearchIndexFile): PreparedIndex {
   for (const [i, [k, w, name, slug, aliases]] of file.e.entries()) {
     const world = file.worlds[w];
     const kind = INDEX_KINDS[k];
-    if (!world || !kind) continue;
+    if (!world || !kind || typeof world.base !== 'string' || !SAFE_BASE.test(world.base)) continue;
     const keys: PreparedKey[] = [];
     const main = prepKey(name, 1);
     if (main) keys.push(main);
@@ -194,6 +198,7 @@ export function prepareIndex(file: SearchIndexFile): PreparedIndex {
     }
     if (keys.length) {
       const slugText = kind === 'world' ? '' : decodeSlug(slug, name, aliases);
+      if (kind !== 'world' && !SAFE_SLUG.test(slugText)) continue;
       entries.push({
         kind,
         worldIdx: w,

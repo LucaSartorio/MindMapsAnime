@@ -17,6 +17,9 @@ import { FAV_MAX, HISTORY_MAX, emptyData, pushHistory, setHistoryEnabled, toggle
 import { sanitizeData } from '../src/lib/myUniverseSanitize';
 import { INDEX_KINDS, prepareIndex, type SearchIndexFile } from '../src/lib/searchIndex';
 import { momentFilter, pickSurprise } from '../src/lib/surprise';
+import { locationAppearedBy } from '../src/lib/storyMoment';
+import { entitySlug } from '../src/seo/slug';
+import { loadWorldDatasetWithTranslations } from '../src/data/registry';
 
 const W = animeWorlds[0];
 const wid = W.id;
@@ -175,6 +178,11 @@ for (const junk of [null, undefined, 5, 'x', [], { favourites: 3, history: 'x', 
   d = pushHistory(d, histItem('c-20'));
   assert.equal(d.history[0].slug, 'c-20');
   assert.equal(d.history.filter((h) => h.slug === 'c-20').length, 1, 'doppione per URL rimosso, non duplicato');
+  // Stessa pagina in un'altra lingua (slug permanenti): resta UNA voce, con il percorso più recente.
+  const other = { ...histItem('c-20'), path: histItem('c-20').path.replace(/^\/en\//, '/it/') };
+  d = pushHistory(d, other);
+  assert.equal(d.history.filter((h) => h.slug === 'c-20').length, 1, 'cambio lingua: nessun doppione');
+  assert.equal(d.history[0].path, other.path);
   assert.equal(d.history.length, HISTORY_MAX);
   const off = setHistoryEnabled(d, false);
   assert.deepEqual(off.history, []);
@@ -214,8 +222,87 @@ for (const junk of [null, undefined, 5, 'x', [], { favourites: 3, history: 'x', 
   assert.ok(hrefs.has(base) && hrefs.has(`${base}/locations/gamma-town`) && hrefs.has(`${base}/abilities/delta-move`), 'tutti i tipi ammessi compaiono');
   for (let i = 0; i < 50; i += 1) assert.notEqual(pickSurprise(index, { excludeHref: base, rng: () => (i * 0.37) % 1 })!.href, base);
   assert.equal(pickSurprise(prepareIndex({ ...file, e: [], x: [] })), null);
-  assert.equal(momentFilter(undefined, 'arc-1'), undefined, 'senza dataset nessun filtro');
   assert.equal(momentFilter({ world: { id: wid }, arcs: [] } as never, null), undefined, 'senza momento nessun filtro');
+  // Momento attivo ma il suo mondo non è in memoria (dalla home) o l'arco non è del dataset: solo mondi.
+  const worldEntry = index.entries.find((e) => e.kind === 'world')!;
+  const charEntry = index.entries.find((e) => e.kind === 'character')!;
+  for (const allow of [momentFilter(undefined, 'arc-1'), momentFilter({ world: { id: wid }, arcs: [] } as never, 'arc-x')]) {
+    assert.ok(allow, 'momento attivo: c\'è sempre un filtro');
+    assert.equal(allow!(worldEntry, wid), true);
+    assert.equal(allow!(charEntry, 'another-world'), false, 'mondo del momento sconosciuto: nessuna entità di nessun mondo');
+  }
+}
+
+// --- Surprise Me, momento della storia su un dataset reale (Naruto): personaggi, luoghi e abilità oltre il momento esclusi.
+{
+  const w = animeWorlds.find((x) => x.slug === 'naruto')!;
+  const ds = await loadWorldDatasetWithTranslations(w.slug);
+  const arcs = [...ds.arcs].sort((a, b) => a.order - b.order);
+  const rank = new Map(arcs.map((a, i) => [a.id, i]));
+  const limit = Math.floor(arcs.length / 3);
+  const allow = momentFilter(ds, arcs[limit].id)!;
+  const entry = (kind: (typeof INDEX_KINDS)[number], category: 'characters' | 'locations' | 'abilities', id: string) =>
+    ({ kind, slug: entitySlug(ds, category, id) }) as never;
+  const first = (ids: string[] | undefined) => Math.min(...(ids ?? []).map((a) => rank.get(a) ?? Infinity));
+  let before = 0;
+  let after = 0;
+  let noArcs = 0;
+  for (const c of ds.characters) {
+    const f = first(c.arcIds);
+    const ok = allow(entry('character', 'characters', c.id), ds.world.id);
+    assert.equal(ok, Number.isFinite(f) && f <= limit, `personaggio ${c.id}`);
+    if (!Number.isFinite(f)) noArcs += 1;
+    else if (f <= limit) before += 1;
+    else after += 1;
+  }
+  assert.ok(before > 0 && after > 0 && noArcs > 0, 'il fixture copre i tre casi');
+  for (const loc of ds.locations) {
+    assert.equal(allow(entry('location', 'locations', loc.id), ds.world.id), locationAppearedBy(ds, loc, arcs[limit].id), `luogo ${loc.id}`);
+  }
+  for (const j of ds.jutsu ?? []) {
+    const users = (j.characterIds ?? []).map((cid) => ds.characters.find((c) => c.id === cid));
+    const expected = users.some((c) => !!c && Number.isFinite(first(c.arcIds)) && first(c.arcIds) <= limit);
+    assert.equal(allow(entry('jutsu', 'abilities', j.id), ds.world.id), expected, `abilità ${j.id}`);
+  }
+  assert.equal(allow(entry('character', 'characters', ds.characters[0].id), 'another-world'), true, 'altri mondi non filtrati');
+}
+
+// Store: i dati salvati non si sovrascrivono mai se non sono leggibili ora (formato di una versione più recente);
+// JSON corrotto riparte da vuoto. localStorage simulato, nessun DOM.
+{
+  const mem = new Map<string, string>();
+  (globalThis as { localStorage?: unknown }).localStorage = {
+    getItem: (k: string) => mem.get(k) ?? null,
+    setItem: (k: string, v: string) => void mem.set(k, v),
+  };
+  const { useMyUniverse, MY_UNIVERSE_KEY } = await import('../src/store/useMyUniverse');
+  const settle = () => new Promise((r) => setTimeout(r, 20));
+  const future = JSON.stringify({ v: 2, favourites: { worlds: ['naruto'] } });
+  mem.set(MY_UNIVERSE_KEY, future);
+  useMyUniverse.getState().load();
+  await settle();
+  assert.equal(useMyUniverse.getState().loaded, false, 'versione più recente: lo store non si carica');
+  const s0 = useMyUniverse.getState();
+  s0.toggle('worlds', 'one-piece');
+  s0.remove('worlds', 'naruto');
+  s0.visit(histItem('alpha-one'));
+  s0.clearHistory();
+  s0.setHistoryEnabled(false);
+  s0.replace(emptyData());
+  assert.equal(mem.get(MY_UNIVERSE_KEY), future, 'nessuna scrittura sopra dati non letti');
+
+  mem.set(MY_UNIVERSE_KEY, JSON.stringify({ v: 1, ...toggleFav(emptyData(), 'worlds', 'naruto') }));
+  useMyUniverse.getState().load();
+  await settle();
+  assert.equal(useMyUniverse.getState().loaded, true, 'riprova al load successivo');
+  assert.deepEqual(useMyUniverse.getState().favourites.worlds, ['naruto']);
+
+  mem.set(MY_UNIVERSE_KEY, '{not json');
+  useMyUniverse.setState({ loaded: false });
+  useMyUniverse.getState().load();
+  await settle();
+  assert.equal(useMyUniverse.getState().loaded, true, 'JSON corrotto: riparte da vuoto');
+  assert.deepEqual(useMyUniverse.getState().favourites.worlds, []);
 }
 
 console.log('test-my-universe: OK');

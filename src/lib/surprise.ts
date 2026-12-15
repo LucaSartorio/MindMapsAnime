@@ -38,19 +38,24 @@ export function pickSurprise(index: PreparedIndex, opts: SurpriseOptions = {}): 
 }
 
 /**
- * Filtro anti-spoiler del "momento della storia" (`filters.untilArcId`) per il mondo di `dataset`. Le voci di altri
- * mondi passano sempre (il momento è del mondo corrente). Dentro il mondo corrente, con un momento attivo:
+ * Filtro anti-spoiler del "momento della storia" (`filters.untilArcId`) per il mondo di `dataset` (il dataset in
+ * memoria, qualunque sia la pagina corrente). Le voci di altri mondi passano sempre. Dentro quel mondo, con un momento attivo:
  *  - luoghi: `locationAppearedBy` (regola di mappa e timeline);
  *  - personaggi: solo se il primo arco in cui compaiono è ≤ momento (senza `arcIds` → NON proposti: nessun dato = nessuna garanzia);
  *  - abilità: solo se almeno un utilizzatore (`characterIds`) rispetta la regola dei personaggi (senza utilizzatori → non proposte);
  *  - il mondo stesso passa.
- * Il momento non attivo, o di un altro mondo (arco sconosciuto), non filtra nulla.
+ * Momento non attivo: nessun filtro. Momento attivo ma il suo mondo non è in memoria (es. dalla home dopo averlo
+ * impostato sulla mappa) o l'arco non è di `dataset`: non si sa a quale mondo appartenga, quindi si propongono SOLO
+ * mondi (mai uno spoiler).
  */
+const worldsOnly: NonNullable<SurpriseOptions['allow']> = (e) => e.kind === 'world';
+
 export function momentFilter(dataset: WorldDataset | null | undefined, untilArcId: string | null | undefined): SurpriseOptions['allow'] | undefined {
-  if (!dataset || !untilArcId) return undefined;
+  if (!untilArcId) return undefined;
+  if (!dataset) return worldsOnly;
   const rank = new Map([...dataset.arcs].sort((a, b) => a.order - b.order).map((a, i) => [a.id, i]));
   const limit = rank.get(untilArcId);
-  if (limit === undefined) return undefined;
+  if (limit === undefined) return worldsOnly;
   const charOk = (arcIds: string[] | undefined) => {
     const first = Math.min(...(arcIds ?? []).map((a) => rank.get(a) ?? Infinity));
     return Number.isFinite(first) && first <= limit;

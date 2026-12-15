@@ -77,7 +77,7 @@ const exact = top('naruto')[0];
 assert.equal(exact.kind, 'world');
 assert.equal(top('naruto', { excludeWorldId: 'naruto' }).length, 0);
 const tied = file.worlds.map((w) => ({ ...w }));
-const twin: SearchIndexFile = { ...file, worlds: tied, e: [[K('character'), 0, 'Luffy', '/c/a'], [K('character'), 1, 'Luffy', '/c/b']] };
+const twin: SearchIndexFile = { ...file, worlds: tied, e: [[K('character'), 0, 'Luffy', 'luffy-a'], [K('character'), 1, 'Luffy', 'luffy-b']] };
 const twinIdx = prepareIndex(twin);
 const names = (o = {}) => searchIndex(twinIdx, 'luffy', o)[0].hits.map((h) => h.worldId);
 assert.deepEqual(names(), ['naruto', 'one-piece'], 'a parità: ordine deterministico per URL');
@@ -90,5 +90,25 @@ assert.equal(searchIndex(idx, '   ').length, 0);
 
 // URL: base + suffisso (mai ricostruiti a runtime), tutti sotto /en/.
 for (const g of searchIndex(idx, 'a', { perGroup: 99, limit: 99 })) for (const h of g.hits) assert.ok(h.href.startsWith('/en/'));
+
+// Difesa in profondità: un indice manomesso non produce mai href esterni o con schema/query.
+const hostile: SearchIndexFile = {
+  v: 1,
+  lang: 'en',
+  worlds: [
+    { id: 'evil', title: 'Evil', term: 'x', base: '//evil.example' },
+    { id: 'js', title: 'Js', term: 'x', base: 'javascript:alert(1)' },
+    { id: 'ok', title: 'Ok', term: 'x', base: '/en/ok' },
+  ],
+  e: [
+    [K('world'), 0, 'Evil', ''],
+    [K('world'), 1, 'Js', ''],
+    [K('character'), 2, 'Query', 'a?b=1'],
+    [K('character'), 2, 'Dots', '../../x'],
+    [K('character'), 2, 'Fine', 'fine'],
+  ],
+};
+const hostileIdx = prepareIndex(hostile);
+assert.deepEqual(hostileIdx.entries.map((e) => e.href), ['/en/ok/characters/fine'], 'solo href interni e kebab-case');
 
 console.log('search-index tests passed');
