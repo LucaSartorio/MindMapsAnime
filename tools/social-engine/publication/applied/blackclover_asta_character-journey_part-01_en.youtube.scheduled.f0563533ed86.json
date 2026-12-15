@@ -1,0 +1,31 @@
+{
+  "receiptId": "blackclover_asta_character-journey_part-01_en.youtube.scheduled.f0563533ed86",
+  "outcome": "applied",
+  "transition": {
+    "from": "notScheduled",
+    "to": "scheduled"
+  },
+  "note": null,
+  "appliedAt": "2026-12-15T15:01:53.616Z",
+  "sourceFile": "20261215T092700Z-blackclover_asta_character-journey_part-01_en-youtube-scheduled.json",
+  "run": {
+    "runId": "49570335513",
+    "runAttempt": "1",
+    "runUrl": "https://github.com/LucaSartorio/MindMapsAnime/actions/runs/49570335513",
+    "workflow": "Social publication state"
+  },
+  "receipt": {
+    "receiptVersion": 1,
+    "renderId": "character-journey:blackclover:asta:part-01@en",
+    "platform": "youtube",
+    "provider": "metricool",
+    "status": "scheduled",
+    "scheduledFor": "2026-12-15T10:45:00+01:00",
+    "providerPostId": "469120934",
+    "providerPostUuid": "4697796050628135269",
+    "plannerUrl": "https://app.metricool.com/planner/calendar?blogId=6468337&openWithPostUuid=4697796050628135269",
+    "recordedAt": "2026-12-15T09:27:00Z",
+    "recordedBy": "chatgpt-work-publishing-agent",
+    "notes": "Recovered AM slot on user request. Verified adaptive-v1 Fenrir SUCCESS/PASS, AAC 27s, original encoded video unchanged, source and derivative hashes match Drive metadata and source artifact. Same narrated asset on five networks."
+  }
+}
