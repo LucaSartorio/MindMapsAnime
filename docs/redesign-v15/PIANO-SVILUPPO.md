@@ -1255,7 +1255,7 @@ dimensioni invariate):
   - latenza dell'apertura della ricerca;
   - screenshot nei due temi.
 
-### Esito M7 (15 dicembre 2026; in attesa dell'approvazione dell'owner)
+### Esito M7 (15 dicembre 2026; approvato dall'owner il 15 dicembre)
 
 **Commit:**
 - `e2168e6` M7-A: ricerca globale in tutte le pagine, con indice per lingua caricato su richiesta.
@@ -1321,7 +1321,7 @@ resta nell'header perché il footer sottile di `/map` non lo contiene.
   storia è attivo (scelta prudente anti-spoiler);
 - un preferito il cui slug venisse ritirato resta visibile come slug, senza link, e si può rimuovere.
 
-**Punti sottoposti all'owner:**
+**Punti sottoposti all'owner** (M7 approvata, inclusa la modifica all'header; i punti 1 e 3 restano da confermare):
 1. testo aggiornato di informativa privacy e cookie policy (sei lingue) per preferiti e cronologia: non ancora
    applicato, in attesa di approvazione;
 2. header: icona About sostituita da My Universe, «Segnala» mantenuto;
