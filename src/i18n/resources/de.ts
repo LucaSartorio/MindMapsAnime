@@ -800,7 +800,7 @@ export const de = {
   privacyPolicy: {
     eyebrow: 'Hinweis · Datenschutz',
     title: 'Datenschutzerklärung',
-    lastUpdated: 'Zuletzt aktualisiert: 16. Juni 2026',
+    lastUpdated: 'Zuletzt aktualisiert: 15. Dezember 2026',
     intro:
       'Diese Datenschutzerklärung beschreibt, wie die personenbezogenen Daten der Nutzerinnen und Nutzer dieser Website verarbeitet werden, gemäß der Verordnung (EU) 2016/679 („DSGVO“) und dem italienischen Gesetzesdekret 196/2003 in der geltenden Fassung („Datenschutzkodex“).',
     sections: [

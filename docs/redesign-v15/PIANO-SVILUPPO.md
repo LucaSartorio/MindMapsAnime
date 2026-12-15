@@ -1467,6 +1467,103 @@ Riutilizzati, perché il solo testo dei documenti legali non li tocca: smoke di 
 **Controllo manuale del service worker:** registrato come obbligatorio prima del rilascio in «Gate tecnici»; NON
 ancora eseguito.
 
+### Chiusura definitiva della fase M8 (15 dicembre 2026, richiesta dall'owner prima di M9)
+
+**Applicati:**
+1. Informativa privacy: data «Ultimo aggiornamento» portata al 15 dicembre 2026 nelle sei lingue (il contenuto era
+   cambiato con la voce sul service worker; supera la nota precedente sul 16 giugno). Versione del consenso invariata (2).
+2. `scripts/check-sw.ts` (nuovo, fuori dalla build e da `package.json`): verifica Playwright del service worker su
+   una build di produzione servita da `preview:static`. Uso: `PORT=4173 npm run preview:static`, poi
+   `npx tsx --tsconfig scripts/tsconfig.json scripts/check-sw.ts` (`BASE` per un altro indirizzo). Le richieste a
+   Web3Forms sono intercettate (nessun invio reale); la simulazione di nuovo deploy e kill-switch riscrive
+   temporaneamente `dist/sw.js` e lo ripristina sempre.
+3. Extra richiesto dall'owner: scroll-spy dell'header sulla home. Le voci Home / Mondi / Multiverso / Scopri si
+   illuminano in base alla sezione in vista (`aria-current="location"` per le sezioni, `page` per Home in cima). Il
+   modulo `src/components/layout/homeScrollSpy.ts` è caricato con `import()` solo sulla home, dopo il mount; il
+   primo render resta identico tra server e client. Nuovo scenario smoke «scroll-spy home»; l'asserzione di
+   «header sezioni» ora attende Scopri attiva dopo il clic (comportamento voluto).
+
+**Controlli del service worker (PIANO «Gate tecnici»), eseguiti il 15 dicembre 2026 in locale, 12/12 sulla build finale** (`preview:static`
+su `dist/` di produzione, Chromium/Playwright; le intestazioni sono quelle di `vercel.json` emulate da
+`serve-static`, non quelle reali di Vercel):
+
+| Controllo | Esito |
+|---|---|
+| SW-1 `/sw.js` registrato con scope `/`, controlla la pagina | SUPERATO |
+| SW-2 `/sw.js`: 200, `text/javascript`, `Cache-Control: no-cache`, CSP uguale a quella delle pagine, `nosniff` | SUPERATO (emulazione locale) |
+| SW-3 una sola cache `amv-assets-<12 hex>` | SUPERATO |
+| SW-4 solo file `/assets/…-<hash>.(js\|css\|woff2)` dello stesso dominio, presenti in `dist/assets`, status 200 (42 voci dopo home, mondo, scheda, mappa, ricerca aperta con indice, hub, pagine legali, 404, modulo di segnalazione) | SUPERATO |
+| SW-4b nessuna pagina visitata, JSON/risposta API, query string, immagine, risorsa di altri domini o chiave di `localStorage` in cache | SUPERATO |
+| SW-5 offline: `/it/…`, `/fr/…`, `/en/…` già visitate → pagina offline localizzata (503), nessuno script, CSP propria senza `unsafe-inline`, 0 errori CSP in console (le pagine visitate non sono in cache) | SUPERATO |
+| SW-6 di nuovo online: la pagina vera si carica (200, un `h1`) | SUPERATO |
+| SW-7 URL inesistente → 404 con il service worker attivo | SUPERATO |
+| SW-8 modulo di segnalazione inviato dall'interfaccia: POST a Web3Forms non passa dal service worker né finisce in cache (risposta simulata da Playwright) | SUPERATO (consegna reale a Web3Forms NON verificata) |
+| SW-9 nuovo deploy simulato (VERSION diversa + `registration.update()`): nuova cache, la precedente eliminata | SUPERATO (simulato) |
+| SW-10 kill-switch simulato: nessuna registrazione, nessuna cache `amv-*` | SUPERATO (simulato) |
+| SW-4c canarini: un asset `/assets/…-<hash>.js?canary=1`, un'immagine con hash di `/assets/` e `/sitemap.xml` richiesti dalla pagina non finiscono in cache | SUPERATO dopo la correzione qui sotto (FALLITO sulla build precedente) |
+| Test mutante: un service worker che mette in cache tutto fa fallire SW-4 e SW-4b | SUPERATO (il controllo non passa a vuoto) |
+
+**Controlli falliti e corretti:** la review `security-devops` ha rilevato che il service worker ignorava la query
+string. Un asset con hash richiesto con `?…` finiva in cache con la query: non sono dati personali, ma non
+corrispondeva a quanto documentato. Il canarino SW-4c lo ha confermato sulla build precedente (1 voce in cache).
+- Correzione in `scripts/vite/serviceWorkerPlugin.ts`: un URL con query non è mai servito né messo in cache.
+- Nuovo caso in `scripts/test-sw.ts`, verificato fallire senza la correzione.
+
+**Controlli falliti ancora aperti:** nessuno.
+
+**Ancora da eseguire** (non verificabili dalla sessione: Preview protette da SSO):
+- intestazioni reali di `/sw.js` e CSP servite da Vercel su una Preview;
+- pagina offline e assenza di errori CSP con le intestazioni reali di Vercel;
+- invio reale del modulo di segnalazione a Web3Forms con il service worker attivo;
+- sostituzione della cache dopo un deploy reale (Preview → Preview successiva);
+- Safari iOS e Chrome Android reali.
+
+**Verifiche dello stato finale:**
+- `npm run smoke` EXIT 0 (155 ✓, 0 ✗, incluso il nuovo scenario «scroll-spy home»), con build completa: `validate:*`, `tsc -b`, `test:seo`, `i18n:audit`, `seo:check` e
+  `perf:budget` OK. Home **179.188 B brotli su 179.200** (175,0 KiB, margine **12 B**), mondo 229,0, mappa 517,2,
+  CSS 12,8.
+- `audit:a11y` completo: 56/56 scenari, 0 violazioni in entrambi i temi (home, privacy, cookie policy comprese).
+- `audit:contrast` sugli scenari home, privacy e cookie: exit 0 in entrambi i temi, 0 insufficienti, 0 da verificare.
+- `check-sw` sulla build finale: **12/12 superati** (44 voci in cache, 0 fuori regola, 0 canarini in cache); `test:sw`
+  superato; `validate:i18n` exit 0.
+
+**Review indipendenti finali:**
+- `qa-performance-engineer`: approva con note. Recepite: commento di `check-sw` più preciso; SW-8 fallisce se il
+  modulo non è raggiungibile dall'interfaccia; ripristino di `dist/sw.js` anche con Ctrl+C.
+  Nota aperta (decisione di design): quando una sezione è attiva, Home perde `aria-current="page"`; resta una
+  sola voce evidenziata.
+- `security-devops`: nessun problema critico o alto. Recepiti:
+  - query string esclusa dal service worker;
+  - SW-9/SW-10 non eseguibili in locale contano come fallimento;
+  - SW-8 verifica che la richiesta intercettata contenga il testo inviato;
+  - canarini SW-4c;
+  - ogni dominio diverso dal sito e da Web3Forms è bloccato durante il controllo;
+  - `dist/` risolto dalla posizione dello script.
+
+**Bundle iniziale della home** (analisi di `qa-performance-engineer`, solo proposte, nulla applicato). Il critico è
+l'entry (164,1 KB brotli) più il chunk della lingua (15,1 KB).
+- Moduli principali:
+  - react-dom ≈ 37,8;
+  - `src/data/worlds.ts` ≈ 20,0;
+  - i18next ≈ 15,5;
+  - risorse `it` ≈ 15,1;
+  - react-router ≈ 11,5;
+  - `seo/strings.ts` ≈ 6,3;
+  - `utils/localization.ts` ≈ 6,0;
+  - `lib/tagLabels.ts` ≈ 4,3.
+- Proposte:
+  - **P1** runtime SEO di `<Seo>` caricato in differita, nell'effetto dopo l'idratazione: **−10,8 KB, misurato**.
+    Rischio medio (strato SEO, T3); va misurato l'effetto sulle pagine mondo (229,0 su 230).
+  - **P2** `config` dei mondi fuori dal registro eager: **−12,1 KB, misurato**. Rischio medio-alto, file condivisi.
+  - **P3** risorse UI divise in nucleo + pagine: −3,4 KB con le sole pagine legali, fino a −11,5. Calcolato, non
+    misurato in build. Tocca il validator protetto.
+  - **P4** tabelle di etichette (tag, razze) per lingua: circa −3/−5 KB, stima.
+  - **P5** voci minori (ricerca locale del catalogo, consenso lazy): stima.
+- P1+P2 insieme: 151,8 KB (−23,1, misurato).
+- Ordine consigliato: P1, poi la parte legale di P3, P2 in una milestone successiva.
+- **Con 12 B di margine, qualunque nuovo byte nel critico della home fa fallire `perf:budget`: almeno P1 va applicata
+  prima di aggiungere funzioni alla home.**
+
 ## Milestone applicative (solo dopo gate M0/M1)
 
 | M | Scope | Owner/reviewer | Gate aggiuntivo |
@@ -1518,6 +1615,8 @@ script (159,0 / 11,1 KiB, non più attuali):
 - Social: `npm run social:validate`; dry-run ammessi da regole correnti, confrontare asset e contract, nessuna modifica a history, queue, catalog, receipts, publication, analytics, token, orari o automazioni. Nessun import Remotion da src.
 - 3D: `npm run test:3d` quando l'area è coinvolta, verificare lazy loading esplicito, lifecycle e screenshot. Non introdurre 3D in home.
 - PWA: manifest, scope e HTTPS; SW non cachea segreti/form, versionamento cache e update, non cachea tutte le mappe. Test aggiornamento release, offline fallback, rotte localizzate e 404. Nessun offline esteso richiesto.
+- Controlli automatici del service worker in locale (`scripts/check-sw.ts`): 12/12 superati il 15 dicembre 2026
+  (dettaglio in «Chiusura definitiva della fase M8»). Non sostituiscono il controllo su Vercel qui sotto.
 - **Controllo manuale obbligatorio prima del rilascio (registrato il 15 dicembre 2026, NON ancora eseguito):**
   verifica del service worker su una Preview Vercel reale, da loggati (le Preview sono protette da SSO e non sono
   raggiungibili dalla sessione). Da registrare con data ed esito solo quando eseguito:

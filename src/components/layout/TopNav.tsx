@@ -15,7 +15,7 @@ import { WorldSectionBar } from '@/components/layout/WorldSectionBar';
 import { ThemeSwitcher } from '@/components/theme/ThemeSwitcher';
 import { LanguageSwitcher } from '@/components/i18n/LanguageSwitcher';
 import { useSeoLang } from '@/seo/useSeoLang';
-import { categoryPath, homeDiscoverPath, homeMultiversePath, homePath, homeWorldsPath, isInfoHubPage, langFromPath, mapPath, parseSeoPath, staticPagePath, worldPath } from '@/seo/paths';
+import { HOME_DISCOVER_ID, HOME_MULTIVERSE_ID, HOME_WORLDS_ID, categoryPath, homeDiscoverPath, homeMultiversePath, homePath, homeWorldsPath, isInfoHubPage, langFromPath, mapPath, parseSeoPath, staticPagePath, worldPath } from '@/seo/paths';
 import { worldHasCategory } from '@/seo/metadata';
 
 /** Evento con cui altri componenti (bottom bar mobile) chiedono l'apertura della ricerca dell'header. */
@@ -100,6 +100,25 @@ export function TopNav() {
 
   const lang = useSeoLang();
   const parsed = parseSeoPath(location.pathname);
+  const [spy, setSpy] = useState<string | null>(null);
+  const onHomePage = parsed.kind === 'home';
+  useEffect(() => {
+    if (!onHomePage) return;
+    let stop: (() => void) | undefined;
+    let cancelled = false;
+    import('@/components/layout/homeScrollSpy').then((m) => {
+      if (!cancelled)
+        stop = m.watchHomeSections(
+          [['worlds', HOME_WORLDS_ID], ['multiverse', HOME_MULTIVERSE_ID], ['discover', HOME_DISCOVER_ID]],
+          setSpy,
+        );
+    }, () => undefined);
+    return () => {
+      cancelled = true;
+      stop?.();
+      setSpy(null);
+    };
+  }, [onHomePage]);
   const inWorld =
     'world' in parsed &&
     !!dataset &&
@@ -206,11 +225,15 @@ export function TopNav() {
       : [];
   const activeKey = inWorld ? activeWorldTabKey(parsed) : null;
   // Sezioni del sito: Home / Mondi / Multiverso / Scopri (le ultime tre sono ancore della home).
+  // Scroll-spy: sul primo render (server = client) `spy` è null → Home attiva come prima; lo aggiorna solo l'effetto.
+  // aria-current: 'page' per Home (la pagina), 'location' per la sezione della home in vista; mai due voci insieme.
+  const onHome = parsed.kind === 'home';
+  const spyKey = onHome ? spy : null;
   const siteItems = [
-    { key: 'home', to: homePath(lang), label: t('nav.homeShort'), current: parsed.kind === 'home' },
-    { key: 'worlds', to: homeWorldsPath(lang), label: t('nav.worlds'), current: false },
-    { key: 'multiverse', to: homeMultiversePath(lang), label: t('nav.multiverse'), current: false },
-    { key: 'discover', to: homeDiscoverPath(lang), label: t('nav.discover'), current: false },
+    { key: 'home', to: homePath(lang), label: t('nav.homeShort'), current: onHome && !spyKey },
+    { key: 'worlds', to: homeWorldsPath(lang), label: t('nav.worlds'), current: spyKey === 'worlds' },
+    { key: 'multiverse', to: homeMultiversePath(lang), label: t('nav.multiverse'), current: spyKey === 'multiverse' },
+    { key: 'discover', to: homeDiscoverPath(lang), label: t('nav.discover'), current: spyKey === 'discover' },
     // Hub Novità + Roadmap (due URL): attiva su entrambi. Nell'header solo da `lg` (a 768px non c'è posto); sotto,
     // nel menu ☰ e nel footer.
     {
@@ -269,7 +292,7 @@ export function TopNav() {
                 <li key={item.key} className={item.key === 'whatsnew' ? 'max-lg:hidden' : undefined}>
                   <Link
                     to={item.to}
-                    aria-current={item.current ? 'page' : undefined}
+                    aria-current={item.current ? (item.key === 'home' || item.key === 'whatsnew' ? 'page' : 'location') : undefined}
                     className={cn(
                       'relative inline-flex h-9 items-center whitespace-nowrap text-[13px] font-semibold rounded-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-interactive',
                       item.current
@@ -403,7 +426,7 @@ export function TopNav() {
               <li key={item.key}>
                 <Link
                   to={item.to}
-                  aria-current={item.current ? 'page' : undefined}
+                  aria-current={item.current ? (item.key === 'home' || item.key === 'whatsnew' ? 'page' : 'location') : undefined}
                   onClick={() => toggleMobileNav()}
                   className={cn(
                     'block px-3 py-2 rounded-md text-sm',

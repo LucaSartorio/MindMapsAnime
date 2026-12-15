@@ -806,7 +806,7 @@ export const it = {
   privacyPolicy: {
     eyebrow: 'informativa · privacy',
     title: 'Informativa sulla Privacy',
-    lastUpdated: 'Ultimo aggiornamento: 16 giugno 2026',
+    lastUpdated: 'Ultimo aggiornamento: 15 dicembre 2026',
     intro:
       'La presente informativa descrive le modalità di trattamento dei dati personali degli utenti che consultano questo sito, ai sensi del Regolamento (UE) 2016/679 (“GDPR”) e del d.lgs. 196/2003 e s.m.i. (“Codice Privacy”).',
     sections: [

@@ -800,7 +800,7 @@ export const fr = {
   privacyPolicy: {
     eyebrow: 'informations · confidentialité',
     title: 'Politique de confidentialité',
-    lastUpdated: 'Dernière mise à jour : 16 juin 2026',
+    lastUpdated: 'Dernière mise à jour : 15 décembre 2026',
     intro:
       'La présente politique décrit les modalités de traitement des données personnelles des utilisateurs qui consultent ce site, conformément au Règlement (UE) 2016/679 (« RGPD ») et au décret législatif italien 196/2003 tel que modifié (« Code de la vie privée »).',
     sections: [

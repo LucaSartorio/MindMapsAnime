@@ -941,12 +941,31 @@ async function main() {
           return r.top >= 0 && r.top < window.innerHeight;
         })
         .catch(() => false);
-      const homeCurrent = await page.locator('header nav[aria-label] a[href="/it"][aria-current="page"]').count();
+      // Con lo scroll-spy, dopo il salto a Discover la voce attiva è Discover (location), non più Home.
+      const homeCurrent = await page.locator('header nav[aria-label] a[href="/it#discover-heading"][aria-current="location"]').count();
       // Il Tab successivo parte dalla sezione: il focus è sul suo titolo.
       const focused = await page.evaluate(() => document.activeElement?.id ?? '');
       const ok = hasLinks && inView && homeCurrent === 1 && focused === 'discover-heading';
       if (!ok) failures += 1;
-      console.log(`${ok ? '✓' : '✗'} header sezioni: link=${hasLinks} · Discover in vista=${inView} · Home corrente=${homeCurrent} · focus=${focused || '-'}`);
+      console.log(`${ok ? '✓' : '✗'} header sezioni: link=${hasLinks} · Discover in vista=${inView} · Discover corrente=${homeCurrent} · focus=${focused || '-'}`);
+    }
+
+    // Scroll-spy della home (desktop): scorrendo fino a Discover la voce si accende (aria-current) e Home si spegne; in cima torna Home.
+    {
+      await page.goto(`${BASE}/en`, { waitUntil: 'networkidle', timeout: 30_000 });
+      const cur = (href: string, v: string) => page.locator(`header nav[aria-label] a[href="${href}"][aria-current="${v}"]`).count();
+      const homeTop = await cur('/en', 'page');
+      await page.locator('#discover-heading').evaluate((el) => el.scrollIntoView());
+      await page.waitForTimeout(600);
+      const discoverOn = await cur('/en#discover-heading', 'location');
+      const homeOff = await cur('/en', 'page');
+      await page.evaluate(() => document.getElementById('app-scroll')?.scrollTo(0, 0));
+      await page.waitForTimeout(600);
+      const homeBack = await cur('/en', 'page');
+      const discoverOff = await cur('/en#discover-heading', 'location');
+      const ok = homeTop === 1 && discoverOn === 1 && homeOff === 0 && homeBack === 1 && discoverOff === 0;
+      if (!ok) failures += 1;
+      console.log(`${ok ? '✓' : '✗'} scroll-spy home: top=${homeTop} · Discover=${discoverOn} (Home ${homeOff}) · ritorno Home=${homeBack} Discover=${discoverOff}`);
     }
 
     // Selettore lingua: dalla pagina entità EN a quella IT equivalente.

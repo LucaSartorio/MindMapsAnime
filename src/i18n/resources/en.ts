@@ -801,7 +801,7 @@ export const en = {
   privacyPolicy: {
     eyebrow: 'notice · privacy',
     title: 'Privacy Policy',
-    lastUpdated: 'Last updated: 16 June 2026',
+    lastUpdated: 'Last updated: 15 December 2026',
     intro:
       'This privacy policy describes how the personal data of users browsing this website is processed, pursuant to Regulation (EU) 2016/679 (“GDPR”) and Italian Legislative Decree 196/2003 as amended (“Privacy Code”).',
     sections: [

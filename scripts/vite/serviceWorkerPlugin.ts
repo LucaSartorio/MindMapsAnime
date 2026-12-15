@@ -128,7 +128,8 @@ self.addEventListener('fetch', (event) => {
     );
     return;
   }
-  if (CACHEABLE.test(url.pathname)) event.respondWith(cacheFirst(event));
+  // Solo file con hash senza query: un URL con query non è mai messo in cache (né servito dalla cache).
+  if (!url.search && CACHEABLE.test(url.pathname)) event.respondWith(cacheFirst(event));
 });
 `;
 }

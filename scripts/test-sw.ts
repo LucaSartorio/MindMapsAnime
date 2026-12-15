@@ -53,6 +53,7 @@ async function main() {
   for (const p of ['/assets/a-AbCd1234.png', '/assets/worlds/naruto-AbCd1234.js', '/assets/worlds/x/map-AbCd1234.js', '/en/naruto', '/sitemap.xml', '/og/a-AbCd1234.js', '/assets/data-AbCd1234.json', '/assets/index.js'])
     assert.equal(sw.fire({ url: U(p) }), undefined, p);
   assert.equal(sw.fire({ url: 'https://api.web3forms.com/assets/a-AbCd1234.js' }), undefined, 'cross-origin');
+  assert.equal(sw.fire({ url: U('/assets/index-AbCd1234.js?v=1') }), undefined, 'query string');
   assert.equal(sw.fire({ url: U('/assets/index-AbCd1234.js'), method: 'POST' }), undefined, 'POST');
   assert.equal(sw.fire({ url: U('/assets/index-AbCd1234.js'), headers: { has: (h: string) => h === 'range' } }), undefined, 'Range');
   assert.equal(sw.fire({ url: U('/it/roadmap'), method: 'POST', mode: 'navigate' }), undefined, 'POST navigate');
