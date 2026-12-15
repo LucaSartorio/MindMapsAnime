@@ -4,7 +4,10 @@ import { useTranslation } from 'react-i18next';
 import { MAP_BACKGROUND_NODE_ID } from '@/lib/mapViewport';
 import { worldMapProgressive } from '@/seo/images';
 
-const DESKTOP_QUERY = '(min-width: 768px)';
+// Solo schermi desktop: esclude i telefoni in orizzontale (larghi ≥ md ma bassi) e i tablet in verticale.
+const DESKTOP_QUERY = '(min-width: 1024px) and (min-height: 600px)';
+// Aperta all'avvio solo dove ha margine libero; sotto resta chiusa (si apre con il pulsante).
+const ROOMY_QUERY = '(min-width: 1280px) and (min-height: 720px)';
 
 function subscribe(onChange: () => void): () => void {
   const mq = window.matchMedia(DESKTOP_QUERY);
@@ -29,13 +32,14 @@ export function minimapImageUrl(url: string, width: number, height: number): str
 }
 
 /**
- * Minimappa React Flow, solo desktop (da `md` in su) e comprimibile. Decisa dopo l'idratazione
+ * Minimappa React Flow, solo desktop (≥ 1024×600) e comprimibile; aperta all'avvio da 1280×720. Decisa dopo l'idratazione
  * (`getServerSnapshot` = false: il canvas è comunque solo-client). Lo stato aperto/chiuso vive qui.
  */
 export function MapMiniMap({ imageUrl }: { imageUrl?: string }) {
   const { t } = useTranslation();
   const desktop = useSyncExternalStore(subscribe, isDesktop, no);
-  const [open, setOpen] = useState(true);
+  // Componente solo-client (canvas lazy, `getServerSnapshot` = false): matchMedia nell'inizializzatore è sicuro.
+  const [open, setOpen] = useState(() => window.matchMedia(ROOMY_QUERY).matches);
   const panelId = useId();
   // Lo sfondo del piano è la miniatura della mappa (un solo <image>); gli altri nodi non hanno forma propria.
   const nodeComponent = useMemo(

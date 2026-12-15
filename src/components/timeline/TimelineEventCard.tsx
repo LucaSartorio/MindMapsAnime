@@ -40,21 +40,23 @@ export function TimelineEventCard({
     <button
       type="button"
       onClick={handleClick}
+      aria-current={active ? 'true' : undefined}
       className={cn(
         'snap-start min-w-[260px] max-w-[260px] text-left panel-soft p-3 transition',
+        // Stato attivo non solo cromatico: anello di 2 px (spessore) + aria-current.
         active
-          ? 'border-brand'
+          ? 'border-brand ring-2 ring-brand'
           : 'hover:border-interactive',
       )}
     >
-      <div className="flex items-center justify-between text-[10px] uppercase tracking-widest text-fg-muted mb-1 font-mono">
+      <div className="flex items-center justify-between text-[10px] uppercase tracking-widest text-fg mb-1 font-mono">
         <span>#{event.order}</span>
         <span>{period}</span>
       </div>
       <h4 className="text-sm font-semibold text-fg line-clamp-2">
         {title}
       </h4>
-      <p className="mt-1 text-xs text-fg-muted line-clamp-3 leading-relaxed">
+      <p className="mt-1 text-xs text-fg line-clamp-3 leading-relaxed">
         {description}
       </p>
       <div className="mt-2 flex flex-wrap gap-1">

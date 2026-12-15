@@ -132,10 +132,10 @@ export function StoryModePanel({ dataset }: StoryModePanelProps) {
       </header>
 
       {events.length === 0 || !ev ? (
-        <div className="flex-1 p-4 text-sm text-fg-muted">{t('map.story.empty')}</div>
+        <div className="flex-1 p-4 text-sm text-fg">{t('map.story.empty')}</div>
       ) : (
         <div className="flex-1 overflow-auto px-4 py-4" aria-live="polite">
-          <p className="font-mono text-[10px] uppercase tracking-widest text-fg-muted">
+          <p className="font-mono text-[10px] uppercase tracking-widest text-fg">
             #{ev.order} · {getLocalizedText(ev.period, locale)}
           </p>
           <h3 className="mt-1 font-display text-lg leading-tight text-fg">
@@ -156,7 +156,7 @@ export function StoryModePanel({ dataset }: StoryModePanelProps) {
             </button>
           )}
           {!loc && (
-            <p className="mt-3 text-[11px] italic text-fg-muted">{t('map.story.noLocation')}</p>
+            <p className="mt-3 text-[11px] italic text-fg">{t('map.story.noLocation')}</p>
           )}
 
           {chars.length > 0 && (
@@ -199,7 +199,7 @@ export function StoryModePanel({ dataset }: StoryModePanelProps) {
           />
         </div>
         <div className="flex items-center gap-1.5">
-          <span className="mr-auto tabular-nums text-[11px] text-fg-muted">
+          <span className="mr-auto tabular-nums text-[11px] text-fg">
             {index + 1} / {events.length}
           </span>
           <button

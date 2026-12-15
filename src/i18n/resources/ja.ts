@@ -167,8 +167,9 @@ export const ja = {
       konoha: '木ノ葉隠れの里',
     },
     controls: {
-      resetView: '表示をリセット',
-      resetSelections: '選択をリセット',
+      zoomIn: '拡大',
+      zoomOut: '縮小',
+      zoomGroup: 'マップのズーム操作',
       filters: 'フィルター',
       filtersAria: 'マップのフィルターを開く',
       fitView: 'マップを画面に合わせる',

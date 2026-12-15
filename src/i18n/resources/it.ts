@@ -172,8 +172,9 @@ export const it = {
       konoha: 'Konohagakure',
     },
     controls: {
-      resetView: 'Reset vista',
-      resetSelections: 'Reset selezioni',
+      zoomIn: 'Ingrandisci',
+      zoomOut: 'Riduci',
+      zoomGroup: 'Controlli di zoom della mappa',
       filters: 'Filtri',
       filtersAria: 'Apri filtri mappa',
       fitView: 'Inquadra la mappa',

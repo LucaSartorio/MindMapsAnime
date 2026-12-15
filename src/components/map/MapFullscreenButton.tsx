@@ -10,6 +10,7 @@ const isActive = () => document.fullscreenElement != null;
 const isSupported = () =>
   document.fullscreenEnabled === true && typeof document.documentElement.requestFullscreen === 'function';
 const no = () => false;
+const noSubscribe = () => () => {};
 
 /**
  * Schermo intero (Fullscreen API) come ultimo pulsante dei `Controls` React Flow. Il bersaglio è
@@ -20,7 +21,7 @@ const no = () => false;
  */
 export function MapFullscreenButton() {
   const { t } = useTranslation();
-  const supported = useSyncExternalStore(() => () => {}, isSupported, no);
+  const supported = useSyncExternalStore(noSubscribe, isSupported, no);
   const active = useSyncExternalStore(subscribe, isActive, no);
   if (!supported) return null;
   const label = t(active ? 'map.controls.fullscreenExit' : 'map.controls.fullscreenEnter');
@@ -29,9 +30,14 @@ export function MapFullscreenButton() {
       aria-label={label}
       title={label}
       onClick={() => {
-        const request = active ? document.exitFullscreen() : document.documentElement.requestFullscreen();
-        // Rifiutato (gesto non valido, policy del browser): lo stato resta quello reale.
-        request.catch(() => {});
+        // Rifiutato (gesto non valido, policy del browser) o senza Promise (WebKit datati): lo stato resta quello reale.
+        try {
+          void Promise.resolve(
+            active ? document.exitFullscreen() : document.documentElement.requestFullscreen(),
+          ).catch(() => {});
+        } catch {
+          /* nessuna azione */
+        }
       }}
     >
       {active ? (

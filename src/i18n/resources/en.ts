@@ -170,8 +170,9 @@ export const en = {
       konoha: 'Konohagakure',
     },
     controls: {
-      resetView: 'Reset view',
-      resetSelections: 'Reset selections',
+      zoomIn: 'Zoom in',
+      zoomOut: 'Zoom out',
+      zoomGroup: 'Map zoom controls',
       filters: 'Filters',
       filtersAria: 'Open map filters',
       fitView: 'Fit map to view',

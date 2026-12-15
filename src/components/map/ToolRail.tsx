@@ -85,12 +85,13 @@ export function ToolRail() {
   return (
     <>
       {/* Desktop: rail verticale a sinistra, ancorata IN ALTO (sotto i Controls
-          zoom) così non si sovrappone alla legenda in basso a sinistra. */}
+          zoom) così non si sovrappone alla legenda in basso a sinistra. Su schermi larghi ma bassi
+          (telefono in orizzontale) il pannello della rail scorre (altezza massima sul viewport: header + top-44 + footer) invece di uscire dal riquadro: ogni strumento resta raggiungibile. */}
       <nav
         aria-label={t('map.tools.rail')}
         className="pointer-events-auto absolute left-3 top-44 z-10 hidden md:block"
       >
-        <div className="panel flex flex-col gap-1 bg-overlay p-1 shadow-panel">
+        <div className="panel flex max-h-[calc(100dvh-16.5rem)] flex-col gap-1 overflow-y-auto bg-overlay p-1 shadow-panel scrollbar-none">
           {panelTools.map((tool) => (
             <RailButton key={tool.key} tool={tool} />
           ))}

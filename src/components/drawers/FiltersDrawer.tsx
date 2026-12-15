@@ -238,7 +238,7 @@ export function FiltersDrawer({ dataset }: FiltersDrawerProps) {
                 hint={t('storyMoment.hint')}
               >
                 <label className="block space-y-1.5">
-                  <span className="text-xs text-fg-muted">
+                  <span className="text-xs text-fg">
                     {momentIndex < momentArcs.length
                       ? t('storyMoment.token', { arc: getEntityDisplayName(momentArcs[momentIndex], locale) })
                       : t('storyMoment.all')}
@@ -345,7 +345,7 @@ export function FiltersDrawer({ dataset }: FiltersDrawerProps) {
                   </div>
                 )}
                 {filteredVillages.length === 0 ? (
-                  <p className="px-1 py-2 text-xs text-fg-muted">{t('filters.noMatches')}</p>
+                  <p className="px-1 py-2 text-xs text-fg">{t('filters.noMatches')}</p>
                 ) : (
                   <div className="flex max-h-48 flex-wrap gap-1.5 overflow-auto pr-1">
                     {filteredVillages.map((v) => (
@@ -398,7 +398,7 @@ export function FiltersDrawer({ dataset }: FiltersDrawerProps) {
                 </div>
               )}
               {filteredCharacters.length === 0 ? (
-                <p className="px-1 py-2 text-xs text-fg-muted">{t('filters.noMatches')}</p>
+                <p className="px-1 py-2 text-xs text-fg">{t('filters.noMatches')}</p>
               ) : (
                 <div className="flex max-h-48 flex-wrap gap-1.5 overflow-auto pr-1">
                   {filteredCharacters.map((c) => (
@@ -432,7 +432,7 @@ export function FiltersDrawer({ dataset }: FiltersDrawerProps) {
                   </div>
                 )}
                 {filteredFactions.length === 0 ? (
-                  <p className="px-1 py-2 text-xs text-fg-muted">{t('filters.noMatches')}</p>
+                  <p className="px-1 py-2 text-xs text-fg">{t('filters.noMatches')}</p>
                 ) : (
                   <div className="flex max-h-48 flex-wrap gap-1.5 overflow-auto pr-1">
                     {filteredFactions.map((f) => (
@@ -511,7 +511,7 @@ export function FiltersDrawer({ dataset }: FiltersDrawerProps) {
           </div>
 
           <footer className="flex shrink-0 items-center gap-2 border-t border-line px-4 py-3">
-            <span className="mr-auto text-xs text-fg-muted" aria-live="polite">
+            <span className="mr-auto text-xs text-fg" aria-live="polite">
               {t('filters.resultsCount', { count: resultCount })}
             </span>
             <Button variant="ghost" onClick={() => resetFilters()}>

@@ -66,7 +66,7 @@ export function MapLegendFloating({ dataset }: MapLegendFloatingProps) {
           <button
             type="button"
             onClick={() => setFilters({ locationTypes: [] })}
-            className="rounded px-2 py-0.5 text-[11px] text-fg-muted transition hover:text-fg-strong"
+            className="rounded px-2 py-0.5 text-[11px] text-fg transition hover:text-fg-strong"
           >
             {t('map.legend.showAll')}
           </button>
@@ -115,7 +115,7 @@ export function MapLegendFloating({ dataset }: MapLegendFloatingProps) {
         </ul>
 
         {(hasSubMaps || hasRoutes || hasEvents) && (
-          <ul className="space-y-1 border-t border-line pt-2 text-fg-muted">
+          <ul className="space-y-1 border-t border-line pt-2 text-fg">
             {hasSubMaps && (
               <li>
                 <span className="mr-2 inline-block w-4 text-center text-scroll-200">⤢</span>{' '}
@@ -146,7 +146,7 @@ export function MapLegendFloating({ dataset }: MapLegendFloatingProps) {
           </ul>
         )}
 
-        <p className="border-t border-line pt-2 leading-relaxed text-fg-muted">
+        <p className="border-t border-line pt-2 leading-relaxed text-fg">
           {t('map.legend.filterHint')}
         </p>
       </div>

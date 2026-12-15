@@ -169,8 +169,9 @@ export const fr = {
       konoha: 'Konohagakure',
     },
     controls: {
-      resetView: 'Réinitialiser la vue',
-      resetSelections: 'Réinitialiser la sélection',
+      zoomIn: 'Zoom avant',
+      zoomOut: 'Zoom arrière',
+      zoomGroup: 'Commandes de zoom de la carte',
       filters: 'Filtres',
       filtersAria: 'Ouvrir les filtres de la carte',
       fitView: 'Ajuster la carte à la vue',

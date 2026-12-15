@@ -2,9 +2,9 @@ import { ControlButton } from '@xyflow/react';
 import { useTranslation } from 'react-i18next';
 
 /**
- * "Inquadra la mappa" dei Controls per il telefono in verticale: il pulsante di React Flow chiama
- * `fitView` (larghezza) e non si può sostituire; qui `onFit` applica l'inquadratura a tutta altezza.
- * Stessa classe (`react-flow__controls-fitview`) e stessa icona dell'originale.
+ * "Inquadra la mappa" dei Controls, al posto del pulsante di React Flow (che chiama sempre `fitView`, cioè
+ * la larghezza): `onFit` decide al clic — telefono in verticale → tutta altezza, altrove → `fitView` come prima,
+ * anche dopo una rotazione. Stessa classe (`react-flow__controls-fitview`) e stessa icona dell'originale.
  */
 export function MapFitButton({ onFit }: { onFit: () => void }) {
   const { t } = useTranslation();

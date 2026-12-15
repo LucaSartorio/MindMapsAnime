@@ -102,13 +102,13 @@ export function RouteStepper({
         <span className="font-mono text-[10px] uppercase tracking-widest text-interactive">
           {t('modals.stepperTitle')}
         </span>
-        <span className="tabular-nums text-[11px] text-fg-muted">
+        <span className="tabular-nums text-[11px] text-fg">
           {index + 1} / {steps.length}
         </span>
       </div>
 
       <p className="truncate text-sm text-fg">
-        <span className="mr-1.5 font-mono text-[11px] text-fg-muted">#{current.order}</span>
+        <span className="mr-1.5 font-mono text-[11px] text-fg">#{current.order}</span>
         {currentName}
       </p>
 

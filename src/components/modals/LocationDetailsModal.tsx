@@ -147,7 +147,7 @@ export function LocationDetailsModal({
         {getLocalizedText(location.shortDescription, locale)}
       </p>
       {location.longDescription && (
-        <p className="leading-relaxed text-fg-muted">
+        <p className="leading-relaxed text-fg">
           {getLocalizedText(location.longDescription, locale)}
         </p>
       )}
@@ -214,12 +214,12 @@ export function LocationDetailsModal({
       {(location.mangaChapters?.length || location.animeEpisodes?.length) && (
         <Section title={t('modals.references')}>
           {location.mangaChapters?.length ? (
-            <p className="text-fg-muted">
+            <p className="text-fg">
               <strong>Manga:</strong> {location.mangaChapters.join(', ')}
             </p>
           ) : null}
           {location.animeEpisodes?.length ? (
-            <p className="text-fg-muted">
+            <p className="text-fg">
               <strong>Anime:</strong> {location.animeEpisodes.join(', ')}
             </p>
           ) : null}
@@ -257,7 +257,7 @@ export function LocationDetailsModal({
             className="panel-soft w-full p-3 text-left transition hover:border-interactive"
           >
             <p className="text-sm text-fg">{getLocalizedText(e.title, locale)}</p>
-            <p className="mt-0.5 text-[11px] text-fg-muted">
+            <p className="mt-0.5 text-[11px] text-fg">
               #{e.order} · {getLocalizedText(e.period, locale)}
             </p>
           </button>
@@ -372,7 +372,7 @@ export function LocationDetailsModal({
           });
         })()}
       </div>
-      <p className="mt-1.5 text-[10px] text-fg-muted">{t('modals.galleryNote')}</p>
+      <p className="mt-1.5 text-[10px] text-fg">{t('modals.galleryNote')}</p>
     </>
   );
 
@@ -569,8 +569,8 @@ function TournamentsTab({
   return (
     <div className="space-y-3">
       {tournaments.length > 1 && (
-        <label className="block text-xs text-fg-muted">
-          <span className="mb-1 block font-semibold uppercase tracking-wide text-fg-muted">
+        <label className="block text-xs text-fg">
+          <span className="mb-1 block font-semibold uppercase tracking-wide text-fg">
             {t('tournaments.select')}
           </span>
           <select

@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import {
   Background,
   BackgroundVariant,
@@ -128,6 +129,18 @@ export function InteractiveWorldMap(props: InteractiveWorldMapProps) {
 
 function InteractiveWorldMapInner({ dataset }: InteractiveWorldMapProps) {
   const locale = useLocaleStore((s) => s.locale);
+  const { t } = useTranslation();
+  // Etichette dei controlli e della minimappa di React Flow nelle sei lingue (i default sono in inglese).
+  const ariaLabelConfig = useMemo(
+    () => ({
+      'controls.ariaLabel': t('map.controls.zoomGroup'),
+      'controls.zoomIn.ariaLabel': t('map.controls.zoomIn'),
+      'controls.zoomOut.ariaLabel': t('map.controls.zoomOut'),
+      'controls.fitView.ariaLabel': t('map.controls.fitView'),
+      'minimap.ariaLabel': t('map.minimap.label'),
+    }),
+    [t],
+  );
   const activeMapLevelId = useMapStore((s) => s.activeMapLevelId);
   const selectedLocationId = useMapStore((s) => s.selectedLocationId);
   const selectedRouteId = useMapStore((s) => s.selectedRouteId);
@@ -592,15 +605,18 @@ function InteractiveWorldMapInner({ dataset }: InteractiveWorldMapProps) {
   // misura DOM del nodo di sfondo (es. 882.2204 → 882): così il fitView successivo
   // ritrova la stessa vista e non anima uno spostamento sub-pixel.
   const [initialViewport, setInitialViewport] = useState<Viewport | null>(null);
-  // Telefono in verticale: decisa al mount (il `fitView` automatico di React Flow adatterebbe la larghezza)
-  // e zoom minimo abbassato quanto serve a vedere l'intera mappa più larga. `null` altrove: nessuna differenza.
-  const [phoneMinZoom, setPhoneMinZoom] = useState<number | null>(null);
+  // Telefono in verticale al mount: niente `fitView` automatico di React Flow (adatterebbe la larghezza).
+  const [portraitMount, setPortraitMount] = useState(false);
+  // Zoom minimo: abbassato sotto MAP_MIN_ZOOM solo quanto serve a vedere per intero la mappa più larga
+  // sul lato corto del contenitore (copre anche la rotazione dopo il mount). Desktop: resta MAP_MIN_ZOOM.
+  const [minZoom, setMinZoom] = useState(MAP_MIN_ZOOM);
   useLayoutEffect(() => {
     const el = containerRef.current;
     if (!el || initialViewport) return;
+    const widest = Math.max(...dataset.mapLevels.map((l) => Math.round(l.width)));
+    setMinZoom(phonePortraitMinZoom(widest, Math.min(el.clientWidth, el.clientHeight)));
     if (isPhonePortrait()) {
-      const widest = Math.max(...dataset.mapLevels.map((l) => Math.round(l.width)));
-      setPhoneMinZoom(phonePortraitMinZoom(widest, el.clientWidth));
+      setPortraitMount(true);
       setInitialViewport(
         fillHeightViewport(
           Math.round(activeLevel.width),
@@ -652,9 +668,10 @@ function InteractiveWorldMapInner({ dataset }: InteractiveWorldMapProps) {
           onNodeMouseEnter={handleNodeMouseEnter}
           onNodeMouseLeave={handleNodeMouseLeave}
           defaultViewport={initialViewport}
-          fitView={phoneMinZoom === null}
+          fitView={!portraitMount}
           fitViewOptions={FIT_VIEW_OPTIONS}
-          minZoom={phoneMinZoom ?? MAP_MIN_ZOOM}
+          minZoom={minZoom}
+          ariaLabelConfig={ariaLabelConfig}
           maxZoom={MAP_MAX_ZOOM}
           defaultEdgeOptions={{ type: 'map-edge' }}
           proOptions={{ hideAttribution: true }}
@@ -673,12 +690,12 @@ function InteractiveWorldMapInner({ dataset }: InteractiveWorldMapProps) {
           <Controls
             showInteractive={false}
             fitViewOptions={FIT_VIEW_OPTIONS}
-            showFitView={phoneMinZoom === null}
+            showFitView={false}
             position="top-left"
             className="!shadow-none"
             style={{ marginTop: 56 }}
           >
-            {phoneMinZoom !== null && <MapFitButton onFit={fitMap} />}
+            <MapFitButton onFit={fitMap} />
             <MapFullscreenButton />
           </Controls>
           <MapMiniMap imageUrl={minimapImage} />

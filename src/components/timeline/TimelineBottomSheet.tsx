@@ -130,7 +130,7 @@ export function TimelineBottomSheet({ dataset }: TimelineBottomSheetProps) {
         </span>
         <div className="min-w-0 flex-1">
           <p className="truncate text-xs text-fg" aria-live="polite">
-            <span className="font-mono text-[11px] tabular-nums text-fg-muted">
+            <span className="font-mono text-[11px] tabular-nums text-fg">
               {index + 1}/{events.length}
             </span>{' '}
             · {currentName}
@@ -231,7 +231,7 @@ export function TimelineBottomSheet({ dataset }: TimelineBottomSheetProps) {
                   <button
                     type="button"
                     onClick={() => setSelectedRoute(null)}
-                    className="rounded px-2 py-0.5 text-[11px] text-fg-muted hover:text-fg-strong"
+                    className="rounded px-2 py-0.5 text-[11px] text-fg hover:text-fg-strong"
                   >
                     {t('map.timeline.showAll')}
                   </button>
