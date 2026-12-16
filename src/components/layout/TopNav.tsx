@@ -12,6 +12,7 @@ import type { SeoLocale } from '@/seo/config';
 import { WorldSwitcher } from '@/components/layout/WorldSwitcher';
 import { WorldTabs, type WorldTab } from '@/components/layout/WorldTabs';
 import { WorldSectionBar } from '@/components/layout/WorldSectionBar';
+import { BrandBracket, BrandMarkShapes } from '@/components/layout/BrandMark';
 import { ThemeSwitcher } from '@/components/theme/ThemeSwitcher';
 import { LanguageSwitcher } from '@/components/i18n/LanguageSwitcher';
 import { useSeoLang } from '@/seo/useSeoLang';
@@ -255,19 +256,23 @@ export function TopNav() {
             className="flex shrink-0 items-center gap-3"
             aria-label={`${t('app.title')} · ${t('nav.home')}`}
           >
-            {/* Logo 36×36 inline (V15): nessun byte di rete, colori dai token. */}
-            <svg aria-hidden viewBox="0 0 40 40" fill="none" width={36} height={36} className="h-9 w-9 shrink-0 text-interactive">
-              <circle cx="20" cy="20" r="12" stroke="currentColor" strokeWidth="1.6" strokeDasharray="22 4 35 5" />
-              <ellipse cx="20" cy="20" rx="19" ry="7.5" transform="rotate(-35 20 20)" className="stroke-brand" strokeWidth="1.5" />
-              <ellipse cx="20" cy="20" rx="19" ry="7.5" transform="rotate(35 20 20)" stroke="currentColor" strokeWidth="1.2" opacity=".55" />
-              <path d="m15 26 5-13 5 13m-8.3-4.5h6.6" className="stroke-fg-strong" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" />
-              <circle cx="34" cy="10" r="2.3" className="fill-brand" />
+            {/* Logo 36×36 inline «Sigillo kira» (BrandMark): nessun byte di rete, colori dai token. */}
+            <svg aria-hidden viewBox="0 0 40 40" fill="none" width={36} height={36} className="h-9 w-9 shrink-0">
+              <BrandMarkShapes />
             </svg>
-            {/* Wordmark: nascosto su tablet (md–lg) per lasciare spazio alle tab. */}
-            <span className={cn('hidden flex-col leading-tight sm:flex', inWorld && 'md:hidden lg:flex')}>
-              <span className="font-display text-base text-fg-strong whitespace-nowrap">
-                AniMap<span className="text-interactive">Verse</span>
+            {/* Wordmark tra parentesi 「」, maiuscolo spaziato. Nelle pagine mondo: nascosto su tablet (md–lg) e, sotto
+                2xl, compatto (senza parentesi, spaziatura minima) per lasciare tutte le tab visibili; solo CSS. */}
+            <span className={cn('hidden items-center gap-1 leading-tight sm:flex', inWorld && 'md:hidden lg:flex')}>
+              <BrandBracket side="open" className={cn(inWorld && 'hidden 2xl:block')} />
+              <span
+                className={cn(
+                  'font-display text-sm font-bold uppercase text-fg-strong whitespace-nowrap',
+                  inWorld ? 'tracking-wide 2xl:tracking-[0.16em]' : 'tracking-[0.16em]',
+                )}
+              >
+                AniMap<span className="text-brand">Verse</span>
               </span>
+              <BrandBracket side="close" className={cn(inWorld && 'hidden 2xl:block')} />
             </span>
           </Link>
 

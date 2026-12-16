@@ -23,6 +23,7 @@ import { useLocaleStore } from '@/store/useLocaleStore';
 import { getLocalizedText } from '@/utils/localization';
 import { getInitials, resolveWorldLogoSize, resolveWorldLogoThumb } from '@/utils/entityImage';
 import type { AnimeWorld } from '@/types';
+import { BrandMarkShapes } from '@/components/layout/BrandMark';
 import { LOGO_LEGIBILITY } from '../homeStyle';
 import {
   MV_CANVAS,
@@ -131,19 +132,15 @@ const S_RING_SOON = { stroke: 'rgb(var(--c-interactive) / 0.34)' };
 const S_INNER = { stroke: 'rgb(var(--c-interactive) / 0.2)' };
 const S_SPOKE = { stroke: 'rgb(var(--c-interactive) / 0.4)' };
 
-/** Simbolo AniMapVerse (stesse geometrie del logo in `TopNav`), alone morbido e scritta, colori dai token. */
+/** Simbolo AniMapVerse (`BrandMarkShapes`, lo stesso del logo in `TopNav`), alone morbido e scritta, colori dai token. */
 function CenterMark({ r, centerR }: { r: number; centerR: number }) {
   const { t } = useTranslation();
   const s = (r * 2) / 40;
   return (
     <g>
       <circle r={centerR * 2.1} fill="url(#mv-glow)" aria-hidden />
-      <g role="img" aria-label={t('app.title')} transform={`translate(${-r} ${-r - 6}) scale(${s})`} className="text-interactive">
-        <circle cx="20" cy="20" r="12" fill="none" stroke="currentColor" strokeWidth="1.6" strokeDasharray="22 4 35 5" />
-        <ellipse cx="20" cy="20" rx="19" ry="7.5" transform="rotate(-35 20 20)" fill="none" className="stroke-brand" strokeWidth="1.5" />
-        <ellipse cx="20" cy="20" rx="19" ry="7.5" transform="rotate(35 20 20)" fill="none" stroke="currentColor" strokeWidth="1.2" opacity=".55" />
-        <path d="m15 26 5-13 5 13m-8.3-4.5h6.6" fill="none" className="stroke-fg-strong" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" />
-        <circle cx="34" cy="10" r="2.3" className="fill-brand" />
+      <g role="img" aria-label={t('app.title')} transform={`translate(${-r} ${-r - 6}) scale(${s})`}>
+        <BrandMarkShapes />
       </g>
       <text y={r + 16} textAnchor="middle" fontSize={9} letterSpacing={1.6} aria-hidden className="fill-brand font-sans font-bold">
         {t('app.title').toUpperCase()}

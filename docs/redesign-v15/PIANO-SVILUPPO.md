@@ -1870,6 +1870,45 @@ eseguiti in locale sul tree integrato (sotto).
 **Checklist definitiva delle verifiche manuali dell'owner:** consegnata nel messaggio di chiusura di M10. I punti
 restano quelli di «Checklist M10: rilascio» qui sopra, con le istruzioni passo passo.
 
+## Logo «Sigillo kira» (16 dicembre 2026; scelto dall'owner prima del merge: «Integriamo il 4 intanto»)
+
+Micro-intervento di branding nella PR #446, senza cambiare il layout del sito. La PR resta in attesa dell'owner
+(«Aspetta il logo»): nessun merge, auto-merge o rilascio da parte di Claude.
+
+**Simbolo:** stella a quattro punte (il «kira» degli anime), rosa dei venti, linee di messa a fuoco da manga, un
+mondo ciano in orbita.
+
+**Componenti**
+- `src/components/layout/BrandMark.tsx`: un solo SVG inline (viewBox 40×40), senza `id` e senza byte di rete.
+  - I colori vengono dai token (`--c-brand`, `--c-nav`, `--c-interactive`) via `style`, quindi nessuna classe CSS
+    nuova.
+  - Usato da `TopNav` e dal centro del Multiverso (`MultiverseView`, `CenterMark`).
+- Wordmark: «「ANIMAPVERSE」», maiuscolo spaziato in Cinzel (font già caricato), con «Verse» nel colore brand.
+  - Nelle pagine mondo, sotto `2xl`, il wordmark è compatto: senza parentesi e con `tracking-wide`. Sul tablet
+    (md–lg) è nascosto, come prima.
+  - Motivo: il lockup completo (~199 px contro i 158 px del vecchio logo) faceva comparire «Altro» a 1366 px; lo
+    smoke «header responsive» lo rileva. È risolto solo con CSS; nessun controllo è stato indebolito.
+
+**Icone**
+- Generate da `scripts/brand-icons.mjs` (Playwright, colori fissi, forme sincronizzate con `BrandMark`):
+  - `favicon-16/32/48.png` e `favicon.ico` (PNG incorporati);
+  - `apple-touch-icon.png` e `icon-192.png`;
+  - il nuovo `app-icon-512.png`, sicuro anche come maskable.
+- Il manifest punta le due voci 512 ad `app-icon-512.png`.
+
+**Asset lasciati invariati (decisioni aperte dell'owner)**
+- `icon-512.png`: è il marchio usato dal Social Engine e il `logo` JSON-LD di `src/seo/config.ts`.
+- `favicon.png`: vecchio master.
+- og-image e watermark social.
+
+**Verifiche sul tree prima del commit**
+- `npx tsc -b`: pulito.
+- `npm run smoke`: 157/0, con `seo:check` OK (17.275 / 15.904).
+- `perf:budget`: OK (home 164,8, world 220,4, map 508,6 KiB; CSS 12,8 invariato; DOM 12.520).
+- `audit:a11y`: 56/0. `audit:contrast`: 117/0.
+- Screenshot di header desktop 1920/1366, mobile e centro del Multiverso, in tema chiaro e scuro (solo nello
+  scratchpad, non committati).
+
 ## Milestone applicative (solo dopo gate M0/M1)
 
 | M | Scope | Owner/reviewer | Gate aggiuntivo |
