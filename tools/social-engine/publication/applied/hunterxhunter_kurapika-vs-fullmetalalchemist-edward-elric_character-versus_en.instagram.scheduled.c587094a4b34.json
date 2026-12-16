@@ -1,0 +1,31 @@
+{
+  "receiptId": "hunterxhunter_kurapika-vs-fullmetalalchemist-edward-elric_character-versus_en.instagram.scheduled.c587094a4b34",
+  "outcome": "applied",
+  "transition": {
+    "from": "notScheduled",
+    "to": "scheduled"
+  },
+  "note": null,
+  "appliedAt": "2026-12-16T16:31:08.389Z",
+  "sourceFile": "20261216T162136Z-hunterxhunter_kurapika-vs-fullmetalalchemist-edward-elric_character-versus_en-instagram-scheduled.json",
+  "run": {
+    "runId": "49846935150",
+    "runAttempt": "1",
+    "runUrl": "https://github.com/LucaSartorio/MindMapsAnime/actions/runs/49846935150",
+    "workflow": "Social publication state"
+  },
+  "receipt": {
+    "receiptVersion": 1,
+    "renderId": "character-versus:hunterxhunter:kurapika-vs-fullmetalalchemist-edward-elric@en",
+    "platform": "instagram",
+    "provider": "metricool",
+    "status": "scheduled",
+    "scheduledFor": "2026-12-16T20:00:00+01:00",
+    "providerPostId": "471431092",
+    "providerPostUuid": "8803062485781335334",
+    "plannerUrl": "https://app.metricool.com/planner/calendar?blogId=6468337&openWithPostUuid=8803062485781335334",
+    "recordedAt": "2026-12-16T16:21:36.319Z",
+    "recordedBy": "chatgpt-work-publishing-agent",
+    "notes": "Verified Fenrir adaptive-v1 SUCCESS/PASS, am_fenrir AAC 22s; source and derivative hashes and unchanged encoded video stream checked. Same narrated MP4 verified on five Metricool CDN assets. Original CI preserved; mapping retained privately. Scheduled means pending, not published."
+  }
+}
