@@ -1803,6 +1803,73 @@ effetti:
 - **Dati di campo:** Speed Insights (LCP, INP, CLS) a 7 e 28 giorni contro il periodo precedente; Search Console
   (copertura, nuove URL). Le misure di laboratorio non sostituiscono i dati di campo.
 
+## Esito M10: PR aperta (16 dicembre 2026; autorizzata dall'owner, in attesa delle sue verifiche e del suo merge)
+
+**PR:** https://github.com/LucaSartorio/MindMapsAnime/pull/446, «AniMapVerse 2.0».
+- Da `claude/elegant-hypatia-4rlcaw` a `main` (base `e0412f3`, head `e444116`).
+- 92 commit, 278 file.
+- Non è una bozza. Auto-merge non attivo. Nessun merge e nessun deploy di produzione da parte di Claude.
+- GitHub la segnala mergeable, stato `clean`.
+
+**Site CI sulla head `e444116`** (run 49755036391): tutti i controlli `success`.
+
+| Controllo | Esito |
+| --- | --- |
+| Scope (site vs social-only), che include `test:ci-scope` e `claude:validate` | success |
+| Validate & build site: `npm ci` + `npm run build` completo, cioè validator, `tsc`, `test:seo`, `i18n:audit`, SSR, prerender, `seo:check`, `perf:budget` | success |
+| Site CI (risultato complessivo) | success |
+| Validate social queue | success |
+| Vercel (deploy della Preview), Vercel Preview Comments | success |
+
+La CI non esegue smoke, `test:3d`, `test:sw`, `test:search-index`, `test:my-universe`, `test:audits`: sono stati
+eseguiti in locale sul tree integrato (sotto).
+
+**Tree finale integrato con `main`:** merge locale di `e444116` con `origin/main` `e0412f3`, non pubblicato.
+
+| Controllo | Esito |
+| --- | --- |
+| `test:3d` | 48/48 |
+| `test:sw` | OK |
+| `claude:validate` | 541 pass, 0 fail |
+| `test:ci-scope` | 9/9 |
+| `social:validate` | OK |
+| `test:search-index` | OK |
+| `test:my-universe` | OK |
+| `test:audits` | 36/36 |
+| `test:perf-budget` | 23/23 |
+| `npm run smoke` (build completa + browser) | 157 ✓, 0 ✗ |
+| `perf:budget` (dentro la build) | OK: home 164,5, world 220,1, map 508,3 KiB, CSS 12,8, DOM 12.516, immagine `/map` 384 KB; identici al branch |
+| `seo:check` (dentro la build) | OK: 17.275 pagine, 15.904 indicizzabili |
+
+**Social engine preservato**
+- I 45 commit di `main` successivi al merge-base `0b4a53e` sono tutti antenati del merge integrato.
+- Quei commit toccano solo `tools/social-engine/`, che nel tree integrato è identico a `main`.
+- La PR non tocca alcun file social, di automazione o di stato di produzione.
+
+**Vincoli rispettati**
+- **Rotazione della Hero:** invariata. Nessuna modifica alla logica in M9, nella correzione della mappa o in M10.
+- **Budget e baseline:** costanti di `scripts/perf-budget.mjs` invariate dal M1. `seo-baseline.json` e baseline storiche
+  M1 non toccate.
+- **Nessuna funzionalità nuova in M10:** solo documentazione.
+
+**Igiene del diff**
+- Assenti: `.env`, segreti, chiavi, log, file temporanei, `dist/`, `node_modules`, file dello scratchpad, file oltre i
+  400 KB, codice di debug o `localhost` in `src/`.
+- Nessuna modifica a `.github/`.
+- `package.json`: solo script (aggiunti test, rimosso `lint`), nessuna dipendenza, lockfile invariato.
+- `vercel.json`: solo l'hash CSP dello script inline del tema (coincide con `index.html`) e l'header `no-cache` di
+  `/sw.js`. Nessun `unsafe-inline`.
+- Settings e posture: solo un `deny` in più, cioè più restrittivi.
+
+**Review indipendente finale** (`security-devops`, sola lettura): **GO con note**, nessun bloccante.
+1. Lo stato della CI andava confermato: fatto, è verde.
+2. Rollback del SW: il solo Instant Rollback non basta, serve un deploy con `VITE_SW_KILL=1`.
+3. Le suite che la CI non esegue vanno eseguite sul tree integrato: fatto.
+4. `package.json` contiene solo script.
+
+**Checklist definitiva delle verifiche manuali dell'owner:** consegnata nel messaggio di chiusura di M10. I punti
+restano quelli di «Checklist M10: rilascio» qui sopra, con le istruzioni passo passo.
+
 ## Milestone applicative (solo dopo gate M0/M1)
 
 | M | Scope | Owner/reviewer | Gate aggiuntivo |
