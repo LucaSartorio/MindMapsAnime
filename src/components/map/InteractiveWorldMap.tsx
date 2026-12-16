@@ -680,6 +680,10 @@ function InteractiveWorldMapInner({ dataset }: InteractiveWorldMapProps) {
           zoomOnScroll
           zoomOnPinch
           panOnDrag
+          // Telefono in verticale: il piano riempie l'altezza e ~3/4 della larghezza resta fuori schermo, quindi si
+          // montano solo i nodi visibili (One Piece all'avvio 97 → 26; zoom-in a CPU 4×: 176 → 136 ms mediana, 5×2 giri).
+          // Desktop/landscape mostrano già quasi tutto il piano (80/80): lì il flag costerebbe solo il calcolo per fotogramma.
+          onlyRenderVisibleElements={portraitMount}
         >
           <Background
             variant={BackgroundVariant.Dots}

@@ -28,6 +28,7 @@ e viaggiano compresse.
 """
 from __future__ import annotations
 
+import io
 import sys
 from pathlib import Path
 
@@ -44,9 +45,16 @@ TARGETS: tuple[str, ...] = (
     "dragonball/maps/dragonball-world-map.webp",
     "hunterxhunter/maps/hxh-world-map.webp",
 )
-# 480: colonna desktop (14rem) a 2×; 800: telefoni a DPR ≤ 2; 1280: telefoni a DPR 3 e tablet sotto `md`.
-WIDTHS: tuple[int, ...] = (480, 800, 1280)
+# 480: colonna desktop (14rem) a 2×; 800: telefoni a DPR ≤ 2; 1280: tablet sotto `md`; 2048: mappa interattiva su
+# telefono in verticale, dove il piano riempie l'altezza (≈ 1400 px CSS di larghezza, vedi `worldMapProgressive`):
+# senza, il raster completo (One Piece 738 KB) partiva subito e diventava il candidato LCP finale.
+# La landing del mondo NON usa il 2048 (`worldMapPreviewSrcSet` si ferma a 1280).
+WIDTHS: tuple[int, ...] = (480, 800, 1280, 2048)
 QUALITY = 82
+# Le larghezze oltre 1280 servono solo a evitare il raster completo all'avvio: se il file pesa più di così (mappe molto
+# dettagliate, es. Black Clover: 2048w ≈ 713 KB contro 369 KB della 1280w) non si scrive, e la mappa resta sulla 1280w.
+LARGE_PREVIEW_MIN_WIDTH = 1281
+LARGE_PREVIEW_MAX_BYTES = 400 * 1024
 HERO_OUT = OUT / "hero"
 HERO_WIDTH = 640
 HERO_BLUR = 2
@@ -99,6 +107,17 @@ def main() -> int:
             continue
         for width, dst, hero in outputs(src):
             expected = render(src, width, hero)
+            if not hero and width >= LARGE_PREVIEW_MIN_WIDTH:
+                buf = io.BytesIO()
+                expected.save(buf, "WEBP", quality=QUALITY, method=6)
+                if buf.tell() > LARGE_PREVIEW_MAX_BYTES:
+                    if dst.exists():
+                        if check:
+                            problems.append(f"anteprima oltre {LARGE_PREVIEW_MAX_BYTES // 1024} KB da rimuovere: {dst.relative_to(ROOT)}")
+                        else:
+                            dst.unlink()
+                            print(f"rimossa {dst.relative_to(ROOT)} ({buf.tell() // 1024} KB > {LARGE_PREVIEW_MAX_BYTES // 1024} KB)")
+                    continue
             ok = False
             if dst.exists():
                 with Image.open(dst) as cur:
