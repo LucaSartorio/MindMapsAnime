@@ -1,0 +1,14 @@
+{
+  "receiptVersion": 1,
+  "renderId": "character-journey:onepiece:tony-tony-chopper:part-01@en",
+  "platform": "youtube",
+  "provider": "metricool",
+  "status": "scheduled",
+  "scheduledFor": "2026-12-16T09:00:00+01:00",
+  "providerPostId": "470643125",
+  "providerPostUuid": "-3780997336486359540",
+  "plannerUrl": "https://app.metricool.com/planner/calendar?blogId=6468337&openWithPostUuid=-3780997336486359540",
+  "recordedAt": "2026-12-16T06:16:56.298Z",
+  "recordedBy": "chatgpt-work-publishing-agent",
+  "notes": "Verified Fenrir adaptive-v1 SUCCESS/PASS, am_fenrir AAC 27s; source and derivative hashes and unchanged encoded video stream checked. Same narrated MP4 verified on five Metricool CDN assets. Original CI preserved; mapping retained privately. Scheduled means pending, not published."
+}
