@@ -1690,6 +1690,119 @@ Report completo con la tabella M1 → M9: `docs/redesign-v15/baseline/2026-12-15
 - Invio reale Web3Forms.
 - Retry del runtime SEO fuori da Chromium.
 
+## Correzione della mappa su telefono (16 dicembre 2026, richiesta dall'owner dopo M9: «Prima correggi la mappa su telefono, poi M10»)
+
+**Causa** (dal report M9): l'inquadratura a tutta altezza di M6 mostra il piano molto più grande. Ne seguono tre
+effetti:
+- **Raster completo subito:** l'anteprima 800w scelta da `sizes` non bastava, quindi partiva il raster completo (One
+  Piece 738 KB), che diventava il candidato LCP finale (~9,3 s in throttling).
+- **Più nodi montati:** 97 contro 30.
+- **Zoom più lento.**
+
+**Interventi** (`map-engineer`, rifiniti dopo la `/code-review`)
+- **Anteprima 2048w** (`scripts/map-previews.py`): solo dove l'originale è più largo e il file resta ≤ 400 KB.
+  - One Piece 220 KB, Hunter x Hunter 121 KB.
+  - Black Clover (693 KB) non la ha e resta sulla 1280w.
+- **`sizes`** (`worldMapProgressive`): nuovo ramo per il telefono in verticale, uguale all'inquadratura a tutta
+  altezza (90vh × proporzione del piano).
+  - Il ramo desktop non cambia.
+  - Stessa stringa per preload, anteprima statica e canvas.
+  - La landing resta limitata a 1280w.
+- **Raster completo prima di un gesto** (`RasterBackground`): parte solo se l'anteprima andrebbe ingrandita oltre
+  1,75× sul telefono in verticale, oltre 1,5× altrove (DPR considerato ≤ 2). Al primo gesto il raster arriva comunque,
+  a priorità bassa.
+  - Corretto anche un bug: `naturalWidth` di un'immagine con `w` + `sizes` è in pixel CSS e sottostimava
+    l'anteprima. Ora si legge la larghezza reale da `currentSrc`.
+- **Solo nodi visibili:** `onlyRenderVisibleElements` sul telefono in verticale (One Piece all'avvio 97 → 26 nodi).
+  Desktop e orizzontale invariati: lì il piano è già quasi tutto visibile.
+
+**Misure: A/B con la build `f567ec1`** (Chromium reale, CPU 4×, 1,6 Mbps/150 ms, brotli, mediana di 3)
+
+| Caso | LCP prima → dopo | Byte mappa prima → dopo | Raster completo prima di un gesto |
+|---|---|---|---|
+| Telefono DPR 1,75, One Piece | 9,29 → 6,61 s | 777 → 221 KB | 3/3 → 0/3 |
+| Telefono DPR 3, One Piece | 9,46 → 6,54 s | 828 → 221 KB | 3/3 → 0/3 |
+| Telefono DPR 1,75, Black Clover | 10,52 → 5,51 s | 1.224 → 361 KB | 3/3 → 0/3 |
+| Telefono, Naruto (PNG) | 2,38 → 2,38 s | 28 → 28 KB | invariato |
+| Desktop 1440×900 DPR 2, One Piece | 1,81 → 1,24 s | 844 → 238 KB | 3/3 → 0/3 |
+| Desktop 1440×900 DPR 2, Black Clover | 2,12 → 2,12 s | invariato | invariato |
+| Desktop 2560×1440 DPR 1, One Piece / Black Clover | 1,88 → 1,31 s / 1,11 → 1,12 s | 844 → 238 / 415 → 415 KB | 3/3 → 0/3 / invariato |
+
+- **Interazioni** (`perf:interactions`, 3 giri alternati × 3 run): `map:zoom-in` 184-224 → 112-152 ms (M1: ~104);
+  `map:pin-open` 128-144 → 120-136 ms; `hub:nav-map` invariato.
+- **Lighthouse `/en/one-piece/map`** (simulato, mediana di 3):
+  - mobile 62 → 62, LCP 6.849 → 6.620 ms, TBT 171 → 156 ms, 1.631 → 1.076 KiB;
+  - desktop 95 → 95, 1.698 → 960 KiB.
+  Il throttling simulato non rispecchia il guadagno reale: vale la misura reale sopra.
+- **Controlli:**
+  - `npx tsc -b`, `map-previews.py --check`, `validate:data` (0/0);
+  - smoke 157 ✓ 0 ✗;
+  - `perf:budget` OK (budget invariati; mappa 508,3 KiB);
+  - `seo:check` OK;
+  - `audit:a11y` 56/56, `audit:contrast` 117/117 (0 insufficienti);
+  - `check-sw` 12/12.
+  - `test:3d` non rieseguito: `src/features/explorer3d/` non è cambiato, e lo smoke verifica l'apertura del 3D.
+
+**Compromessi noti**
+- **Telefono:**
+  - prima, su rete lenta, a ~2,6 s compariva un'anteprima 800w sfocata, poi a ~9,3 s quella nitida;
+  - ora la prima immagine è già la 2048w e compare a ~6,5 s;
+  - la vista iniziale è leggermente più morbida del raster completo (verificata leggibile a DPR 3), che arriva al
+    primo gesto.
+- **Accessibilità:** sul telefono in verticale i pin fuori schermo non sono nel DOM, quindi il Tab non li raggiunge
+  finché non si sposta la mappa.
+  - Restano raggiungibili dall'elenco dei luoghi di `MapGuide` (link reali) e dalla ricerca globale.
+  - Un pin focalizzato che esce dallo schermo per un trascinamento perde il focus.
+  - Desktop e orizzontale invariati. È da rivalutare se l'owner vuole la parità completa da tastiera sul telefono.
+- **Black Clover sul telefono:** resta sulla 1280w (369 KB).
+- **Costo per zoom:** il JavaScript in più a parità di zoom non ha una causa unica (profilo: costo nativo di
+  stile/layout/paint). Il miglioramento viene dai nodi montati.
+
+## Checklist M10: rilascio (solo con approvazione esplicita e distinta dell'owner; nessun merge da parte di Claude)
+
+**Prerequisiti dell'owner, prima del merge**
+1. **Approvazioni:** M9 e correzione della mappa su telefono, dopo la revisione visiva della Preview di questo commit.
+2. **Diritti degli artwork** (registrazione M3): da chiarire prima del rilascio pubblico.
+3. **Rotazione della Hero** (registrazione M3): oggi cambia a ogni build. Va accettata così o decisa.
+4. **Controlli manuali del SW su Preview reale e dispositivi**, obbligatori (elenco in
+   `baseline/2026-12-15-M9-regression.md`).
+5. **Altre verifiche manuali:** invio reale Web3Forms; decodifica AVIF su un telefono lento.
+6. **Decisioni aperte non bloccanti:**
+   - copertine `card-720`;
+   - preload di `WorldRoute`;
+   - peso dei loghi del multiverso;
+   - contrazione dell'articolo;
+   - token di stato.
+
+**Rilascio** (owner)
+- PR dal branch `claude/elegant-hypatia-4rlcaw` verso `main`. `main` ha solo commit social successivi, in
+  `tools/social-engine/`: nessun conflitto atteso.
+- CI Site verde. Merge fuori dalle finestre delle automazioni social. Deploy di produzione Vercel da `main`.
+- Il consenso cookie resta alla versione 2: nessuna nuova richiesta di consenso.
+
+**Piano di rollback**
+1. **Problema generico:** Vercel Instant Rollback al deployment di produzione precedente (nessuna nuova build), poi
+   revert del merge su `main` con una PR.
+2. **Problema del service worker** (asset obsoleti, offline errato):
+   - build con `VITE_SW_KILL=1`, che deregistra il SW e svuota le cache `amv-*`;
+   - `/sw.js` è servito `no-cache`, quindi la correzione arriva alla visita successiva;
+   - un rollback del solo deployment lascia attivo nei client il SW già installato, finché non arriva un `sw.js` di
+     kill-switch.
+3. **URL nuove:** con un rollback le 8 URL nuove (Novità e Roadmap × 4 lingue) tornano 404. La sitemap del
+   deployment precedente non le elenca.
+
+**Verifica dopo il deploy** (owner, con supporto in sola lettura)
+- **Pagine:** home, mondo, mappa e scheda in it/en/es/fr.
+- **SEO:**
+  - `canonical`/`hreflang` uguali all'HTML;
+  - `sitemap.xml` e `robots.txt` raggiungibili;
+  - 404 reali.
+- **Sicurezza:** nessuna violazione CSP in console.
+- **Service worker:** registrato; in cache solo `/assets/*`.
+- **Mappa su telefono:** si apre sull'anteprima 2048w e nessun raster completo parte prima di un gesto.
+- **Dati di campo:** Speed Insights (LCP, INP, CLS) a 7 e 28 giorni contro il periodo precedente; Search Console
+  (copertura, nuove URL). Le misure di laboratorio non sostituiscono i dati di campo.
+
 ## Milestone applicative (solo dopo gate M0/M1)
 
 | M | Scope | Owner/reviewer | Gate aggiuntivo |

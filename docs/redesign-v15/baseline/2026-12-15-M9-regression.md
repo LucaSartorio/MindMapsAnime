@@ -211,3 +211,25 @@ Preview Vercel reale (con la protezione SSO) e su dispositivi fisici:
      - LCP e TBT mobile in laboratorio sopra M1;
      - `map:zoom-in` 96-104 → 160-176 ms;
      - variante card 720w.
+
+## Aggiornamento del 16 dicembre: correzione della mappa su telefono
+
+La regressione della mappa su telefono (sezione "Cause dei peggioramenti", punto 1) è stata corretta dopo M9. Il
+dettaglio è in PIANO, "Correzione della mappa su telefono".
+
+**Interventi**
+- anteprima 2048w (≤ 400 KB);
+- ramo `sizes` per il telefono in verticale;
+- raster completo solo al primo gesto, o quando l'ingrandimento supera 1,75× sul telefono e 1,5× altrove;
+- solo i nodi visibili sul telefono.
+
+**Risultati** (A/B contro `f567ec1`, misura reale)
+
+| Caso | Prima | Dopo |
+|---|---|---|
+| LCP telefono, One Piece | 9,3 s | 6,6 s |
+| LCP telefono, Black Clover | 10,5 s | 5,5 s |
+| Byte mappa telefono, One Piece | 777 KB | 221 KB |
+| `map:zoom-in` | 184-224 ms | 112-152 ms (M1 ~104) |
+
+Il desktop non peggiora in nessun profilo misurato. Lighthouse `/map` mobile resta a 62 con il throttling simulato.

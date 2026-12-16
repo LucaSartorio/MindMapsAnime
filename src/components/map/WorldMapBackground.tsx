@@ -8,11 +8,12 @@ import { isPhonePortrait } from '@/lib/mapViewport';
  * Quanto si può ingrandire l'anteprima (rispetto al DPR considerato) prima di scaricare il raster completo.
  * Telefono in verticale: fino a 1.75× la mappa illustrata resta leggibile (verificato a schermo su DPR 3; pin ed
  * etichette sono vettoriali sopra) e la vista iniziale non paga 0.7-1 MB, che diventava il candidato LCP finale.
- * Altrove (desktop, tablet, orizzontale) si guarda più da vicino: al massimo 1.25× (copre il retina 1440×900 con la
- * 2048w), oltre il raster completo parte subito come prima. Al primo gesto il completo arriva comunque (priorità bassa).
+ * Altrove (desktop, tablet, orizzontale) si guarda più da vicino: al massimo 1.5× (copre il retina 1440×900 con la
+ * 2048w e i monitor 2560×1440 a DPR 1 con la 1280w, che prima restavano sull'anteprima per via di `naturalWidth`),
+ * oltre il raster completo parte subito. Al primo gesto il completo arriva comunque (priorità bassa).
  */
 const PHONE_MAX_UPSCALE = 1.75;
-const OTHER_MAX_UPSCALE = 1.25;
+const OTHER_MAX_UPSCALE = 1.5;
 /** DPR massimo considerato per questa decisione: a 3× i pixel in più non si vedono su un'illustrazione. */
 const DECISION_MAX_DPR = 2;
 
@@ -69,7 +70,7 @@ export function WorldMapBackground({ level, dataset }: WorldMapBackgroundProps) 
  * statica pre-renderizzata (stesse stringhe `srcset`/`sizes`: il browser sceglie lo stesso file, una sola
  * richiesta) — e il raster completo sostituisce l'anteprima quando serve:
  *  - lo zoom richiede molti più pixel di quelli dell'anteprima (`zoom · larghezza piano · min(DPR, 2) >
- *    k · larghezza anteprima`, k = 1.75 su telefono in verticale, 1.25 altrove: la vista iniziale su telefono e sul
+ *    k · larghezza anteprima`, k = 1.75 su telefono in verticale, 1.5 altrove: la vista iniziale su telefono e sul
  *    retina comune resta sull'anteprima);
  *  - oppure al primo gesto sulla mappa (puntatore, rotella, tastiera), l'indizio più forte di uno zoom
  *    imminente: il raster è già pronto quando serve, ma chi guarda soltanto non lo scarica.
