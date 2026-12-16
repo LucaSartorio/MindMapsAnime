@@ -1909,6 +1909,96 @@ mondo ciano in orbita.
 - Screenshot di header desktop 1920/1366, mobile e centro del Multiverso, in tema chiaro e scuro (solo nello
   scratchpad, non committati).
 
+### Controllo di coerenza del branding prima del merge (16 dicembre 2026; logo approvato dall'owner)
+
+Nessuna modifica al design e nessuna nuova funzionalità.
+
+**1. Logo nel JSON-LD**
+- `SITE.logo` (`src/seo/config.ts`) passa da `/icon-512.png` (vecchio marchio) a `/app-icon-512.png`.
+- Requisiti Google per `Organization.logo`, tutti verificati:
+  - PNG 512×512, quindi ≥ 112 px;
+  - stesso origin, senza `noindex` e senza blocchi in `robots.txt`;
+  - `width`/`height` dichiarati uguali al file;
+  - fondo pieno, leggibile anche su bianco.
+- Nuovo test in `test:seo` («brand: …»):
+  - il logo del JSON-LD esiste, è PNG, ha le dimensioni dichiarate ed è ≥ 112 px, e non è più l'asset del social
+    engine;
+  - `icon-512.png` resta presente;
+  - ogni icona del manifest esiste con le `sizes` dichiarate, compresa la maskable 512;
+  - ogni favicon di `index.html` esiste ed è quadrata alla dimensione dichiarata.
+  - Il test fallisce con la configurazione precedente (verificato) e passa con quella nuova.
+
+**2. Riferimenti ai vecchi asset del logo**
+
+| Asset | Usato da | Stato |
+| --- | --- | --- |
+| `public/icon-512.png` (vecchio marchio) | social engine: `BrandMark`, `CallToAction`, `publicAssets` di 3 template | **in uso, solo social**: invariato |
+| `public/favicon.png` (master 1024 del vecchio logo) | solo `scripts/header-logo.py`; esempio di percorso in `ci-site-scope.test.mjs` | legacy, non servito da nessuna pagina |
+| `src/assets/brand/animapverse-logo-{72,108}.webp` | nessun import in `src/`; li genera solo `header-logo.py` | legacy, fuori dal bundle |
+| `scripts/header-logo.py` | nessuno script npm | legacy |
+| `public/og-image.png` / `og-image.svg` | `SITE.ogImage` (Open Graph e Twitter di tutte le pagine) | in uso, vecchia grafica: invariato su richiesta |
+| `docs/SEO-AUDIT.md` (righe 27 e 49) | storico | solo documentazione |
+
+**3. Coerenza dei punti di contatto**
+- **Header:** `BrandMark` inline, nessun `id`, simbolo `aria-hidden`, link con nome accessibile «AniMapVerse».
+- **Multiverso:** stesso `BrandMarkShapes` al centro, `role="img"` con `aria-label`.
+- **Footer:** solo testo, nessun logo; invariato.
+- **Pagina offline del SW:** HTML minimale solo testo, con CSP propria (`style-src` con hash), nessun logo; invariata.
+  - Offline il favicon della scheda non si vede, perché il SW mette in cache solo `/assets/*` con hash. È una scelta
+    prudente di M8.
+- **Favicon:** `favicon.ico` (16/32/48) e `favicon-16/32/48.png` dichiarati in `index.html`.
+- **Apple Touch Icon:** `apple-touch-icon.png` (180).
+- **Manifest:** `icon-192.png`, poi `app-icon-512.png` per `any` e per `maskable`.
+- **Cache:** le icone alla radice non hanno `Cache-Control` immutabile e il SW non le mette in cache, quindi
+  l'aggiornamento arriva subito.
+- **Colori:** `theme_color`/`background_color` del manifest (`#070709`) restano quelli di M2. Sono quasi uguali al
+  fondo delle icone (`#0B141F`); nessun ritocco estetico.
+
+**4. Resa delle icone**
+- 16/32/48 a dimensione reale su tab chiara e scura: a 16 px senza le linee radiali, come previsto dal generatore.
+- 180 con la maschera iOS, 192, 512.
+- Maskable 512 con maschera a cerchio e a squircle: il simbolo occupa il 72,7 % del raggio, dentro la safe zone
+  dell'80 %.
+- Foglio di verifica nello scratchpad, non committato.
+
+**5. CSP, accessibilità, overflow e responsive**
+- Script Playwright su `preview:static`, con le intestazioni di `vercel.json` e quindi con la CSP reale.
+- Copertura: 7 pagine (home it/fr, mondo, scheda, elenco, mappa, privacy) × 9 larghezze (320–1920) × 2 temi = 126
+  combinazioni.
+- Esito: 0 problemi.
+  - Nessuna violazione CSP e nessun errore in console.
+  - Simbolo di 36 px dentro l'header; wordmark mai tagliato né sovrapposto.
+  - Nessun overflow orizzontale (documento, `#app-scroll`, header).
+  - Nessun «Altro» da 1366 px in su; nessun `id` negli SVG.
+- Asset serviti con 200 e `Content-Type` corretto (`image/png`, `image/x-icon`, `application/manifest+json`).
+- Il JSON-LD prerenderizzato contiene `https://animapverse.com/app-icon-512.png`.
+
+**Interventi successivi (non fatti ora, su richiesta dell'owner)**
+1. **Social engine:** marchio dei video (`BrandMark`, `CallToAction`, `publicAssets` → `icon-512.png`).
+   - Serve una variante del nuovo simbolo (es. `social-mark-512.png` trasparente) e un passaggio dalla pipeline
+     social con dry run (`social-safety.md`).
+   - `icon-512.png` non va sovrascritto finché i template lo usano.
+2. **Watermark social:** nei video pubblicati restano il vecchio marchio e il vecchio watermark. Si aggiornano solo
+   con il punto 1.
+3. **Open Graph:** `og-image.png`/`og-image.svg` (1200×630) hanno ancora la vecchia grafica.
+   - Serve una nuova immagine con il «Sigillo kira» e il wordmark.
+   - Dopo la sostituzione le anteprime già in cache nei social si aggiornano solo con un nuovo scrape.
+4. **Pulizia legacy:** rimuovere `favicon.png`, `src/assets/brand/*.webp` e `scripts/header-logo.py` dopo il punto 1,
+   oppure tenerli come archivio.
+5. **Facoltativo:** favicon nella pagina offline, solo inline con CSP adeguata, oppure niente; da valutare insieme al
+   SW.
+
+**Verifiche** (tree con le modifiche, prima del commit)
+- `test:seo`: 33/33.
+- `npm run smoke`: 158 ✓ 0 ✗.
+  - `seo:check` OK (17.275 / 15.904).
+  - `perf:budget` OK: home 164,8, world 220,4, map 508,6 KiB; CSS 12,8; DOM 12.520.
+- `audit:a11y`: 56/56, 0 violazioni. `audit:contrast`: 0 insufficienti.
+- `test:sw`: OK. `social:validate`: 34/34.
+- Social engine e OG: diff vuoto rispetto al merge-base.
+- Merge di prova con `main`: nessun conflitto.
+- Budget e baseline invariati.
+
 ## Milestone applicative (solo dopo gate M0/M1)
 
 | M | Scope | Owner/reviewer | Gate aggiuntivo |

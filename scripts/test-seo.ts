@@ -62,6 +62,7 @@ import { UPDATES } from '../src/data/updates';
 import { UPDATE_TEXTS } from '../src/pages/updatesTexts';
 import { SUPPORTED_LOCALES } from '../src/types/i18n';
 import { otherWorldMaps, worldsWithMap } from '../src/seo/worldLinks';
+import { organizationLd } from '../src/seo/schema';
 import { buildPageMeta, canonicalTargetPath, getSeoEntity, resolveSeoPath, isIndexable } from '../src/seo/metadata';
 import {
   DESCRIPTION_SOFT_MAX,
@@ -859,6 +860,45 @@ async function main() {
     assert.ok('data-cookie-consent' in both, 'consenso valido letto anche se il tema lancia');
     const blocked = run({ throwOnGet: '*', systemLight: true });
     assert.ok(!('data-cookie-consent' in blocked) && blocked['data-theme'] === 'light', 'storage bloccato: niente consenso, tema dal sistema');
+  });
+
+  test('brand: logo JSON-LD, icone del manifest e favicon esistono, PNG alle dimensioni dichiarate', () => {
+    const png = (url: string) => {
+      const file = join(PUBLIC_DIR, url);
+      assert.ok(url.startsWith('/') && existsSync(file), `icona mancante ${url}`);
+      const size = imageSize(readFileSync(file));
+      assert.equal(size?.format, 'png', `${url}: non è un PNG`);
+      return size!;
+    };
+    // Organization.logo: Google chiede ≥ 112×112 e un URL scansionabile; width/height dichiarati = file reale.
+    const logo = organizationLd().logo as { url: string; width: number; height: number };
+    assert.equal(logo.url, absoluteUrl(SITE.logo));
+    const l = png(SITE.logo);
+    assert.ok(l.width === logo.width && l.height === logo.height && l.width >= 112, `logo ${l.width}×${l.height}`);
+    // Il social engine usa ancora `icon-512.png` come marchio dei video: deve restare (non va sovrascritto).
+    assert.ok(existsSync(join(PUBLIC_DIR, 'icon-512.png')), 'icon-512.png del social engine rimosso');
+    assert.notEqual(SITE.logo, '/icon-512.png', 'il logo JSON-LD deve usare il marchio attuale, non l\'asset del social engine');
+    const manifest = JSON.parse(readFileSync(join(PUBLIC_DIR, 'manifest.webmanifest'), 'utf8')) as {
+      icons: { src: string; sizes: string; purpose?: string }[];
+    };
+    for (const icon of manifest.icons) {
+      const s = png(icon.src);
+      assert.equal(`${s.width}x${s.height}`, icon.sizes, `${icon.src}: dimensioni diverse dal manifest`);
+    }
+    assert.ok(manifest.icons.some((i) => i.purpose === 'maskable' && i.sizes === '512x512'), 'manca l\'icona maskable 512');
+    const html = readFileSync(join(process.cwd(), 'index.html'), 'utf8');
+    const links = [...html.matchAll(/<link\b[^>]*\brel="(?:icon|apple-touch-icon)"[^>]*>/g)].map((m) => m[0]);
+    assert.ok(links.length >= 4, `favicon dichiarate in index.html: ${links.length}`);
+    for (const tag of links) {
+      const href = /\bhref="([^"]+)"/.exec(tag)?.[1] ?? '';
+      const sizes = /\bsizes="(\d+)x(\d+)"/.exec(tag);
+      assert.ok(href && existsSync(join(PUBLIC_DIR, href)), `favicon mancante ${href}`);
+      if (href.endsWith('.png')) {
+        const s = png(href);
+        assert.equal(s.width, s.height, `${href}: non quadrata`);
+        if (sizes) assert.equal(String(s.width), sizes[1], `${href}: dimensioni diverse da sizes`);
+      }
+    }
   });
 
   console.log(`\n${passed} test superati${process.exitCode ? ' — CI SONO FALLIMENTI' : ''}`);
