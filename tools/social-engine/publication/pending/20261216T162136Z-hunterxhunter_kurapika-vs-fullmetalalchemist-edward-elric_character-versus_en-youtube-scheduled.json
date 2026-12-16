@@ -1,0 +1,14 @@
+{
+  "receiptVersion": 1,
+  "renderId": "character-versus:hunterxhunter:kurapika-vs-fullmetalalchemist-edward-elric@en",
+  "platform": "youtube",
+  "provider": "metricool",
+  "status": "scheduled",
+  "scheduledFor": "2026-12-16T20:00:00+01:00",
+  "providerPostId": "471431263",
+  "providerPostUuid": "2578056292336750325",
+  "plannerUrl": "https://app.metricool.com/planner/calendar?blogId=6468337&openWithPostUuid=2578056292336750325",
+  "recordedAt": "2026-12-16T16:21:36.319Z",
+  "recordedBy": "chatgpt-work-publishing-agent",
+  "notes": "Verified Fenrir adaptive-v1 SUCCESS/PASS, am_fenrir AAC 22s; source and derivative hashes and unchanged encoded video stream checked. Same narrated MP4 verified on five Metricool CDN assets. Original CI preserved; mapping retained privately. Scheduled means pending, not published."
+}
