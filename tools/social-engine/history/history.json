@@ -8016,6 +8016,90 @@
         }
       ]
     },
+    "character-versus:hunterxhunter:kurapika-vs-fullmetalalchemist-edward-elric@en": {
+      "renderId": "character-versus:hunterxhunter:kurapika-vs-fullmetalalchemist-edward-elric@en",
+      "contentId": "character-versus:hunterxhunter:kurapika-vs-fullmetalalchemist-edward-elric",
+      "template": "characterVersus",
+      "anime": "hunterxhunter",
+      "subject": "kurapika-vs-fullmetalalchemist-edward-elric",
+      "locale": "en",
+      "variant": null,
+      "segment": null,
+      "segmentFingerprint": null,
+      "createdAt": "2026-12-16T15:09:14.767Z",
+      "updatedAt": "2026-12-16T15:09:58.808Z",
+      "renderStatus": "rendered",
+      "renderedAt": "2026-12-16T15:09:58.808Z",
+      "outputFile": "tools/social-engine/output/hunterxhunter_kurapika-vs-fullmetalalchemist-edward-elric_character-versus_en.mp4",
+      "manifestFile": "tools/social-engine/output/hunterxhunter_kurapika-vs-fullmetalalchemist-edward-elric_character-versus_en.manifest.json",
+      "sourceFile": "0092-hunterxhunter_kurapika-vs-fullmetalalchemist-edward-elric_character-versus_en.json",
+      "durationSeconds": 22,
+      "attempts": 1,
+      "lastError": null,
+      "artifact": {
+        "name": "animapverse-social-render-49828700175-1",
+        "runId": "49828700175",
+        "runAttempt": "1",
+        "runUrl": "https://github.com/LucaSartorio/MindMapsAnime/actions/runs/49828700175",
+        "video": "videos/hunterxhunter_kurapika-vs-fullmetalalchemist-edward-elric_character-versus_en.mp4",
+        "manifest": "manifests/hunterxhunter_kurapika-vs-fullmetalalchemist-edward-elric_character-versus_en.manifest.json",
+        "sha256": "98ee35cc31928d01128edefb6c7ac41843e5ccdd3fb8a8de1ffe19844300a2fb",
+        "cover": "covers/hunterxhunter_kurapika-vs-fullmetalalchemist-edward-elric_character-versus_en.cover.png",
+        "expiresAt": "2027-01-15T15:09:58.808Z"
+      },
+      "social": {
+        "contentType": "character-versus",
+        "animes": [
+          "hunterxhunter",
+          "fullmetalalchemist"
+        ],
+        "characters": [
+          "hunterxhunter:kurapika",
+          "fullmetalalchemist:edward-elric"
+        ],
+        "characterNames": [
+          "Kurapika",
+          "Edward Elric"
+        ],
+        "part": null,
+        "partCount": null,
+        "hookType": "versus",
+        "hookId": "cv-versus-1",
+        "hook": "Who travelled more: Kurapika or Edward Elric?",
+        "ctaType": "follow-for-more",
+        "cta": "Follow for the next match-up.",
+        "durationSeconds": 22,
+        "selection": {
+          "mode": "coldstart",
+          "score": 91.35,
+          "seed": "feed86:character-journey:onepiece:tony-tony-chopper:part-01@en:samples0"
+        },
+        "platformMetadata": {
+          "instagramCaption": "Who travelled more: Kurapika or Edward Elric?\n\nKurapika (Hunter x Hunter) vs Edward Elric (Fullmetal Alchemist): every place on the map, one winner.\n\nFollow for more anime journeys.\n\nSave it for your next rewatch.\n\n#hunterxhunter #hxh #fullmetalalchemist #kurapika #edwardelric #anime #animemap #AniMapVerse",
+          "tiktokCaption": "Who travelled more: Kurapika or Edward Elric? Follow for more anime journeys. #hunterxhunter #hxh #fullmetalalchemist #kurapika #edwardelric",
+          "youtubeTitle": "Kurapika vs Edward Elric: Who Travelled More? 🎣",
+          "youtubeDescription": "Who travelled more: Kurapika or Edward Elric?\n\nKurapika (Hunter x Hunter) vs Edward Elric (Fullmetal Alchemist): every place on the map, one winner.\n\nSubscribe for more anime journeys.\n\nInteractive map: https://animapverse.com\n\n#hunterxhunter #hxh #fullmetalalchemist",
+          "facebookCaption": "Who travelled more: Kurapika or Edward Elric?\n\nKurapika (Hunter x Hunter) vs Edward Elric (Fullmetal Alchemist): every place on the map, one winner.\n\nFollow for more anime journeys.\n\nInteractive map: https://animapverse.com",
+          "hashtags": [
+            "#hunterxhunter",
+            "#hxh",
+            "#fullmetalalchemist",
+            "#kurapika",
+            "#edwardelric",
+            "#anime",
+            "#animemap",
+            "#AniMapVerse"
+          ],
+          "youtube": {
+            "madeForKids": false
+          },
+          "madeForKids": false
+        }
+      },
+      "publicationStatus": "notPublished",
+      "publishedAt": null,
+      "platforms": []
+    },
     "character-versus:hunterxhunter:kurapika-vs-sololeveling-sung-jinwoo@en": {
       "renderId": "character-versus:hunterxhunter:kurapika-vs-sololeveling-sung-jinwoo@en",
       "contentId": "character-versus:hunterxhunter:kurapika-vs-sololeveling-sung-jinwoo",
