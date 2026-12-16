@@ -1,0 +1,31 @@
+{
+  "receiptId": "onepiece_tony-tony-chopper_character-journey_part-01_en.facebook.scheduled.7941a8985477",
+  "outcome": "applied",
+  "transition": {
+    "from": "notScheduled",
+    "to": "scheduled"
+  },
+  "note": null,
+  "appliedAt": "2026-12-16T06:26:20.215Z",
+  "sourceFile": "20261216T061656Z-onepiece_tony-tony-chopper_character-journey_part-01_en-facebook-scheduled.json",
+  "run": {
+    "runId": "49734795605",
+    "runAttempt": "1",
+    "runUrl": "https://github.com/LucaSartorio/MindMapsAnime/actions/runs/49734795605",
+    "workflow": "Social publication state"
+  },
+  "receipt": {
+    "receiptVersion": 1,
+    "renderId": "character-journey:onepiece:tony-tony-chopper:part-01@en",
+    "platform": "facebook",
+    "provider": "metricool",
+    "status": "scheduled",
+    "scheduledFor": "2026-12-16T09:00:00+01:00",
+    "providerPostId": "470643083",
+    "providerPostUuid": "-6119704750899310629",
+    "plannerUrl": "https://app.metricool.com/planner/calendar?blogId=6468337&openWithPostUuid=-6119704750899310629",
+    "recordedAt": "2026-12-16T06:16:56.298Z",
+    "recordedBy": "chatgpt-work-publishing-agent",
+    "notes": "Verified Fenrir adaptive-v1 SUCCESS/PASS, am_fenrir AAC 27s; source and derivative hashes and unchanged encoded video stream checked. Same narrated MP4 verified on five Metricool CDN assets. Original CI preserved; mapping retained privately. Scheduled means pending, not published."
+  }
+}

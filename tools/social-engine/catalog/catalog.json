@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-16T05:11:53.334Z",
+  "generatedAt": "2026-12-16T06:26:20.250Z",
   "locales": [
     "en",
     "it"
@@ -5809,7 +5809,9 @@
           "renderedLocales": [
             "en"
           ],
-          "scheduledLocales": [],
+          "scheduledLocales": [
+            "en"
+          ],
           "publishedLocales": [],
           "queuedLocales": [],
           "renderedBefore": true,
@@ -5819,12 +5821,12 @@
               "renderId": "character-journey:onepiece:tony-tony-chopper:part-01@en",
               "locale": "en",
               "variant": null,
-              "status": "notPublished",
+              "status": "scheduled",
               "platforms": {
-                "instagram": "notScheduled",
-                "facebook": "notScheduled",
-                "tiktok": "notScheduled",
-                "youtube": "notScheduled"
+                "instagram": "scheduled",
+                "facebook": "scheduled",
+                "tiktok": "scheduled",
+                "youtube": "scheduled"
               }
             }
           ]
@@ -31208,66 +31210,13 @@
     "summary": {
       "rendered": 91,
       "unavailable": 5,
-      "notPublished": 6,
-      "scheduled": 79,
+      "notPublished": 5,
+      "scheduled": 80,
       "partiallyPublished": 3,
       "published": 3,
       "failed": 0
     },
-    "ready": [
-      {
-        "renderId": "character-journey:onepiece:tony-tony-chopper:part-01@en",
-        "contentId": "character-journey:onepiece:tony-tony-chopper:part-01",
-        "anime": "onepiece",
-        "subject": "tony-tony-chopper",
-        "subjectName": "Tony Tony Chopper",
-        "locale": "en",
-        "variant": null,
-        "segment": "part-01",
-        "partNumber": 1,
-        "partCount": 2,
-        "renderedAt": "2026-12-16T05:11:51.997Z",
-        "durationSeconds": 27,
-        "publicationStatus": "notPublished",
-        "platforms": {
-          "instagram": "notScheduled",
-          "facebook": "notScheduled",
-          "tiktok": "notScheduled",
-          "youtube": "notScheduled"
-        },
-        "artifact": {
-          "name": "animapverse-social-render-49724114423-1",
-          "runId": "49724114423",
-          "runAttempt": "1",
-          "runUrl": "https://github.com/LucaSartorio/MindMapsAnime/actions/runs/49724114423",
-          "video": "videos/onepiece_tony-tony-chopper_character-journey_part-01_en.mp4",
-          "manifest": "manifests/onepiece_tony-tony-chopper_character-journey_part-01_en.manifest.json",
-          "sha256": "fe371506f44cdcb25ad8dc0460e00aab3abbb06463283dd1358e3c6b81507a41",
-          "cover": "covers/onepiece_tony-tony-chopper_character-journey_part-01_en.cover.png",
-          "expiresAt": "2027-01-15T05:11:51.997Z"
-        },
-        "contentType": "character-journey",
-        "platformMetadata": {
-          "instagramCaption": "Tony Tony Chopper visited 10 places across One Piece.\n\nTony Tony Chopper's journey across One Piece — Part 1/2: 10 places on the world map.\n\nFollow for Part 2.\n\nSave it for your next rewatch.\n\n#onepiece #tonytonychopper #anime #animemap #AniMapVerse",
-          "tiktokCaption": "Tony Tony Chopper visited 10 places across One Piece. Follow for Part 2. #onepiece #tonytonychopper #anime #animemap #AniMapVerse",
-          "youtubeTitle": "Every Place Tony Tony Chopper Visited 🏴‍☠️ | One Piece Journey Part 1 of 2",
-          "youtubeDescription": "Tony Tony Chopper visited 10 places across One Piece.\n\nTony Tony Chopper's journey across One Piece — Part 1/2: 10 places on the world map.\n\nSubscribe for Part 2.\n\nInteractive map: https://animapverse.com/en/one-piece/characters/tony-tony-chopper\n\n#onepiece #tonytonychopper #anime",
-          "facebookCaption": "Tony Tony Chopper visited 10 places across One Piece.\n\nTony Tony Chopper's journey across One Piece — Part 1/2: 10 places on the world map.\n\nFollow for Part 2.\n\nInteractive map: https://animapverse.com/en/one-piece/characters/tony-tony-chopper",
-          "hashtags": [
-            "#onepiece",
-            "#tonytonychopper",
-            "#anime",
-            "#animemap",
-            "#AniMapVerse"
-          ],
-          "youtube": {
-            "madeForKids": false
-          },
-          "madeForKids": false
-        },
-        "waitFor": {}
-      }
-    ],
+    "ready": [],
     "unavailable": [
       {
         "renderId": "character-journey:naruto:itachi-uchiha@it",
