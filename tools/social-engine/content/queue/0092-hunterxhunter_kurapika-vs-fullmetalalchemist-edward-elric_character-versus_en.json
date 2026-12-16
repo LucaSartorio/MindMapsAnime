@@ -1,0 +1,22 @@
+{
+  "$schema": "../../schemas/social-content.schema.json",
+  "template": "characterVersus",
+  "anime": "hunterxhunter",
+  "subject": "kurapika",
+  "opponent": {
+    "anime": "fullmetalalchemist",
+    "subject": "edward-elric"
+  },
+  "locale": "en",
+  "hook": "Who travelled more: Kurapika or Edward Elric?",
+  "hookType": "versus",
+  "hookId": "cv-versus-1",
+  "cta": "Follow for the next match-up.",
+  "ctaType": "follow-for-more",
+  "selection": {
+    "mode": "coldstart",
+    "score": 91.35,
+    "seed": "feed86:character-journey:onepiece:tony-tony-chopper:part-01@en:samples0"
+  },
+  "notes": "growth selector (coldstart): coldstart: novelty +23.5, jitter +5.8; +12 main character"
+}
