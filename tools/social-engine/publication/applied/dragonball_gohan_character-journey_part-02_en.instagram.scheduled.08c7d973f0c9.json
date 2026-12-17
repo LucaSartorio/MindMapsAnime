@@ -1,0 +1,31 @@
+{
+  "receiptId": "dragonball_gohan_character-journey_part-02_en.instagram.scheduled.08c7d973f0c9",
+  "outcome": "applied",
+  "transition": {
+    "from": "notScheduled",
+    "to": "scheduled"
+  },
+  "note": null,
+  "appliedAt": "2026-12-17T06:25:38.916Z",
+  "sourceFile": "20261217T061800Z-dragonball_gohan_character-journey_part-02_en-instagram-scheduled.json",
+  "run": {
+    "runId": "49991804764",
+    "runAttempt": "1",
+    "runUrl": "https://github.com/LucaSartorio/MindMapsAnime/actions/runs/49991804764",
+    "workflow": "Social publication state"
+  },
+  "receipt": {
+    "receiptVersion": 1,
+    "renderId": "character-journey:dragonball:gohan:part-02@en",
+    "platform": "instagram",
+    "provider": "metricool",
+    "status": "scheduled",
+    "scheduledFor": "2026-12-17T09:00:00+01:00",
+    "providerPostId": "472326993",
+    "providerPostUuid": "-1273303185710363316",
+    "plannerUrl": "https://app.metricool.com/planner/calendar?blogId=6468337&openWithPostUuid=-1273303185710363316",
+    "recordedAt": "2026-12-17T06:17:52.756Z",
+    "recordedBy": "chatgpt-work-publishing-agent",
+    "notes": "Planner confirms provider PENDING (scheduled), original growth metadata and required options. Verified common audio-only narration derivative; original CI artifact unchanged."
+  }
+}
