@@ -934,6 +934,85 @@
         }
       ]
     },
+    "character-journey:dragonball:gohan:part-02@en": {
+      "renderId": "character-journey:dragonball:gohan:part-02@en",
+      "contentId": "character-journey:dragonball:gohan:part-02",
+      "template": "characterJourney",
+      "anime": "dragonball",
+      "subject": "gohan",
+      "locale": "en",
+      "variant": null,
+      "segment": "part-02",
+      "segmentFingerprint": "1bafe135",
+      "createdAt": "2026-12-17T05:12:22.777Z",
+      "updatedAt": "2026-12-17T05:13:30.250Z",
+      "renderStatus": "rendered",
+      "renderedAt": "2026-12-17T05:13:30.250Z",
+      "outputFile": "tools/social-engine/output/dragonball_gohan_character-journey_part-02_en.mp4",
+      "manifestFile": "tools/social-engine/output/dragonball_gohan_character-journey_part-02_en.manifest.json",
+      "sourceFile": "0093-dragonball_gohan_character-journey_part-02_en.json",
+      "durationSeconds": 27,
+      "attempts": 1,
+      "lastError": null,
+      "artifact": {
+        "name": "animapverse-social-render-49981702301-1",
+        "runId": "49981702301",
+        "runAttempt": "1",
+        "runUrl": "https://github.com/LucaSartorio/MindMapsAnime/actions/runs/49981702301",
+        "video": "videos/dragonball_gohan_character-journey_part-02_en.mp4",
+        "manifest": "manifests/dragonball_gohan_character-journey_part-02_en.manifest.json",
+        "sha256": "6a78d8494cd367c22cac8b6a307a4056fb8eb42fbd01d8a768e1fc562854ffab",
+        "cover": "covers/dragonball_gohan_character-journey_part-02_en.cover.png",
+        "expiresAt": "2027-01-16T05:13:30.250Z"
+      },
+      "social": {
+        "contentType": "character-journey",
+        "animes": [
+          "dragonball"
+        ],
+        "characters": [
+          "dragonball:gohan"
+        ],
+        "characterNames": [
+          "Gohan"
+        ],
+        "part": 2,
+        "partCount": 2,
+        "hookType": "question",
+        "hookId": "cj-cont-question-1",
+        "hook": "Where did Gohan go next? Part 2 of 2.",
+        "ctaType": "site-visit",
+        "cta": "See every place on AniMapVerse.",
+        "durationSeconds": 27,
+        "selection": {
+          "mode": "coldstart",
+          "score": 104.17,
+          "seed": "feed87:h3ad6a0eb:samples0"
+        },
+        "platformMetadata": {
+          "instagramCaption": "Where did Gohan go next? Part 2 of 2.\n\nGohan's journey across Dragon Ball — Part 2/2: 10 places on the world map.\n\nEvery place, on the interactive map: https://animapverse.com/en/dragon-ball/characters/gohan\n\nSave it for your next rewatch.\n\n#dragonball #dbz #gohan #anime #animemap #AniMapVerse",
+          "tiktokCaption": "Where did Gohan go next? Part 2 of 2. Every place, on the interactive map: https://animapverse.com/en/dragon-ball/characters/gohan #dragonball #dbz #gohan #anime #animemap",
+          "youtubeTitle": "Every Place Gohan Visited 🐉 | Dragon Ball Journey Part 2 of 2",
+          "youtubeDescription": "Where did Gohan go next? Part 2 of 2.\n\nGohan's journey across Dragon Ball — Part 2/2: 10 places on the world map.\n\nEvery place, on the interactive map: https://animapverse.com/en/dragon-ball/characters/gohan\n\nInteractive map: https://animapverse.com/en/dragon-ball/characters/gohan\n\n#dragonball #dbz #gohan",
+          "facebookCaption": "Where did Gohan go next? Part 2 of 2.\n\nGohan's journey across Dragon Ball — Part 2/2: 10 places on the world map.\n\nEvery place, on the interactive map: https://animapverse.com/en/dragon-ball/characters/gohan\n\nInteractive map: https://animapverse.com/en/dragon-ball/characters/gohan",
+          "hashtags": [
+            "#dragonball",
+            "#dbz",
+            "#gohan",
+            "#anime",
+            "#animemap",
+            "#AniMapVerse"
+          ],
+          "youtube": {
+            "madeForKids": false
+          },
+          "madeForKids": false
+        }
+      },
+      "publicationStatus": "notPublished",
+      "publishedAt": null,
+      "platforms": []
+    },
     "character-journey:dragonball:goku:part-01@en": {
       "renderId": "character-journey:dragonball:goku:part-01@en",
       "contentId": "character-journey:dragonball:goku:part-01",
