@@ -13065,7 +13065,7 @@
       "segment": null,
       "segmentFingerprint": null,
       "createdAt": "2026-12-17T15:10:37.078Z",
-      "updatedAt": "2026-12-17T15:11:28.561Z",
+      "updatedAt": "2026-12-17T16:26:14.871Z",
       "renderStatus": "rendered",
       "renderedAt": "2026-12-17T15:11:28.561Z",
       "outputFile": "tools/social-engine/output/hunterxhunter_leorio-paradinight_guess-character_en.mp4",
@@ -13128,9 +13128,86 @@
           "madeForKids": false
         }
       },
-      "publicationStatus": "notPublished",
+      "publicationStatus": "scheduled",
       "publishedAt": null,
-      "platforms": []
+      "platforms": [
+        {
+          "platform": "instagram",
+          "provider": "metricool",
+          "status": "scheduled",
+          "scheduledFor": "2026-12-17T20:00:00+01:00",
+          "scheduledAt": "2026-12-17T16:16:37.789Z",
+          "publishedAt": null,
+          "failedAt": null,
+          "providerPostId": "473109435",
+          "providerPostUuid": "3617398802552145276",
+          "plannerUrl": "https://app.metricool.com/planner/calendar?blogId=6468337&openWithPostUuid=3617398802552145276",
+          "publicUrl": null,
+          "lastError": null,
+          "attempts": 1,
+          "receipts": [
+            "hunterxhunter_leorio-paradinight_guess-character_en.instagram.scheduled.34bb99268d40"
+          ],
+          "updatedAt": "2026-12-17T16:26:14.871Z"
+        },
+        {
+          "platform": "facebook",
+          "provider": "metricool",
+          "status": "scheduled",
+          "scheduledFor": "2026-12-17T20:00:00+01:00",
+          "scheduledAt": "2026-12-17T16:16:39.865Z",
+          "publishedAt": null,
+          "failedAt": null,
+          "providerPostId": "473109642",
+          "providerPostUuid": "521979789750650698",
+          "plannerUrl": "https://app.metricool.com/planner/calendar?blogId=6468337&openWithPostUuid=521979789750650698",
+          "publicUrl": null,
+          "lastError": null,
+          "attempts": 1,
+          "receipts": [
+            "hunterxhunter_leorio-paradinight_guess-character_en.facebook.scheduled.855036c118b9"
+          ],
+          "updatedAt": "2026-12-17T16:26:14.871Z"
+        },
+        {
+          "platform": "tiktok",
+          "provider": "metricool",
+          "status": "scheduled",
+          "scheduledFor": "2026-12-17T20:00:00+01:00",
+          "scheduledAt": "2026-12-17T16:16:43.506Z",
+          "publishedAt": null,
+          "failedAt": null,
+          "providerPostId": "473109797",
+          "providerPostUuid": "7699427256742791007",
+          "plannerUrl": "https://app.metricool.com/planner/calendar?blogId=6468337&openWithPostUuid=7699427256742791007",
+          "publicUrl": null,
+          "lastError": null,
+          "attempts": 1,
+          "receipts": [
+            "hunterxhunter_leorio-paradinight_guess-character_en.tiktok.scheduled.654cbcdcea8c"
+          ],
+          "updatedAt": "2026-12-17T16:26:14.871Z"
+        },
+        {
+          "platform": "youtube",
+          "provider": "metricool",
+          "status": "scheduled",
+          "scheduledFor": "2026-12-17T20:00:00+01:00",
+          "scheduledAt": "2026-12-17T16:16:41.857Z",
+          "publishedAt": null,
+          "failedAt": null,
+          "providerPostId": "473109724",
+          "providerPostUuid": "7920689511873596780",
+          "plannerUrl": "https://app.metricool.com/planner/calendar?blogId=6468337&openWithPostUuid=7920689511873596780",
+          "publicUrl": null,
+          "lastError": null,
+          "attempts": 1,
+          "receipts": [
+            "hunterxhunter_leorio-paradinight_guess-character_en.youtube.scheduled.5f21c1be57d1"
+          ],
+          "updatedAt": "2026-12-17T16:26:14.871Z"
+        }
+      ]
     },
     "guess-character:naruto:kakashi-hatake@en": {
       "renderId": "guess-character:naruto:kakashi-hatake@en",

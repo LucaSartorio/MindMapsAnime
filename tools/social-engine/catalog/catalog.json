@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-17T15:11:29.345Z",
+  "generatedAt": "2026-12-17T16:26:14.905Z",
   "locales": [
     "en",
     "it"
@@ -17781,7 +17781,9 @@
           "renderedLocales": [
             "en"
           ],
-          "scheduledLocales": [],
+          "scheduledLocales": [
+            "en"
+          ],
           "publishedLocales": [],
           "queuedLocales": [],
           "renderedBefore": true,
@@ -17791,12 +17793,12 @@
               "renderId": "guess-character:hunterxhunter:leorio-paradinight@en",
               "locale": "en",
               "variant": null,
-              "status": "notPublished",
+              "status": "scheduled",
               "platforms": {
-                "instagram": "notScheduled",
-                "facebook": "notScheduled",
-                "tiktok": "notScheduled",
-                "youtube": "notScheduled"
+                "instagram": "scheduled",
+                "facebook": "scheduled",
+                "tiktok": "scheduled",
+                "youtube": "scheduled"
               }
             }
           ]
@@ -31259,66 +31261,13 @@
     "summary": {
       "rendered": 94,
       "unavailable": 5,
-      "notPublished": 6,
-      "scheduled": 82,
+      "notPublished": 5,
+      "scheduled": 83,
       "partiallyPublished": 3,
       "published": 3,
       "failed": 0
     },
-    "ready": [
-      {
-        "renderId": "guess-character:hunterxhunter:leorio-paradinight@en",
-        "contentId": "guess-character:hunterxhunter:leorio-paradinight",
-        "anime": "hunterxhunter",
-        "subject": "leorio-paradinight",
-        "subjectName": "Leorio Paradinight",
-        "locale": "en",
-        "variant": null,
-        "segment": null,
-        "partNumber": null,
-        "partCount": null,
-        "renderedAt": "2026-12-17T15:11:28.561Z",
-        "durationSeconds": 21,
-        "publicationStatus": "notPublished",
-        "platforms": {
-          "instagram": "notScheduled",
-          "facebook": "notScheduled",
-          "tiktok": "notScheduled",
-          "youtube": "notScheduled"
-        },
-        "artifact": {
-          "name": "animapverse-social-render-50084702507-1",
-          "runId": "50084702507",
-          "runAttempt": "1",
-          "runUrl": "https://github.com/LucaSartorio/MindMapsAnime/actions/runs/50084702507",
-          "video": "videos/hunterxhunter_leorio-paradinight_guess-character_en.mp4",
-          "manifest": "manifests/hunterxhunter_leorio-paradinight_guess-character_en.manifest.json",
-          "sha256": "615b96bded91140cfad0b783991f6f9902009320f8c4a3270c9270f3560cc11a",
-          "cover": "covers/hunterxhunter_leorio-paradinight_guess-character_en.cover.png",
-          "expiresAt": "2027-01-16T15:11:28.561Z"
-        },
-        "contentType": "guess-character",
-        "platformMetadata": {
-          "instagramCaption": "4 places. One Hunter x Hunter character. Who is it?\n\n4 places, one Hunter x Hunter character. Guess before the reveal!\n\nDid you get it right? Tell us how many places it took you 👇\n\nSave it for your next rewatch.\n\n#hunterxhunter #hxh #anime #animemap #AniMapVerse",
-          "tiktokCaption": "4 places. One Hunter x Hunter character. Who is it? Did you get it right? Tell us how many places it took you 👇 #hunterxhunter #hxh #anime #animemap #AniMapVerse",
-          "youtubeTitle": "Guess the Hunter x Hunter Character From the Places They Visited 🎣",
-          "youtubeDescription": "4 places. One Hunter x Hunter character. Who is it?\n\n4 places, one Hunter x Hunter character. Guess before the reveal!\n\nDid you get it right? Tell us how many places it took you 👇\n\nInteractive map: https://animapverse.com/en/hunter-x-hunter/map\n\n#hunterxhunter #hxh #anime",
-          "facebookCaption": "4 places. One Hunter x Hunter character. Who is it?\n\n4 places, one Hunter x Hunter character. Guess before the reveal!\n\nDid you get it right? Tell us how many places it took you 👇\n\nInteractive map: https://animapverse.com/en/hunter-x-hunter/map",
-          "hashtags": [
-            "#hunterxhunter",
-            "#hxh",
-            "#anime",
-            "#animemap",
-            "#AniMapVerse"
-          ],
-          "youtube": {
-            "madeForKids": false
-          },
-          "madeForKids": false
-        },
-        "waitFor": {}
-      }
-    ],
+    "ready": [],
     "unavailable": [
       {
         "renderId": "character-journey:naruto:itachi-uchiha@it",

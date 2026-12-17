@@ -1,0 +1,31 @@
+{
+  "receiptId": "hunterxhunter_leorio-paradinight_guess-character_en.facebook.scheduled.855036c118b9",
+  "outcome": "applied",
+  "transition": {
+    "from": "notScheduled",
+    "to": "scheduled"
+  },
+  "note": null,
+  "appliedAt": "2026-12-17T16:26:14.871Z",
+  "sourceFile": "20261217T161600Z-hunterxhunter_leorio-paradinight_guess-character_en-facebook-scheduled.json",
+  "run": {
+    "runId": "50100750066",
+    "runAttempt": "1",
+    "runUrl": "https://github.com/LucaSartorio/MindMapsAnime/actions/runs/50100750066",
+    "workflow": "Social publication state"
+  },
+  "receipt": {
+    "receiptVersion": 1,
+    "renderId": "guess-character:hunterxhunter:leorio-paradinight@en",
+    "platform": "facebook",
+    "provider": "metricool",
+    "status": "scheduled",
+    "scheduledFor": "2026-12-17T20:00:00+01:00",
+    "providerPostId": "473109642",
+    "providerPostUuid": "521979789750650698",
+    "plannerUrl": "https://app.metricool.com/planner/calendar?blogId=6468337&openWithPostUuid=521979789750650698",
+    "recordedAt": "2026-12-17T16:16:39.865Z",
+    "recordedBy": "chatgpt-work-publishing-agent",
+    "notes": "Provider planner readback confirms PENDING (scheduled), original Growth Engine metadata and required options. Verified common audio-only narration derivative; original CI artifact unchanged. Quiz narration does not reveal the answer."
+  }
+}
