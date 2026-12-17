@@ -1,0 +1,19 @@
+{
+  "$schema": "../../schemas/social-content.schema.json",
+  "template": "characterJourney",
+  "anime": "dragonball",
+  "subject": "gohan",
+  "segment": "part-02",
+  "locale": "en",
+  "hook": "Where did Gohan go next? Part 2 of 2.",
+  "hookType": "question",
+  "hookId": "cj-cont-question-1",
+  "cta": "See every place on AniMapVerse.",
+  "ctaType": "site-visit",
+  "selection": {
+    "mode": "coldstart",
+    "score": 104.17,
+    "seed": "feed87:h3ad6a0eb:samples0"
+  },
+  "notes": "growth selector (coldstart): coldstart: novelty +21.0, jitter +3.2; +12 main character; +14 continues a started series (Part 2 promised)"
+}
