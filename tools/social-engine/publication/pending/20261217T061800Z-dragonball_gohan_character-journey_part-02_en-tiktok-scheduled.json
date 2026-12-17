@@ -1,0 +1,14 @@
+{
+  "receiptVersion": 1,
+  "renderId": "character-journey:dragonball:gohan:part-02@en",
+  "platform": "tiktok",
+  "provider": "metricool",
+  "status": "scheduled",
+  "scheduledFor": "2026-12-17T09:00:00+01:00",
+  "providerPostId": "472327223",
+  "providerPostUuid": "3035326041325587717",
+  "plannerUrl": "https://app.metricool.com/planner/calendar?blogId=6468337&openWithPostUuid=3035326041325587717",
+  "recordedAt": "2026-12-17T06:17:56.499Z",
+  "recordedBy": "chatgpt-work-publishing-agent",
+  "notes": "Planner confirms provider PENDING (scheduled), original growth metadata and required options. Verified common audio-only narration derivative; original CI artifact unchanged."
+}
