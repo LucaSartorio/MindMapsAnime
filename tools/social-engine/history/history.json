@@ -13054,6 +13054,84 @@
         }
       ]
     },
+    "guess-character:hunterxhunter:leorio-paradinight@en": {
+      "renderId": "guess-character:hunterxhunter:leorio-paradinight@en",
+      "contentId": "guess-character:hunterxhunter:leorio-paradinight",
+      "template": "guessCharacter",
+      "anime": "hunterxhunter",
+      "subject": "leorio-paradinight",
+      "locale": "en",
+      "variant": null,
+      "segment": null,
+      "segmentFingerprint": null,
+      "createdAt": "2026-12-17T15:10:37.078Z",
+      "updatedAt": "2026-12-17T15:11:28.561Z",
+      "renderStatus": "rendered",
+      "renderedAt": "2026-12-17T15:11:28.561Z",
+      "outputFile": "tools/social-engine/output/hunterxhunter_leorio-paradinight_guess-character_en.mp4",
+      "manifestFile": "tools/social-engine/output/hunterxhunter_leorio-paradinight_guess-character_en.manifest.json",
+      "sourceFile": "0094-hunterxhunter_leorio-paradinight_guess-character_en.json",
+      "durationSeconds": 21,
+      "attempts": 1,
+      "lastError": null,
+      "artifact": {
+        "name": "animapverse-social-render-50084702507-1",
+        "runId": "50084702507",
+        "runAttempt": "1",
+        "runUrl": "https://github.com/LucaSartorio/MindMapsAnime/actions/runs/50084702507",
+        "video": "videos/hunterxhunter_leorio-paradinight_guess-character_en.mp4",
+        "manifest": "manifests/hunterxhunter_leorio-paradinight_guess-character_en.manifest.json",
+        "sha256": "615b96bded91140cfad0b783991f6f9902009320f8c4a3270c9270f3560cc11a",
+        "cover": "covers/hunterxhunter_leorio-paradinight_guess-character_en.cover.png",
+        "expiresAt": "2027-01-16T15:11:28.561Z"
+      },
+      "social": {
+        "contentType": "guess-character",
+        "animes": [
+          "hunterxhunter"
+        ],
+        "characters": [
+          "hunterxhunter:leorio-paradinight"
+        ],
+        "characterNames": [
+          "Leorio Paradinight"
+        ],
+        "part": null,
+        "partCount": null,
+        "hookType": "curiosity",
+        "hookId": "gc-curiosity-1",
+        "hook": "4 places. One Hunter x Hunter character. Who is it?",
+        "ctaType": "comment-guess",
+        "cta": "How many places did you recognize?",
+        "durationSeconds": 21,
+        "selection": {
+          "mode": "coldstart",
+          "score": 92.41,
+          "seed": "feed88:character-journey:dragonball:gohan:part-02@en:samples0"
+        },
+        "platformMetadata": {
+          "instagramCaption": "4 places. One Hunter x Hunter character. Who is it?\n\n4 places, one Hunter x Hunter character. Guess before the reveal!\n\nDid you get it right? Tell us how many places it took you 👇\n\nSave it for your next rewatch.\n\n#hunterxhunter #hxh #anime #animemap #AniMapVerse",
+          "tiktokCaption": "4 places. One Hunter x Hunter character. Who is it? Did you get it right? Tell us how many places it took you 👇 #hunterxhunter #hxh #anime #animemap #AniMapVerse",
+          "youtubeTitle": "Guess the Hunter x Hunter Character From the Places They Visited 🎣",
+          "youtubeDescription": "4 places. One Hunter x Hunter character. Who is it?\n\n4 places, one Hunter x Hunter character. Guess before the reveal!\n\nDid you get it right? Tell us how many places it took you 👇\n\nInteractive map: https://animapverse.com/en/hunter-x-hunter/map\n\n#hunterxhunter #hxh #anime",
+          "facebookCaption": "4 places. One Hunter x Hunter character. Who is it?\n\n4 places, one Hunter x Hunter character. Guess before the reveal!\n\nDid you get it right? Tell us how many places it took you 👇\n\nInteractive map: https://animapverse.com/en/hunter-x-hunter/map",
+          "hashtags": [
+            "#hunterxhunter",
+            "#hxh",
+            "#anime",
+            "#animemap",
+            "#AniMapVerse"
+          ],
+          "youtube": {
+            "madeForKids": false
+          },
+          "madeForKids": false
+        }
+      },
+      "publicationStatus": "notPublished",
+      "publishedAt": null,
+      "platforms": []
+    },
     "guess-character:naruto:kakashi-hatake@en": {
       "renderId": "guess-character:naruto:kakashi-hatake@en",
       "contentId": "guess-character:naruto:kakashi-hatake",
