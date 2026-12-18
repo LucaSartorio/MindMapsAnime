@@ -1,6 +1,85 @@
 {
   "schemaVersion": 1,
   "records": {
+    "character-journey:attackontitan:eren-yeager@en": {
+      "renderId": "character-journey:attackontitan:eren-yeager@en",
+      "contentId": "character-journey:attackontitan:eren-yeager",
+      "template": "characterJourney",
+      "anime": "attackontitan",
+      "subject": "eren-yeager",
+      "locale": "en",
+      "variant": null,
+      "segment": null,
+      "segmentFingerprint": null,
+      "createdAt": "2026-12-18T05:08:27.302Z",
+      "updatedAt": "2026-12-18T05:09:58.909Z",
+      "renderStatus": "rendered",
+      "renderedAt": "2026-12-18T05:09:58.909Z",
+      "outputFile": "tools/social-engine/output/attackontitan_eren-yeager_character-journey_en.mp4",
+      "manifestFile": "tools/social-engine/output/attackontitan_eren-yeager_character-journey_en.manifest.json",
+      "sourceFile": "0095-attackontitan_eren-yeager_character-journey_en.json",
+      "durationSeconds": 27,
+      "attempts": 1,
+      "lastError": null,
+      "artifact": {
+        "name": "animapverse-social-render-50229822380-1",
+        "runId": "50229822380",
+        "runAttempt": "1",
+        "runUrl": "https://github.com/LucaSartorio/MindMapsAnime/actions/runs/50229822380",
+        "video": "videos/attackontitan_eren-yeager_character-journey_en.mp4",
+        "manifest": "manifests/attackontitan_eren-yeager_character-journey_en.manifest.json",
+        "sha256": "8a50e89702400eb101d42a3d2711391a622cacc63ed4f897c4054e83b433c22a",
+        "cover": "covers/attackontitan_eren-yeager_character-journey_en.cover.png",
+        "expiresAt": "2027-01-17T05:09:58.909Z"
+      },
+      "social": {
+        "contentType": "character-journey",
+        "animes": [
+          "attackontitan"
+        ],
+        "characters": [
+          "attackontitan:eren-yeager"
+        ],
+        "characterNames": [
+          "Eren Yeager"
+        ],
+        "part": null,
+        "partCount": null,
+        "hookType": "challenge",
+        "hookId": "cj-challenge-2",
+        "hook": "Name every stop before Eren Yeager gets there.",
+        "ctaType": "follow-for-more",
+        "cta": "Follow for the next journey.",
+        "durationSeconds": 27,
+        "selection": {
+          "mode": "coldstart",
+          "score": 93.44,
+          "seed": "feed89:guess-character:hunterxhunter:leorio-paradinight@en:samples0"
+        },
+        "platformMetadata": {
+          "instagramCaption": "Name every stop before Eren Yeager gets there.\n\nEren Yeager's journey across Attack on Titan: 5 places on the world map.\n\nFollow for more anime journeys.\n\nSave it for your next rewatch.\n\n#attackontitan #aot #erenyeager #anime #animemap #AniMapVerse",
+          "tiktokCaption": "Name every stop before Eren Yeager gets there. Follow for more anime journeys. #attackontitan #aot #erenyeager #anime #animemap",
+          "youtubeTitle": "Every Place Eren Yeager Visited 🧱 | Attack on Titan Journey",
+          "youtubeDescription": "Name every stop before Eren Yeager gets there.\n\nEren Yeager's journey across Attack on Titan: 5 places on the world map.\n\nSubscribe for more anime journeys.\n\nInteractive map: https://animapverse.com/en/attack-on-titan/characters/eren-yeager\n\n#attackontitan #aot #erenyeager",
+          "facebookCaption": "Name every stop before Eren Yeager gets there.\n\nEren Yeager's journey across Attack on Titan: 5 places on the world map.\n\nFollow for more anime journeys.\n\nInteractive map: https://animapverse.com/en/attack-on-titan/characters/eren-yeager",
+          "hashtags": [
+            "#attackontitan",
+            "#aot",
+            "#erenyeager",
+            "#anime",
+            "#animemap",
+            "#AniMapVerse"
+          ],
+          "youtube": {
+            "madeForKids": false
+          },
+          "madeForKids": false
+        }
+      },
+      "publicationStatus": "notPublished",
+      "publishedAt": null,
+      "platforms": []
+    },
     "character-journey:attackontitan:erwin-smith@en": {
       "renderId": "character-journey:attackontitan:erwin-smith@en",
       "contentId": "character-journey:attackontitan:erwin-smith",
