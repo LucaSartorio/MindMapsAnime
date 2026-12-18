@@ -1,0 +1,19 @@
+{
+  "$schema": "../../schemas/social-content.schema.json",
+  "template": "characterJourney",
+  "anime": "blackclover",
+  "subject": "asta",
+  "segment": "part-02",
+  "locale": "en",
+  "hook": "Asta's journey continues — Part 2 of 3.",
+  "hookType": "fact",
+  "hookId": "cj-cont-fact-1",
+  "cta": "Follow for Part 3.",
+  "ctaType": "follow-next-part",
+  "selection": {
+    "mode": "coldstart",
+    "score": 92.73,
+    "seed": "feed90:character-journey:attackontitan:eren-yeager@en:samples0"
+  },
+  "notes": "growth selector (coldstart): coldstart: novelty +22.5, jitter +4.2; +12 main character; -12 format cooldown: 1 character-journey item(s) in a row"
+}
