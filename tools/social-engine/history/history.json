@@ -479,7 +479,7 @@
       "segment": "part-02",
       "segmentFingerprint": "aba33262",
       "createdAt": "2026-12-18T15:04:40.564Z",
-      "updatedAt": "2026-12-18T15:05:53.275Z",
+      "updatedAt": "2026-12-18T16:31:43.310Z",
       "renderStatus": "rendered",
       "renderedAt": "2026-12-18T15:05:53.275Z",
       "outputFile": "tools/social-engine/output/blackclover_asta_character-journey_part-02_en.mp4",
@@ -542,9 +542,86 @@
           "madeForKids": false
         }
       },
-      "publicationStatus": "notPublished",
+      "publicationStatus": "scheduled",
       "publishedAt": null,
-      "platforms": []
+      "platforms": [
+        {
+          "platform": "instagram",
+          "provider": "metricool",
+          "status": "scheduled",
+          "scheduledFor": "2026-12-18T20:00:00+01:00",
+          "scheduledAt": "2026-12-18T16:22:06.527Z",
+          "publishedAt": null,
+          "failedAt": null,
+          "providerPostId": "474741107",
+          "providerPostUuid": "-614609269130312231",
+          "plannerUrl": "https://app.metricool.com/planner/calendar?blogId=6468337&openWithPostUuid=-614609269130312231",
+          "publicUrl": null,
+          "lastError": null,
+          "attempts": 1,
+          "receipts": [
+            "blackclover_asta_character-journey_part-02_en.instagram.scheduled.0f6545f86f5d"
+          ],
+          "updatedAt": "2026-12-18T16:31:43.310Z"
+        },
+        {
+          "platform": "facebook",
+          "provider": "metricool",
+          "status": "scheduled",
+          "scheduledFor": "2026-12-18T20:00:00+01:00",
+          "scheduledAt": "2026-12-18T16:22:08.100Z",
+          "publishedAt": null,
+          "failedAt": null,
+          "providerPostId": "474741194",
+          "providerPostUuid": "8033906560497897390",
+          "plannerUrl": "https://app.metricool.com/planner/calendar?blogId=6468337&openWithPostUuid=8033906560497897390",
+          "publicUrl": null,
+          "lastError": null,
+          "attempts": 1,
+          "receipts": [
+            "blackclover_asta_character-journey_part-02_en.facebook.scheduled.7a572cfaf0bb"
+          ],
+          "updatedAt": "2026-12-18T16:31:43.310Z"
+        },
+        {
+          "platform": "tiktok",
+          "provider": "metricool",
+          "status": "scheduled",
+          "scheduledFor": "2026-12-18T20:00:00+01:00",
+          "scheduledAt": "2026-12-18T16:22:10.732Z",
+          "publishedAt": null,
+          "failedAt": null,
+          "providerPostId": "474741351",
+          "providerPostUuid": "7587117675418567562",
+          "plannerUrl": "https://app.metricool.com/planner/calendar?blogId=6468337&openWithPostUuid=7587117675418567562",
+          "publicUrl": null,
+          "lastError": null,
+          "attempts": 1,
+          "receipts": [
+            "blackclover_asta_character-journey_part-02_en.tiktok.scheduled.950de84d695d"
+          ],
+          "updatedAt": "2026-12-18T16:31:43.310Z"
+        },
+        {
+          "platform": "youtube",
+          "provider": "metricool",
+          "status": "scheduled",
+          "scheduledFor": "2026-12-18T20:00:00+01:00",
+          "scheduledAt": "2026-12-18T16:22:09.420Z",
+          "publishedAt": null,
+          "failedAt": null,
+          "providerPostId": "474741279",
+          "providerPostUuid": "-1065423718147732627",
+          "plannerUrl": "https://app.metricool.com/planner/calendar?blogId=6468337&openWithPostUuid=-1065423718147732627",
+          "publicUrl": null,
+          "lastError": null,
+          "attempts": 1,
+          "receipts": [
+            "blackclover_asta_character-journey_part-02_en.youtube.scheduled.f0adaada9980"
+          ],
+          "updatedAt": "2026-12-18T16:31:43.310Z"
+        }
+      ]
     },
     "character-journey:blackclover:yuno-grinberryall:part-01@en": {
       "renderId": "character-journey:blackclover:yuno-grinberryall:part-01@en",

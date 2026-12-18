@@ -1,0 +1,31 @@
+{
+  "receiptId": "blackclover_asta_character-journey_part-02_en.facebook.scheduled.7a572cfaf0bb",
+  "outcome": "applied",
+  "transition": {
+    "from": "notScheduled",
+    "to": "scheduled"
+  },
+  "note": null,
+  "appliedAt": "2026-12-18T16:31:43.310Z",
+  "sourceFile": "20261218T162200Z-blackclover_asta_character-journey_part-02_en-facebook-scheduled.json",
+  "run": {
+    "runId": "50338880016",
+    "runAttempt": "1",
+    "runUrl": "https://github.com/LucaSartorio/MindMapsAnime/actions/runs/50338880016",
+    "workflow": "Social publication state"
+  },
+  "receipt": {
+    "receiptVersion": 1,
+    "renderId": "character-journey:blackclover:asta:part-02@en",
+    "platform": "facebook",
+    "provider": "metricool",
+    "status": "scheduled",
+    "scheduledFor": "2026-12-18T20:00:00+01:00",
+    "providerPostId": "474741194",
+    "providerPostUuid": "8033906560497897390",
+    "plannerUrl": "https://app.metricool.com/planner/calendar?blogId=6468337&openWithPostUuid=8033906560497897390",
+    "recordedAt": "2026-12-18T16:22:08.100Z",
+    "recordedBy": "chatgpt-work-publishing-agent",
+    "notes": "Provider planner readback confirms PENDING (scheduled), original Growth Engine metadata and required options. Verified common audio-only narration derivative; original CI artifact unchanged. Previous series part already scheduled before this event."
+  }
+}
