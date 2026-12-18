@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-18T05:10:00.001Z",
+  "generatedAt": "2026-12-18T06:27:55.668Z",
   "locales": [
     "en",
     "it"
@@ -9323,7 +9323,9 @@
           "renderedLocales": [
             "en"
           ],
-          "scheduledLocales": [],
+          "scheduledLocales": [
+            "en"
+          ],
           "publishedLocales": [],
           "queuedLocales": [],
           "renderedBefore": true,
@@ -9333,12 +9335,12 @@
               "renderId": "character-journey:attackontitan:eren-yeager@en",
               "locale": "en",
               "variant": null,
-              "status": "notPublished",
+              "status": "scheduled",
               "platforms": {
-                "instagram": "notScheduled",
-                "facebook": "notScheduled",
-                "tiktok": "notScheduled",
-                "youtube": "notScheduled"
+                "instagram": "scheduled",
+                "facebook": "scheduled",
+                "tiktok": "scheduled",
+                "youtube": "scheduled"
               }
             }
           ]
@@ -31276,67 +31278,13 @@
     "summary": {
       "rendered": 95,
       "unavailable": 5,
-      "notPublished": 6,
-      "scheduled": 83,
+      "notPublished": 5,
+      "scheduled": 84,
       "partiallyPublished": 3,
       "published": 3,
       "failed": 0
     },
-    "ready": [
-      {
-        "renderId": "character-journey:attackontitan:eren-yeager@en",
-        "contentId": "character-journey:attackontitan:eren-yeager",
-        "anime": "attackontitan",
-        "subject": "eren-yeager",
-        "subjectName": "Eren Yeager",
-        "locale": "en",
-        "variant": null,
-        "segment": null,
-        "partNumber": null,
-        "partCount": null,
-        "renderedAt": "2026-12-18T05:09:58.909Z",
-        "durationSeconds": 27,
-        "publicationStatus": "notPublished",
-        "platforms": {
-          "instagram": "notScheduled",
-          "facebook": "notScheduled",
-          "tiktok": "notScheduled",
-          "youtube": "notScheduled"
-        },
-        "artifact": {
-          "name": "animapverse-social-render-50229822380-1",
-          "runId": "50229822380",
-          "runAttempt": "1",
-          "runUrl": "https://github.com/LucaSartorio/MindMapsAnime/actions/runs/50229822380",
-          "video": "videos/attackontitan_eren-yeager_character-journey_en.mp4",
-          "manifest": "manifests/attackontitan_eren-yeager_character-journey_en.manifest.json",
-          "sha256": "8a50e89702400eb101d42a3d2711391a622cacc63ed4f897c4054e83b433c22a",
-          "cover": "covers/attackontitan_eren-yeager_character-journey_en.cover.png",
-          "expiresAt": "2027-01-17T05:09:58.909Z"
-        },
-        "contentType": "character-journey",
-        "platformMetadata": {
-          "instagramCaption": "Name every stop before Eren Yeager gets there.\n\nEren Yeager's journey across Attack on Titan: 5 places on the world map.\n\nFollow for more anime journeys.\n\nSave it for your next rewatch.\n\n#attackontitan #aot #erenyeager #anime #animemap #AniMapVerse",
-          "tiktokCaption": "Name every stop before Eren Yeager gets there. Follow for more anime journeys. #attackontitan #aot #erenyeager #anime #animemap",
-          "youtubeTitle": "Every Place Eren Yeager Visited 🧱 | Attack on Titan Journey",
-          "youtubeDescription": "Name every stop before Eren Yeager gets there.\n\nEren Yeager's journey across Attack on Titan: 5 places on the world map.\n\nSubscribe for more anime journeys.\n\nInteractive map: https://animapverse.com/en/attack-on-titan/characters/eren-yeager\n\n#attackontitan #aot #erenyeager",
-          "facebookCaption": "Name every stop before Eren Yeager gets there.\n\nEren Yeager's journey across Attack on Titan: 5 places on the world map.\n\nFollow for more anime journeys.\n\nInteractive map: https://animapverse.com/en/attack-on-titan/characters/eren-yeager",
-          "hashtags": [
-            "#attackontitan",
-            "#aot",
-            "#erenyeager",
-            "#anime",
-            "#animemap",
-            "#AniMapVerse"
-          ],
-          "youtube": {
-            "madeForKids": false
-          },
-          "madeForKids": false
-        },
-        "waitFor": {}
-      }
-    ],
+    "ready": [],
     "unavailable": [
       {
         "renderId": "character-journey:naruto:itachi-uchiha@it",

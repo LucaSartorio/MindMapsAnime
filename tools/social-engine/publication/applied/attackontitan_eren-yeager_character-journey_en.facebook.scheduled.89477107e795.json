@@ -1,0 +1,31 @@
+{
+  "receiptId": "attackontitan_eren-yeager_character-journey_en.facebook.scheduled.89477107e795",
+  "outcome": "applied",
+  "transition": {
+    "from": "notScheduled",
+    "to": "scheduled"
+  },
+  "note": null,
+  "appliedAt": "2026-12-18T06:27:55.634Z",
+  "sourceFile": "20261218T061700Z-attackontitan_eren-yeager_character-journey_en-facebook-scheduled.json",
+  "run": {
+    "runId": "50240130071",
+    "runAttempt": "1",
+    "runUrl": "https://github.com/LucaSartorio/MindMapsAnime/actions/runs/50240130071",
+    "workflow": "Social publication state"
+  },
+  "receipt": {
+    "receiptVersion": 1,
+    "renderId": "character-journey:attackontitan:eren-yeager@en",
+    "platform": "facebook",
+    "provider": "metricool",
+    "status": "scheduled",
+    "scheduledFor": "2026-12-18T09:00:00+01:00",
+    "providerPostId": "473989095",
+    "providerPostUuid": "2523267799953721079",
+    "plannerUrl": "https://app.metricool.com/planner/calendar?blogId=6468337&openWithPostUuid=2523267799953721079",
+    "recordedAt": "2026-12-18T06:18:22.882Z",
+    "recordedBy": "chatgpt-work-publishing-agent",
+    "notes": "Provider planner readback confirms PENDING (scheduled), original Growth Engine metadata and required options. Verified common audio-only narration derivative; original CI artifact unchanged."
+  }
+}
