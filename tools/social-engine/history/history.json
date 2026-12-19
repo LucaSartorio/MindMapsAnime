@@ -7849,7 +7849,7 @@
       "segment": null,
       "segmentFingerprint": null,
       "createdAt": "2026-12-19T05:06:06.006Z",
-      "updatedAt": "2026-12-19T05:06:47.325Z",
+      "updatedAt": "2026-12-19T06:26:14.240Z",
       "renderStatus": "rendered",
       "renderedAt": "2026-12-19T05:06:47.325Z",
       "outputFile": "tools/social-engine/output/bleach_yasutora-chad-sado-vs-fullmetalalchemist-alphonse-elric_character-versus_en.mp4",
@@ -7917,9 +7917,86 @@
           "madeForKids": false
         }
       },
-      "publicationStatus": "notPublished",
+      "publicationStatus": "scheduled",
       "publishedAt": null,
-      "platforms": []
+      "platforms": [
+        {
+          "platform": "instagram",
+          "provider": "metricool",
+          "status": "scheduled",
+          "scheduledFor": "2026-12-19T09:00:00+01:00",
+          "scheduledAt": "2026-12-19T06:17:35.339Z",
+          "publishedAt": null,
+          "failedAt": null,
+          "providerPostId": "475535445",
+          "providerPostUuid": "-270731368969387583",
+          "plannerUrl": "https://app.metricool.com/planner/calendar?blogId=6468337&openWithPostUuid=-270731368969387583",
+          "publicUrl": null,
+          "lastError": null,
+          "attempts": 1,
+          "receipts": [
+            "bleach_yasutora-chad-sado-vs-fullmetalalchemist-alphonse-elric_character-versus_en.instagram.scheduled.70f4f3d6ba84"
+          ],
+          "updatedAt": "2026-12-19T06:26:14.240Z"
+        },
+        {
+          "platform": "facebook",
+          "provider": "metricool",
+          "status": "scheduled",
+          "scheduledFor": "2026-12-19T09:00:00+01:00",
+          "scheduledAt": "2026-12-19T06:17:36.515Z",
+          "publishedAt": null,
+          "failedAt": null,
+          "providerPostId": "475535464",
+          "providerPostUuid": "-6340319467060638453",
+          "plannerUrl": "https://app.metricool.com/planner/calendar?blogId=6468337&openWithPostUuid=-6340319467060638453",
+          "publicUrl": null,
+          "lastError": null,
+          "attempts": 1,
+          "receipts": [
+            "bleach_yasutora-chad-sado-vs-fullmetalalchemist-alphonse-elric_character-versus_en.facebook.scheduled.f8b19a1cc2b3"
+          ],
+          "updatedAt": "2026-12-19T06:26:14.240Z"
+        },
+        {
+          "platform": "tiktok",
+          "provider": "metricool",
+          "status": "scheduled",
+          "scheduledFor": "2026-12-19T09:00:00+01:00",
+          "scheduledAt": "2026-12-19T06:17:38.747Z",
+          "publishedAt": null,
+          "failedAt": null,
+          "providerPostId": "475535509",
+          "providerPostUuid": "1751727172754687949",
+          "plannerUrl": "https://app.metricool.com/planner/calendar?blogId=6468337&openWithPostUuid=1751727172754687949",
+          "publicUrl": null,
+          "lastError": null,
+          "attempts": 1,
+          "receipts": [
+            "bleach_yasutora-chad-sado-vs-fullmetalalchemist-alphonse-elric_character-versus_en.tiktok.scheduled.9d2adff63d80"
+          ],
+          "updatedAt": "2026-12-19T06:26:14.240Z"
+        },
+        {
+          "platform": "youtube",
+          "provider": "metricool",
+          "status": "scheduled",
+          "scheduledFor": "2026-12-19T09:00:00+01:00",
+          "scheduledAt": "2026-12-19T06:17:37.565Z",
+          "publishedAt": null,
+          "failedAt": null,
+          "providerPostId": "475535481",
+          "providerPostUuid": "-6334638512850844981",
+          "plannerUrl": "https://app.metricool.com/planner/calendar?blogId=6468337&openWithPostUuid=-6334638512850844981",
+          "publicUrl": null,
+          "lastError": null,
+          "attempts": 1,
+          "receipts": [
+            "bleach_yasutora-chad-sado-vs-fullmetalalchemist-alphonse-elric_character-versus_en.youtube.scheduled.530383de963f"
+          ],
+          "updatedAt": "2026-12-19T06:26:14.240Z"
+        }
+      ]
     },
     "character-versus:dragonball:piccolo-vs-bleach-ichigo-kurosaki@en": {
       "renderId": "character-versus:dragonball:piccolo-vs-bleach-ichigo-kurosaki@en",
