@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-18T16:31:43.342Z",
+  "generatedAt": "2026-12-19T05:06:49.212Z",
   "locales": [
     "en",
     "it"
@@ -30469,13 +30469,28 @@
             "placesA": 8,
             "placesB": 9
           },
-          "renderedLocales": [],
+          "renderedLocales": [
+            "en"
+          ],
           "scheduledLocales": [],
           "publishedLocales": [],
           "queuedLocales": [],
-          "renderedBefore": false,
+          "renderedBefore": true,
           "publishedBefore": false,
-          "publication": [],
+          "publication": [
+            {
+              "renderId": "character-versus:bleach:yasutora-chad-sado-vs-fullmetalalchemist-alphonse-elric@en",
+              "locale": "en",
+              "variant": null,
+              "status": "notPublished",
+              "platforms": {
+                "instagram": "notScheduled",
+                "facebook": "notScheduled",
+                "tiktok": "notScheduled",
+                "youtube": "notScheduled"
+              }
+            }
+          ],
           "request": {
             "subject": "yasutora-chad-sado",
             "opponent": {
@@ -31293,15 +31308,70 @@
       "metricool"
     ],
     "summary": {
-      "rendered": 96,
+      "rendered": 97,
       "unavailable": 5,
-      "notPublished": 5,
+      "notPublished": 6,
       "scheduled": 85,
       "partiallyPublished": 3,
       "published": 3,
       "failed": 0
     },
-    "ready": [],
+    "ready": [
+      {
+        "renderId": "character-versus:bleach:yasutora-chad-sado-vs-fullmetalalchemist-alphonse-elric@en",
+        "contentId": "character-versus:bleach:yasutora-chad-sado-vs-fullmetalalchemist-alphonse-elric",
+        "anime": "bleach",
+        "subject": "yasutora-chad-sado-vs-fullmetalalchemist-alphonse-elric",
+        "subjectName": "Yasutora \"Chad\" Sado vs Alphonse Elric",
+        "locale": "en",
+        "variant": null,
+        "segment": null,
+        "partNumber": null,
+        "partCount": null,
+        "renderedAt": "2026-12-19T05:06:47.325Z",
+        "durationSeconds": 22,
+        "publicationStatus": "notPublished",
+        "platforms": {
+          "instagram": "notScheduled",
+          "facebook": "notScheduled",
+          "tiktok": "notScheduled",
+          "youtube": "notScheduled"
+        },
+        "artifact": {
+          "name": "animapverse-social-render-50446890322-1",
+          "runId": "50446890322",
+          "runAttempt": "1",
+          "runUrl": "https://github.com/LucaSartorio/MindMapsAnime/actions/runs/50446890322",
+          "video": "videos/bleach_yasutora-chad-sado-vs-fullmetalalchemist-alphonse-elric_character-versus_en.mp4",
+          "manifest": "manifests/bleach_yasutora-chad-sado-vs-fullmetalalchemist-alphonse-elric_character-versus_en.manifest.json",
+          "sha256": "fc55a0f0979739386de7b2b6e16ed1305d1a8aea7e0ae4514bf18b5ec871bd07",
+          "cover": "covers/bleach_yasutora-chad-sado-vs-fullmetalalchemist-alphonse-elric_character-versus_en.cover.png",
+          "expiresAt": "2027-01-18T05:06:47.325Z"
+        },
+        "contentType": "character-versus",
+        "platformMetadata": {
+          "instagramCaption": "Yasutora \"Chad\" Sado vs Alphonse Elric: whose journey is bigger?\n\nYasutora \"Chad\" Sado (Bleach) vs Alphonse Elric (Fullmetal Alchemist): every place on the map, one winner.\n\nWho should compete next? Drop a match-up 👇\n\nSave it for your next rewatch.\n\n#bleach #fullmetalalchemist #yasutorachadsado #alphonseelric #anime #animemap #AniMapVerse",
+          "tiktokCaption": "Yasutora \"Chad\" Sado vs Alphonse Elric: whose journey is bigger? Who should compete next? Drop a match-up 👇 #bleach #fullmetalalchemist #yasutorachadsado #alphonseelric #anime",
+          "youtubeTitle": "Yasutora \"Chad\" Sado vs Alphonse Elric: Who Travelled More? ⚔️",
+          "youtubeDescription": "Yasutora \"Chad\" Sado vs Alphonse Elric: whose journey is bigger?\n\nYasutora \"Chad\" Sado (Bleach) vs Alphonse Elric (Fullmetal Alchemist): every place on the map, one winner.\n\nWho should compete next? Drop a match-up 👇\n\nInteractive map: https://animapverse.com\n\n#bleach #fullmetalalchemist #yasutorachadsado",
+          "facebookCaption": "Yasutora \"Chad\" Sado vs Alphonse Elric: whose journey is bigger?\n\nYasutora \"Chad\" Sado (Bleach) vs Alphonse Elric (Fullmetal Alchemist): every place on the map, one winner.\n\nWho should compete next? Drop a match-up 👇\n\nInteractive map: https://animapverse.com",
+          "hashtags": [
+            "#bleach",
+            "#fullmetalalchemist",
+            "#yasutorachadsado",
+            "#alphonseelric",
+            "#anime",
+            "#animemap",
+            "#AniMapVerse"
+          ],
+          "youtube": {
+            "madeForKids": false
+          },
+          "madeForKids": false
+        },
+        "waitFor": {}
+      }
+    ],
     "unavailable": [
       {
         "renderId": "character-journey:naruto:itachi-uchiha@it",
