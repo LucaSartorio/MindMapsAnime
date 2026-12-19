@@ -6398,6 +6398,84 @@
         }
       ]
     },
+    "character-journey:onepiece:tony-tony-chopper:part-02@en": {
+      "renderId": "character-journey:onepiece:tony-tony-chopper:part-02@en",
+      "contentId": "character-journey:onepiece:tony-tony-chopper:part-02",
+      "template": "characterJourney",
+      "anime": "onepiece",
+      "subject": "tony-tony-chopper",
+      "locale": "en",
+      "variant": null,
+      "segment": "part-02",
+      "segmentFingerprint": "66ffabd7",
+      "createdAt": "2026-12-19T15:12:18.272Z",
+      "updatedAt": "2026-12-19T15:13:38.033Z",
+      "renderStatus": "rendered",
+      "renderedAt": "2026-12-19T15:13:38.033Z",
+      "outputFile": "tools/social-engine/output/onepiece_tony-tony-chopper_character-journey_part-02_en.mp4",
+      "manifestFile": "tools/social-engine/output/onepiece_tony-tony-chopper_character-journey_part-02_en.manifest.json",
+      "sourceFile": "0098-onepiece_tony-tony-chopper_character-journey_part-02_en.json",
+      "durationSeconds": 27,
+      "attempts": 1,
+      "lastError": null,
+      "artifact": {
+        "name": "animapverse-social-render-50503294989-1",
+        "runId": "50503294989",
+        "runAttempt": "1",
+        "runUrl": "https://github.com/LucaSartorio/MindMapsAnime/actions/runs/50503294989",
+        "video": "videos/onepiece_tony-tony-chopper_character-journey_part-02_en.mp4",
+        "manifest": "manifests/onepiece_tony-tony-chopper_character-journey_part-02_en.manifest.json",
+        "sha256": "2725274a948ba2f9229660896219333af09dcc0ae487fdfbe546111ef135bd90",
+        "cover": "covers/onepiece_tony-tony-chopper_character-journey_part-02_en.cover.png",
+        "expiresAt": "2027-01-18T15:13:38.033Z"
+      },
+      "social": {
+        "contentType": "character-journey",
+        "animes": [
+          "onepiece"
+        ],
+        "characters": [
+          "onepiece:tony-tony-chopper"
+        ],
+        "characterNames": [
+          "Tony Tony Chopper"
+        ],
+        "part": 2,
+        "partCount": 2,
+        "hookType": "question",
+        "hookId": "cj-cont-question-1",
+        "hook": "Where did Tony Tony Chopper go next? Part 2 of 2.",
+        "ctaType": "comment-next-journey",
+        "cta": "Which journey should we map next?",
+        "durationSeconds": 27,
+        "selection": {
+          "mode": "coldstart",
+          "score": 102.92,
+          "seed": "feed92:h1435a766:samples0"
+        },
+        "platformMetadata": {
+          "instagramCaption": "Where did Tony Tony Chopper go next? Part 2 of 2.\n\nTony Tony Chopper's journey across One Piece — Part 2/2: 10 places on the world map.\n\nWhich journey should we map next? 👇\n\nSave it for your next rewatch.\n\n#onepiece #tonytonychopper #anime #animemap #AniMapVerse",
+          "tiktokCaption": "Where did Tony Tony Chopper go next? Part 2 of 2. Which journey should we map next? 👇 #onepiece #tonytonychopper #anime #animemap #AniMapVerse",
+          "youtubeTitle": "Every Place Tony Tony Chopper Visited 🏴‍☠️ | One Piece Journey Part 2 of 2",
+          "youtubeDescription": "Where did Tony Tony Chopper go next? Part 2 of 2.\n\nTony Tony Chopper's journey across One Piece — Part 2/2: 10 places on the world map.\n\nWhich journey should we map next? 👇\n\nInteractive map: https://animapverse.com/en/one-piece/characters/tony-tony-chopper\n\n#onepiece #tonytonychopper #anime",
+          "facebookCaption": "Where did Tony Tony Chopper go next? Part 2 of 2.\n\nTony Tony Chopper's journey across One Piece — Part 2/2: 10 places on the world map.\n\nWhich journey should we map next? 👇\n\nInteractive map: https://animapverse.com/en/one-piece/characters/tony-tony-chopper",
+          "hashtags": [
+            "#onepiece",
+            "#tonytonychopper",
+            "#anime",
+            "#animemap",
+            "#AniMapVerse"
+          ],
+          "youtube": {
+            "madeForKids": false
+          },
+          "madeForKids": false
+        }
+      },
+      "publicationStatus": "notPublished",
+      "publishedAt": null,
+      "platforms": []
+    },
     "character-journey:sololeveling:cha-hae-in@en": {
       "renderId": "character-journey:sololeveling:cha-hae-in@en",
       "contentId": "character-journey:sololeveling:cha-hae-in",
