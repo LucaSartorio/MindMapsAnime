@@ -15,6 +15,8 @@ const SEP = ' — ';
 const STATIC_LABEL_KEY: Record<StaticPage, string> = {
   about: 'nav.about',
   support: 'footer.support',
+  'whats-new': 'nav.whatsNew',
+  roadmap: 'nav.roadmap',
   privacy: 'footer.privacy',
   'cookie-policy': 'footer.cookiePolicy',
 };

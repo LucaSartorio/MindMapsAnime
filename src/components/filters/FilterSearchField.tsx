@@ -51,7 +51,7 @@ export function FilterSearchField({
           type="button"
           onClick={() => onChange('')}
           aria-label={clearLabel}
-          className="absolute right-1.5 top-1/2 grid h-6 w-6 -translate-y-1/2 place-items-center rounded-full text-ink-300 transition hover:bg-ink-700/60 hover:text-white"
+          className="absolute right-1.5 top-1/2 grid h-6 w-6 -translate-y-1/2 place-items-center rounded-full text-ink-300 transition hover:bg-ink-700/60 hover:text-fg-strong"
         >
           <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" aria-hidden>
             <line x1="18" y1="6" x2="6" y2="18" />

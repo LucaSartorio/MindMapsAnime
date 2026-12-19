@@ -1,18 +1,21 @@
 import { useDeferredValue, useEffect, useMemo, useRef, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
-import type { SearchResult, WorldDataset } from '@/types';
+import type { SearchResult, SearchResultKind, WorldDataset } from '@/types';
 import { relatedResults, searchDataset } from '@/lib/search';
 import { useMapStore, useUiStore } from '@/store';
 import { useLocaleStore } from '@/store/useLocaleStore';
 import { getLocalizedText } from '@/utils/localization';
 import { getAbilityTerm } from '@/lib/worldConfig';
 import { SearchResults } from './SearchResults';
+import { useSearchIndex } from './searchIndexClient';
+import { searchIndex, type IndexKind } from '@/lib/searchIndex';
 import { mapPath } from '@/seo/paths';
 import { useSeoLang } from '@/seo/useSeoLang';
 
 interface GlobalSearchDropdownProps {
-  dataset: WorldDataset;
+  /** Dataset del mondo corrente: il suo gruppo viene per primo. Assente in home e nelle pagine statiche. */
+  dataset?: WorldDataset | null;
   /** Mostra il bottone "/" hint nel placeholder se vero (desktop). */
   showKbHint?: boolean;
   /** Mette il focus sull'input al mount (usato dall'overlay di ricerca). */
@@ -22,8 +25,9 @@ interface GlobalSearchDropdownProps {
 }
 
 /**
- * Search globale contestuale al mondo attivo.
- * Risultati in dropdown sotto l'input → non sposta il layout.
+ * Ricerca unica del sito (M7-A). Nelle pagine di un mondo il suo gruppo viene per primo (ricerca sul dataset caricato +
+ * relazioni, con le azioni su mappa/modali di sempre); poi i gruppi per categoria dell'indice globale (altri mondi),
+ * scaricato alla prima apertura. Risultati in dropdown sotto l'input → non sposta il layout.
  *
  * Click su risultato:
  *  - location → apre LocationDetailsModal + centra il nodo sulla mappa
@@ -51,19 +55,52 @@ export function GlobalSearchDropdown({
   // Query differita: il tasto digitato dipinge subito, la ricerca (pesante sui
   // dataset grandi, es. One Piece) gira in un render a bassa priorità → INP basso.
   const deferredQuery = useDeferredValue(query);
+  const { index, error: indexError } = useSearchIndex(seoLang);
+  const worldTitle = dataset ? getLocalizedText(dataset.world.title, locale) : '';
   const results = useMemo(() => {
     if (!deferredQuery) return [];
-    const direct = searchDataset(deferredQuery, dataset, locale).slice(0, 10);
-    if (direct.length === 0) return direct;
-    // Solo su un match forte (nome esatto/prefisso) la ricerca si estende alle
-    // relazioni del risultato in cima: evita rumore sulle query generiche.
-    const top = direct[0];
-    if (top.score < 70) return direct;
-    const related = relatedResults(dataset, top.kind, top.id, locale, top.title).filter(
-      (r) => !direct.some((d) => d.kind === r.kind && d.id === r.id),
-    );
-    return [...direct, ...related];
-  }, [deferredQuery, dataset, locale]);
+    let local: SearchResult[] = [];
+    if (dataset) {
+      const direct = searchDataset(deferredQuery, dataset, locale).slice(0, 10);
+      local = direct;
+      // Solo su un match forte (nome esatto/prefisso) la ricerca si estende alle
+      // relazioni del risultato in cima: evita rumore sulle query generiche.
+      const top = direct[0];
+      if (top && top.score >= 70) {
+        const related = relatedResults(dataset, top.kind, top.id, locale, top.title).filter(
+          (r) => !direct.some((d) => d.kind === r.kind && d.id === r.id),
+        );
+        local = [...direct, ...related];
+      }
+      local = local.map((r) => ({ ...r, group: worldTitle }));
+    }
+    const groupLabel: Record<IndexKind, string> = {
+      world: t('search.groups.worlds'),
+      character: t('nav.characters'),
+      location: t('nav.locations'),
+      faction: t('nav.clansFactions'),
+      jutsu: t('search.groups.abilities'),
+      arc: t('nav.arcs'),
+      route: t('nav.journeys'),
+    };
+    const global: SearchResult[] = index
+      ? searchIndex(index, deferredQuery, { excludeWorldId: dataset?.world.id }).flatMap((g) =>
+          g.hits.map((h) => ({
+            id: h.href,
+            href: h.href,
+            kind: h.kind as SearchResultKind,
+            worldId: h.worldId,
+            title: h.name,
+            subtitle: h.kind === 'world' ? h.matchedAlias : [h.matchedAlias, h.worldTitle].filter(Boolean).join(' · '),
+            score: h.score,
+            group: groupLabel[g.kind],
+            kindLabel: t(`search.kinds.${h.kind}`, { term: h.term }),
+          })),
+        )
+      : [];
+    return [...local, ...global];
+  }, [deferredQuery, dataset, locale, index, worldTitle, t]);
+  const indexPending = !!deferredQuery && !index && !indexError;
 
   // Focus automatico quando aperto via overlay.
   useEffect(() => {
@@ -158,6 +195,13 @@ export function GlobalSearchDropdown({
     inputRef.current?.blur();
     onCloseRef.current?.();
 
+    // Risultato dell'indice globale: pagina reale (URL costruito al build dagli helper SEO).
+    if (r.href) {
+      navigate(r.href);
+      return;
+    }
+    if (!dataset) return;
+
     switch (r.kind) {
       case 'location': {
         const loc = dataset.locations.find((l) => l.id === r.id);
@@ -227,12 +271,12 @@ export function GlobalSearchDropdown({
   return (
     <div ref={containerRef} className="relative w-full max-w-md">
       <label htmlFor="global-search" className="sr-only">
-        {t('search.label', { world: getLocalizedText(dataset.world.title, locale) })}
+        {t('search.labelAll')}
       </label>
       <div className="relative">
         <span
           aria-hidden
-          className="absolute left-3 top-1/2 -translate-y-1/2 text-ink-400"
+          className="absolute left-3 top-1/2 -translate-y-1/2 text-fg-muted"
         >
           ⌕
         </span>
@@ -247,8 +291,8 @@ export function GlobalSearchDropdown({
           }}
           onFocus={() => setOpen(true)}
           onKeyDown={handleKeyDown}
-          placeholder={t('search.placeholder', { world: getLocalizedText(dataset.world.title, locale) })}
-          className="w-full panel-soft pl-8 pr-10 py-2 text-sm placeholder-ink-300 focus:border-chakra-500"
+          placeholder={t('search.placeholderAll')}
+          className="w-full panel-soft pl-8 pr-10 py-2 text-sm placeholder-fg-muted focus:border-interactive"
           role="combobox"
           aria-autocomplete="list"
           aria-expanded={open && results.length > 0}
@@ -260,26 +304,30 @@ export function GlobalSearchDropdown({
         {showKbHint && !query && (
           <kbd
             aria-hidden
-            className="hidden sm:inline-block absolute right-2 top-1/2 -translate-y-1/2 text-[10px] font-mono text-ink-300 border border-ink-700 px-1.5 py-0.5 rounded"
+            className="hidden sm:inline-block absolute right-2 top-1/2 -translate-y-1/2 text-[10px] font-mono text-fg-muted border border-line px-1.5 py-0.5 rounded"
           >
             /
           </kbd>
         )}
       </div>
       {open && query && (
-        <div className="absolute z-[55] mt-2 left-0 right-0 panel overflow-hidden">
+        <div className="absolute z-[55] mt-2 left-0 right-0 panel bg-overlay overflow-hidden">
           <div className="max-h-80 overflow-auto">
             <SearchResults
               results={results}
               onSelect={handleSelect}
-              techniqueTerm={getAbilityTerm(dataset.world, locale)}
+              techniqueTerm={getAbilityTerm(dataset?.world, locale)}
+              pending={indexPending}
               activeIndex={activeIndex}
               optionId={optionId}
               onActiveIndexChange={setActiveIndex}
             />
           </div>
+          <div aria-live="polite" className="px-3 py-1.5 text-xs text-fg empty:hidden">
+            {indexError ? t('search.loadError') : indexPending && results.length > 0 ? t('search.loading') : null}
+          </div>
           {results.length > 0 && (
-            <div className="hidden border-t border-ink-700/50 px-3 py-1.5 font-mono text-[10px] text-ink-300 sm:block">
+            <div className="hidden border-t border-line px-3 py-1.5 font-mono text-[10px] text-fg-muted sm:block">
               {t('search.navHint')}
             </div>
           )}

@@ -132,7 +132,7 @@ export class ErrorBoundary extends Component<
             </button>
             <a
               href="/"
-              className="rounded-lg border border-ink-700 px-4 py-2 text-sm text-ink-200 transition hover:border-ink-500 hover:text-white"
+              className="rounded-lg border border-ink-700 px-4 py-2 text-sm text-ink-200 transition hover:border-ink-500 hover:text-fg-strong"
             >
               {t.home}
             </a>

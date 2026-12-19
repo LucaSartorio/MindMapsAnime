@@ -96,8 +96,8 @@ export function Tabs({ items, ariaLabel, defaultTabId }: TabsProps) {
               className={cn(
                 '-mb-px flex shrink-0 items-center gap-1.5 whitespace-nowrap border-b-2 px-3 py-2.5 text-xs font-medium transition',
                 selected
-                  ? 'border-chakra-400 text-white'
-                  : 'border-transparent text-ink-300 hover:text-white',
+                  ? 'border-chakra-400 text-fg-strong'
+                  : 'border-transparent text-ink-300 hover:text-fg-strong',
               )}
             >
               {it.label}

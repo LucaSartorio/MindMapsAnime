@@ -390,7 +390,7 @@ export function CharacterDetailsModal({
                   key={id}
                   type="button"
                   onClick={() => openCharacter(id)}
-                  className="chip hover:border-chakra-500/70 hover:text-white"
+                  className="chip hover:border-chakra-500/70 hover:text-fg-strong"
                 >
                   {f.name}
                 </button>
@@ -411,7 +411,7 @@ export function CharacterDetailsModal({
                   key={id}
                   type="button"
                   onClick={() => openCharacter(id)}
-                  className="chip hover:border-chakra-500/70 hover:text-white"
+                  className="chip hover:border-chakra-500/70 hover:text-fg-strong"
                 >
                   {f.name}
                 </button>
@@ -432,7 +432,7 @@ export function CharacterDetailsModal({
                   key={id}
                   type="button"
                   onClick={() => openCharacter(id)}
-                  className="chip hover:border-chakra-500/70 hover:text-white"
+                  className="chip hover:border-chakra-500/70 hover:text-fg-strong"
                 >
                   {f.name}
                 </button>
@@ -454,7 +454,7 @@ export function CharacterDetailsModal({
                   key={`ally-${id}`}
                   type="button"
                   onClick={() => openCharacter(id)}
-                  className="chip border-emerald-700/50 bg-emerald-900/30 text-emerald-200 hover:text-white"
+                  className="chip border-emerald-700/50 bg-emerald-900/30 text-emerald-200 hover:text-fg-strong"
                 >
                   + {f.name}
                 </button>
@@ -468,7 +468,7 @@ export function CharacterDetailsModal({
                   key={`enemy-${id}`}
                   type="button"
                   onClick={() => openCharacter(id)}
-                  className="chip border-red-700/50 bg-red-900/30 text-red-200 hover:text-white"
+                  className="chip border-red-700/50 bg-red-900/30 text-red-200 hover:text-fg-strong"
                 >
                   − {f.name}
                 </button>
@@ -486,7 +486,7 @@ export function CharacterDetailsModal({
                 key={c.id}
                 type="button"
                 onClick={() => openFaction(c.id)}
-                className="chip-accent hover:border-chakra-300 hover:text-white"
+                className="chip-accent hover:border-chakra-300 hover:text-fg-strong"
               >
                 {getEntityDisplayName(c, locale)}
               </button>
@@ -503,7 +503,7 @@ export function CharacterDetailsModal({
                 key={j.id}
                 type="button"
                 onClick={() => openJutsu(j.id)}
-                className="chip hover:border-chakra-500/70 hover:text-white"
+                className="chip hover:border-chakra-500/70 hover:text-fg-strong"
               >
                 {getLocalizedText(j.localizedName, locale) || j.name}
               </button>
@@ -546,7 +546,7 @@ export function CharacterDetailsModal({
                 key={l.id}
                 type="button"
                 onClick={() => openLocation(l.id)}
-                className="chip hover:border-chakra-500/70 hover:text-white"
+                className="chip hover:border-chakra-500/70 hover:text-fg-strong"
               >
                 {l.name}
               </button>
@@ -582,7 +582,7 @@ export function CharacterDetailsModal({
                 key={r.id}
                 type="button"
                 onClick={() => openRoute(r.id)}
-                className="chip hover:border-chakra-500/70 hover:text-white"
+                className="chip hover:border-chakra-500/70 hover:text-fg-strong"
               >
                 <span
                   aria-hidden

@@ -136,7 +136,7 @@ export function StoryArcDetailsModal({
                 key={l.id}
                 type="button"
                 onClick={() => openLocation(l.id)}
-                className="chip hover:border-chakra-500/70 hover:text-white"
+                className="chip hover:border-chakra-500/70 hover:text-fg-strong"
               >
                 {getLocalizedText(l.localizedName, locale) || l.name}
               </button>
@@ -156,7 +156,7 @@ export function StoryArcDetailsModal({
                 key={c.id}
                 type="button"
                 onClick={() => openCharacter(c.id)}
-                className="chip hover:border-chakra-500/70 hover:text-white"
+                className="chip hover:border-chakra-500/70 hover:text-fg-strong"
               >
                 {getEntityDisplayName(c, locale)}
               </button>

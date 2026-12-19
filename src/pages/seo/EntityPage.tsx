@@ -1,4 +1,4 @@
-import type { ReactNode } from 'react';
+import type { ComponentProps, ReactNode } from 'react';
 import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import type {
@@ -45,7 +45,7 @@ import {
 import { EntityImage } from '@/components/common/EntityImage';
 import type { EntityImageKind } from '@/utils/entityImage';
 import { CATEGORY_ENTITY_TYPE, seoLocations, type SeoCategory } from '@/seo/categories';
-import { getSeoEntity, seoEntityName, type ResolvedPage } from '@/seo/metadata';
+import { getSeoEntity, seoEntityName, type ResolvedPage } from '@/seo/pages';
 import { categoryPath, entityPath, mapDeepLink } from '@/seo/paths';
 import { eventPath, refPath, sortedEvents } from '@/seo/links';
 import { markerEventsAt, presentMapMarkers } from '@/lib/mapMarkers';
@@ -56,6 +56,9 @@ import { FamilyTreeSvg } from '@/components/family/FamilyTreeSvg';
 import { FactionGroups, FactionSuccessions } from '@/components/factions/FactionStructure';
 import { characterBattles } from '@/lib/battles';
 import { familyTree } from '@/lib/familyTree';
+import { FavouriteButton, useRecordVisit } from '@/components/myuniverse/FavouriteButton';
+import type { FavCategory, HistoryKind } from '@/lib/myUniverseCore';
+import { entitySlug } from '@/seo/slug';
 import { FactList, MapCta, PageShell, RefLinks, Section, SourceNote } from './parts';
 
 const MAP_KIND = {
@@ -76,7 +79,21 @@ const IMAGE_KIND: Partial<Record<SeoCategory, EntityImageKind>> = {
   abilities: 'jutsu',
 };
 
+/** Categorie con preferito e cronologia (My Universe): categoria SEO → categoria preferiti e tipo di cronologia. */
+const MY_UNIVERSE: Partial<Record<SeoCategory, { fav: FavCategory; kind: HistoryKind }>> = {
+  characters: { fav: 'characters', kind: 'character' },
+  locations: { fav: 'locations', kind: 'location' },
+  factions: { fav: 'factions', kind: 'faction' },
+  abilities: { fav: 'abilities', kind: 'ability' },
+};
+
 const REL_LIMIT = 80;
+/** Sezioni lunghe: occupano entrambe le colonne della griglia. */
+const WIDE = /^(relations|family-tree|battles|events|marker-|tournaments|steps|members|structure|succession)/;
+
+function S(props: ComponentProps<typeof Section>) {
+  return <Section panel wide={WIDE.test(props.id) || (props.count ?? 0) > 12} {...props} />;
+}
 /** Altre abilità degli stessi utilizzatori mostrate in una pagina abilità. */
 const SAME_USERS_LIMIT = 8;
 
@@ -105,6 +122,10 @@ export function EntityPage({
   const world = dataset.world;
   const worldTitle = getLocalizedText(world.title, locale);
   const name = seoEntityName(dataset, category, id, locale);
+  const mine = MY_UNIVERSE[category];
+  const mySlug = mine ? entitySlug(dataset, category, id) : undefined;
+  // Cronologia (solo dopo l'idratazione, in un effect): la pagina visitata entra nella cronologia di My Universe.
+  useRecordVisit(mine && mySlug ? { path: resolved.path, kind: mine.kind, worldId: world.id, slug: mySlug, name } : null);
   const graph = buildWorldGraph(dataset);
   const ctx = getGraphContextForEntity(graph, { type: CATEGORY_ENTITY_TYPE[category], id });
   const text = (v: Localizable | undefined) => getLocalizedText(v, locale);
@@ -115,7 +136,7 @@ export function EntityPage({
   const charLink = (cid: string, label: string): ReactNode => {
     const href = link('characters', cid);
     return href ? (
-      <Link to={href} className="text-chakra-300 hover:underline">
+      <Link to={href} className="text-wa-text underline underline-offset-2">
         {label}
       </Link>
     ) : (
@@ -127,7 +148,7 @@ export function EntityPage({
     const href = link(cat, targetId);
     const label = seoEntityName(dataset, cat, targetId, locale);
     return href ? (
-      <Link to={href} className="text-chakra-300 hover:underline">
+      <Link to={href} className="text-wa-text underline underline-offset-2">
         {label}
       </Link>
     ) : undefined;
@@ -169,9 +190,9 @@ export function EntityPage({
     const withPages = refs.filter((r) => refPath(lang, dataset, r));
     if (withPages.length === 0) return;
     sections.push(
-      <Section key={key} id={key} title={title} count={withPages.length}>
+      <S key={key} id={key} title={title} count={withPages.length}>
         <RefLinks dataset={dataset} lang={lang} refs={withPages} limit={limit} />
-      </Section>,
+      </S>,
     );
   };
   const idRefs = (type: EntityRef['type'], ids?: string[]) => (ids ?? []).map((x) => ({ type, id: x }));
@@ -183,25 +204,25 @@ export function EntityPage({
       .sort((a, b) => (order.get(a.id) ?? 0) - (order.get(b.id) ?? 0));
     if (list.length === 0) return;
     sections.push(
-      <Section key={key} id={key} title={title} count={list.length}>
+      <S key={key} id={key} title={title} count={list.length}>
         <ol className="space-y-2 text-sm">
           {list.slice(0, REL_LIMIT).map((ev) => (
-            <li key={ev.id} className="panel-soft p-3">
-              <Link to={eventPath(lang, dataset, ev.id)!} className="inline-block py-1 font-medium text-ink-100 hover:text-chakra-300 hover:underline">
+            <li key={ev.id} className="rounded-lg border border-line bg-page p-3">
+              <Link to={eventPath(lang, dataset, ev.id)!} className="inline-block py-1 font-medium text-fg-strong hover:text-wa-text hover:underline">
                 {text(ev.title)}
               </Link>
-              <span className="block text-xs text-ink-300 mt-0.5">
+              <span className="block text-xs text-fg mt-0.5">
                 {text(ev.period)}
                 {/* Dove accade (se non è la pagina stessa del luogo). */}
                 {ev.locationId && !(category === 'locations' && ev.locationId === id) && named('locations', ev.locationId) && (
                   <> · {named('locations', ev.locationId)}</>
                 )}
               </span>
-              <span className="block text-ink-300 mt-1 leading-relaxed">{text(ev.description)}</span>
+              <span className="block text-fg mt-1 leading-relaxed">{text(ev.description)}</span>
             </li>
           ))}
         </ol>
-      </Section>,
+      </S>,
     );
   };
 
@@ -234,31 +255,31 @@ export function EntityPage({
       }
       if (byKind.size > 0) {
         sections.push(
-          <Section key="relations" id="relations" title={t('modals.relationships')}>
+          <S key="relations" id="relations" title={t('modals.relationships')}>
             <dl className="space-y-3">
               {[...byKind].map(([kind, refs]) => (
                 <div key={kind} className="space-y-1.5">
-                  <dt className="text-xs uppercase tracking-wide text-ink-300">{t(`modals.relations.${kind}`)}</dt>
+                  <dt className="text-xs uppercase tracking-wide text-fg">{t(`modals.relations.${kind}`)}</dt>
                   <dd>
                     <RefLinks dataset={dataset} lang={lang} refs={refs} limit={REL_LIMIT} />
                   </dd>
                 </div>
               ))}
             </dl>
-          </Section>,
+          </S>,
         );
       }
       if (familyTree(dataset, c.id)) {
         sections.push(
-          <Section key="family-tree" id="family-tree" title={t('familyTree.title')}>
+          <S key="family-tree" id="family-tree" title={t('familyTree.title')}>
             <FamilyTreeSvg dataset={dataset} characterId={c.id} hrefFor={(id) => link('characters', id)} />
-          </Section>,
+          </S>,
         );
       }
       const fights = characterBattles(dataset, c.id);
       if (fights.length > 0) {
         sections.push(
-          <Section key="battles" id="battles" title={t('battles.title')} count={fights.length}>
+          <S key="battles" id="battles" title={t('battles.title')} count={fights.length}>
             <BattleList
               dataset={dataset}
               characterId={c.id}
@@ -266,15 +287,15 @@ export function EntityPage({
               renderEvent={(ev, label) => {
                 const href = eventPath(lang, dataset, ev.id);
                 return href ? (
-                  <Link to={href} className="text-ink-100 hover:underline">
+                  <Link to={href} className="text-fg-strong hover:underline">
                     {label}
                   </Link>
                 ) : (
-                  <span className="text-ink-100">{label}</span>
+                  <span className="text-fg-strong">{label}</span>
                 );
               }}
             />
-          </Section>,
+          </S>,
         );
       }
       // Partecipazione alla timeline: gli eventi del dataset che coinvolgono il
@@ -293,42 +314,42 @@ export function EntityPage({
       addRefs('abilities', t('modals.relatedJutsu', { term: abilityTerm }), ctx.techniques);
       if (c.transformations?.length) {
         sections.push(
-          <Section key="transformations" id="transformations" title={t('modals.transformations')} count={c.transformations.length}>
+          <S key="transformations" id="transformations" title={t('modals.transformations')} count={c.transformations.length}>
             <ol className="space-y-2 text-sm list-decimal list-inside">
               {[...c.transformations].sort((a, b) => a.order - b.order).map((tr) => (
-                <li key={tr.id} className="text-ink-200">
-                  <span className="font-medium text-ink-100">{getEntityDisplayName(tr, locale)}</span>
-                  {tr.kind && <span className="text-ink-300"> · {getTransformationKindLabel(tr.kind, locale)}</span>}
-                  {tr.description && <span className="block text-ink-300 pl-5">{text(tr.description)}</span>}
+                <li key={tr.id} className="text-fg">
+                  <span className="font-medium text-fg-strong">{getEntityDisplayName(tr, locale)}</span>
+                  {tr.kind && <span className="text-fg"> · {getTransformationKindLabel(tr.kind, locale)}</span>}
+                  {tr.description && <span className="block text-fg pl-5">{text(tr.description)}</span>}
                 </li>
               ))}
             </ol>
-          </Section>,
+          </S>,
         );
       }
       if (c.bounties?.length) {
         sections.push(
-          <Section key="bounties" id="bounties" title={t('modals.bounty')} count={c.bounties.length}>
-            <ol className="space-y-1 text-sm text-ink-200">
+          <S key="bounties" id="bounties" title={t('modals.bounty')} count={c.bounties.length}>
+            <ol className="space-y-1 text-sm text-fg">
               {c.bounties.map((b, i) => (
                 <li key={i}>
                   ฿ {b.amount}
-                  {b.note && <span className="text-ink-300"> — {text(b.note)}</span>}
+                  {b.note && <span className="text-fg"> — {text(b.note)}</span>}
                 </li>
               ))}
             </ol>
-          </Section>,
+          </S>,
         );
       }
       if (c.trivia?.length) {
         sections.push(
-          <Section key="trivia" id="trivia" title={t('modals.trivia')} count={c.trivia.length}>
-            <ul className="list-disc list-inside space-y-1 text-sm text-ink-300">
+          <S key="trivia" id="trivia" title={t('modals.trivia')} count={c.trivia.length}>
+            <ul className="list-disc list-inside space-y-1 text-sm text-fg">
               {c.trivia.map((tv, i) => (
                 <li key={i}>{text(tv)}</li>
               ))}
             </ul>
-          </Section>,
+          </S>,
         );
       }
       break;
@@ -349,18 +370,18 @@ export function EntityPage({
       const hosted = tournamentsAt(dataset, l);
       if (hosted.length > 0) {
         sections.push(
-          <Section key="tournaments" id="tournaments" title={t('tournaments.sectionTitle')} count={hosted.length}>
+          <S key="tournaments" id="tournaments" title={t('tournaments.sectionTitle')} count={hosted.length}>
             <div className="space-y-6">
               {hosted.map((tn) => (
                 <article key={tn.id} id={tn.id}>
-                  <h3 className="mb-2 font-display text-lg text-ink-100">{text(tn.localizedName) || tn.name}</h3>
+                  <h3 className="mb-2 font-display text-lg text-fg-strong">{text(tn.localizedName) || tn.name}</h3>
                   <TournamentView
                     dataset={dataset}
                     tournament={tn}
                     renderName={(cid, label) => {
                       const href = link('characters', cid);
                       return href ? (
-                        <Link to={href} className="text-chakra-300 hover:underline">
+                        <Link to={href} className="text-wa-text underline underline-offset-2">
                           {label}
                         </Link>
                       ) : (
@@ -371,7 +392,7 @@ export function EntityPage({
                 </article>
               ))}
             </div>
-          </Section>,
+          </S>,
         );
       }
       for (const marker of presentMapMarkers(dataset)) {
@@ -403,16 +424,16 @@ export function EntityPage({
       );
       if (f.structure?.length) {
         sections.push(
-          <Section key="structure" id="structure" title={t('factionStructure.structure')} count={f.structure.length}>
+          <S key="structure" id="structure" title={t('factionStructure.structure')} count={f.structure.length}>
             <FactionGroups dataset={dataset} faction={f} renderName={charLink} />
-          </Section>,
+          </S>,
         );
       }
       if (f.succession?.length) {
         sections.push(
-          <Section key="succession" id="succession" title={t('factionStructure.succession')}>
+          <S key="succession" id="succession" title={t('factionStructure.succession')}>
             <FactionSuccessions dataset={dataset} faction={f} renderName={charLink} />
-          </Section>,
+          </S>,
         );
       }
       addRefs('leaders', t('seoPages.fact.leaders'), idRefs('character', f.leaderIds));
@@ -445,7 +466,7 @@ export function EntityPage({
       const next = arcs[i + 1];
       if (prev || next) {
         sections.push(
-          <nav key="arc-nav" aria-label={t('nav.arcs')} className="flex flex-wrap justify-between gap-3 text-sm">
+          <nav key="arc-nav" aria-label={t('nav.arcs')} className="flex flex-wrap justify-between gap-3 text-sm lg:col-span-2">
             {prev ? (
               <Link to={link('arcs', prev.id)!} className="btn-ghost inline-flex">
                 ← {t('seoPages.prevArc')}: {getEntityDisplayName(prev, locale)}
@@ -473,36 +494,36 @@ export function EntityPage({
         { label: t('seoPages.fact.steps'), value: r.steps.length },
       );
       sections.push(
-        <Section key="steps" id="steps" title={t('modals.stepsOrder')} count={r.steps.length}>
+        <S key="steps" id="steps" title={t('modals.stepsOrder')} count={r.steps.length}>
           <ol className="space-y-2">
             {[...r.steps].sort((a, b) => a.order - b.order).map((s) => {
               const loc = places.get(s.locationId);
               const title = text(s.title ?? s.label) || getEntityDisplayName(loc, locale);
               return (
-                <li key={`${s.order}-${s.locationId}`} className="panel-soft p-3 flex gap-3">
-                  <span aria-hidden className="grid h-7 w-7 shrink-0 place-items-center rounded-full bg-chakra-500/20 text-xs text-chakra-100">
+                <li key={`${s.order}-${s.locationId}`} className="flex gap-3 rounded-lg border border-line bg-page p-3">
+                  <span aria-hidden className="grid h-7 w-7 shrink-0 place-items-center rounded-full bg-interactive/20 text-xs text-fg-strong">
                     {s.order}
                   </span>
                   <div className="min-w-0 text-sm space-y-0.5">
-                    <p className="font-medium text-ink-100">
+                    <p className="font-medium text-fg-strong">
                       <span className="sr-only">{t('seoPages.step', { n: s.order })}: </span>
                       {title}
                     </p>
                     {loc && withPage.has(loc.id) && (
                       <p>
-                        <Link to={link('locations', loc.id)!} className="text-chakra-300 hover:underline">
+                        <Link to={link('locations', loc.id)!} className="text-wa-text underline underline-offset-2">
                           {getEntityDisplayName(loc, locale)}
                         </Link>
-                        {s.approximateTimeLabel && <span className="text-ink-300"> · {text(s.approximateTimeLabel)}</span>}
+                        {s.approximateTimeLabel && <span className="text-fg"> · {text(s.approximateTimeLabel)}</span>}
                       </p>
                     )}
-                    {s.description && <p className="text-ink-300 leading-relaxed">{text(s.description)}</p>}
+                    {s.description && <p className="text-fg leading-relaxed">{text(s.description)}</p>}
                   </div>
                 </li>
               );
             })}
           </ol>
-        </Section>,
+        </S>,
       );
       addRefs('characters', t('modals.relatedCharacters'), ctx.characters);
       addRefs('arcs', t('modals.arcsInvolved'), ctx.arcs);
@@ -577,23 +598,26 @@ export function EntityPage({
       lead={
         <>
           {summary && <p>{summary}</p>}
-          {long && long !== summary && <p className="text-ink-300">{long}</p>}
+          {long && long !== summary && <p>{long}</p>}
         </>
       }
       actions={
         <>
           <MapCta
+            accent
             to={mapDeepLink(lang, dataset, MAP_KIND[category], id)}
             label={category === 'journeys' ? t('seoPages.followOnMap') : t('seoPages.exploreOnMap')}
           />
-          <Link to={categoryPath(lang, dataset, category)} className="btn-ghost inline-flex">
+          <Link to={categoryPath(lang, dataset, category)} className="btn border border-line bg-surface text-fg-strong hover:border-wa-ui inline-flex">
             {t('seoPages.allOf', { label: pluralLabel })}
           </Link>
+          {mine && mySlug && <FavouriteButton category={mine.fav} worldId={world.id} slug={mySlug} name={name} variant="inline" />}
         </>
       }
+      mediaFirst
       media={
         imageKind ? (
-          <div className="relative aspect-square w-40 md:w-56 overflow-hidden rounded-xl border border-ink-700/60 bg-ink-900 shadow-md">
+          <div className="relative aspect-square w-full max-w-[16rem] overflow-hidden rounded-xl border border-line bg-surface">
             <EntityImage
               kind={imageKind}
               id={id}
@@ -611,9 +635,9 @@ export function EntityPage({
     >
       <FactList items={facts.filter((f) => f.label)} />
       {e.referenceStatus === 'needs_verification' && (
-        <p className="text-xs text-yellow-300/80">{t('modals.needsVerification')}</p>
+        <p className="text-xs text-fg">{t('modals.needsVerification')}</p>
       )}
-      {sections}
+      <div className="grid gap-4 lg:grid-cols-2">{sections}</div>
       <SourceNote dataset={dataset} />
     </PageShell>
   );

@@ -32,7 +32,7 @@ export function MapLevelSwitcher({
   const tabs: MapLevel[] = isSubmap ? [worldLevel, activeLevel] : [worldLevel];
 
   return (
-    <div className="panel inline-flex items-center p-1 gap-1" role="tablist">
+    <div className="panel inline-flex items-center gap-1 bg-overlay p-1" role="tablist">
       {tabs.map((lvl) => {
         const active = lvl.id === activeId;
         const label = getLocalizedText(lvl.localizedName, locale) || lvl.name;
@@ -47,8 +47,8 @@ export function MapLevelSwitcher({
             className={cn(
               'px-3 py-1.5 rounded-md text-xs font-medium transition inline-flex items-center gap-1',
               active
-                ? 'bg-chakra-600 text-white shadow-glow'
-                : 'text-ink-200 hover:bg-ink-800/80',
+                ? 'bg-interactive text-on-interactive shadow-glow'
+                : 'text-fg hover:bg-surface-raised',
             )}
           >
             {isWorld && isSubmap && <span aria-hidden>←</span>}

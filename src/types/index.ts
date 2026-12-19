@@ -1339,6 +1339,12 @@ export interface SearchResult {
    * quest'ultimo, così la UI può raggrupparlo sotto "Correlate a …".
    */
   relatedTo?: string;
+  /** Intestazione del gruppo (ricerca globale): un'intestazione per ogni cambio di `group`. */
+  group?: string;
+  /** Risultato dell'indice globale: URL della pagina di destinazione (navigazione diretta). */
+  href?: string;
+  /** Etichetta del chip tipo già risolta (sostituisce quella derivata da `kind`). */
+  kindLabel?: string;
 }
 
 /* ------------------------------ Filtri ------------------------------ */

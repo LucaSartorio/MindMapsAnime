@@ -3,6 +3,8 @@ import { useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import type { WorldDataset } from '@/types';
 import { Modal } from '@/components/common/Modal';
+import { FavouriteButton } from '@/components/myuniverse/FavouriteButton';
+import { entitySlug } from '@/seo/slug';
 import { Tabs, type TabItem } from '@/components/common/Tabs';
 import { Badge } from '@/components/common/Badge';
 import { Button } from '@/components/common/Button';
@@ -141,13 +143,13 @@ export function LocationDetailsModal({
   const overviewTab = (
     <>
       {location.nameLocal && (
-        <p className="-mt-1 text-xs italic text-ink-200">{getLocalizedText(location.nameLocal, locale)}</p>
+        <p className="-mt-1 text-xs italic text-fg">{getLocalizedText(location.nameLocal, locale)}</p>
       )}
       <p className="leading-relaxed">
         {getLocalizedText(location.shortDescription, locale)}
       </p>
       {location.longDescription && (
-        <p className="leading-relaxed text-ink-300">
+        <p className="leading-relaxed text-fg">
           {getLocalizedText(location.longDescription, locale)}
         </p>
       )}
@@ -192,7 +194,7 @@ export function LocationDetailsModal({
                 <button
                   type="button"
                   onClick={() => openEvent(ev.id)}
-                  className="w-full text-left text-sm leading-relaxed text-red-100/90 hover:text-white"
+                  className="w-full text-left text-sm leading-relaxed text-red-100/90 hover:text-fg-strong"
                 >
                   <span className="font-medium text-red-50">{getLocalizedText(ev.title, locale)}</span>
                   <span className="block text-xs text-red-200/80">
@@ -214,12 +216,12 @@ export function LocationDetailsModal({
       {(location.mangaChapters?.length || location.animeEpisodes?.length) && (
         <Section title={t('modals.references')}>
           {location.mangaChapters?.length ? (
-            <p className="text-ink-300">
+            <p className="text-fg">
               <strong>Manga:</strong> {location.mangaChapters.join(', ')}
             </p>
           ) : null}
           {location.animeEpisodes?.length ? (
-            <p className="text-ink-300">
+            <p className="text-fg">
               <strong>Anime:</strong> {location.animeEpisodes.join(', ')}
             </p>
           ) : null}
@@ -234,9 +236,9 @@ export function LocationDetailsModal({
                 <button
                   type="button"
                   onClick={() => openArc(a.id)}
-                  className="inline-flex items-center gap-2 text-left text-ink-100 hover:text-chakra-200"
+                  className="inline-flex items-center gap-2 text-left text-fg hover:text-fg-strong"
                 >
-                  <span className="text-ember-400">◆</span>
+                  <span className="text-brand">◆</span>
                   {a.name}
                 </button>
               </li>
@@ -254,10 +256,10 @@ export function LocationDetailsModal({
           <button
             type="button"
             onClick={() => openEvent(e.id)}
-            className="panel-soft w-full p-3 text-left transition hover:border-chakra-500/60"
+            className="panel-soft w-full p-3 text-left transition hover:border-interactive"
           >
-            <p className="text-sm text-ink-100">{getLocalizedText(e.title, locale)}</p>
-            <p className="mt-0.5 text-[11px] text-ink-300">
+            <p className="text-sm text-fg">{getLocalizedText(e.title, locale)}</p>
+            <p className="mt-0.5 text-[11px] text-fg">
               #{e.order} · {getLocalizedText(e.period, locale)}
             </p>
           </button>
@@ -276,7 +278,7 @@ export function LocationDetailsModal({
                 key={c.id}
                 type="button"
                 onClick={() => openCharacter(c.id)}
-                className="chip hover:border-chakra-500/70 hover:text-white"
+                className="chip hover:border-interactive hover:text-fg-strong"
               >
                 {getEntityDisplayName(c, locale)}
               </button>
@@ -292,7 +294,7 @@ export function LocationDetailsModal({
                 key={f.id}
                 type="button"
                 onClick={() => openFaction(f.id)}
-                className="chip-accent hover:border-chakra-300 hover:text-white"
+                className="chip-accent hover:border-interactive hover:text-fg-strong"
               >
                 {f.name}
               </button>
@@ -315,7 +317,7 @@ export function LocationDetailsModal({
           key={r.id}
           type="button"
           onClick={() => openRoute(r.id)}
-          className="chip hover:border-chakra-500/70 hover:text-white"
+          className="chip hover:border-interactive hover:text-fg-strong"
         >
           <span
             aria-hidden
@@ -349,7 +351,7 @@ export function LocationDetailsModal({
                       : { entityId, name: locName },
                   )
                 }
-                className="aspect-square w-full overflow-hidden rounded-lg border border-ink-600/60 transition hover:border-chakra-500/70 focus:outline-none focus:ring-2 focus:ring-chakra-500/60"
+                className="aspect-square w-full overflow-hidden rounded-lg border border-line transition hover:border-interactive focus:outline-none focus:ring-2 focus:ring-focus"
               >
                 {a?.url ? (
                   <img
@@ -372,7 +374,7 @@ export function LocationDetailsModal({
           });
         })()}
       </div>
-      <p className="mt-1.5 text-[10px] text-ink-300">{t('modals.galleryNote')}</p>
+      <p className="mt-1.5 text-[10px] text-fg">{t('modals.galleryNote')}</p>
     </>
   );
 
@@ -460,6 +462,16 @@ export function LocationDetailsModal({
       }
       footer={
         <>
+          {/* Luogo preferito (My Universe): stessa chiave della pagina del luogo (slug pubblicato). */}
+          {entitySlug(dataset, 'locations', location.id) && (
+            <FavouriteButton
+              category="locations"
+              worldId={dataset.world.id}
+              slug={entitySlug(dataset, 'locations', location.id)}
+              name={locName}
+              variant="inline"
+            />
+          )}
           {/* Renders only for locations with an enabled 3D scene (none in production builds today). */}
           <Explorer3DButton worldId={dataset.world.id} locationId={location.id} onOpen={close} />
           {location.subMapLevelId && (
@@ -540,7 +552,7 @@ function Section({
 }) {
   return (
     <section>
-      <h3 className="mb-2 font-display text-[11px] uppercase tracking-widest text-chakra-300">
+      <h3 className="mb-2 font-display text-[11px] uppercase tracking-widest text-interactive">
         {title}
       </h3>
       {children}
@@ -569,8 +581,8 @@ function TournamentsTab({
   return (
     <div className="space-y-3">
       {tournaments.length > 1 && (
-        <label className="block text-xs text-ink-300">
-          <span className="mb-1 block font-semibold uppercase tracking-wide text-ink-300">
+        <label className="block text-xs text-fg">
+          <span className="mb-1 block font-semibold uppercase tracking-wide text-fg">
             {t('tournaments.select')}
           </span>
           <select
@@ -593,7 +605,7 @@ function TournamentsTab({
           <button
             type="button"
             onClick={() => onOpenCharacter(id)}
-            className="text-chakra-200 hover:text-white hover:underline"
+            className="text-interactive hover:text-fg-strong hover:underline"
           >
             {label}
           </button>

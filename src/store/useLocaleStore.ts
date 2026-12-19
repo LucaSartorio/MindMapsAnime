@@ -31,9 +31,30 @@ export function setLocaleNow(locale: SupportedLocale): void {
   if (useLocaleStore.getState().locale !== locale) useLocaleStore.setState({ locale });
 }
 
-async function applyLocale(locale: SupportedLocale): Promise<void> {
-  await ensureLocaleResources(locale);
-  setLocaleNow(locale);
+/**
+ * Ultime richieste: `latestRequest` decide la lingua mostrata (anche l'allineamento all'URL), `latestChoice` la
+ * preferenza salvata (solo le scelte esplicite). Una risposta lenta non sovrascrive una richiesta successiva, e un
+ * allineamento all'URL non annulla il salvataggio di una scelta esplicita.
+ */
+let latestRequest = 0;
+let latestChoice = 0;
+
+/**
+ * Carica le risorse e poi cambia lingua. Se il chunk non arriva (dopo il nuovo tentativo di
+ * `ensureLocaleResources`) resta attiva la lingua precedente, già caricata: mai chiavi al posto dei testi, nessun
+ * retry automatico. La scelta successiva dell'utente (o la prossima navigazione verso un URL in quella lingua)
+ * riprova. La preferenza si salva solo a caricamento riuscito.
+ */
+async function applyLocale(locale: SupportedLocale, persist: boolean): Promise<void> {
+  const request = ++latestRequest;
+  const choice = persist ? ++latestChoice : 0;
+  try {
+    await ensureLocaleResources(locale);
+  } catch {
+    return;
+  }
+  if (persist && choice === latestChoice) persistLocale(locale);
+  if (request === latestRequest) setLocaleNow(locale);
 }
 
 // Snapshot SSR = stato corrente: la lingua è impostata prima del primo render
@@ -42,11 +63,10 @@ export const useLocaleStore = createSnapshotStore<LocaleState>(() => ({
   locale: DEFAULT_LOCALE,
   availableLocales: SUPPORTED_LOCALES,
   setLocale: (locale) => {
-    persistLocale(locale);
-    void applyLocale(locale);
+    void applyLocale(locale, true);
   },
   syncLocale: (locale) => {
-    void applyLocale(locale);
+    void applyLocale(locale, false);
   },
   isLocaleSupported: (locale): locale is SupportedLocale =>
     (SUPPORTED_LOCALES as readonly string[]).includes(locale),

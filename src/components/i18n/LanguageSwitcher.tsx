@@ -3,6 +3,7 @@ import { useTranslation } from 'react-i18next';
 import { useLocation, useNavigate } from 'react-router-dom';
 import { seoLocaleFor } from '@/seo/config';
 import { langFromPath, swapLangInPath, worldOfPath } from '@/seo/paths';
+import { ensureLocaleResources } from '@/i18n';
 import { useLocaleStore } from '@/store/useLocaleStore';
 import { LOCALE_META, SUPPORTED_LOCALES, type SupportedLocale } from '@/types/i18n';
 import { cn } from '@/lib/cn';
@@ -95,17 +96,25 @@ export function LanguageSwitcher() {
   }, [open]);
 
   function handleSelect(code: SupportedLocale) {
-    setLocale(code);
     setOpen(false);
-    // La lingua dei CONTENUTI è nell'URL (/it · /en · /es): se la lingua scelta
-    // corrisponde a un altro prefisso PER QUESTA PAGINA (lo spagnolo solo sui
-    // mondi tradotti), passa alla stessa pagina in quella lingua (è anche la
-    // sua alternativa hreflang). Query e hash conservati.
-    const target = seoLocaleFor(code, worldOfPath(location.pathname));
-    const current = langFromPath(location.pathname);
-    if (current && current !== target) {
-      navigate(`${swapLangInPath(location.pathname, target)}${location.search}${location.hash}`);
-    }
+    // Prima le stringhe della lingua scelta: se il chunk non arriva restano lingua e URL attuali (coerenti, nessuna
+    // chiave). Poi, come sempre, lingua e navigazione insieme.
+    const { pathname, search, hash } = location;
+    void ensureLocaleResources(code).then(
+      () => {
+        setLocale(code);
+        // La lingua dei CONTENUTI è nell'URL (/it · /en · /es): se la lingua scelta
+        // corrisponde a un altro prefisso PER QUESTA PAGINA (lo spagnolo solo sui
+        // mondi tradotti), passa alla stessa pagina in quella lingua (è anche la
+        // sua alternativa hreflang). Query e hash conservati.
+        const target = seoLocaleFor(code, worldOfPath(pathname));
+        const current = langFromPath(pathname);
+        if (current && current !== target) {
+          navigate(`${swapLangInPath(pathname, target)}${search}${hash}`);
+        }
+      },
+      () => undefined,
+    );
   }
 
   return (
@@ -117,9 +126,9 @@ export function LanguageSwitcher() {
         aria-expanded={open}
         aria-label={t('languageSwitcher.label')}
         className={cn(
-          'inline-flex h-9 items-center gap-1.5 px-2.5 rounded-md text-sm',
-          'border border-ink-700/70 bg-ink-900/60 text-ink-100',
-          'hover:bg-ink-800/80 hover:border-chakra-500/40 transition',
+          'inline-flex h-9 items-center gap-1.5 px-2.5 rounded-[11px] text-sm',
+          'border border-line bg-surface text-fg',
+          'hover:bg-surface-raised hover:border-interactive/60 transition',
           'focus-visible:ring-2 focus-visible:ring-chakra-400',
         )}
       >
@@ -142,7 +151,7 @@ export function LanguageSwitcher() {
         <div
           role="listbox"
           aria-label={t('languageSwitcher.label')}
-          className="absolute right-0 z-50 mt-1.5 min-w-[160px] max-h-[60vh] overflow-y-auto panel"
+          className="absolute right-0 z-50 mt-1.5 min-w-[160px] max-h-[60vh] overflow-y-auto panel bg-surface"
         >
           {options.map((o) => {
             const selected = o.code === locale;
@@ -162,7 +171,7 @@ export function LanguageSwitcher() {
               >
                 <Flag as={o.Flag} />
                 <span className="flex-1">{o.label}</span>
-                <span className="font-mono text-[10px] tracking-widest text-ink-300">
+                <span className="font-mono text-[10px] tracking-widest text-fg-muted">
                   {o.short}
                 </span>
               </button>

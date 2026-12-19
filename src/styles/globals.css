@@ -55,7 +55,10 @@
 .topnav-bar {
   --hdr-px: clamp(0.75rem, 1.4vw, 2rem);
   --hdr-gap: clamp(0.5rem, 1.1vw, 1.5rem);
-  padding-inline: var(--hdr-px);
+  padding-inline: max(var(--hdr-px), env(safe-area-inset-left)) max(var(--hdr-px), env(safe-area-inset-right));
+}
+.app-header {
+  padding-top: env(safe-area-inset-top);
 }
 
 /* Tab del mondo: contenitore interrogato dalle regole @container generate da
@@ -89,8 +92,145 @@ html[data-cookie-consent] [data-cookie-banner-prerender] {
 }
 
 /* Stili globali per Anime Interactive Maps */
-:root {
+:root,
+.theme-dark {
   color-scheme: dark;
+  --pop-a:.7;
+  --ink-950:7 7 9;
+  --ink-900:12 13 17;
+  --ink-800:19 21 27;
+  --ink-700:28 31 40;
+  --ink-600:38 42 54;
+  --ink-500:58 63 79;
+  --ink-400:91 98 117;
+  --ink-300:138 144 163;
+  --ink-200:182 187 203;
+  --ink-100:228 231 240;
+  --chakra-50:230 245 255;
+  --chakra-100:191 227 255;
+  --chakra-200:134 205 255;
+  --chakra-300:76 182 255;
+  --chakra-400:31 154 255;
+  --chakra-500:10 127 230;
+  --chakra-600:6 100 180;
+  --chakra-700:5 75 134;
+  --chakra-800:5 57 98;
+  --chakra-900:6 42 71;
+  --ember-50:255 244 234;
+  --ember-100:255 225 197;
+  --ember-200:255 194 130;
+  --ember-300:255 159 63;
+  --ember-400:255 131 17;
+  --ember-500:240 102 0;
+  --ember-600:197 78 0;
+  --ember-700:150 60 3;
+  --ember-800:110 45 7;
+  --ember-900:74 31 6;
+  --red-50:254 242 242;
+  --red-100:254 226 226;
+  --red-200:254 202 202;
+  --red-300:252 165 165;
+  --red-400:248 113 113;
+  --red-600:220 38 38;
+  --red-700:185 28 28;
+  --red-800:153 27 27;
+  --red-900:127 29 29;
+  --red-950:69 10 10;
+  --yellow-200:254 240 138;
+  --yellow-300:253 224 71;
+  --yellow-700:161 98 7;
+  --yellow-900:113 63 18;
+  --emerald-200:167 243 208;
+  --emerald-700:4 120 87;
+  --emerald-900:6 78 59;
+  --c-page:10 16 24;
+  --c-surface:20 35 50;
+  --c-surface-raised:27 45 63;
+  --c-line:38 55 71;
+  --c-fg:241 245 249;
+  --c-fg-muted:166 181 197;
+  --c-fg-strong:255 255 255;
+  --c-brand:233 197 143;
+  --c-interactive:131 229 237;
+  --c-focus:131 229 237;
+  --c-on-interactive:10 16 24;
+  --c-nav:11 20 31;
+  --c-overlay:10 16 24;
+}
+:root[data-theme="light"] {
+  color-scheme: light;
+  --pop-a:0;
+  --ink-950:244 246 248;
+  --ink-900:255 255 255;
+  --ink-800:235 241 244;
+  --ink-700:214 225 231;
+  --ink-600:195 210 218;
+  --ink-500:159 177 189;
+  --ink-400:95 115 129;
+  --ink-300:74 94 107;
+  --ink-200:42 63 77;
+  --ink-100:19 38 52;
+  --chakra-50:6 42 71;
+  --chakra-100:5 57 98;
+  --chakra-200:5 75 134;
+  --chakra-300:8 90 158;
+  --chakra-400:10 104 184;
+  --ember-50:74 31 6;
+  --ember-100:110 45 7;
+  --ember-200:150 60 3;
+  --ember-300:168 67 0;
+  --ember-400:184 73 0;
+  --red-50:69 10 10;
+  --red-100:127 29 29;
+  --red-200:153 27 27;
+  --red-300:185 28 28;
+  --red-400:220 38 38;
+  --red-600:248 113 113;
+  --red-700:252 165 165;
+  --red-800:254 202 202;
+  --red-900:254 226 226;
+  --red-950:254 242 242;
+  --yellow-200:133 77 14;
+  --yellow-300:161 98 7;
+  --yellow-700:253 224 71;
+  --yellow-900:254 249 195;
+  --emerald-200:6 95 70;
+  --emerald-700:110 231 183;
+  --emerald-900:209 250 229;
+  --chakra-900:220 235 248;
+  --ember-900:251 227 210;
+  --c-page:244 246 248;
+  --c-surface:255 255 255;
+  --c-surface-raised:232 240 243;
+  --c-line:203 217 223;
+  --c-fg:23 42 56;
+  --c-fg-muted:80 100 113;
+  --c-fg-strong:11 22 32;
+  --c-brand:128 85 27;
+  --c-interactive:8 107 121;
+  --c-focus:8 107 121;
+  --c-on-interactive:255 255 255;
+  --c-nav:252 253 253;
+  --c-overlay:255 255 255;
+}
+.theme-dark {
+  color: rgb(var(--ink-100));
+}
+
+/* Accento del mondo (WorldLayout, `data-world-accent`): serie generata al build per il tema attivo,
+   vedi src/lib/accentContrast.ts. Gli scope `.theme-dark` (canvas mappa) usano sempre la serie scura. */
+[data-world-accent],
+.theme-dark {
+  --wa-text: var(--wa-d-text);
+  --wa-ui: var(--wa-d-ui);
+  --wa-fill: var(--wa-d-fill);
+  --wa-on: var(--wa-d-on);
+}
+:root[data-theme='light'] [data-world-accent]:not(.theme-dark) {
+  --wa-text: var(--wa-l-text);
+  --wa-ui: var(--wa-l-ui);
+  --wa-fill: var(--wa-l-fill);
+  --wa-on: var(--wa-l-on);
 }
 
 html,
@@ -101,18 +241,30 @@ body,
 
 body {
   font-family: 'Inter', system-ui, sans-serif;
+  min-height: 100dvh;
+}
+
+/* Sfondo del body; col tema chiaro il canvas mappa (`.theme-dark`) ridipinge lo stesso sfondo scuro
+   (ink-950 vale il valore scuro nello scope). Nel tema scuro non serve: resta il body. */
+body,
+:root[data-theme='light'] .theme-dark-bg {
   background: radial-gradient(
       ellipse at top,
       rgba(31, 154, 255, 0.08),
       transparent 50%
     ),
     radial-gradient(ellipse at bottom, rgba(240, 102, 0, 0.05), transparent 55%),
-    #070709;
+    rgb(var(--ink-950));
   background-attachment: fixed;
-  min-height: 100vh;
 }
 
 @layer base {
+  /* Titoli lunghi (6 lingue): vanno a capo bilanciati, mai troncati. */
+  h1,
+  h2 {
+    text-wrap: balance;
+    overflow-wrap: anywhere;
+  }
   h1,
   h2,
   h3,
@@ -127,7 +279,7 @@ body {
 
   ::selection {
     background: rgba(31, 154, 255, 0.4);
-    color: #fff;
+    color: rgb(var(--c-fg-strong));
   }
 }
 
@@ -139,13 +291,13 @@ body {
     @apply rounded-xl border border-ink-700/40 bg-ink-800/40 backdrop-blur-sm;
   }
   .chip {
-    @apply inline-flex items-center gap-1 rounded-full border border-ink-600/60 bg-ink-800/60 px-2.5 py-0.5 text-xs font-medium text-ink-200;
+    @apply inline-flex items-center gap-1 rounded-full border border-line bg-surface-raised px-2.5 py-0.5 text-xs font-medium text-fg;
   }
   .chip-accent {
-    @apply chip border-chakra-600/50 bg-chakra-900/40 text-chakra-100;
+    @apply chip border-interactive/40 bg-interactive/10 text-fg-strong;
   }
   .chip-ember {
-    @apply chip border-ember-600/50 bg-ember-900/40 text-ember-100;
+    @apply chip border-brand/40 bg-brand/10 text-brand;
   }
   .chip-warning {
     @apply chip border-yellow-700/50 bg-yellow-900/30 text-yellow-200;
@@ -197,7 +349,7 @@ body {
     @apply inline-flex items-center gap-1.5 rounded-full border border-chakra-500/40 bg-chakra-900/50 py-1 pl-2.5 pr-1 text-xs font-medium text-chakra-50 backdrop-blur-sm;
   }
   .active-chip-remove {
-    @apply grid h-5 w-5 place-items-center rounded-full text-chakra-200 transition hover:bg-chakra-500/30 hover:text-white;
+    @apply grid h-5 w-5 place-items-center rounded-full text-chakra-200 transition hover:bg-chakra-500/30 hover:text-fg-strong;
   }
 }
 
@@ -252,79 +404,27 @@ body {
     --map-pad-y: round(down, calc((100cqh - 100cqh / 1.18) / 2), 1px);
   }
 }
+/* Telefono in verticale: la mappa riempie l'altezza (stessa regola di `fillHeightViewport` in mapViewport.ts). */
+@media (max-width: 767.98px) and (orientation: portrait) {
+  @supports (width: 1cqw) {
+    .map-preview-img {
+      width: clamp(calc(var(--map-w) * 0.2px), calc(100cqh * var(--map-w) / var(--map-h)), calc(var(--map-w) * 3px));
+    }
+  }
+}
 
-/* Override leggero per React Flow */
-.react-flow__attribution {
-  display: none !important;
-}
-.react-flow__background {
-  background: transparent !important;
-}
-.react-flow__node {
-  font-family: 'Inter', sans-serif;
-}
-/* Pin e cluster sono a dimensione COSTANTE: il contenuto è contro-scalato di
-   1/zoom, ma il box di layout del nodo resta a grandezza naturale, quindi a zoom
-   alto il wrapper React Flow diventa un enorme rettangolo trasparente che
-   intercetterebbe i click (bloccando mappa e altri pin). Lo rendiamo trasparente
-   agli eventi: solo il contenuto visibile (pointer-events:auto, vedi MapNode /
-   MapClusterNode) è cliccabile, e il click risale comunque a onNodeClick. */
-.react-flow__node-map-node,
-.react-flow__node-map-cluster {
-  pointer-events: none !important;
-}
 /* Banner cookie aperto (UX-02): l'elemento del contenuto che riceve il focus
    viene portato sopra il banner, non lasciato sotto (WCAG 2.4.11). La variabile è
    impostata da CookieConsent solo mentre il banner è visibile. */
 #main-content {
   scroll-padding-bottom: var(--cookie-banner-h, 0px);
 }
-/* Focus mode (UX-02): i pin non collegati restano leggibili. Si attenuano solo
-   pallino e icona di tipo; l'etichetta passa a un fondo più scuro con testo
-   ink-200 (≥ 4.5:1 anche sopra le zone chiare della mappa). I pin marcati
-   (Poneglyph, marcatori di mondo) tengono la loro etichetta rossa. Hover e focus
-   da tastiera sul nodo React Flow ripristinano l'enfasi piena. */
-.map-pin[data-dimmed] .map-pin-dot,
-.map-pin[data-dimmed] .map-pin-icon {
-  opacity: 0.4;
-}
-.map-pin[data-dimmed]:not([data-marked]) .map-pin-label {
-  background-color: theme('colors.ink.950 / 88%');
-  border-color: theme('colors.ink.600 / 35%');
-  color: theme('colors.ink.200');
-}
-.map-pin[data-dimmed]:hover .map-pin-dot,
-.map-pin[data-dimmed]:hover .map-pin-icon,
-.react-flow__node:focus-visible .map-pin[data-dimmed] .map-pin-dot,
-.react-flow__node:focus-visible .map-pin[data-dimmed] .map-pin-icon {
-  opacity: 1;
-}
-.map-pin[data-dimmed]:not([data-marked]):hover .map-pin-label,
-.react-flow__node:focus-visible .map-pin[data-dimmed]:not([data-marked]) .map-pin-label {
-  background-color: theme('colors.ink.900 / 80%');
-  border-color: theme('colors.chakra.500 / 60%'); /* come group-hover:border-chakra-500/60 */
-  color: theme('colors.ink.100');
-}
-.react-flow__minimap {
-  background: rgba(12, 13, 17, 0.85) !important;
-  border: 1px solid rgba(38, 42, 54, 0.7) !important;
-  border-radius: 8px;
-}
-.react-flow__controls {
-  background: rgba(12, 13, 17, 0.9) !important;
-  border: 1px solid rgba(38, 42, 54, 0.7) !important;
-  border-radius: 10px;
-  overflow: hidden;
-}
-.react-flow__controls-button {
-  background: transparent !important;
-  border: none !important;
-  border-bottom: 1px solid rgba(38, 42, 54, 0.6) !important;
-  color: #b6bbcb !important;
-}
-.react-flow__controls-button:hover {
-  background: rgba(31, 154, 255, 0.15) !important;
-  color: #fff !important;
+/* Barra mobile fissa (MobileBottomBar, md:hidden): il controllo che riceve il focus da tastiera viene portato sopra
+   la barra, non lasciato sotto (WCAG 2.4.11). Stessa altezza riservata dal padding del footer. */
+@media (max-width: 767.98px) {
+  #app-scroll {
+    scroll-padding-bottom: calc(3.75rem + env(safe-area-inset-bottom));
+  }
 }
 
 /* ------------------------------------------------------------------ *
@@ -384,12 +484,12 @@ body {
   height: 10px;
 }
 ::-webkit-scrollbar-track {
-  background: rgba(7, 7, 9, 0.4);
+  background: rgb(var(--ink-950) / 0.4);
 }
 ::-webkit-scrollbar-thumb {
-  background: rgba(91, 98, 117, 0.4);
+  background: rgb(var(--ink-400) / 0.4);
   border-radius: 8px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: rgba(91, 98, 117, 0.7);
+  background: rgb(var(--ink-400) / 0.7);
 }

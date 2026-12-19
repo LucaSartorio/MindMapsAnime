@@ -1,17 +1,9 @@
-import { useEffect, useMemo } from 'react';
+import { useEffect } from 'react';
 import { useLocation } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { useLocaleStore } from '@/store/useLocaleStore';
-import { getLoadedWorldDataset } from '@/data/registry';
 import { LOCALE_META } from '@/types/i18n';
-import {
-  buildPageMeta,
-  notFoundMeta,
-  resolveSeoPath,
-  type ResolvedPage,
-} from '@/seo/metadata';
-import { applyHead } from '@/seo/head';
-import { buildTabTitle } from '@/seo/tabTitle';
+import type { ResolvedPage } from '@/seo/metadata';
 import { useSeoLang } from '@/seo/useSeoLang';
 
 interface SeoProps {
@@ -21,6 +13,47 @@ interface SeoProps {
   notFound?: boolean;
 }
 
+type Runtime = typeof import('@/seo/runtime');
+type SyncInput = Parameters<Runtime['syncHead']>[0];
+
+const RETRY_MS = [600, 3000];
+let cached: Promise<Runtime> | null = null;
+let ticket = 0;
+let retryLater: (() => void) | null = null;
+let listening = false;
+
+const loadRuntime = () =>
+  (cached ??= import('@/seo/runtime').catch((e) => {
+    cached = null; // un import() fallito va richiesto da capo
+    throw e;
+  }));
+
+function requestSync(input: SyncInput) {
+  const mine = ++ticket;
+  if (!listening) {
+    listening = true;
+    window.addEventListener('online', () => retryLater?.());
+  }
+  const run = async () => {
+    retryLater = null;
+    for (let i = 0; mine === ticket; i++) {
+      let m: Runtime;
+      try {
+        m = await loadRuntime();
+      } catch {
+        // Solo il caricamento si ritenta; un errore di `syncHead` risale come prima.
+        if (i >= RETRY_MS.length) break;
+        await new Promise((r) => setTimeout(r, RETRY_MS[i]));
+        continue;
+      }
+      if (mine === ticket) m.syncHead(input);
+      return;
+    }
+    if (mine === ticket) retryLater = run;
+  };
+  void run();
+}
+
 /**
  * Sincronizza il `<head>` con la pagina corrente durante la navigazione SPA.
  *
@@ -28,6 +61,12 @@ interface SeoProps {
  * (`src/seo/metadata.ts`), la stessa funzione che il pre-rendering usa per
  * scrivere l'HTML statico — quindi title/canonical/hreflang coincidono sempre
  * fra HTML iniziale e DOM renderizzato. Non renderizza nulla.
+ *
+ * Il runtime (`src/seo/runtime.ts`) è un chunk separato caricato nell'effetto: non serve al primo render (il `<head>`
+ * è già nell'HTML) e resta fuori dal JavaScript critico. Se il caricamento fallisce (rete) si riprova con attese
+ * crescenti (600 ms, 3 s), poi alla navigazione successiva e al ritorno online. Ogni richiesta prende un ticket: solo
+ * l'ultima può scrivere il `<head>`, quindi un caricamento lento, un retry tardivo o uno smontaggio non applicano
+ * mai metadati obsoleti. L'HTML servito ai crawler non dipende da questo modulo.
  */
 export function Seo({ resolved, notFound }: SeoProps) {
   const { pathname } = useLocation();
@@ -35,18 +74,13 @@ export function Seo({ resolved, notFound }: SeoProps) {
   const uiLocale = useLocaleStore((s) => s.locale);
   const { t } = useTranslation();
 
-  const page = useMemo(() => {
-    if (notFound) return null;
-    return resolved === undefined ? resolveSeoPath(pathname, getLoadedWorldDataset) : resolved;
-  }, [notFound, resolved, pathname]);
-  const meta = useMemo(() => (page ? buildPageMeta(page) : notFoundMeta(lang)), [page, lang]);
-  // Titolo della scheda del browser: breve, per sezione, nella lingua UI.
-  const tabTitle = useMemo(() => (page ? buildTabTitle(page, uiLocale, t) : null), [page, uiLocale, t]);
-
   useEffect(() => {
-    // `lang` dell'<html>: la lingua in cui l'utente legge l'interfaccia.
-    applyHead(meta, LOCALE_META[uiLocale].htmlLang, tabTitle);
-  }, [meta, uiLocale, tabTitle]);
+    requestSync({ pathname, lang, uiLocale, htmlLang: LOCALE_META[uiLocale].htmlLang, t, resolved, notFound });
+    return () => {
+      ticket++;
+      retryLater = null;
+    };
+  }, [pathname, lang, uiLocale, t, resolved, notFound]);
 
   return null;
 }

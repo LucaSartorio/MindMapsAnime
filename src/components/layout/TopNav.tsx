@@ -1,22 +1,43 @@
-import { useEffect, useRef, useState } from 'react';
+import { Suspense, useEffect, useRef, useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { useUiStore, useWorldStore } from '@/store';
 import { useReportStore } from '@/store/useReportStore';
 import { useCookieConsent } from '@/store/useCookieConsent';
 import { useLocaleStore } from '@/store/useLocaleStore';
-import { getLocalizedText } from '@/utils/localization';
 import { getAbilityTerm, getFactionsTerm } from '@/lib/worldConfig';
 import { cn } from '@/lib/cn';
-import { GlobalSearchDropdown } from '@/components/search/GlobalSearchDropdown';
+import { lazyWithPreload } from '@/lib/lazyWithPreload';
+import type { SeoLocale } from '@/seo/config';
 import { WorldSwitcher } from '@/components/layout/WorldSwitcher';
 import { WorldTabs, type WorldTab } from '@/components/layout/WorldTabs';
+import { WorldSectionBar } from '@/components/layout/WorldSectionBar';
+import { BrandBracket, BrandMarkShapes } from '@/components/layout/BrandMark';
+import { ThemeSwitcher } from '@/components/theme/ThemeSwitcher';
 import { LanguageSwitcher } from '@/components/i18n/LanguageSwitcher';
 import { useSeoLang } from '@/seo/useSeoLang';
-import { categoryPath, homePath, langFromPath, mapPath, parseSeoPath, staticPagePath, worldPath } from '@/seo/paths';
-import { worldHasCategory } from '@/seo/metadata';
-import headerLogo72 from '@/assets/brand/animapverse-logo-72.webp';
-import headerLogo108 from '@/assets/brand/animapverse-logo-108.webp';
+import { HOME_DISCOVER_ID, HOME_MULTIVERSE_ID, HOME_WORLDS_ID, categoryPath, homeDiscoverPath, homeMultiversePath, homePath, homeWorldsPath, isInfoHubPage, langFromPath, mapPath, parseSeoPath, staticPagePath, worldPath } from '@/seo/paths';
+import { worldHasCategory } from '@/seo/categories';
+
+/** Evento con cui altri componenti (bottom bar mobile) chiedono l'apertura della ricerca dell'header. */
+export const OPEN_SEARCH_EVENT = 'animapverse:open-search';
+
+/** Ricerca (UI + motore + indice): chunk lazy, mai nel JS critico; l'indice si scarica all'apertura. */
+const GlobalSearchDropdown = lazyWithPreload(() =>
+  import('@/components/search/GlobalSearchDropdown').then((m) => m.GlobalSearchDropdown),
+);
+function prefetchSearch(lang: SeoLocale) {
+  GlobalSearchDropdown.preload().catch(() => undefined);
+  import('@/components/search/searchIndexClient').then((m) => m.prefetchSearchIndex(lang), () => undefined);
+}
+
+/** My Universe (M7-B): pannello laterale lazy, caricato solo al clic (hover/focus sull'icona lo anticipano). */
+const MyUniverseDrawer = lazyWithPreload(() =>
+  import('@/components/myuniverse/MyUniverseDrawer').then((m) => m.MyUniverseDrawer),
+);
+const prefetchUniverse = () => {
+  MyUniverseDrawer.preload().catch(() => undefined);
+};
 
 type ParsedPath = ReturnType<typeof parseSeoPath>;
 
@@ -41,7 +62,7 @@ export function activeWorldTabKey(parsed: ParsedPath): string | null {
 }
 
 const iconClass =
-  'inline-flex h-9 w-9 items-center justify-center rounded-md border border-ink-700/70 text-ink-200 transition hover:border-chakra-500/60 hover:text-white';
+  'inline-flex h-9 w-9 items-center justify-center rounded-[11px] border border-line bg-surface text-fg-muted transition hover:border-interactive/60 hover:text-fg-strong';
 
 /**
  * Header a 3 zone — Logo → Selettore anime → Divisore → Sezioni → Utility:
@@ -73,18 +94,42 @@ export function TopNav() {
   const [searchMounted, setSearchMounted] = useState(false);
   const [searchShown, setSearchShown] = useState(false);
   const searchRef = useRef<HTMLDivElement>(null);
+  const lensRef = useRef<HTMLButtonElement>(null);
+  // My Universe: montato al primo clic (chunk lazy), poi resta nel DOM `inert` quando è chiuso.
+  const [universeMounted, setUniverseMounted] = useState(false);
+  const [universeOpen, setUniverseOpen] = useState(false);
 
   const lang = useSeoLang();
   const parsed = parseSeoPath(location.pathname);
+  const [spy, setSpy] = useState<string | null>(null);
+  const onHomePage = parsed.kind === 'home';
+  useEffect(() => {
+    if (!onHomePage) return;
+    let stop: (() => void) | undefined;
+    let cancelled = false;
+    import('@/components/layout/homeScrollSpy').then((m) => {
+      if (!cancelled)
+        stop = m.watchHomeSections(
+          [['worlds', HOME_WORLDS_ID], ['multiverse', HOME_MULTIVERSE_ID], ['discover', HOME_DISCOVER_ID]],
+          setSpy,
+        );
+    }, () => undefined);
+    return () => {
+      cancelled = true;
+      stop?.();
+      setSpy(null);
+    };
+  }, [onHomePage]);
   const inWorld =
     'world' in parsed &&
     !!dataset &&
     parsed.world.slug === worldSlug &&
     !!langFromPath(location.pathname);
 
-  // Chiudi la ricerca quando cambia pagina.
+  // Chiudi ricerca e My Universe quando cambia pagina (anche con avanti/indietro del browser).
   useEffect(() => {
     setSearchOpen(false);
+    setUniverseOpen(false);
   }, [location.pathname]);
 
   // Mount/animate in & out (durata ~150ms; ridotta da prefers-reduced-motion).
@@ -111,15 +156,21 @@ export function TopNav() {
     return () => document.removeEventListener('mousedown', onDown);
   }, [searchOpen]);
 
-  // Scorciatoia "/" per aprire la ricerca, Esc per chiuderla (solo nei mondi).
+  // Scorciatoia "/" per aprire la ricerca, Esc per chiuderla (in tutte le pagine, home compresa). Mai mentre un
+  // dialogo modale aperto (Drawer, Modal: quelli chiusi sono `inert`) tiene il focus: la ricerca gli resterebbe dietro.
   useEffect(() => {
-    if (!inWorld) return;
     function onKey(e: KeyboardEvent) {
-      const tag = (e.target as HTMLElement | null)?.tagName;
+      if (e.defaultPrevented) return;
+      const target = e.target as HTMLElement | null;
+      const tag = target?.tagName;
+      const modalOpen = [...document.querySelectorAll('[aria-modal="true"]')].some((el) => !el.closest('[inert]'));
       if (
         e.key === '/' &&
+        !modalOpen &&
         tag !== 'INPUT' &&
         tag !== 'TEXTAREA' &&
+        tag !== 'SELECT' &&
+        !target?.isContentEditable &&
         !e.metaKey &&
         !e.ctrlKey
       ) {
@@ -128,15 +179,27 @@ export function TopNav() {
       }
       // ⌘K / Ctrl+K: apre la ricerca da qualsiasi punto del mondo (funziona
       // anche mentre si è dentro un input, come nei palette da tastiera).
-      if ((e.metaKey || e.ctrlKey) && (e.key === 'k' || e.key === 'K')) {
+      if ((e.metaKey || e.ctrlKey) && (e.key === 'k' || e.key === 'K') && !modalOpen) {
         e.preventDefault();
         setSearchOpen(true);
       }
-      if (e.key === 'Escape') setSearchOpen(false);
+      if (e.key === 'Escape') {
+        // Focus nella ricerca: alla chiusura torna sulla lente (mai sul <body>).
+        const inSearch = !!searchRef.current?.contains(document.activeElement);
+        setSearchOpen(false);
+        if (inSearch) requestAnimationFrame(() => lensRef.current?.focus());
+      }
     }
     document.addEventListener('keydown', onKey);
     return () => document.removeEventListener('keydown', onKey);
-  }, [inWorld]);
+  }, []);
+
+  // La bottom bar mobile apre la stessa ricerca dell'header (evento, nessuno stato condiviso).
+  useEffect(() => {
+    const open = () => setSearchOpen(true);
+    document.addEventListener(OPEN_SEARCH_EVENT, open);
+    return () => document.removeEventListener(OPEN_SEARCH_EVENT, open);
+  }, []);
 
   // Navigazione del mondo: link HTML reali (crawlabili) verso landing, mappa e
   // indici — solo le categorie che il mondo possiede davvero.
@@ -162,9 +225,29 @@ export function TopNav() {
         ]
       : [];
   const activeKey = inWorld ? activeWorldTabKey(parsed) : null;
+  // Sezioni del sito: Home / Mondi / Multiverso / Scopri (le ultime tre sono ancore della home).
+  // Scroll-spy: sul primo render (server = client) `spy` è null → Home attiva come prima; lo aggiorna solo l'effetto.
+  // aria-current: 'page' per Home (la pagina), 'location' per la sezione della home in vista; mai due voci insieme.
+  const onHome = parsed.kind === 'home';
+  const spyKey = onHome ? spy : null;
+  const siteItems = [
+    { key: 'home', to: homePath(lang), label: t('nav.homeShort'), current: onHome && !spyKey },
+    { key: 'worlds', to: homeWorldsPath(lang), label: t('nav.worlds'), current: spyKey === 'worlds' },
+    { key: 'multiverse', to: homeMultiversePath(lang), label: t('nav.multiverse'), current: spyKey === 'multiverse' },
+    { key: 'discover', to: homeDiscoverPath(lang), label: t('nav.discover'), current: spyKey === 'discover' },
+    // Hub Novità + Roadmap (due URL): attiva su entrambi. Nell'header solo da `lg` (a 768px non c'è posto); sotto,
+    // nel menu ☰ e nel footer.
+    {
+      key: 'whatsnew',
+      to: staticPagePath(lang, 'whats-new'),
+      label: t('nav.whatsNew'),
+      current: parsed.kind === 'static' && isInfoHubPage(parsed.page),
+    },
+  ];
 
   return (
-    <header className="sticky top-0 z-30 border-b border-ink-700/60 bg-ink-950/85 backdrop-blur-md">
+    <>
+    <header className="app-header sticky top-0 z-30 border-b border-line bg-nav/90 backdrop-blur-md">
       <div className="topnav-bar mx-auto flex w-full max-w-[1920px] items-center py-2.5">
         {/* SINISTRA: logo + selettore universo (mai compressi). */}
         <div className="flex shrink-0 items-center gap-4">
@@ -173,22 +256,23 @@ export function TopNav() {
             className="flex shrink-0 items-center gap-3"
             aria-label={`${t('app.title')} · ${t('nav.home')}`}
           >
-            {/* Logo 36×36: WebP lossless 72/108 px con hash (scripts/header-logo.py),
-                non il favicon.png da 800 KB (PERF-01). */}
-            <img
-              src={headerLogo72}
-              srcSet={`${headerLogo72} 2x, ${headerLogo108} 3x`}
-              alt=""
-              width={36}
-              height={36}
-              decoding="async"
-              className="h-9 w-9 shrink-0 object-contain"
-            />
-            {/* Wordmark: nascosto su tablet (md–lg) per lasciare spazio alle tab. */}
-            <span className={cn('hidden flex-col leading-tight sm:flex', inWorld && 'md:hidden lg:flex')}>
-              <span className="font-display text-base text-ink-100 whitespace-nowrap">
-                {t('app.title')}
+            {/* Logo 36×36 inline «Sigillo kira» (BrandMark): nessun byte di rete, colori dai token. */}
+            <svg aria-hidden viewBox="0 0 40 40" fill="none" width={36} height={36} className="h-9 w-9 shrink-0">
+              <BrandMarkShapes />
+            </svg>
+            {/* Wordmark tra parentesi 「」, maiuscolo spaziato. Nelle pagine mondo: nascosto su tablet (md–lg) e, sotto
+                2xl, compatto (senza parentesi, spaziatura minima) per lasciare tutte le tab visibili; solo CSS. */}
+            <span className={cn('hidden items-center gap-1 leading-tight sm:flex', inWorld && 'md:hidden lg:flex')}>
+              <BrandBracket side="open" className={cn(inWorld && 'hidden 2xl:block')} />
+              <span
+                className={cn(
+                  'font-display text-sm font-bold uppercase text-fg-strong whitespace-nowrap',
+                  inWorld ? 'tracking-wide 2xl:tracking-[0.16em]' : 'tracking-[0.16em]',
+                )}
+              >
+                AniMap<span className="text-brand">Verse</span>
               </span>
+              <BrandBracket side="close" className={cn(inWorld && 'hidden 2xl:block')} />
             </span>
           </Link>
 
@@ -206,18 +290,43 @@ export function TopNav() {
             <WorldTabs tabs={worldItems} activeKey={activeKey} />
           </>
         ) : (
-          <div className="flex-1" />
+          // Sezioni del sito (V15): ancore della home nella lingua SEO del visitatore.
+          <nav aria-label={t('nav.sections')} className="hidden min-w-0 flex-1 justify-center md:flex">
+            <ul className="flex items-center gap-6">
+              {siteItems.map((item) => (
+                <li key={item.key} className={item.key === 'whatsnew' ? 'max-lg:hidden' : undefined}>
+                  <Link
+                    to={item.to}
+                    aria-current={item.current ? (item.key === 'home' || item.key === 'whatsnew' ? 'page' : 'location') : undefined}
+                    className={cn(
+                      'relative inline-flex h-9 items-center whitespace-nowrap text-[13px] font-semibold rounded-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-interactive',
+                      item.current
+                        ? 'text-interactive'
+                        : 'text-fg hover:text-fg-strong',
+                    )}
+                  >
+                    {item.label}
+                    {/* Sottolineatura della voce attiva dentro il link h-9: l'altezza della riga non cambia. */}
+                    {item.current && <span aria-hidden className="absolute inset-x-0 bottom-1 h-0.5 bg-interactive" />}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </nav>
         )}
 
         {/* DESTRA: ricerca + utility compatte + lingua + menu mobile. */}
-        <div className="ml-[var(--hdr-gap)] flex shrink-0 items-center gap-1.5">
-          {inWorld && dataset && (
-            <div ref={searchRef} className="relative">
+        <div className="ml-[var(--hdr-gap)] flex shrink-0 items-center gap-1">
+          {/* Ricerca unica: lente in ogni pagina (home e mondi). */}
+            <div ref={searchRef} className="md:relative">
               <button
+                ref={lensRef}
                 type="button"
                 onClick={() => setSearchOpen((v) => !v)}
+                onPointerEnter={() => prefetchSearch(lang)}
+                onFocus={() => prefetchSearch(lang)}
                 aria-expanded={searchOpen}
-                aria-label={t('search.label', { world: getLocalizedText(dataset.world.title, locale) })}
+                aria-label={t('search.labelAll')}
                 title={t('search.kbHint')}
                 className={iconClass}
               >
@@ -239,34 +348,45 @@ export function TopNav() {
               {searchMounted && (
                 <div
                   className={cn(
-                    'absolute right-0 top-full z-50 mt-2 w-[min(88vw,20rem)] origin-top-right transition duration-150 ease-out',
+                    // Mobile: ancorata all'header (larghezza piena); da md in su sotto la lente. La lente può non essere a destra (home).
+                    'absolute top-full z-50 mt-2 origin-top-right transition duration-150 ease-out max-md:inset-x-2 md:right-0 md:w-[min(88vw,22rem)]',
                     searchShown
                       ? 'opacity-100 scale-100 translate-y-0'
                       : 'pointer-events-none opacity-0 scale-95 -translate-y-1',
                   )}
                 >
-                  <GlobalSearchDropdown
-                    dataset={dataset}
-                    autoFocus
-                    showKbHint
-                    onClose={() => setSearchOpen(false)}
-                  />
+                  <Suspense fallback={null}>
+                    <GlobalSearchDropdown
+                      dataset={inWorld ? dataset : null}
+                      autoFocus
+                      showKbHint
+                      onClose={() => setSearchOpen(false)}
+                    />
+                  </Suspense>
                 </div>
               )}
             </div>
-          )}
-          <Link
-            to={staticPagePath(lang, 'about')}
-            aria-label={t('nav.about')}
-            title={t('nav.about')}
-            className={cn(iconClass, 'max-md:hidden')}
+          <button
+            type="button"
+            onClick={() => {
+              setUniverseMounted(true);
+              setUniverseOpen(true);
+            }}
+            onPointerEnter={prefetchUniverse}
+            onFocus={prefetchUniverse}
+            aria-haspopup="dialog"
+            aria-expanded={universeOpen}
+            aria-label={t('myUniverse.open')}
+            title={t('myUniverse.open')}
+            className={iconClass}
           >
-            <svg aria-hidden viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" className="h-[18px] w-[18px]">
-              <circle cx="12" cy="12" r="9" />
-              <line x1="12" y1="11" x2="12" y2="16.5" />
-              <circle cx="12" cy="7.75" r="0.6" fill="currentColor" />
+            <svg aria-hidden viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" className="h-[18px] w-[18px]">
+              <path d="M6 3h12v18l-6-4-6 4z" />
             </svg>
-          </Link>
+          </button>
+          {/* Segnala (M7): resta nell'header perché su /map da desktop il footer sottile non ha "Segnala" e il menu ☰
+              è solo mobile; "About" è nel footer (anche quello sottile di /map) e nel menu ☰. Lo spazio della sua icona
+              va a My Universe senza far comparire "Altro" a 1366px. */}
           <button
             type="button"
             onClick={openReport}
@@ -278,6 +398,7 @@ export function TopNav() {
               <path d="M5 21V4h11l-1.5 4L16 12H5" />
             </svg>
           </button>
+          <ThemeSwitcher />
           <LanguageSwitcher />
           <button
             type="button"
@@ -286,12 +407,15 @@ export function TopNav() {
             ref={mobileNavButtonRef}
             aria-controls="mobile-world-nav"
             aria-label={t('nav.openMobileNav')}
-            className="md:hidden h-9 w-9 grid place-items-center rounded-md border border-ink-700/70 text-ink-100"
+            className="md:hidden h-9 w-9 grid place-items-center rounded-[11px] border border-line bg-surface text-fg"
           >
             ☰
           </button>
         </div>
       </div>
+
+      {/* Sezioni del mondo su mobile (V15): mai sulla mappa (lì c'è la ToolRail), mai su desktop. */}
+      {inWorld && parsed.kind !== 'map' && <WorldSectionBar tabs={worldItems} activeKey={activeKey} />}
 
       {/* Menu mobile: voci del mondo (se presente) + About + Segnala + link legali.
           I link legali stanno anche qui perché sulla mappa mobile il footer è
@@ -300,9 +424,26 @@ export function TopNav() {
         <nav
           id="mobile-world-nav"
           aria-label={t('nav.openMobileNav')}
-          className="md:hidden border-t border-ink-700/60 bg-ink-950/95"
+          className="md:hidden border-t border-line bg-nav"
         >
           <ul className="px-2 py-2 grid grid-cols-2 gap-1">
+            {siteItems.map((item) => (
+              <li key={item.key}>
+                <Link
+                  to={item.to}
+                  aria-current={item.current ? (item.key === 'home' || item.key === 'whatsnew' ? 'page' : 'location') : undefined}
+                  onClick={() => toggleMobileNav()}
+                  className={cn(
+                    'block px-3 py-2 rounded-md text-sm',
+                    item.current
+                      ? 'bg-chakra-500/20 text-chakra-100'
+                      : 'text-ink-200 hover:text-fg-strong hover:bg-ink-800/70',
+                  )}
+                >
+                  {item.label}
+                </Link>
+              </li>
+            ))}
             {worldItems.map((item) => (
               <li key={item.key}>
                 <Link
@@ -313,7 +454,7 @@ export function TopNav() {
                     'block px-3 py-2 rounded-md text-sm',
                     item.key === activeKey
                       ? 'bg-chakra-500/20 text-chakra-100'
-                      : 'text-ink-200 hover:text-white hover:bg-ink-800/70',
+                      : 'text-ink-200 hover:text-fg-strong hover:bg-ink-800/70',
                   )}
                 >
                   {item.label}
@@ -324,7 +465,7 @@ export function TopNav() {
               <Link
                 to={staticPagePath(lang, 'about')}
                 onClick={() => toggleMobileNav()}
-                className="block px-3 py-2 rounded-md text-sm text-ink-300 hover:text-white hover:bg-ink-800/70"
+                className="block px-3 py-2 rounded-md text-sm text-ink-300 hover:text-fg-strong hover:bg-ink-800/70"
               >
                 {t('nav.about')}
               </Link>
@@ -337,7 +478,7 @@ export function TopNav() {
                   toggleMobileNav();
                   openReport();
                 }}
-                className="block w-full text-left px-3 py-2 rounded-md text-sm text-ink-300 hover:text-white hover:bg-ink-800/70"
+                className="block w-full text-left px-3 py-2 rounded-md text-sm text-ink-300 hover:text-fg-strong hover:bg-ink-800/70"
               >
                 🐛 {t('nav.report')}
               </button>
@@ -355,7 +496,7 @@ export function TopNav() {
               <Link
                 to={staticPagePath(lang, 'privacy')}
                 onClick={() => toggleMobileNav()}
-                className="block px-3 py-2 rounded-md text-sm text-ink-300 hover:text-white hover:bg-ink-800/70"
+                className="block px-3 py-2 rounded-md text-sm text-ink-300 hover:text-fg-strong hover:bg-ink-800/70"
               >
                 {t('footer.privacy')}
               </Link>
@@ -364,7 +505,7 @@ export function TopNav() {
               <Link
                 to={staticPagePath(lang, 'cookie-policy')}
                 onClick={() => toggleMobileNav()}
-                className="block px-3 py-2 rounded-md text-sm text-ink-300 hover:text-white hover:bg-ink-800/70"
+                className="block px-3 py-2 rounded-md text-sm text-ink-300 hover:text-fg-strong hover:bg-ink-800/70"
               >
                 {t('footer.cookiePolicy')}
               </Link>
@@ -377,7 +518,7 @@ export function TopNav() {
                   toggleMobileNav();
                   openCookiePreferences();
                 }}
-                className="block w-full text-left px-3 py-2 rounded-md text-sm text-ink-300 hover:text-white hover:bg-ink-800/70"
+                className="block w-full text-left px-3 py-2 rounded-md text-sm text-ink-300 hover:text-fg-strong hover:bg-ink-800/70"
               >
                 {t('footer.manageCookies')}
               </button>
@@ -386,5 +527,12 @@ export function TopNav() {
         </nav>
       )}
     </header>
+    {/* Fuori dall'<header> (backdrop-filter crea un contenitore per i `fixed`): il pannello copre il viewport. */}
+    {universeMounted && (
+      <Suspense fallback={null}>
+        <MyUniverseDrawer open={universeOpen} onClose={() => setUniverseOpen(false)} />
+      </Suspense>
+    )}
+    </>
   );
 }

@@ -1,6 +1,7 @@
 import { chromium } from 'playwright-core';
 import { readFileSync, writeFileSync } from 'node:fs';
 import { launchChromium } from './chromium-launch.mjs';
+import { ownChecks, focusedControlProblems, footerEndProblems } from './a11y-own-checks.mjs';
 
 // Audit a11y automatico (WCAG 2.2 A/AA) con axe-core su pagine e stati dell'interfaccia.
 // Uso: avvia `npm run preview:static` in un terminale, poi `npm run audit:a11y`.
@@ -13,12 +14,16 @@ import { launchChromium } from './chromium-launch.mjs';
 //   - violazioni axe (bloccanti);
 //   - controlli UX-02 propri (bloccanti): pin con nome accessibile, area cliccabile dei pin ≥ 24×24 px
 //     (WCAG 2.5.8; axe non valuta i pin perché non sono widget ARIA) e link del footer
-//     coperti da altri elementi quando non c'è un overlay aperto;
+//     coperti da altri elementi quando non c'è un overlay aperto (porzione visibile, `scripts/a11y-own-checks.mjs`,
+//     test: `node --test scripts/a11y-own-checks.test.mjs`); footer raggiungibile a fine scroll e da tastiera;
 //   - nodi "incomplete" (axe non decide; informativi: il contrasto lo verifica
 //     `npm run audit:contrast` ricostruendo lo sfondo reale);
 //   - scenari falliti (bloccanti).
 const AXE = readFileSync('node_modules/axe-core/axe.min.js', 'utf8');
 const BASE = process.env.BASE || 'http://localhost:4173';
+// Tema da verificare (M2): COLOR_SCHEME=dark|light emula prefers-color-scheme, cioè il tema "automatico".
+// Senza variabile vale il default di Playwright (light).
+const COLOR_SCHEME_OPT = process.env.COLOR_SCHEME ? { colorScheme: process.env.COLOR_SCHEME } : {};
 const TAGS = ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'];
 
 const DESKTOP = { width: 1280, height: 900 };
@@ -63,6 +68,56 @@ const openMap = async (p, path) => {
 const railButton = (p, name) => p.locator(`nav[aria-label="Map tools"] button[aria-label="${name}"]:visible, nav[aria-label="Map tools"] button:visible:has-text("${name}")`).first();
 const h1 = (p) => visible(p, 'main h1', '<h1> della pagina');
 
+// Finestra bassa (800 px): con 900 px il footer di /en/support entra quasi tutto senza scorrere.
+const DESKTOP_SHORT = { width: 1280, height: 800 };
+/** Scorre fino in fondo il contenitore di scroll dell'app (o la pagina) e attende che si fermi. */
+async function scrollToEnd(p) {
+  await p.evaluate(() => { const s = document.querySelector('#app-scroll') ?? document.scrollingElement; s.scrollTop = s.scrollHeight; });
+  await p.waitForTimeout(100);
+}
+async function noProblems(p, fn, what) {
+  const problems = await p.evaluate(fn);
+  if (problems.length) throw new Error(`stato non raggiunto: ${what} — ${problems.join('; ')}`);
+}
+/**
+ * Tab dall'inizio della pagina fino a percorrere tutti i controlli del footer: ognuno, al focus, deve essere
+ * interamente visibile, non coperto e con un nome. Poi Invio sull'ultimo link interno del footer deve navigare
+ * (il link è utilizzabile da tastiera).
+ */
+async function tabThroughFooter(p) {
+  const total = await p.locator('footer a, footer button').count();
+  if (!total) throw new Error('stato non raggiunto: footer senza controlli');
+  const seen = new Set();
+  let last = null;
+  for (let i = 0; i < 400 && seen.size < total; i++) {
+    await p.keyboard.press('Tab');
+    const info = await p.evaluate(() => {
+      const el = document.activeElement;
+      const f = el?.closest('footer');
+      if (!f) return null;
+      return { idx: [...f.querySelectorAll('a, button')].indexOf(el), href: el.getAttribute('href') ?? '', internal: el.tagName === 'A' && el.getAttribute('href')?.startsWith('/') && !el.getAttribute('target') };
+    });
+    if (!info) { if (seen.size) break; else continue; }
+    const problems = await p.evaluate(focusedControlProblems);
+    if (problems.length) throw new Error(`stato non raggiunto: controllo ${info.idx + 1} del footer (${info.href}) con il focus — ${problems.join('; ')}`);
+    seen.add(info.idx);
+    if (info.internal) last = info.href;
+  }
+  if (seen.size < total) throw new Error(`stato non raggiunto: ${seen.size}/${total} controlli del footer raggiunti con Tab`);
+  if (!last) throw new Error('stato non raggiunto: nessun link interno nel footer');
+  // L'ultimo link interno ha ancora il focus? Si torna indietro fino a lui e lo si attiva con Invio.
+  for (let i = 0; i < 40; i++) {
+    if (await p.evaluate((h) => document.activeElement?.getAttribute('href') === h, last)) break;
+    await p.keyboard.press('Shift+Tab');
+  }
+  await p.keyboard.press('Enter');
+  try {
+    await p.waitForURL((u) => u.pathname === last, { timeout: 8000 });
+  } catch {
+    throw new Error(`stato non raggiunto: Invio sul link del footer ${last} non ha navigato`);
+  }
+}
+
 const scenarios = [
   // ── Prima visita (storage pulito) ────────────────────────────────────────────
   { name: 'home: banner cookie (prima visita)', firstVisit: true,
@@ -93,6 +148,19 @@ const scenarios = [
     } },
   // ── Pagine (visita successiva) ───────────────────────────────────────────────
   { name: 'home', go: async (p) => { await p.goto(BASE + '/en'); }, expect: h1 },
+  // Multiverso (M4): vista interattiva con un mondo selezionato e anteprima aperta (desktop e mobile).
+  ...[['home: multiverso con anteprima', undefined], ['home: multiverso con anteprima (mobile)', MOBILE]].map(([name, vp]) => ({
+    name, vp,
+    go: async (p) => {
+      await p.goto(BASE + '/en');
+      await p.locator('#multiverse-heading').scrollIntoViewIfNeeded();
+      await visible(p, '[data-mv-node]', 'nodi del multiverso');
+      await p.locator('[data-mv-node]:not([aria-label*="locked"])').first().click();
+    },
+    expect: async (p) => {
+      await check(p, () => document.querySelectorAll('[data-mv-node][aria-pressed="true"]').length === 1, 'un nodo selezionato');
+      await visible(p, 'section[aria-labelledby="multiverse-heading"] aside a', 'CTA nell\'anteprima');
+    } })),
   { name: 'about', go: async (p) => { await p.goto(BASE + '/en/about'); }, expect: h1 },
   { name: 'world landing', go: async (p) => { await p.goto(BASE + '/en/naruto'); }, expect: h1 },
   { name: 'world landing (mobile)', vp: MOBILE, go: async (p) => { await p.goto(BASE + '/en/naruto'); }, expect: h1 },
@@ -105,12 +173,23 @@ const scenarios = [
   { name: 'privacy', go: async (p) => { await p.goto(BASE + '/en/privacy'); }, expect: h1 },
   { name: 'cookie-policy', go: async (p) => { await p.goto(BASE + '/en/cookie-policy'); }, expect: h1 },
   { name: 'support', go: async (p) => { await p.goto(BASE + '/en/support'); }, expect: h1 },
+  // M8: hub informativo (due tab con link reali) e footer con le colonne Explore/Project/Community.
+  { name: "what's new", go: async (p) => { await p.goto(BASE + '/en/whats-new'); }, expect: h1 },
+  { name: 'roadmap', go: async (p) => { await p.goto(BASE + '/it/roadmap'); }, expect: h1 },
+  { name: 'roadmap (mobile)', vp: MOBILE, go: async (p) => { await p.goto(BASE + '/en/roadmap'); }, expect: h1 },
   { name: 'arcs archive', go: async (p) => { await p.goto(BASE + '/en/black-clover/arcs'); }, expect: h1 },
   { name: 'characters', go: async (p) => { await p.goto(BASE + '/en/naruto/characters'); }, expect: h1 },
   { name: 'factions', go: async (p) => { await p.goto(BASE + '/en/one-piece/factions'); }, expect: h1 },
   { name: 'abilities', go: async (p) => { await p.goto(BASE + '/en/one-piece/abilities'); }, expect: h1 },
   { name: 'skip link con focus', go: async (p) => { await p.goto(BASE + '/en/naruto'); await h1(p); await p.keyboard.press('Tab'); },
     expect: async (p) => { await check(p, () => document.activeElement?.getAttribute('href') === '#main-content', 'skip link con il focus'); } },
+  // ── Footer: raggiungibile scorrendo e da tastiera (desktop e mobile con la bottom bar) ─────────────────────
+  ...[DESKTOP_SHORT, MOBILE].flatMap((vp) => [
+    { name: 'footer: fine dello scroll', vp, go: async (p) => { await p.goto(BASE + '/en/support'); await h1(p); await scrollToEnd(p); },
+      expect: async (p) => { await noProblems(p, footerEndProblems, 'footer interamente visibile e link liberi a fine scroll'); } },
+    { name: 'footer: navigazione da tastiera', vp, go: async (p) => { await p.goto(BASE + '/en/support'); await h1(p); },
+      expect: async (p) => { await tabThroughFooter(p); } },
+  ]),
   // ── Mappe e overlay ──────────────────────────────────────────────────────────
   { name: 'map (naruto)', go: (p) => openMap(p, '/en/naruto/map'), expect: async (p) => { await visible(p, '.react-flow__node-map-node', 'pin della mappa'); } },
   { name: 'map (one piece)', go: (p) => openMap(p, '/en/one-piece/map'), expect: async (p) => { await visible(p, '.react-flow__node-map-node', 'pin della mappa'); } },
@@ -154,6 +233,13 @@ const scenarios = [
     expect: async (p) => { await visible(p, '[role="menu"]', 'menu dei mondi aperto'); } },
   { name: 'search overlay open', go: async (p) => { await openMap(p, '/en/naruto/map'); await p.getByRole('button', { name: /search/i }).first().click(); },
     expect: async (p) => { await visible(p, '[role="combobox"]', 'campo di ricerca'); } },
+  // M7: ricerca globale dalla home (indice lazy, gruppi per tipo) e pannello My Universe con un preferito.
+  { name: 'global search open (home, results)', go: async (p) => { await p.goto(BASE + '/en'); await h1(p); await p.getByRole('button', { name: 'Search all worlds' }).first().click(); await p.getByRole('combobox').first().fill('itachi'); },
+    expect: async (p) => { await visible(p, '[role="listbox"] [role="option"]', 'risultati della ricerca globale'); } },
+  { name: 'My Universe drawer (with favourite)', go: async (p) => { await p.goto(BASE + '/en', { waitUntil: 'networkidle' }); await h1(p); const fav = p.locator('li[data-catalog-index] button[aria-pressed]').first(); await fav.click(); await p.waitForFunction(() => document.querySelector('li[data-catalog-index] button[aria-pressed="true"]'), null, { timeout: 5_000 }); await p.getByRole('button', { name: 'My Universe', exact: true }).first().click(); },
+    expect: async (p) => { await visible(p, '[role="dialog"]:has-text("Favourites")', 'pannello My Universe aperto'); } },
+  { name: 'My Universe drawer (mobile)', vp: MOBILE, go: async (p) => { await p.goto(BASE + '/en'); await h1(p); await p.getByRole('button', { name: 'My Universe', exact: true }).first().click(); },
+    expect: async (p) => { await visible(p, '[role="dialog"]:has-text("Favourites")', 'pannello My Universe aperto'); } },
 ];
 
 async function runAxe(page) {
@@ -176,48 +262,19 @@ async function runAxe(page) {
   );
 }
 
-/** Controlli UX-02 che axe non copre. Ritorna violazioni nello stesso formato. */
-function ownChecks() {
-  const out = [];
-  const inView = (r) => r.width > 0 && r.height > 0 && r.bottom > 0 && r.right > 0 && r.top < innerHeight && r.left < innerWidth;
-  // 1) Pin della mappa: area cliccabile ≥ 24×24 (WCAG 2.5.8).
-  const smallPins = [...document.querySelectorAll('.react-flow__node-map-node .pointer-events-auto > div')]
-    .map((e) => ({ e, r: e.getBoundingClientRect() }))
-    .filter(({ r }) => inView(r) && (r.width < 24 || r.height < 24));
-  if (smallPins.length)
-    out.push({ id: 'ux02-pin-target-size', impact: 'serious', help: 'Area cliccabile del pin della mappa sotto 24×24 px (WCAG 2.5.8)', n: smallPins.length,
-      sample: smallPins[0].e.textContent.trim().slice(0, 40), sampleHtml: `${Math.round(smallPins[0].r.width)}×${Math.round(smallPins[0].r.height)}` });
-  // 2) Pin focusabili (role="group" di React Flow) senza nome accessibile.
-  const unnamed = [...document.querySelectorAll('.react-flow__node-map-node')].filter((n) => !(n.getAttribute('aria-label') || '').trim());
-  if (unnamed.length)
-    out.push({ id: 'ux02-pin-name', impact: 'serious', help: 'Pin della mappa focusabile senza nome accessibile', n: unnamed.length,
-      sample: unnamed[0].getAttribute('data-id') ?? '', sampleHtml: unnamed[0].outerHTML.slice(0, 120) });
-  // 3) Link del footer coperti da altro (es. la bottom nav), senza overlay aperti.
-  // I drawer chiusi restano nel DOM come dialog `inert`: non contano come overlay.
-  const overlayOpen = [...document.querySelectorAll('[role="dialog"], #mobile-world-nav')].some((e) => !e.closest('[inert]'));
-  if (!overlayOpen) {
-    const covered = [...document.querySelectorAll('footer a, footer button')].filter((e) => {
-      const r = e.getBoundingClientRect();
-      if (!inView(r)) return false;
-      const t = document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2);
-      return !t || !(t === e || e.contains(t));
-    });
-    if (covered.length)
-      out.push({ id: 'ux02-footer-obscured', impact: 'serious', help: 'Link del footer coperti da un altro elemento', n: covered.length,
-        sample: (covered[0].textContent || covered[0].getAttribute('aria-label') || '').trim().slice(0, 40), sampleHtml: covered[0].outerHTML.slice(0, 120) });
-  }
-  return out;
-}
-
 const b = await launchChromium(chromium);
 const agg = new Map();
 const failed = [];
 const incompleteByRule = new Map();
 const report = [];
 let incompleteTotal = 0;
-for (const s of scenarios) {
+// ONLY=<testo>: esegue solo gli scenari il cui nome lo contiene (verifica mirata; il riepilogo lo dichiara).
+const ONLY = process.env.ONLY;
+const selected = ONLY ? scenarios.filter((s) => s.name.includes(ONLY)) : scenarios;
+if (ONLY) console.log(`ONLY="${ONLY}": ${selected.length}/${scenarios.length} scenari`);
+for (const s of selected) {
   const vp = s.vp ?? DESKTOP;
-  const ctx = await b.newContext({ viewport: { width: vp.width, height: vp.height }, isMobile: !!vp.mobile, hasTouch: !!vp.mobile });
+  const ctx = await b.newContext({ viewport: { width: vp.width, height: vp.height }, isMobile: !!vp.mobile, hasTouch: !!vp.mobile, ...COLOR_SCHEME_OPT });
   if (!s.firstVisit) await ctx.addInitScript(RETURNING);
   const p = await ctx.newPage();
   const label = `${s.name} @${vp.width}`;
@@ -248,7 +305,7 @@ for (const s of scenarios) {
 await b.close();
 
 console.log('\n\n===== RIEPILOGO =====');
-console.log(`Scenari: ${scenarios.length} · eseguiti ${scenarios.length - failed.length} · falliti ${failed.length}`);
+console.log(`Scenari: ${selected.length}${ONLY ? ` (filtro ONLY, su ${scenarios.length})` : ''} · eseguiti ${selected.length - failed.length} · falliti ${failed.length}`);
 console.log(`Violazioni uniche: ${agg.size}`);
 for (const [id, d] of agg) console.log(`- [${d.impact}] ${id} — ${d.help} (in: ${[...d.scenarios].join(', ')})`);
 console.log(`Nodi "incomplete" (axe non decide; informativi, contrasto → audit:contrast): ${incompleteTotal}` +

@@ -196,8 +196,8 @@ npm run optimize:images     # ottimizza i raster; richiede sharp (attualmente no
 > cambi le stringhe dell'interfaccia. Per nuove entità aggiorna il lock con
 > `npm run seo:slugs`. Per modifiche alle interazioni esegui `npm run smoke`.
 
-`npm run lint` (`eslint .`) **non** è operativo: mancano dipendenza e
-configurazione ESLint. Anche il controllo TypeScript degli script
+Non esiste uno script di lint: ESLint non è installato né configurato
+(nessun controllo da riportare). Anche il controllo TypeScript degli script
 (`npx tsc -p scripts/tsconfig.json --noEmit`) segnala l'import di `sharp`
 mancante in `scripts/optimize-images.ts`; la build dell'app non include quel
 progetto TypeScript. Gli script eseguiti con `tsx` non effettuano typecheck.
