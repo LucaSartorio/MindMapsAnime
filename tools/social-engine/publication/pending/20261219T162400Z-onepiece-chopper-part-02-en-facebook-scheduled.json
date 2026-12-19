@@ -1,0 +1,14 @@
+{
+  "receiptVersion": 1,
+  "renderId": "character-journey:onepiece:tony-tony-chopper:part-02@en",
+  "platform": "facebook",
+  "provider": "metricool",
+  "status": "scheduled",
+  "scheduledFor": "2026-12-19T20:00:00+01:00",
+  "providerPostId": "476041198",
+  "providerPostUuid": "-2404575007588793943",
+  "plannerUrl": "https://app.metricool.com/planner/calendar?blogId=6468337&openWithPostUuid=-2404575007588793943",
+  "recordedAt": "2026-12-19T16:23:33.507Z",
+  "recordedBy": "chatgpt-work-publishing-agent",
+  "notes": "Verified narrated distribution derivative with unchanged encoded video stream, AAC narration and matching hosted media hash. Exact growth metadata and series order preserved."
+}
