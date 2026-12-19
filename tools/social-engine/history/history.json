@@ -6409,7 +6409,7 @@
       "segment": "part-02",
       "segmentFingerprint": "66ffabd7",
       "createdAt": "2026-12-19T15:12:18.272Z",
-      "updatedAt": "2026-12-19T15:13:38.033Z",
+      "updatedAt": "2026-12-19T16:33:15.532Z",
       "renderStatus": "rendered",
       "renderedAt": "2026-12-19T15:13:38.033Z",
       "outputFile": "tools/social-engine/output/onepiece_tony-tony-chopper_character-journey_part-02_en.mp4",
@@ -6472,9 +6472,86 @@
           "madeForKids": false
         }
       },
-      "publicationStatus": "notPublished",
+      "publicationStatus": "scheduled",
       "publishedAt": null,
-      "platforms": []
+      "platforms": [
+        {
+          "platform": "instagram",
+          "provider": "metricool",
+          "status": "scheduled",
+          "scheduledFor": "2026-12-19T20:00:00+01:00",
+          "scheduledAt": "2026-12-19T16:23:32.065Z",
+          "publishedAt": null,
+          "failedAt": null,
+          "providerPostId": "476041131",
+          "providerPostUuid": "150754506542040131",
+          "plannerUrl": "https://app.metricool.com/planner/calendar?blogId=6468337&openWithPostUuid=150754506542040131",
+          "publicUrl": null,
+          "lastError": null,
+          "attempts": 1,
+          "receipts": [
+            "onepiece_tony-tony-chopper_character-journey_part-02_en.instagram.scheduled.b29e433015cb"
+          ],
+          "updatedAt": "2026-12-19T16:33:15.532Z"
+        },
+        {
+          "platform": "facebook",
+          "provider": "metricool",
+          "status": "scheduled",
+          "scheduledFor": "2026-12-19T20:00:00+01:00",
+          "scheduledAt": "2026-12-19T16:23:33.507Z",
+          "publishedAt": null,
+          "failedAt": null,
+          "providerPostId": "476041198",
+          "providerPostUuid": "-2404575007588793943",
+          "plannerUrl": "https://app.metricool.com/planner/calendar?blogId=6468337&openWithPostUuid=-2404575007588793943",
+          "publicUrl": null,
+          "lastError": null,
+          "attempts": 1,
+          "receipts": [
+            "onepiece_tony-tony-chopper_character-journey_part-02_en.facebook.scheduled.36ba2357f6d0"
+          ],
+          "updatedAt": "2026-12-19T16:33:15.532Z"
+        },
+        {
+          "platform": "tiktok",
+          "provider": "metricool",
+          "status": "scheduled",
+          "scheduledFor": "2026-12-19T20:00:00+01:00",
+          "scheduledAt": "2026-12-19T16:23:35.810Z",
+          "publishedAt": null,
+          "failedAt": null,
+          "providerPostId": "476041295",
+          "providerPostUuid": "-28361274547027267",
+          "plannerUrl": "https://app.metricool.com/planner/calendar?blogId=6468337&openWithPostUuid=-28361274547027267",
+          "publicUrl": null,
+          "lastError": null,
+          "attempts": 1,
+          "receipts": [
+            "onepiece_tony-tony-chopper_character-journey_part-02_en.tiktok.scheduled.0868ca09fe29"
+          ],
+          "updatedAt": "2026-12-19T16:33:15.532Z"
+        },
+        {
+          "platform": "youtube",
+          "provider": "metricool",
+          "status": "scheduled",
+          "scheduledFor": "2026-12-19T20:00:00+01:00",
+          "scheduledAt": "2026-12-19T16:23:34.666Z",
+          "publishedAt": null,
+          "failedAt": null,
+          "providerPostId": "476041247",
+          "providerPostUuid": "-7939230965181757825",
+          "plannerUrl": "https://app.metricool.com/planner/calendar?blogId=6468337&openWithPostUuid=-7939230965181757825",
+          "publicUrl": null,
+          "lastError": null,
+          "attempts": 1,
+          "receipts": [
+            "onepiece_tony-tony-chopper_character-journey_part-02_en.youtube.scheduled.dd1dccbd9ed5"
+          ],
+          "updatedAt": "2026-12-19T16:33:15.532Z"
+        }
+      ]
     },
     "character-journey:sololeveling:cha-hae-in@en": {
       "renderId": "character-journey:sololeveling:cha-hae-in@en",

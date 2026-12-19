@@ -1,0 +1,31 @@
+{
+  "receiptId": "onepiece_tony-tony-chopper_character-journey_part-02_en.youtube.scheduled.dd1dccbd9ed5",
+  "outcome": "applied",
+  "transition": {
+    "from": "notScheduled",
+    "to": "scheduled"
+  },
+  "note": null,
+  "appliedAt": "2026-12-19T16:33:15.532Z",
+  "sourceFile": "20261219T162400Z-onepiece-chopper-part-02-en-youtube-scheduled.json",
+  "run": {
+    "runId": "50511625132",
+    "runAttempt": "1",
+    "runUrl": "https://github.com/LucaSartorio/MindMapsAnime/actions/runs/50511625132",
+    "workflow": "Social publication state"
+  },
+  "receipt": {
+    "receiptVersion": 1,
+    "renderId": "character-journey:onepiece:tony-tony-chopper:part-02@en",
+    "platform": "youtube",
+    "provider": "metricool",
+    "status": "scheduled",
+    "scheduledFor": "2026-12-19T20:00:00+01:00",
+    "providerPostId": "476041247",
+    "providerPostUuid": "-7939230965181757825",
+    "plannerUrl": "https://app.metricool.com/planner/calendar?blogId=6468337&openWithPostUuid=-7939230965181757825",
+    "recordedAt": "2026-12-19T16:23:34.666Z",
+    "recordedBy": "chatgpt-work-publishing-agent",
+    "notes": "Verified narrated distribution derivative with unchanged encoded video stream, AAC narration and matching hosted media hash. Exact growth metadata and series order preserved."
+  }
+}
