@@ -1,0 +1,19 @@
+{
+  "template": "characterJourney",
+  "anime": "onepiece",
+  "subject": "tony-tony-chopper",
+  "segment": "part-02",
+  "locale": "en",
+  "hook": "Where did Tony Tony Chopper go next? Part 2 of 2.",
+  "hookType": "question",
+  "hookId": "cj-cont-question-1",
+  "cta": "Which journey should we map next?",
+  "ctaType": "comment-next-journey",
+  "selection": {
+    "mode": "coldstart",
+    "score": 102.92,
+    "seed": "feed92:h1435a766:samples0"
+  },
+  "notes": "growth selector (coldstart): coldstart: novelty +20.5, jitter +4.4; +12 main character; +14 continues a started series (Part 2 promised)",
+  "$schema": "../../schemas/social-content.schema.json"
+}
