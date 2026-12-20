@@ -1,0 +1,18 @@
+{
+  "template": "guessCharacter",
+  "anime": "attackontitan",
+  "subject": "ymir-fritz",
+  "locale": "en",
+  "hook": "Guess the Attack on Titan character from the places they visited.",
+  "hookType": "challenge",
+  "hookId": "gc-challenge-1",
+  "cta": "Did you get it right?",
+  "ctaType": "comment-guess",
+  "selection": {
+    "mode": "coldstart",
+    "score": 96.67,
+    "seed": "feed94:h949ef937:samples0"
+  },
+  "notes": "growth selector (coldstart): coldstart: novelty +25.0, jitter +5.7; +12 main character; +4 format below its target share (20% < 25%)",
+  "$schema": "../../schemas/social-content.schema.json"
+}
