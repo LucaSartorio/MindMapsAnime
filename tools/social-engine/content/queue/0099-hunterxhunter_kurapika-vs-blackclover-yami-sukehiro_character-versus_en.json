@@ -1,0 +1,22 @@
+{
+  "template": "characterVersus",
+  "anime": "hunterxhunter",
+  "subject": "kurapika",
+  "opponent": {
+    "anime": "blackclover",
+    "subject": "yami-sukehiro"
+  },
+  "locale": "en",
+  "hook": "Kurapika or Yami Sukehiro: who explored more of their world?",
+  "hookType": "curiosity",
+  "hookId": "cv-curiosity-1",
+  "cta": "Follow for the next match-up.",
+  "ctaType": "follow-for-more",
+  "selection": {
+    "mode": "coldstart",
+    "score": 91.93,
+    "seed": "feed93:character-journey:onepiece:tony-tony-chopper:part-02@en:samples0"
+  },
+  "notes": "growth selector (coldstart): coldstart: novelty +24.0, jitter +5.9; +12 main character",
+  "$schema": "../../schemas/social-content.schema.json"
+}
