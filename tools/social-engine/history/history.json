@@ -8647,7 +8647,7 @@
       "segment": null,
       "segmentFingerprint": null,
       "createdAt": "2026-12-20T05:06:08.731Z",
-      "updatedAt": "2026-12-20T05:07:06.918Z",
+      "updatedAt": "2026-12-20T06:26:08.035Z",
       "renderStatus": "rendered",
       "renderedAt": "2026-12-20T05:07:06.918Z",
       "outputFile": "tools/social-engine/output/hunterxhunter_kurapika-vs-blackclover-yami-sukehiro_character-versus_en.mp4",
@@ -8716,9 +8716,86 @@
           "madeForKids": false
         }
       },
-      "publicationStatus": "notPublished",
+      "publicationStatus": "scheduled",
       "publishedAt": null,
-      "platforms": []
+      "platforms": [
+        {
+          "platform": "instagram",
+          "provider": "metricool",
+          "status": "scheduled",
+          "scheduledFor": "2026-12-20T09:00:00+01:00",
+          "scheduledAt": "2026-12-20T06:16:31.457Z",
+          "publishedAt": null,
+          "failedAt": null,
+          "providerPostId": "476672419",
+          "providerPostUuid": "7291034017988888931",
+          "plannerUrl": "https://app.metricool.com/planner/calendar?blogId=6468337&openWithPostUuid=7291034017988888931",
+          "publicUrl": null,
+          "lastError": null,
+          "attempts": 1,
+          "receipts": [
+            "hunterxhunter_kurapika-vs-blackclover-yami-sukehiro_character-versus_en.instagram.scheduled.032943d4dd5d"
+          ],
+          "updatedAt": "2026-12-20T06:26:08.035Z"
+        },
+        {
+          "platform": "facebook",
+          "provider": "metricool",
+          "status": "scheduled",
+          "scheduledFor": "2026-12-20T09:00:00+01:00",
+          "scheduledAt": "2026-12-20T06:16:32.796Z",
+          "publishedAt": null,
+          "failedAt": null,
+          "providerPostId": "476672451",
+          "providerPostUuid": "4384974284979784132",
+          "plannerUrl": "https://app.metricool.com/planner/calendar?blogId=6468337&openWithPostUuid=4384974284979784132",
+          "publicUrl": null,
+          "lastError": null,
+          "attempts": 1,
+          "receipts": [
+            "hunterxhunter_kurapika-vs-blackclover-yami-sukehiro_character-versus_en.facebook.scheduled.c76a97d7ad73"
+          ],
+          "updatedAt": "2026-12-20T06:26:08.035Z"
+        },
+        {
+          "platform": "tiktok",
+          "provider": "metricool",
+          "status": "scheduled",
+          "scheduledFor": "2026-12-20T09:00:00+01:00",
+          "scheduledAt": "2026-12-20T06:16:35.309Z",
+          "publishedAt": null,
+          "failedAt": null,
+          "providerPostId": "476672502",
+          "providerPostUuid": "1842418105718426648",
+          "plannerUrl": "https://app.metricool.com/planner/calendar?blogId=6468337&openWithPostUuid=1842418105718426648",
+          "publicUrl": null,
+          "lastError": null,
+          "attempts": 1,
+          "receipts": [
+            "hunterxhunter_kurapika-vs-blackclover-yami-sukehiro_character-versus_en.tiktok.scheduled.98bd2531983f"
+          ],
+          "updatedAt": "2026-12-20T06:26:08.035Z"
+        },
+        {
+          "platform": "youtube",
+          "provider": "metricool",
+          "status": "scheduled",
+          "scheduledFor": "2026-12-20T09:00:00+01:00",
+          "scheduledAt": "2026-12-20T06:16:34.198Z",
+          "publishedAt": null,
+          "failedAt": null,
+          "providerPostId": "476672474",
+          "providerPostUuid": "2776925187552988501",
+          "plannerUrl": "https://app.metricool.com/planner/calendar?blogId=6468337&openWithPostUuid=2776925187552988501",
+          "publicUrl": null,
+          "lastError": null,
+          "attempts": 1,
+          "receipts": [
+            "hunterxhunter_kurapika-vs-blackclover-yami-sukehiro_character-versus_en.youtube.scheduled.148e31dfc28d"
+          ],
+          "updatedAt": "2026-12-20T06:26:08.035Z"
+        }
+      ]
     },
     "character-versus:hunterxhunter:kurapika-vs-dragonball-goku@en": {
       "renderId": "character-versus:hunterxhunter:kurapika-vs-dragonball-goku@en",
