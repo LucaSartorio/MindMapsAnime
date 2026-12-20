@@ -1,19 +1,8 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-20T06:26:08.071Z",
-  "status": "ready",
+  "generatedAt": "2026-12-20T15:07:47.872Z",
+  "status": "backlog",
   "feedTail": [
-    {
-      "renderId": "guess-character:hunterxhunter:leorio-paradinight@en",
-      "contentType": "guess-character",
-      "animes": [
-        "hunterxhunter"
-      ],
-      "characters": [
-        "hunterxhunter:leorio-paradinight"
-      ],
-      "part": null
-    },
     {
       "renderId": "character-journey:attackontitan:eren-yeager@en",
       "contentType": "character-journey",
@@ -72,6 +61,17 @@
         "blackclover:yami-sukehiro"
       ],
       "part": null
+    },
+    {
+      "renderId": "guess-character:attackontitan:ymir-fritz@en",
+      "contentType": "guess-character",
+      "animes": [
+        "attackontitan"
+      ],
+      "characters": [
+        "attackontitan:ymir-fritz"
+      ],
+      "part": null
     }
   ],
   "rules": {
@@ -92,497 +92,28 @@
     "error": null
   },
   "backlog": {
-    "unpublished": [],
+    "unpublished": [
+      {
+        "renderId": "guess-character:attackontitan:ymir-fritz@en",
+        "contentType": "guess-character",
+        "renderedAt": "2026-12-20T15:07:47.048Z",
+        "missing": [
+          "instagram",
+          "facebook",
+          "tiktok",
+          "youtube"
+        ]
+      }
+    ],
     "unfinished": [],
     "inProgress": []
   },
   "mode": "coldstart",
-  "seed": "feed94:h949ef937:samples0",
-  "rejected": {
-    "JOURNEY_PART_ORDER": 31,
-    "MAX_SAME_CHARACTER_STREAK": 37
-  },
-  "considered": 726,
-  "trace": {
-    "traceVersion": 1,
-    "mode": "coldstart",
-    "seed": "feed94:h949ef937:samples0",
-    "analytics": {
-      "coldStart": true,
-      "samples": 0,
-      "contents": 0,
-      "minimumSamples": 8
-    },
-    "recent": [
-      {
-        "renderId": "guess-character:hunterxhunter:leorio-paradinight@en",
-        "contentType": "guess-character",
-        "animes": [
-          "hunterxhunter"
-        ],
-        "characters": [
-          "hunterxhunter:leorio-paradinight"
-        ]
-      },
-      {
-        "renderId": "character-journey:attackontitan:eren-yeager@en",
-        "contentType": "character-journey",
-        "animes": [
-          "attackontitan"
-        ],
-        "characters": [
-          "attackontitan:eren-yeager"
-        ]
-      },
-      {
-        "renderId": "character-journey:blackclover:asta:part-02@en",
-        "contentType": "character-journey",
-        "animes": [
-          "blackclover"
-        ],
-        "characters": [
-          "blackclover:asta"
-        ]
-      },
-      {
-        "renderId": "character-versus:bleach:yasutora-chad-sado-vs-fullmetalalchemist-alphonse-elric@en",
-        "contentType": "character-versus",
-        "animes": [
-          "bleach",
-          "fullmetalalchemist"
-        ],
-        "characters": [
-          "bleach:yasutora-chad-sado",
-          "fullmetalalchemist:alphonse-elric"
-        ]
-      },
-      {
-        "renderId": "character-journey:onepiece:tony-tony-chopper:part-02@en",
-        "contentType": "character-journey",
-        "animes": [
-          "onepiece"
-        ],
-        "characters": [
-          "onepiece:tony-tony-chopper"
-        ]
-      },
-      {
-        "renderId": "character-versus:hunterxhunter:kurapika-vs-blackclover-yami-sukehiro@en",
-        "contentType": "character-versus",
-        "animes": [
-          "hunterxhunter",
-          "blackclover"
-        ],
-        "characters": [
-          "hunterxhunter:kurapika",
-          "blackclover:yami-sukehiro"
-        ]
-      }
-    ],
-    "constraints": {
-      "sameAnimeStreak": {
-        "animes": [
-          "hunterxhunter",
-          "blackclover"
-        ],
-        "length": 1
-      },
-      "forcedAnimeRotation": false,
-      "blockedAnimes": [],
-      "blockedCharacters": [
-        "hunterxhunter:kurapika",
-        "blackclover:yami-sukehiro"
-      ],
-      "characterCooldown": [
-        "hunterxhunter:leorio-paradinight",
-        "attackontitan:eren-yeager",
-        "blackclover:asta",
-        "bleach:yasutora-chad-sado",
-        "fullmetalalchemist:alphonse-elric",
-        "onepiece:tony-tony-chopper",
-        "hunterxhunter:kurapika",
-        "blackclover:yami-sukehiro"
-      ],
-      "contentTypeStreak": {
-        "contentType": "character-versus",
-        "length": 1
-      }
-    },
-    "hardRulesTriggered": {
-      "JOURNEY_PART_ORDER": 31,
-      "MAX_SAME_CHARACTER_STREAK": 37
-    },
-    "candidates": {
-      "considered": 726,
-      "eligible": 659,
-      "byContentType": {
-        "character-journey": {
-          "considered": 407,
-          "eligible": 374
-        },
-        "guess-character": {
-          "considered": 70,
-          "eligible": 68
-        },
-        "character-versus": {
-          "considered": 249,
-          "eligible": 217
-        }
-      }
-    },
-    "excluded": [
-      {
-        "renderId": "character-journey:blackclover:yami-sukehiro:part-01@en",
-        "contentType": "character-journey",
-        "animes": [
-          "blackclover"
-        ],
-        "characters": [
-          "blackclover:yami-sukehiro"
-        ],
-        "reasons": [
-          "MAX_SAME_CHARACTER_STREAK"
-        ],
-        "messages": [
-          "character streak: blackclover:yami-sukehiro is in the last 1 item(s) (max 1)"
-        ],
-        "potentialScore": 62
-      },
-      {
-        "renderId": "character-journey:blackclover:yami-sukehiro:part-02@en",
-        "contentType": "character-journey",
-        "animes": [
-          "blackclover"
-        ],
-        "characters": [
-          "blackclover:yami-sukehiro"
-        ],
-        "reasons": [
-          "JOURNEY_PART_ORDER",
-          "MAX_SAME_CHARACTER_STREAK"
-        ],
-        "messages": [
-          "sequence: Part 2 before Part 1 (never publish parts out of order)",
-          "character streak: blackclover:yami-sukehiro is in the last 1 item(s) (max 1)"
-        ],
-        "potentialScore": 62
-      },
-      {
-        "renderId": "character-journey:hunterxhunter:kurapika@en",
-        "contentType": "character-journey",
-        "animes": [
-          "hunterxhunter"
-        ],
-        "characters": [
-          "hunterxhunter:kurapika"
-        ],
-        "reasons": [
-          "MAX_SAME_CHARACTER_STREAK"
-        ],
-        "messages": [
-          "character streak: hunterxhunter:kurapika is in the last 1 item(s) (max 1)"
-        ],
-        "potentialScore": 62
-      },
-      {
-        "renderId": "character-versus:attackontitan:armin-arlert-vs-blackclover-yami-sukehiro@en",
-        "contentType": "character-versus",
-        "animes": [
-          "attackontitan",
-          "blackclover"
-        ],
-        "characters": [
-          "attackontitan:armin-arlert",
-          "blackclover:yami-sukehiro"
-        ],
-        "reasons": [
-          "MAX_SAME_CHARACTER_STREAK"
-        ],
-        "messages": [
-          "character streak: blackclover:yami-sukehiro is in the last 1 item(s) (max 1)"
-        ],
-        "potentialScore": 62
-      },
-      {
-        "renderId": "character-versus:attackontitan:mikasa-ackerman-vs-blackclover-yami-sukehiro@en",
-        "contentType": "character-versus",
-        "animes": [
-          "attackontitan",
-          "blackclover"
-        ],
-        "characters": [
-          "attackontitan:mikasa-ackerman",
-          "blackclover:yami-sukehiro"
-        ],
-        "reasons": [
-          "MAX_SAME_CHARACTER_STREAK"
-        ],
-        "messages": [
-          "character streak: blackclover:yami-sukehiro is in the last 1 item(s) (max 1)"
-        ],
-        "potentialScore": 62
-      },
-      {
-        "renderId": "character-versus:blackclover:yami-sukehiro-vs-sololeveling-sung-jinwoo@en",
-        "contentType": "character-versus",
-        "animes": [
-          "blackclover",
-          "sololeveling"
-        ],
-        "characters": [
-          "blackclover:yami-sukehiro",
-          "sololeveling:sung-jinwoo"
-        ],
-        "reasons": [
-          "MAX_SAME_CHARACTER_STREAK"
-        ],
-        "messages": [
-          "character streak: blackclover:yami-sukehiro is in the last 1 item(s) (max 1)"
-        ],
-        "potentialScore": 62
-      },
-      {
-        "renderId": "character-versus:bleach:ichigo-kurosaki-vs-blackclover-yami-sukehiro@en",
-        "contentType": "character-versus",
-        "animes": [
-          "bleach",
-          "blackclover"
-        ],
-        "characters": [
-          "bleach:ichigo-kurosaki",
-          "blackclover:yami-sukehiro"
-        ],
-        "reasons": [
-          "MAX_SAME_CHARACTER_STREAK"
-        ],
-        "messages": [
-          "character streak: blackclover:yami-sukehiro is in the last 1 item(s) (max 1)"
-        ],
-        "potentialScore": 62
-      },
-      {
-        "renderId": "character-versus:dragonball:goku-vs-blackclover-yami-sukehiro@en",
-        "contentType": "character-versus",
-        "animes": [
-          "dragonball",
-          "blackclover"
-        ],
-        "characters": [
-          "dragonball:goku",
-          "blackclover:yami-sukehiro"
-        ],
-        "reasons": [
-          "MAX_SAME_CHARACTER_STREAK"
-        ],
-        "messages": [
-          "character streak: blackclover:yami-sukehiro is in the last 1 item(s) (max 1)"
-        ],
-        "potentialScore": 62
-      },
-      {
-        "renderId": "character-versus:dragonball:piccolo-vs-blackclover-yami-sukehiro@en",
-        "contentType": "character-versus",
-        "animes": [
-          "dragonball",
-          "blackclover"
-        ],
-        "characters": [
-          "dragonball:piccolo",
-          "blackclover:yami-sukehiro"
-        ],
-        "reasons": [
-          "MAX_SAME_CHARACTER_STREAK"
-        ],
-        "messages": [
-          "character streak: blackclover:yami-sukehiro is in the last 1 item(s) (max 1)"
-        ],
-        "potentialScore": 62
-      },
-      {
-        "renderId": "character-versus:dragonball:vegeta-vs-blackclover-yami-sukehiro@en",
-        "contentType": "character-versus",
-        "animes": [
-          "dragonball",
-          "blackclover"
-        ],
-        "characters": [
-          "dragonball:vegeta",
-          "blackclover:yami-sukehiro"
-        ],
-        "reasons": [
-          "MAX_SAME_CHARACTER_STREAK"
-        ],
-        "messages": [
-          "character streak: blackclover:yami-sukehiro is in the last 1 item(s) (max 1)"
-        ],
-        "potentialScore": 62
-      }
-    ],
-    "status": "selected",
-    "selectedId": "guess-character:attackontitan:ymir-fritz",
-    "renderId": "guess-character:attackontitan:ymir-fritz@en",
-    "contentType": "guess-character",
-    "animes": [
-      "attackontitan"
-    ],
-    "characters": [
-      "attackontitan:ymir-fritz"
-    ],
-    "score": 96.67,
-    "base": 80.67,
-    "reasons": [
-      "coldstart: novelty +25.0, jitter +5.7",
-      "+12 main character",
-      "+4 format below its target share (20% < 25%)"
-    ],
-    "ranked": [
-      {
-        "renderId": "guess-character:attackontitan:ymir-fritz@en",
-        "contentType": "guess-character",
-        "animes": [
-          "attackontitan"
-        ],
-        "score": 96.67,
-        "reasons": [
-          "coldstart: novelty +25.0, jitter +5.7",
-          "+12 main character",
-          "+4 format below its target share (20% < 25%)"
-        ]
-      },
-      {
-        "renderId": "guess-character:dragonball:vegeta@en",
-        "contentType": "guess-character",
-        "animes": [
-          "dragonball"
-        ],
-        "score": 96.26,
-        "reasons": [
-          "coldstart: novelty +24.5, jitter +5.8",
-          "+12 main character",
-          "+4 format below its target share (20% < 25%)"
-        ]
-      },
-      {
-        "renderId": "guess-character:attackontitan:mikasa-ackerman@en",
-        "contentType": "guess-character",
-        "animes": [
-          "attackontitan"
-        ],
-        "score": 96.2,
-        "reasons": [
-          "coldstart: novelty +25.0, jitter +5.2",
-          "+12 main character",
-          "+4 format below its target share (20% < 25%)"
-        ]
-      },
-      {
-        "renderId": "guess-character:dragonball:piccolo@en",
-        "contentType": "guess-character",
-        "animes": [
-          "dragonball"
-        ],
-        "score": 96.08,
-        "reasons": [
-          "coldstart: novelty +24.5, jitter +5.6",
-          "+12 main character",
-          "+4 format below its target share (20% < 25%)"
-        ]
-      },
-      {
-        "renderId": "guess-character:attackontitan:hange-zoe@en",
-        "contentType": "guess-character",
-        "animes": [
-          "attackontitan"
-        ],
-        "score": 95.7,
-        "reasons": [
-          "coldstart: novelty +25.0, jitter +4.7",
-          "+12 main character",
-          "+4 format below its target share (20% < 25%)"
-        ]
-      },
-      {
-        "renderId": "guess-character:onepiece:nami@en",
-        "contentType": "guess-character",
-        "animes": [
-          "onepiece"
-        ],
-        "score": 95.36,
-        "reasons": [
-          "coldstart: novelty +24.0, jitter +5.4",
-          "+12 main character",
-          "+4 format below its target share (20% < 25%)"
-        ]
-      }
-    ],
-    "explanation": [
-      "Cold start: 0 scored video(s) < minimumSamples 8 → editorial/variety selection (performance not used yet).",
-      "hunterxhunter:kurapika, blackclover:yami-sukehiro excluded in every format (maxSameCharacterStreak 1).",
-      "Selected guess-character:attackontitan:ymir-fritz@en (guess-character, attackontitan) — coldstart, score 96.67 among 659 valid candidate(s)."
-    ]
-  },
-  "pick": {
-    "contentId": "guess-character:attackontitan:ymir-fritz",
-    "renderId": "guess-character:attackontitan:ymir-fritz@en",
-    "contentType": "guess-character",
-    "animes": [
-      "attackontitan"
-    ],
-    "characters": [
-      "attackontitan:ymir-fritz"
-    ],
-    "part": null,
-    "partCount": null,
-    "score": 96.67,
-    "reasons": [
-      "coldstart: novelty +25.0, jitter +5.7",
-      "+12 main character",
-      "+4 format below its target share (20% < 25%)"
-    ]
-  },
-  "request": {
-    "template": "guessCharacter",
-    "anime": "attackontitan",
-    "subject": "ymir-fritz",
-    "locale": "en",
-    "hook": "Guess the Attack on Titan character from the places they visited.",
-    "hookType": "challenge",
-    "hookId": "gc-challenge-1",
-    "cta": "Did you get it right?",
-    "ctaType": "comment-guess",
-    "selection": {
-      "mode": "coldstart",
-      "score": 96.67,
-      "seed": "feed94:h949ef937:samples0"
-    },
-    "notes": "growth selector (coldstart): coldstart: novelty +25.0, jitter +5.7; +12 main character; +4 format below its target share (20% < 25%)"
-  },
-  "alternatives": [
-    {
-      "renderId": "guess-character:dragonball:vegeta@en",
-      "contentType": "guess-character",
-      "score": 96.26
-    },
-    {
-      "renderId": "guess-character:attackontitan:mikasa-ackerman@en",
-      "contentType": "guess-character",
-      "score": 96.2
-    },
-    {
-      "renderId": "guess-character:dragonball:piccolo@en",
-      "contentType": "guess-character",
-      "score": 96.08
-    },
-    {
-      "renderId": "guess-character:attackontitan:hange-zoe@en",
-      "contentType": "guess-character",
-      "score": 95.7
-    },
-    {
-      "renderId": "guess-character:onepiece:nami@en",
-      "contentType": "guess-character",
-      "score": 95.36
-    }
-  ],
-  "eligible": 659
+  "seed": "",
+  "reason": "publish the existing render first: guess-character:attackontitan:ymir-fritz@en (it counts as today's video; no new content)",
+  "alternatives": [],
+  "rejected": {},
+  "considered": 0,
+  "eligible": 0,
+  "trace": null
 }

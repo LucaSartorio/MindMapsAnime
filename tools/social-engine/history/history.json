@@ -11833,6 +11833,84 @@
         }
       ]
     },
+    "guess-character:attackontitan:ymir-fritz@en": {
+      "renderId": "guess-character:attackontitan:ymir-fritz@en",
+      "contentId": "guess-character:attackontitan:ymir-fritz",
+      "template": "guessCharacter",
+      "anime": "attackontitan",
+      "subject": "ymir-fritz",
+      "locale": "en",
+      "variant": null,
+      "segment": null,
+      "segmentFingerprint": null,
+      "createdAt": "2026-12-20T15:06:58.397Z",
+      "updatedAt": "2026-12-20T15:07:47.048Z",
+      "renderStatus": "rendered",
+      "renderedAt": "2026-12-20T15:07:47.048Z",
+      "outputFile": "tools/social-engine/output/attackontitan_ymir-fritz_guess-character_en.mp4",
+      "manifestFile": "tools/social-engine/output/attackontitan_ymir-fritz_guess-character_en.manifest.json",
+      "sourceFile": "0100-attackontitan_ymir-fritz_guess-character_en.json",
+      "durationSeconds": 21,
+      "attempts": 1,
+      "lastError": null,
+      "artifact": {
+        "name": "animapverse-social-render-50641552623-1",
+        "runId": "50641552623",
+        "runAttempt": "1",
+        "runUrl": "https://github.com/LucaSartorio/MindMapsAnime/actions/runs/50641552623",
+        "video": "videos/attackontitan_ymir-fritz_guess-character_en.mp4",
+        "manifest": "manifests/attackontitan_ymir-fritz_guess-character_en.manifest.json",
+        "sha256": "aedb4459b18a206c5d1eab2d7cc82a299efe6b0dc203007a88fcc9161f25d0ad",
+        "cover": "covers/attackontitan_ymir-fritz_guess-character_en.cover.png",
+        "expiresAt": "2027-01-19T15:07:47.048Z"
+      },
+      "social": {
+        "contentType": "guess-character",
+        "animes": [
+          "attackontitan"
+        ],
+        "characters": [
+          "attackontitan:ymir-fritz"
+        ],
+        "characterNames": [
+          "Ymir Fritz"
+        ],
+        "part": null,
+        "partCount": null,
+        "hookType": "challenge",
+        "hookId": "gc-challenge-1",
+        "hook": "Guess the Attack on Titan character from the places they visited.",
+        "ctaType": "comment-guess",
+        "cta": "Did you get it right?",
+        "durationSeconds": 21,
+        "selection": {
+          "mode": "coldstart",
+          "score": 96.67,
+          "seed": "feed94:h949ef937:samples0"
+        },
+        "platformMetadata": {
+          "instagramCaption": "Guess the Attack on Titan character from the places they visited.\n\n4 places, one Attack on Titan character. Guess before the reveal!\n\nDid you get it right? Tell us how many places it took you 👇\n\nSave it for your next rewatch.\n\n#attackontitan #aot #anime #animemap #AniMapVerse",
+          "tiktokCaption": "Guess the Attack on Titan character from the places they visited. Did you get it right? Tell us how many places it took you 👇 #attackontitan #aot #anime #animemap #AniMapVerse",
+          "youtubeTitle": "Guess the Attack on Titan Character From the Places They Visited 🧱",
+          "youtubeDescription": "Guess the Attack on Titan character from the places they visited.\n\n4 places, one Attack on Titan character. Guess before the reveal!\n\nDid you get it right? Tell us how many places it took you 👇\n\nInteractive map: https://animapverse.com/en/attack-on-titan/map\n\n#attackontitan #aot #anime",
+          "facebookCaption": "Guess the Attack on Titan character from the places they visited.\n\n4 places, one Attack on Titan character. Guess before the reveal!\n\nDid you get it right? Tell us how many places it took you 👇\n\nInteractive map: https://animapverse.com/en/attack-on-titan/map",
+          "hashtags": [
+            "#attackontitan",
+            "#aot",
+            "#anime",
+            "#animemap",
+            "#AniMapVerse"
+          ],
+          "youtube": {
+            "madeForKids": false
+          },
+          "madeForKids": false
+        }
+      },
+      "publicationStatus": "notPublished",
+      "publishedAt": null,
+      "platforms": []
+    },
     "guess-character:attackontitan:zeke-yeager@en": {
       "renderId": "guess-character:attackontitan:zeke-yeager@en",
       "contentId": "guess-character:attackontitan:zeke-yeager",
