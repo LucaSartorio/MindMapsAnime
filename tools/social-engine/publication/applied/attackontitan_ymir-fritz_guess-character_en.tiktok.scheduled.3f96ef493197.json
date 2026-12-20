@@ -1,0 +1,31 @@
+{
+  "receiptId": "attackontitan_ymir-fritz_guess-character_en.tiktok.scheduled.3f96ef493197",
+  "outcome": "applied",
+  "transition": {
+    "from": "notScheduled",
+    "to": "scheduled"
+  },
+  "note": null,
+  "appliedAt": "2026-12-20T16:31:48.717Z",
+  "sourceFile": "20261220T162000Z-aot-character-quiz-en-tiktok-scheduled.json",
+  "run": {
+    "runId": "50650729306",
+    "runAttempt": "1",
+    "runUrl": "https://github.com/LucaSartorio/MindMapsAnime/actions/runs/50650729306",
+    "workflow": "Social publication state"
+  },
+  "receipt": {
+    "receiptVersion": 1,
+    "renderId": "guess-character:attackontitan:ymir-fritz@en",
+    "platform": "tiktok",
+    "provider": "metricool",
+    "status": "scheduled",
+    "scheduledFor": "2026-12-20T20:00:00+01:00",
+    "providerPostId": "477186223",
+    "providerPostUuid": "2541012579303834917",
+    "plannerUrl": "https://app.metricool.com/planner/calendar?blogId=6468337&openWithPostUuid=2541012579303834917",
+    "recordedAt": "2026-12-20T16:22:04.128Z",
+    "recordedBy": "chatgpt-work-publishing-agent",
+    "notes": "Verified narrated distribution derivative with unchanged encoded video stream, AAC narration and matching hosted media hash. Exact growth metadata and quiz reveal preserved."
+  }
+}

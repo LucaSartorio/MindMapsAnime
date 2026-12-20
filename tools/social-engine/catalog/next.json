@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-20T15:07:47.872Z",
-  "status": "backlog",
+  "generatedAt": "2026-12-20T16:31:48.740Z",
+  "status": "ready",
   "feedTail": [
     {
       "renderId": "character-journey:attackontitan:eren-yeager@en",
@@ -92,28 +92,480 @@
     "error": null
   },
   "backlog": {
-    "unpublished": [
-      {
-        "renderId": "guess-character:attackontitan:ymir-fritz@en",
-        "contentType": "guess-character",
-        "renderedAt": "2026-12-20T15:07:47.048Z",
-        "missing": [
-          "instagram",
-          "facebook",
-          "tiktok",
-          "youtube"
-        ]
-      }
-    ],
+    "unpublished": [],
     "unfinished": [],
     "inProgress": []
   },
   "mode": "coldstart",
-  "seed": "",
-  "reason": "publish the existing render first: guess-character:attackontitan:ymir-fritz@en (it counts as today's video; no new content)",
-  "alternatives": [],
-  "rejected": {},
-  "considered": 0,
-  "eligible": 0,
-  "trace": null
+  "seed": "feed95:guess-character:attackontitan:ymir-fritz@en:samples0",
+  "rejected": {
+    "JOURNEY_PART_ORDER": 31,
+    "MAX_SAME_CHARACTER_STREAK": 1
+  },
+  "considered": 725,
+  "trace": {
+    "traceVersion": 1,
+    "mode": "coldstart",
+    "seed": "feed95:guess-character:attackontitan:ymir-fritz@en:samples0",
+    "analytics": {
+      "coldStart": true,
+      "samples": 0,
+      "contents": 0,
+      "minimumSamples": 8
+    },
+    "recent": [
+      {
+        "renderId": "character-journey:attackontitan:eren-yeager@en",
+        "contentType": "character-journey",
+        "animes": [
+          "attackontitan"
+        ],
+        "characters": [
+          "attackontitan:eren-yeager"
+        ]
+      },
+      {
+        "renderId": "character-journey:blackclover:asta:part-02@en",
+        "contentType": "character-journey",
+        "animes": [
+          "blackclover"
+        ],
+        "characters": [
+          "blackclover:asta"
+        ]
+      },
+      {
+        "renderId": "character-versus:bleach:yasutora-chad-sado-vs-fullmetalalchemist-alphonse-elric@en",
+        "contentType": "character-versus",
+        "animes": [
+          "bleach",
+          "fullmetalalchemist"
+        ],
+        "characters": [
+          "bleach:yasutora-chad-sado",
+          "fullmetalalchemist:alphonse-elric"
+        ]
+      },
+      {
+        "renderId": "character-journey:onepiece:tony-tony-chopper:part-02@en",
+        "contentType": "character-journey",
+        "animes": [
+          "onepiece"
+        ],
+        "characters": [
+          "onepiece:tony-tony-chopper"
+        ]
+      },
+      {
+        "renderId": "character-versus:hunterxhunter:kurapika-vs-blackclover-yami-sukehiro@en",
+        "contentType": "character-versus",
+        "animes": [
+          "hunterxhunter",
+          "blackclover"
+        ],
+        "characters": [
+          "hunterxhunter:kurapika",
+          "blackclover:yami-sukehiro"
+        ]
+      },
+      {
+        "renderId": "guess-character:attackontitan:ymir-fritz@en",
+        "contentType": "guess-character",
+        "animes": [
+          "attackontitan"
+        ],
+        "characters": [
+          "attackontitan:ymir-fritz"
+        ]
+      }
+    ],
+    "constraints": {
+      "sameAnimeStreak": {
+        "animes": [
+          "attackontitan"
+        ],
+        "length": 1
+      },
+      "forcedAnimeRotation": false,
+      "blockedAnimes": [],
+      "blockedCharacters": [
+        "attackontitan:ymir-fritz"
+      ],
+      "characterCooldown": [
+        "attackontitan:eren-yeager",
+        "blackclover:asta",
+        "bleach:yasutora-chad-sado",
+        "fullmetalalchemist:alphonse-elric",
+        "onepiece:tony-tony-chopper",
+        "hunterxhunter:kurapika",
+        "blackclover:yami-sukehiro",
+        "attackontitan:ymir-fritz"
+      ],
+      "contentTypeStreak": {
+        "contentType": "guess-character",
+        "length": 1
+      }
+    },
+    "hardRulesTriggered": {
+      "JOURNEY_PART_ORDER": 31,
+      "MAX_SAME_CHARACTER_STREAK": 1
+    },
+    "candidates": {
+      "considered": 725,
+      "eligible": 693,
+      "byContentType": {
+        "character-journey": {
+          "considered": 407,
+          "eligible": 375
+        },
+        "guess-character": {
+          "considered": 69,
+          "eligible": 69
+        },
+        "character-versus": {
+          "considered": 249,
+          "eligible": 249
+        }
+      }
+    },
+    "excluded": [
+      {
+        "renderId": "character-journey:attackontitan:ymir-fritz@en",
+        "contentType": "character-journey",
+        "animes": [
+          "attackontitan"
+        ],
+        "characters": [
+          "attackontitan:ymir-fritz"
+        ],
+        "reasons": [
+          "MAX_SAME_CHARACTER_STREAK"
+        ],
+        "messages": [
+          "character streak: attackontitan:ymir-fritz is in the last 1 item(s) (max 1)"
+        ],
+        "potentialScore": 62
+      },
+      {
+        "renderId": "character-journey:blackclover:noelle-silva:part-02@en",
+        "contentType": "character-journey",
+        "animes": [
+          "blackclover"
+        ],
+        "characters": [
+          "blackclover:noelle-silva"
+        ],
+        "reasons": [
+          "JOURNEY_PART_ORDER"
+        ],
+        "messages": [
+          "sequence: Part 2 before Part 1 (never publish parts out of order)"
+        ],
+        "potentialScore": 62
+      },
+      {
+        "renderId": "character-journey:blackclover:yami-sukehiro:part-02@en",
+        "contentType": "character-journey",
+        "animes": [
+          "blackclover"
+        ],
+        "characters": [
+          "blackclover:yami-sukehiro"
+        ],
+        "reasons": [
+          "JOURNEY_PART_ORDER"
+        ],
+        "messages": [
+          "sequence: Part 2 before Part 1 (never publish parts out of order)"
+        ],
+        "potentialScore": 62
+      },
+      {
+        "renderId": "character-journey:bleach:byakuya-kuchiki:part-02@en",
+        "contentType": "character-journey",
+        "animes": [
+          "bleach"
+        ],
+        "characters": [
+          "bleach:byakuya-kuchiki"
+        ],
+        "reasons": [
+          "JOURNEY_PART_ORDER"
+        ],
+        "messages": [
+          "sequence: Part 2 before Part 1 (never publish parts out of order)"
+        ],
+        "potentialScore": 62
+      },
+      {
+        "renderId": "character-journey:bleach:ichigo-kurosaki:part-02@en",
+        "contentType": "character-journey",
+        "animes": [
+          "bleach"
+        ],
+        "characters": [
+          "bleach:ichigo-kurosaki"
+        ],
+        "reasons": [
+          "JOURNEY_PART_ORDER"
+        ],
+        "messages": [
+          "sequence: Part 2 before Part 1 (never publish parts out of order)"
+        ],
+        "potentialScore": 62
+      },
+      {
+        "renderId": "character-journey:bleach:ichigo-kurosaki:part-03@en",
+        "contentType": "character-journey",
+        "animes": [
+          "bleach"
+        ],
+        "characters": [
+          "bleach:ichigo-kurosaki"
+        ],
+        "reasons": [
+          "JOURNEY_PART_ORDER"
+        ],
+        "messages": [
+          "sequence: Part 3 before Part 2 (never publish parts out of order)"
+        ],
+        "potentialScore": 62
+      },
+      {
+        "renderId": "character-journey:bleach:ichigo-kurosaki:part-04@en",
+        "contentType": "character-journey",
+        "animes": [
+          "bleach"
+        ],
+        "characters": [
+          "bleach:ichigo-kurosaki"
+        ],
+        "reasons": [
+          "JOURNEY_PART_ORDER"
+        ],
+        "messages": [
+          "sequence: Part 4 before Part 3 (never publish parts out of order)"
+        ],
+        "potentialScore": 62
+      },
+      {
+        "renderId": "character-journey:bleach:orihime-inoue:part-02@en",
+        "contentType": "character-journey",
+        "animes": [
+          "bleach"
+        ],
+        "characters": [
+          "bleach:orihime-inoue"
+        ],
+        "reasons": [
+          "JOURNEY_PART_ORDER"
+        ],
+        "messages": [
+          "sequence: Part 2 before Part 1 (never publish parts out of order)"
+        ],
+        "potentialScore": 62
+      },
+      {
+        "renderId": "character-journey:bleach:renji-abarai:part-02@en",
+        "contentType": "character-journey",
+        "animes": [
+          "bleach"
+        ],
+        "characters": [
+          "bleach:renji-abarai"
+        ],
+        "reasons": [
+          "JOURNEY_PART_ORDER"
+        ],
+        "messages": [
+          "sequence: Part 2 before Part 1 (never publish parts out of order)"
+        ],
+        "potentialScore": 62
+      },
+      {
+        "renderId": "character-journey:bleach:rukia-kuchiki:part-02@en",
+        "contentType": "character-journey",
+        "animes": [
+          "bleach"
+        ],
+        "characters": [
+          "bleach:rukia-kuchiki"
+        ],
+        "reasons": [
+          "JOURNEY_PART_ORDER"
+        ],
+        "messages": [
+          "sequence: Part 2 before Part 1 (never publish parts out of order)"
+        ],
+        "potentialScore": 62
+      }
+    ],
+    "status": "selected",
+    "selectedId": "character-journey:naruto:sakura-haruno:part-01",
+    "renderId": "character-journey:naruto:sakura-haruno:part-01@en",
+    "contentType": "character-journey",
+    "animes": [
+      "naruto"
+    ],
+    "characters": [
+      "naruto:sakura-haruno"
+    ],
+    "score": 93.28,
+    "base": 77.28,
+    "reasons": [
+      "coldstart: novelty +21.5, jitter +5.8",
+      "+12 main character",
+      "+4 format below its target share (40% < 50%)"
+    ],
+    "ranked": [
+      {
+        "renderId": "character-journey:naruto:sakura-haruno:part-01@en",
+        "contentType": "character-journey",
+        "animes": [
+          "naruto"
+        ],
+        "score": 93.28,
+        "reasons": [
+          "coldstart: novelty +21.5, jitter +5.8",
+          "+12 main character",
+          "+4 format below its target share (40% < 50%)"
+        ]
+      },
+      {
+        "renderId": "character-journey:dragonball:vegeta:part-01@en",
+        "contentType": "character-journey",
+        "animes": [
+          "dragonball"
+        ],
+        "score": 92.77,
+        "reasons": [
+          "coldstart: novelty +21.0, jitter +5.8",
+          "+12 main character",
+          "+4 format below its target share (40% < 50%)"
+        ]
+      },
+      {
+        "renderId": "character-journey:bleach:ulquiorra-cifer@en",
+        "contentType": "character-journey",
+        "animes": [
+          "bleach"
+        ],
+        "score": 92.61,
+        "reasons": [
+          "coldstart: novelty +21.0, jitter +5.6",
+          "+12 main character",
+          "+4 format below its target share (40% < 50%)"
+        ]
+      },
+      {
+        "renderId": "character-journey:bleach:yhwach@en",
+        "contentType": "character-journey",
+        "animes": [
+          "bleach"
+        ],
+        "score": 92.56,
+        "reasons": [
+          "coldstart: novelty +21.0, jitter +5.6",
+          "+12 main character",
+          "+4 format below its target share (40% < 50%)"
+        ]
+      },
+      {
+        "renderId": "character-journey:hunterxhunter:leorio-paradinight@en",
+        "contentType": "character-journey",
+        "animes": [
+          "hunterxhunter"
+        ],
+        "score": 92.45,
+        "reasons": [
+          "coldstart: novelty +21.5, jitter +5.0",
+          "+12 main character",
+          "+4 format below its target share (40% < 50%)"
+        ]
+      },
+      {
+        "renderId": "character-journey:dragonball:piccolo:part-01@en",
+        "contentType": "character-journey",
+        "animes": [
+          "dragonball"
+        ],
+        "score": 92.13,
+        "reasons": [
+          "coldstart: novelty +21.0, jitter +5.1",
+          "+12 main character",
+          "+4 format below its target share (40% < 50%)"
+        ]
+      }
+    ],
+    "explanation": [
+      "Cold start: 0 scored video(s) < minimumSamples 8 → editorial/variety selection (performance not used yet).",
+      "attackontitan:ymir-fritz excluded in every format (maxSameCharacterStreak 1).",
+      "Selected character-journey:naruto:sakura-haruno:part-01@en (character-journey, naruto) — coldstart, score 93.28 among 693 valid candidate(s)."
+    ]
+  },
+  "pick": {
+    "contentId": "character-journey:naruto:sakura-haruno:part-01",
+    "renderId": "character-journey:naruto:sakura-haruno:part-01@en",
+    "contentType": "character-journey",
+    "animes": [
+      "naruto"
+    ],
+    "characters": [
+      "naruto:sakura-haruno"
+    ],
+    "part": 1,
+    "partCount": 2,
+    "score": 93.28,
+    "reasons": [
+      "coldstart: novelty +21.5, jitter +5.8",
+      "+12 main character",
+      "+4 format below its target share (40% < 50%)"
+    ]
+  },
+  "request": {
+    "template": "characterJourney",
+    "anime": "naruto",
+    "subject": "sakura-haruno",
+    "segment": "part-01",
+    "locale": "en",
+    "hook": "Sakura Haruno visited 11 places across Naruto.",
+    "hookType": "fact",
+    "hookId": "cj-fact-1",
+    "cta": "Follow for Part 2.",
+    "ctaType": "follow-next-part",
+    "selection": {
+      "mode": "coldstart",
+      "score": 93.28,
+      "seed": "feed95:guess-character:attackontitan:ymir-fritz@en:samples0"
+    },
+    "notes": "growth selector (coldstart): coldstart: novelty +21.5, jitter +5.8; +12 main character; +4 format below its target share (40% < 50%)"
+  },
+  "alternatives": [
+    {
+      "renderId": "character-journey:dragonball:vegeta:part-01@en",
+      "contentType": "character-journey",
+      "score": 92.77
+    },
+    {
+      "renderId": "character-journey:bleach:ulquiorra-cifer@en",
+      "contentType": "character-journey",
+      "score": 92.61
+    },
+    {
+      "renderId": "character-journey:bleach:yhwach@en",
+      "contentType": "character-journey",
+      "score": 92.56
+    },
+    {
+      "renderId": "character-journey:hunterxhunter:leorio-paradinight@en",
+      "contentType": "character-journey",
+      "score": 92.45
+    },
+    {
+      "renderId": "character-journey:dragonball:piccolo:part-01@en",
+      "contentType": "character-journey",
+      "score": 92.13
+    }
+  ],
+  "eligible": 693
 }

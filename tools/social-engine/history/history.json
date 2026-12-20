@@ -11844,7 +11844,7 @@
       "segment": null,
       "segmentFingerprint": null,
       "createdAt": "2026-12-20T15:06:58.397Z",
-      "updatedAt": "2026-12-20T15:07:47.048Z",
+      "updatedAt": "2026-12-20T16:31:48.717Z",
       "renderStatus": "rendered",
       "renderedAt": "2026-12-20T15:07:47.048Z",
       "outputFile": "tools/social-engine/output/attackontitan_ymir-fritz_guess-character_en.mp4",
@@ -11907,9 +11907,86 @@
           "madeForKids": false
         }
       },
-      "publicationStatus": "notPublished",
+      "publicationStatus": "scheduled",
       "publishedAt": null,
-      "platforms": []
+      "platforms": [
+        {
+          "platform": "instagram",
+          "provider": "metricool",
+          "status": "scheduled",
+          "scheduledFor": "2026-12-20T20:00:00+01:00",
+          "scheduledAt": "2026-12-20T16:22:00.740Z",
+          "publishedAt": null,
+          "failedAt": null,
+          "providerPostId": "477186056",
+          "providerPostUuid": "3273592492662736292",
+          "plannerUrl": "https://app.metricool.com/planner/calendar?blogId=6468337&openWithPostUuid=3273592492662736292",
+          "publicUrl": null,
+          "lastError": null,
+          "attempts": 1,
+          "receipts": [
+            "attackontitan_ymir-fritz_guess-character_en.instagram.scheduled.26bff1494656"
+          ],
+          "updatedAt": "2026-12-20T16:31:48.717Z"
+        },
+        {
+          "platform": "facebook",
+          "provider": "metricool",
+          "status": "scheduled",
+          "scheduledFor": "2026-12-20T20:00:00+01:00",
+          "scheduledAt": "2026-12-20T16:22:02.069Z",
+          "publishedAt": null,
+          "failedAt": null,
+          "providerPostId": "477186114",
+          "providerPostUuid": "-1390242804392245345",
+          "plannerUrl": "https://app.metricool.com/planner/calendar?blogId=6468337&openWithPostUuid=-1390242804392245345",
+          "publicUrl": null,
+          "lastError": null,
+          "attempts": 1,
+          "receipts": [
+            "attackontitan_ymir-fritz_guess-character_en.facebook.scheduled.ed298a6c7f63"
+          ],
+          "updatedAt": "2026-12-20T16:31:48.717Z"
+        },
+        {
+          "platform": "tiktok",
+          "provider": "metricool",
+          "status": "scheduled",
+          "scheduledFor": "2026-12-20T20:00:00+01:00",
+          "scheduledAt": "2026-12-20T16:22:04.128Z",
+          "publishedAt": null,
+          "failedAt": null,
+          "providerPostId": "477186223",
+          "providerPostUuid": "2541012579303834917",
+          "plannerUrl": "https://app.metricool.com/planner/calendar?blogId=6468337&openWithPostUuid=2541012579303834917",
+          "publicUrl": null,
+          "lastError": null,
+          "attempts": 1,
+          "receipts": [
+            "attackontitan_ymir-fritz_guess-character_en.tiktok.scheduled.3f96ef493197"
+          ],
+          "updatedAt": "2026-12-20T16:31:48.717Z"
+        },
+        {
+          "platform": "youtube",
+          "provider": "metricool",
+          "status": "scheduled",
+          "scheduledFor": "2026-12-20T20:00:00+01:00",
+          "scheduledAt": "2026-12-20T16:22:03.097Z",
+          "publishedAt": null,
+          "failedAt": null,
+          "providerPostId": "477186176",
+          "providerPostUuid": "-3377262272058668715",
+          "plannerUrl": "https://app.metricool.com/planner/calendar?blogId=6468337&openWithPostUuid=-3377262272058668715",
+          "publicUrl": null,
+          "lastError": null,
+          "attempts": 1,
+          "receipts": [
+            "attackontitan_ymir-fritz_guess-character_en.youtube.scheduled.8a9140375fda"
+          ],
+          "updatedAt": "2026-12-20T16:31:48.717Z"
+        }
+      ]
     },
     "guess-character:attackontitan:zeke-yeager@en": {
       "renderId": "guess-character:attackontitan:zeke-yeager@en",
