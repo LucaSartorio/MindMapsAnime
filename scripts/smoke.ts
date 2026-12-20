@@ -969,6 +969,101 @@ async function main() {
       console.log(`${ok ? '✓' : '✗'} scroll-spy home: top=${homeTop} · Discover=${discoverOn} (Home ${homeOff}) · ritorno Home=${homeBack} Discover=${discoverOff}`);
     }
 
+    // Scroll alla navigazione (telefono, `#app-scroll` resta montato fra le rotte): dal fondo di una pagina il link a
+    // un'altra si apre in cima; Indietro ripristina la posizione; un'ancora della timeline porta all'evento; aprire
+    // una scheda (`?character=`) non sposta la pagina. Più: nessuna scrollbar orizzontale nelle griglie a 320 px.
+    {
+      const sctx = await browser.newContext({ viewport: { width: 320, height: 700 }, isMobile: true, hasTouch: true });
+      await sctx.addInitScript({
+        content: `try{localStorage.setItem('animeInteractiveMaps.cookieConsent',JSON.stringify({necessary:true,analytics:false,timestamp:new Date().toISOString(),version:2}));localStorage.setItem('animeInteractiveMaps.onboarding.v1','1')}catch(e){}`,
+      });
+      const sp = await sctx.newPage();
+      const top = () => sp.evaluate(() => Math.round(document.getElementById('app-scroll')?.scrollTop ?? -1));
+      // Griglie: nessun contenitore della pagina più largo dello schermo (card `cv-auto` non ancora disegnate incluse).
+      await sp.goto(`${BASE}/it/attack-on-titan/characters`, { waitUntil: 'networkidle', timeout: 30_000 });
+      const wide = await sp.evaluate(() =>
+        [...document.querySelectorAll<HTMLElement>('#app-scroll, #app-scroll *')].filter((e) => {
+          const s = getComputedStyle(e);
+          return (s.overflowX === 'auto' || s.overflowX === 'scroll') && e.scrollWidth > e.clientWidth + 1 && s.scrollbarWidth !== 'none' && !e.closest('svg');
+        }).length,
+      );
+      // Scheda via query dal fondo: la pagina sotto resta dov'è.
+      await sp.evaluate(() => { const s = document.getElementById('app-scroll')!; s.scrollTop = s.scrollHeight - s.clientHeight * 2; });
+      await sp.waitForTimeout(300);
+      const listTop = await top();
+      // Tocco su una card già interamente visibile (come un utente: nessuno scroll automatico prima del tap).
+      const tapAt = await sp.evaluate(() => {
+        const vh = window.innerHeight;
+        const a = [...document.querySelectorAll<HTMLAnchorElement>('main ul a[href^="/it/attack-on-titan/characters/"]')]
+          .map((x) => ({ x, r: x.getBoundingClientRect() }))
+          .filter(({ r }) => r.height > 0 && r.top > 80 && r.bottom < vh - 80)
+          .at(-1);
+        return a ? { x: a.r.left + a.r.width / 2, y: a.r.top + a.r.height / 2 } : null;
+      });
+      if (tapAt) await sp.touchscreen.tap(tapAt.x, tapAt.y);
+      await sp.waitForURL(/\?character=/, { timeout: 10_000 }).catch(() => {});
+      await sp.waitForTimeout(500);
+      const modalKeeps = Math.abs((await top()) - listTop) < 4 && (await sp.locator('[role="dialog"]').count()) >= 1;
+      await sp.keyboard.press('Escape');
+      await sp.waitForTimeout(300);
+      // Link a un'altra pagina dal fondo (footer): si apre in cima.
+      const footerLink = sp.locator('footer a[href="/it/about"]:visible').first();
+      await footerLink.scrollIntoViewIfNeeded();
+      await sp.waitForTimeout(200);
+      const beforeNav = await top();
+      // Card in cima all'area di scroll e sua distanza dal bordo.
+      const topCard = () =>
+        sp.evaluate(() => {
+          const s = document.getElementById('app-scroll')!.getBoundingClientRect();
+          const first = [...document.querySelectorAll<HTMLAnchorElement>('main ul a[href]')].find((a) => a.getBoundingClientRect().bottom > s.top + 1);
+          return first ? { href: first.getAttribute('href'), offset: Math.round(first.getBoundingClientRect().top - s.top) } : null;
+        });
+      await footerLink.click();
+      await sp.waitForURL('**/it/about', { timeout: 10_000 }).catch(() => {});
+      await sp.waitForTimeout(500);
+      const newTop = await top();
+      // Indietro (da metà elenco, via il logo dell'header): in cima all'area di scroll c'è di nuovo la stessa card.
+      await sp.goBack();
+      await sp.waitForURL('**/it/attack-on-titan/characters**', { timeout: 10_000 }).catch(() => {});
+      await sp.waitForTimeout(1000);
+      // Scorre come un utente (rotella): a metà elenco.
+      const dy = await sp.evaluate(() => { const s = document.getElementById('app-scroll')!; return Math.round(s.scrollHeight * 0.45 - s.scrollTop); });
+      await sp.mouse.move(160, 400);
+      await sp.mouse.wheel(0, dy);
+      await sp.waitForTimeout(600);
+      const cardBefore = await topCard();
+      await sp.locator('header a[href="/it"]').first().click();
+      await sp.waitForURL(/\/it$/, { timeout: 10_000 }).catch(() => {});
+      await sp.waitForTimeout(500);
+      const homeTop = await top();
+      await sp.goBack();
+      await sp.waitForURL('**/it/attack-on-titan/characters**', { timeout: 10_000 }).catch(() => {});
+      await sp.waitForTimeout(800);
+      const backTop = await top();
+      const cardAfter = await topCard();
+      const restored = !!cardBefore && cardAfter?.href === cardBefore.href && Math.abs(cardAfter.offset - cardBefore.offset) < 40;
+      // Ancora della timeline da una scheda: l'evento è in cima all'area di scroll.
+      await sp.goto(`${BASE}/it/one-piece/characters/monkey-d-luffy`, { waitUntil: 'networkidle', timeout: 30_000 });
+      const ev = sp.locator('main a[href*="/timeline"][href*="#event-"]').first();
+      const evHref = (await ev.getAttribute('href').catch(() => null)) ?? '';
+      await ev.scrollIntoViewIfNeeded().catch(() => {});
+      await ev.click().catch(() => {});
+      await sp.waitForURL((u) => u.hash.startsWith('#event-'), { timeout: 10_000 }).catch(() => {});
+      await sp.waitForTimeout(800);
+      const evPos = await sp.evaluate((id) => {
+        const t = document.getElementById(id);
+        const s = document.getElementById('app-scroll');
+        return t && s ? Math.round(t.getBoundingClientRect().top - s.getBoundingClientRect().top) : null;
+      }, decodeURIComponent(evHref.split('#')[1] ?? ''));
+      const anchorOk = evPos !== null && evPos >= -2 && evPos < 200;
+      const ok = wide === 0 && !!tapAt && modalKeeps && beforeNav > 0 && newTop === 0 && homeTop === 0 && restored && anchorOk;
+      if (!ok) failures += 1;
+      console.log(
+        `${ok ? '✓' : '✗'} scroll alla navigazione (320 px): scrollbar orizzontali=${wide} · scheda senza salto=${modalKeeps} · nuova pagina in cima=${newTop} (da ${beforeNav}) · home in cima=${homeTop} · Indietro=${backTop} stessa card in cima=${restored} (${cardBefore?.href ?? '-'} ${cardBefore?.offset ?? ''}→${cardAfter?.offset ?? ''}) · ancora timeline=${evPos}`,
+      );
+      await sctx.close();
+    }
+
     // Selettore lingua: dalla pagina entità EN a quella IT equivalente.
     {
       await page.goto(`${BASE}/en/naruto/characters/itachi-uchiha`, { waitUntil: 'networkidle', timeout: 30_000 });

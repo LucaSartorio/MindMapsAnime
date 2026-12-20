@@ -460,7 +460,14 @@ function ModuleTile({ m, format, seeAll, span }: { m: BentoModule; format: Intl.
         <span className="font-sans text-2xl font-bold leading-none tabular-nums text-fg-strong">{format.format(m.count)}</span>
       </span>
       <span className="mt-4 font-mono text-[11px] uppercase tracking-[0.13em] text-wa-text">{m.kicker}</span>
-      <span className="mt-1 font-sans text-lg font-bold leading-tight text-fg-strong sm:text-xl">{m.name}</span>
+      {/* Nomi lunghi in una sola parola («Konohagakure») nelle tessere a due colonne sotto ~360 px: vanno a capo
+          invece di sbordare (stile inline, nessuna classe nuova nel CSS). */}
+      <span
+        className="mt-1 font-sans text-lg font-bold leading-tight text-fg-strong sm:text-xl"
+        style={{ overflowWrap: 'anywhere', hyphens: 'auto' }}
+      >
+        {m.name}
+      </span>
       <span className="mt-auto pt-4 text-sm font-semibold text-wa-text">{seeAll} →</span>
     </Link>
   );

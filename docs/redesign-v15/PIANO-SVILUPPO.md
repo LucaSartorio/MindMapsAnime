@@ -1999,6 +1999,64 @@ Nessuna modifica al design e nessuna nuova funzionalità.
 - Merge di prova con `main`: nessun conflitto.
 - Budget e baseline invariati.
 
+## Correzioni da segnalazioni degli utenti (20 dicembre 2026; PR #446 ancora aperta)
+
+**Segnalazione:**
+- «alcune card sono troppo grandi e compare la scrollbar orizzontale»;
+- «alcune ancore sono da sistemare»;
+- su telefono, cliccando un personaggio in fondo alla pagina si resta in basso.
+
+Tutti e tre i bug c'erano già su `main`; non nascono dal redesign.
+
+**1. Scrollbar orizzontale nelle griglie di card**
+- Causa: `.cv-auto` (`content-visibility: auto`, sui `li` delle liste) aveva `contain-intrinsic-size: auto 320px`.
+  Il valore valeva per entrambi gli assi, quindi le card non ancora disegnate erano larghe 320 px e allargavano la
+  colonna della griglia.
+- Effetto: il contenitore interno di `WorldLayout` arrivava a 336 px su 320 e mostrava la scrollbar orizzontale in
+  71 pagine mondo campionate (tutti i mondi, liste e panoramiche).
+- Correzione: `contain-intrinsic-size: none auto 320px`. Resta stimata solo l'altezza, che serve alla stabilità
+  dello scroll verticale.
+- Nella panoramica, la tessera Bento con un nome lungo in una sola parola («Konohagakure») sbordava a 320 px. Ora il
+  nome va a capo (`overflowWrap: anywhere` con `hyphens: auto`, stile inline senza CSS nuovo).
+
+**2. e 3. Scroll alla navigazione e ancore**
+- Causa: la pagina scorre in `#app-scroll` (o in `<main>` sulla mappa), che resta montato fra le rotte. Nessuno lo
+  riportava in cima.
+  - Una nuova pagina si apriva quindi all'altezza della precedente: in fondo, su telefono.
+  - I link `…/timeline#event-…` non portavano all'evento.
+- Correzione: nuovo hook `useRouteScroll` (`src/components/layout/`), usato da `AppShell`:
+  - cambio di percorso: in cima, oppure sull'ancora dell'URL;
+  - Indietro/Avanti: torna dove la voce era stata lasciata. Il ripristino è ancorato al link che stava in cima,
+    perché con `content-visibility` lo stesso `scrollTop` cadrebbe su un'altra card;
+  - cambio della sola query (schede `?character=…`, filtri): nessuno scroll;
+  - primo render: niente, l'ancora la gestisce il browser.
+- Il riallineamento dura al massimo ~0,5 s e si ferma a qualsiasi input dell'utente.
+- SSR invariato: l'hook non rende nulla e usa il layout effect isomorfo.
+
+**Verifiche (script Playwright su `preview:static`)**
+
+| Verifica | Prima | Dopo |
+| --- | --- | --- |
+| Scrollbar orizzontali, 241 pagine × 320/360/640/700/1024 | 71 pagine a 320 px | 0 nelle griglie |
+| Ancore del sito (28 link, mobile e desktop, partendo dal fondo) | 4 ✗ (eventi della timeline) | 28/28 |
+| Ancore aperte da zero | — | 6/6 |
+| Navigazione dal fondo (footer → nuova pagina) | `scrollTop` 2951 | 0 |
+| Schede (108 aperte a 320/390/1280) | — | nessun overflow |
+
+- Restano due casi voluti:
+  - l'albero genealogico scorre in orizzontale nella sua cornice (alberi fino a 1892 px, es. famiglia Charlotte);
+  - il popover della guida della mappa sta nello schermo (12–308 px su 320).
+- Smoke: nuovo scenario «scroll alla navigazione (320 px)» con sei controlli:
+  - nessuna scrollbar orizzontale;
+  - una scheda aperta con un tocco non sposta la pagina;
+  - una nuova pagina si apre in cima, dal fondo e dal logo;
+  - Indietro rimette in cima la stessa card;
+  - l'ancora della timeline porta all'evento.
+- `npm run smoke`: 159 ✓ 0 ✗.
+  - `seo:check` OK.
+  - `perf:budget` OK: home 165,6, world 221,2, map 509,3 KiB (+0,4 KiB per l'hook); CSS 12,8 invariato.
+- `audit:a11y`: 56/56, 0 violazioni. `audit:contrast`: 0 insufficienti.
+
 ## Milestone applicative (solo dopo gate M0/M1)
 
 | M | Scope | Owner/reviewer | Gate aggiuntivo |

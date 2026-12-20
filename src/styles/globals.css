@@ -86,9 +86,12 @@ html[data-cookie-consent] [data-cookie-banner-prerender] {
   display: none;
 }
 
+/* Solo l'altezza è stimata (`none` sulla larghezza): con `auto 320px` su entrambi gli assi una card non ancora
+   disegnata valeva 320 px anche in larghezza, allargava la colonna della griglia e sotto ~360 px (o con colonne
+   strette) compariva la scrollbar orizzontale. Le card occupano comunque la larghezza della loro colonna. */
 .cv-auto {
   content-visibility: auto;
-  contain-intrinsic-size: auto 320px;
+  contain-intrinsic-size: none auto 320px;
 }
 
 /* Stili globali per Anime Interactive Maps */
