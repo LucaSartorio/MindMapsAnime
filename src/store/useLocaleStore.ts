@@ -57,6 +57,19 @@ async function applyLocale(locale: SupportedLocale, persist: boolean): Promise<v
   if (request === latestRequest) setLocaleNow(locale);
 }
 
+/**
+ * Scelta esplicita di una lingua le cui risorse sono GIÀ caricate (selettore, dopo `ensureLocaleResources`): la
+ * applica e la salva subito, nello stesso tick della navigazione verso il prefisso giusto, e invalida le richieste
+ * ancora in corso. Con `setLocale` (asincrono) la navigazione poteva arrivare prima della lingua: la nuova pagina
+ * `/en` riallineava allora l'interfaccia all'URL e la scelta (ja, de) andava persa.
+ */
+export function chooseLoadedLocale(locale: SupportedLocale): void {
+  ++latestRequest;
+  ++latestChoice;
+  persistLocale(locale);
+  setLocaleNow(locale);
+}
+
 // Snapshot SSR = stato corrente: la lingua è impostata prima del primo render
 // (pre-rendering e main.tsx), vedi `createSnapshotStore`.
 export const useLocaleStore = createSnapshotStore<LocaleState>(() => ({

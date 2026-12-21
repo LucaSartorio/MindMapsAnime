@@ -75,6 +75,25 @@ export function useRouteScroll() {
   const prev = useRef<{ pathname: string; hash: string } | null>(null);
   const keyRef = useRef(location.key);
 
+  // Clic su un link alla pagina CORRENTE senza ancora («Home» o il logo sulla home, anche da `#multiverse`): come per
+  // un link normale del browser si torna in cima. Solo i clic veri: le riscritture della query fatte dal codice
+  // (`ModalDeepLink`, `replace`) non spostano mai la pagina. In fase di CATTURA: il router aggiorna `location` in
+  // modo sincrono nel suo gestore del clic, e dopo un link verso un'altra pagina sembrerebbe «la pagina corrente».
+  useEffect(() => {
+    const onClick = (e: MouseEvent) => {
+      if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+      const a = (e.target as Element | null)?.closest?.('a[href]') as HTMLAnchorElement | null;
+      if (!a || (a.target && a.target !== '_self') || a.hasAttribute('download')) return;
+      const url = new URL(a.href, window.location.href);
+      if (url.origin !== window.location.origin || url.hash) return;
+      if (url.pathname !== window.location.pathname || url.search !== window.location.search) return;
+      const el = scroller();
+      if (el) el.scrollTop = 0;
+    };
+    document.addEventListener('click', onClick, { capture: true });
+    return () => document.removeEventListener('click', onClick, { capture: true });
+  }, []);
+
   // Memorizza la posizione della voce corrente mentre l'utente scorre (gli eventi di scroll non risalgono: capture),
   // al massimo una volta per fotogramma.
   useEffect(() => {

@@ -1115,6 +1115,90 @@ async function main() {
       await page.evaluate(() => localStorage.setItem('animeInteractiveMaps.locale', 'en'));
     }
 
+    // Cambio lingua al primo colpo anche verso le lingue solo-UI: it → ja passa a /en con l'interfaccia in
+    // giapponese (prima la pagina /en riallineava l'interfaccia all'URL e restava l'inglese), poi ritorno.
+    // Ogni passo: URL della stessa pagina nel prefisso giusto, `<html lang>`, etichetta del selettore, preferenza.
+    {
+      const lctx = await browser.newContext({ viewport: { width: 1280, height: 800 } });
+      await lctx.addInitScript(
+        `try{localStorage.setItem('animeInteractiveMaps.cookieConsent',JSON.stringify({necessary:true,analytics:false,timestamp:new Date().toISOString(),version:2}));localStorage.setItem('animeInteractiveMaps.onboarding.v1','1')}catch(e){}`,
+      );
+      const lp = await lctx.newPage();
+      const SEO_OF: Record<string, string> = { it: 'it', en: 'en', es: 'es', fr: 'fr', ja: 'en', de: 'en' };
+      const ORDER = ['it', 'en', 'ja', 'fr', 'de', 'es'];
+      const path = '/one-piece/characters/monkey-d-luffy';
+      await lp.goto(`${BASE}/it${path}`, { waitUntil: 'networkidle', timeout: 30_000 });
+      const steps: string[] = [];
+      let okSwitch = true;
+      for (const target of ['ja', 'it', 'de', 'es', 'ja', 'fr', 'de', 'en', 'it']) {
+        const btn = lp.locator('header button[aria-haspopup="listbox"]').filter({ hasText: /^\s*(IT|EN|JA|FR|DE|ES)\b/ }).first();
+        const box = lp.locator('[role=listbox]').filter({ has: lp.locator('[role=option]') }).last();
+        for (let i = 0; i < 6 && !(await box.isVisible()); i++) {
+          await btn.click();
+          await lp.waitForTimeout(200);
+        }
+        await box.locator('[role=option]').nth(ORDER.indexOf(target)).click({ timeout: 5_000 });
+        const want = `/${SEO_OF[target]}${path}`;
+        const settled = await lp
+          .waitForFunction(
+            ([w, t]) =>
+              location.pathname === w &&
+              document.documentElement.lang === t &&
+              localStorage.getItem('animeInteractiveMaps.locale') === t &&
+              [...document.querySelectorAll('header button[aria-haspopup="listbox"]')].some((b) => (b.textContent ?? '').trim().startsWith(t.toUpperCase())),
+            [want, target] as const,
+            { timeout: 6_000 },
+          )
+          .then(() => true, () => false);
+        // Deve restare così (nessun riallineamento ritardato all'URL).
+        await lp.waitForTimeout(500);
+        const still = await lp.evaluate(([w, t]) => location.pathname === w && document.documentElement.lang === t, [want, target] as const);
+        const ok = settled && still;
+        if (!ok) okSwitch = false;
+        steps.push(`${target}${ok ? '' : `✗(${new URL(lp.url()).pathname}, ${await lp.evaluate(() => document.documentElement.lang)})`}`);
+      }
+      if (!okSwitch) failures += 1;
+      console.log(`${okSwitch ? '✓' : '✗'} cambio lingua al primo colpo (anche solo-UI ja/de): it → ${steps.join(' → ')}`);
+      await lctx.close();
+    }
+
+    // «Home» nella barra in basso (mobile) dalla home già aperta, anche da `#multiverse-heading` o dopo aver scorso:
+    // torna in cima, in tutte le lingue con URL. L'apertura di una scheda non sposta la pagina (scenario 320 px).
+    {
+      const hctx = await browser.newContext({ viewport: { width: 390, height: 780 }, isMobile: true, hasTouch: true });
+      await hctx.addInitScript(
+        `try{localStorage.setItem('animeInteractiveMaps.cookieConsent',JSON.stringify({necessary:true,analytics:false,timestamp:new Date().toISOString(),version:2}));localStorage.setItem('animeInteractiveMaps.onboarding.v1','1')}catch(e){}`,
+      );
+      const hp = await hctx.newPage();
+      const top = () => hp.evaluate(() => Math.round(document.getElementById('app-scroll')?.scrollTop ?? -1));
+      const results: string[] = [];
+      let okHome = true;
+      for (const l of ['it', 'en', 'es', 'fr']) {
+        await hp.goto(`${BASE}/${l}#multiverse-heading`, { waitUntil: 'networkidle', timeout: 30_000 });
+        await hp.waitForTimeout(400);
+        const homeLink = hp.locator(`nav.fixed a[href="/${l}"]`).first();
+        const fromAnchor = await top();
+        await homeLink.tap();
+        await hp.waitForTimeout(500);
+        const afterAnchor = await top();
+        await hp.evaluate(() => {
+          const el = document.getElementById('app-scroll');
+          if (el) el.scrollTop = el.scrollHeight / 2;
+        });
+        await hp.waitForTimeout(200);
+        const fromScroll = await top();
+        await homeLink.tap();
+        await hp.waitForTimeout(500);
+        const afterScroll = await top();
+        const ok = fromAnchor > 300 && afterAnchor === 0 && fromScroll > 300 && afterScroll === 0 && new URL(hp.url()).pathname === `/${l}`;
+        if (!ok) okHome = false;
+        results.push(`${l} ${fromAnchor}→${afterAnchor}, ${fromScroll}→${afterScroll}`);
+      }
+      if (!okHome) failures += 1;
+      console.log(`${okHome ? '✓' : '✗'} «Home» dalla home torna in cima (mobile): ${results.join(' · ')}`);
+      await hctx.close();
+    }
+
     // PERF-03 — mappa: l'anteprima statica e la mappa React Flow occupano lo
     // stesso rettangolo e React Flow non si sposta dopo il primo fotogramma
     // (niente fotogramma a scale(1), niente fitView che salta); il chunk della

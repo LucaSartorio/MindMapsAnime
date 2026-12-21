@@ -4,7 +4,7 @@ import { useLocation, useNavigate } from 'react-router-dom';
 import { seoLocaleFor } from '@/seo/config';
 import { langFromPath, swapLangInPath, worldOfPath } from '@/seo/paths';
 import { ensureLocaleResources } from '@/i18n';
-import { useLocaleStore } from '@/store/useLocaleStore';
+import { chooseLoadedLocale, useLocaleStore } from '@/store/useLocaleStore';
 import { LOCALE_META, SUPPORTED_LOCALES, type SupportedLocale } from '@/types/i18n';
 import { cn } from '@/lib/cn';
 import {
@@ -59,7 +59,6 @@ function Flag({ as: FlagSvg }: { as: FlagComponent }) {
 export function LanguageSwitcher() {
   const { t } = useTranslation();
   const locale = useLocaleStore((s) => s.locale);
-  const setLocale = useLocaleStore((s) => s.setLocale);
   const location = useLocation();
   const navigate = useNavigate();
   const [open, setOpen] = useState(false);
@@ -102,9 +101,11 @@ export function LanguageSwitcher() {
     const { pathname, search, hash } = location;
     void ensureLocaleResources(code).then(
       () => {
-        setLocale(code);
-        // La lingua dei CONTENUTI è nell'URL (/it · /en · /es): se la lingua scelta
-        // corrisponde a un altro prefisso PER QUESTA PAGINA (lo spagnolo solo sui
+        // Lingua applicata e salvata SUBITO (risorse già caricate), prima della navigazione: la pagina di arrivo
+        // la trova già compatibile con il suo prefisso e non la riallinea all'URL (it → ja finiva su en).
+        chooseLoadedLocale(code);
+        // La lingua dei CONTENUTI è nell'URL (/it · /en · /es · /fr): se la lingua scelta
+        // corrisponde a un altro prefisso PER QUESTA PAGINA (es/fr solo sui
         // mondi tradotti), passa alla stessa pagina in quella lingua (è anche la
         // sua alternativa hreflang). Query e hash conservati.
         const target = seoLocaleFor(code, worldOfPath(pathname));
