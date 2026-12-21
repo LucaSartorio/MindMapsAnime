@@ -4548,6 +4548,85 @@
         }
       ]
     },
+    "character-journey:naruto:sakura-haruno:part-01@en": {
+      "renderId": "character-journey:naruto:sakura-haruno:part-01@en",
+      "contentId": "character-journey:naruto:sakura-haruno:part-01",
+      "template": "characterJourney",
+      "anime": "naruto",
+      "subject": "sakura-haruno",
+      "locale": "en",
+      "variant": null,
+      "segment": "part-01",
+      "segmentFingerprint": "d9ff62cd",
+      "createdAt": "2026-12-21T05:05:08.238Z",
+      "updatedAt": "2026-12-21T05:06:42.433Z",
+      "renderStatus": "rendered",
+      "renderedAt": "2026-12-21T05:06:42.433Z",
+      "outputFile": "tools/social-engine/output/naruto_sakura-haruno_character-journey_part-01_en.mp4",
+      "manifestFile": "tools/social-engine/output/naruto_sakura-haruno_character-journey_part-01_en.manifest.json",
+      "sourceFile": "0101-naruto_sakura-haruno_character-journey_part-01_en.json",
+      "durationSeconds": 36,
+      "attempts": 1,
+      "lastError": null,
+      "artifact": {
+        "name": "animapverse-social-render-50732484579-1",
+        "runId": "50732484579",
+        "runAttempt": "1",
+        "runUrl": "https://github.com/LucaSartorio/MindMapsAnime/actions/runs/50732484579",
+        "video": "videos/naruto_sakura-haruno_character-journey_part-01_en.mp4",
+        "manifest": "manifests/naruto_sakura-haruno_character-journey_part-01_en.manifest.json",
+        "sha256": "cb0545d9758d92eade8d76200a54e1eba60934cef60ddcb4d43135ea3ffce859",
+        "cover": "covers/naruto_sakura-haruno_character-journey_part-01_en.cover.png",
+        "expiresAt": "2027-01-20T05:06:42.433Z"
+      },
+      "social": {
+        "contentType": "character-journey",
+        "animes": [
+          "naruto"
+        ],
+        "characters": [
+          "naruto:sakura-haruno"
+        ],
+        "characterNames": [
+          "Sakura Haruno"
+        ],
+        "part": 1,
+        "partCount": 2,
+        "hookType": "fact",
+        "hookId": "cj-fact-1",
+        "hook": "Sakura Haruno visited 11 places across Naruto.",
+        "ctaType": "follow-next-part",
+        "cta": "Follow for Part 2.",
+        "durationSeconds": 36,
+        "selection": {
+          "mode": "coldstart",
+          "score": 93.28,
+          "seed": "feed95:guess-character:attackontitan:ymir-fritz@en:samples0"
+        },
+        "platformMetadata": {
+          "instagramCaption": "Sakura Haruno visited 11 places across Naruto.\n\nSakura Haruno's journey across Naruto — Part 1/2: 11 places on the world map.\n\nFollow for Part 2.\n\nSave it for your next rewatch.\n\n#naruto #narutoshippuden #sakuraharuno #anime #animemap #AniMapVerse",
+          "tiktokCaption": "Sakura Haruno visited 11 places across Naruto. Follow for Part 2. #naruto #narutoshippuden #sakuraharuno #anime #animemap",
+          "youtubeTitle": "Every Place Sakura Haruno Visited 🍥 | Naruto Journey Part 1 of 2",
+          "youtubeDescription": "Sakura Haruno visited 11 places across Naruto.\n\nSakura Haruno's journey across Naruto — Part 1/2: 11 places on the world map.\n\nSubscribe for Part 2.\n\nInteractive map: https://animapverse.com/en/naruto/characters/sakura-haruno\n\n#naruto #narutoshippuden #sakuraharuno",
+          "facebookCaption": "Sakura Haruno visited 11 places across Naruto.\n\nSakura Haruno's journey across Naruto — Part 1/2: 11 places on the world map.\n\nFollow for Part 2.\n\nInteractive map: https://animapverse.com/en/naruto/characters/sakura-haruno",
+          "hashtags": [
+            "#naruto",
+            "#narutoshippuden",
+            "#sakuraharuno",
+            "#anime",
+            "#animemap",
+            "#AniMapVerse"
+          ],
+          "youtube": {
+            "madeForKids": false
+          },
+          "madeForKids": false
+        }
+      },
+      "publicationStatus": "notPublished",
+      "publishedAt": null,
+      "platforms": []
+    },
     "character-journey:onepiece:jinbe@en": {
       "renderId": "character-journey:onepiece:jinbe@en",
       "contentId": "character-journey:onepiece:jinbe",
