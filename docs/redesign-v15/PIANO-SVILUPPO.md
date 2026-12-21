@@ -2057,6 +2057,44 @@ Tutti e tre i bug c'erano già su `main`; non nascono dal redesign.
   - `perf:budget` OK: home 165,6, world 221,2, map 509,3 KiB (+0,4 KiB per l'hook); CSS 12,8 invariato.
 - `audit:a11y`: 56/56, 0 violazioni. `audit:contrast`: 0 insufficienti.
 
+## Cambio lingua e «Home» dalla home (21 dicembre 2026; PR #446 ancora aperta)
+
+**Segnalazioni:**
+- da IT a JA la lingua a volte non cambia: si passa a EN e solo riscegliendo JA funziona;
+- sulla home, dalle sezioni in basso (es. Multiverso), «Home» nella barra in basso non torna su, in nessuna lingua.
+
+Entrambi i bug c'erano già su `main`.
+
+**1. Cambio verso le lingue solo-UI (ja, de)**
+- Riproduzione: matrice Playwright di 180 cambi (6 lingue di partenza × 5 di arrivo × 6 tipi di pagina). Prima:
+  36 errori, tutti e soli i passaggi da it/es/fr verso ja o de, su ogni tipo di pagina. L'URL diventava `/en/…`
+  e la preferenza salvata era quella giusta, ma l'interfaccia restava in inglese.
+- Causa: `setLocale` è asincrono e la navigazione è una transizione.
+  - La pagina `/it` che stava per essere sostituita vedeva la nuova lingua ja, incompatibile col suo prefisso, e la
+    riallineava a `it` (`LangRoutes`).
+  - La pagina `/en` riallineava poi `it` a `en`.
+- Correzione:
+  - il selettore applica e salva subito la lingua, nello stesso tick della navigazione (`chooseLoadedLocale` in
+    `useLocaleStore`, risorse già caricate);
+  - `LangRoutes` riallinea la lingua solo quando cambia l'URL, non quando cambia la lingua.
+- Dopo: 180/180 cambi corretti; con CPU 4× 86/86 (i 4 casi esclusi erano solo il test che misurava il `lang`
+  iniziale prima che il runtime SEO lo applicasse).
+
+**2. «Home» (o il logo) sulla pagina già aperta**
+- Causa: un link alla stessa pagina non cambia percorso, quindi `useRouteScroll` non scorreva.
+- Correzione: un clic vero su un link alla pagina corrente (stessa query, senza ancora) riporta in cima, come un
+  link normale del browser. Il clic si legge in fase di cattura, perché il router aggiorna `location` nel suo gestore.
+  Le riscritture della query fatte dal codice (`ModalDeepLink`) non spostano la pagina.
+- Una prima versione basata sulla navigazione è stata scartata: avrebbe riportato in cima anche alle riscritture
+  della query, cioè all'apertura di una scheda.
+
+**Verifiche**
+- Smoke, due scenari nuovi:
+  - «cambio lingua al primo colpo»: it → ja → it → de → es → ja → fr → de → en → it, con URL, `<html lang>`,
+    etichetta del selettore e preferenza a ogni passo;
+  - «Home dalla home torna in cima (mobile)»: it/en/es/fr, da `#multiverse-heading` e dopo uno scorrimento.
+- `npm run smoke`: 161 ✓ 0 ✗. `seo:check` OK. `perf:budget` OK: home 165,5, world 221,1, map 509,3 KiB; CSS 12,8.
+
 ## Milestone applicative (solo dopo gate M0/M1)
 
 | M | Scope | Owner/reviewer | Gate aggiuntivo |
