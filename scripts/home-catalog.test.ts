@@ -9,6 +9,7 @@ import {
   availableGenreTags,
   filterCatalog,
   CATALOG_FEATURED_INDEX,
+  CATALOG_FEATURED_MIN,
   featuredAt,
   orderCatalog,
   sliceCatalog,
@@ -50,7 +51,7 @@ test('slice: the first render is deterministic (same input, same output)', () =>
   assert.deepEqual(sliceCatalog(50, { expanded: false, filtering: false }), sliceCatalog(50, { expanded: false, filtering: false }));
 });
 
-test('order: alphabetical by title with the locale, featured third, input untouched', () => {
+test('order: alphabetical by title with the locale, featured first, input untouched', () => {
   for (const n of [13, 50, 100]) {
     const list = worlds(n);
     const before = list.map((w) => w.id).join();
@@ -73,8 +74,9 @@ test('order: alphabetical by title with the locale, featured third, input untouc
   assert.deepEqual(orderCatalog(list, (w) => w.title, 'en', 'missing').map((w) => w.title), list.map((w) => w.title).sort());
 });
 
-test('featured: never shown when filters leave too few cards to fill the row before it', () => {
-  for (const n of [1, 2]) {
+test('featured: first card, never shown when filters leave fewer than CATALOG_FEATURED_MIN cards', () => {
+  assert.equal(CATALOG_FEATURED_INDEX, 0);
+  for (const n of Array.from({ length: CATALOG_FEATURED_MIN - 1 }, (_, i) => i + 1)) {
     const out = orderCatalog(worlds(n), (w) => w.title, 'en', 'w0');
     assert.equal(out.filter((w, i) => featuredAt(out, i, 'w0')).length, 0);
   }

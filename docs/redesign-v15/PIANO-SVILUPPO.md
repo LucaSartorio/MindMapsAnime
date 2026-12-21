@@ -298,7 +298,8 @@ i mondi, nessun cambio di URL o metadata; H1 descrittivo invariato); spoiler in 
 - **Catalogo:**
   - contenitore 82rem, intestazioni V15, ricerca a tutta larghezza, filtri solo su dati reali;
   - card panoramiche con copertina uniforme;
-  - card in evidenza più larga e non più alta, terza su desktop anche con filtri attivi;
+  - card in evidenza più larga e non più alta, terza su desktop anche con filtri attivi (dal 21/12/2026 prima: vedi
+    «Catalogo: mondo del giorno in prima posizione»);
   - sottotitolo reale, conteggi con icone, CTA "Explore world" e link mappa separato;
   - slot per il cuore (M7).
 - **Coming Soon:** `<details>` nativo con i link nell'HTML prerenderizzato. In M8 lo sostituisce la Roadmap.
@@ -2094,6 +2095,21 @@ Entrambi i bug c'erano già su `main`.
     etichetta del selettore e preferenza a ogni passo;
   - «Home dalla home torna in cima (mobile)»: it/en/es/fr, da `#multiverse-heading` e dopo uno scorrimento.
 - `npm run smoke`: 161 ✓ 0 ✗. `seo:check` OK. `perf:budget` OK: home 165,5, world 221,1, map 509,3 KiB; CSS 12,8.
+
+## Catalogo: mondo del giorno in prima posizione (21 dicembre 2026; PR #446 ancora aperta)
+
+Richiesta dell'owner: la card in evidenza (il mondo della Hero, che cambia ogni giorno al build) era la terza, quindi
+a destra su desktop e terza su mobile, e si distingueva poco.
+
+- `CATALOG_FEATURED_INDEX` passa da 2 a 0 (`src/lib/homeCatalog.ts`): la card apre la prima riga su desktop (2 colonne
+  su 4), ha una riga sua a 2 colonne ed è la prima su mobile. Ordine nel DOM = ordine visivo, nessun `order` CSS.
+  Sotto `CATALOG_FEATURED_MIN` = 3 card (filtri stretti) è una card normale al suo posto alfabetico.
+- Evidenza: bordo di 2 px, anello e alone nel colore accessibile del mondo (`--wa-ui`, entrambi i temi) ed etichetta
+  «Mondo del giorno» (chiave già presente nelle 6 lingue) accanto al badge 3D: lo stato non è affidato al solo colore.
+- Le variabili dell'accento arrivano già calcolate in `homeData.heroAccent` (`scripts/home-data.ts`), così la home non
+  importa l'intera tabella `worldAccents.generated.ts`.
+- Test: `scripts/home-catalog.test.ts` (prima posizione, soglia minima) e nuovo controllo nello smoke del catalogo
+  (prima card nell'HTML prerenderato, 2 colonne, bordo diverso dalle altre, etichetta).
 
 ## Milestone applicative (solo dopo gate M0/M1)
 

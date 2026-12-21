@@ -24,6 +24,7 @@ import { animeWorlds } from '../src/data/worlds';
 import { hasWorldDataset, loadWorldDatasetWithTranslations } from '../src/data/registry';
 import { getEntityDisplayName, getLocalizedText } from '../src/utils/localization';
 import { entitySlug } from '../src/seo/slug';
+import { worldAccentVars } from '../src/lib/worldAccents';
 import { imageSize } from './image-size';
 import { SEO_LOCALES, worldHasSeoLocale } from '../src/seo/config';
 import { entityPath } from '../src/seo/paths';
@@ -341,6 +342,7 @@ async function main() {
     counts,
     art,
     heroWorldId,
+    heroAccent: (worldAccentVars(animeWorlds.find((w) => w.id === heroWorldId)?.slug ?? '') as Record<string, string> | undefined) ?? null,
     heroPreview: pickPreview(datasets.get(heroWorldId)!),
     discoverToday: pickDiscoverToday(pool, day),
   };

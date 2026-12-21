@@ -89,6 +89,11 @@ export interface HomeData {
   /** Artwork del restyling, solo per i mondi che li hanno (tutte e cinque le varianti, entro i tetti di peso). */
   art: Record<string, WorldArt>;
   heroWorldId: string;
+  /**
+   * Variabili CSS dell'accento del mondo della Hero (`worldAccentVars`, calcolate al build): la card in evidenza del
+   * catalogo le usa senza portare nella home l'intera tabella degli accenti. `null` se il mondo non ha accento.
+   */
+  heroAccent: Record<string, string> | null;
   /** Anteprima attenuata della mappa del mondo della Hero (≤ 16 KiB, ripiego senza artwork): URL e dimensioni. */
   heroPreview: { src: string; width: number; height: number } | null;
   discoverToday: DiscoverToday;

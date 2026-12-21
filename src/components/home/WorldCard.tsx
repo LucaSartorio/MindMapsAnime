@@ -20,7 +20,7 @@ interface WorldCardProps {
   world: AnimeWorld;
   /** Le prime card sono sopra la piega: il logo non va caricato in lazy. */
   eager?: boolean;
-  /** Mondo in evidenza (quello della Hero): occupa 2 colonne da sm. */
+  /** Mondo in evidenza (quello della Hero): prima card, 2 colonne da sm, contorno e alone nel colore del mondo. */
   featured?: boolean;
   /** Card oltre le prime 12: presente nell'HTML (SSR incluso) ma `hidden` finché non si preme "Mostra altri". */
   hidden?: boolean;
@@ -150,8 +150,15 @@ export function WorldCard({ world, eager, featured, hidden, index }: WorldCardPr
     <li
       hidden={hidden}
       data-catalog-index={index}
+      // In evidenza: accento accessibile del mondo (variabili calcolate al build in `homeData.heroAccent`, uguali su
+      // server e client). Lo stato non è affidato al solo colore: c'è anche l'etichetta «Mondo del giorno».
+      data-world-accent={featured && homeData.heroAccent ? '' : undefined}
+      style={featured ? (homeData.heroAccent ?? undefined) : undefined}
       className={cn(
-        'relative flex flex-col overflow-hidden rounded-xl border border-line bg-surface transition hover:border-interactive hover:-translate-y-0.5 motion-reduce:transition-none motion-reduce:hover:translate-y-0',
+        'relative flex flex-col overflow-hidden rounded-xl bg-surface transition hover:-translate-y-0.5 motion-reduce:transition-none motion-reduce:hover:translate-y-0',
+        featured && homeData.heroAccent
+          ? 'border-2 border-wa-ui shadow-[0_0_0_3px_rgb(var(--wa-ui)/0.18),0_10px_36px_-8px_rgb(var(--wa-ui)/0.6)] hover:shadow-[0_0_0_3px_rgb(var(--wa-ui)/0.3),0_12px_44px_-6px_rgb(var(--wa-ui)/0.75)]'
+          : 'border border-line hover:border-interactive',
         featured && 'sm:col-span-2',
         // `flex` vincerebbe sul [hidden] del preflight (stessa specificità, dichiarato dopo): serve la classe.
         hidden && 'hidden',
@@ -170,9 +177,23 @@ export function WorldCard({ world, eager, featured, hidden, index }: WorldCardPr
           )}
         >
           <WorldCover world={world} eager={eager} featured={featured} />
-          {has3d && (
-            <span className="absolute left-3 top-3 rounded border border-line bg-page/80 px-1.5 py-0.5 font-mono text-[10px] uppercase tracking-[0.08em] text-fg-strong">
-              {t('home.card3dBadge')}
+          {(has3d || featured) && (
+            <span className="absolute left-3 top-3 flex flex-wrap items-center gap-1.5">
+              {featured && (
+                <span
+                  className={cn(
+                    'rounded px-1.5 py-0.5 font-mono text-[10px] font-bold uppercase tracking-[0.08em]',
+                    homeData.heroAccent ? 'bg-wa-fill text-wa-on' : 'border border-line bg-page/80 text-fg-strong',
+                  )}
+                >
+                  {t('home.heroWorldOfDay')}
+                </span>
+              )}
+              {has3d && (
+                <span className="rounded border border-line bg-page/80 px-1.5 py-0.5 font-mono text-[10px] uppercase tracking-[0.08em] text-fg-strong">
+                  {t('home.card3dBadge')}
+                </span>
+              )}
             </span>
           )}
           <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-page via-page/75 to-transparent px-4 pb-3 pt-10">

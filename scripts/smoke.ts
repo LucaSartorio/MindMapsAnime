@@ -583,13 +583,30 @@ async function main() {
         probe.remove();
         return real && hidden;
       });
+      // Mondo del giorno: prima card (anche nell'HTML prerenderato), 2 colonne su desktop, contorno nel colore del
+      // mondo (bordo ≠ quello delle card normali) e etichetta testuale, così lo stato non è affidato al solo colore.
+      const featured = await section.locator('ul.grid').first().evaluate((ul) => {
+        const items = [...ul.querySelectorAll<HTMLLIElement>(':scope > li:not([hidden])')];
+        const first = items[0];
+        const tagged = items.filter((li) => li.hasAttribute('data-world-accent'));
+        const cols = getComputedStyle(ul).gridTemplateColumns.split(' ').length;
+        const span = first ? Math.round(first.getBoundingClientRect().width / (items[1]?.getBoundingClientRect().width || 1)) : 0;
+        return {
+          firstTagged: !!first?.hasAttribute('data-world-accent') && tagged.length === 1,
+          span: cols >= 2 ? span : 2,
+          border: first && items[1] ? getComputedStyle(first).borderTopColor !== getComputedStyle(items[1]).borderTopColor : false,
+          label: (first?.querySelector('span.absolute')?.textContent ?? '').includes('World of the day'),
+        };
+      });
+      const featuredInHtml = /<li[^>]*data-catalog-index="0"[^>]*data-world-accent=""|<li[^>]*data-world-accent=""[^>]*data-catalog-index="0"/.test(homeHtml);
+      const featuredOk = featured.firstTagged && featured.span === 2 && featured.border && featured.label && featuredInHtml;
       const ok =
         before >= 5 && narrowed > 0 && pressed === 'true' && restored === before && soonCount > 0 &&
         roadmapLinkVisible && roadmapInHtml && noDetails && homeRes.status === 200 && roadmapRes.status === 200 &&
-        soonInRoadmap === soonSlugs.length && hiddenOk;
+        soonInRoadmap === soonSlugs.length && hiddenOk && featuredOk;
       if (!ok) failures += 1;
       console.log(
-        `${ok ? '✓' : '✗'} homepage filtri catalogo: ${before} → ${narrowed} (aria-pressed=${pressed}) → ${restored} · link Roadmap=${roadmapLinkCount}/${roadmapLinkVisible} (HTML=${roadmapInHtml}, /en/roadmap ${roadmapRes.status}) · mondi in arrivo nella Roadmap ${soonInRoadmap}/${soonSlugs.length} · niente <details>=${noDetails} · card nascoste=${hiddenOk}`,
+        `${ok ? '✓' : '✗'} homepage filtri catalogo: ${before} → ${narrowed} (aria-pressed=${pressed}) → ${restored} · link Roadmap=${roadmapLinkCount}/${roadmapLinkVisible} (HTML=${roadmapInHtml}, /en/roadmap ${roadmapRes.status}) · mondi in arrivo nella Roadmap ${soonInRoadmap}/${soonSlugs.length} · niente <details>=${noDetails} · card nascoste=${hiddenOk} · mondo del giorno prima card=${featured.firstTagged} span=${featured.span} contorno=${featured.border} etichetta=${featured.label} HTML=${featuredInHtml}`,
       );
     }
 

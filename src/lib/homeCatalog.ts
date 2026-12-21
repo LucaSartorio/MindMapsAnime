@@ -50,15 +50,19 @@ export function filterCatalog<T extends CatalogWorld>(
 }
 
 /**
- * Posizione della card in evidenza (V15: terza). Occupa 2 colonne: nella griglia a 4 colonne completa la prima riga
- * (card, card, evidenza), in quella a 2 colonne ha una riga tutta sua dopo le prime due. Stessa posizione nel DOM a
- * ogni larghezza: ordine di lettura e di tabulazione = ordine visivo (nessun `order` CSS, nessun auto-flow denso).
+ * Posizione della card in evidenza: la prima (decisione dell'owner, 21/12/2026; V15 la metteva terza). Occupa 2
+ * colonne: nella griglia a 4 colonne apre la prima riga (evidenza, card, card), in quella a 2 colonne ha la prima riga
+ * tutta sua; su mobile (1 colonna) è la prima card. Stessa posizione nel DOM a ogni larghezza: ordine di lettura e di
+ * tabulazione = ordine visivo (nessun `order` CSS, nessun auto-flow denso).
  */
-export const CATALOG_FEATURED_INDEX = 2;
+export const CATALOG_FEATURED_INDEX = 0;
+
+/** Card minime perché la card in evidenza abbia senso: con meno (filtri stretti) è una card normale. */
+export const CATALOG_FEATURED_MIN = 3;
 
 /**
  * Ordine alfabetico per titolo localizzato; il mondo in evidenza (se presente) va in `CATALOG_FEATURED_INDEX`.
- * Con meno di `CATALOG_FEATURED_INDEX + 1` mondi resta al suo posto alfabetico (e non va mostrato in evidenza: vedi
+ * Con meno di `CATALOG_FEATURED_MIN` mondi resta al suo posto alfabetico (e non va mostrato in evidenza: vedi
  * `featuredAt`). Non muta l'input.
  */
 export function orderCatalog<T extends CatalogWorld>(
@@ -69,7 +73,7 @@ export function orderCatalog<T extends CatalogWorld>(
 ): T[] {
   const sorted = [...worlds].sort((a, b) => titleOf(a).localeCompare(titleOf(b), locale) || a.id.localeCompare(b.id));
   const i = featuredId ? sorted.findIndex((w) => w.id === featuredId) : -1;
-  if (i >= 0 && sorted.length > CATALOG_FEATURED_INDEX && i !== CATALOG_FEATURED_INDEX) {
+  if (i >= 0 && sorted.length >= CATALOG_FEATURED_MIN && i !== CATALOG_FEATURED_INDEX) {
     const [f] = sorted.splice(i, 1);
     sorted.splice(CATALOG_FEATURED_INDEX, 0, f);
   }
@@ -78,10 +82,10 @@ export function orderCatalog<T extends CatalogWorld>(
 
 /**
  * La card in posizione `index` di un elenco (già filtrato) è in evidenza? Solo il mondo della Hero, solo nella sua
- * posizione e solo se l'elenco ha abbastanza card da riempire la riga prima di lei (niente buchi nella griglia).
+ * posizione e solo se l'elenco ha almeno `CATALOG_FEATURED_MIN` card (con meno, 2 colonne su 4 lascerebbero la riga vuota).
  */
 export function featuredAt(list: readonly CatalogWorld[], index: number, featuredId: string | undefined): boolean {
-  return !!featuredId && index === CATALOG_FEATURED_INDEX && list.length > CATALOG_FEATURED_INDEX && list[index]?.id === featuredId;
+  return !!featuredId && index === CATALOG_FEATURED_INDEX && list.length >= CATALOG_FEATURED_MIN && list[index]?.id === featuredId;
 }
 
 export interface CatalogSlice {
