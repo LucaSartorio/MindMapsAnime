@@ -1,0 +1,13 @@
+{
+  "receiptVersion": 1,
+  "renderId": "character-journey:naruto:sakura-haruno:part-01@en",
+  "platform": "instagram",
+  "provider": "metricool",
+  "status": "scheduled",
+  "scheduledFor": "2026-12-21T09:45:00+01:00",
+  "providerPostId": "478106329",
+  "providerPostUuid": "8759564072925413386",
+  "recordedAt": "2026-12-21T08:37:14Z",
+  "recordedBy": "chatgpt-work-publishing-agent",
+  "notes": "Authorized AM recovery. Verified audio-only derivative SUCCESS/PASS, am_fenrir AAC 36s; source SHA256 cb0545d9758d92eade8d76200a54e1eba60934cef60ddcb4d43135ea3ffce859; output SHA256 1d7ac8fbfe7c331027f5177d9b862244378f8f04cdffa7493d30d6af0388bb13; original encoded video hash unchanged. Direct Drive folder lookup corrected false negative."
+}
