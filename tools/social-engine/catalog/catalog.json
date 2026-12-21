@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-21T08:40:28.883Z",
+  "generatedAt": "2026-12-21T15:11:12.824Z",
   "locales": [
     "en",
     "it"
@@ -20333,13 +20333,28 @@
             "places": 4,
             "clues": 4
           },
-          "renderedLocales": [],
+          "renderedLocales": [
+            "en"
+          ],
           "scheduledLocales": [],
           "publishedLocales": [],
           "queuedLocales": [],
-          "renderedBefore": false,
+          "renderedBefore": true,
           "publishedBefore": false,
-          "publication": []
+          "publication": [
+            {
+              "renderId": "guess-character:sololeveling:sung-jinwoo@en",
+              "locale": "en",
+              "variant": null,
+              "status": "notPublished",
+              "platforms": {
+                "instagram": "notScheduled",
+                "facebook": "notScheduled",
+                "tiktok": "notScheduled",
+                "youtube": "notScheduled"
+              }
+            }
+          ]
         }
       ]
     },
@@ -31378,15 +31393,67 @@
       "metricool"
     ],
     "summary": {
-      "rendered": 101,
+      "rendered": 102,
       "unavailable": 5,
-      "notPublished": 5,
+      "notPublished": 6,
       "scheduled": 90,
       "partiallyPublished": 3,
       "published": 3,
       "failed": 0
     },
-    "ready": [],
+    "ready": [
+      {
+        "renderId": "guess-character:sololeveling:sung-jinwoo@en",
+        "contentId": "guess-character:sololeveling:sung-jinwoo",
+        "anime": "sololeveling",
+        "subject": "sung-jinwoo",
+        "subjectName": "Sung Jinwoo",
+        "locale": "en",
+        "variant": null,
+        "segment": null,
+        "partNumber": null,
+        "partCount": null,
+        "renderedAt": "2026-12-21T15:11:11.745Z",
+        "durationSeconds": 21,
+        "publicationStatus": "notPublished",
+        "platforms": {
+          "instagram": "notScheduled",
+          "facebook": "notScheduled",
+          "tiktok": "notScheduled",
+          "youtube": "notScheduled"
+        },
+        "artifact": {
+          "name": "animapverse-social-render-50830425926-1",
+          "runId": "50830425926",
+          "runAttempt": "1",
+          "runUrl": "https://github.com/LucaSartorio/MindMapsAnime/actions/runs/50830425926",
+          "video": "videos/sololeveling_sung-jinwoo_guess-character_en.mp4",
+          "manifest": "manifests/sololeveling_sung-jinwoo_guess-character_en.manifest.json",
+          "sha256": "b3d25fe98e4d576fa3a4d3c636ecf01ddaf317eec17b52b2636416408a785b64",
+          "cover": "covers/sololeveling_sung-jinwoo_guess-character_en.cover.png",
+          "expiresAt": "2027-01-20T15:11:11.745Z"
+        },
+        "contentType": "guess-character",
+        "platformMetadata": {
+          "instagramCaption": "Who visited all these places?\n\n4 places, one Solo Leveling character. Guess before the reveal!\n\nFollow for more anime journeys.\n\nSave it for your next rewatch.\n\n#sololeveling #anime #animemap #AniMapVerse",
+          "tiktokCaption": "Who visited all these places? Follow for more anime journeys. #sololeveling #anime #animemap #AniMapVerse",
+          "youtubeTitle": "Guess the Solo Leveling Character From the Places They Visited 🗺️",
+          "youtubeDescription": "Who visited all these places?\n\n4 places, one Solo Leveling character. Guess before the reveal!\n\nSubscribe for more anime journeys.\n\nInteractive map: https://animapverse.com/en/solo-leveling/map\n\n#sololeveling #anime #animemap",
+          "facebookCaption": "Who visited all these places?\n\n4 places, one Solo Leveling character. Guess before the reveal!\n\nFollow for more anime journeys.\n\nInteractive map: https://animapverse.com/en/solo-leveling/map",
+          "hashtags": [
+            "#sololeveling",
+            "#anime",
+            "#animemap",
+            "#AniMapVerse"
+          ],
+          "youtube": {
+            "madeForKids": false
+          },
+          "madeForKids": false
+        },
+        "waitFor": {}
+      }
+    ],
     "unavailable": [
       {
         "renderId": "character-journey:naruto:itachi-uchiha@it",

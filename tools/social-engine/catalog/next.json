@@ -1,19 +1,8 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-21T08:40:28.883Z",
-  "status": "ready",
+  "generatedAt": "2026-12-21T15:11:12.824Z",
+  "status": "backlog",
   "feedTail": [
-    {
-      "renderId": "character-journey:blackclover:asta:part-02@en",
-      "contentType": "character-journey",
-      "animes": [
-        "blackclover"
-      ],
-      "characters": [
-        "blackclover:asta"
-      ],
-      "part": 2
-    },
     {
       "renderId": "character-versus:bleach:yasutora-chad-sado-vs-fullmetalalchemist-alphonse-elric@en",
       "contentType": "character-versus",
@@ -72,6 +61,17 @@
         "naruto:sakura-haruno"
       ],
       "part": 1
+    },
+    {
+      "renderId": "guess-character:sololeveling:sung-jinwoo@en",
+      "contentType": "guess-character",
+      "animes": [
+        "sololeveling"
+      ],
+      "characters": [
+        "sololeveling:sung-jinwoo"
+      ],
+      "part": null
     }
   ],
   "rules": {
@@ -92,478 +92,28 @@
     "error": null
   },
   "backlog": {
-    "unpublished": [],
+    "unpublished": [
+      {
+        "renderId": "guess-character:sololeveling:sung-jinwoo@en",
+        "contentType": "guess-character",
+        "renderedAt": "2026-12-21T15:11:11.745Z",
+        "missing": [
+          "instagram",
+          "facebook",
+          "tiktok",
+          "youtube"
+        ]
+      }
+    ],
     "unfinished": [],
     "inProgress": []
   },
   "mode": "coldstart",
-  "seed": "feed96:character-journey:naruto:sakura-haruno:part-01@en:samples0",
-  "rejected": {
-    "JOURNEY_PART_ORDER": 30,
-    "JOURNEY_PART_SPACING": 1,
-    "MAX_SAME_CHARACTER_STREAK": 2
-  },
-  "considered": 724,
-  "trace": {
-    "traceVersion": 1,
-    "mode": "coldstart",
-    "seed": "feed96:character-journey:naruto:sakura-haruno:part-01@en:samples0",
-    "analytics": {
-      "coldStart": true,
-      "samples": 0,
-      "contents": 0,
-      "minimumSamples": 8
-    },
-    "recent": [
-      {
-        "renderId": "character-journey:blackclover:asta:part-02@en",
-        "contentType": "character-journey",
-        "animes": [
-          "blackclover"
-        ],
-        "characters": [
-          "blackclover:asta"
-        ]
-      },
-      {
-        "renderId": "character-versus:bleach:yasutora-chad-sado-vs-fullmetalalchemist-alphonse-elric@en",
-        "contentType": "character-versus",
-        "animes": [
-          "bleach",
-          "fullmetalalchemist"
-        ],
-        "characters": [
-          "bleach:yasutora-chad-sado",
-          "fullmetalalchemist:alphonse-elric"
-        ]
-      },
-      {
-        "renderId": "character-journey:onepiece:tony-tony-chopper:part-02@en",
-        "contentType": "character-journey",
-        "animes": [
-          "onepiece"
-        ],
-        "characters": [
-          "onepiece:tony-tony-chopper"
-        ]
-      },
-      {
-        "renderId": "character-versus:hunterxhunter:kurapika-vs-blackclover-yami-sukehiro@en",
-        "contentType": "character-versus",
-        "animes": [
-          "hunterxhunter",
-          "blackclover"
-        ],
-        "characters": [
-          "hunterxhunter:kurapika",
-          "blackclover:yami-sukehiro"
-        ]
-      },
-      {
-        "renderId": "guess-character:attackontitan:ymir-fritz@en",
-        "contentType": "guess-character",
-        "animes": [
-          "attackontitan"
-        ],
-        "characters": [
-          "attackontitan:ymir-fritz"
-        ]
-      },
-      {
-        "renderId": "character-journey:naruto:sakura-haruno:part-01@en",
-        "contentType": "character-journey",
-        "animes": [
-          "naruto"
-        ],
-        "characters": [
-          "naruto:sakura-haruno"
-        ]
-      }
-    ],
-    "constraints": {
-      "sameAnimeStreak": {
-        "animes": [
-          "naruto"
-        ],
-        "length": 1
-      },
-      "forcedAnimeRotation": false,
-      "blockedAnimes": [],
-      "blockedCharacters": [
-        "naruto:sakura-haruno"
-      ],
-      "characterCooldown": [
-        "blackclover:asta",
-        "bleach:yasutora-chad-sado",
-        "fullmetalalchemist:alphonse-elric",
-        "onepiece:tony-tony-chopper",
-        "hunterxhunter:kurapika",
-        "blackclover:yami-sukehiro",
-        "attackontitan:ymir-fritz",
-        "naruto:sakura-haruno"
-      ],
-      "contentTypeStreak": {
-        "contentType": "character-journey",
-        "length": 1
-      }
-    },
-    "hardRulesTriggered": {
-      "JOURNEY_PART_ORDER": 30,
-      "JOURNEY_PART_SPACING": 1,
-      "MAX_SAME_CHARACTER_STREAK": 2
-    },
-    "candidates": {
-      "considered": 724,
-      "eligible": 692,
-      "byContentType": {
-        "character-journey": {
-          "considered": 406,
-          "eligible": 375
-        },
-        "guess-character": {
-          "considered": 69,
-          "eligible": 68
-        },
-        "character-versus": {
-          "considered": 249,
-          "eligible": 249
-        }
-      }
-    },
-    "excluded": [
-      {
-        "renderId": "character-journey:naruto:sakura-haruno:part-02@en",
-        "contentType": "character-journey",
-        "animes": [
-          "naruto"
-        ],
-        "characters": [
-          "naruto:sakura-haruno"
-        ],
-        "reasons": [
-          "JOURNEY_PART_SPACING",
-          "MAX_SAME_CHARACTER_STREAK"
-        ],
-        "messages": [
-          "journey spacing: only 0 item(s) since Part 1 (min 2)",
-          "character streak: naruto:sakura-haruno is in the last 1 item(s) (max 1)"
-        ],
-        "potentialScore": 62
-      },
-      {
-        "renderId": "guess-character:naruto:sakura-haruno@en",
-        "contentType": "guess-character",
-        "animes": [
-          "naruto"
-        ],
-        "characters": [
-          "naruto:sakura-haruno"
-        ],
-        "reasons": [
-          "MAX_SAME_CHARACTER_STREAK"
-        ],
-        "messages": [
-          "character streak: naruto:sakura-haruno is in the last 1 item(s) (max 1)"
-        ],
-        "potentialScore": 62
-      },
-      {
-        "renderId": "character-journey:blackclover:noelle-silva:part-02@en",
-        "contentType": "character-journey",
-        "animes": [
-          "blackclover"
-        ],
-        "characters": [
-          "blackclover:noelle-silva"
-        ],
-        "reasons": [
-          "JOURNEY_PART_ORDER"
-        ],
-        "messages": [
-          "sequence: Part 2 before Part 1 (never publish parts out of order)"
-        ],
-        "potentialScore": 62
-      },
-      {
-        "renderId": "character-journey:blackclover:yami-sukehiro:part-02@en",
-        "contentType": "character-journey",
-        "animes": [
-          "blackclover"
-        ],
-        "characters": [
-          "blackclover:yami-sukehiro"
-        ],
-        "reasons": [
-          "JOURNEY_PART_ORDER"
-        ],
-        "messages": [
-          "sequence: Part 2 before Part 1 (never publish parts out of order)"
-        ],
-        "potentialScore": 62
-      },
-      {
-        "renderId": "character-journey:bleach:byakuya-kuchiki:part-02@en",
-        "contentType": "character-journey",
-        "animes": [
-          "bleach"
-        ],
-        "characters": [
-          "bleach:byakuya-kuchiki"
-        ],
-        "reasons": [
-          "JOURNEY_PART_ORDER"
-        ],
-        "messages": [
-          "sequence: Part 2 before Part 1 (never publish parts out of order)"
-        ],
-        "potentialScore": 62
-      },
-      {
-        "renderId": "character-journey:bleach:ichigo-kurosaki:part-02@en",
-        "contentType": "character-journey",
-        "animes": [
-          "bleach"
-        ],
-        "characters": [
-          "bleach:ichigo-kurosaki"
-        ],
-        "reasons": [
-          "JOURNEY_PART_ORDER"
-        ],
-        "messages": [
-          "sequence: Part 2 before Part 1 (never publish parts out of order)"
-        ],
-        "potentialScore": 62
-      },
-      {
-        "renderId": "character-journey:bleach:ichigo-kurosaki:part-03@en",
-        "contentType": "character-journey",
-        "animes": [
-          "bleach"
-        ],
-        "characters": [
-          "bleach:ichigo-kurosaki"
-        ],
-        "reasons": [
-          "JOURNEY_PART_ORDER"
-        ],
-        "messages": [
-          "sequence: Part 3 before Part 2 (never publish parts out of order)"
-        ],
-        "potentialScore": 62
-      },
-      {
-        "renderId": "character-journey:bleach:ichigo-kurosaki:part-04@en",
-        "contentType": "character-journey",
-        "animes": [
-          "bleach"
-        ],
-        "characters": [
-          "bleach:ichigo-kurosaki"
-        ],
-        "reasons": [
-          "JOURNEY_PART_ORDER"
-        ],
-        "messages": [
-          "sequence: Part 4 before Part 3 (never publish parts out of order)"
-        ],
-        "potentialScore": 62
-      },
-      {
-        "renderId": "character-journey:bleach:orihime-inoue:part-02@en",
-        "contentType": "character-journey",
-        "animes": [
-          "bleach"
-        ],
-        "characters": [
-          "bleach:orihime-inoue"
-        ],
-        "reasons": [
-          "JOURNEY_PART_ORDER"
-        ],
-        "messages": [
-          "sequence: Part 2 before Part 1 (never publish parts out of order)"
-        ],
-        "potentialScore": 62
-      },
-      {
-        "renderId": "character-journey:bleach:renji-abarai:part-02@en",
-        "contentType": "character-journey",
-        "animes": [
-          "bleach"
-        ],
-        "characters": [
-          "bleach:renji-abarai"
-        ],
-        "reasons": [
-          "JOURNEY_PART_ORDER"
-        ],
-        "messages": [
-          "sequence: Part 2 before Part 1 (never publish parts out of order)"
-        ],
-        "potentialScore": 62
-      }
-    ],
-    "status": "selected",
-    "selectedId": "guess-character:sololeveling:sung-jinwoo",
-    "renderId": "guess-character:sololeveling:sung-jinwoo@en",
-    "contentType": "guess-character",
-    "animes": [
-      "sololeveling"
-    ],
-    "characters": [
-      "sololeveling:sung-jinwoo"
-    ],
-    "score": 92.25,
-    "base": 80.25,
-    "reasons": [
-      "coldstart: novelty +25.0, jitter +5.2",
-      "+12 main character"
-    ],
-    "ranked": [
-      {
-        "renderId": "guess-character:sololeveling:sung-jinwoo@en",
-        "contentType": "guess-character",
-        "animes": [
-          "sololeveling"
-        ],
-        "score": 92.25,
-        "reasons": [
-          "coldstart: novelty +25.0, jitter +5.2",
-          "+12 main character"
-        ]
-      },
-      {
-        "renderId": "guess-character:blackclover:yuno-grinberryall@en",
-        "contentType": "guess-character",
-        "animes": [
-          "blackclover"
-        ],
-        "score": 91.94,
-        "reasons": [
-          "coldstart: novelty +24.5, jitter +5.4",
-          "+12 main character"
-        ]
-      },
-      {
-        "renderId": "character-versus:dragonball:goku-vs-fullmetalalchemist-scar@en",
-        "contentType": "character-versus",
-        "animes": [
-          "dragonball",
-          "fullmetalalchemist"
-        ],
-        "score": 91.35,
-        "reasons": [
-          "coldstart: novelty +23.5, jitter +5.9",
-          "+12 main character"
-        ]
-      },
-      {
-        "renderId": "guess-character:dragonball:vegeta@en",
-        "contentType": "guess-character",
-        "animes": [
-          "dragonball"
-        ],
-        "score": 91.07,
-        "reasons": [
-          "coldstart: novelty +24.5, jitter +4.6",
-          "+12 main character"
-        ]
-      },
-      {
-        "renderId": "guess-character:dragonball:goku@en",
-        "contentType": "guess-character",
-        "animes": [
-          "dragonball"
-        ],
-        "score": 91.06,
-        "reasons": [
-          "coldstart: novelty +24.5, jitter +4.6",
-          "+12 main character"
-        ]
-      },
-      {
-        "renderId": "character-versus:hunterxhunter:gon-freecss-vs-attackontitan-mikasa-ackerman@en",
-        "contentType": "character-versus",
-        "animes": [
-          "hunterxhunter",
-          "attackontitan"
-        ],
-        "score": 90.95,
-        "reasons": [
-          "coldstart: novelty +23.0, jitter +6.0",
-          "+12 main character"
-        ]
-      }
-    ],
-    "explanation": [
-      "Cold start: 0 scored video(s) < minimumSamples 8 → editorial/variety selection (performance not used yet).",
-      "naruto:sakura-haruno excluded in every format (maxSameCharacterStreak 1).",
-      "1 series part(s) wait for spacing (≥ 2 items between parts).",
-      "Selected guess-character:sololeveling:sung-jinwoo@en (guess-character, sololeveling) — coldstart, score 92.25 among 692 valid candidate(s)."
-    ]
-  },
-  "pick": {
-    "contentId": "guess-character:sololeveling:sung-jinwoo",
-    "renderId": "guess-character:sololeveling:sung-jinwoo@en",
-    "contentType": "guess-character",
-    "animes": [
-      "sololeveling"
-    ],
-    "characters": [
-      "sololeveling:sung-jinwoo"
-    ],
-    "part": null,
-    "partCount": null,
-    "score": 92.25,
-    "reasons": [
-      "coldstart: novelty +25.0, jitter +5.2",
-      "+12 main character"
-    ]
-  },
-  "request": {
-    "template": "guessCharacter",
-    "anime": "sololeveling",
-    "subject": "sung-jinwoo",
-    "locale": "en",
-    "hook": "Who visited all these places?",
-    "hookType": "question",
-    "hookId": "gc-question-1",
-    "cta": "Follow for the next one.",
-    "ctaType": "follow-for-more",
-    "selection": {
-      "mode": "coldstart",
-      "score": 92.25,
-      "seed": "feed96:character-journey:naruto:sakura-haruno:part-01@en:samples0"
-    },
-    "notes": "growth selector (coldstart): coldstart: novelty +25.0, jitter +5.2; +12 main character"
-  },
-  "alternatives": [
-    {
-      "renderId": "guess-character:blackclover:yuno-grinberryall@en",
-      "contentType": "guess-character",
-      "score": 91.94
-    },
-    {
-      "renderId": "character-versus:dragonball:goku-vs-fullmetalalchemist-scar@en",
-      "contentType": "character-versus",
-      "score": 91.35
-    },
-    {
-      "renderId": "guess-character:dragonball:vegeta@en",
-      "contentType": "guess-character",
-      "score": 91.07
-    },
-    {
-      "renderId": "guess-character:dragonball:goku@en",
-      "contentType": "guess-character",
-      "score": 91.06
-    },
-    {
-      "renderId": "character-versus:hunterxhunter:gon-freecss-vs-attackontitan-mikasa-ackerman@en",
-      "contentType": "character-versus",
-      "score": 90.95
-    }
-  ],
-  "eligible": 692
+  "seed": "",
+  "reason": "publish the existing render first: guess-character:sololeveling:sung-jinwoo@en (it counts as today's video; no new content)",
+  "alternatives": [],
+  "rejected": {},
+  "considered": 0,
+  "eligible": 0,
+  "trace": null
 }
