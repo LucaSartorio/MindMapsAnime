@@ -1,0 +1,18 @@
+{
+  "template": "guessCharacter",
+  "anime": "sololeveling",
+  "subject": "sung-jinwoo",
+  "locale": "en",
+  "hook": "Who visited all these places?",
+  "hookType": "question",
+  "hookId": "gc-question-1",
+  "cta": "Follow for the next one.",
+  "ctaType": "follow-for-more",
+  "selection": {
+    "mode": "coldstart",
+    "score": 92.25,
+    "seed": "feed96:character-journey:naruto:sakura-haruno:part-01@en:samples0"
+  },
+  "notes": "growth selector (coldstart): coldstart: novelty +25.0, jitter +5.2; +12 main character",
+  "$schema": "../../schemas/social-content.schema.json"
+}
