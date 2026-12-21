@@ -1,0 +1,19 @@
+{
+  "template": "characterJourney",
+  "anime": "naruto",
+  "subject": "sakura-haruno",
+  "segment": "part-01",
+  "locale": "en",
+  "hook": "Sakura Haruno visited 11 places across Naruto.",
+  "hookType": "fact",
+  "hookId": "cj-fact-1",
+  "cta": "Follow for Part 2.",
+  "ctaType": "follow-next-part",
+  "selection": {
+    "mode": "coldstart",
+    "score": 93.28,
+    "seed": "feed95:guess-character:attackontitan:ymir-fritz@en:samples0"
+  },
+  "notes": "growth selector (coldstart): coldstart: novelty +21.5, jitter +5.8; +12 main character; +4 format below its target share (40% < 50%)",
+  "$schema": "../../schemas/social-content.schema.json"
+}
