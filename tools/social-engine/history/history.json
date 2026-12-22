@@ -623,6 +623,84 @@
         }
       ]
     },
+    "character-journey:blackclover:asta:part-03@en": {
+      "renderId": "character-journey:blackclover:asta:part-03@en",
+      "contentId": "character-journey:blackclover:asta:part-03",
+      "template": "characterJourney",
+      "anime": "blackclover",
+      "subject": "asta",
+      "locale": "en",
+      "variant": null,
+      "segment": "part-03",
+      "segmentFingerprint": "117592f9",
+      "createdAt": "2026-12-22T05:08:51.591Z",
+      "updatedAt": "2026-12-22T05:10:04.844Z",
+      "renderStatus": "rendered",
+      "renderedAt": "2026-12-22T05:10:04.844Z",
+      "outputFile": "tools/social-engine/output/blackclover_asta_character-journey_part-03_en.mp4",
+      "manifestFile": "tools/social-engine/output/blackclover_asta_character-journey_part-03_en.manifest.json",
+      "sourceFile": "0103-blackclover_asta_character-journey_part-03_en.json",
+      "durationSeconds": 30,
+      "attempts": 1,
+      "lastError": null,
+      "artifact": {
+        "name": "animapverse-social-render-50978112842-1",
+        "runId": "50978112842",
+        "runAttempt": "1",
+        "runUrl": "https://github.com/LucaSartorio/MindMapsAnime/actions/runs/50978112842",
+        "video": "videos/blackclover_asta_character-journey_part-03_en.mp4",
+        "manifest": "manifests/blackclover_asta_character-journey_part-03_en.manifest.json",
+        "sha256": "3aa2831c5fa8e6c79a606394404082086a812fc8c39a5b85b7eba680da81d9d0",
+        "cover": "covers/blackclover_asta_character-journey_part-03_en.cover.png",
+        "expiresAt": "2027-01-21T05:10:04.844Z"
+      },
+      "social": {
+        "contentType": "character-journey",
+        "animes": [
+          "blackclover"
+        ],
+        "characters": [
+          "blackclover:asta"
+        ],
+        "characterNames": [
+          "Asta"
+        ],
+        "part": 3,
+        "partCount": 3,
+        "hookType": "challenge",
+        "hookId": "cj-challenge-2",
+        "hook": "Name every stop before Asta gets there.",
+        "ctaType": "site-visit",
+        "cta": "See every place on AniMapVerse.",
+        "durationSeconds": 30,
+        "selection": {
+          "mode": "coldstart",
+          "score": 100.58,
+          "seed": "feed97:guess-character:sololeveling:sung-jinwoo@en:samples0"
+        },
+        "platformMetadata": {
+          "instagramCaption": "Name every stop before Asta gets there.\n\nAsta's journey across Black Clover — Part 3/3: 16 places on the world map.\n\nEvery place, on the interactive map: https://animapverse.com/en/black-clover/characters/asta\n\nSave it for your next rewatch.\n\n#blackclover #asta #anime #animemap #AniMapVerse",
+          "tiktokCaption": "Name every stop before Asta gets there. Every place, on the interactive map: https://animapverse.com/en/black-clover/characters/asta #blackclover #asta #anime #animemap #AniMapVerse",
+          "youtubeTitle": "Every Place Asta Visited 📖 | Black Clover Journey Part 3 of 3",
+          "youtubeDescription": "Name every stop before Asta gets there.\n\nAsta's journey across Black Clover — Part 3/3: 16 places on the world map.\n\nEvery place, on the interactive map: https://animapverse.com/en/black-clover/characters/asta\n\nInteractive map: https://animapverse.com/en/black-clover/characters/asta\n\n#blackclover #asta #anime",
+          "facebookCaption": "Name every stop before Asta gets there.\n\nAsta's journey across Black Clover — Part 3/3: 16 places on the world map.\n\nEvery place, on the interactive map: https://animapverse.com/en/black-clover/characters/asta\n\nInteractive map: https://animapverse.com/en/black-clover/characters/asta",
+          "hashtags": [
+            "#blackclover",
+            "#asta",
+            "#anime",
+            "#animemap",
+            "#AniMapVerse"
+          ],
+          "youtube": {
+            "madeForKids": false
+          },
+          "madeForKids": false
+        }
+      },
+      "publicationStatus": "notPublished",
+      "publishedAt": null,
+      "platforms": []
+    },
     "character-journey:blackclover:yuno-grinberryall:part-01@en": {
       "renderId": "character-journey:blackclover:yuno-grinberryall:part-01@en",
       "contentId": "character-journey:blackclover:yuno-grinberryall:part-01",
