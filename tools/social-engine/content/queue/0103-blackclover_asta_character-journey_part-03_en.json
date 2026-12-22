@@ -1,0 +1,19 @@
+{
+  "template": "characterJourney",
+  "anime": "blackclover",
+  "subject": "asta",
+  "segment": "part-03",
+  "locale": "en",
+  "hook": "Name every stop before Asta gets there.",
+  "hookType": "challenge",
+  "hookId": "cj-challenge-2",
+  "cta": "See every place on AniMapVerse.",
+  "ctaType": "site-visit",
+  "selection": {
+    "mode": "coldstart",
+    "score": 100.58,
+    "seed": "feed97:guess-character:sololeveling:sung-jinwoo@en:samples0"
+  },
+  "notes": "growth selector (coldstart): coldstart: novelty +21.5, jitter +1.1; +12 main character; +14 continues a started series (Part 3 promised)",
+  "$schema": "../../schemas/social-content.schema.json"
+}
