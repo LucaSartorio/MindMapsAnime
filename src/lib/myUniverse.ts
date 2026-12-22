@@ -16,6 +16,7 @@ import {
   FAV_MAX,
   HISTORY_MAX,
   emptyData,
+  historyId,
   type FavCategory,
   type HistoryItem,
   type HistoryKind,
@@ -181,7 +182,9 @@ export function mergeData(current: MyUniverseData, incoming: MyUniverseData): { 
   }
   next.historyEnabled = current.historyEnabled;
   if (current.historyEnabled) {
-    const extra = incoming.history.filter((h) => !current.history.some((x) => x.path === h.path));
+    // Stessa identità di `pushHistory`: la stessa pagina in un'altra lingua non è una voce nuova.
+    const known = new Set(current.history.map(historyId));
+    const extra = incoming.history.filter((h) => !known.has(historyId(h)));
     next.history = [...current.history, ...extra].slice(0, HISTORY_MAX);
     added += next.history.length - current.history.length;
   }

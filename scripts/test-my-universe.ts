@@ -205,6 +205,13 @@ for (const junk of [null, undefined, 5, 'x', [], { favourites: 3, history: 'x', 
   assert.deepEqual(m.data.favourites.characters, [charKey, `${wid}/beta-two`]);
   assert.equal(m.added, 2);
   assert.equal(m.data.historyEnabled, true);
+  // La stessa pagina in un'altra lingua è la stessa voce di cronologia (come in `pushHistory`): resta quella attuale.
+  const itItem = histItem('beta-two');
+  const enItem = { ...itItem, path: itItem.path.replace(/^\/[a-z]{2}\//, (p) => (p === '/en/' ? '/it/' : '/en/')) };
+  assert.notEqual(enItem.path, itItem.path);
+  const same = mergeData({ ...emptyData(), history: [itItem] }, { ...emptyData(), history: [enItem] });
+  assert.deepEqual(same.data.history, [itItem]);
+  assert.equal(same.added, 0);
   const off = mergeData(setHistoryEnabled(a, false), inc);
   assert.deepEqual(off.data.history, [], 'cronologia importata ignorata se spenta');
 }

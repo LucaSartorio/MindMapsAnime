@@ -805,6 +805,64 @@ async function main() {
       );
     }
 
+    // Idratazione indipendente dal browser: con dati `Intl` diversi da quelli del build (numeri raggruppati in altro modo)
+    // e con l'anno successivo (footer), React tiene il DOM pre-renderizzato invece di ricreare la pagina.
+    {
+      const hCtx = await browser.newContext({ locale: 'it-IT', serviceWorkers: 'block' });
+      await hCtx.clock.setFixedTime(new Date(Date.UTC(new Date().getUTCFullYear() + 1, 0, 2, 12)));
+      await hCtx.addInitScript(`
+        Object.defineProperty(Intl.NumberFormat.prototype, 'format', { get() { return (n) => '~' + n; } });
+        addEventListener('DOMContentLoaded', () => {
+          // Sulla mappa l'<h1> dell'anteprima è sostituito comunque dalla mappa interattiva: lì si guarda il footer.
+          window.__ssrNode = document.querySelector(location.pathname.endsWith('/map') ? 'footer' : 'h1');
+        });`);
+      const hp = await hCtx.newPage();
+      const recreated: string[] = [];
+      let yearOk = true;
+      for (const path of ['/it', '/fr', '/it/naruto', '/it/naruto/map']) {
+        await hp.goto(`${BASE}${path}`, { waitUntil: 'networkidle', timeout: 30_000 });
+        await hp.waitForTimeout(300);
+        if (!(await hp.evaluate('!!window.__ssrNode && document.contains(window.__ssrNode)'))) recreated.push(path);
+        const footer = (await hp.locator('footer').textContent()) ?? '';
+        yearOk &&= footer.includes(`© ${new Date().getUTCFullYear() + 1}`);
+      }
+      await hCtx.close();
+      const ok = recreated.length === 0 && yearOk;
+      if (!ok) failures += 1;
+      console.log(`${ok ? '✓' : '✗'} idratazione con Intl e anno diversi dal build: pagine ricreate=${recreated.join() || 'nessuna'} · anno del browser nel footer=${yearOk}`);
+    }
+
+    // Menu ☰ mobile: si chiude a ogni navigazione, qualunque sia il link (barra in basso, contenuto, indietro).
+    {
+      const mCtx = await browser.newContext({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true, locale: 'it-IT', serviceWorkers: 'block' });
+      await mCtx.addInitScript(`try{localStorage.setItem('animeInteractiveMaps.cookieConsent',JSON.stringify({necessary:true,analytics:false,timestamp:new Date().toISOString(),version:2}));localStorage.setItem('animeInteractiveMaps.onboarding.v1','1')}catch(e){}`);
+      const mp = await mCtx.newPage();
+      const menu = mp.locator('#mobile-world-nav');
+      const openMenu = async () => {
+        await mp.locator('header button[aria-controls="mobile-world-nav"]').click();
+        await menu.waitFor({ state: 'visible', timeout: 5_000 });
+      };
+      const closed = () => menu.waitFor({ state: 'detached', timeout: 5_000 }).then(() => true, () => false);
+      await mp.goto(`${BASE}/it/one-piece`, { waitUntil: 'networkidle', timeout: 30_000 });
+      await openMenu();
+      await mp.locator('main a[href="/it/one-piece/map"]').first().click();
+      await mp.waitForURL('**/it/one-piece/map', { timeout: 10_000 });
+      const byContent = await closed();
+      await openMenu();
+      await mp.goBack();
+      const byBack = await closed();
+      await openMenu();
+      await mp.locator('nav.fixed a[href="/it#worlds-heading"]').click();
+      const byBar = await closed();
+      await openMenu();
+      await mp.locator('nav.fixed a[href="/it#worlds-heading"]').click(); // stessa pagina, stessa ancora
+      const bySame = await closed();
+      await mCtx.close();
+      const ok = byContent && byBack && byBar && bySame;
+      if (!ok) failures += 1;
+      console.log(`${ok ? '✓' : '✗'} menu ☰ chiuso dopo: link nel contenuto=${byContent} · indietro=${byBack} · barra in basso=${byBar} · stessa ancora=${bySame}`);
+    }
+
     // Header V15 (M3, M4): link di sezione Home / Worlds / Multiverse / Discover fuori dai mondi (desktop). Da una pagina interna
     // "Discover" riporta alla sezione della home nella stessa lingua e la porta in vista; Home è la pagina corrente.
     {

@@ -15,6 +15,7 @@ import {
   sliceCatalog,
   type CatalogWorld,
 } from '../src/lib/homeCatalog';
+import { formatNumber } from '../src/lib/formatNumber';
 
 const worlds = (n: number): (CatalogWorld & { title: string })[] =>
   Array.from({ length: n }, (_, i) => ({
@@ -111,4 +112,17 @@ test('filters combine: genres are OR, 3D is AND', () => {
   assert.equal(filterCatalog(l, { genres: ['shonen', 'fantasy'], only3d: false }, scenes).length, 100);
   assert.deepEqual(filterCatalog(l, { genres: [], only3d: true }, scenes).map((w) => w.id), ['w1', 'w2']);
   assert.deepEqual(filterCatalog(l, { genres: ['shonen'], only3d: true }, scenes).map((w) => w.id), ['w1']);
+});
+
+test('formatNumber: fixed grouping per UI language, independent from the Intl data of the browser', () => {
+  assert.equal(formatNumber(952, 'it'), '952');
+  assert.equal(formatNumber(1559, 'it'), '1559');
+  assert.equal(formatNumber(15590, 'it'), '15.590');
+  assert.equal(formatNumber(1559, 'es'), '1559');
+  assert.equal(formatNumber(1559, 'en'), '1,559');
+  assert.equal(formatNumber(1559, 'ja'), '1,559');
+  assert.equal(formatNumber(1559, 'de'), '1.559');
+  assert.equal(formatNumber(1559, 'fr'), '1\u202f559');
+  assert.equal(formatNumber(1234567, 'en'), '1,234,567');
+  assert.equal(formatNumber(0, 'it'), '0');
 });

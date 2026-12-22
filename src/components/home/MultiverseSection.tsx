@@ -6,6 +6,7 @@ import { animeWorlds } from '@/data/worlds';
 import { HOME_MULTIVERSE_ID, mapPath, staticPagePath, worldPath } from '@/seo/paths';
 import { useSeoLang } from '@/seo/useSeoLang';
 import { cn } from '@/lib/cn';
+import { formatNumber } from '@/lib/formatNumber';
 import { useLocaleStore } from '@/store/useLocaleStore';
 import { getLocalizedText } from '@/utils/localization';
 import type { AnimeWorld } from '@/types';
@@ -112,7 +113,6 @@ export function MultiverseSection() {
       getLocalizedText(a.title, locale).localeCompare(getLocalizedText(b.title, locale), locale);
     return { available: [...AVAILABLE].sort(byTitle), soon: [...SOON].sort(byTitle) };
   }, [locale]);
-  const format = useMemo(() => new Intl.NumberFormat(locale), [locale]);
   const openIndex = openId === SOON_ID ? available.length : available.findIndex((w) => w.id === openId);
 
   const portalEl = (id: string) => listRef.current?.querySelector<HTMLElement>(`[data-mv-portal="${id}"]`) ?? null;
@@ -210,9 +210,9 @@ export function MultiverseSection() {
                   {counts && (
                     <p className="text-sm text-fg-strong">
                       {[
-                        t('home.cardMaps', { n: format.format(counts.maps) }),
-                        t('home.cardCharacters', { n: format.format(counts.characters) }),
-                        t('home.cardLocations', { n: format.format(counts.locations) }),
+                        t('home.cardMaps', { n: formatNumber(counts.maps, locale) }),
+                        t('home.cardCharacters', { n: formatNumber(counts.characters, locale) }),
+                        t('home.cardLocations', { n: formatNumber(counts.locations, locale) }),
                       ].join(' · ')}
                     </p>
                   )}

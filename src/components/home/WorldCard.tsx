@@ -10,6 +10,7 @@ import { loadWorldDataset } from '@/data/registry';
 import { getTagLabel } from '@/lib/tagLabels';
 import { CATALOG_GENRE_TAGS } from '@/lib/homeCatalog';
 import { cn } from '@/lib/cn';
+import { formatNumber } from '@/lib/formatNumber';
 import { mapPath, worldPath } from '@/seo/paths';
 import { useSeoLang } from '@/seo/useSeoLang';
 import { WorldRoute } from '@/routes/lazyPages';
@@ -136,7 +137,6 @@ export function WorldCard({ world, eager, featured, hidden, index }: WorldCardPr
   const title = getLocalizedText(world.title, locale);
   const counts = homeData.counts[world.id];
   const genres = world.tags.filter((tag) => (CATALOG_GENRE_TAGS as readonly string[]).includes(tag)).slice(0, 3);
-  const format = new Intl.NumberFormat(locale);
   const has3d = countWorldScenes(world.id) > 0;
   // Prefetch del chunk dataset al primo hover/focus/touch: al click la mappa
   // apre senza attesa (il loader ha cache + dedup, chiamarlo più volte è ok).
@@ -220,8 +220,8 @@ export function WorldCard({ world, eager, featured, hidden, index }: WorldCardPr
               ].map(({ icon, n, label }) => (
                 <li key={label} className="inline-flex items-center gap-1.5">
                   <span className="text-fg-muted">{icon}</span>
-                  <span aria-hidden>{format.format(n)}</span>
-                  <span className="sr-only">{t(label, { n: format.format(n) })}</span>
+                  <span aria-hidden>{formatNumber(n, locale)}</span>
+                  <span className="sr-only">{t(label, { n: formatNumber(n, locale) })}</span>
                 </li>
               ))}
             </ul>

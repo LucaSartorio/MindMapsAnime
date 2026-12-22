@@ -2136,6 +2136,23 @@ le note M4/M9 sul multiverso qui sopra, che restano come storico.
 - **Audit:** scenari del multiverso in `scripts/a11y-audit.mjs` e `scripts/a11y-contrast.mjs` (file protetti) riscritti
   per i Portali con l'approvazione dell'owner: mondo aperto e fetta «In arrivo», desktop e mobile.
 
+## Correzioni dal controllo completo della PR (22 dicembre 2026; approvate dall'owner: «Correggi tutto»)
+
+Controllo di `4422d99b` unito a `main`: titoli, descrizioni, canonical, hreflang, robots e Open Graph identici a `main` su
+tutte le pagine già esistenti; in più solo le 8 pagine Novità/Roadmap. Difetti trovati e corretti:
+
+- **Menu ☰ mobile aperto dopo la navigazione** (barra in basso, link nel contenuto, indietro): `TopNav` lo chiude a ogni
+  cambio di `location.key`.
+- **Home `/it` ricreata dal client sui browser con dati CLDR ≤ 45** (1559 → «1.559», nell'HTML «1559»): i numeri usano
+  `formatNumber` (`src/lib/formatNumber.ts`), con regole fisse per lingua. Nel render non usare `Intl.NumberFormat`.
+- **Anno del footer** diverso da quello del build dopo Capodanno: `suppressHydrationWarning` sui due paragrafi, cambia
+  solo quel testo.
+- **Testo alternativo della mappa** di nuovo presente nella Panoramica dei mondi (`seoPages.mapImageAlt`).
+- **Import di My Universe**: la stessa pagina in due lingue non crea più una voce doppia nella cronologia.
+
+Test: due scenari nuovi in `scripts/smoke.ts` (menu ☰; idratazione con `Intl` e anno diversi dal build), casi nuovi in
+`scripts/test-my-universe.ts` e `scripts/home-catalog.test.ts`.
+
 ## Milestone applicative (solo dopo gate M0/M1)
 
 | M | Scope | Owner/reviewer | Gate aggiuntivo |

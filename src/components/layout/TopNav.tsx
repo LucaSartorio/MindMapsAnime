@@ -83,6 +83,7 @@ export function TopNav() {
   const location = useLocation();
   const isMobileNavOpen = useUiStore((s) => s.isMobileNavOpen);
   const toggleMobileNav = useUiStore((s) => s.toggleMobileNav);
+  const setMobileNav = useUiStore((s) => s.setMobileNav);
   const openReport = useReportStore((s) => s.open);
   const openCookiePreferences = useCookieConsent((s) => s.openPreferences);
   // Il menu mobile si smonta quando apre un dialog: il focus passa prima al
@@ -131,6 +132,10 @@ export function TopNav() {
     setSearchOpen(false);
     setUniverseOpen(false);
   }, [location.pathname]);
+
+  // Menu ☰: chiuso a ogni navigazione, da qualunque link (barra in basso, contenuto della pagina, avanti/indietro).
+  // `key` e non `pathname`: vale anche per le ancore e per un link alla pagina corrente.
+  useEffect(() => setMobileNav(false), [location.key, setMobileNav]);
 
   // Mount/animate in & out (durata ~150ms; ridotta da prefers-reduced-motion).
   useEffect(() => {

@@ -14,6 +14,7 @@ import { Breadcrumbs } from '@/components/seo/Breadcrumbs';
 import { SectionHeading } from '@/components/seo/SectionHeading';
 import { Dash, SCRIM_DESKTOP, SCRIM_MOBILE } from '@/components/home/homeStyle';
 import { cn } from '@/lib/cn';
+import { formatNumber } from '@/lib/formatNumber';
 import { useRecordVisit } from '@/components/myuniverse/FavouriteButton';
 import { LinkCards, Section, SeeAll, SourceNote } from './parts';
 import { worldHeroArt } from './worldHeroArt';
@@ -66,7 +67,6 @@ export function WorldLandingPage({ resolved, dataset }: { resolved: ResolvedPage
   const short = (v: Parameters<typeof getLocalizedText>[0]) => getLocalizedText(v, locale);
 
   const art = worldHeroArt(world.slug);
-  const numberFormat = new Intl.NumberFormat(locale);
   const abilityCount = categoryEntities(dataset, 'abilities').length;
   const eyebrow = title;
   const subtitle = getLocalizedText(world.subtitle, locale);
@@ -215,7 +215,7 @@ export function WorldLandingPage({ resolved, dataset }: { resolved: ResolvedPage
                   <dt className="text-xs text-fg">{x.label}</dt>
                   <dd className="font-sans text-2xl font-bold leading-tight tabular-nums text-fg-strong">
                     <Icon name={x.key} className="absolute left-3 top-1/2 h-6 w-6 -translate-y-1/2 text-wa-text" />
-                    {numberFormat.format(x.value)}
+                    {formatNumber(x.value, locale)}
                   </dd>
                 </div>
               ))}
@@ -235,7 +235,7 @@ export function WorldLandingPage({ resolved, dataset }: { resolved: ResolvedPage
                   sizes="(min-width: 1024px) 50vw, 100vw"
                   width={image.width}
                   height={image.height}
-                  alt=""
+                  alt={t('seoPages.mapImageAlt', { world: title })}
                   loading="lazy"
                   decoding="async"
                   className="absolute inset-0 -z-20 h-full w-full object-cover"
@@ -259,7 +259,7 @@ export function WorldLandingPage({ resolved, dataset }: { resolved: ResolvedPage
               </span>
             </Link>
             {modules.map((m, i) => (
-              <ModuleTile key={m.key} m={m} format={numberFormat} seeAll={t('seoPages.seeAll')} span={moduleSpan(i, modules.length)} />
+              <ModuleTile key={m.key} m={m} count={formatNumber(m.count, locale)} seeAll={t('seoPages.seeAll')} span={moduleSpan(i, modules.length)} />
             ))}
           </div>
         </section>
@@ -449,7 +449,7 @@ function moduleSpan(i: number, n: number): string {
   return last ? `${odd}lg:col-span-2` : '';
 }
 
-function ModuleTile({ m, format, seeAll, span }: { m: BentoModule; format: Intl.NumberFormat; seeAll: string; span: string }) {
+function ModuleTile({ m, count, seeAll, span }: { m: BentoModule; count: string; seeAll: string; span: string }) {
   return (
     <Link
       to={m.to}
@@ -457,7 +457,7 @@ function ModuleTile({ m, format, seeAll, span }: { m: BentoModule; format: Intl.
     >
       <span className="flex items-start justify-between gap-2">
         <Icon name={m.icon} className="h-6 w-6 text-wa-text" />
-        <span className="font-sans text-2xl font-bold leading-none tabular-nums text-fg-strong">{format.format(m.count)}</span>
+        <span className="font-sans text-2xl font-bold leading-none tabular-nums text-fg-strong">{count}</span>
       </span>
       <span className="mt-4 font-mono text-[11px] uppercase tracking-[0.13em] text-wa-text">{m.kicker}</span>
       {/* Nomi lunghi in una sola parola («Konohagakure») nelle tessere a due colonne sotto ~360 px: vanno a capo

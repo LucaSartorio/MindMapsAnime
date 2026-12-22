@@ -7,6 +7,10 @@ import { useReportStore } from '@/store/useReportStore';
 import { useSeoLang } from '@/seo/useSeoLang';
 
 
+/**
+ * Anno del browser: dal 1° gennaio al rilascio successivo differisce da quello pre-renderizzato. I due paragrafi hanno
+ * `suppressHydrationWarning`: React aggiorna solo quel testo invece di ricreare tutta la pagina.
+ */
 const CURRENT_YEAR = new Date().getFullYear();
 const OWNER = 'Luca Sartorio';
 const DISCORD = SOCIAL_LINKS.find((l) => l.key === 'discord' && l.href);
@@ -109,7 +113,7 @@ export function Footer() {
 
         <div className="border-t border-line">
           <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-x-4 gap-y-2 px-6 py-3">
-            <p className="text-xs text-fg-muted">
+            <p suppressHydrationWarning className="text-xs text-fg-muted">
               © {CURRENT_YEAR} {OWNER}. {t('footer.rights')}
             </p>
             <nav aria-label={t('footer.legalNav')} className="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-fg-muted">
@@ -163,7 +167,7 @@ export function Footer() {
       className="shrink-0 border-t border-ink-700/60 bg-ink-950/80 backdrop-blur-md max-md:hidden"
     >
       <div className="mx-auto max-w-6xl px-4 py-1 flex flex-wrap items-center justify-center gap-x-4 gap-y-1 sm:justify-between">
-        <p className="order-2 text-xs text-ink-300 sm:order-1">
+        <p suppressHydrationWarning className="order-2 text-xs text-ink-300 sm:order-1">
           © {CURRENT_YEAR} {OWNER}. {t('footer.rights')}
         </p>
 

@@ -3,6 +3,7 @@ import { useTranslation } from 'react-i18next';
 import homeData from 'virtual:home-data';
 import { useLocaleStore } from '@/store/useLocaleStore';
 import { cn } from '@/lib/cn';
+import { formatNumber } from '@/lib/formatNumber';
 
 const SVG = {
   viewBox: '0 0 24 24',
@@ -57,7 +58,6 @@ export function StatsBand() {
   const { t } = useTranslation();
   // La lingua viene dallo store (stesso stato iniziale su server e client), mai da `navigator`.
   const locale = useLocaleStore((s) => s.locale);
-  const format = new Intl.NumberFormat(locale);
   return (
     <section aria-label={t('home.statsLabel')} className="border-y border-line bg-surface">
       <div className="max-w-[82rem] mx-auto px-6">
@@ -77,7 +77,7 @@ export function StatsBand() {
               <dt className="text-xs text-fg">{t(label)}</dt>
               <dd className="font-sans font-bold text-2xl md:text-[2.125rem] leading-[1.12] tracking-tight tabular-nums text-interactive">
                 {ICONS[key]}
-                {format.format(homeData.stats[key])}
+                {formatNumber(homeData.stats[key], locale)}
               </dd>
             </div>
           ))}
