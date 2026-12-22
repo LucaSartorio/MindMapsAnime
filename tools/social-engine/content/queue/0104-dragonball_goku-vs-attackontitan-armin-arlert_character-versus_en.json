@@ -1,0 +1,21 @@
+{
+  "template": "characterVersus",
+  "anime": "dragonball",
+  "subject": "goku",
+  "opponent": {
+    "anime": "attackontitan",
+    "subject": "armin-arlert"
+  },
+  "locale": "en",
+  "hook": "Who travelled more: Goku or Armin Arlert?",
+  "hookType": "versus",
+  "hookId": "cv-versus-1",
+  "cta": "Who should compete next?",
+  "ctaType": "comment-next-matchup",
+  "selection": {
+    "mode": "coldstart",
+    "score": 91.84,
+    "seed": "feed98:character-journey:blackclover:asta:part-03@en:samples0"
+  },
+  "notes": "growth selector (coldstart): coldstart: novelty +24.0, jitter +5.8; +12 main character"
+}
