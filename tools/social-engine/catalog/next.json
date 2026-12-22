@@ -1,19 +1,8 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-22T06:27:13.460Z",
-  "status": "ready",
+  "generatedAt": "2026-12-22T15:10:40.861Z",
+  "status": "backlog",
   "feedTail": [
-    {
-      "renderId": "character-journey:onepiece:tony-tony-chopper:part-02@en",
-      "contentType": "character-journey",
-      "animes": [
-        "onepiece"
-      ],
-      "characters": [
-        "onepiece:tony-tony-chopper"
-      ],
-      "part": 2
-    },
     {
       "renderId": "character-versus:hunterxhunter:kurapika-vs-blackclover-yami-sukehiro@en",
       "contentType": "character-versus",
@@ -70,6 +59,19 @@
         "blackclover:asta"
       ],
       "part": 3
+    },
+    {
+      "renderId": "character-versus:dragonball:goku-vs-attackontitan-armin-arlert@en",
+      "contentType": "character-versus",
+      "animes": [
+        "dragonball",
+        "attackontitan"
+      ],
+      "characters": [
+        "dragonball:goku",
+        "attackontitan:armin-arlert"
+      ],
+      "part": null
     }
   ],
   "rules": {
@@ -90,502 +92,28 @@
     "error": null
   },
   "backlog": {
-    "unpublished": [],
+    "unpublished": [
+      {
+        "renderId": "character-versus:dragonball:goku-vs-attackontitan-armin-arlert@en",
+        "contentType": "character-versus",
+        "renderedAt": "2026-12-22T15:10:39.812Z",
+        "missing": [
+          "instagram",
+          "facebook",
+          "tiktok",
+          "youtube"
+        ]
+      }
+    ],
     "unfinished": [],
     "inProgress": []
   },
   "mode": "coldstart",
-  "seed": "feed98:character-journey:blackclover:asta:part-03@en:samples0",
-  "rejected": {
-    "JOURNEY_PART_ORDER": 30,
-    "MAX_SAME_CHARACTER_STREAK": 21
-  },
-  "considered": 722,
-  "trace": {
-    "traceVersion": 1,
-    "mode": "coldstart",
-    "seed": "feed98:character-journey:blackclover:asta:part-03@en:samples0",
-    "analytics": {
-      "coldStart": true,
-      "samples": 0,
-      "contents": 0,
-      "minimumSamples": 8
-    },
-    "recent": [
-      {
-        "renderId": "character-journey:onepiece:tony-tony-chopper:part-02@en",
-        "contentType": "character-journey",
-        "animes": [
-          "onepiece"
-        ],
-        "characters": [
-          "onepiece:tony-tony-chopper"
-        ]
-      },
-      {
-        "renderId": "character-versus:hunterxhunter:kurapika-vs-blackclover-yami-sukehiro@en",
-        "contentType": "character-versus",
-        "animes": [
-          "hunterxhunter",
-          "blackclover"
-        ],
-        "characters": [
-          "hunterxhunter:kurapika",
-          "blackclover:yami-sukehiro"
-        ]
-      },
-      {
-        "renderId": "guess-character:attackontitan:ymir-fritz@en",
-        "contentType": "guess-character",
-        "animes": [
-          "attackontitan"
-        ],
-        "characters": [
-          "attackontitan:ymir-fritz"
-        ]
-      },
-      {
-        "renderId": "character-journey:naruto:sakura-haruno:part-01@en",
-        "contentType": "character-journey",
-        "animes": [
-          "naruto"
-        ],
-        "characters": [
-          "naruto:sakura-haruno"
-        ]
-      },
-      {
-        "renderId": "guess-character:sololeveling:sung-jinwoo@en",
-        "contentType": "guess-character",
-        "animes": [
-          "sololeveling"
-        ],
-        "characters": [
-          "sololeveling:sung-jinwoo"
-        ]
-      },
-      {
-        "renderId": "character-journey:blackclover:asta:part-03@en",
-        "contentType": "character-journey",
-        "animes": [
-          "blackclover"
-        ],
-        "characters": [
-          "blackclover:asta"
-        ]
-      }
-    ],
-    "constraints": {
-      "sameAnimeStreak": {
-        "animes": [
-          "blackclover"
-        ],
-        "length": 1
-      },
-      "forcedAnimeRotation": false,
-      "blockedAnimes": [],
-      "blockedCharacters": [
-        "blackclover:asta"
-      ],
-      "characterCooldown": [
-        "onepiece:tony-tony-chopper",
-        "hunterxhunter:kurapika",
-        "blackclover:yami-sukehiro",
-        "attackontitan:ymir-fritz",
-        "naruto:sakura-haruno",
-        "sololeveling:sung-jinwoo",
-        "blackclover:asta"
-      ],
-      "contentTypeStreak": {
-        "contentType": "character-journey",
-        "length": 1
-      }
-    },
-    "hardRulesTriggered": {
-      "JOURNEY_PART_ORDER": 30,
-      "MAX_SAME_CHARACTER_STREAK": 21
-    },
-    "candidates": {
-      "considered": 722,
-      "eligible": 671,
-      "byContentType": {
-        "character-journey": {
-          "considered": 405,
-          "eligible": 375
-        },
-        "guess-character": {
-          "considered": 68,
-          "eligible": 68
-        },
-        "character-versus": {
-          "considered": 249,
-          "eligible": 228
-        }
-      }
-    },
-    "excluded": [
-      {
-        "renderId": "character-versus:attackontitan:armin-arlert-vs-blackclover-asta@en",
-        "contentType": "character-versus",
-        "animes": [
-          "attackontitan",
-          "blackclover"
-        ],
-        "characters": [
-          "attackontitan:armin-arlert",
-          "blackclover:asta"
-        ],
-        "reasons": [
-          "MAX_SAME_CHARACTER_STREAK"
-        ],
-        "messages": [
-          "character streak: blackclover:asta is in the last 1 item(s) (max 1)"
-        ],
-        "potentialScore": 62
-      },
-      {
-        "renderId": "character-versus:attackontitan:mikasa-ackerman-vs-blackclover-asta@en",
-        "contentType": "character-versus",
-        "animes": [
-          "attackontitan",
-          "blackclover"
-        ],
-        "characters": [
-          "attackontitan:mikasa-ackerman",
-          "blackclover:asta"
-        ],
-        "reasons": [
-          "MAX_SAME_CHARACTER_STREAK"
-        ],
-        "messages": [
-          "character streak: blackclover:asta is in the last 1 item(s) (max 1)"
-        ],
-        "potentialScore": 62
-      },
-      {
-        "renderId": "character-versus:attackontitan:reiner-braun-vs-blackclover-asta@en",
-        "contentType": "character-versus",
-        "animes": [
-          "attackontitan",
-          "blackclover"
-        ],
-        "characters": [
-          "attackontitan:reiner-braun",
-          "blackclover:asta"
-        ],
-        "reasons": [
-          "MAX_SAME_CHARACTER_STREAK"
-        ],
-        "messages": [
-          "character streak: blackclover:asta is in the last 1 item(s) (max 1)"
-        ],
-        "potentialScore": 62
-      },
-      {
-        "renderId": "character-versus:blackclover:asta-vs-sololeveling-sung-jinwoo@en",
-        "contentType": "character-versus",
-        "animes": [
-          "blackclover",
-          "sololeveling"
-        ],
-        "characters": [
-          "blackclover:asta",
-          "sololeveling:sung-jinwoo"
-        ],
-        "reasons": [
-          "MAX_SAME_CHARACTER_STREAK"
-        ],
-        "messages": [
-          "character streak: blackclover:asta is in the last 1 item(s) (max 1)"
-        ],
-        "potentialScore": 62
-      },
-      {
-        "renderId": "character-versus:bleach:ichigo-kurosaki-vs-blackclover-asta@en",
-        "contentType": "character-versus",
-        "animes": [
-          "bleach",
-          "blackclover"
-        ],
-        "characters": [
-          "bleach:ichigo-kurosaki",
-          "blackclover:asta"
-        ],
-        "reasons": [
-          "MAX_SAME_CHARACTER_STREAK"
-        ],
-        "messages": [
-          "character streak: blackclover:asta is in the last 1 item(s) (max 1)"
-        ],
-        "potentialScore": 62
-      },
-      {
-        "renderId": "character-versus:bleach:rukia-kuchiki-vs-blackclover-asta@en",
-        "contentType": "character-versus",
-        "animes": [
-          "bleach",
-          "blackclover"
-        ],
-        "characters": [
-          "bleach:rukia-kuchiki",
-          "blackclover:asta"
-        ],
-        "reasons": [
-          "MAX_SAME_CHARACTER_STREAK"
-        ],
-        "messages": [
-          "character streak: blackclover:asta is in the last 1 item(s) (max 1)"
-        ],
-        "potentialScore": 62
-      },
-      {
-        "renderId": "character-versus:dragonball:goku-vs-blackclover-asta@en",
-        "contentType": "character-versus",
-        "animes": [
-          "dragonball",
-          "blackclover"
-        ],
-        "characters": [
-          "dragonball:goku",
-          "blackclover:asta"
-        ],
-        "reasons": [
-          "MAX_SAME_CHARACTER_STREAK"
-        ],
-        "messages": [
-          "character streak: blackclover:asta is in the last 1 item(s) (max 1)"
-        ],
-        "potentialScore": 62
-      },
-      {
-        "renderId": "character-versus:dragonball:piccolo-vs-blackclover-asta@en",
-        "contentType": "character-versus",
-        "animes": [
-          "dragonball",
-          "blackclover"
-        ],
-        "characters": [
-          "dragonball:piccolo",
-          "blackclover:asta"
-        ],
-        "reasons": [
-          "MAX_SAME_CHARACTER_STREAK"
-        ],
-        "messages": [
-          "character streak: blackclover:asta is in the last 1 item(s) (max 1)"
-        ],
-        "potentialScore": 62
-      },
-      {
-        "renderId": "character-versus:dragonball:vegeta-vs-blackclover-asta@en",
-        "contentType": "character-versus",
-        "animes": [
-          "dragonball",
-          "blackclover"
-        ],
-        "characters": [
-          "dragonball:vegeta",
-          "blackclover:asta"
-        ],
-        "reasons": [
-          "MAX_SAME_CHARACTER_STREAK"
-        ],
-        "messages": [
-          "character streak: blackclover:asta is in the last 1 item(s) (max 1)"
-        ],
-        "potentialScore": 62
-      },
-      {
-        "renderId": "character-versus:fullmetalalchemist:alphonse-elric-vs-blackclover-asta@en",
-        "contentType": "character-versus",
-        "animes": [
-          "fullmetalalchemist",
-          "blackclover"
-        ],
-        "characters": [
-          "fullmetalalchemist:alphonse-elric",
-          "blackclover:asta"
-        ],
-        "reasons": [
-          "MAX_SAME_CHARACTER_STREAK"
-        ],
-        "messages": [
-          "character streak: blackclover:asta is in the last 1 item(s) (max 1)"
-        ],
-        "potentialScore": 62
-      }
-    ],
-    "status": "selected",
-    "selectedId": "character-versus:dragonball:goku-vs-attackontitan-armin-arlert",
-    "renderId": "character-versus:dragonball:goku-vs-attackontitan-armin-arlert@en",
-    "contentType": "character-versus",
-    "animes": [
-      "dragonball",
-      "attackontitan"
-    ],
-    "characters": [
-      "dragonball:goku",
-      "attackontitan:armin-arlert"
-    ],
-    "score": 91.84,
-    "base": 79.84,
-    "reasons": [
-      "coldstart: novelty +24.0, jitter +5.8",
-      "+12 main character"
-    ],
-    "ranked": [
-      {
-        "renderId": "character-versus:dragonball:goku-vs-attackontitan-armin-arlert@en",
-        "contentType": "character-versus",
-        "animes": [
-          "dragonball",
-          "attackontitan"
-        ],
-        "score": 91.84,
-        "reasons": [
-          "coldstart: novelty +24.0, jitter +5.8",
-          "+12 main character"
-        ]
-      },
-      {
-        "renderId": "character-versus:hunterxhunter:gon-freecss-vs-attackontitan-reiner-braun@en",
-        "contentType": "character-versus",
-        "animes": [
-          "hunterxhunter",
-          "attackontitan"
-        ],
-        "score": 91.77,
-        "reasons": [
-          "coldstart: novelty +24.0, jitter +5.8",
-          "+12 main character"
-        ]
-      },
-      {
-        "renderId": "character-versus:dragonball:piccolo-vs-attackontitan-armin-arlert@en",
-        "contentType": "character-versus",
-        "animes": [
-          "dragonball",
-          "attackontitan"
-        ],
-        "score": 91.71,
-        "reasons": [
-          "coldstart: novelty +24.0, jitter +5.7",
-          "+12 main character"
-        ]
-      },
-      {
-        "renderId": "character-versus:naruto:obito-uchiha-vs-fullmetalalchemist-edward-elric@en",
-        "contentType": "character-versus",
-        "animes": [
-          "naruto",
-          "fullmetalalchemist"
-        ],
-        "score": 91.61,
-        "reasons": [
-          "coldstart: novelty +24.0, jitter +5.6",
-          "+12 main character"
-        ]
-      },
-      {
-        "renderId": "character-versus:hunterxhunter:killua-zoldyck-vs-attackontitan-reiner-braun@en",
-        "contentType": "character-versus",
-        "animes": [
-          "hunterxhunter",
-          "attackontitan"
-        ],
-        "score": 91.5,
-        "reasons": [
-          "coldstart: novelty +24.0, jitter +5.5",
-          "+12 main character"
-        ]
-      },
-      {
-        "renderId": "character-versus:attackontitan:armin-arlert-vs-fullmetalalchemist-edward-elric@en",
-        "contentType": "character-versus",
-        "animes": [
-          "attackontitan",
-          "fullmetalalchemist"
-        ],
-        "score": 91.48,
-        "reasons": [
-          "coldstart: novelty +24.0, jitter +5.5",
-          "+12 main character"
-        ]
-      }
-    ],
-    "explanation": [
-      "Cold start: 0 scored video(s) < minimumSamples 8 → editorial/variety selection (performance not used yet).",
-      "blackclover:asta excluded in every format (maxSameCharacterStreak 1).",
-      "Selected character-versus:dragonball:goku-vs-attackontitan-armin-arlert@en (character-versus, dragonball + attackontitan) — coldstart, score 91.84 among 671 valid candidate(s)."
-    ]
-  },
-  "pick": {
-    "contentId": "character-versus:dragonball:goku-vs-attackontitan-armin-arlert",
-    "renderId": "character-versus:dragonball:goku-vs-attackontitan-armin-arlert@en",
-    "contentType": "character-versus",
-    "animes": [
-      "dragonball",
-      "attackontitan"
-    ],
-    "characters": [
-      "dragonball:goku",
-      "attackontitan:armin-arlert"
-    ],
-    "part": null,
-    "partCount": null,
-    "score": 91.84,
-    "reasons": [
-      "coldstart: novelty +24.0, jitter +5.8",
-      "+12 main character"
-    ]
-  },
-  "request": {
-    "template": "characterVersus",
-    "anime": "dragonball",
-    "subject": "goku",
-    "opponent": {
-      "anime": "attackontitan",
-      "subject": "armin-arlert"
-    },
-    "locale": "en",
-    "hook": "Who travelled more: Goku or Armin Arlert?",
-    "hookType": "versus",
-    "hookId": "cv-versus-1",
-    "cta": "Who should compete next?",
-    "ctaType": "comment-next-matchup",
-    "selection": {
-      "mode": "coldstart",
-      "score": 91.84,
-      "seed": "feed98:character-journey:blackclover:asta:part-03@en:samples0"
-    },
-    "notes": "growth selector (coldstart): coldstart: novelty +24.0, jitter +5.8; +12 main character"
-  },
-  "alternatives": [
-    {
-      "renderId": "character-versus:hunterxhunter:gon-freecss-vs-attackontitan-reiner-braun@en",
-      "contentType": "character-versus",
-      "score": 91.77
-    },
-    {
-      "renderId": "character-versus:dragonball:piccolo-vs-attackontitan-armin-arlert@en",
-      "contentType": "character-versus",
-      "score": 91.71
-    },
-    {
-      "renderId": "character-versus:naruto:obito-uchiha-vs-fullmetalalchemist-edward-elric@en",
-      "contentType": "character-versus",
-      "score": 91.61
-    },
-    {
-      "renderId": "character-versus:hunterxhunter:killua-zoldyck-vs-attackontitan-reiner-braun@en",
-      "contentType": "character-versus",
-      "score": 91.5
-    },
-    {
-      "renderId": "character-versus:attackontitan:armin-arlert-vs-fullmetalalchemist-edward-elric@en",
-      "contentType": "character-versus",
-      "score": 91.48
-    }
-  ],
-  "eligible": 671
+  "seed": "",
+  "reason": "publish the existing render first: character-versus:dragonball:goku-vs-attackontitan-armin-arlert@en (it counts as today's video; no new content)",
+  "alternatives": [],
+  "rejected": {},
+  "considered": 0,
+  "eligible": 0,
+  "trace": null
 }

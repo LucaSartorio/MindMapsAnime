@@ -8464,6 +8464,91 @@
         }
       ]
     },
+    "character-versus:dragonball:goku-vs-attackontitan-armin-arlert@en": {
+      "renderId": "character-versus:dragonball:goku-vs-attackontitan-armin-arlert@en",
+      "contentId": "character-versus:dragonball:goku-vs-attackontitan-armin-arlert",
+      "template": "characterVersus",
+      "anime": "dragonball",
+      "subject": "goku-vs-attackontitan-armin-arlert",
+      "locale": "en",
+      "variant": null,
+      "segment": null,
+      "segmentFingerprint": null,
+      "createdAt": "2026-12-22T15:09:44.618Z",
+      "updatedAt": "2026-12-22T15:10:39.812Z",
+      "renderStatus": "rendered",
+      "renderedAt": "2026-12-22T15:10:39.812Z",
+      "outputFile": "tools/social-engine/output/dragonball_goku-vs-attackontitan-armin-arlert_character-versus_en.mp4",
+      "manifestFile": "tools/social-engine/output/dragonball_goku-vs-attackontitan-armin-arlert_character-versus_en.manifest.json",
+      "sourceFile": "0104-dragonball_goku-vs-attackontitan-armin-arlert_character-versus_en.json",
+      "durationSeconds": 22,
+      "attempts": 1,
+      "lastError": null,
+      "artifact": {
+        "name": "animapverse-social-render-51091572770-1",
+        "runId": "51091572770",
+        "runAttempt": "1",
+        "runUrl": "https://github.com/LucaSartorio/MindMapsAnime/actions/runs/51091572770",
+        "video": "videos/dragonball_goku-vs-attackontitan-armin-arlert_character-versus_en.mp4",
+        "manifest": "manifests/dragonball_goku-vs-attackontitan-armin-arlert_character-versus_en.manifest.json",
+        "sha256": "db5ff45e1256b1e0d8ca4d38c12f02d898b51b6ed0650e0c3fd2e842ab23cf45",
+        "cover": "covers/dragonball_goku-vs-attackontitan-armin-arlert_character-versus_en.cover.png",
+        "expiresAt": "2027-01-21T15:10:39.812Z"
+      },
+      "social": {
+        "contentType": "character-versus",
+        "animes": [
+          "dragonball",
+          "attackontitan"
+        ],
+        "characters": [
+          "dragonball:goku",
+          "attackontitan:armin-arlert"
+        ],
+        "characterNames": [
+          "Goku",
+          "Armin Arlert"
+        ],
+        "part": null,
+        "partCount": null,
+        "hookType": "versus",
+        "hookId": "cv-versus-1",
+        "hook": "Who travelled more: Goku or Armin Arlert?",
+        "ctaType": "comment-next-matchup",
+        "cta": "Who should compete next?",
+        "durationSeconds": 22,
+        "selection": {
+          "mode": "coldstart",
+          "score": 91.84,
+          "seed": "feed98:character-journey:blackclover:asta:part-03@en:samples0"
+        },
+        "platformMetadata": {
+          "instagramCaption": "Who travelled more: Goku or Armin Arlert?\n\nGoku (Dragon Ball) vs Armin Arlert (Attack on Titan): every place on the map, one winner.\n\nWho should compete next? Drop a match-up 👇\n\nSave it for your next rewatch.\n\n#dragonball #dbz #attackontitan #aot #goku #arminarlert #anime #animemap",
+          "tiktokCaption": "Who travelled more: Goku or Armin Arlert? Who should compete next? Drop a match-up 👇 #dragonball #dbz #attackontitan #aot #goku",
+          "youtubeTitle": "Goku vs Armin Arlert: Who Travelled More? 🐉",
+          "youtubeDescription": "Who travelled more: Goku or Armin Arlert?\n\nGoku (Dragon Ball) vs Armin Arlert (Attack on Titan): every place on the map, one winner.\n\nWho should compete next? Drop a match-up 👇\n\nInteractive map: https://animapverse.com\n\n#dragonball #dbz #attackontitan",
+          "facebookCaption": "Who travelled more: Goku or Armin Arlert?\n\nGoku (Dragon Ball) vs Armin Arlert (Attack on Titan): every place on the map, one winner.\n\nWho should compete next? Drop a match-up 👇\n\nInteractive map: https://animapverse.com",
+          "hashtags": [
+            "#dragonball",
+            "#dbz",
+            "#attackontitan",
+            "#aot",
+            "#goku",
+            "#arminarlert",
+            "#anime",
+            "#animemap",
+            "#AniMapVerse"
+          ],
+          "youtube": {
+            "madeForKids": false
+          },
+          "madeForKids": false
+        }
+      },
+      "publicationStatus": "notPublished",
+      "publishedAt": null,
+      "platforms": []
+    },
     "character-versus:dragonball:piccolo-vs-bleach-ichigo-kurosaki@en": {
       "renderId": "character-versus:dragonball:piccolo-vs-bleach-ichigo-kurosaki@en",
       "contentId": "character-versus:dragonball:piccolo-vs-bleach-ichigo-kurosaki",
