@@ -1,0 +1,31 @@
+{
+  "receiptId": "dragonball_goku-vs-attackontitan-armin-arlert_character-versus_en.youtube.scheduled.16fb0a831dc8",
+  "outcome": "applied",
+  "transition": {
+    "from": "notScheduled",
+    "to": "scheduled"
+  },
+  "note": null,
+  "appliedAt": "2026-12-22T16:28:40.050Z",
+  "sourceFile": "20261222T171933-dragonball_goku-vs-attackontitan-armin-arlert_character-versus_en-youtube-scheduled.json",
+  "run": {
+    "runId": "51109677636",
+    "runAttempt": "1",
+    "runUrl": "https://github.com/LucaSartorio/MindMapsAnime/actions/runs/51109677636",
+    "workflow": "Social publication state"
+  },
+  "receipt": {
+    "receiptVersion": 1,
+    "renderId": "character-versus:dragonball:goku-vs-attackontitan-armin-arlert@en",
+    "platform": "youtube",
+    "provider": "metricool",
+    "status": "scheduled",
+    "recordedAt": "2026-12-22T17:19:33+01:00",
+    "scheduledFor": "2026-12-22T20:00:00+01:00",
+    "providerPostId": "480779371",
+    "providerPostUuid": "268127122801378329",
+    "plannerUrl": "https://app.metricool.com/planner/calendar?blogId=6468337&openWithPostUuid=268127122801378329",
+    "recordedBy": "chatgpt-work-publishing-agent",
+    "notes": "Provider PENDING/Scheduled verified independently. Same verified am_fenrir narrated derivative; immutable CI video stream preserved. Growth metadata unchanged."
+  }
+}

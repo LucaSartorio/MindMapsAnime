@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-22T15:10:40.861Z",
-  "status": "backlog",
+  "generatedAt": "2026-12-22T16:28:40.086Z",
+  "status": "ready",
   "feedTail": [
     {
       "renderId": "character-versus:hunterxhunter:kurapika-vs-blackclover-yami-sukehiro@en",
@@ -92,28 +92,496 @@
     "error": null
   },
   "backlog": {
-    "unpublished": [
-      {
-        "renderId": "character-versus:dragonball:goku-vs-attackontitan-armin-arlert@en",
-        "contentType": "character-versus",
-        "renderedAt": "2026-12-22T15:10:39.812Z",
-        "missing": [
-          "instagram",
-          "facebook",
-          "tiktok",
-          "youtube"
-        ]
-      }
-    ],
+    "unpublished": [],
     "unfinished": [],
     "inProgress": []
   },
   "mode": "coldstart",
-  "seed": "",
-  "reason": "publish the existing render first: character-versus:dragonball:goku-vs-attackontitan-armin-arlert@en (it counts as today's video; no new content)",
-  "alternatives": [],
-  "rejected": {},
-  "considered": 0,
-  "eligible": 0,
-  "trace": null
+  "seed": "feed99:hff8b9760:samples0",
+  "rejected": {
+    "JOURNEY_PART_ORDER": 30,
+    "MAX_SAME_CHARACTER_STREAK": 40
+  },
+  "considered": 721,
+  "trace": {
+    "traceVersion": 1,
+    "mode": "coldstart",
+    "seed": "feed99:hff8b9760:samples0",
+    "analytics": {
+      "coldStart": true,
+      "samples": 0,
+      "contents": 0,
+      "minimumSamples": 8
+    },
+    "recent": [
+      {
+        "renderId": "character-versus:hunterxhunter:kurapika-vs-blackclover-yami-sukehiro@en",
+        "contentType": "character-versus",
+        "animes": [
+          "hunterxhunter",
+          "blackclover"
+        ],
+        "characters": [
+          "hunterxhunter:kurapika",
+          "blackclover:yami-sukehiro"
+        ]
+      },
+      {
+        "renderId": "guess-character:attackontitan:ymir-fritz@en",
+        "contentType": "guess-character",
+        "animes": [
+          "attackontitan"
+        ],
+        "characters": [
+          "attackontitan:ymir-fritz"
+        ]
+      },
+      {
+        "renderId": "character-journey:naruto:sakura-haruno:part-01@en",
+        "contentType": "character-journey",
+        "animes": [
+          "naruto"
+        ],
+        "characters": [
+          "naruto:sakura-haruno"
+        ]
+      },
+      {
+        "renderId": "guess-character:sololeveling:sung-jinwoo@en",
+        "contentType": "guess-character",
+        "animes": [
+          "sololeveling"
+        ],
+        "characters": [
+          "sololeveling:sung-jinwoo"
+        ]
+      },
+      {
+        "renderId": "character-journey:blackclover:asta:part-03@en",
+        "contentType": "character-journey",
+        "animes": [
+          "blackclover"
+        ],
+        "characters": [
+          "blackclover:asta"
+        ]
+      },
+      {
+        "renderId": "character-versus:dragonball:goku-vs-attackontitan-armin-arlert@en",
+        "contentType": "character-versus",
+        "animes": [
+          "dragonball",
+          "attackontitan"
+        ],
+        "characters": [
+          "dragonball:goku",
+          "attackontitan:armin-arlert"
+        ]
+      }
+    ],
+    "constraints": {
+      "sameAnimeStreak": {
+        "animes": [
+          "dragonball",
+          "attackontitan"
+        ],
+        "length": 1
+      },
+      "forcedAnimeRotation": false,
+      "blockedAnimes": [],
+      "blockedCharacters": [
+        "dragonball:goku",
+        "attackontitan:armin-arlert"
+      ],
+      "characterCooldown": [
+        "hunterxhunter:kurapika",
+        "blackclover:yami-sukehiro",
+        "attackontitan:ymir-fritz",
+        "naruto:sakura-haruno",
+        "sololeveling:sung-jinwoo",
+        "blackclover:asta",
+        "dragonball:goku",
+        "attackontitan:armin-arlert"
+      ],
+      "contentTypeStreak": {
+        "contentType": "character-versus",
+        "length": 1
+      }
+    },
+    "hardRulesTriggered": {
+      "JOURNEY_PART_ORDER": 30,
+      "MAX_SAME_CHARACTER_STREAK": 40
+    },
+    "candidates": {
+      "considered": 721,
+      "eligible": 651,
+      "byContentType": {
+        "character-journey": {
+          "considered": 405,
+          "eligible": 374
+        },
+        "guess-character": {
+          "considered": 68,
+          "eligible": 67
+        },
+        "character-versus": {
+          "considered": 248,
+          "eligible": 210
+        }
+      }
+    },
+    "excluded": [
+      {
+        "renderId": "character-journey:attackontitan:armin-arlert@en",
+        "contentType": "character-journey",
+        "animes": [
+          "attackontitan"
+        ],
+        "characters": [
+          "attackontitan:armin-arlert"
+        ],
+        "reasons": [
+          "MAX_SAME_CHARACTER_STREAK"
+        ],
+        "messages": [
+          "character streak: attackontitan:armin-arlert is in the last 1 item(s) (max 1)"
+        ],
+        "potentialScore": 62
+      },
+      {
+        "renderId": "character-versus:attackontitan:armin-arlert-vs-blackclover-asta@en",
+        "contentType": "character-versus",
+        "animes": [
+          "attackontitan",
+          "blackclover"
+        ],
+        "characters": [
+          "attackontitan:armin-arlert",
+          "blackclover:asta"
+        ],
+        "reasons": [
+          "MAX_SAME_CHARACTER_STREAK"
+        ],
+        "messages": [
+          "character streak: attackontitan:armin-arlert is in the last 1 item(s) (max 1)"
+        ],
+        "potentialScore": 62
+      },
+      {
+        "renderId": "character-versus:attackontitan:armin-arlert-vs-blackclover-noelle-silva@en",
+        "contentType": "character-versus",
+        "animes": [
+          "attackontitan",
+          "blackclover"
+        ],
+        "characters": [
+          "attackontitan:armin-arlert",
+          "blackclover:noelle-silva"
+        ],
+        "reasons": [
+          "MAX_SAME_CHARACTER_STREAK"
+        ],
+        "messages": [
+          "character streak: attackontitan:armin-arlert is in the last 1 item(s) (max 1)"
+        ],
+        "potentialScore": 62
+      },
+      {
+        "renderId": "character-versus:attackontitan:armin-arlert-vs-blackclover-yami-sukehiro@en",
+        "contentType": "character-versus",
+        "animes": [
+          "attackontitan",
+          "blackclover"
+        ],
+        "characters": [
+          "attackontitan:armin-arlert",
+          "blackclover:yami-sukehiro"
+        ],
+        "reasons": [
+          "MAX_SAME_CHARACTER_STREAK"
+        ],
+        "messages": [
+          "character streak: attackontitan:armin-arlert is in the last 1 item(s) (max 1)"
+        ],
+        "potentialScore": 62
+      },
+      {
+        "renderId": "character-versus:attackontitan:armin-arlert-vs-bleach-ichigo-kurosaki@en",
+        "contentType": "character-versus",
+        "animes": [
+          "attackontitan",
+          "bleach"
+        ],
+        "characters": [
+          "attackontitan:armin-arlert",
+          "bleach:ichigo-kurosaki"
+        ],
+        "reasons": [
+          "MAX_SAME_CHARACTER_STREAK"
+        ],
+        "messages": [
+          "character streak: attackontitan:armin-arlert is in the last 1 item(s) (max 1)"
+        ],
+        "potentialScore": 62
+      },
+      {
+        "renderId": "character-versus:attackontitan:armin-arlert-vs-bleach-rukia-kuchiki@en",
+        "contentType": "character-versus",
+        "animes": [
+          "attackontitan",
+          "bleach"
+        ],
+        "characters": [
+          "attackontitan:armin-arlert",
+          "bleach:rukia-kuchiki"
+        ],
+        "reasons": [
+          "MAX_SAME_CHARACTER_STREAK"
+        ],
+        "messages": [
+          "character streak: attackontitan:armin-arlert is in the last 1 item(s) (max 1)"
+        ],
+        "potentialScore": 62
+      },
+      {
+        "renderId": "character-versus:attackontitan:armin-arlert-vs-bleach-yasutora-chad-sado@en",
+        "contentType": "character-versus",
+        "animes": [
+          "attackontitan",
+          "bleach"
+        ],
+        "characters": [
+          "attackontitan:armin-arlert",
+          "bleach:yasutora-chad-sado"
+        ],
+        "reasons": [
+          "MAX_SAME_CHARACTER_STREAK"
+        ],
+        "messages": [
+          "character streak: attackontitan:armin-arlert is in the last 1 item(s) (max 1)"
+        ],
+        "potentialScore": 62
+      },
+      {
+        "renderId": "character-versus:attackontitan:armin-arlert-vs-fullmetalalchemist-alphonse-elric@en",
+        "contentType": "character-versus",
+        "animes": [
+          "attackontitan",
+          "fullmetalalchemist"
+        ],
+        "characters": [
+          "attackontitan:armin-arlert",
+          "fullmetalalchemist:alphonse-elric"
+        ],
+        "reasons": [
+          "MAX_SAME_CHARACTER_STREAK"
+        ],
+        "messages": [
+          "character streak: attackontitan:armin-arlert is in the last 1 item(s) (max 1)"
+        ],
+        "potentialScore": 62
+      },
+      {
+        "renderId": "character-versus:attackontitan:armin-arlert-vs-fullmetalalchemist-edward-elric@en",
+        "contentType": "character-versus",
+        "animes": [
+          "attackontitan",
+          "fullmetalalchemist"
+        ],
+        "characters": [
+          "attackontitan:armin-arlert",
+          "fullmetalalchemist:edward-elric"
+        ],
+        "reasons": [
+          "MAX_SAME_CHARACTER_STREAK"
+        ],
+        "messages": [
+          "character streak: attackontitan:armin-arlert is in the last 1 item(s) (max 1)"
+        ],
+        "potentialScore": 62
+      },
+      {
+        "renderId": "character-versus:attackontitan:armin-arlert-vs-fullmetalalchemist-scar@en",
+        "contentType": "character-versus",
+        "animes": [
+          "attackontitan",
+          "fullmetalalchemist"
+        ],
+        "characters": [
+          "attackontitan:armin-arlert",
+          "fullmetalalchemist:scar"
+        ],
+        "reasons": [
+          "MAX_SAME_CHARACTER_STREAK"
+        ],
+        "messages": [
+          "character streak: attackontitan:armin-arlert is in the last 1 item(s) (max 1)"
+        ],
+        "potentialScore": 62
+      }
+    ],
+    "status": "selected",
+    "selectedId": "character-journey:jujutsukaisen:mahito",
+    "renderId": "character-journey:jujutsukaisen:mahito@en",
+    "contentType": "character-journey",
+    "animes": [
+      "jujutsukaisen"
+    ],
+    "characters": [
+      "jujutsukaisen:mahito"
+    ],
+    "score": 92.72,
+    "base": 78.72,
+    "reasons": [
+      "coldstart: novelty +23.5, jitter +5.2",
+      "+12 main character",
+      "+2 format below its target share (45% < 50%)"
+    ],
+    "ranked": [
+      {
+        "renderId": "character-journey:jujutsukaisen:mahito@en",
+        "contentType": "character-journey",
+        "animes": [
+          "jujutsukaisen"
+        ],
+        "score": 92.72,
+        "reasons": [
+          "coldstart: novelty +23.5, jitter +5.2",
+          "+12 main character",
+          "+2 format below its target share (45% < 50%)"
+        ]
+      },
+      {
+        "renderId": "guess-character:onepiece:jinbe@en",
+        "contentType": "guess-character",
+        "animes": [
+          "onepiece"
+        ],
+        "score": 91.49,
+        "reasons": [
+          "coldstart: novelty +23.5, jitter +6.0",
+          "+12 main character"
+        ]
+      },
+      {
+        "renderId": "guess-character:naruto:obito-uchiha@en",
+        "contentType": "guess-character",
+        "animes": [
+          "naruto"
+        ],
+        "score": 91.47,
+        "reasons": [
+          "coldstart: novelty +24.0, jitter +5.5",
+          "+12 main character"
+        ]
+      },
+      {
+        "renderId": "guess-character:fullmetalalchemist:alphonse-elric@en",
+        "contentType": "guess-character",
+        "animes": [
+          "fullmetalalchemist"
+        ],
+        "score": 91.17,
+        "reasons": [
+          "coldstart: novelty +24.5, jitter +4.7",
+          "+12 main character"
+        ]
+      },
+      {
+        "renderId": "character-journey:naruto:kakashi-hatake:part-01@en",
+        "contentType": "character-journey",
+        "animes": [
+          "naruto"
+        ],
+        "score": 90.72,
+        "reasons": [
+          "coldstart: novelty +21.5, jitter +5.2",
+          "+12 main character",
+          "+2 format below its target share (45% < 50%)"
+        ]
+      },
+      {
+        "renderId": "character-journey:bleach:byakuya-kuchiki:part-01@en",
+        "contentType": "character-journey",
+        "animes": [
+          "bleach"
+        ],
+        "score": 90.71,
+        "reasons": [
+          "coldstart: novelty +21.0, jitter +5.7",
+          "+12 main character",
+          "+2 format below its target share (45% < 50%)"
+        ]
+      }
+    ],
+    "explanation": [
+      "Cold start: 0 scored video(s) < minimumSamples 8 → editorial/variety selection (performance not used yet).",
+      "dragonball:goku, attackontitan:armin-arlert excluded in every format (maxSameCharacterStreak 1).",
+      "Selected character-journey:jujutsukaisen:mahito@en (character-journey, jujutsukaisen) — coldstart, score 92.72 among 651 valid candidate(s)."
+    ]
+  },
+  "pick": {
+    "contentId": "character-journey:jujutsukaisen:mahito",
+    "renderId": "character-journey:jujutsukaisen:mahito@en",
+    "contentType": "character-journey",
+    "animes": [
+      "jujutsukaisen"
+    ],
+    "characters": [
+      "jujutsukaisen:mahito"
+    ],
+    "part": null,
+    "partCount": null,
+    "score": 92.72,
+    "reasons": [
+      "coldstart: novelty +23.5, jitter +5.2",
+      "+12 main character",
+      "+2 format below its target share (45% < 50%)"
+    ]
+  },
+  "request": {
+    "template": "characterJourney",
+    "anime": "jujutsukaisen",
+    "subject": "mahito",
+    "locale": "en",
+    "hook": "You've never seen Mahito's journey like this.",
+    "hookType": "curiosity",
+    "hookId": "cj-curiosity-2",
+    "cta": "Which location did we miss?",
+    "ctaType": "comment-missed-location",
+    "selection": {
+      "mode": "coldstart",
+      "score": 92.72,
+      "seed": "feed99:hff8b9760:samples0"
+    },
+    "notes": "growth selector (coldstart): coldstart: novelty +23.5, jitter +5.2; +12 main character; +2 format below its target share (45% < 50%)"
+  },
+  "alternatives": [
+    {
+      "renderId": "guess-character:onepiece:jinbe@en",
+      "contentType": "guess-character",
+      "score": 91.49
+    },
+    {
+      "renderId": "guess-character:naruto:obito-uchiha@en",
+      "contentType": "guess-character",
+      "score": 91.47
+    },
+    {
+      "renderId": "guess-character:fullmetalalchemist:alphonse-elric@en",
+      "contentType": "guess-character",
+      "score": 91.17
+    },
+    {
+      "renderId": "character-journey:naruto:kakashi-hatake:part-01@en",
+      "contentType": "character-journey",
+      "score": 90.72
+    },
+    {
+      "renderId": "character-journey:bleach:byakuya-kuchiki:part-01@en",
+      "contentType": "character-journey",
+      "score": 90.71
+    }
+  ],
+  "eligible": 651
 }

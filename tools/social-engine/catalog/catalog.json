@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-22T15:10:40.861Z",
+  "generatedAt": "2026-12-22T16:28:40.086Z",
   "locales": [
     "en",
     "it"
@@ -27244,7 +27244,9 @@
           "renderedLocales": [
             "en"
           ],
-          "scheduledLocales": [],
+          "scheduledLocales": [
+            "en"
+          ],
           "publishedLocales": [],
           "queuedLocales": [],
           "renderedBefore": true,
@@ -27254,12 +27256,12 @@
               "renderId": "character-versus:dragonball:goku-vs-attackontitan-armin-arlert@en",
               "locale": "en",
               "variant": null,
-              "status": "notPublished",
+              "status": "scheduled",
               "platforms": {
-                "instagram": "notScheduled",
-                "facebook": "notScheduled",
-                "tiktok": "notScheduled",
-                "youtube": "notScheduled"
+                "instagram": "scheduled",
+                "facebook": "scheduled",
+                "tiktok": "scheduled",
+                "youtube": "scheduled"
               }
             }
           ],
@@ -31429,70 +31431,13 @@
     "summary": {
       "rendered": 104,
       "unavailable": 5,
-      "notPublished": 6,
-      "scheduled": 92,
+      "notPublished": 5,
+      "scheduled": 93,
       "partiallyPublished": 3,
       "published": 3,
       "failed": 0
     },
-    "ready": [
-      {
-        "renderId": "character-versus:dragonball:goku-vs-attackontitan-armin-arlert@en",
-        "contentId": "character-versus:dragonball:goku-vs-attackontitan-armin-arlert",
-        "anime": "dragonball",
-        "subject": "goku-vs-attackontitan-armin-arlert",
-        "subjectName": "Goku vs Armin Arlert",
-        "locale": "en",
-        "variant": null,
-        "segment": null,
-        "partNumber": null,
-        "partCount": null,
-        "renderedAt": "2026-12-22T15:10:39.812Z",
-        "durationSeconds": 22,
-        "publicationStatus": "notPublished",
-        "platforms": {
-          "instagram": "notScheduled",
-          "facebook": "notScheduled",
-          "tiktok": "notScheduled",
-          "youtube": "notScheduled"
-        },
-        "artifact": {
-          "name": "animapverse-social-render-51091572770-1",
-          "runId": "51091572770",
-          "runAttempt": "1",
-          "runUrl": "https://github.com/LucaSartorio/MindMapsAnime/actions/runs/51091572770",
-          "video": "videos/dragonball_goku-vs-attackontitan-armin-arlert_character-versus_en.mp4",
-          "manifest": "manifests/dragonball_goku-vs-attackontitan-armin-arlert_character-versus_en.manifest.json",
-          "sha256": "db5ff45e1256b1e0d8ca4d38c12f02d898b51b6ed0650e0c3fd2e842ab23cf45",
-          "cover": "covers/dragonball_goku-vs-attackontitan-armin-arlert_character-versus_en.cover.png",
-          "expiresAt": "2027-01-21T15:10:39.812Z"
-        },
-        "contentType": "character-versus",
-        "platformMetadata": {
-          "instagramCaption": "Who travelled more: Goku or Armin Arlert?\n\nGoku (Dragon Ball) vs Armin Arlert (Attack on Titan): every place on the map, one winner.\n\nWho should compete next? Drop a match-up 👇\n\nSave it for your next rewatch.\n\n#dragonball #dbz #attackontitan #aot #goku #arminarlert #anime #animemap",
-          "tiktokCaption": "Who travelled more: Goku or Armin Arlert? Who should compete next? Drop a match-up 👇 #dragonball #dbz #attackontitan #aot #goku",
-          "youtubeTitle": "Goku vs Armin Arlert: Who Travelled More? 🐉",
-          "youtubeDescription": "Who travelled more: Goku or Armin Arlert?\n\nGoku (Dragon Ball) vs Armin Arlert (Attack on Titan): every place on the map, one winner.\n\nWho should compete next? Drop a match-up 👇\n\nInteractive map: https://animapverse.com\n\n#dragonball #dbz #attackontitan",
-          "facebookCaption": "Who travelled more: Goku or Armin Arlert?\n\nGoku (Dragon Ball) vs Armin Arlert (Attack on Titan): every place on the map, one winner.\n\nWho should compete next? Drop a match-up 👇\n\nInteractive map: https://animapverse.com",
-          "hashtags": [
-            "#dragonball",
-            "#dbz",
-            "#attackontitan",
-            "#aot",
-            "#goku",
-            "#arminarlert",
-            "#anime",
-            "#animemap",
-            "#AniMapVerse"
-          ],
-          "youtube": {
-            "madeForKids": false
-          },
-          "madeForKids": false
-        },
-        "waitFor": {}
-      }
-    ],
+    "ready": [],
     "unavailable": [
       {
         "renderId": "character-journey:naruto:itachi-uchiha@it",

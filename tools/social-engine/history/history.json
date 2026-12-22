@@ -8475,7 +8475,7 @@
       "segment": null,
       "segmentFingerprint": null,
       "createdAt": "2026-12-22T15:09:44.618Z",
-      "updatedAt": "2026-12-22T15:10:39.812Z",
+      "updatedAt": "2026-12-22T16:28:40.050Z",
       "renderStatus": "rendered",
       "renderedAt": "2026-12-22T15:10:39.812Z",
       "outputFile": "tools/social-engine/output/dragonball_goku-vs-attackontitan-armin-arlert_character-versus_en.mp4",
@@ -8545,9 +8545,86 @@
           "madeForKids": false
         }
       },
-      "publicationStatus": "notPublished",
+      "publicationStatus": "scheduled",
       "publishedAt": null,
-      "platforms": []
+      "platforms": [
+        {
+          "platform": "instagram",
+          "provider": "metricool",
+          "status": "scheduled",
+          "scheduledFor": "2026-12-22T20:00:00+01:00",
+          "scheduledAt": "2026-12-22T17:19:33+01:00",
+          "publishedAt": null,
+          "failedAt": null,
+          "providerPostId": "480779227",
+          "providerPostUuid": "-6759320644609225831",
+          "plannerUrl": "https://app.metricool.com/planner/calendar?blogId=6468337&openWithPostUuid=-6759320644609225831",
+          "publicUrl": null,
+          "lastError": null,
+          "attempts": 1,
+          "receipts": [
+            "dragonball_goku-vs-attackontitan-armin-arlert_character-versus_en.instagram.scheduled.530c84ceeb4b"
+          ],
+          "updatedAt": "2026-12-22T16:28:40.050Z"
+        },
+        {
+          "platform": "facebook",
+          "provider": "metricool",
+          "status": "scheduled",
+          "scheduledFor": "2026-12-22T20:00:00+01:00",
+          "scheduledAt": "2026-12-22T17:19:33+01:00",
+          "publishedAt": null,
+          "failedAt": null,
+          "providerPostId": "480779309",
+          "providerPostUuid": "-6843516870173242734",
+          "plannerUrl": "https://app.metricool.com/planner/calendar?blogId=6468337&openWithPostUuid=-6843516870173242734",
+          "publicUrl": null,
+          "lastError": null,
+          "attempts": 1,
+          "receipts": [
+            "dragonball_goku-vs-attackontitan-armin-arlert_character-versus_en.facebook.scheduled.5a5c693e38a9"
+          ],
+          "updatedAt": "2026-12-22T16:28:40.050Z"
+        },
+        {
+          "platform": "tiktok",
+          "provider": "metricool",
+          "status": "scheduled",
+          "scheduledFor": "2026-12-22T20:00:00+01:00",
+          "scheduledAt": "2026-12-22T17:19:33+01:00",
+          "publishedAt": null,
+          "failedAt": null,
+          "providerPostId": "480779479",
+          "providerPostUuid": "6991580205136694186",
+          "plannerUrl": "https://app.metricool.com/planner/calendar?blogId=6468337&openWithPostUuid=6991580205136694186",
+          "publicUrl": null,
+          "lastError": null,
+          "attempts": 1,
+          "receipts": [
+            "dragonball_goku-vs-attackontitan-armin-arlert_character-versus_en.tiktok.scheduled.004c350d4553"
+          ],
+          "updatedAt": "2026-12-22T16:28:40.050Z"
+        },
+        {
+          "platform": "youtube",
+          "provider": "metricool",
+          "status": "scheduled",
+          "scheduledFor": "2026-12-22T20:00:00+01:00",
+          "scheduledAt": "2026-12-22T17:19:33+01:00",
+          "publishedAt": null,
+          "failedAt": null,
+          "providerPostId": "480779371",
+          "providerPostUuid": "268127122801378329",
+          "plannerUrl": "https://app.metricool.com/planner/calendar?blogId=6468337&openWithPostUuid=268127122801378329",
+          "publicUrl": null,
+          "lastError": null,
+          "attempts": 1,
+          "receipts": [
+            "dragonball_goku-vs-attackontitan-armin-arlert_character-versus_en.youtube.scheduled.16fb0a831dc8"
+          ],
+          "updatedAt": "2026-12-22T16:28:40.050Z"
+        }
+      ]
     },
     "character-versus:dragonball:piccolo-vs-bleach-ichigo-kurosaki@en": {
       "renderId": "character-versus:dragonball:piccolo-vs-bleach-ichigo-kurosaki@en",
