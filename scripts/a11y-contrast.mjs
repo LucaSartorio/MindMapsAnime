@@ -92,21 +92,18 @@ const SCENARIOS = [
   // M8: hub informativo (What's New e Roadmap) con il footer completo.
   { name: "what's new", viewports: PHONE_DESKTOP, run: async (p) => { await p.goto(BASE + '/en/whats-new', { waitUntil: 'networkidle' }); return visible(p, 'main h1'); } },
   { name: 'roadmap', viewports: PHONE_DESKTOP, run: async (p) => { await p.goto(BASE + '/en/roadmap', { waitUntil: 'networkidle' }); return visible(p, 'main h1'); } },
-  // Multiverso (M4): vista interattiva caricata, mondo disponibile selezionato (etichette, pannello con CTA) e poi
-  // nodo bloccato con la ricerca attiva (nodi attenuati, badge del conteggio, pannello "In arrivo").
-  ...[['multiverso: anteprima mondo', false], ['multiverso: nodo bloccato + ricerca', true]].map(([name, locked]) => ({
+  // Multiverso «Portali»: mondo aperto da tastiera (nomi sulle fette chiuse, pannello con CTA sull'artwork) e fetta
+  // "in arrivo" aperta (link ai mondi bloccati).
+  ...[['multiverso: portale aperto', false], ['multiverso: portale in arrivo', true]].map(([name, soon]) => ({
     name, viewports: PHONE_DESKTOP,
     run: async (p) => {
       await p.goto(BASE + '/en', { waitUntil: 'networkidle' });
       await p.locator('#multiverse-heading').scrollIntoViewIfNeeded();
-      if (!(await visible(p, '[data-mv-node]'))) return false;
-      if (locked) await p.locator('#multiverse-search').fill('a');
-      const node = p.locator(locked ? '[data-mv-node][aria-label*="locked"]' : '[data-mv-node]:not([aria-label*="locked"])').first();
-      await node.focus();
+      const portal = p.locator(soon ? '[data-mv-portal="soon"]' : '[data-mv-portal]:nth-child(4)');
+      await portal.locator('button').focus();
       await p.keyboard.press('Enter');
-      await p.waitForTimeout(400);
-      await p.locator('section[aria-labelledby="multiverse-heading"] aside').scrollIntoViewIfNeeded();
-      return (await node.getAttribute('aria-pressed')) === 'true' && visible(p, 'section[aria-labelledby="multiverse-heading"] aside h3, section[aria-labelledby="multiverse-heading"] aside [tabindex="-1"]');
+      await p.waitForTimeout(700);
+      return (await portal.locator('button').getAttribute('aria-expanded')) === 'true' && portal.locator('.mv-panel a').first().isVisible();
     } })),
   { name: 'skip link (focus da tastiera)', viewports: PHONE_DESKTOP, focusOnly: true,
     run: async (p) => {

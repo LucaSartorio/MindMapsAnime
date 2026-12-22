@@ -148,19 +148,25 @@ const scenarios = [
     } },
   // ── Pagine (visita successiva) ───────────────────────────────────────────────
   { name: 'home', go: async (p) => { await p.goto(BASE + '/en'); }, expect: h1 },
-  // Multiverso (M4): vista interattiva con un mondo selezionato e anteprima aperta (desktop e mobile).
-  ...[['home: multiverso con anteprima', undefined], ['home: multiverso con anteprima (mobile)', MOBILE]].map(([name, vp]) => ({
-    name, vp,
-    go: async (p) => {
-      await p.goto(BASE + '/en');
-      await p.locator('#multiverse-heading').scrollIntoViewIfNeeded();
-      await visible(p, '[data-mv-node]', 'nodi del multiverso');
-      await p.locator('[data-mv-node]:not([aria-label*="locked"])').first().click();
-    },
-    expect: async (p) => {
-      await check(p, () => document.querySelectorAll('[data-mv-node][aria-pressed="true"]').length === 1, 'un nodo selezionato');
-      await visible(p, 'section[aria-labelledby="multiverse-heading"] aside a', 'CTA nell\'anteprima');
-    } })),
+  // Multiverso «Portali»: un mondo aperto col clic e la fetta "in arrivo" aperta (desktop e mobile).
+  ...[
+    ['home: portale aperto', undefined, false], ['home: portale aperto (mobile)', MOBILE, false],
+    ['home: portale in arrivo', undefined, true], ['home: portale in arrivo (mobile)', MOBILE, true],
+  ].map(([name, vp, soon]) => {
+    const portal = soon ? '[data-mv-portal="soon"]' : '[data-mv-portal]:nth-child(4)';
+    return {
+      name, vp,
+      go: async (p) => {
+        await p.goto(BASE + '/en');
+        await p.locator('#multiverse-heading').scrollIntoViewIfNeeded();
+        await p.locator(`${portal} button`).click();
+      },
+      expect: async (p) => {
+        await check(p, () => document.querySelectorAll('[data-mv-portal] [aria-expanded="true"]').length === 1, 'un solo portale aperto');
+        await visible(p, `${portal}:has([aria-expanded="true"]) .mv-panel a`, 'link nel pannello');
+      },
+    };
+  }),
   { name: 'about', go: async (p) => { await p.goto(BASE + '/en/about'); }, expect: h1 },
   { name: 'world landing', go: async (p) => { await p.goto(BASE + '/en/naruto'); }, expect: h1 },
   { name: 'world landing (mobile)', vp: MOBILE, go: async (p) => { await p.goto(BASE + '/en/naruto'); }, expect: h1 },

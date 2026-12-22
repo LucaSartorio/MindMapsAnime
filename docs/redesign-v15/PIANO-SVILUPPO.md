@@ -2133,8 +2133,8 @@ le note M4/M9 sul multiverso qui sopra, che restano come storico.
 - **Rimossi:** `MultiverseView` (chunk lazy), `multiverse/shared.tsx`, `multiverseLayout.ts` e il suo test, 22 chiavi di
   testo per lingua. Nuovo `homeData.portalAccents` (solo le due variabili del bordo per mondo).
 - **Limite di scala:** la riga regge circa 16 mondi disponibili (fette da 40 px a 1024 px); oltre serve una seconda riga.
-- **Aperto:** gli scenari del multiverso in `scripts/a11y-audit.mjs` e `scripts/a11y-contrast.mjs` (file protetti)
-  cercano ancora i nodi delle orbite: diff proposto all'owner.
+- **Audit:** scenari del multiverso in `scripts/a11y-audit.mjs` e `scripts/a11y-contrast.mjs` (file protetti) riscritti
+  per i Portali con l'approvazione dell'owner: mondo aperto e fetta «In arrivo», desktop e mobile.
 
 ## Milestone applicative (solo dopo gate M0/M1)
 
