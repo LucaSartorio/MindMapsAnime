@@ -1,0 +1,14 @@
+{
+  "receiptVersion": 1,
+  "renderId": "character-journey:blackclover:asta:part-03@en",
+  "platform": "youtube",
+  "provider": "metricool",
+  "status": "scheduled",
+  "scheduledFor": "2026-12-22T09:00:00+01:00",
+  "providerPostId": "479870440",
+  "providerPostUuid": "5400880687475739533",
+  "plannerUrl": "https://app.metricool.com/planner/calendar?blogId=6468337&openWithPostUuid=5400880687475739533",
+  "recordedAt": "2026-12-22T07:17:41+01:00",
+  "recordedBy": "chatgpt-work-publishing-agent",
+  "notes": "Verified approved audio-only derivative; original CI artifact unchanged. Provider pending means scheduled; exact Growth metadata retained. Previous journey part already scheduled."
+}
