@@ -1,0 +1,31 @@
+{
+  "receiptId": "blackclover_asta_character-journey_part-03_en.facebook.scheduled.c60598a0533d",
+  "outcome": "applied",
+  "transition": {
+    "from": "notScheduled",
+    "to": "scheduled"
+  },
+  "note": null,
+  "appliedAt": "2026-12-22T06:27:13.418Z",
+  "sourceFile": "20261222T061741Z-blackclover_asta_character-journey_part-03_en-facebook-scheduled.json",
+  "run": {
+    "runId": "50990315887",
+    "runAttempt": "1",
+    "runUrl": "https://github.com/LucaSartorio/MindMapsAnime/actions/runs/50990315887",
+    "workflow": "Social publication state"
+  },
+  "receipt": {
+    "receiptVersion": 1,
+    "renderId": "character-journey:blackclover:asta:part-03@en",
+    "platform": "facebook",
+    "provider": "metricool",
+    "status": "scheduled",
+    "scheduledFor": "2026-12-22T09:00:00+01:00",
+    "providerPostId": "479870409",
+    "providerPostUuid": "-5024464187791816190",
+    "plannerUrl": "https://app.metricool.com/planner/calendar?blogId=6468337&openWithPostUuid=-5024464187791816190",
+    "recordedAt": "2026-12-22T07:17:41+01:00",
+    "recordedBy": "chatgpt-work-publishing-agent",
+    "notes": "Verified approved audio-only derivative; original CI artifact unchanged. Provider pending means scheduled; exact Growth metadata retained. Previous journey part already scheduled."
+  }
+}
