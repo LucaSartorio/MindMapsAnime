@@ -343,6 +343,11 @@ async function main() {
     art,
     heroWorldId,
     heroAccent: (worldAccentVars(animeWorlds.find((w) => w.id === heroWorldId)?.slug ?? '') as Record<string, string> | undefined) ?? null,
+    portalAccents: Object.fromEntries(
+      animeWorlds
+        .filter((w) => w.status === 'available')
+        .map((w) => [w.id, Object.fromEntries(Object.entries(worldAccentVars(w.slug) ?? {}).filter(([k]) => k.endsWith('-ui')))]),
+    ),
     heroPreview: pickPreview(datasets.get(heroWorldId)!),
     discoverToday: pickDiscoverToday(pool, day),
   };

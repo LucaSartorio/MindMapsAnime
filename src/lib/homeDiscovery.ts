@@ -94,6 +94,11 @@ export interface HomeData {
    * catalogo le usa senza portare nella home l'intera tabella degli accenti. `null` se il mondo non ha accento.
    */
   heroAccent: Record<string, string> | null;
+  /**
+   * Colore d'accento per interfaccia (`--wa-d-ui` tema scuro, `--wa-l-ui` chiaro) di ogni mondo disponibile, per il
+   * bordo dei Portali: solo le due variabili usate, stesso motivo di `heroAccent`.
+   */
+  portalAccents: Record<string, Record<string, string>>;
   /** Anteprima attenuata della mappa del mondo della Hero (≤ 16 KiB, ripiego senza artwork): URL e dimensioni. */
   heroPreview: { src: string; width: number; height: number } | null;
   discoverToday: DiscoverToday;

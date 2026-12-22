@@ -684,257 +684,124 @@ async function main() {
       await swCtx.close();
     }
 
-    // Multiverso (M4). HTML prerenderato: titolo e alternativa testuale con un link per ogni mondo (crawlabile e usabile
-    // senza JS). Il chunk interattivo arriva solo vicino alla sezione, senza cambiare l'altezza (nessun CLS). Poi:
-    // nodi = mondi registrati (bloccati = in arrivo), zoom/reset sul viewBox, Ctrl+rotella zooma e la rotella da sola
-    // scorre la pagina, ricerca sui soli titoli ("one" → One Piece per primo), tastiera (Invio seleziona, Esc chiude),
-    // nodo bloccato → pagina Coming Soon, nessuna richiesta di fullscreen.
+    // Multiverso «Portali». HTML prerenderato: titolo, un link per ogni mondo registrato, un solo portale aperto (il
+    // mondo del giorno) e nessun chunk proprio. Desktop: il mouse apre senza layout shift e senza cambiare altezza;
+    // tastiera (Invio apre, il Tab entra solo nel pannello aperto), link mai annidati nel pulsante, fetta "in arrivo" con
+    // i link ai mondi bloccati, «Mondo casuale» annunciato. Mobile: la striscia toccata resta ferma e in vista, 320 px.
     {
       const html = await (await fetch(`${BASE}/en`)).text();
       const at = html.indexOf('id="multiverse-heading"');
       const ssr = at > 0 ? html.slice(at, html.indexOf('</section>', at)) : '';
-      const ssrLinks = (ssr.match(/<a [^>]*href="\/en\/[^"#]+"/g) ?? []).length;
-      const registered = animeWorlds.length;
-      const locked = animeWorlds.filter((w) => w.status !== 'available').length;
-      // Contesto separato: lo stub di requestFullscreen non deve toccare gli scenari successivi (fullscreen mappe).
-      const mvCtx = await browser.newContext({ viewport: { width: 1366, height: 900 } });
-      await mvCtx.addInitScript(`try {
+      const ssrHrefs = new Set([...ssr.matchAll(/<a [^>]*href="(\/en\/[^"#]+)"/g)].map((m) => m[1]));
+      const ssrMissing = animeWorlds.filter((w) => !ssrHrefs.has(`/en/${getWorldUrlSlug(w)}`)).length;
+      const ssrOpen = (ssr.match(/aria-expanded="true"/g) ?? []).length;
+      const availableCount = animeWorlds.filter((w) => w.status === 'available').length;
+      const locked = animeWorlds.length - availableCount;
+      const section = 'section[aria-labelledby="multiverse-heading"]';
+      const consent = `try {
         localStorage.setItem('animeInteractiveMaps.cookieConsent', JSON.stringify({ necessary: true, analytics: false, timestamp: new Date().toISOString(), version: 2 }));
-      } catch (e) {}`);
+      } catch (e) {}`;
+      const mvCtx = await browser.newContext({ viewport: { width: 1366, height: 900 } });
+      await mvCtx.addInitScript(consent);
       const page = await mvCtx.newPage();
       page.on('pageerror', (e) => consoleErrors.push(`pageerror (multiverso): ${e.message}`));
-      await page.addInitScript(() => {
-        (window as unknown as { __fs: number }).__fs = 0;
-        Element.prototype.requestFullscreen = function () {
-          (window as unknown as { __fs: number }).__fs += 1;
-          return Promise.resolve();
-        };
-      });
       await page.goto(`${BASE}/en`, { waitUntil: 'networkidle', timeout: 30_000 });
-      const chunk = () =>
-        page.evaluate(() => performance.getEntriesByType('resource').some((r) => r.name.includes('MultiverseView')));
-      const lazyAtLoad = !(await chunk());
-      const section = page.locator('section[aria-labelledby="multiverse-heading"]');
-      const h0 = (await section.boundingBox())?.height ?? 0;
-      await section.scrollIntoViewIfNeeded();
-      await page.waitForSelector('[data-mv-node]', { timeout: 15_000 }).catch(() => {});
+      await page.locator('#multiverse-heading').evaluate((el) => el.scrollIntoView({ block: 'start' }));
       await page.waitForTimeout(300);
-      const h1 = (await section.boundingBox())?.height ?? -1;
-      // Anteprima iniziale (decisione dell'owner, M4 grafica): il mondo della Hero è già selezionato (aria-pressed), con
-      // titolo e immagine nel pannello, senza spostare il focus (resta su <body>) e senza annuncio nella regione live.
-      const initial = await page.evaluate(() => {
-        const sel = document.querySelectorAll('[data-mv-node][aria-pressed="true"]');
-        const aside = document.querySelector('section[aria-labelledby="multiverse-heading"] aside');
-        const live = document.querySelector('section[aria-labelledby="multiverse-heading"] [role="status"]');
-        const active = document.activeElement;
-        return {
-          one: sel.length === 1,
-          title: (aside?.querySelector('h3')?.textContent ?? '').trim().length > 0,
-          art: /\.avif/.test(aside?.querySelector('img')?.getAttribute('srcset') ?? ''),
-          focusFree: !!active && !active.closest('section[aria-labelledby="multiverse-heading"]'),
-          silent: (live?.textContent ?? '').trim() === '',
-          cta: !!aside?.querySelector('a[href]'),
-        };
-      });
-      // "Nessuna centratura" è coperto da `reset` più sotto: il viewBox iniziale deve coincidere con quello del reset.
-      const initialOk = initial.one && initial.title && initial.art && initial.cta && initial.focusFree && initial.silent;
-      const nodes = await page.locator('[data-mv-node]').count();
-      const lockedNodes = await page.locator('[data-mv-node][aria-label*="locked"]').count();
-      const svg = section.locator('svg:has([data-mv-node])');
-      const vb = () => svg.getAttribute('viewBox');
-      const vb0 = await vb();
-      await section.getByRole('button', { name: 'Zoom in' }).click();
-      await page.waitForTimeout(300);
-      const zoomed = (await vb()) !== vb0;
-      await section.getByRole('button', { name: 'Reset view' }).click();
-      await page.waitForTimeout(300);
-      const reset = (await vb()) === vb0;
-      const box = await svg.boundingBox();
-      let wheelScrolls = false;
-      let ctrlWheelZooms = false;
-      if (box) {
-        await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2);
-        const top = () => page.evaluate(() => document.getElementById('app-scroll')?.scrollTop ?? window.scrollY);
-        const t0 = await top();
-        await page.mouse.wheel(0, 120);
-        await page.waitForTimeout(250);
-        wheelScrolls = (await top()) > t0 && (await vb()) === vb0;
-        await page.keyboard.down('Control');
-        await page.mouse.wheel(0, -240);
-        await page.keyboard.up('Control');
-        await page.waitForTimeout(300);
-        ctrlWheelZooms = (await vb()) !== vb0;
-        await section.getByRole('button', { name: 'Reset view' }).click();
-      }
-      // Filtro Tutti / Disponibili / In arrivo: i nodi esclusi non sono renderizzati, gli altri restano dove sono.
-      const filterGroup = section.getByRole('group', { name: 'Show worlds' });
-      const pos0 = await page.locator('[data-mv-node]').evaluateAll((els) => els.map((e) => `${e.getAttribute('data-mv-node')}@${e.getAttribute('transform')}`));
-      await filterGroup.getByRole('button', { name: 'Coming soon', exact: true }).click();
-      const soonCount = await page.locator('[data-mv-node]').count();
-      const soonPressed = (await filterGroup.getByRole('button', { name: 'Coming soon', exact: true }).getAttribute('aria-pressed')) === 'true';
-      await filterGroup.getByRole('button', { name: 'Available', exact: true }).click();
-      const availCount = await page.locator('[data-mv-node]').count();
-      const availOnly = (await page.locator('[data-mv-node][aria-label*="locked"]').count()) === 0;
-      await filterGroup.getByRole('button', { name: 'All', exact: true }).click();
-      const pos1 = await page.locator('[data-mv-node]').evaluateAll((els) => els.map((e) => `${e.getAttribute('data-mv-node')}@${e.getAttribute('transform')}`));
-      const filterOk = soonCount === locked && soonPressed && availCount === registered - locked && availOnly && JSON.stringify(pos0) === JSON.stringify(pos1);
-      if (!filterOk) failures += 1;
-      console.log(`${filterOk ? '✓' : '✗'} multiverso filtro: in arrivo=${soonCount}/${locked} disponibili=${availCount}/${registered - locked} (solo disponibili ${availOnly}) · posizioni invariate=${JSON.stringify(pos0) === JSON.stringify(pos1)}`);
-      await page.locator('#multiverse-search').fill('one');
-      await page.waitForTimeout(200);
-      await page.locator('#multiverse-search').press('Enter');
-      await page.waitForTimeout(300);
-      const searchPick = await page.locator('[data-mv-node][aria-pressed="true"]').getAttribute('data-mv-node').catch(() => null);
-      const panelLinks = await section.locator('aside a').evaluateAll((as) => as.map((a) => a.getAttribute('href')));
-      await page.locator('#multiverse-search').fill('');
-      await page.keyboard.press('Escape');
-      const node = page.locator('[data-mv-node]:not([aria-label*="locked"])').nth(1);
-      await node.focus();
-      await page.keyboard.press('Enter');
-      await page.waitForTimeout(250);
-      const kbSelected = (await node.getAttribute('aria-pressed')) === 'true';
-      await page.keyboard.press('Escape');
-      await page.waitForTimeout(150);
-      const escCleared = (await page.locator('[data-mv-node][aria-pressed="true"]').count()) === 0;
-      const lockedNode = page.locator('[data-mv-node][aria-label*="locked"]').first();
-      await lockedNode.focus();
-      await page.keyboard.press('Enter');
-      await page.waitForTimeout(250);
-      const lockedId = await lockedNode.getAttribute('data-mv-node');
-      const lockedWorld = animeWorlds.find((w) => w.id === lockedId);
-      const lockedHref = lockedWorld ? `/en/${getWorldUrlSlug(lockedWorld)}` : '?';
-      const lockedLinks = await section.locator('aside a').evaluateAll((as) => as.map((a) => a.getAttribute('href')));
-      const lockedOk = lockedLinks.length === 1 && lockedLinks[0] === lockedHref && !lockedLinks.some((h) => h?.endsWith('/map'));
-      // Review M4: chiudere l'anteprima riporta il focus sul nodo (non su <body>); con lo zoom il Tab porta la vista sul
-      // nodo raggiunto (focus sempre visibile); a 320 px la barra strumenti resta nello schermo (WCAG 1.4.10).
-      await section.getByRole('button', { name: 'Close preview' }).click();
-      await page.waitForTimeout(200);
-      const closeFocus = await page.evaluate(() => document.activeElement?.getAttribute('data-mv-node') ?? document.activeElement?.tagName ?? '');
-      const closeOk = closeFocus === lockedId;
-      for (let i = 0; i < 4; i++) await section.getByRole('button', { name: 'Zoom in' }).click();
-      await page.waitForTimeout(300);
-      await page.locator('[data-mv-node]').first().focus();
-      for (let i = 0; i < 6; i++) await page.keyboard.press('Tab');
-      await page.waitForTimeout(450);
-      const tabInView = await page.evaluate(() => {
-        const el = document.activeElement;
-        const canvas = el?.closest('[role="group"]');
-        if (!el?.hasAttribute('data-mv-node') || !canvas) return false;
-        const a = el.getBoundingClientRect();
-        const c = canvas.getBoundingClientRect();
-        return a.left >= c.left && a.right <= c.right && a.top >= c.top && a.bottom <= c.bottom;
-      });
-      // Focus (decisione dell'owner, M4): la selezione da tastiera (Invio/Spazio sul nodo, Invio nella ricerca, "Mondo
-      // casuale" da tastiera) porta il focus sul titolo dell'anteprima; mouse e touch non spostano il focus. Esc dal
-      // titolo torna al nodo selezionato, riportato in vista anche se la vista è ingrandita e spostata altrove.
-      const headingFocused = () =>
-        page.evaluate(() => {
-          const el = document.activeElement;
-          return !!el && el.tagName === 'H3' && !!el.closest('aside') && (el.textContent ?? '').trim().length > 0;
-        });
-      const focusedNode = () => page.evaluate(() => document.activeElement?.getAttribute('data-mv-node') ?? null);
-      const nodeInCanvas = (id: string) =>
-        page.evaluate((nid) => {
-          const el = document.querySelector(`[data-mv-node="${nid}"]`);
-          const canvas = el?.closest('[role="group"]');
-          if (!el || !canvas) return false;
-          const a = el.getBoundingClientRect();
-          const c = canvas.getBoundingClientRect();
-          return a.left >= c.left && a.right <= c.right && a.top >= c.top && a.bottom <= c.bottom;
-        }, id);
-      // 1. Spazio su un nodo (vista ancora ingrandita ×4): focus sul titolo.
-      const kbNodeId = await focusedNode();
-      await page.keyboard.press('Space');
-      await page.waitForTimeout(350);
-      const spaceToHeading = !!kbNodeId && (await headingFocused());
-      // 2. La vista si sposta altrove (trascinamento sintetico: nessun cambio di focus), poi Esc dal titolo.
-      // (niente funzioni con nome dentro evaluate: tsx aggiungerebbe `__name`, assente nella pagina)
+      const openIds = () => page.locator('[data-mv-portal]:has([aria-expanded="true"])').evaluateAll((els) => els.map((e) => e.getAttribute('data-mv-portal')));
+      const count = await page.locator('[data-mv-portal]').count();
+      const initial = await openIds();
+      const h0 = (await page.locator(section).boundingBox())?.height ?? 0;
       await page.evaluate(() => {
-        const region = document.querySelector('[role="group"]:has([data-mv-node])') as HTMLElement;
-        const r = region.getBoundingClientRect();
-        const base = { bubbles: true, pointerId: 7, pointerType: 'mouse', isPrimary: true, button: 0, clientY: r.top + r.height / 2 };
-        // `buttons: 1` come un mouse reale che trascina: senza tasto premuto il multiverso non trascina (M9).
-        region.dispatchEvent(new PointerEvent('pointerdown', { ...base, buttons: 1, clientX: r.left + 20 }));
-        for (let x = r.left + 30; x <= r.right - 20; x += 40) region.dispatchEvent(new PointerEvent('pointermove', { ...base, buttons: 1, clientX: x }));
-        region.dispatchEvent(new PointerEvent('pointerup', { ...base, buttons: 0, clientX: r.right - 20 }));
+        const w = window as unknown as { __mvCls: number };
+        w.__mvCls = 0;
+        new PerformanceObserver((l) => {
+          for (const e of l.getEntries() as unknown as { value: number; hadRecentInput: boolean }[]) if (!e.hadRecentInput) w.__mvCls += e.value;
+        }).observe({ type: 'layout-shift' });
       });
-      await page.waitForTimeout(250);
-      const movedAway = kbNodeId ? !(await nodeInCanvas(kbNodeId)) : false;
-      const stillOnHeading = await headingFocused();
-      await page.keyboard.press('Escape');
-      await page.waitForTimeout(450);
-      const escBackToNode = (await focusedNode()) === kbNodeId && (await nodeInCanvas(kbNodeId ?? ''));
-      // 3. Invio nella ricerca: focus sul titolo; di nuovo Invio sullo stesso mondo (selezione invariata): ancora lì.
-      const searchBox = page.locator('#multiverse-search');
-      await searchBox.fill('naruto');
-      await searchBox.press('Enter');
-      await page.waitForTimeout(350);
-      const searchToHeading = await headingFocused();
-      await searchBox.focus();
-      await searchBox.press('Enter');
-      await page.waitForTimeout(350);
-      const searchAgainToHeading = await headingFocused();
-      await searchBox.fill('');
-      await page.keyboard.press('Escape');
-      // 4. Mondo casuale: da tastiera → titolo; col mouse → il focus resta sul pulsante.
-      const randomBtn = section.getByRole('button', { name: 'Random world' });
-      await randomBtn.focus();
-      await page.keyboard.press('Enter');
-      await page.waitForTimeout(350);
-      const randomKbToHeading = await headingFocused();
-      await randomBtn.click();
-      await page.waitForTimeout(350);
-      const randomMouseStays = await randomBtn.evaluate((b) => document.activeElement === b);
-      // 5. Clic del mouse su un nodo: selezionato, ma il focus non va al pannello.
-      await section.getByRole('button', { name: 'Reset view' }).click();
-      await page.keyboard.press('Escape'); // nessuna selezione attiva: il clic seleziona, non deseleziona
-      await page.waitForTimeout(300);
-      const clickNode = page.locator('[data-mv-node]:not([aria-label*="locked"])').nth(2);
-      await clickNode.click();
-      await page.waitForTimeout(350);
-      const mouseNoMove = (await clickNode.getAttribute('aria-pressed')) === 'true' && !(await headingFocused());
-      const focusOk =
-        spaceToHeading && movedAway && stillOnHeading && escBackToNode && searchToHeading && searchAgainToHeading &&
-        randomKbToHeading && randomMouseStays && mouseNoMove;
-      console.log(
-        `${focusOk ? '✓' : '✗'} multiverso focus: Spazio→titolo=${spaceToHeading} · vista spostata=${movedAway} titolo=${stillOnHeading} · Esc→nodo in vista=${escBackToNode} · ricerca Invio→titolo=${searchToHeading} (stesso mondo ${searchAgainToHeading}) · casuale tastiera→titolo=${randomKbToHeading} mouse resta=${randomMouseStays} · clic mouse nessuno spostamento=${mouseNoMove}`,
-      );
-      if (!focusOk) failures += 1;
-      await page.setViewportSize({ width: 320, height: 640 });
-      await page.waitForTimeout(300);
-      const reflowOk = await section.evaluate((sec) => {
-        const vw = document.documentElement.clientWidth;
-        const buttons = [...sec.querySelectorAll('button')].filter((b) => b.getBoundingClientRect().width > 0);
-        return buttons.length > 0 && buttons.every((b) => b.getBoundingClientRect().right <= vw + 0.5);
-      });
-      const fullscreen = await page.evaluate(() => (window as unknown as { __fs: number }).__fs);
-      // Invio sul nodo dell'anteprima iniziale (pagina nuova): conferma il mondo e porta il focus al titolo, non lo chiude.
-      const hp2 = await mvCtx.newPage();
-      await hp2.goto(`${BASE}/en`, { waitUntil: 'domcontentloaded' });
-      await hp2.locator('section[aria-labelledby="multiverse-heading"]').scrollIntoViewIfNeeded();
-      await hp2.waitForSelector('[data-mv-node][aria-pressed="true"]', { timeout: 15_000 }).catch(() => {});
-      const heroId = await hp2.locator('[data-mv-node][aria-pressed="true"]').first().getAttribute('data-mv-node').catch(() => null);
-      let heroEnterOk = false;
-      if (heroId) {
-        await hp2.locator(`[data-mv-node="${heroId}"]`).focus();
-        await hp2.keyboard.press('Enter');
-        await hp2.waitForTimeout(300);
-        heroEnterOk = await hp2.evaluate((id) => {
-          const el = document.activeElement;
-          const pressed = document.querySelector(`[data-mv-node="${id}"]`)?.getAttribute('aria-pressed') === 'true';
-          return pressed && !!el && el.tagName === 'H3' && !!el.closest('aside');
-        }, heroId);
+      const worldPortals = page.locator('[data-mv-portal]:not([data-mv-portal="soon"])');
+      const hovered: boolean[] = [];
+      for (const n of [1, availableCount - 1, 3]) {
+        await worldPortals.nth(n).hover();
+        await page.waitForTimeout(650);
+        const id = await worldPortals.nth(n).getAttribute('data-mv-portal');
+        const ids = await openIds();
+        hovered.push(ids.length === 1 && ids[0] === id);
       }
-      await hp2.close();
+      const hoverOk = hovered.every(Boolean);
+      const cls = await page.evaluate(() => (window as unknown as { __mvCls: number }).__mvCls);
+      const h1 = (await page.locator(section).boundingBox())?.height ?? -1;
+      // Le fette riempiono la riga senza sovrapporsi né uscire dal riquadro.
+      const layoutOk = await page.evaluate(() => {
+        const frame = document.querySelector('.mv-portals')!.getBoundingClientRect();
+        const r = [...document.querySelectorAll('[data-mv-portal]')].map((e) => e.getBoundingClientRect());
+        return r.every((b, i) => b.width >= 40 && (i === 0 ? Math.abs(b.left - frame.left) < 1 : Math.abs(b.left - r[i - 1].right - 8) < 1)) && Math.abs(r[r.length - 1].right - frame.right) < 1;
+      });
+      await page.mouse.move(5, 5);
+      const kbPortal = worldPortals.nth(5);
+      const kbId = await kbPortal.getAttribute('data-mv-portal');
+      const kbWorld = animeWorlds.find((w) => w.id === kbId)!;
+      await kbPortal.locator('button').focus();
+      const focusKeeps = !(await openIds()).includes(kbId);
+      await page.keyboard.press('Enter');
+      await page.waitForTimeout(500);
+      const kbOpen = (await openIds()).join() === kbId;
+      await page.keyboard.press('Tab');
+      const firstLink = await page.evaluate(() => document.activeElement?.getAttribute('href'));
+      await page.keyboard.press('Tab');
+      const secondLink = await page.evaluate(() => document.activeElement?.getAttribute('href'));
+      await page.keyboard.press('Tab');
+      const nextIsPortal = await page.evaluate(() => document.activeElement?.closest('[data-mv-portal]')?.getAttribute('data-mv-portal') ?? null);
+      const slug = getWorldUrlSlug(kbWorld);
+      const kbOk = focusKeeps && kbOpen && firstLink === `/en/${slug}` && secondLink === `/en/${slug}/map` && nextIsPortal === (await worldPortals.nth(6).getAttribute('data-mv-portal'));
+      const nested = await page.locator(`${section} button a, ${section} a button`).count();
+      const soon = page.locator('[data-mv-portal="soon"]');
+      await soon.locator('button').click();
+      await page.waitForTimeout(500);
+      const soonLinks = await soon.locator('li a:visible').count();
+      const soonFits = await soon.locator('.mv-panel').evaluate((el) => el.getBoundingClientRect().top >= el.closest('li')!.getBoundingClientRect().top - 1 && el.scrollHeight <= el.clientHeight + 1);
+      const soonOk = soonLinks === locked && soonFits && (await soon.locator('a[href="/en/roadmap"]').isVisible());
+      await page.locator(section).getByRole('button', { name: 'Random world' }).click();
+      await page.waitForTimeout(500);
+      const randomIds = await openIds();
+      const status = (await page.locator(`${section} [role="status"]`).textContent()) ?? '';
+      const randomOk = randomIds.length === 1 && randomIds[0] !== 'soon' && status.startsWith('Selected: ');
       await mvCtx.close();
+
+      // Fisarmonica al tocco.
+      const touchCtx = await browser.newContext({ viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true });
+      await touchCtx.addInitScript(consent);
+      const tp = await touchCtx.newPage();
+      tp.on('pageerror', (e) => consoleErrors.push(`pageerror (multiverso mobile): ${e.message}`));
+      await tp.goto(`${BASE}/en`, { waitUntil: 'networkidle', timeout: 30_000 });
+      const strips = tp.locator('[data-mv-portal]:not([data-mv-portal="soon"])');
+      // Si parte dalla prima striscia, poi si tocca l'ultima: quella sopra si chiude e l'altra non deve scappare.
+      await strips.first().locator('button').tap();
+      await tp.waitForTimeout(700);
+      const target = strips.nth(4);
+      await target.evaluate((el) => el.scrollIntoView({ block: 'center' }));
+      await tp.waitForTimeout(200);
+      const y0 = (await target.boundingBox())?.y ?? 0;
+      await target.locator('button').tap();
+      await tp.waitForTimeout(700);
+      const box = await target.boundingBox();
+      const cta = target.locator('.mv-panel a').first();
+      const tapOk = !!box && Math.abs(box.y - y0) < 2 && (await cta.isVisible()) && (await target.locator('button').getAttribute('aria-expanded')) === 'true';
+      const ctaH = (await cta.boundingBox())?.height ?? 0;
+      await tp.setViewportSize({ width: 320, height: 640 });
+      await tp.waitForTimeout(200);
+      const reflowOk = await tp.locator(section).evaluate((sec) =>
+        [...sec.querySelectorAll('button, .mv-panel a')].every((b) => b.getBoundingClientRect().right <= document.documentElement.clientWidth + 0.5),
+      );
+      await touchCtx.close();
+      const mobileOk = tapOk && ctaH >= 44 && reflowOk;
+
       const ok =
-        ssrLinks === registered && lazyAtLoad && Math.abs(h1 - h0) < 1 && nodes === registered && lockedNodes === locked &&
-        zoomed && reset && wheelScrolls && ctrlWheelZooms && searchPick === 'world-onepiece' &&
-        panelLinks.includes('/en/one-piece') && kbSelected && escCleared && lockedOk && fullscreen === 0 &&
-        closeOk && tabInView && reflowOk && initialOk && heroEnterOk;
+        ssrMissing === 0 && ssrOpen === 1 && count === availableCount + 1 && initial.length === 1 && hoverOk && cls < 0.01 &&
+        Math.abs(h1 - h0) < 1 && layoutOk && kbOk && nested === 0 && soonOk && randomOk && mobileOk;
       if (!ok) failures += 1;
       console.log(
-        `${ok ? '✓' : '✗'} multiverso: link SSR ${ssrLinks}/${registered} · chunk lazy=${lazyAtLoad} · altezza ${h0.toFixed(0)}→${h1.toFixed(0)} · nodi ${nodes} (bloccati ${lockedNodes}/${locked}) · zoom=${zoomed} reset=${reset} · rotella scorre=${wheelScrolls} ctrl+rotella zoom=${ctrlWheelZooms} · ricerca "one"→${searchPick} · tastiera=${kbSelected} esc=${escCleared} · bloccato→${lockedLinks.join(',')} (${lockedOk}) · chiudi→focus ${closeFocus} (${closeOk}) · Tab con zoom in vista=${tabInView} · 320 px barra nello schermo=${reflowOk} · fullscreen=${fullscreen} · anteprima iniziale=${initialOk} (${JSON.stringify(initial)}) · Invio sul mondo iniziale→titolo=${heroEnterOk}`,
+        `${ok ? '✓' : '✗'} multiverso portali: link SSR mancanti=${ssrMissing} aperti=${ssrOpen} · fette ${count}/${availableCount + 1} · iniziale=${initial.join()} · mouse apre=${hoverOk} CLS=${cls.toFixed(4)} altezza ${h0.toFixed(0)}→${h1.toFixed(0)} riga=${layoutOk} · tastiera=${kbOk} (${firstLink}, ${secondLink}, poi ${nextIsPortal}) · annidati=${nested} · in arrivo ${soonLinks}/${locked} (${soonOk}) · casuale=${randomOk} · tocco: striscia ferma=${tapOk} CTA=${ctaH}px 320px=${reflowOk}`,
       );
     }
 

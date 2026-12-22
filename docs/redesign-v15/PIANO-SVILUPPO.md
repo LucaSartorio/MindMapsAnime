@@ -2111,6 +2111,31 @@ a destra su desktop e terza su mobile, e si distingueva poco.
 - Test: `scripts/home-catalog.test.ts` (prima posizione, soglia minima) e nuovo controllo nello smoke del catalogo
   (prima card nell'HTML prerenderato, 2 colonne, bordo diverso dalle altre, etichetta).
 
+## Multiverso: «Portali» al posto delle orbite (22 dicembre 2026; PR #446 ancora aperta)
+
+Scelta dell'owner (opzione C fra tre proposte mostrate su canvas): la vista a orbite del M4 non convinceva e aveva due
+difetti su desktop (filtro «In arrivo» su due righe, etichette mancanti o sovrapposte a 1024 px). Sostituisce i piani e
+le note M4/M9 sul multiverso qui sopra, che restano come storico.
+
+- **Desktop (da 1024 px):** una riga di fette alte con l'artwork 4:5, nome in verticale; quella aperta è 5,2 volte più
+  larga, con sottotitolo, titolo, conteggi, «Esplora il mondo» e «Mappa», bordo e alone nel colore del mondo. Si apre
+  al passaggio del mouse (90 ms), al clic o con Invio. **Sotto 1024 px:** fisarmonica di strisce da 64 px; la striscia
+  toccata resta ferma sotto il dito (scorrimento compensato prima del paint).
+- Una sola fetta sempre aperta; all'inizio il mondo del giorno (`homeData.heroWorldId`, uguale su server e client).
+- **Ultima fetta «+23 · In arrivo»:** si apre come le altre e contiene i link alle pagine Coming Soon e alla Roadmap.
+  Sostituisce l'elenco `<details>`: ogni mondo registrato mantiene un link reale nell'HTML prerenderato. Senza
+  JavaScript si apre solo il portale iniziale; i mondi disponibili restano nel catalogo, gli altri nella Roadmap.
+- **Nessun layout shift al passaggio del mouse** (non conta come input per il CLS): fette posizionate con `transform` e
+  larghezze da container query (`portalsCss.ts`, in un `<style>` della
+  sola home come `worldTabsCss`: nel foglio globale superava il budget CSS di 13 KiB); senza unità `cqw` resta la fisarmonica.
+- **Accessibilità:** `<h3><button aria-expanded>` con il pannello fratello (nessun link dentro un pulsante), pannelli
+  chiusi `visibility: hidden`, «Mondo casuale» annunciato, movimento ridotto rispettato.
+- **Rimossi:** `MultiverseView` (chunk lazy), `multiverse/shared.tsx`, `multiverseLayout.ts` e il suo test, 22 chiavi di
+  testo per lingua. Nuovo `homeData.portalAccents` (solo le due variabili del bordo per mondo).
+- **Limite di scala:** la riga regge circa 16 mondi disponibili (fette da 40 px a 1024 px); oltre serve una seconda riga.
+- **Aperto:** gli scenari del multiverso in `scripts/a11y-audit.mjs` e `scripts/a11y-contrast.mjs` (file protetti)
+  cercano ancora i nodi delle orbite: diff proposto all'owner.
+
 ## Milestone applicative (solo dopo gate M0/M1)
 
 | M | Scope | Owner/reviewer | Gate aggiuntivo |
