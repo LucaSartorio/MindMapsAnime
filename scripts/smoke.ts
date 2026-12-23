@@ -776,7 +776,9 @@ async function main() {
       await tp.goto(`${BASE}/en`, { waitUntil: 'networkidle', timeout: 30_000 });
       const strips = tp.locator('[data-mv-portal]:not([data-mv-portal="soon"])');
       // Si parte dalla prima striscia, poi si tocca l'ultima: quella sopra si chiude e l'altra non deve scappare.
-      await strips.first().locator('button').tap();
+      // Nei giorni in cui la prima è il mondo del giorno è già aperta (il suo pannello copre il pulsante): non va toccata.
+      const firstStrip = strips.first().locator('button');
+      if ((await firstStrip.getAttribute('aria-expanded')) !== 'true') await firstStrip.tap();
       await tp.waitForTimeout(700);
       const target = strips.nth(4);
       await target.evaluate((el) => el.scrollIntoView({ block: 'center' }));
