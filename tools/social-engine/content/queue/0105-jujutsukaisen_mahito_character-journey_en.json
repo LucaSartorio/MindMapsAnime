@@ -1,0 +1,17 @@
+{
+  "template": "characterJourney",
+  "anime": "jujutsukaisen",
+  "subject": "mahito",
+  "locale": "en",
+  "hook": "You've never seen Mahito's journey like this.",
+  "hookType": "curiosity",
+  "hookId": "cj-curiosity-2",
+  "cta": "Which location did we miss?",
+  "ctaType": "comment-missed-location",
+  "selection": {
+    "mode": "coldstart",
+    "score": 92.72,
+    "seed": "feed99:hff8b9760:samples0"
+  },
+  "notes": "growth selector (coldstart): coldstart: novelty +23.5, jitter +5.2; +12 main character; +2 format below its target share (45% < 50%)"
+}
