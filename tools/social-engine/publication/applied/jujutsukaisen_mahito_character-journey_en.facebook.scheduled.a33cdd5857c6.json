@@ -1,0 +1,31 @@
+{
+  "receiptId": "jujutsukaisen_mahito_character-journey_en.facebook.scheduled.a33cdd5857c6",
+  "outcome": "applied",
+  "transition": {
+    "from": "notScheduled",
+    "to": "scheduled"
+  },
+  "note": null,
+  "appliedAt": "2026-12-23T06:24:49.917Z",
+  "sourceFile": "20261223T071608-jujutsukaisen_mahito_character-journey_en-facebook-scheduled.json",
+  "run": {
+    "runId": "51265442732",
+    "runAttempt": "1",
+    "runUrl": "https://github.com/LucaSartorio/MindMapsAnime/actions/runs/51265442732",
+    "workflow": "Social publication state"
+  },
+  "receipt": {
+    "receiptVersion": 1,
+    "renderId": "character-journey:jujutsukaisen:mahito@en",
+    "platform": "facebook",
+    "provider": "metricool",
+    "status": "scheduled",
+    "recordedAt": "2026-12-23T07:16:08+01:00",
+    "scheduledFor": "2026-12-23T09:00:00+01:00",
+    "providerPostId": "481815446",
+    "providerPostUuid": "4683999760602646524",
+    "plannerUrl": "https://app.metricool.com/planner/calendar?blogId=6468337&openWithPostUuid=4683999760602646524",
+    "recordedBy": "chatgpt-work-publishing-agent",
+    "notes": "Provider PENDING/Scheduled independently verified. Same verified am_fenrir narrated derivative; immutable CI encoded video preserved. Growth metadata unchanged."
+  }
+}

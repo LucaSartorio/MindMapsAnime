@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-23T05:07:49.459Z",
+  "generatedAt": "2026-12-23T06:24:49.953Z",
   "locales": [
     "en",
     "it"
@@ -14848,7 +14848,9 @@
           "renderedLocales": [
             "en"
           ],
-          "scheduledLocales": [],
+          "scheduledLocales": [
+            "en"
+          ],
           "publishedLocales": [],
           "queuedLocales": [],
           "renderedBefore": true,
@@ -14858,12 +14860,12 @@
               "renderId": "character-journey:jujutsukaisen:mahito@en",
               "locale": "en",
               "variant": null,
-              "status": "notPublished",
+              "status": "scheduled",
               "platforms": {
-                "instagram": "notScheduled",
-                "facebook": "notScheduled",
-                "tiktok": "notScheduled",
-                "youtube": "notScheduled"
+                "instagram": "scheduled",
+                "facebook": "scheduled",
+                "tiktok": "scheduled",
+                "youtube": "scheduled"
               }
             }
           ]
@@ -31446,67 +31448,13 @@
     "summary": {
       "rendered": 105,
       "unavailable": 5,
-      "notPublished": 6,
-      "scheduled": 93,
+      "notPublished": 5,
+      "scheduled": 94,
       "partiallyPublished": 3,
       "published": 3,
       "failed": 0
     },
-    "ready": [
-      {
-        "renderId": "character-journey:jujutsukaisen:mahito@en",
-        "contentId": "character-journey:jujutsukaisen:mahito",
-        "anime": "jujutsukaisen",
-        "subject": "mahito",
-        "subjectName": "Mahito",
-        "locale": "en",
-        "variant": null,
-        "segment": null,
-        "partNumber": null,
-        "partCount": null,
-        "renderedAt": "2026-12-23T05:07:48.706Z",
-        "durationSeconds": 24,
-        "publicationStatus": "notPublished",
-        "platforms": {
-          "instagram": "notScheduled",
-          "facebook": "notScheduled",
-          "tiktok": "notScheduled",
-          "youtube": "notScheduled"
-        },
-        "artifact": {
-          "name": "animapverse-social-render-51252939380-1",
-          "runId": "51252939380",
-          "runAttempt": "1",
-          "runUrl": "https://github.com/LucaSartorio/MindMapsAnime/actions/runs/51252939380",
-          "video": "videos/jujutsukaisen_mahito_character-journey_en.mp4",
-          "manifest": "manifests/jujutsukaisen_mahito_character-journey_en.manifest.json",
-          "sha256": "a12ecc1be07cc682f816e08e47d60bc4e8b334bad5cea85d421e9566cf26e12d",
-          "cover": "covers/jujutsukaisen_mahito_character-journey_en.cover.png",
-          "expiresAt": "2027-01-22T05:07:48.706Z"
-        },
-        "contentType": "character-journey",
-        "platformMetadata": {
-          "instagramCaption": "You've never seen Mahito's journey like this.\n\nMahito's journey across Jujutsu Kaisen: 3 places on the world map.\n\nWhich location did we miss? 👇\n\nSave it for your next rewatch.\n\n#jujutsukaisen #jjk #mahito #anime #animemap #AniMapVerse",
-          "tiktokCaption": "You've never seen Mahito's journey like this. Which location did we miss? 👇 #jujutsukaisen #jjk #mahito #anime #animemap",
-          "youtubeTitle": "Every Place Mahito Visited 🌀 | Jujutsu Kaisen Journey",
-          "youtubeDescription": "You've never seen Mahito's journey like this.\n\nMahito's journey across Jujutsu Kaisen: 3 places on the world map.\n\nWhich location did we miss? 👇\n\nInteractive map: https://animapverse.com/en/jujutsu-kaisen/characters/mahito\n\n#jujutsukaisen #jjk #mahito",
-          "facebookCaption": "You've never seen Mahito's journey like this.\n\nMahito's journey across Jujutsu Kaisen: 3 places on the world map.\n\nWhich location did we miss? 👇\n\nInteractive map: https://animapverse.com/en/jujutsu-kaisen/characters/mahito",
-          "hashtags": [
-            "#jujutsukaisen",
-            "#jjk",
-            "#mahito",
-            "#anime",
-            "#animemap",
-            "#AniMapVerse"
-          ],
-          "youtube": {
-            "madeForKids": false
-          },
-          "madeForKids": false
-        },
-        "waitFor": {}
-      }
-    ],
+    "ready": [],
     "unavailable": [
       {
         "renderId": "character-journey:naruto:itachi-uchiha@it",
