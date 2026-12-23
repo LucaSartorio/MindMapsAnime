@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-23T06:24:49.953Z",
+  "generatedAt": "2026-12-23T15:07:25.271Z",
   "locales": [
     "en",
     "it"
@@ -17779,13 +17779,28 @@
             "places": 9,
             "clues": 6
           },
-          "renderedLocales": [],
+          "renderedLocales": [
+            "en"
+          ],
           "scheduledLocales": [],
           "publishedLocales": [],
           "queuedLocales": [],
-          "renderedBefore": false,
+          "renderedBefore": true,
           "publishedBefore": false,
-          "publication": []
+          "publication": [
+            {
+              "renderId": "guess-character:hunterxhunter:gon-freecss@en",
+              "locale": "en",
+              "variant": null,
+              "status": "notPublished",
+              "platforms": {
+                "instagram": "notScheduled",
+                "facebook": "notScheduled",
+                "tiktok": "notScheduled",
+                "youtube": "notScheduled"
+              }
+            }
+          ]
         },
         {
           "id": "guess-character:hunterxhunter:killua-zoldyck",
@@ -31446,15 +31461,68 @@
       "metricool"
     ],
     "summary": {
-      "rendered": 105,
+      "rendered": 106,
       "unavailable": 5,
-      "notPublished": 5,
+      "notPublished": 6,
       "scheduled": 94,
       "partiallyPublished": 3,
       "published": 3,
       "failed": 0
     },
-    "ready": [],
+    "ready": [
+      {
+        "renderId": "guess-character:hunterxhunter:gon-freecss@en",
+        "contentId": "guess-character:hunterxhunter:gon-freecss",
+        "anime": "hunterxhunter",
+        "subject": "gon-freecss",
+        "subjectName": "Gon Freecss",
+        "locale": "en",
+        "variant": null,
+        "segment": null,
+        "partNumber": null,
+        "partCount": null,
+        "renderedAt": "2026-12-23T15:07:24.231Z",
+        "durationSeconds": 26,
+        "publicationStatus": "notPublished",
+        "platforms": {
+          "instagram": "notScheduled",
+          "facebook": "notScheduled",
+          "tiktok": "notScheduled",
+          "youtube": "notScheduled"
+        },
+        "artifact": {
+          "name": "animapverse-social-render-51364101172-1",
+          "runId": "51364101172",
+          "runAttempt": "1",
+          "runUrl": "https://github.com/LucaSartorio/MindMapsAnime/actions/runs/51364101172",
+          "video": "videos/hunterxhunter_gon-freecss_guess-character_en.mp4",
+          "manifest": "manifests/hunterxhunter_gon-freecss_guess-character_en.manifest.json",
+          "sha256": "25aee09009e8e209ce927d69b0f124fd457b5f33584f9cd8211e911ae83f2123",
+          "cover": "covers/hunterxhunter_gon-freecss_guess-character_en.cover.png",
+          "expiresAt": "2027-01-22T15:07:24.231Z"
+        },
+        "contentType": "guess-character",
+        "platformMetadata": {
+          "instagramCaption": "These 6 places belong to one Hunter x Hunter character.\n\n6 places, one Hunter x Hunter character. Guess before the reveal!\n\nDid you get it right? Tell us how many places it took you 👇\n\nSave it for your next rewatch.\n\n#hunterxhunter #hxh #anime #animemap #AniMapVerse",
+          "tiktokCaption": "These 6 places belong to one Hunter x Hunter character. Did you get it right? Tell us how many places it took you 👇 #hunterxhunter #hxh #anime #animemap #AniMapVerse",
+          "youtubeTitle": "Guess the Hunter x Hunter Character From the Places They Visited 🎣",
+          "youtubeDescription": "These 6 places belong to one Hunter x Hunter character.\n\n6 places, one Hunter x Hunter character. Guess before the reveal!\n\nDid you get it right? Tell us how many places it took you 👇\n\nInteractive map: https://animapverse.com/en/hunter-x-hunter/map\n\n#hunterxhunter #hxh #anime",
+          "facebookCaption": "These 6 places belong to one Hunter x Hunter character.\n\n6 places, one Hunter x Hunter character. Guess before the reveal!\n\nDid you get it right? Tell us how many places it took you 👇\n\nInteractive map: https://animapverse.com/en/hunter-x-hunter/map",
+          "hashtags": [
+            "#hunterxhunter",
+            "#hxh",
+            "#anime",
+            "#animemap",
+            "#AniMapVerse"
+          ],
+          "youtube": {
+            "madeForKids": false
+          },
+          "madeForKids": false
+        },
+        "waitFor": {}
+      }
+    ],
     "unavailable": [
       {
         "renderId": "character-journey:naruto:itachi-uchiha@it",

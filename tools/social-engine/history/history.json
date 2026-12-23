@@ -14470,6 +14470,84 @@
         }
       ]
     },
+    "guess-character:hunterxhunter:gon-freecss@en": {
+      "renderId": "guess-character:hunterxhunter:gon-freecss@en",
+      "contentId": "guess-character:hunterxhunter:gon-freecss",
+      "template": "guessCharacter",
+      "anime": "hunterxhunter",
+      "subject": "gon-freecss",
+      "locale": "en",
+      "variant": null,
+      "segment": null,
+      "segmentFingerprint": null,
+      "createdAt": "2026-12-23T15:06:19.515Z",
+      "updatedAt": "2026-12-23T15:07:24.231Z",
+      "renderStatus": "rendered",
+      "renderedAt": "2026-12-23T15:07:24.231Z",
+      "outputFile": "tools/social-engine/output/hunterxhunter_gon-freecss_guess-character_en.mp4",
+      "manifestFile": "tools/social-engine/output/hunterxhunter_gon-freecss_guess-character_en.manifest.json",
+      "sourceFile": "0106-hunterxhunter_gon-freecss_guess-character_en.json",
+      "durationSeconds": 26,
+      "attempts": 1,
+      "lastError": null,
+      "artifact": {
+        "name": "animapverse-social-render-51364101172-1",
+        "runId": "51364101172",
+        "runAttempt": "1",
+        "runUrl": "https://github.com/LucaSartorio/MindMapsAnime/actions/runs/51364101172",
+        "video": "videos/hunterxhunter_gon-freecss_guess-character_en.mp4",
+        "manifest": "manifests/hunterxhunter_gon-freecss_guess-character_en.manifest.json",
+        "sha256": "25aee09009e8e209ce927d69b0f124fd457b5f33584f9cd8211e911ae83f2123",
+        "cover": "covers/hunterxhunter_gon-freecss_guess-character_en.cover.png",
+        "expiresAt": "2027-01-22T15:07:24.231Z"
+      },
+      "social": {
+        "contentType": "guess-character",
+        "animes": [
+          "hunterxhunter"
+        ],
+        "characters": [
+          "hunterxhunter:gon-freecss"
+        ],
+        "characterNames": [
+          "Gon Freecss"
+        ],
+        "part": null,
+        "partCount": null,
+        "hookType": "fact",
+        "hookId": "gc-fact-1",
+        "hook": "These 6 places belong to one Hunter x Hunter character.",
+        "ctaType": "comment-guess",
+        "cta": "Did you get it right?",
+        "durationSeconds": 26,
+        "selection": {
+          "mode": "coldstart",
+          "score": 95.62,
+          "seed": "feed100:character-journey:jujutsukaisen:mahito@en:samples0"
+        },
+        "platformMetadata": {
+          "instagramCaption": "These 6 places belong to one Hunter x Hunter character.\n\n6 places, one Hunter x Hunter character. Guess before the reveal!\n\nDid you get it right? Tell us how many places it took you 👇\n\nSave it for your next rewatch.\n\n#hunterxhunter #hxh #anime #animemap #AniMapVerse",
+          "tiktokCaption": "These 6 places belong to one Hunter x Hunter character. Did you get it right? Tell us how many places it took you 👇 #hunterxhunter #hxh #anime #animemap #AniMapVerse",
+          "youtubeTitle": "Guess the Hunter x Hunter Character From the Places They Visited 🎣",
+          "youtubeDescription": "These 6 places belong to one Hunter x Hunter character.\n\n6 places, one Hunter x Hunter character. Guess before the reveal!\n\nDid you get it right? Tell us how many places it took you 👇\n\nInteractive map: https://animapverse.com/en/hunter-x-hunter/map\n\n#hunterxhunter #hxh #anime",
+          "facebookCaption": "These 6 places belong to one Hunter x Hunter character.\n\n6 places, one Hunter x Hunter character. Guess before the reveal!\n\nDid you get it right? Tell us how many places it took you 👇\n\nInteractive map: https://animapverse.com/en/hunter-x-hunter/map",
+          "hashtags": [
+            "#hunterxhunter",
+            "#hxh",
+            "#anime",
+            "#animemap",
+            "#AniMapVerse"
+          ],
+          "youtube": {
+            "madeForKids": false
+          },
+          "madeForKids": false
+        }
+      },
+      "publicationStatus": "notPublished",
+      "publishedAt": null,
+      "platforms": []
+    },
     "guess-character:hunterxhunter:killua-zoldyck@en": {
       "renderId": "guess-character:hunterxhunter:killua-zoldyck@en",
       "contentId": "guess-character:hunterxhunter:killua-zoldyck",
