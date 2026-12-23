@@ -30,8 +30,8 @@ own metadata; the SEO layer (`src/seo/`) is data-driven: never hand-write SEO fo
 - **Existence = `resolveSeoPath`** (router, pre-renderer, sitemap): unknown paths render `NotFoundPage` (real 404),
   never a `<Navigate>` (soft-404).
 - **Metadata only from `buildPageMeta`** (`src/seo/strings.ts`), applied by `<Seo>` and `renderHeadHtml`; never add
-  `<title>`/meta/canonical elsewhere. The post-hydration tab title (`buildTabTitle`) is short per section and `null`
-  on entity pages and 404.
+  `<title>`/meta/canonical elsewhere. The first load keeps the SEO title of the HTML; the short per-section tab title
+  (`buildTabTitle`) applies only after an in-app navigation (or when UI language ≠ URL language), never on entity pages and 404.
 - **Index/noindex** (`isIndexable`, `src/seo/quality.ts`): content threshold AND text truly in that language. Never lower
   thresholds to index thin pages. hreflang only between indexable versions (reciprocal); noindex pages are not in
   the sitemap. Legal pages, coming-soon worlds, 404 and query URLs are noindex.
