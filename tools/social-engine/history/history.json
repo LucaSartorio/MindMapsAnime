@@ -3257,6 +3257,85 @@
         }
       ]
     },
+    "character-journey:jujutsukaisen:mahito@en": {
+      "renderId": "character-journey:jujutsukaisen:mahito@en",
+      "contentId": "character-journey:jujutsukaisen:mahito",
+      "template": "characterJourney",
+      "anime": "jujutsukaisen",
+      "subject": "mahito",
+      "locale": "en",
+      "variant": null,
+      "segment": null,
+      "segmentFingerprint": null,
+      "createdAt": "2026-12-23T05:06:38.357Z",
+      "updatedAt": "2026-12-23T05:07:48.706Z",
+      "renderStatus": "rendered",
+      "renderedAt": "2026-12-23T05:07:48.706Z",
+      "outputFile": "tools/social-engine/output/jujutsukaisen_mahito_character-journey_en.mp4",
+      "manifestFile": "tools/social-engine/output/jujutsukaisen_mahito_character-journey_en.manifest.json",
+      "sourceFile": "0105-jujutsukaisen_mahito_character-journey_en.json",
+      "durationSeconds": 24,
+      "attempts": 1,
+      "lastError": null,
+      "artifact": {
+        "name": "animapverse-social-render-51252939380-1",
+        "runId": "51252939380",
+        "runAttempt": "1",
+        "runUrl": "https://github.com/LucaSartorio/MindMapsAnime/actions/runs/51252939380",
+        "video": "videos/jujutsukaisen_mahito_character-journey_en.mp4",
+        "manifest": "manifests/jujutsukaisen_mahito_character-journey_en.manifest.json",
+        "sha256": "a12ecc1be07cc682f816e08e47d60bc4e8b334bad5cea85d421e9566cf26e12d",
+        "cover": "covers/jujutsukaisen_mahito_character-journey_en.cover.png",
+        "expiresAt": "2027-01-22T05:07:48.706Z"
+      },
+      "social": {
+        "contentType": "character-journey",
+        "animes": [
+          "jujutsukaisen"
+        ],
+        "characters": [
+          "jujutsukaisen:mahito"
+        ],
+        "characterNames": [
+          "Mahito"
+        ],
+        "part": null,
+        "partCount": null,
+        "hookType": "curiosity",
+        "hookId": "cj-curiosity-2",
+        "hook": "You've never seen Mahito's journey like this.",
+        "ctaType": "comment-missed-location",
+        "cta": "Which location did we miss?",
+        "durationSeconds": 24,
+        "selection": {
+          "mode": "coldstart",
+          "score": 92.72,
+          "seed": "feed99:hff8b9760:samples0"
+        },
+        "platformMetadata": {
+          "instagramCaption": "You've never seen Mahito's journey like this.\n\nMahito's journey across Jujutsu Kaisen: 3 places on the world map.\n\nWhich location did we miss? 👇\n\nSave it for your next rewatch.\n\n#jujutsukaisen #jjk #mahito #anime #animemap #AniMapVerse",
+          "tiktokCaption": "You've never seen Mahito's journey like this. Which location did we miss? 👇 #jujutsukaisen #jjk #mahito #anime #animemap",
+          "youtubeTitle": "Every Place Mahito Visited 🌀 | Jujutsu Kaisen Journey",
+          "youtubeDescription": "You've never seen Mahito's journey like this.\n\nMahito's journey across Jujutsu Kaisen: 3 places on the world map.\n\nWhich location did we miss? 👇\n\nInteractive map: https://animapverse.com/en/jujutsu-kaisen/characters/mahito\n\n#jujutsukaisen #jjk #mahito",
+          "facebookCaption": "You've never seen Mahito's journey like this.\n\nMahito's journey across Jujutsu Kaisen: 3 places on the world map.\n\nWhich location did we miss? 👇\n\nInteractive map: https://animapverse.com/en/jujutsu-kaisen/characters/mahito",
+          "hashtags": [
+            "#jujutsukaisen",
+            "#jjk",
+            "#mahito",
+            "#anime",
+            "#animemap",
+            "#AniMapVerse"
+          ],
+          "youtube": {
+            "madeForKids": false
+          },
+          "madeForKids": false
+        }
+      },
+      "publicationStatus": "notPublished",
+      "publishedAt": null,
+      "platforms": []
+    },
     "character-journey:jujutsukaisen:maki-zenin@en": {
       "renderId": "character-journey:jujutsukaisen:maki-zenin@en",
       "contentId": "character-journey:jujutsukaisen:maki-zenin",
