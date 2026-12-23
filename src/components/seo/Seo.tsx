@@ -15,12 +15,15 @@ interface SeoProps {
 
 type Runtime = typeof import('@/seo/runtime');
 type SyncInput = Parameters<Runtime['syncHead']>[0];
+type SyncRequest = Omit<SyncInput, 'keepSeoTitle'>;
 
 const RETRY_MS = [600, 3000];
 let cached: Promise<Runtime> | null = null;
 let ticket = 0;
 let retryLater: (() => void) | null = null;
 let listening = false;
+/** Pagina del primo caricamento; '' dopo la prima navigazione interna (anche se poi ci si torna). */
+let entryPath: string | null = null;
 
 const loadRuntime = () =>
   (cached ??= import('@/seo/runtime').catch((e) => {
@@ -28,8 +31,11 @@ const loadRuntime = () =>
     throw e;
   }));
 
-function requestSync(input: SyncInput) {
+function requestSync(request: SyncRequest) {
   const mine = ++ticket;
+  entryPath ??= request.pathname;
+  if (request.pathname !== entryPath) entryPath = '';
+  const input: SyncInput = { ...request, keepSeoTitle: entryPath !== '' && request.uiLocale === request.lang };
   if (!listening) {
     listening = true;
     window.addEventListener('online', () => retryLater?.());
@@ -67,6 +73,10 @@ function requestSync(input: SyncInput) {
  * crescenti (600 ms, 3 s), poi alla navigazione successiva e al ritorno online. Ogni richiesta prende un ticket: solo
  * l'ultima può scrivere il `<head>`, quindi un caricamento lento, un retry tardivo o uno smontaggio non applicano
  * mai metadati obsoleti. L'HTML servito ai crawler non dipende da questo modulo.
+ *
+ * Al primo caricamento il `<title>` resta quello SEO dell'HTML (Google legge anche il title dopo il JS, e apre ogni URL
+ * come primo caricamento): il titolo breve della scheda (`buildTabTitle`) vale solo dopo una navigazione interna, o
+ * quando la lingua dell'interfaccia non è quella dell'URL (ja/de).
  */
 export function Seo({ resolved, notFound }: SeoProps) {
   const { pathname } = useLocation();

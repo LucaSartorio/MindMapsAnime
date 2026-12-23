@@ -19,13 +19,15 @@ export interface SeoSyncInput {
   t: TFunction;
   resolved?: ResolvedPage | null;
   notFound?: boolean;
+  /** Primo caricamento nella lingua dell'URL: resta il title SEO dell'HTML, niente titolo breve (vedi `<Seo>`). */
+  keepSeoTitle: boolean;
 }
 
-export function syncHead({ pathname, lang, uiLocale, htmlLang, t, resolved, notFound }: SeoSyncInput): void {
+export function syncHead({ pathname, lang, uiLocale, htmlLang, t, resolved, notFound, keepSeoTitle }: SeoSyncInput): void {
   const page = notFound ? null : resolved === undefined ? resolveSeoPath(pathname, getLoadedWorldDataset) : resolved;
   const meta = page ? buildPageMeta(page) : notFoundMeta(lang);
   // Titolo della scheda del browser: breve, per sezione, nella lingua UI.
-  const tabTitle = page ? buildTabTitle(page, uiLocale, t) : null;
+  const tabTitle = page && !keepSeoTitle ? buildTabTitle(page, uiLocale, t) : null;
   // `lang` dell'<html>: la lingua in cui l'utente legge l'interfaccia.
   applyHead(meta, htmlLang, tabTitle);
 }

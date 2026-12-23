@@ -1756,6 +1756,47 @@ async function main() {
         await ctx.close();
       }
 
+      // E2. Titolo SEO: al primo caricamento il title dell'HTML non viene mai riscritto (Google legge anche quello dopo il
+      //     JS); il titolo breve arriva solo navigando nell'app, o subito se la lingua UI non è quella dell'URL (ja).
+      {
+        const ctx = await browser.newContext({ serviceWorkers: 'block' });
+        await ctx.addInitScript({ content: consent });
+        const p = await ctx.newPage();
+        const paths = ['/it', '/en', '/es/about', '/fr/one-piece', '/fr/one-piece/map', '/it/naruto/characters', '/es/bleach/timeline', '/en/naruto/arcs', '/it/naruto/characters/itachi-uchiha'];
+        const wrong: string[] = [];
+        const open = async (page: import('playwright').Page, path: string) => {
+          const runtime = page.waitForResponse((r) => /\/assets\/runtime-[\w-]+\.js$/.test(r.url()), { timeout: 15_000 });
+          const res = await page.goto(`${BASE}${path}`, { waitUntil: 'load', timeout: 30_000 });
+          await runtime;
+          await page.waitForTimeout(400);
+          const html = (await res!.text()).match(/<title[^>]*>([^<]*)<\/title>/)?.[1] ?? '';
+          return page.evaluate((h) => {
+            const e = document.createElement('textarea');
+            e.innerHTML = h;
+            return { html: e.value, now: document.title };
+          }, html);
+        };
+        for (const path of paths) {
+          const { html, now } = await open(p, path);
+          if (!html || now !== html) wrong.push(`${path} «${now}»`);
+        }
+        const click = (href: string) =>
+          p.evaluate((h) => ([...document.querySelectorAll('a[href]')].find((x) => x.getAttribute('href') === h) as HTMLElement | undefined)?.click(), href);
+        const becomes = (title: string) => p.waitForFunction((x) => document.title === x, title, { timeout: 8_000 }).then(() => true, () => false);
+        await open(p, '/it/naruto');
+        await click('/it/naruto/characters');
+        const shortAfterNav = await becomes('Naruto — Personaggi');
+        await click('/it/naruto');
+        const shortOnReturn = await becomes('Naruto — Panoramica');
+        await ctx.close();
+        const jaCtx = await browser.newContext({ serviceWorkers: 'block' });
+        await jaCtx.addInitScript({ content: `${consent};try{localStorage.setItem('animeInteractiveMaps.locale','ja')}catch(e){}` });
+        const ja = await open(await jaCtx.newPage(), '/en');
+        await jaCtx.close();
+        const jaOk = ja.now === 'インタラクティブマップ';
+        report(wrong.length === 0 && shortAfterNav && shortOnReturn && jaOk, `titolo SEO al primo caricamento: riscritti ${wrong.join(' · ') || 'nessuno'} su ${paths.length}; breve dopo la navigazione ${shortAfterNav}, tornando ${shortOnReturn}, interfaccia ja ${jaOk}`);
+      }
+
       // F. Runtime SEO (chunk lazy): i primi caricamenti falliscono, poi riesce (retry controllato); il <head> segue la
       //    navigazione client-side. G. Chunk lento + tre navigazioni rapide: vale solo l'ultima, anche dopo l'arrivo
       //    ritardato delle risposte (nessuna scrittura obsoleta).

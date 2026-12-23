@@ -702,11 +702,12 @@ metadata, and every indexable entity has a stable URL. The whole layer lives in 
   applied by `<Seo resolved=… />` on the client (through the lazy `src/seo/runtime.ts` chunk, loaded in its effect
   after hydration so the SEO runtime stays out of the home entry; a failed load is retried at 600 ms and 3 s, then on the next navigation and on `online`, and a ticket counter lets only the latest request write the head) and `renderHeadHtml` at build. Do not add
   `<title>`/meta/canonical tags anywhere else (managed tags carry `data-seo`).
-  **Browser-tab title** (`buildTabTitle`, `src/seo/tabTitle.ts`): after hydration `<Seo>` sets `document.title`
-  to a short, per-section label in the UI language ("Mappe interattive" on the home, "Naruto — Mappa",
+  **Browser-tab title** (`buildTabTitle`, `src/seo/tabTitle.ts`): after an in-app navigation `<Seo>` sets
+  `document.title` to a short, per-section label in the UI language ("Mappe interattive" on the home, "Naruto — Mappa",
   "Naruto — Personaggi", same labels as the header tabs). Entity pages and 404 return `null` and keep the SEO
   title (a generic title repeated on hundreds of pages would be a duplicate for Google, which reads the JS title).
-  The pre-rendered `<title>`, Open Graph and JSON-LD stay the descriptive `buildPageMeta` ones.
+  On the first load the SEO title of the HTML stays (Google opens every URL as a first load), unless the UI language
+  differs from the URL language (ja/de on `/en`). The pre-rendered `<title>`, Open Graph and JSON-LD stay the descriptive `buildPageMeta` ones.
 - **One intent per hub page** (docs/SEO.md §6b): landing = "<anime> interactive map" + world guide (description
   from `worldFacts`: top regions + counts, never cropped lore), `/map` = "<anime> map / world map" (`mapFacts`:
   sub-maps + counts), arcs index = "arcs in order" (`arcMedia`). Templates are world-agnostic and data-derived —

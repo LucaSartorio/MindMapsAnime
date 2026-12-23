@@ -43,8 +43,9 @@ function sectionLabel(world: AnimeWorld, section: SeoCategory | 'map' | 'timelin
  * di `buildPageMeta`: Google legge il title anche dopo il JS, e un titolo
  * generico ripetuto su centinaia di pagine distinte sarebbe un duplicato.
  *
- * Solo client (applicato da `<Seo>` dopo l'idratazione): l'HTML pre-renderizzato,
- * Open Graph e JSON-LD restano quelli descrittivi di `buildPageMeta`.
+ * Solo client e solo dopo una navigazione interna (`<Seo>`): al primo caricamento,
+ * cioè quello che vede Google, il title resta quello dell'HTML. HTML pre-renderizzato,
+ * Open Graph e JSON-LD restano sempre quelli descrittivi di `buildPageMeta`.
  */
 export function buildTabTitle(resolved: ResolvedPage, locale: SupportedLocale, t: Translate): string | null {
   const { page } = resolved;
