@@ -13,7 +13,7 @@ import { FilterChip } from '@/components/filters/FilterChip';
 import { SourceNotice } from '@/components/common/SourceNotice';
 import { useMapStore, useUiStore } from '@/store';
 import { useLocaleStore } from '@/store/useLocaleStore';
-import { getLocalizedText } from '@/utils/localization';
+import { getFactionTypeLabel, getLocalizedText } from '@/utils/localization';
 import { getFactionsTerm, getFeaturedIds, humanizeId } from '@/lib/worldConfig';
 import { filterFactionsBySeries } from '@/lib/filters';
 
@@ -119,7 +119,7 @@ export function ClansAndFactionsPage({ dataset, resolved }: ClansAndFactionsPage
         subtitle: village
           ? getLocalizedText(village.localizedName, locale) || village.name
           : undefined,
-        caption: f.type.toUpperCase(),
+        caption: getFactionTypeLabel(f.type, locale) || humanizeId(f.type),
         image: (
           <EntityImage
             kind="clan"
