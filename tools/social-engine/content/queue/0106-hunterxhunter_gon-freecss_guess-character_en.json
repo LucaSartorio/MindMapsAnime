@@ -1,0 +1,17 @@
+{
+  "template": "guessCharacter",
+  "anime": "hunterxhunter",
+  "subject": "gon-freecss",
+  "locale": "en",
+  "hook": "These 6 places belong to one Hunter x Hunter character.",
+  "hookType": "fact",
+  "hookId": "gc-fact-1",
+  "cta": "Did you get it right?",
+  "ctaType": "comment-guess",
+  "selection": {
+    "mode": "coldstart",
+    "score": 95.62,
+    "seed": "feed100:character-journey:jujutsukaisen:mahito@en:samples0"
+  },
+  "notes": "growth selector (coldstart): coldstart: novelty +24.0, jitter +5.6; +12 main character; +4 format below its target share (20% < 25%)"
+}
