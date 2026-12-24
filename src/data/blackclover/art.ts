@@ -1,0 +1,141 @@
+/** Disegni di tecniche, stemmi, luoghi e archi. Formato: `scripts/art/compose.ts`. */
+export const abilities = `
+fire | rays #c84a1a | book/fire:#8a2a1a@0,60,1 fire:#ff7a2a@0,-60,.8
+water | waves #2a7ac0 | book/drop:#2a5a9a@0,60,1 wave:#6ac0f0@0,-60,.8
+wind | speed #3a9a6a | book:#3a7a4a@0,60,1 tornado:#c8f4d8@0,-70,.8
+earth | rays #8a6a3a | golem:#a8804a
+lightning | speed #b8941a | bolt:#ffe45a boots:#7a4a2a@br*1.4
+light | rays #d8b83a | swords_light:#fff4b0
+dark | dark #3a2a4a | katana darkflame:#4a3a6a@bl*1.6
+ice | plain #5aa8d8 | ice:#a8e4f8 snow@tr
+snow | plain #7aa8c8 | snow snowman@br*1.4
+steel | speed #6a7a8a | spiral_lance:#c6cdd9 swords_crossed@br*1.2
+crystal | rays #a83a6a | crystal:#f08ab8
+mercury | waves #5a7a9a | mud:#d8e0ec drop:#e8eef6@t*1.6 spear:#d8e0ec@tr*1.3
+mist | plain #7a9ab0 | cloud:#dce8f0@tl*1.7 cloud:#dce8f0@c*1 cloud:#dce8f0@br*1.7
+sand | rays #b8944a | sand:#e0c080 shield:#d8b46a@t*1.4
+glass | plain #6ab0c0 | glass_panes:#c8f0f8
+plant | rays #5a9a4a | flower:#f08aa8 leaves:#7ac05a@bl*1.4 leaves:#7ac05a@br*1.4
+cherry-blossom | speed #c8608a | petals:#f8b0cc flower:#f8a8c8@c*.7
+cotton | plain #9ab8d8 | sheep:white cloud:white@b*1.7
+thread | plain #b84a7a | spool:#e85a8a threads:#f0a8c8@tr*1.4 beast/cat:#e85a7a@br*1.2
+mirror | plain #7a8ac0 | mirror thinbeam:#fff0a0@br*1.6
+bronze | plain #a8703a | armorhelm:#c8864a shield:#c8864a@br*1.4
+swamp | dark #5a6a3a | mud:#6a7a4a bubbles:#9ab06a@tr*1.3
+smoke | dark #5a5a6a | smoke:#a8a8b8@bg*.8
+briar | dark #3a5a8a | thorns:#4a7a5a rose:#5a8ae0@c*.6
+poison | dark #6a3a8a | poison:#a05ad0 vial:#a05ad0@br*1.5
+gel | plain #4a9a7a | slime:#7ae0b0 bubbles:#b0f4d0@tr
+chain | dark #4a4a5a | chains:#a8b0c0
+blood | dark #a81a2a | blood:#d82a3a droplets:#e03a4a@tr
+bone | dark #5a5a7a | bones spikes:#f0ecdc@b*1.6
+body | dark #8a3a4a | arm:#d8947a heart:#c83a4a@tr*1.2
+beast | impact #a8641a | claws:#ffd88a beast/lion:#c8843a@br*1.8
+corpse | dark #4a5a4a | tombs:#8a9a8a skeleton_hand:#e8ecd8@br*1.6
+mana-absorption | aura #5a6ab8 | palm:#d8a880 miniorbs:#c0c8ff@c*1.1 crystal:#b0c0ff@br
+anti-magic | dark #8a1a1a | demonsword cloverx:#1c1822@tr*1.4
+spatial | dark #5a4aa0 | portal:#8a7ae0 palm:#f0d0b8@c*.5
+time | waves #b89a3a | clock sparkle:#ffe45a@tr
+gravity | dark #3a2a6a | gravity:#7a5ad8 planet:#8a6ac0@t*1.2
+soul | aura #c8b03a | souls:#fff0b0 cross_mark:gold@t
+curse | dark #7a1a4a | cursemark:#c82a6a scythe@br*1.4
+word-soul | dark #4a2a4a | mouth:#c83a4a letter/!:#e8a0b0@br*1.5
+shadow | dark #3a3a5a | person:#1c1822 eyes:#e03a4a@0,-78,.42 mud:#1c1822@b*1.8
+sealing | plain #5a6a9a | seal:#26306a key:gold@br*1.4
+world-tree | rays #4a8a4a | tree_giant:#5aa84a
+imitation | plain #8a5a9a | book:#5a3a7a mirror@br*1.5 swap:#ffe45a@tl
+transformation | split #5a9ab0 | person:#6ab0c8@-70,10,.9 question:white@-70,20,.5 swap:#ffe45a@0,-100,.5 person:#e08aa0@74,10,.9
+recombination | plain #7a7a9a | castle cubes_float:#a8b0d0@b*1.6
+memory | waves #4a8aa8 | brain:#f0a8b8 film@br*1.3
+recovery | aura #4aa87a | plus:#7ae0a0 book:#f0f0e8@br*1.2
+scale | rays #b8a03a | scale:gold
+dream | plain #b06ac8 | cloud:#f8c8f0@0,20,1.4 stars:#ffe45a@t*1.8 moon:#fff0b0@tr*1.2
+painting | plain #d87a4a | palette brush:#4a8ae0@br*1.5
+severing | speed #5a8a4a | slashes:#d8ffd0@bg*.8 scythe_arms:#b8d8b0
+vortex | speed #3a5a9a | whirlpool:#5a8ad8@0,-20,1.2
+permeation | plain #8a7a5a | person:#c8b080 dashes:white@c*1 wall:#a89a80@b
+compass | plain #3a7a9a | compass
+sword | rays #c8a83a | swords_light:#fff0a0 clover/5:gold@b*1.2
+song | waves #4a9ab8 | note:#6ad0f0 mouth:#e86a8a@br*1.5
+dance | speed #5a9a9a | person:#f0b890 slashes:#c8fff4@tl*1.4 ribbon_swirl:#7ae0d0@c*1
+sleep | dark #4a4a9a | moon:#fff0b8 zzz:white@tr*1.5
+ash | dark #6a6460 | smoke:#8a8480 embers:#ff8a3a@c*1.1
+trap | plain #8a5a3a | magic_circle:#e0a03a impact:#ffd06a@c*.5
+ki | waves #7a8a9a | eye/plain:#8ab0d0 rings_ground:white@b*1.6
+black-asta | dark #6a1a2a | who/asta{hair=black;eyes=red;skin=#5a4a5a;+aura:#3a2a3a}
+devil-union | dark #a81a2a | wings_dark:#1c1822@bg*.7 who/asta{hair=black;eyes=red;+horns_small;+face_tattoo_left:black}
+black-divider | impact #8a1a2a | demonsword:#1c1822 slash:#3a2030@c*1.1
+black-meteorite | speed #7a1a2a | comet:#3a2438 who/asta{hair=black;eyes=red;+horns_small}@br*1.9
+zetten | speed #8a4a2a | katana blackslash@c*1
+dimension-slash | dark #4a3a7a | crack:#8a7ae0 katana@br*1.7
+dark-cloaked-dimension-slash | dark #3a2a5a | blackslash@c*1.1 who/yami@bl*2
+valkyrie-dress | rays #2a7ac8 | who/noelle{clothes=breastplate;outfit=#7ac8f0;+tiara;+aura:#a8e0ff}
+sea-dragon-roar | speed #1f6ab8 | beast/dragon:#5ab8f0:white wave:#8ad8f8@b*1.8
+saint-valkyrie-dress | aura #3a9ad8 | wings:#c8f0ff who/noelle{clothes=breastplate;outfit=#c8f0ff;+tiara;+halo}
+spirit-dive | aura #3a9a6a | who/yuno{+crown_small;+aura:#b8f4c8} fairy:#a8f0c0@tr*1.5
+towering-tornado | speed #3a9a7a | tornado:#c8f4e0@bg*.8
+star | dark #2a3a8a | star:#ffe45a stars:#fff0b0@t*1.6 stars:#fff0b0@bl*1.4
+spirit-of-boreas | speed #3a8a8a | fairy:#8af0c8 wind:#d8fff0@b*1.6
+chrono-anastasis | dark #b89a2a | gearclock magic_circle:#ffe08a@c*1.15
+grand-slam | impact #d8b82a | orb:#fff4b0@0,-20,1.2 slashes:#ffe45a@br*1.6
+reincarnation | aura #9a7a3a | souls:#ffe8a0 magic_circle:#d8a83a@c*1.1
+mana-zone | aura #c85a2a | who/mereoleona barrier:#ffb08a@c*1.15
+exploding-fireball | impact #c84a1a | fireball:#ff7a2a@tl*1.7 fireball:#ff7a2a@br*1.8 bat@c*1
+soul-chain-deathmatch | dark #b83a1a | chain:#ff8a3a@c*1.1 fist:#f0c0a0@bl*1.6 fist:#c8d0e8@tr*1.6
+lightning-god-boots | speed #3a7ac8 | boots:#8ad8ff bolts:#ffe45a@c*1
+red-thread-of-fate | aura #c83a4a | beast/cat:#e84a5a:gold threads:#e84a5a@b*1.6
+fallen-angel-flapping | speed #5a5ab0 | wings:#f4f4ff portal:#7a6ad8@c*.6
+mirrors-brigade | plain #6a7ab8 | mirrors who/gauche@-90,90,.36 who/gauche@90,90,.36 who/gauche@0,80,.44
+silver-rain | speed #7a8ab0 | needle_rain:#e8eef8
+salamander-breath | speed #c83a1a | beast/lizard:#e8602a:yellow@0,-20,.9 fire:#ff9a3a@b*1.9
+healing-flower | aura #6ab05a | basket_flower
+shadow-dive | dark #3a3a5a | mud:#1c1822@0,60,1.2 eyes:#e03a4a@0,30,.6 who/nacht@0,-20,.5
+food | plain #d8903a | bowl cake@br*1.2 mug@bl
+`;
+export const emblems = `
+black-bulls | banner #26242e | beast/ox:#4a4450:red@0,-6,1
+golden-dawn | banner #c89a2a | sun:#fff0a0
+silver-eagle | banner #8a9ab0 | beast/bird:#e8eef8@0,-6,1
+crimson-lion | banner #b82a2a | beast/lion:#e0703a@0,-6,1
+blue-rose | banner #2a5ab8 | rose:#6a9af0 thorns:#4a8a5a@b
+coral-peacock | banner #d8607a | peacock:#ff9ab0
+green-mantis | banner #3a8a3a | mantis
+aqua-deer | banner #2a9ab0 | beast/deer:#c8e8f0@0,-6,1
+purple-orca | banner #6a3a9a | beast/whale:#3a2a5a@0,0,.95
+magic-knights | shield #3a6a3a | clover/4:#7ac05a swords_crossed@b
+royal-knights | shield #c8a03a | crown:gold sword@b
+magic-parliament | shield #4a3a5a | mallet scale@b
+eye-midnight-sun | disc #2a2438 | eye/sun:gold sun:#ffd84a@t
+third-eye | disc #7a2a2a | eye3
+dark-triad | none #3a1a2a | who/vanica@-100,10,.6 who/zenon@100,10,.6 who/dante@0,50,.7
+dark-disciples | shield #2a1c2c | mask_devil
+spade-army | shield #26242e | mark_spade:#c83a4a
+diamond-mage-warriors | shield #3a5a9a | crystal:#8ad0f8 num/8:white@b
+spirit-guardians | disc #d84a7a | heart:#ff8ab0 drop:#6ac0f0@b
+ryuzen-seven | banner #c83a2a | dragoncoil:#ffd84a
+witches | disc #4a3a6a | hat_witch:#2a2040 clover/3@b
+undersea-temple | disc #1f7a9a | temple:#c8e8f0 wave:#6ad0f0@b
+paladins | shield #e8e4d0 | wings:white cross_mark:gold@c*.7
+hage-church | none #8ab85a | church
+spirits | none #5a8a9a | fairy:#8af0b0@-90,-50,.8 beast/lizard:#f0602a@94,-40,.56 drop_fairy:#6ac0f0@-80,80,.8 golem:#a8804a@90,90,.72
+devil-banishers | shield #6a5a4a | mask_devil noentry:#e03a3a@c
+house-silva | shield #8a9ac8 | beast/bird:#f0f4ff@0,-10,.8 wave:#8ad0f0@b
+house-vermillion | shield #b8302a | beast/lion:#ff8a3a@0,-6,.9 fire@b
+house-kira | shield #c8a83a | scale:gold crown@t
+house-vaude | shield #5a4aa8 | portal:#8a7ae0
+house-agrippa | shield #4a2a5a | skull:#c8a8e0 vial:#a05ad0@b
+house-clover | shield #3a8a4a | clover/4:#8ad06a crown@t
+house-grinberryall | shield #3a3a6a | mark_spade:#a8b8f0 crown@t
+house-zogratis | shield #26182c | mask_devil crown@t
+race-human | none #4a8ab0 | who/yuno@-80,30,.66 who/noelle@80,30,.66
+race-elf | none #c8a83a | who/licht
+race-devil | none #5a1a2a | who/liebe@-76,30,.68 who/zagred@84,40,.66
+race-dwarf | none #a87a4a | who/charmy
+wizard-kings | none #b8903a | who/lumiere@-84,30,.62 who/julius@84,30,.66 crown@t*1.4
+grimoires | none #5a3a7a | book/clover4:#7a4a2a:gold book/clover3:#3a6a4a:gold@br*1.6
+magic-stones | none #3a4a7a | gemred:#e04a6a@-70,-20,.62 gemred:#4a8ae0@74,-10,.6 gemred:#4ac07a@0,70,.6
+house-roselei | shield #2a4a9a | rose:#6a9af0
+house-boismortier | shield #c8703a | palette brush@b
+`;
+export const places = ``;
+export const arcs = ``;

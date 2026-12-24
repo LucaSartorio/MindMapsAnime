@@ -26,10 +26,15 @@ const drawer = (marks: string[], ctx: MarkCtx) => (m: Record<string, (c: MarkCtx
   return m[k]?.(tint ? { ...ctx, accent: portraitColor(tint, 'red'), hasAccent: true } : ctx) ?? '';
 }).join('');
 
-export function portrait({ world, id, look }: PortraitSpec): string {
+export function portrait(spec: PortraitSpec): string {
   resetIds();
+  const { world, id, look } = spec;
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 500">${backdrop(world, pickTint(world, id, [portraitColor(look.hair, 'black'), portraitColor(look.outfit, '#2b2f3d')]), id)}${figure(spec)}</svg>`;
+}
+
+/** Solo la figura (riquadro 400 × 500), senza sfondo: usata anche dalle tecniche e dagli archi. */
+export function figure({ world, id, look }: PortraitSpec): string {
   check(world, id, look);
-  const wrapSvg = (inner: string) => `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 500">${backdrop(world, pickTint(world, id, [portraitColor(look.hair, 'black'), portraitColor(look.outfit, '#2b2f3d')]), id)}${inner}</svg>`;
   const hair = portraitColor(look.hair, 'black'), eyes = portraitColor(look.eyes, 'darkbrown');
   const accent = portraitColor(look.accent, '#c8303a'), hasAccent = Boolean(look.accent);
   const marks = look.marks ?? [];
@@ -38,7 +43,7 @@ export function portrait({ world, id, look }: PortraitSpec): string {
     const tone = hairTone(fur);
     const ctx: MarkCtx = { skin: fur, hair: fur, tone, accent, hasAccent, outfit: portraitColor(look.outfit, '#2b2f3d'), ink: INK };
     const draw = drawer(marks, ctx);
-    return wrapSvg(G('translate(-20 -6) scale(1.1)', draw(BEHIND_MARKS) + BEASTS[look.face?.shape ?? 'fox']({ fur, belly, iris: portraitColor(look.eyes, 'amber'), accent, hasAccent }) + draw(SKIN_MARKS) + draw(BODY_MARKS) + draw(OVER_MARKS)));
+    return G('translate(-20 -6) scale(1.1)', draw(BEHIND_MARKS) + BEASTS[look.face?.shape ?? 'fox']({ fur, belly, iris: portraitColor(look.eyes, 'amber'), accent, hasAccent }) + draw(SKIN_MARKS) + draw(BODY_MARKS) + draw(OVER_MARKS));
   }
   const skin = portraitColor(look.skin, 'light');
   const outfit = portraitColor(look.outfit, '#2b2f3d');
@@ -78,9 +83,9 @@ export function portrait({ world, id, look }: PortraitSpec): string {
   const wide = marks.some((m) => /hat|cowboy|sugegasa|mitre|crown|halo|horn|antlers|rabbit_ears|antennae_thin|steering|staff|spear/.test(m));
   const tall = ['spiky', 'saiyan', 'super', 'flame', 'goku', 'naruto', 'vegeta', 'hisoka', 'swept_up', 'crest', 'palm', 'topknot', 'mohawk', 'wild', 'afro'].some((k) => look.hairStyle?.includes(k));
   const headK = child ? 1.06 : 1;
-  const figure = draw(BEHIND_MARKS) + two(h.back) + body(cloth) + body(draw(BODY_MARKS)) + G(`translate(${200 - 200 * headK} ${316 - 316 * headK}) scale(${headK})`, head + two(h.front) + lidded + draw(OVER_MARKS));
+  const body0 = draw(BEHIND_MARKS) + two(h.back) + body(cloth) + body(draw(BODY_MARKS)) + G(`translate(${200 - 200 * headK} ${316 - 316 * headK}) scale(${headK})`, head + two(h.front) + lidded + draw(OVER_MARKS));
   const k = tall || wide ? 1.12 : 1.3;
   // Il bordo inferiore del busto (y = 514 + dy) deve sempre uscire dal riquadro.
-  return wrapSvg(G(`translate(${200 - 200 * k} ${tall || wide ? -8 : -70}) scale(${k})`, figure));
+  return G(`translate(${200 - 200 * k} ${tall || wide ? -8 : -70}) scale(${k})`, body0);
 }
 export { dark, light, shape };

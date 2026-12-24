@@ -70,7 +70,7 @@ export function eye(kind: string, color: string, sclera = '#ffffff'): string {
   }
   const e = EYES[kind] ?? EYES.round, id = nextId();
   const soft = kind === 'big' || kind === 'calm';
-  return `<clipPath id="${id}"><path d="${e.white}"/></clipPath>${F(e.white, sclera)}<g clip-path="url(#${id})">${iris(e, color)}${F('M136 205 H198 V229 C182 221 160 220 144 236Z', '#2c2250', 0.26)}</g>${F(e.lid, soft ? mix(INK, color, 0.12) : INK)}${L(e.low, INK, soft ? 1.5 : 2)}${soft ? L('M148 213 C158 203 180 203 190 214', INK, 1.3, 0.6) : ''}`;
+  return `<clipPath id="${id}"><path d="${e.white}"/></clipPath>${F(e.white, sclera)}<g clip-path="url(#${id})">${iris(e, color)}${F('M136 205 H198 V229 C182 221 160 220 144 236Z', '#2c2250', 0.26)}</g>${F(e.lid, soft ? mix(INK, color.startsWith('#') ? color : '#8a80b0', 0.12) : INK)}${L(e.low, INK, soft ? 1.5 : 2)}${soft ? L('M148 213 C158 203 180 203 190 214', INK, 1.3, 0.6) : ''}`;
 }
 
 export function brow(kind: string | undefined, color: string): string {
