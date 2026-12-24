@@ -173,4 +173,42 @@ export const emblems = `
 =faction-op-ship-marine-warships | none #3a6ab0 | ship:#6a7a94:#ffffff gull:#2a5a9a@0,-54,.5
 `;
 export const places = ``;
-export const arcs = ``;
+export const arcs = `
+romance-dawn | sea/dawn | boat@c*1.2 straw@up*1.1 who/luffy@wl who/shanks@wr
+orange-town | town/day | who/buggy@wr who/zoro@wl cannon@up
+syrup-village | shore/night | who/usopp@wl who/kuro@wr
+baratie | sea/day | ship/star:#4a8a5a:#fbf6e8@up who/sanji@wl who/don-krieg@wr
+arlong-park | shore/sunset | pagoda@up who/nami@wl who/arlong@wr
+loguetown | town/storm | scaffold@up*1.3 who/luffy@wl who/smoker@wr
+sorbet | room #8a7a9a | hearts@up who/bonney@wl who/kuma@wr
+flevance | city/dawn | hospital@up who/law@wl who/corazon@wr
+god-valley | rocks/red | who/roger@wl who/garp@wc who/rocks@wr
+ohara | shore/red | tree_giant@up*1.3 fire@b*1.5 who/robin@wl who/saul@wr
+sabaody | forest/green | bubbletree@up*1.6 who/luffy@wl who/rayleigh@wr
+amazon-lily | forest/pink | beast/snake:#8ac05a@wr*1.1 who/hancock@wl
+impel-down | cave #7a2a2a | cell@up*1.2 who/luffy@wl who/magellan@wr
+marineford | ice/red | scaffold@up who/ace@wc who/whitebeard@w1 who/akainu@w2
+fishman-island | under | coral@bl*2 who/shirahoshi@wl who/hody@wr
+reverie | hall #a8783a | globe4@up who/vivi@wl who/imu@wr
+drum | snow | castle@up who/chopper@wl who/wapol@wr
+alabasta | desert/sunset | who/vivi@wl who/crocodile@wr temple:#e8c88a@up
+skypiea | sky/day | who/enel@wr who/luffy@wl bell:gold@up
+water-seven | sea/night | fountain@up*1.3 who/franky@wl who/lucci@wr
+enies-lobby | sky/sunset | bridge_stone@c*1.3 flag:#e8e8f0@up who/robin@wl who/lucci@wr
+thriller-bark | sea/dark | castle_dark@up who/brook@wl who/moria@wr
+punk-hazard | lava/day | snow:#a8e0ff@ul fire@ur who/law@wl who/caesar@wr
+dressrosa | field/pink | arena@up flower:#f0c83a@bl who/doflamingo@wr who/luffy@wl
+whole-cake | field/pink | cakecastle@up who/big-mom@wr who/sanji@wl
+wano | town/night | pagoda@up petals@tl*1.4 who/luffy@wl who/kaido@wr
+egghead | sea/day | egg_dome@up*1.2 who/vegapunk@wl who/kizaru@wr
+jaya | shore/day | who/bellamy@wl who/blackbeard@wr
+long-ring | field/day | who/foxy@wl who/aokiji@wr ball_play@up
+zou | sea/mist | beast/elephant:#a8a4b8@up*1.5 who/inuarashi@wl who/nekomamushi@wr
+post-war | shore/gold | who/luffy@wl who/jinbe@wr straw@up*.8
+reverse-mountain | mountains/day | wave:#6ac0f0@c*1.2 ship:#a87a4a:#fbf6e8@up
+whisky-peak | rocks/night | cactus@ul cactus@ur who/zoro@wl who/igaram@wr
+little-garden | forest/green | beast/dino:#6a9a5a@up who/dorry@wl who/brogy@wr
+post-enies-lobby | shore/day | ship/skull:#c8843a:#fbf6e8@up who/franky@wl who/garp@wr
+return-to-sabaody | forest/dawn | bubbletree@up*1.6 num/2:white@tr who/luffy@wl who/zoro@wr
+elbaf | snow/gold | tree_giant@up*1.4 who/loki@wr who/luffy@wl
+`;

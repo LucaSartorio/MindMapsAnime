@@ -101,4 +101,13 @@ game-masters | none #4a8a5a | who/ging cards@br*1.4
 kite-team | none #5a8ab0 | who/kite beast/insect:#6a8a4a@br*1.6
 `;
 export const places = ``;
-export const arcs = ``;
+export const arcs = `
+hunter-exam | cave | card_hunter@up who/gon@wl who/hisoka@wr
+zoldyck-family | mountains/night | biggate@up who/killua@wc
+heavens-arena | sky/sunset | skyscraper@up*1.5 who/gon@wl who/killua@wr
+yorknew-city | city/night | spider/4@up who/kurapika@wl who/chrollo@wr
+greed-island | field/green | cards@up who/gon@wl who/genthru@wr
+chimera-ant | rocks/red | who/meruem@wc who/netero@w1 who/neferpitou@w2
+election | hall #a87a3a | wheel12@up who/ging@wl who/pariston@wr
+succession-contest | sea/dark | ship/star:#26242e:#c8ccd8@up*1.4 crown@tr*1.4 who/kurapika@wl who/tserriednich@wr
+`;

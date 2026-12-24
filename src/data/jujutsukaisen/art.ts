@@ -87,4 +87,18 @@ sukuna-retinue | none #8a1a2a | who/sukuna@-60,20,.72 who/uraume@96,50,.58
 culling-players | disc #3a2a5a | colony:#7a5ad8 num/100:white@b
 `;
 export const places = ``;
-export const arcs = ``;
+export const arcs = `
+origins | field/purple | shrine@up*1.2 who/sukuna@wl who/tengen@wr
+hidden-inventory | shore/day | who/gojo@wl who/geto@wr
+jjk0 | town/night | ghostqueen@up who/yuta@wc
+fearsome-womb | town/purple | finger@up who/yuji@wl who/sukuna@wr
+vs-mahito | under | who/mahito@wr who/nanami@wl
+goodwill | forest/day | pagoda@up who/todo@wl who/hanami@wr
+death-painting | shore/night | bridge_stone@up*1.2 who/yuji@wl who/eso@wr
+shibuya | city/dark | veil@up*1.5 pumpkin_eyes@b*1.3 who/gojo@wl who/kenjaku@wr
+extermination | cave #4a4a52 | who/yuji@wl who/yuta@wr
+perfect-preparation | hall #3a3a4a | screens_dark@up who/maki@wl who/tengen@wr
+culling-game | city/purple | colony@up*1.2 who/hakari@wl who/kashimo@wr
+shinjuku-showdown | city/red | explosion@up who/gojo@wl who/sukuna@wr
+epilogue | field/dawn | flower@tr who/yuji@wc who/megumi@w1 who/nobara@w2
+`;

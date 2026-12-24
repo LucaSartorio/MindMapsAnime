@@ -91,7 +91,7 @@ Object.assign(PLACES, {
   sparkle: (k) => { const c = col(k, '#ffe45a'); return [[0, 0, 100], [78, -70, 42], [-74, 66, 36]].map(([x, y, r]) => F(star(x, y, r, 0.22, 4), INK) + F(star(x, y, r * 0.82, 0.2, 4), c)).join(''); },
   dashes: (k) => { const c = col(k, '#ffffff'); return [[-90, -70, 90], [-20, -40, 120], [-120, -6, 100], [0, 24, 110], [-80, 56, 120], [-30, 86, 80]].map(([x, y, w]) => L(`M${x} ${y} h${w}`, INK, 13) + L(`M${x} ${y} h${w}`, c, 7)).join(''); },
   speaker_off: (k) => cel('M-80 -30 H-40 L20 -80 V80 L-40 30 H-80Z', col(k, metal), { k: 8 }) + L('M50 -34 L104 34 M104 -34 L50 34', INK, 25) + L('M50 -34 L104 34 M104 -34 L50 34', '#e03a3a', 14),
-  weight: (k) => cel('M-24 -76 C-24 -116 24 -116 24 -76 H64 L96 84 H-96 L-64 -76Z', col(k, '#5a6070'), { k: 14 }) + L('M0 -96 a10 10 0 1 0 .1 0', INK, 5) + at(0, 26, 0.5, GLYPHS.num({ ...none, c: '#ffffff', has: true, arg: '10t' })),
+  weight: (k) => cel('M-24 -76 C-24 -116 24 -116 24 -76 H64 L96 84 H-96 L-64 -76Z', col(k, '#5a6070'), { k: 14 }) + L('M0 -96 a10 10 0 1 0 .1 0', INK, 5) + at(0, 26, 0.5, GLYPHS.num({ ...none, c: '#ffffff', has: true, arg: '10T' })),
   dangos: (k) => [[-54, 44], [54, 44], [0, -42]].map(([x, y]) => at(x, y, 1, cel(poly(0, 0, 50, 30), col(k, '#f0d8b0'), { k: 13 }))).join(''),
   fin: (k) => cel('M-110 60 C-90 -40 -40 -100 0 -110 C40 -100 90 -40 110 60Z', col(k, '#e07a3a'), { k: 12, inside: L('M-60 60 L-44 -60 M-20 60 L-14 -100 M20 60 L14 -100 M60 60 L44 -60', dark(col(k, '#e07a3a'), 0.4), 6) }),
   horns3: (k) => { const c = col(k, '#f4ead2'); return two(cel('M44 20 C60 -40 84 -80 116 -104 C112 -50 96 0 74 30Z', c, { k: 8 })) + cel('M-18 20 L0 -70 L18 20Z', c, { k: 6 }); },

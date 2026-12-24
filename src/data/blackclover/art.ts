@@ -138,4 +138,24 @@ house-roselei | shield #2a4a9a | rose:#6a9af0
 house-boismortier | shield #c8703a | palette brush@b
 `;
 export const places = ``;
-export const arcs = ``;
+export const arcs = `
+grimoire-ceremony | hall #5a7a5a | book/clover4@up who/asta@wl who/yuno@wr
+entrance-exam | field/day | arena@up who/yami@wc
+dungeon | cave #4a5a7a | gemred@up who/asta@wl who/mars@wr
+eye-midnight-sun | hall #3a3a5a | eye/sun:gold@up who/licht@wc
+star-awards | town/night | star:gold@up fireworks@tl*1.5 who/julius@wc
+kiten-diamond | town/red | crystal@up who/yami@wl who/lotus@wr
+seabed-temple | under | temple@up who/noelle@wl who/vetto@wr
+witches-forest | forest/purple | hat_witch@up who/witch-queen@wc
+royal-knights-exam | field/day | arena@up crystal@tr who/yuno@wl who/luck@wr
+royal-capital-assault | town/storm | castle@up who/patry@wc
+elf-reincarnation | sky/gold | wings:white@up who/licht@wl who/lumiere@wr
+reincarnation-aftermath | hall #5a4a6a | scale@up who/asta@wl who/secre@wr
+heart-kingdom | field/pink | tree:#6ac07a@up heart@tr who/lolopechka@wc
+spade-invasion | snow/dark | mark_spade:#c83a4a@up who/dante@wc who/vanica@w1 who/zenon@w2
+three-fronts-training | cave | devil@up who/nacht@wl who/asta@wr
+spade-raid | mountains/red | castle_dark@up who/asta@wl who/zenon@wr
+lucius-paladins | sky/gold | wings:white@up who/lucius@wc
+final-arc | sky/red | swords_crossed@up who/asta@wl who/lucius@wr
+movie-sword-wizard-king | hall #a8883a | sword:gold@up who/conrad@wc
+`;

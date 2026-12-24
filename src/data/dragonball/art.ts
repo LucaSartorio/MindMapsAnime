@@ -135,4 +135,42 @@ gt-machine-mutants | hex #5a6a7a | gears robot_head@c*.8
 gt-shadow-dragons | none #2a2a4a | dball/1:#5a5a6a:#1c1822@t*1.5 who/dbz-gt-omega-shenron@0,40,.7
 `;
 export const places = ``;
-export const arcs = ``;
+export const arcs = `
+pilaf-saga | field/day | dball/4@up beast/dragon:#4aa84a@ur who/dbz-goku@wl who/dbz-bulma@wr
+tenkaichi-tournament | field/day | ringstage@c*1.5 who/dbz-goku@wl who/dbz-krillin@wr trophy@up
+red-ribbon | desert/day | flag:#c82a2a@up who/dbz-goku@wc
+king-piccolo | city/dark | who/dbz-king-piccolo@wc
+piccolo-jr | field/sunset | ringstage@c*1.5 who/dbz-goku@wl who/dbz-piccolo@wr
+saiyan-saga | rocks/day | who/dbz-goku@wl who/dbz-vegeta@wr
+namek-frieza | shore/green | dball/4@up who/dbz-goku{hair=yellow;eyes=green}@wl who/dbz-frieza@wr
+garlic-jr | rift | who/dbz-garlic-jr@wr who/dbz-gohan@wl
+androids | city/day | who/dbz-android-17@wl who/dbz-android-18@wr who/dbz-future-trunks@wc
+cell-saga | rocks/gold | ringstage@c*1.5 who/dbz-gohan{hair=yellow;eyes=green}@wl who/dbz-cell@wr
+majin-buu | rocks/pink | who/dbz-majin-buu@wl who/dbz-vegito@wr
+daima | rocks/purple | moon:#e87ab0@up who/dbz-goku@wc
+battle-of-gods | space | planet@ul who/dbz-goku{hair=red;eyes=red}@wl who/dbz-beerus@wr
+resurrection-f | rocks/gold | who/dbz-goku{hair=#4ac0ff;eyes=blue}@wl who/dbz-frieza@wr
+universe-6 | space | ringstage@c*1.5 who/dbz-beerus@wl who/dbz-champa@wr
+goku-black | city/dark | who/dbz-goku-black@wc who/dbz-future-trunks@w1 who/dbz-zamasu@w2
+tournament-of-power | space #3a2a6a | ringstage@c*1.5 who/dbz-goku{hair=white;eyes=silver}@wl who/dbz-jiren@wr
+broly-movie | snow | who/dbz-broly@wc who/dbz-goku@w1 who/dbz-vegeta@w2
+moro | field/purple | who/dbz-moro@wc planet@ul
+granolah | rocks/night | who/dbz-granolah@wc eye/ring:#e03a4a@ur
+super-hero | city/red | who/dbz-piccolo@wl who/dbz-gohan@wr
+gt-black-star | space | dball/4:#ff8a2a:#1c1822@up who/dbz-goku@wc
+gt-baby | space | planet@ul who/dbz-gt-baby@wc
+gt-super-17 | lava | who/dbz-gt-super-17@wc
+gt-shadow-dragons | sky/dark | dball/1:#5a5a6a:#1c1822@up who/dbz-gt-omega-shenron@wc
+movie-tree-of-might | rocks/red | tree_giant@up*1.4 who/dbz-turles@wc
+movie-lord-slug | ice/storm | who/dbz-lord-slug@wc
+movie-coolers-revenge | forest/day | who/dbz-cooler@wc
+movie-return-of-cooler | space | who/dbz-cooler{skin=#a8b4c8}@wc gears@ur
+movie-super-android-13 | ice/day | who/dbz-android-13@wc
+movie-bojack | rocks/green | who/dbz-bojack@wc
+movie-fusion-reborn | lava/pink | who/dbz-gogeta@wl who/dbz-janemba@wr
+movie-wrath-of-dragon | city/night | note:gold@up who/dbz-tapion@wc
+movie-db-classics | field/dawn | film@up cloud:gold@c who/dbz-goku@wc
+special-bardock | space #5a1a2a | planet:#e0603a@up who/dbz-bardock@wc
+special-history-of-trunks | city/storm | who/dbz-future-trunks@wl who/dbz-gohan@wr
+filler-other-world-tournament | sky/gold | ringstage@c*1.4 halo:gold@up who/dbz-goku@wc
+`;

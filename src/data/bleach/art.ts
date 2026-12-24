@@ -140,4 +140,22 @@ urahara-shop | none #4a7a4a | who/urahara candy@br*1.5
 xcution | shield #26242e | letter/X:white cross_mark@b
 `;
 export const places = ``;
-export const arcs = ``;
+export const arcs = `
+agent | town/night | moon@tl*1.4 who/ichigo@wl who/rukia@wr
+ss-entry | town/day | gate@up*1.2 who/ichigo@wl beast/cat:#26242e:gold@wr*.8
+ss-rescue | rocks/sunset | scaffold@up who/ichigo@wl who/byakuya@wr
+bount | city/night | who/ichigo@wl who/kariya@wr
+arrancar-arrival | town/purple | who/ulquiorra@wl who/yammy@wr
+hueco-mundo | desert/night | whitedome@up who/ichigo@wl who/grimmjow@wr
+amagai | town/sunset | who/amagai@wc katana@ur
+turn-back-pendulum | town/gold | pendulum@up hollowmask@tr who/urahara@wl who/shinji@wr
+fake-karakura | city/storm | who/aizen@wr who/ichigo@wl
+zanpakuto-rebellion | cave #5a5a7a | swords_field@up who/muramasa@wc
+gotei-invasion | town/dark | katana@up who/ichigo{skin=#a8b4c8}@wr who/ichigo@wl
+lost-substitute | city/sunset | badge/skull@up who/ichigo@wl who/ginjo@wr
+tybw-blood-warfare | town/red | quincy_cross@up who/yhwach@wr who/yamamoto@wl
+tybw-separation | sky/gold | palace_float@up who/ichibe@wl who/ichigo@wr
+tybw-conflict | ice/storm | star5q:#8ad0ff@up who/ichigo@wl who/bambietta@wr
+tybw-calamity | sky/dark | eyes:#e0303a@up who/yhwach@wc
+hell | lava/dark | biggate:#6a4a5a@up skull@b
+`;

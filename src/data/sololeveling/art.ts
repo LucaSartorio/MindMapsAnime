@@ -33,4 +33,27 @@ monarchs | none #3a1a5a | who/antares@-104,-10,.54 who/sillad@104,-10,.54 who/ba
 rulers | none #c8a83a | wings:white@bg*.7 person:#fff4c8@c*.9 halo:gold@t*1.2
 `;
 export const places = ``;
-export const arcs = ``;
+export const arcs = `
+d-rank-dungeon | hall #4a5a6a | statues@up who/sung-jinwoo@wc
+reawakening | room #5a6a8a | sys_window@up who/sung-jinwoo@wc
+instant-dungeon | cave #3a4a6a | key@up beast/wolf@wr*.8 who/sung-jinwoo@wl
+dungeon-and-lizards | cave #4a5a3a | beast/lizard:#6a9a4a@wr*.8 dagger@up who/sung-jinwoo@wl
+dungeon-and-prisoners | cave #5a4a4a | shackle@up who/song-chiyul@wl who/sung-jinwoo@wr
+yoo-jinho-raid-party | city/day | portal:#5ab0ff@up who/sung-jinwoo@wl who/yoo-jinho@wr
+job-change | hall #2a2a5a | crown:#8a7aff@up who/igris@wr who/sung-jinwoo@wl
+red-gate | snow/dark | portal:#e03a4a@up who/sung-jinwoo@wl beast/wolf:white@wr*.8
+demon-castle | lava | castle_dark@up who/sung-jinwoo@wl who/esil-radiru@wr
+retesting-rank | lab | letter/S:gold@up who/sung-jinwoo@wl who/go-gunhee@wr
+hunters-guild-gate | cave #6a4a3a | who/sung-jinwoo@wl who/cha-hae-in@wr
+return-to-demon-castle | lava/dark | crystalcave@up*.8 who/sung-jinwoo@wl who/baran@wr
+jeju-island | shore/red | nest@up*1.2 who/sung-jinwoo@wl who/beru@wr
+recruitment | city/gold | papers@up who/sung-jinwoo@wl who/cha-hae-in@wr
+ahjin-guild | city/dawn | letter/A:#a89aff@up who/sung-jinwoo@wl who/yoo-jinho@wr
+double-dungeon | hall #4a4a5a | throne@up*1.2 statues@c*1.4 who/sung-jinwoo@wc
+japan-crisis | city/red | portal:#8a7aff@up giant:#7a5a4a@126,70,.9 who/sung-jinwoo@wl
+international-guild-conference | hall #5a6a9a | globe@up who/sung-jinwoo@wl who/thomas-andre@wr
+monarchs-war | snow/storm | who/sillad@wr who/sung-jinwoo@wl
+final-battle | mountains/red | beast/dragon:#c83a2a@up who/sung-jinwoo@wl who/antares@wr
+epilogue | city/dawn | clock@up who/sung-jinwoo@wc
+side-story | field/pink | hearts@up who/sung-jinwoo@wl who/cha-hae-in@wr
+`;

@@ -68,4 +68,19 @@ alliance | none #4a6a8a | who/mikasa@-108,-20,.48 who/reiner@108,-20,.48 who/han
 mid-east-allies | flag #6a7a8a | cannon anchor@b
 `;
 export const places = ``;
-export const arcs = ``;
+export const arcs = `
+origins | field/night | tree_light:#ffe9c0@up*1.3 who/ymir-fritz@wc
+no-regrets | cave #4a4a44 | blades@up who/levi@wl who/isabel@wr
+fall-of-shiganshina | field/red | bigwall@c*1.5 colossal@up who/eren@wc
+training | forest/day | who/shadis@wr who/eren@wl
+trost | town/storm | wallgate/broken@up*1.3 who/eren@wl who/mikasa@wr
+female-titan | forest/day | bigtrees@up*1.7 who/annie@wl who/levi@wr
+lost-girls | town/dawn | who/annie@wl who/mikasa@wr
+clash-of-titans | field/sunset | armored@up who/reiner@wl who/bertolt@wr
+uprising | cave #6a6aa8 | crystalcave@up*1.2 who/historia@wl who/kenny@wr
+return-to-shiganshina | town/red | colossal@up who/erwin@wl who/levi@wr
+beyond-the-sea | shore/day | who/eren@wc who/mikasa@w1 who/armin@w2
+marley | city/gold | star9:#a82a2a@up who/reiner@wl who/falco@wr
+war-for-paradis | town/sunset | fist@up who/yelena@wl who/zeke@wr
+heaven-and-earth | field/red | colossal@ul colossal@ur who/eren@wc
+`;

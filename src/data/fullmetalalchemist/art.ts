@@ -45,4 +45,23 @@ milos-black-bats | shield #26242e | batwings:#4a4458 star8:#ff4a5a@c*.6
 cretan-army-milos | shield #5a7a4a | rifle train@b
 `;
 export const places = ``;
-export const arcs = ``;
+export const arcs = `
+city-of-heresy | desert/day | church@up who/edward-elric@wl who/alphonse-elric@wr
+mining-town | rocks/day | cave@up who/edward-elric@wc
+battle-on-the-train | field/sunset | train@up who/edward-elric@wl who/alphonse-elric@wr
+talking-chimera | room #6a5a6a | magic_circle:#8ad0ff@up who/shou-tucker@wc
+scar | town/storm | who/scar@wr who/edward-elric@wl
+search-for-the-philosophers-stone | lab | gemred@up who/edward-elric@wl who/alex-louis-armstrong@wr
+separate-ways | hall #6a6a7a | road@c*1.2 who/edward-elric@wl who/maes-hughes@wr
+rush-valley | rocks/gold | gauntlet@up who/winry-rockbell@wc
+dublith | shore/gold | island@up who/izumi-curtis@wl who/greed@wr
+envoy-from-the-east | town/gold | dragoncoil@up who/ling-yao@wl who/lan-fan@wr
+hunt-for-the-homunculi | cave #5a2a34 | ouroboros@up who/roy-mustang@wl who/lust@wr
+philosopher-from-the-west | field/sunset | tombs@up who/van-hohenheim@wl who/edward-elric@wr
+sacred-star-of-milos | rocks/night | star8:#ff4a5a@up who/julia-crichton@wc
+scars-return | city/night | who/roy-mustang@wl who/king-bradley@wr
+belly-of-the-beast | cave #7a1a2a | eye/plain:#d8303a@up who/envy@wl who/ling-yao@wr
+scars-of-ishval | desert/red | who/riza-hawkeye@wl who/scar@wr explosion@up
+briggs | snow/storm | bigwall@c*1.4 who/olivier-mira-armstrong@wc
+promised-day | city/dark | orb_black@up who/edward-elric@wl who/father@wr
+`;

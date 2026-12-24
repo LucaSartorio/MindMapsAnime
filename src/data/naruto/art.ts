@@ -214,4 +214,37 @@ export const emblems = `
 =faction-kaminarimon | hex #3a6ab8 | bolt:#ffe45a gear@b
 `;
 export const places = ``;
-export const arcs = ``;
+export const arcs = `
+pre-series | war/sunset | who/hashirama@wl who/madara@wr
+prologue | shore/mist | bridge@c*1.3 who/zabuza@wl*.9 who/haku@wr*.9
+chunin-exams | hall #6a7a5a | scroll@up who/rock-lee@wl who/gaara@wr
+konoha-crush | town/red | beast/snake:#8a6ab8@0,-10,.95 who/orochimaru@w1 who/hiruzen@w2
+search-tsunade | town/gold | rasengan@up who/jiraiya@wl who/tsunade@wr
+sasuke-retrieval | rocks/storm | waterfall@up who/naruto@wl who/sasuke@wr
+kazekage-rescue | desert/sunset | who/gaara@wc who/deidara@w1 who/sasori@w2
+tenchi-bridge | forest/mist | bridge@up who/sai@wl who/yamato@wr
+akatsuki-suppression | field/storm | redcloud@up who/hidan@w1 who/kakuzu@w2 who/shikamaru@wc
+itachi-pursuit | forest/night | eye/tomoe:#e03a3a@up who/sasuke@wl who/itachi@wr
+jiraiya-gallant | city/storm | who/jiraiya@wl who/pain@wr
+fated-brothers | rocks/night | fire:#26242e@up who/itachi@wl who/sasuke@wr
+pain-assault | town/red | crater@c*1.4 who/pain@wr who/naruto{look=sage}@wl
+five-kage-summit | snow | who/gaara@w1 who/a@w2 who/mei@wl*.86 who/onoki@wr*.86
+fourth-war-countdown | war/dawn | plate_nin@up who/naruto@wl who/killer-b@wr
+fourth-war | war/red | swords_field@up who/kabuto@wl who/madara@wr
+fourth-war-climax | war/dark | who/madara@wc moon:#e03a4a@tr*1.4 who/obito@w1
+ten-tails-jinchuriki | war/purple | seal3:#ffffff@ur who/obito@wc
+kaguya-final | rift | who/kaguya@wc eye/ripples:#e03a4a@tl*1.6
+final-battle | rocks/dark | waterfall@up statues@c*1.4 who/naruto@wl*.9 who/sasuke@wr*.9
+post-war | town/day | monument@up who/kakashi@wc
+the-last | space | moon:#f4ecd0@ul*1.6 who/naruto@wl who/hinata@wr
+naruto-hokage | town/gold | monument@up who/naruto{look=hokage}@wc
+momoshiki | field/red | arena@up who/momoshiki@wr who/boruto@wl
+kara-actuation | lab | roman:#c8a8e0@up who/kawaki@wl who/isshiki@wr
+vessel | rift | who/isshiki@wc
+code-omnipotence | town/purple | who/code@wl who/eida@wr
+mujina-bandits | forest/sunset | who/boruto@wl mask@wr*.8 coin@b
+mitsuki-disappearance | forest/night | beast/snake:#c8e0f0@wr*1.1 who/mitsuki@wl
+academy-mission | field/green | school@up who/boruto@wl fan@wr*.6
+funato-war | sea/storm | ship:#6a4a3a:#c84a3a@c anchor@br*1.4
+two-blue-vortex | field/purple | rasengan@ur who/boruto@wl who/kawaki@wr
+`;

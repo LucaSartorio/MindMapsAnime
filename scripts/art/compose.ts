@@ -44,7 +44,7 @@ export function parseSketches(text: string, prefix: string): Sketches {
 
 const ANCHORS: Record<string, [number, number, number]> = { c: [0, 0, 1.28], l: [-72, 6, 1.02], r: [72, 6, 1.02], t: [0, -112, 0.56], b: [0, 118, 0.56], tl: [-118, -112, 0.5], tr: [118, -112, 0.5], bl: [-116, 116, 0.52], br: [116, 114, 0.52], bg: [0, 0, 1.74] };
 const ORDER = ['c', 'br', 'tl', 'tr', 'bl', 't', 'b'];
-const GROUND: Record<string, [number, number, number]> = { c: [0, 0, 1.16], l: [-134, 8, 0.86], r: [134, 8, 0.86], t: [0, -96, 0.5], b: [0, 74, 0.46], tl: [-168, -104, 0.46], tr: [168, -104, 0.46], bl: [-166, 58, 0.46], br: [166, 58, 0.46], bg: [0, -24, 1.5], ll: [-186, 14, 0.6], rr: [186, 14, 0.6] };
+const GROUND: Record<string, [number, number, number]> = { c: [0, 0, 1.16], l: [-134, 8, 0.86], r: [134, 8, 0.86], t: [0, -96, 0.5], b: [0, 74, 0.46], tl: [-168, -104, 0.46], tr: [168, -104, 0.46], bl: [-166, 58, 0.46], br: [166, 58, 0.46], bg: [0, -24, 1.5], ll: [-186, 14, 0.6], rr: [186, 14, 0.6], wc: [0, 14, 0.94], wl: [-104, 18, 0.88], wr: [104, 18, 0.88], w1: [-158, 30, 0.78], w2: [158, 30, 0.78], up: [0, -88, 0.72], ul: [-130, -84, 0.72], ur: [130, -84, 0.72] };
 const GROUND_ORDER = ['c', 'll', 'rr', 'tr', 'bl', 'br', 'tl'];
 
 export interface Ctx { world: string; prefix: string; looks: Map<string, Look>; fruits?: Record<string, FruitLook> }
@@ -71,9 +71,9 @@ function who(arg: string, ctx: Ctx, id: string): string {
 }
 
 /** Simboli della riga: quelli senza posizione prendono centro, poi gli angoli. */
-function items(sketch: Sketch, ctx: Ctx, id: string, ground: boolean): string {
+function items(sketch: Sketch, ctx: Ctx, id: string, ground: boolean, only?: (t: string) => boolean): string {
   let free = 0;
-  return sketch.items.map((t) => item(t, t.lastIndexOf('@') < 0 ? free++ : 0, ctx, id, ground)).join('');
+  return sketch.items.filter(only ?? (() => true)).map((t) => item(t, t.lastIndexOf('@') < 0 ? free++ : 0, ctx, id, ground)).join('');
 }
 
 /** Un simbolo della riga, già posizionato. */
@@ -167,6 +167,8 @@ export function place(id: string, sketch: Sketch | undefined, ctx: Ctx): string 
   const scene = SCENES[name];
   if (!scene) throw new Error(`entity-art: ${id}: scena sconosciuta "${name}"`);
   const { back, front } = scene(time, sketch.tint ? portraitColor(sketch.tint, 'red') : undefined, rng(id));
-  const inner = `${back}${G('translate(240 196)', items(sketch, ctx, id, true))}${front}`;
+  const who = (t: string) => t.startsWith('who/');
+  // I personaggi stanno davanti al primo piano, altrimenti erba e onde coprono i volti.
+  const inner = `${back}${G('translate(240 196)', items(sketch, ctx, id, true, (t) => !who(t)))}${front}${G('translate(240 196)', items(sketch, ctx, id, true, who))}`;
   return svg(480, 360, inner);
 }
