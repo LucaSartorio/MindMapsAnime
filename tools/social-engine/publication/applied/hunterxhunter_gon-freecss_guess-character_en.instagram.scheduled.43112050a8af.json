@@ -1,0 +1,31 @@
+{
+  "receiptId": "hunterxhunter_gon-freecss_guess-character_en.instagram.scheduled.43112050a8af",
+  "outcome": "applied",
+  "transition": {
+    "from": "notScheduled",
+    "to": "scheduled"
+  },
+  "note": null,
+  "appliedAt": "2026-12-24T06:35:28.762Z",
+  "sourceFile": "20261224T062500Z-hunterxhunter_gon-freecss_guess-character_en-instagram-scheduled.json",
+  "run": {
+    "runId": "51527811398",
+    "runAttempt": "1",
+    "runUrl": "https://github.com/LucaSartorio/MindMapsAnime/actions/runs/51527811398",
+    "workflow": "Social publication state"
+  },
+  "receipt": {
+    "receiptVersion": 1,
+    "renderId": "guess-character:hunterxhunter:gon-freecss@en",
+    "platform": "instagram",
+    "provider": "metricool",
+    "status": "scheduled",
+    "scheduledFor": "2026-12-24T09:00:00+01:00",
+    "providerPostId": "483739187",
+    "providerPostUuid": "3227292316777989872",
+    "plannerUrl": "https://app.metricool.com/planner/calendar?blogId=6468337&openWithPostUuid=3227292316777989872",
+    "recordedAt": "2026-12-24T06:25:15.763Z",
+    "recordedBy": "chatgpt-work-publishing-agent",
+    "notes": "Verified narrated distribution derivative: am_fenrir, SUCCESS/PASS, unchanged encoded video stream; original CI artifact preserved."
+  }
+}

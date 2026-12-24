@@ -14481,7 +14481,7 @@
       "segment": null,
       "segmentFingerprint": null,
       "createdAt": "2026-12-23T15:06:19.515Z",
-      "updatedAt": "2026-12-23T15:07:24.231Z",
+      "updatedAt": "2026-12-24T06:35:28.762Z",
       "renderStatus": "rendered",
       "renderedAt": "2026-12-23T15:07:24.231Z",
       "outputFile": "tools/social-engine/output/hunterxhunter_gon-freecss_guess-character_en.mp4",
@@ -14544,9 +14544,86 @@
           "madeForKids": false
         }
       },
-      "publicationStatus": "notPublished",
+      "publicationStatus": "scheduled",
       "publishedAt": null,
-      "platforms": []
+      "platforms": [
+        {
+          "platform": "instagram",
+          "provider": "metricool",
+          "status": "scheduled",
+          "scheduledFor": "2026-12-24T09:00:00+01:00",
+          "scheduledAt": "2026-12-24T06:25:15.763Z",
+          "publishedAt": null,
+          "failedAt": null,
+          "providerPostId": "483739187",
+          "providerPostUuid": "3227292316777989872",
+          "plannerUrl": "https://app.metricool.com/planner/calendar?blogId=6468337&openWithPostUuid=3227292316777989872",
+          "publicUrl": null,
+          "lastError": null,
+          "attempts": 1,
+          "receipts": [
+            "hunterxhunter_gon-freecss_guess-character_en.instagram.scheduled.43112050a8af"
+          ],
+          "updatedAt": "2026-12-24T06:35:28.762Z"
+        },
+        {
+          "platform": "facebook",
+          "provider": "metricool",
+          "status": "scheduled",
+          "scheduledFor": "2026-12-24T09:00:00+01:00",
+          "scheduledAt": "2026-12-24T06:25:17.349Z",
+          "publishedAt": null,
+          "failedAt": null,
+          "providerPostId": "483739211",
+          "providerPostUuid": "-1064959201944123512",
+          "plannerUrl": "https://app.metricool.com/planner/calendar?blogId=6468337&openWithPostUuid=-1064959201944123512",
+          "publicUrl": null,
+          "lastError": null,
+          "attempts": 1,
+          "receipts": [
+            "hunterxhunter_gon-freecss_guess-character_en.facebook.scheduled.61ef10efb036"
+          ],
+          "updatedAt": "2026-12-24T06:35:28.762Z"
+        },
+        {
+          "platform": "tiktok",
+          "provider": "metricool",
+          "status": "scheduled",
+          "scheduledFor": "2026-12-24T09:00:00+01:00",
+          "scheduledAt": "2026-12-24T06:25:20.237Z",
+          "publishedAt": null,
+          "failedAt": null,
+          "providerPostId": "483739287",
+          "providerPostUuid": "-6181040499536018728",
+          "plannerUrl": "https://app.metricool.com/planner/calendar?blogId=6468337&openWithPostUuid=-6181040499536018728",
+          "publicUrl": null,
+          "lastError": null,
+          "attempts": 1,
+          "receipts": [
+            "hunterxhunter_gon-freecss_guess-character_en.tiktok.scheduled.92e5b6851b9a"
+          ],
+          "updatedAt": "2026-12-24T06:35:28.762Z"
+        },
+        {
+          "platform": "youtube",
+          "provider": "metricool",
+          "status": "scheduled",
+          "scheduledFor": "2026-12-24T09:00:00+01:00",
+          "scheduledAt": "2026-12-24T06:25:18.834Z",
+          "publishedAt": null,
+          "failedAt": null,
+          "providerPostId": "483739266",
+          "providerPostUuid": "-5965603033340231639",
+          "plannerUrl": "https://app.metricool.com/planner/calendar?blogId=6468337&openWithPostUuid=-5965603033340231639",
+          "publicUrl": null,
+          "lastError": null,
+          "attempts": 1,
+          "receipts": [
+            "hunterxhunter_gon-freecss_guess-character_en.youtube.scheduled.b55eeab1b68e"
+          ],
+          "updatedAt": "2026-12-24T06:35:28.762Z"
+        }
+      ]
     },
     "guess-character:hunterxhunter:killua-zoldyck@en": {
       "renderId": "guess-character:hunterxhunter:killua-zoldyck@en",
