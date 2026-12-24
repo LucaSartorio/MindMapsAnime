@@ -67,7 +67,84 @@ yeagerists | shield #6a3a2a | fist:#f0c8a8 wings2:#3a5ab8:#ffffff@t
 alliance | none #4a6a8a | who/mikasa@-108,-20,.48 who/reiner@108,-20,.48 who/hange@-58,64,.5 who/jean@62,64,.5 who/armin@0,10,.56
 mid-east-allies | flag #6a7a8a | cannon anchor@b
 `;
-export const places = ``;
+export const places = `
+paradis | sea/day | paradis_isle*1.15
+marley | shore/day | skyline flag:#d8c88a@tr
+liberio | city/day | houses:#e8dcc8@l houses:#e8dcc8@r bigwall@b*1.6
+karifa | shore/day | dock ship@rr
+odiha | shore/dawn | dock airship@tr
+fort-salta | mountains/day | fortress airship@t
+fort-slava | shore/red | fortress cannon@ll explosion@tr
+mid-east | desert/day | palace_dome:#d8b070 cannon@rr
+hizuru | shore/pink | pagoda three_swords@tr
+paths-gate | field/night #e8dcc8 | tree_light*1.1
+paradis-return | sky/day | arrow_up:#ffffff paradis_isle@b*2
+walls | field/day | walls_rings*1.2
+borderline | shore/sunset | cliff_wall syringe@tr
+first-sea | shore/day | shell_big wings2@tr
+paradis-port | shore/day | dock ship@rr train@ll
+outer-lands | field/sunset | titan_smile@rr tree@ll hill@c
+railway | field/day | train rails@b*1.6
+liberio-return | sky/day | arrow_up:#ffffff skyline@b*2
+internment-gate | city/mist | wallgate star9:#e8d8a0@t
+tybur-stage | city/night | stage*1.1 torch@tl torch@tr
+liberio-basement | cave #5a4a3a | cellar_chairs
+liberio-hospital | city/day | hospital bench@rr
+braun-house | town/sunset | house_big star9:#e8d8a0@tr
+warrior-hq | city/day | fortress:#c8b898 star9:#a82a2a@t
+liberio-harbor | sea/red | ship:#5a6070 explosion@tr
+liberio-station | city/day | station
+paths-return | field/night #e8dcc8 | arrow_up:#ffffff tree_light@bg*.8
+paths-tree | field/night #e8dcc8 | tree_light*1.35
+coordinate | field/night #e8dcc8 | tree_light:#ffe9c0*1.1 star9@t
+ymir-sand | desert/night | sand tree_light@tr*1.4 shovel@rr
+zeke-paths | desert/night | ball_play tree_light@tr*1.4 shackle@rr
+walls-return | sky/day | arrow_up:#ffffff walls_rings@b*2
+wall-maria | field/day | bigwall*1.2 wallface:#c8b890@c*.42
+wall-rose | field/dawn | bigwall:#c8a8a0*1.2 rose@c*.42
+wall-sina | field/gold | bigwall:#d8c890*1.2 crown@c*.36
+mitras | town/gold | castle houses@ll houses@rr
+royal-palace | field/gold | castle:#f0e8d0:#4a5a8a*1.15 crown@t
+underground-city | cave #5a5044 | houses@l houses@r stairs@c*.8
+shiganshina | town/day | houses bigwall@bg colossal@t
+quinta | town/dawn | houses@l tree@r bigwall@bg
+trost | town/day | houses@l houses@r wallgate@bg
+karanes | town/day | houses wallgate@bg wings2@tr
+krolva | town/sunset | house_big@l houses@r bigwall@bg
+utopia | snow/day | houses pine@ll pine@rr bigwall@bg
+stohess | town/sunset | church@c houses@ll houses@rr titan@t
+ehrmich | town/day | houses@l wallgate houses@r
+yarckel | town/gold | mansion*.8 bigwall@bg
+orvud | town/red | wallgate titan@t cannon@rr
+forest-giant-trees | forest/day | bigtrees*1.3 odm@tr
+ragako | field/sunset | houses/broken titan@rr
+dauper | forest/day | house_small bow@tr beast/deer:#a8743a@rr
+utgard | rocks/night | tower_ruin*1.1 titan@rr
+reiss-chapel | field/night | church crystal@b*1.4
+training-camp | mountains/day | barracks scouter_dummy@rr
+survey-hq | forest/day | castle:#b8a890:#5a6a5a wings2@t
+levi-hideout | forest/sunset | house_small broom@rr
+historia-farm | field/day | barn beast/ox:#c89a7a@rr
+shig-return | sky/day | arrow_up:#ffffff bigwall@b*1.8
+shig-outer-gate | town/red | wallgate/broken*1.1 colossal@t*1.4
+shig-inner-gate | town/red | wallgate/broken*1.1 armored@rr
+yeager-house | town/day | house_big key@tr
+grisha-basement | cave #5a4634 | shelves book@br*1.4 key@tr
+shig-wall-top | sky/red | bigwall colossal@t*1.5
+shig-rooftops | town/red | houses syringe@tr wings2@tl
+shig-boats | shore/sunset | boatcanal@l boatcanal@r persons@c*.7
+erwin-charge | field/red | beast/horse:#a8764a@c wings2@tr
+beast-position | field/red | who/zeke@wl ape_titan@r
+trost-return | sky/day | arrow_up:#ffffff bigwall@b*1.8
+trost-outer-gate | town/red | wallgate/broken*1.1 colossal@t*1.4
+trost-boulder | town/day | boulder*1.1
+trost-hq | town/sunset | fortress gascan@br titan@rr
+trost-vanguard | town/red | houses odm@tr titan@rr
+trost-inner-gate | town/sunset | wallgate*1.1
+trost-wall-top | sky/day | bigwall cannon@t*1.6 flag@tr
+trost-marco | town/sunset | houses flower:white@b fire@tr
+trost-church | room #7a6a5a | bed key3@tr
+`;
 export const arcs = `
 origins | field/night | tree_light:#ffe9c0@up*1.3 who/ymir-fritz@wc
 no-regrets | cave #4a4a44 | blades@up who/levi@wl who/isabel@wr

@@ -137,7 +137,98 @@ magic-stones | none #3a4a7a | gemred:#e04a6a@-70,-20,.62 gemred:#4a8ae0@74,-10,.
 house-roselei | shield #2a4a9a | rose:#6a9af0
 house-boismortier | shield #c8703a | palette brush@b
 `;
-export const places = ``;
+export const places = `
+royal-capital | town/day | castle*1.05 houses@ll houses@rr
+clover-castle | field/day | castle*1.15 clover/4:#6ab85a@t
+grimoire-tower | field/day | tower book/clover3:#5a8a4a@tr book/clover3:#8a3a5a@tl
+magic-knights-hq | town/day | fortress:#c8b8a0 shield@t
+magic-parliament | hall #5a4a6a | mallet scale@rr scale@ll
+royal-knights-arena | sky/day | arena*1.1 crystal@tr
+shadow-palace | cave #3a2a5a | castle_dark stele@rr
+silva-mansion | town/dawn | mansion:#d8e0f0 beast/bird:white@tr
+vermillion-mansion | town/sunset | mansion:#e0a08a beast/lion:#e0703a@tr
+noble-realm | town/gold | mansion castle@bg*.6 tree@ll
+common-realm | field/day | houses windmill@rr
+forsaken-realm | field/sunset | houses/broken deadtree@rr
+hage | field/day | houses skull_giant@bg*.8 church@rr
+hage-church | field/day | church*1.1 pumpkinfield@br
+demon-skull | field/sunset | skull_giant*1.2
+nean | snow/night | houses pines@ll
+hecairo | shore/day | houses boat@rr
+raquey | shore/day | beachset palmtree@ll
+saussy | field/day | houses
+kiten | rocks/sunset | bigwall castle@t
+black-bulls-base | forest/sunset | bullbase*1.05
+golden-dawn-base | field/gold | castle:#f0e0b0:#c89a2a sun:gold@t
+yultim-volcano | lava/day | volcano*1.1 pool/steam@b*1.8
+fanzell-hut | forest/day | house_small sword@tr
+witches-forest | forest/purple | hat_witch@tr bigtrees crow@tl
+undersea-temple | under | temple*1.1 coral@ll coral@rr
+dungeon-east | rocks/day | dungeon_gate gemred@tr
+dungeon-north | snow/day | dungeon_gate diamond_mark@tr
+dungeon-west | desert/day | dungeon_gate diamond_mark@tr
+elysia | forest/gold | treehouse elfear@tr
+ancient-elf-village | field/sunset | ruins tree_giant@bg*.8 stele@rr
+elysia-training | field/gold | log_post bow@tr
+heart-capital | shore/dawn | castle:#c8e8f0:#4a9ab0 heart@tr tree@ll
+grand-magic-zone | mountains/storm | tornado mana_swirl@tr volcano@ll
+heart-water-training | shore/day | wave fairy:#6ac0f0@tr
+heart-lightning-training | rocks/storm | bolt*1.1 rockpillars@bg
+heart-fire-training | lava/day | fire beast/lizard:#f0602a@rr
+heart-earth-training | rocks/day | golem
+diamond-capital | snow/mist | fortress:#8a94a8 diamond_mark@t
+diamond-lab | lab #3a5a7a | pod_tank@l crystal@c pod_tank@r
+diamond-academy | mountains/mist | school:#a8b0c0 swords_crossed@tr
+diamond-border-fort | rocks/sunset | fortress flag@tr
+spade-castle | snow/dark | castle_dark*1.15 mark_spade:#c83a4a@t
+qliphoth-tree | rocks/dark | tree_qliphoth*1.1
+underworld-gate | rift #7a1a3a | biggate:#3a2a3a
+spade-slums | snow/sunset | houses/broken houses/broken@rr
+grinberryall-estate | snow/day | castle/ruin mark_spade:#8a9ad8@tr
+spade-front | war/sunset | swords_field flag@ll
+hino-country | mountains/pink | pagoda torii@rr sun:#e84a3a@t
+ryuzen-shrine | field/dawn | dojo katana@tr dragoncoil@tl
+uw-return | rift #5a1a3a | arrow_up:#e0c0ff castle_dark@bg*.7
+uw-level-1 | rocks/red | devil@l*.6 devil@r*.6 rockpillars
+uw-mid-levels | lava/purple | stairs devil@tr
+uw-megicula | swamp/dark | cursemark skull@ll skull@rr
+uw-level-7 | rocks/dark | throne:#5a2a4a devil@t*1.4
+uw-lucifero | hall #2a1a3a | throne:#3a2a4a gravity@t*1.5
+uw-beelzebub | rift #4a2a8a | portal beast/insect:#4a3a5a@c*.8
+uw-astaroth | rift #6a5a2a | clock devil@tr
+silver-eagle-base | field/dawn | castle:#d8e0f0:#6a8ab8 beast/bird:white@tr
+crimson-lion-base | field/sunset | castle:#e8b8a0:#b83a2a beast/lion:#e0703a@tr
+blue-rose-base | field/day | castle:#d0d8f0:#3a5ab8 rose:#6a9af0@tr
+coral-peacock-base | field/pink | castle:#f8d8e0:#d8607a peacock@tr
+green-mantis-base | forest/day | castle:#c8d8b8:#3a7a3a mantis@tr
+aqua-deer-base | shore/day | castle:#c8e8f0:#2a9ab0 beast/deer:#c8e8f0@tr
+purple-orca-base | shore/purple | castle:#c8b8e0:#5a3a8a beast/whale:#3a2a5a@tr
+star-festival-square | town/night | fireworks@t*2 star:gold@tr market
+clover-prison | cave #4a4a5a | cell/person torch@rr
+marie-convent | field/day | church flower@bl flower:#ffd84a@br
+southern-port | shore/day | dock ship@rr
+eye-hideout | cave #4a3a2a | eye/sun:gold@t*1.6 stele@l stele@r
+witch-queen-castle | forest/dark | castle_dark*1.1 hat_witch@tr
+heart-palace | shore/pink | castle:#f0e0e8:#d84a7a*1.05 tree@ll
+capital-return | field/day | wallgate arrow_up:#ffffff@t
+capital-noble-district | town/gold | mansion mansion@rr fountain@ll
+capital-common-district | town/day | houses@l houses@r well@c*.8
+capital-market | town/day | market*1.1 potion@tr
+spade-return | snow/dark | wallgate arrow_up:#ffffff@t
+spade-throne-room | hall #3a2a3a | throne@l*.8 throne throne@r*.8
+spade-dante-wing | hall #5a2a2a | who/dante@wr who/yami@wl
+spade-zenon-wing | hall #3a3a4a | who/zenon@wr who/yuno@wl
+spade-vanica-wing | hall #7a2a3a | who/vanica@wr who/noelle@wl
+spade-prison | cave #3a3a4a | cell/person chain@tr
+spade-moris-lab | lab #4a3a5a | pod_tank@l pod_tank@r devil@c*.6
+spade-courtyard | snow/dark | bullbase swords_crossed@tr
+heart-return | field/pink | gate_big:#4ab0a0 arrow_up:#ffffff@t
+heart-spirit-hall | hall #4a8a8a | fairy:#8af0b0@l*.7 drop_fairy@c*.6 golem@r*.7
+diamond-return | mountains/mist | wallgate arrow_up:#ffffff@t
+diamond-palace | mountains/dawn | castle:#c8d8f0:#5a7ab0 diamond_mark@t
+diamond-barracks | rocks/mist | fortress crystal@rr
+diamond-arena | rocks/sunset | arena*1.1 swords_crossed@tr
+`;
 export const arcs = `
 grimoire-ceremony | hall #5a7a5a | book/clover4@up who/asta@wl who/yuno@wr
 entrance-exam | field/day | arena@up who/yami@wc

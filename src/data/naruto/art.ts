@@ -213,7 +213,116 @@ export const emblems = `
 =faction-jashin-cult | none #7a1a2a | triangle_circle:#e03a4a
 =faction-kaminarimon | hex #3a6ab8 | bolt:#ffe45a gear@b
 `;
-export const places = ``;
+export const places = `
+konoha | town/day | monument@up*1.5 houses@l houses@r gate:#4a8a5a@c*.7
+suna | desert/day | domehouses domehouses@ll domehouses@rr
+kiri | shore/mist | tower houses@ll houses@rr
+iwa | rocks/day | rockpillars tower@ll houses@rr
+kumo | sky/day | tower rockpillars@ll rockpillars@rr
+ame | city/storm | skyscraper*1.2 skyline@ll skyline@rr
+oto | field/dark | cave note:#c8a8e0@tr
+kusa | field/green | houses mushroom@rr bamboo@ll
+taki | forest/day | waterfall tree@ll tree@rr
+yu | town/dawn | pool/steam houses@ll houses@rr
+uzushio-ruins | shore/mist | temple:#a8a498 spiral:#c8582a@tr rock@ll rock@rr
+hoshi | rocks/night | star:gold@t*1.6 houses crater@b*1.2
+yuki | snow/day | castle snow:white@tl pines@rr
+sora | sky/day | castle:#c8b890:#8a6a4a@0,-20,.9 houses@ll houses@rr
+valley-of-end | rocks/day | statues*1.15 waterfall@0,10,.9
+forest-of-death | forest/dark | bigtrees*1.2 beast/snake:#5a7a4a@rr centipede@ll
+mt-myoboku | forest/green | beast/frog:#e0803a@c leaf@tl fountain@rr
+ryuchi-cave | cave | beast/snake:white@c cave@ll
+shikkotsu-forest | forest/mist | slug bigtrees@bg*.9
+mountains-graveyard | rocks/dark | ribs skull@rr
+samurai-bridge | rocks/day | bridge*1.2 pines@ll
+kannabi-bridge | forest/day | bridge_stone*1.2 explosion@tr*1.2
+naruto-bridge | sea/dawn | bridge_stone*1.35 gull:white@tl
+orochimaru-hideout | cave #4a5a4a | corridor candle@l*.6 beast/snake:white@rr
+akatsuki-hq | cave #4a3a4a | statue_hand redcloud@tr
+akatsuki-rivers | cave #3a4a5a | tag/seal cave@bg*.8
+fourth-war-battlefield | war/red | swords_field@c flag:#d83a3a@ll flag:#3a6ad8@rr
+turtle-island | sea/day | beast/turtle:#5a8a5a@c palmtree@0,-90,.6
+five-kage-meeting | hall #6a7a8a | table_round lantern@tl lantern@tr
+kaguya-dimensions | rift | pyramid:#e8c07a@ll ice:#a8dcf0@rr fire@b*1.4 planet@t*1.4
+shimo | ice/day | houses pines@ll pines@rr
+tea | field/day | teafield cups_tea@tr
+tori | field/dawn | beast/bird:#c87a4a@c houses@rr
+demon | rocks/purple | temple:#6a5a7a devil@t*1.2
+mountains | mountains/day | rockpillars houses@rr*.8
+forests | forest/day | tree pines@ll pines@rr
+valleys | rocks/day | waterfall river@b*1.8
+sea | sea/day | island boat@rr
+claws | shore/sunset | claws@tr*1.5 island
+fangs | mountains/dawn | fangs@tr*1.4 houses
+ricefields | field/gold | ricefield houses@rr
+konoha-hokage-residence | town/day | domehouses:#d8583a*1.1 monument@up*1.2 tree@ll
+konoha-ichiraku | town/sunset | counter:#d8583a bowl@b*1.5 lantern@l*.6 lantern@r*.6
+konoha-academy | field/day | school*1.1 tree@ll swing@rr
+konoha-training-7 | field/day | log@l*.8 log_post log@r*.8 tree@rr
+konoha-uchiha-district | town/sunset | houses:#5a5a7a fanround@tr*1.4 houses@ll houses@rr
+konoha-hyuga-compound | town/day | mansion:#d8d8e0 bamboo@ll eye/pale:#e8e0f8@tr
+konoha-nara-forest | forest/day | beast/deer:#a8743a@c tree@ll tree@rr
+konoha-hospital | town/day | hospital*1.1 tree@ll
+konoha-main-gate | forest/day | gate_big:#4a9a5a leaf@tr
+konoha-memorial | field/sunset | stele:#3a5a8a flower@b*1.2
+konoha-monument | mountains/day | monument*1.3
+konoha-anbu-hq | cave #4a4a5a | mask_cat corridor@bg
+konoha-exam-arena | field/day | arena*1.15
+konoha-training-3 | field/day | log_post@l log_post log_post@r stele@rr*.7
+konoha-yamanaka-shop | town/day | counter:#8a5ac0 flower@l*.5 flower:#8ad0ff@c*.4 flower:#ffd84a@r*.5
+konoha-central-street | town/day | market*1.1 houses@ll houses@rr
+konoha-intelligence | hall #5a4a6a | shelves scroll@br*1.4 magnifier@bl*1.4
+konoha-cemetery | field/mist | tombs tombs@ll tombs@rr
+konoha-hospital-2 | town/dawn | hospital leaf@tr plus:#e04a4a@tl
+konoha-mission-room | room #a87a4a | desk scroll@t*1.5
+konoha-bbq | room #a84a3a | grill meat@tr meat@tl
+suna-kazekage-office | desert/sunset | tower:#d8b070 domehouses@ll domehouses@rr
+suna-main-gate | rocks/day #d8a86a | cliffgate
+suna-academy | desert/day | school:#e0c080 kunai@tr
+suna-puppet-workshop | room #a8825a | puppet gears@tr hammer@bl*1.3
+suna-hospital | desert/day | hospital domehouses@rr
+suna-council | hall #a8784a | table_round statues@bg*.7
+suna-desert-outskirts | desert/gold | dunes cactus@rr*.8
+kiri-mizukage-office | shore/mist | tower:#7aa8b0 pines@ll drop@tr
+kiri-academy | field/mist | school:#a8c0c8 blood@tr
+kiri-harbor | shore/mist | dock boat@rr
+kiri-swordsmen-hall | hall #4a6a7a | swords_field cleaver@tr
+kiri-training | shore/mist | log_post wave@rr
+kiri-prison | cave #3a5a6a | cell/person
+iwa-tsuchikage-office | rocks/sunset | tower:#b08a6a rockpillars@ll rockpillars@rr
+iwa-central-plaza | rocks/day | fountain houses:#b89a7a@ll houses:#b89a7a@rr
+iwa-academy | rocks/day | school:#c8a884 rock@rr
+iwa-cliffside-gate | rocks/gold | cliffgate:#a87a5a
+iwa-training | rocks/day | rockpillars fist@tr
+kumo-raikage-office | sky/gold | tower:#e0c060 bolt@tr
+kumo-main-tower | sky/storm | tower*1.25 rockpillars@ll
+kumo-training | mountains/storm | rockpillars bolt@t*1.8
+kumo-academy | sky/day | school bolt@tr
+kumo-mountain-paths | mountains/day | stairs cloud@ll cloud@rr
+ame-central-tower | city/storm | skyscraper*1.35 mouth@t
+ame-bridges | city/storm | bridge_stone:#7a8494*1.2 skyline@bg*.8
+ame-orphan-hideout | field/storm | house_small umbrella_paper@rr
+ame-konan-quarters | room #6a6a9a | bed paper@tr flower:#f4f4ff@tl
+oto-lab-main | lab #3a5a5a | pod_tank@l pod_tank@r desk@c*.8
+oto-cells | cave #4a4a5a | cell/person cell@ll cell@rr
+oto-training | hall #5a4a6a | bolt katana@c beast/snake:white@rr
+oto-sound-base | snow/dark | cave note@tr
+uzu-ruins-center | shore/sunset | ruins spiral:#c8582a@tr
+uzu-sealing-shrine | field/sunset | shrine seal@tr
+uzu-whirlpool | sea/storm | whirlpool*1.4
+taki-hidden-access | forest/day | waterfall cave@0,40,.5
+taki-hero-water | cave #3a7a8a | pool sparkle@t*1.6 waterfall@bg*.8
+taki-center | forest/green | houses tree_giant@bg waterfall@rr
+konoha-naka-shrine | forest/sunset | shrine fanround@tr
+konoha-hot-springs | town/dawn | pool/steam bamboo@ll houses@rr
+konoha-root-hq | cave #3a4038 | roots@bg bridge_stone mask_cat@tr
+tanzaku-town | town/gold | castle:#f0ead8:#4a6a9a lantern@tl lantern@tr
+hozuki-castle | sea/dark | fortress:#5a5a6a fire@b*1.2
+iron-capital | snow/day | castle:#8a8a98:#3a4a5a katana@tr
+konoha-senju-compound | forest/day | mansion:#d8c8a0 tree@ll tree@rr
+konoha-orphanage | field/day | house_big tree@ll ball_play@br*1.2
+snow-castle | snow/dawn | castle:#c8d8e8:#4a7ab0*1.1 pines@ll
+`;
 export const arcs = `
 pre-series | war/sunset | who/hashirama@wl who/madara@wr
 prologue | shore/mist | bridge@c*1.3 who/zabuza@wl*.9 who/haku@wr*.9

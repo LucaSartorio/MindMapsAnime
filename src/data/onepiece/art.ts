@@ -172,7 +172,318 @@ export const emblems = `
 =faction-op-ship-germa | none #3a3a5a | snailship
 =faction-op-ship-marine-warships | none #3a6ab0 | ship:#6a7a94:#ffffff gull:#2a5a9a@0,-54,.5
 `;
-export const places = ``;
+export const places = `
+dawn-island | sea/day | island*1.2 windmill@0,-50,.5
+foosha-village | field/day | windmill houses@ll houses@rr
+goa-kingdom | town/day | castle bigwall@b*1.8
+shells-town | shore/day | fortress:#e8ecf4 gull:#2a5a9a@t*1.4 houses@ll
+goat-island | shore/day | beast/goat:white@c island@rr*.8
+orange-town | town/red | houses/broken cannon@rr
+organ-island | sea/day | island houses@0,-10,.5
+gecko-islands | sea/day | island beast/lizard:#6ab85a@tr*1.3
+syrup-village | field/day | mansion cliff@rr houses@ll
+mirror-ball-island | shore/night | ball_mirror palmtree@ll palmtree@rr
+baratie | sea/day | fishship*1.2
+conomi-islands | sea/day | island@l island@r houses@c*.7
+cocoyashi-village | field/day | orangetrees houses@ll windmill_pin@tr
+arlong-park | shore/day | pagoda:#4a8ab8 fin:#6a9ac8@b*1.4 bigwall@bg*.6
+gosa-village | field/red | houses/upside houses/broken@rr
+cozia-island | sea/dawn | island
+frauce-kingdom | town/dawn | castle houses@ll houses@rr
+tequila-wolf | sea/day | bridge_stone*1.5 crane_build@rr
+island-rare-animals | forest/day | chest beast/rabbit:#c8a04a@ll beast/lion:#8ab0d8@rr
+kumate-island | shore/sunset | island bones@tr
+shimotsuki-village | field/day | dojo katana@tr bamboo@ll
+sixis-island | shore/day | island boat@rr
+oykot-kingdom | city/day | castle skyline@ll skyline@rr
+sambas-region | sea/sunset | island beast/fish@b*1.4
+loguetown | town/storm | scaffold*1.2 houses@ll houses@rr
+polestar-islands | sea/night | island@l*.8 island@r*.8 star:gold@t*1.5
+reverse-mountain | mountains/day | reverse_mountain
+twin-cape | shore/day | lighthouse@l lighthouse@r beast/whale:#4a6a9a@b*1.6
+whisky-peak | rocks/sunset | cactus@l*1.2 cactus@r*1.2 houses@c*.8
+little-garden | forest/green | beast/dino:#6a9a5a@c volcano@bg*.6 palmtree@ll
+drum-island | snow/day | drum_mountain castle@0,-86,.4 pines@ll pines@rr
+alabasta | desert/day | palace_dome sphinx@rr palmtree@ll
+nanohana | shore/gold | domehouses@l market@r*.9 boat@br*1.3
+rainbase | desert/night | casino palmtree@ll palmtree@rr
+erumalu | desert/day | ruins:#d8b880 deadtree@rr
+yuba | desert/sunset | tent well@rr palmtree@ll
+katorea | desert/dawn | domehouses tent@rr
+long-ring-long-land | field/day | longtree@l longtree@r beast/horse:#c89a6a@c
+jaya | shore/day | island houses@rr*.8 half_house@ll
+skypiea | sky/day | island*1.1 wings:white@t*1.5 bell:gold@tr
+weatheria | sky/dawn | dome rain_rainbow@t*1.6
+water-seven | sea/day | fountain_city*1.1
+san-faldo | shore/pink | carnival_mask houses@ll houses@rr
+st-poplar | field/pink | tree:#f0a0c0 houses@ll train@rr
+enies-lobby | sky/day | courthouse waterfall_hole@b*1.6 flag:#e8ecf4@tr
+thriller-bark | sea/dark | castle_dark*1.1 batwings@t gate_mouth@b
+florian-triangle | sea/mist | ghostship
+lulusia-kingdom | town/red | castle explosion@t*1.6
+mary-geoise | rocks/gold #b8483a | castle_white*1.1 cloud@ll cloud@rr
+marineford | sea/day | marinehq
+sabaody | shore/day | bubbletree*1.1 bubbletree@ll bubbletree@rr
+fishman-island | under/day | bubble_city coral@ll coral@rr
+impel-down | under/day #1f4a7a | tower_under
+amazon-lily | forest/day | mountain_hole beast/snake:#8ac05a@rr hearts@tr
+rusukaina | forest/green | beast/lion:#c8843a@rr bigtrees@bg volcano@l
+guanhao | sea/day | island pines@rr*.8
+calm-belt-paradise | sea/day | beast/snake:#4a8a7a@c boat@ll*.8
+calm-belt-newworld | sea/sunset | beast/snake:#8a4a7a@c ship@rr*.8
+punk-hazard | sea/day | firehalf*1.1
+dressrosa | town/day | rockplateau flower:#f0c83a@bl*1.2 flower:#e84a6a@br*1.2 puppet@rr
+green-bit | forest/day | bridge_iron bigtrees@bg fin@b*1.4
+zou | sea/mist | beast/elephant:#a8a4b8@c forest_top@0,-104,.6
+whole-cake-island | field/pink | cakecastle*1.15 candy@ll lollipop@rr
+totland | sea/pink | cakecastle@c*.8 candyisle@ll candyisle@rr
+wano | mountains/pink | pagoda*1.1 waterfall@ll petals@tr
+onigashima | sea/storm | skull_island*1.2
+germa-kingdom | sea/day | castle:#8a94a8:#3a3a5a snailship@b*2.2
+karakuri-island | snow/day | gears houses@rr
+baldimore | snow/day | factorydome gear@tr pines@ll
+sphinx-island | field/day | houses beast/cat:#d8a04a@rr mustache_mark@t
+momoiro-island | shore/pink | heart castle:#ffd0e8:#e05a9a@ll palmtree:#ff9ac8@rr
+kuraigana-island | rocks/dark | castle_dark cross_mark:#c8c8d0@ll deadtree@rr
+mogaro-kingdom | rocks/dawn | castle palmtree@ll
+new-marineford | sea/dawn | marinehq gull:#2a5a9a@t
+mystoria-island | sea/purple | island question@tr
+risky-red-island | sea/red | island:#c83a3a
+winner-island | sea/day | island trophy@tr*1.3
+flevance | city/dawn #f0f0f4 | hospital:#ffffff houses:#f8f8fc@ll houses:#f8f8fc@rr
+white-city | town/dawn #f0f0f4 | houses:#f8f8fc houses:#f0f0f8@rr
+lvneel-kingdom | town/day | castle ship@rr*.8
+spider-miles | rocks/dark | scraps tower_ruin@rr
+minion-island | snow/night | mansion chest@rr*.8
+whiteland-kingdom | snow/day | castle:#e8f0f8:#a8c0d8 pines@ll pines@rr
+ohara | shore/day | tree_giant*1.2 openbook@b*1.4
+god-valley | rocks/red | crater*1.2 skull@tr swords_crossed@t*1.2
+kano-country | mountains/day | pagoda:#d8a83a lantern@tl lantern@tr
+las-camp-region | sea/day | tent@c*.8 island@rr
+sorbet-kingdom | field/day | castle church@ll
+torino-kingdom | forest/day | nest_tree beast/bird:#e07a3a@rr
+karate-island | shore/day | dojo fist@tr
+castle-town | town/day | castle bigwall@b*1.7
+church | field/dawn | church*1.1 tree@rr
+elderly-village | field/sunset | houses staff@rr
+judo-island | shore/dawn | dojo belt@tr
+alubarna | desert/gold | palace_dome*1.1 stairs@b*1.2 clock@tr
+upper-yard | sky/green | bigtrees*1.1 temple@rr
+pucci-island | shore/day | counter:#f0a03a bowl@tr
+egghead | sea/day | egg_island
+elbaf | sky/day | tree_giant*1.3 longhouse@b*1.6 shield@tr
+foodvalten | shore/sunset | meat island@ll flag@rr
+raijin-island | sea/storm | island bolt@t*1.8 bolt@tl bolt@tr
+baltigo | desert/dawn #f0ece0 | fortress:#f4f0e4 beast/dragon:#4a8a5a@tr
+beef-kingdom | field/day | castle beast/ox:#8a5a3a@rr
+roshwan-kingdom | snow/day | castle houses@rr
+kyuka-island | shore/day | beachset palmtree@rr
+tamarisk | desert/day | domehouses palmtree@rr
+kenzan-island | mountains/day | shield staff@rr
+namakura-island | shore/dark | skull guitar@tr
+banaro-island | rocks/dark | fire@l blackhole@r
+shift-station | sea/day | station
+scrap-island | shore/sunset | scraps*1.1 anchor@tr
+hundred-island | shore/day | text/100:#ffffff island@bg
+yukiryu-island | snow/night | beast/dragon:#c8e0f8@c
+ballon-terminal | sky/day | balloon@l balloon:#4a8ad0@r station@b*1.8
+karai-bari-island | shore/day | tent*1.1 clown_face@tr
+hachinosu | sea/dark | skull_island*1.15
+loadstar-island | sea/gold | island compass@t*1.4
+cypress-island | shore/day | pines island@bg
+flower-capital | town/pink | pagoda lantern@tl lantern@tr houses@ll houses@rr
+kuri | field/sunset | houses tree:#f0a0c0@rr pagoda@bg*.6
+boin-archipelago | forest/green | plant_mouth@l plant_mouth@r
+tl-sweet-city | field/pink | cakecastle houses:#ffd0e0@ll houses:#c8f0e0@rr
+tl-cacao | field/pink | chocolate houses:#8a5a3a@ll
+tl-nuts | field/gold | nuts castle@bg*.6
+tl-funwari | sky/pink | cloud:#ffe0f0 cake@b*1.4
+tl-milenge | field/pink | meringue candy@tr
+tl-jam | field/red | jar:#e03a5a
+tl-milk | field/day | milk_bottle cloud@ll
+tl-biscuits | field/gold | biscuit*1.05 biscuit@ll biscuit@rr
+tl-candy | field/pink | candy lollipop@ll lollipop@rr
+tl-cheese | field/gold | cheese
+tl-komugi | field/gold | wheat windmill@rr
+tl-flavor | field/pink | cup:#ffd0e0 candy@tr
+tl-kibi | field/sunset | dangos wheat@rr
+tl-margarine | field/gold | butter
+sky-angel-island | sky/day | domehouses:#f8f4ec wings:white@t*1.4 palmtree@rr
+sky-gods-shrine | sky/gold | shrine tree@ll drum4@t*1.4
+sky-shandora | forest/gold | ruins:#e8c050 bell:gold@t*1.6
+sky-heavens-gate | sky/day | gate_cloud
+sky-cloud-end | sky/dawn | milky_road boat@rr*.8
+dr-royal-palace | town/day | castle rockplateau@bg flower@br
+dr-corrida-colosseum | town/gold | arena*1.2 helm_gladiator@tr
+dr-acacia | town/day | houses:#f0c8a0 flower@bl*1.2 flower:#ffd84a@br*1.2 boat@rr*.7
+dr-flower-field | field/pink | flower@l*.7 flower:#ffd84a@c*.7 flower:#8ad0ff@r*.7
+dr-riku-plateau | mountains/day | castle crown@t
+sb-auction-house | hall #7a3a4a | stage mallet@t shackle@b*1.4
+sb-shakky-bar | field/green | shakkybar bubbles@tr
+sb-park | shore/day | ferris*1.15 bubbles@tl bubbles@tr
+sb-grove-41 | shore/day | ship/skull:#c8843a bubble_big@c*1.2
+sb-marine-base | shore/day | fortress:#e8ecf4 gull:#2a5a9a@t*1.3 bubbles@tr
+mf-execution-platform | ice/red | scaffold*1.3
+mf-plaza | rocks/day | marinehq cannon@ll cannon@rr
+mf-headquarters | sea/day | marinehq*1.1
+mf-bay | ice/day | wave:#c8ecff@l wave:#c8ecff@r ship@c*.8
+mf-walls | sea/storm | bigwall*1.1 cannon@t
+eg-labophase | sky/day | egg_dome gears@tr cloud@ll
+eg-fabriophase | city/day | factorydome robot_head@rr gear@tr
+eg-punk-records | sky/dawn | brain_tower
+eg-old-lab | rocks/storm | lab_ruin flask@tr
+eg-defense | lab | pod_tank@l pod_tank pod_tank@r wings:#26242e@t
+fm-ryugu-palace | under | palace_dragon*1.05 coral@ll coral@rr
+fm-gyoncorde | under | arena:#d8c0a8 bubbles@tr
+fm-coral-hill | under | coral coral:#ffd84a@ll coral:#c86ae0@rr houses@bg*.5
+fm-district | under/day #2a4a6a | houses/broken sharktooth@tr anchor@rr
+fm-sea-forest | under | kelp@l kelp@r stele@c*.7
+al-royal-palace | desert/day | palace_dome*1.15
+al-rain-dinners | desert/night | casino beast/croc:#6a8a4a@t*1.4
+al-sandora | desert/day | river*1.2 beast/fish:#8a6ab0@tr
+al-spiders-cafe | rocks/day | counter:#6a4a7a spider@t cups_tea@br*1.4
+al-desert | desert/gold | dunes beast/camel:#c89a5a@rr sun@t
+al-tomb | cave #6a5a3a | stele torch@ll torch@rr
+sky-giant-jack | sky/day | beanstalk*1.2
+sky-ordeals | sky/green | gate:#e8e0c8@l*.7 gate:#e8e0c8@r*.7 ball@c*.5 bolt@t
+sky-vearth | sky/gold | mound tree@0,-60,.5
+sky-maxim | sky/storm | airship:#e8c050*1.1 bolt@tl
+sky-lovely-street | sky/pink | market hearts@t
+dr-smile-factory | cave #6a3a5a | factory apple_smile@tr
+dr-tontatta | forest/green | mushroomhouse flower@ll flower:#ffd84a@rr
+dr-sunflower | field/day | sunflower@l sunflower sunflower@r
+dr-toy-house | town/pink | dollhouse toysoldier@rr
+dr-flower-hill | field/dawn | flower:#e84a6a@l*.6 windmill flower:#ffd84a@r*.6
+wn-ringo | snow/night | torii:#c83a34 swords_field@rr pines@ll
+wn-hakumai | shore/dawn | pagoda boat@rr
+wn-udon | rocks/sunset | cell/person chain@tr rock@ll
+wn-kibi | field/gold | houses wheat@rr
+wn-bakura | town/night | pagoda lantern@tl lantern@tr barrel@br
+wn-amigasa | forest/sunset | houses strawcone@tr
+wn-okobore | town/mist | houses/broken bowl@b
+wn-oden-castle | field/sunset | ruins crane@t
+wn-mt-atama | mountains/day | mountain_head
+tl-chateau | field/pink | cakecastle*1.25
+tl-seducing-woods | forest/purple | tree_face@l tree_face@r
+tl-mirror-world | rift | mirror@l mirror mirror@r
+tl-prisoner-library | hall #6a4a5a | book*1.1 shelves@ll shelves@rr
+sb-lawless | shore/sunset | bubbletree houses/broken@rr skull@tr
+sb-mangroves | shore/green | bubbletree@l bubbletree bubbletree@r
+sb-grove-13 | field/green | num/13:white@t*1.5 bubbletree
+sb-chambord | shore/day | island bubbles@t
+mf-justice-tower | sea/day | tower:#e8ecf4*1.1 scale@tr
+mf-frozen-bay | ice/day | wave:#c8ecff*1.1 icicles@tr
+mf-drawbridges | sea/day | wallgate chain@tl chain@tr
+eg-vegaforce | lab | giantrobot
+eg-harbor | shore/day | dock egg_dome@rr
+eg-frontier-gate | sky/day | egg_dome*1.1 laser@c
+eg-kuma-room | room #6a5a8a | bubble_paw
+fm-sunlight-tree | under | tree_light:#ffe9a0*1.2
+fm-gyoverly | under | mansion:#ffd0e0 coral@ll coral@rr
+fm-mermaid-cove | under | shell_big bubbles@tr coral@ll
+fm-noah | under/day #1a4a6a | ship:#7a5a3a:#b8a888*1.2 chain@rr
+id-entrance | under/day #1f4a7a | biggate:#5a6a7a
+id-l1 | forest/red #a82a2a | needletrees@l needletrees@r
+id-l2 | cave #5a4a3a | beast/lion:#8a6a9a@l beast/bird:#c84a3a@r
+id-l3 | desert/red | cell deadtree@rr sun@t
+id-l4 | lava | cauldron fire@ll fire@rr
+id-l5 | ice/dark | cell icicles@t beast/wolf:#c8d8e8@rr
+id-newkama | hall #c84a8a | stage hearts@t lipstick@b
+id-l6 | cave #2a2a34 | cell/person cell/person@ll cell/person@rr
+el-plaza | sky/day | flag:#e8ecf4 bigwall@bg*.8
+el-tower | sky/day | tower:#e8ecf4*1.2 scale@tr
+el-gates | sea/day | biggate:#c8ccd8*1.2
+el-bridge | sea/sunset | bridge_stone*1.4
+el-courthouse | sky/day | courthouse
+el-station | sea/day | station
+ws-galley-la | shore/day | crane_build hammer@tr num/1:white@tl
+ws-dock1 | shore/day | shipbuild
+ws-iceburg-mansion | town/night | mansion*1.1 fire@tr
+ws-franky-house | shore/day | frankyhouse
+ws-blue-station | sea/day | station:#4a8ad0
+ws-aqua-laguna | sea/storm | wave:#3a7ab0*1.4 houses@rr*.7
+tb-mast-mansion | rocks/dark | mansion:#6a5a7a syringe@tr deadtree@ll
+tb-forest | forest/dark | deadtree@l deadtree@r zombiehand@c
+tb-graveyard | field/dark | tombs zombiehand@rr*1.2 batsmall@tr
+tb-wonder-garden | field/purple | ghost_cute@l ghost_cute@r teddy@c
+tb-throne | hall #3a2a4a | throne:#5a3a6a batwings@t
+tb-brook-room | hall #4a3a4a | piano skull@t
+zo-kurau | forest/day | tree_giant houses@ll houses@rr
+zo-whale-forest | forest/green | whaletree
+zo-right-belly | forest/day | bigtrees beast/dog:#d8b070@c*.8
+zo-guardians | forest/sunset | watchtower beast/ox:#6a4a3a@rr
+zo-spine | mountains/mist | road beast/elephant:#a8a4b8@tr*1.6
+zo-poneglyph | cave #4a3a3a | stele:#c83a3a torch@ll torch@rr
+ph-fire | lava | volcano fire@ll fire@rr
+ph-ice | ice/storm | mountain:#a8dcf0 icicles@tr
+ph-lab | snow/storm | factorydome vial@tr
+ph-biscuits-room | room #a89ac0 | candy@t bed ball_play@br*1.2 teddy@rr
+ph-gas-lake | swamp/purple | gascloud*1.1 skull@tr
+ph-entrance | rocks/red | wallgate letter/R:#e03a3a@t*1.4 noentry@rr
+am-castle | forest/pink | castle:#f0d0c0:#c84a6a beast/snake:#8ac05a@tr
+am-arena | rocks/sunset | arena*1.1 bow@tr
+am-bath | hall #a87a9a | pool/steam hearts@t
+am-village | forest/day | houses:#f0d0b0 bow@tr
+am-forest | forest/green | bigtrees beast/boar:#6a4a3a@c*.9
+dm-castle | snow/dawn | castle*1.05 plus:#e04a4a@tr
+dm-rockies | snow/day | drum_mountain*1.1
+dm-bighorn | snow/day | houses pines@ll pines@rr
+dm-cocoa-weed | snow/dawn | houses cup:#8a5a3a@tr
+dm-robelle | snow/sunset | houses/broken petals@t
+dm-gyasta | snow/day | houses@l houses@r pines@c*.8
+mg-pangea | rocks/gold #b8483a | castle_white*1.2
+mg-empty-throne | hall #6a5a4a | throne*1.05 swords_field@b*1.4
+mg-reverie-hall | hall #8a6a4a | table_round crown@t
+mg-slaves | cave #4a3a3a | shackle@t*1.6 cell/person
+mg-national-treasure | ice/dark | straw:#e8c86a@c crystal@bg*.8
+mg-red-port | rocks/day #c8483a | dock elevator@rr
+dw-foosha | field/day | windmill*1.1 houses@rr
+dw-goa | town/day | castle houses:#f0e0c0@ll houses:#f0e0c0@rr
+dw-gray-terminal | rocks/sunset | scraps*1.2 smoke@t
+dw-colubo | mountains/day | house_small tree@ll beast/boar:#6a4a3a@rr
+dw-edge-town | town/sunset | houses houses/broken@rr bigwall@bg*.7
+lt-scaffold | town/storm | scaffold*1.4 bolt@tr
+lt-main-street | town/day | market houses@ll houses@rr
+lt-sword-shop | room #8a6a4a | swords_rack counter@bg*.8
+lt-port | shore/storm | dock ship@rr
+lt-lighthouse | shore/night | lighthouse*1.2
+jy-mock-town | shore/day | houses barrel@br*1.3 skull@t
+jy-cricket-house | shore/day | half_house*1.2
+jy-knock-up | sea/storm | knockup*1.2
+jy-south-half | forest/sunset | ruins bigtrees@bg
+jy-bar | room #7a5a3a | barcounter mug@tr
+oh-tree | field/day | tree_giant*1.25 shelves@c*.4
+oh-harbor | shore/day | dock ship@rr
+oh-archaeology | hall #7a6a4a | shelves openbook@b*1.4 bones@t
+oh-lake | shore/day | pool*1.4 tree_giant@tr*1.4
+oh-olvia-lab | room #6a7a6a | desk stele@tr
+eb-village | snow/day | longhouse longhouse@ll longhouse@rr
+eb-sacred-tree | sky/gold | tree_giant*1.4
+eb-dueling-ground | rocks/sunset | swords_crossed bones@b axe@tr
+eb-forge | lava/dark | anvil hammer@tr fire@ll
+eb-hall | hall #7a5a3a | longtable shield@t
+gv-hunt | rocks/red | target bow@tr skull@rr
+gv-village | field/red | houses/broken fire@rr
+gv-landing | shore/red | ship/skull:#a83a2a@l ship:#6a7a94@r
+gv-forest | forest/red | bigtrees*1.1
+gk-castle | sea/sunset | castle:#8a94a8:#3a3a5a num/66:white@t*1.4
+gk-snail-ships | sea/day | snailship*1.1 snailship@rr
+gk-lab | lab #5a4a7a | pod_tank@l pod_tank pod_tank@r helix@t
+gk-barracks | hall #5a5a7a | soldiers_row num/66:white@t
+gk-sora | room #c8b0d0 | bed flower@tr flower@tl
+laugh-tale | sea/gold | island*1.1 crown@t*1.4 question@tr
+space | space | planet@l*1.1 moon@r comet@t
+sniper-island | shore/dawn | island target@t*1.4
+space-terra | space | globe*1.2
+space-luna | space | fullmoon*1.2 airship:#e8c050@tr
+space-birka | space | ruins moon_ground@bg
+space-polar-star | space | sparkle*1.2
+space-pirates | space | spaceship skull@tr
+first-world | rift | fire sun@t
+second-world | rift | cloud_forest@c moon@t
+third-world | rift | wave sun@t
+all-blue | sea/day | beast/fish:#e07a4a@l*.9 beast/fish:#4a9ae0@r*.9 beast/fish:#ffd84a@b*1.2
+`;
 export const arcs = `
 romance-dawn | sea/dawn | boat@c*1.2 straw@up*1.1 who/luffy@wl who/shanks@wr
 orange-town | town/day | who/buggy@wr who/zoro@wl cannon@up

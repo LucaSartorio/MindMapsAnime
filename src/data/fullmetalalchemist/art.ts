@@ -44,7 +44,26 @@ chang-clan | banner #c85a7a | beast/panda:white@0,-6,.95
 milos-black-bats | shield #26242e | batwings:#4a4458 star8:#ff4a5a@c*.6
 cretan-army-milos | shield #5a7a4a | rifle train@b
 `;
-export const places = ``;
+export const places = `
+central-city | city/day | fortress:#e0dcd0 skyline@ll skyline@rr
+fort-briggs | snow/storm | bigwall:#a8b0bc*1.2 flag:#3a6ab8@t
+ishval | desert/day | ruins:#d8b880 domehouses@rr
+table-city | rocks/day | tableplateau
+east-city | town/day | fortress clock@tr houses@ll
+resembool | field/day | house_big sheep@br*1.3 hill@rr
+liore | desert/day | church*1.05 domehouses@ll fountain@rr
+youswell | rocks/sunset | cave:#7a6a5a coalcart@rr
+dublith | shore/day | houses meat@tr island@bg*.5
+rush-valley | rocks/day | gauntlet houses@ll gear@tr
+south-city | town/gold | houses clock@tr
+north-city | snow/day | houses:#d8d8e0 train@rr
+baschool | snow/mist | houses/broken cave@rr
+west-city | town/sunset | houses fortress@bg*.7
+kanama | town/sunset | houses/broken tent@rr
+ruins-of-xerxes | desert/sunset | ruins*1.1 magic_circle@tr
+fotset | rocks/red | fortress explosion@tr
+pendleton | war/mist | trench cannon@rr
+`;
 export const arcs = `
 city-of-heresy | desert/day | church@up who/edward-elric@wl who/alphonse-elric@wr
 mining-town | rocks/day | cave@up who/edward-elric@wc

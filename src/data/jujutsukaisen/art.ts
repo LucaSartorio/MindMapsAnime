@@ -86,7 +86,57 @@ star-religious-group | disc #c8a83a | star:white person:#ffffff@b
 sukuna-retinue | none #8a1a2a | who/sukuna@-60,20,.72 who/uraume@96,50,.58
 culling-players | disc #3a2a5a | colony:#7a5ad8 num/100:white@b
 `;
-export const places = ``;
+export const places = `
+tokyo | city/night | tokyotower skyline@ll skyline@rr
+kyoto | town/pink | pagoda torii@rr lantern@tl
+sendai | city/dawn | skyline castle@ll
+okinawa | shore/day | beachset beast/whale@tr palmtree@ll
+sakurajima-colony | shore/red | volcano*1.1 veil@bg
+aomori-colony | snow/purple | colony*1.05 pines@ll
+iwate-colony | mountains/purple | colony*1.05 pines@rr
+aichi-colony | city/purple | colony*1.05 castle@rr
+osaka-colony | city/purple | colony*1.05 castle@ll
+hiroshima-colony | shore/purple | colony*1.05 torii@rr
+tokyo-return | sky/day | arrow_up:#ffffff skyline@b*2
+jujutsu-high | forest/day | pagoda*1.05 mansion@ll torii@rr
+shibuya | city/night | crossing skyline@bg pumpkin_eyes@tr
+harajuku | city/day | building torii@rr
+roppongi | city/dark | building/broken nail@tr
+shinjuku | city/red | skyscraper@l skyscraper@r explosion@c*.8
+tokyo-colony-1 | city/purple | colony*1.1 num/1:white@tr
+tokyo-colony-2 | city/purple | colony*1.1 num/2:white@tr
+eishu | rocks/storm | fortress finger@tr
+satozakura | field/day | school jellyfish@tr
+kawasaki-cinema | room #4a3a5a | cinema
+yasohachi-bridge | forest/night | bridge_iron*1.1 ghost_hand@br
+shibuya-return | sky/night | arrow_up:#ffffff skyline@b*2
+shibuya-curtain | city/night | veil*1.25
+shibuya-b5f | cave #5a5a6a | subway*1.1 sign_exit@t
+shibuya-station | city/night | station_modern clock@tr
+meiji-jingumae | cave #5a6a7a | subway crow@tr
+shibuya-stream | city/night | skyscraper river@b*1.4
+shibuya-109 | city/night | tower_round num/109:white@t*1.3
+dogenzaka | city/red | shrine:#6a2a2a slashes@t rubble@b*1.4
+jh-return | sky/day | arrow_up:#ffffff pagoda@b*2
+jh-gate | forest/day | stairs torii@t*2
+jh-main-hall | field/day | mansion*1.05 tree@rr
+jh-courtyard | field/sunset | mansion beast/bird:#e8c8a0@t*1.4 
+jh-storage | cave #5a4a44 | biggate:#7a6a5a tag@tr katana@br
+jh-dorms | field/sunset | dorm lamp@tr
+jh-infirmary | room #a8c0c0 | bed plus:#e04a4a@tr
+jh-forest | forest/day | bigtrees finger@tr
+jh-sports-field | field/day | ball_play bat@tr
+tombs-of-the-star | cave #6a6a7a | tree_giant:#8a7a6a houses@b*1.6
+kyoto-return | sky/day | arrow_up:#ffffff pagoda@b*2
+kyoto-jujutsu-high | town/sunset | shrine:#c83a34*1.1 torii@rr
+zenin-estate | town/sunset | mansion:#d8ccb0 katana@tr
+kyoto-colony | town/purple | colony pagoda@rr
+kyoto-night-parade | town/night | hollowmask@t devil@l*.6 ghost_cute@r*.7 lantern@tr
+sendai-return | sky/day | arrow_up:#ffffff castle@b*2
+sugisawa | field/sunset | school*1.05 finger@tr
+sendai-hospital | city/sunset | hospital*1.05 flower@br
+sendai-colony | city/purple | colony*1.1
+`;
 export const arcs = `
 origins | field/purple | shrine@up*1.2 who/sukuna@wl who/tengen@wr
 hidden-inventory | shore/day | who/gojo@wl who/geto@wr

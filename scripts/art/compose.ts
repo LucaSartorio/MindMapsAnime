@@ -6,6 +6,7 @@ import { backdrop, pickTint } from './backdrop';
 import { BEASTS, defaultBelly } from './beast';
 import { figure } from './portrait';
 import { GLYPHS, INK, at, cel, tube, type Glyph } from './glyphs';
+import { LANDMARKS } from './landmarks';
 import { PLACES } from './places';
 import { PROPS } from './props';
 import { SCENES } from './scene';
@@ -79,7 +80,9 @@ function items(sketch: Sketch, ctx: Ctx, id: string, ground: boolean, only?: (t:
 /** Un simbolo della riga, già posizionato. */
 function item(token: string, i: number, ctx: Ctx, id: string, ground: boolean): string {
   const cut = token.lastIndexOf('@');
-  const head = cut < 0 ? token : token.slice(0, cut), pos = cut < 0 ? (ground ? GROUND_ORDER : ORDER)[Math.min(i, 6)] : token.slice(cut + 1);
+  const own = cut < 0 ? /\*([\d.]+)$/.exec(token) : null;
+  const head = cut >= 0 ? token.slice(0, cut) : own ? token.slice(0, own.index) : token;
+  const pos = cut >= 0 ? token.slice(cut + 1) : (ground ? GROUND_ORDER : ORDER)[Math.min(i, 6)] + (own?.[0] ?? '');
   const table = ground ? GROUND : ANCHORS;
   let x: number, y: number, s: number, rot = 0;
   const [name0, mul] = pos.split('*');
@@ -102,10 +105,16 @@ function item(token: string, i: number, ctx: Ctx, id: string, ground: boolean): 
     const fur = portraitColor(c1, 'brown');
     return at(x, y + 16, s * 0.72, G('translate(-200 -220)', BEASTS[arg]({ fur, belly: defaultBelly(fur), iris: portraitColor(c2, 'amber'), accent: '#c8303a', hasAccent: false })), rot);
   }
-  const g: Glyph | undefined = PROPS[name] ?? PLACES[name] ?? GLYPHS[name];
+  const g: Glyph | undefined = LANDMARKS[name] ?? PROPS[name] ?? PLACES[name] ?? GLYPHS[name];
   if (!g) throw new Error(`entity-art: ${id}: simbolo sconosciuto "${name}"`);
-  return at(x, y, s, g({ c: color(c1), c2: color(c2), has: Boolean(c1), has2: Boolean(c2), arg }), rot);
+  const body = g({ c: color(c1), c2: color(c2), has: Boolean(c1), has2: Boolean(c2), arg });
+  if (arg === 'upside') return at(x, y, s, G('rotate(180)', body), rot);
+  return at(x, y, s, WRECKABLE.has(name) && (arg === 'broken' || arg === 'ruin') ? wreck(body) : body, rot);
 }
+/** Edifici distrutti (`/broken`, `/ruin`): inclinati, con una crepa, macerie e fumo. */
+const WRECKABLE = new Set(['houses', 'building', 'skyline', 'castle', 'school', 'tower', 'fortress', 'house_big', 'house_small']);
+const plain = { c: '', c2: '', has: false, has2: false, arg: '' };
+const wreck = (body: string) => at(40, -78, 0.6, GLYPHS.smoke({ ...plain, c: '#6a6474', has: true })) + at(0, 14, 1, body, -7) + L('M10 -50 L-14 -16 L16 4 L-10 34 L8 60', INK, 9) + at(-74, 88, 0.34, GLYPHS.rock({ ...plain, c: '#8a8a94', has: true })) + at(60, 92, 0.3, GLYPHS.rock({ ...plain, c: '#9a9aa4', has: true })) + at(-6, 100, 0.24, GLYPHS.rock({ ...plain, c: '#7a7a84', has: true }));
 
 /* ------------------------------------------------- effetti delle tecniche */
 const speed = (t: string, id: string) => { const r = rng(id + 's'); let s = ''; for (let i = 0; i < 46; i += 1) { const a = (i / 46) * Math.PI * 2 + r() * 0.1, d = 128 + r() * 60, w = 0.012 + r() * 0.03; s += `M${Math.round(200 + Math.cos(a) * d)} ${Math.round(200 + Math.sin(a) * d)}L${Math.round(200 + Math.cos(a - w) * 330)} ${Math.round(200 + Math.sin(a - w) * 330)}L${Math.round(200 + Math.cos(a + w) * 330)} ${Math.round(200 + Math.sin(a + w) * 330)}Z`; } return F(s, light(t, 0.75), 0.85); };
@@ -167,8 +176,8 @@ export function place(id: string, sketch: Sketch | undefined, ctx: Ctx): string 
   const scene = SCENES[name];
   if (!scene) throw new Error(`entity-art: ${id}: scena sconosciuta "${name}"`);
   const { back, front } = scene(time, sketch.tint ? portraitColor(sketch.tint, 'red') : undefined, rng(id));
-  const who = (t: string) => t.startsWith('who/');
+  const who = (t: string) => t.startsWith('who/'), bg = (t: string) => /@bg\b/.test(t);
   // I personaggi stanno davanti al primo piano, altrimenti erba e onde coprono i volti.
-  const inner = `${back}${G('translate(240 196)', items(sketch, ctx, id, true, (t) => !who(t)))}${front}${G('translate(240 196)', items(sketch, ctx, id, true, who))}`;
+  const inner = `${back}${G('translate(240 196)', items(sketch, ctx, id, true, bg) + items(sketch, ctx, id, true, (t) => !who(t) && !bg(t)))}${front}${G('translate(240 196)', items(sketch, ctx, id, true, who))}`;
   return svg(480, 360, inner);
 }

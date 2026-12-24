@@ -32,7 +32,21 @@ shadow-army | none #2a2a8a | who/igris@-100,-10,.6 who/beru@100,-10,.6 soldiers_
 monarchs | none #3a1a5a | who/antares@-104,-10,.54 who/sillad@104,-10,.54 who/baran@-54,64,.56 who/legia@62,64,.54
 rulers | none #c8a83a | wings:white@bg*.7 person:#fff4c8@c*.9 halo:gold@t*1.2
 `;
-export const places = ``;
+export const places = `
+south-korea | city/day | skyline taeguk@t*1.4
+japan | shore/pink | pagoda portal@tr
+tokyo-s-rank-gate | city/red | portal:#8a7aff*1.15 skyline@bg*.8
+united-states | city/day | skyline star:gold@tr
+china | mountains/day | pagoda:#c83a34 dragoncoil@tr
+gates | rift #2a3a8a | portal:#5ab0ff*1.2
+jeju | shore/red | nest volcano@ll beast/ant:#4a3a5a@rr
+seoul | city/night | tower_seoul skyline@ll skyline@rr
+double-dungeon | hall #4a4a5a | throne statues@bg*1.1 eyes@t
+demon-castle | lava/dark | castle_dark*1.2
+red-gate | snow/dark | portal:#e03a4a*1.15 pines@ll pines@rr
+chaos-world | rift #3a1a4a | crack eyes@t orb_black@rr
+earth | space | globe*1.2
+`;
 export const arcs = `
 d-rank-dungeon | hall #4a5a6a | statues@up who/sung-jinwoo@wc
 reawakening | room #5a6a8a | sys_window@up who/sung-jinwoo@wc

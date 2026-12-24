@@ -100,7 +100,85 @@ shingen-ryu | banner #c8602a | fist:#f0c8a8
 game-masters | none #4a8a5a | who/ging cards@br*1.4
 kite-team | none #5a8ab0 | who/kite beast/insect:#6a8a4a@br*1.6
 `;
-export const places = ``;
+export const places = `
+padokia | mountains/day | mountain@bg houses@0,30,.8 airship@tr
+zoldyck-estate | mountains/night | volcano_plain@bg biggate
+mimbo | rocks/day | houses airship@tr
+heavens-arena | sky/day | skyscraper*1.5
+kukanyu | city/day | castle skyline@ll
+zaban-city | city/day | skyline*1.05 market@b*1.4
+jappon | shore/pink | pagoda torii@rr petals@tr
+whale-island | sea/day | whaleisland*1.15
+yorbian | rocks/day | globe skyline@rr
+saherta | city/day | skyline flag@rr
+yorknew | city/night | skyline*1.15 money@tr
+mitene | shore/day | palace_dome palmtree@rr
+ngl | field/green | tree houses@rr noentry@tr
+greed-island | shore/green | gamepad_retro cards@tr
+meteor-city | rocks/sunset | scraps*1.2 smoke@tr
+begerosse | sea/day | island@l island@r
+azian | mountains/day | globe pagoda@rr
+kakin | town/gold | palace_dome:#c8883a crown@t
+ochima | field/day | houses flag@rr
+east-gorteau | town/night | palace_dome*1.1 who/meruem@tr
+new-continent | rocks/dawn | globe question@tr
+lake-mobius | sea/mist | globe_lake
+dark-continent | rocks/purple | tree_giant:#5a4a7a eyes@t beast/snake:#6a5a8a@rr
+saherta-site | rocks/dark | jar:#5a5a6a skull@tr
+begerosse-site | mountains/dark | plant_double
+kukanyu-site | rocks/red | beast/snake:#c89a5a@c
+mimbo-site | desert/dark | gascloud
+ochima-site | swamp/mist | orb_quake
+dolle-harbor | shore/storm | dock ship@rr
+milsy-wetlands | swamp/mist | beast/frog:#6a8a5a@c mushroom@ll deadtree@rr
+trick-tower | mountains/day | tower:#a89a8a*1.3
+zevil-island | sea/day | island*1.1 target@tr
+swardani-city | city/day | skyline hunterbldg@c
+world-tree | sky/day | tree_giant*1.45
+peijin | city/sunset | palace_dome houses@ll houses@rr
+rokario-site | field/day | houses beast/ant:#8a4a3a@rr
+black-whale | sea/day | whaleship*1.15
+gi-starting-point | field/day | tree portal@tr
+gi-limeiro | town/gold | castle cards@tr
+gi-aiai | town/pink | houses:#ffd0e0 hearts@t*1.5
+gi-rubicuta | field/day | houses tree@ll
+gi-dorias | town/night | casino dice@rr slots@ll
+gi-bunzen | field/sunset | houses tree@rr
+gi-port | shore/day | dock ship@rr
+gi-badlands | rocks/day | rockpillars*1.1
+ha-entrance | city/day | skyscraper@c*1.3 door@b*1.3 flag@tr
+ha-floor200 | hall #6a4a7a | num/200:white@t*1.6 ringstage aura@bg
+ha-floor251 | sky/sunset | ringstage*1.4 trophy@t*1.5
+zd-testing-gate | mountains/day | biggate*1.25
+zd-butlers | forest/sunset | mansion coin@tr
+zd-residence | mountains/night | castle_dark*1.1
+zd-torture-room | cave #4a3a3a | shackle whip@tr
+gi-masadora | town/purple | domehouses:#c8a8f0 cards@t*1.4 magic_circle@tr
+gi-antokiba | town/day | trophy houses@ll houses@rr
+gi-soufrabi | shore/day | lighthouse ball_play@tr houses@rr
+gi-battlefield | rocks/red | bomb*.9 explosion@tr crater@b*1.6
+eg-gate | town/night | wallgate@c lantern@tl lantern@tr
+eg-courtyard | field/night | stairs dragonrain@t
+eg-throne | hall #6a3a4a | throne*1.05
+eg-gungi-room | room #6a5a7a | gungi
+yk-cemetery-building | field/night | skyscraper tombs@ll tombs@rr
+yk-downtown | city/night | skyline*1.2
+yk-market | town/day | market*1.1 vase@tr
+yk-hideout | city/dark | building/broken spider/0@tr candle@br
+yk-wasteland | rocks/night | rockpillars chain@tr
+yk-airport | city/day | airship*1.1
+wi-port | shore/day | dock beast/whale@tr boat@rr
+wi-mito-house | field/day | house_big tree@ll
+wi-forest | forest/day | bigtrees beast/fox:#d8903a@rr
+wi-lake | forest/day | pool*1.2 beast/fish:#4a7a8a@c*.7
+ngl-gate | field/day | wallgate noentry@tr tree_giant@ll
+ngl-coast | shore/sunset | egg beast/ant:#8a4a3a@rr
+ngl-nest | field/sunset | nest*1.15
+ngl-forest | forest/red | who/kite@wl who/neferpitou@wr
+bw-tier1 | hall #a8803a | crown@t*1.8 table_round
+bw-middle-tiers | hall #6a7a8a | market
+bw-lower-tiers | cave #5a5a64 | bed persons@rr
+`;
 export const arcs = `
 hunter-exam | cave | card_hunter@up who/gon@wl who/hisoka@wr
 zoldyck-family | mountains/night | biggate@up who/killua@wc

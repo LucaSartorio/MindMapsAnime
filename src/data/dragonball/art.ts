@@ -134,7 +134,121 @@ ginyu-force | none #7a4ab8 | who/dbz-recoome@-110,-10,.48 who/dbz-burter@110,-10
 gt-machine-mutants | hex #5a6a7a | gears robot_head@c*.8
 gt-shadow-dragons | none #2a2a4a | dball/1:#5a5a6a:#1c1822@t*1.5 who/dbz-gt-omega-shenron@0,40,.7
 `;
-export const places = ``;
+export const places = `
+goku-house | field/day | domehouses:#f4ecd8 pines@rr mountain@bg*.7
+kame-house | shore/day | kamehouse palmtree@ll beast/turtle:#6aa85a@br*1.4
+capsule-corp | city/day | capsule_dome*1.1
+west-city | city/day | capsule_dome@c*.9 skyline@ll skyline@rr
+korin-tower | sky/day | korin_tower*1.2
+lookout | sky/day | lookout*1.15
+namek-spaceship | rocks/day | spaceship namek_mark@tr
+flying-nimbus | sky/day | cloud:#ffd84a*1.1
+yunzabit-heights | snow/storm | rockpillars:#a8b0c0
+majin-buu-house | rocks/day | podhouse:#f8f0f4 bubbles@tr
+muscle-tower | snow/day | tower:#8a94a8 flag:#c82a2a@tr
+jingle-village | snow/day | houses pines@ll pines@rr
+silver-platoon-base | field/day | tent flag:#c8ccd8@rr
+north-city | snow/day | skyline domehouses@ll
+gero-lab | mountains/storm | cave biggate:#7a8494@0,30,.55 gear@tr
+yahhoy | desert/day | palace_dome:#e8c050
+frieza-landing | rocks/sunset | spaceship_frieza
+cell-games-arena | rocks/gold | ringstage*1.4 pillarcorner@l pillarcorner@r
+gingertown | town/dark | domehouses clothes_empty@b*1.4 skull@tr
+future-trunks-time-machine | rocks/day | timemachine
+central-city | city/day | skyline*1.1
+raditz-landing | field/day | crater*1.2 pod@c*.6
+east-city | city/red | crater skyline@ll skyline@rr
+oolongs-mansion | field/day | mansion beast/pig:#f0b0a8@rr
+satan-city | city/gold | skyline trophy@t*1.4 statue_champ@rr
+goku-house-grandpa | forest/day | pagoda_small:#4a6ab0 bamboo@ll
+yamchas-hideout | desert/day | cave:#c89a6a cactus@rr
+frypan-mountain | lava/red | castle_oxking fire@ll fire@rr
+rabbits-mob-path | town/day | beast/rabbit:#f0f0f0@c carrot@rr road@bg
+pilaf-castle | rocks/sunset | castle:#e8b070:#c84a3a dball/1@tr
+red-ribbon-hq | forest/day | fortress:#8a8a94 flag:#c82a2a@t ribbon_bow:#e03a3a@tr
+town-tao | town/day | houses log@tr
+babidis-spaceship | rocks/dark | ship_babidi
+girans-village | rocks/day | domehouses beast/dino:#c8904a@rr
+fortuneteller-baba-palace | shore/purple | palace_dome:#a86ab8 crystal_ball@t
+nams-village | desert/sunset | houses well@rr
+parsley-city | city/day | skyline tree@ll
+tenkaichi-arena | field/day | gate_tourn ringstage@b*2.4
+south-city | shore/day | skyline volcano@ll palmtree@rr
+pirates-cave | cave #2f5a7a | chest skull@t*1.3 coral@rr
+training-island | shore/day | island weight@tr
+blue-company-base | shore/day | tent submarine@rr flag:#3a6ad8@ll
+penguin-village | shore/day | houses:#f0c8a0 pengu@rr palmtree@ll
+kaio-planet | space #4a3a6a | kaioplanet*1.1
+space-gate | space | planet moon@tr
+battle-1-pilaf | rocks/day | robot_head explosion@tr
+battle-2-yajirobe | field/day | who/dbz-yajirobe@wl who/dbz-goku@wr
+battle-3-roshi-piccolo | rocks/green | who/dbz-master-roshi@wl who/dbz-king-piccolo@wr jar@up
+battle-4-piccolo-raditz | field/red | who/dbz-piccolo@wl who/dbz-raditz@wr
+battle-5-gohan-training | rocks/day | who/dbz-gohan@wl who/dbz-piccolo@wr
+battle-6-vegeta | rocks/sunset | who/dbz-goku@wl who/dbz-vegeta@wr
+battle-7-android1920-appear | city/red | who/dbz-android-19@wl who/dbz-dr-gero@wr
+battle-8-android19 | rocks/red | who/dbz-android-19@wr who/dbz-vegeta{hair=yellow;eyes=green}@wl
+battle-9-android1718 | mountains/day | who/dbz-android-17@wl who/dbz-android-18@wr
+battle-10-android17 | shore/day | who/dbz-android-17@wr who/dbz-piccolo@wl
+battle-11-cell-perfect | shore/dark | who/dbz-cell@wc
+battle-12-goku-vegeta | rocks/red | who/dbz-goku{hair=yellow;eyes=green}@wl who/dbz-vegeta{hair=yellow;eyes=green;+forehead_m}@wr
+battle-13-buu | rocks/pink | who/dbz-majin-buu@wr who/dbz-goku@wl
+namek-planet | space #2a5a4a | planet:#5ac06a*1.2 moon@tr
+vegeta-planet | space #5a1a2a | planet:#d84a3a*1.2 comet@tr
+other-world | sky/gold | snakeway*1.2 halo:gold@t
+gt-hell | lava/red | bloodpool needletrees@rr devil@tr
+beerus-planet | space #3a2a5a | pyramid_planet
+tournament-arena | rift | ringround*1.2
+sacred-world-kais | field/purple #7a9ad8 | tree:#c86ab0 planet@tr planet:#6ac0e0@tl
+earth-gate | space | globe*1.2
+namek-moori-village | field/green #5a9ab8 | domehouses:#f4f4ec namektree@rr
+namek-guru-house | rocks/green #5a9ab8 | guruhouse*1.1
+namek-vegeta-landing | rocks/green #5a9ab8 | crater pod@c*.7
+namek-frieza-ship | rocks/green #5a9ab8 | spaceship_frieza
+namek-battlefield-plains | rocks/green #5a9ab8 | explosion namektree@ll namektree@rr
+namek-porunga-site | rocks/dark #5a9ab8 | beast/dragon:#3a9a5a@c dballs@b*1.6
+namek-final-battlefield | lava/red | rockpillars crack@t
+namek-cosmic-gate | space | planet portal@tr
+gt-space-gate | space | spaceship:#f4f0e4 planet@tr
+gt-earth-gate | space | globe*1.2
+gt-imecka | desert/purple | houses coin@tr
+gt-m2 | space #3a4a5a | planet:#8a94a8 gears@t
+gt-gelbo | space #5a3a5a | temple planet:#c86ab0@tr
+gt-beehay | rocks/purple | beast/insect:#7a5a9a@c
+gt-pital | space #2a5a6a | planet:#c8e8f0 plus:#e04a4a@c*.4
+gt-new-plant | city/red | skyline planet:#d84a3a@tr
+yardrat | rocks/purple #c87ab0 | domehouses:#e8a8c8 rings@tr
+new-namek | field/green #5a9ab8 | domehouses:#f4f4ec namektree@ll namektree@rr
+planet-vampa | rocks/storm | beast/insect:#6a5a4a@c wind@tr
+planet-cereal | field/sunset | ruins wheat@rr
+nameless-planet | space | planet:#8a8a7a*1.1 question@tr
+galactic-prison | space | fortress:#7a8aa8 bars@tr
+demon-realm | rocks/purple | castle_dark horns_big@t mushroom@rr
+future-earth | city/dark | skyline/broken fire@ll timemachine@rr
+ow-yemma | sky/gold | palace_yemma
+ow-snake-way | sky/gold | snakeway*1.3
+ow-princess-snake | sky/pink | palace_dome:#c86ab0 beast/snake:#6ac05a@rr
+ow-grand-kai | field/gold | arena boombox@rr planet@tr
+ow-cosmic-gate | space | portal*1.1
+lk-palace | sky/day | lookout_palace
+lk-time-chamber | white | hourglass door@rr hourglass@ll
+lk-korin-top | sky/day | beast/cat:white@c gourd@rr bean@tl
+lk-holy-land | forest/day | teepee feathers@tr pines@rr
+lk-return | space | globe portal@tr
+pp-ring | field/day | ringstage*1.5 trophy@t*1.5
+pp-prelims | hall #a87a5a | ringstage@l*.8 ringstage@r*.8 fist@t*1.4
+pp-gate | field/day | gate_tourn*1.1
+pp-port | shore/day | dock ship@rr palmtree@ll
+pp-return | space | globe portal@tr
+wc-capsule-hq | city/day | capsule_dome*1.2
+wc-gravity-room | room #c86a5a | gravity*1.1 num/100:white@t*1.4
+wc-lab | lab | radar gears@tr desk@bg*.7
+wc-garden | field/day | capsule_dome@bg*.7 beast/dino:#6aa85a@c*.8 flower@br*1.2
+wc-return | space | globe portal@tr
+zeno-palace | rift #5a7ad0 | palace_zeno
+sadala | space #5a2a3a | planet:#c87a5a*1.2
+u10-sacred-world | field/purple #8ab0a0 | temple cups_tea@tr
+`;
 export const arcs = `
 pilaf-saga | field/day | dball/4@up beast/dragon:#4aa84a@ur who/dbz-goku@wl who/dbz-bulma@wr
 tenkaichi-tournament | field/day | ringstage@c*1.5 who/dbz-goku@wl who/dbz-krillin@wr trophy@up

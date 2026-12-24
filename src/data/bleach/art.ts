@@ -139,7 +139,85 @@ karakura-group | none #d8702a | who/orihime@-104,-10,.54 who/uryu@104,-10,.54 wh
 urahara-shop | none #4a7a4a | who/urahara candy@br*1.5
 xcution | shield #26242e | letter/X:white cross_mark@b
 `;
-export const places = ``;
+export const places = `
+seireitei | town/day | tower:#f4f0e8*1.1 mansion@ll mansion@rr sokyoku@bg*.7
+zaraki | field/sunset | houses/broken katana@tr blood@tl
+inuzuri | field/sunset | houses/broken deadtree@rr
+junrinan | field/day | houses tree@rr
+hokutan | mountains/day | log_post tree@ll
+kukaku-house | field/day | cannonhouse
+real-karakura | field/day | skyline houses@rr
+reiokyu | sky/gold | palace_float*1.2
+dangai | rift #6a4a2a | tunnel lantern@tr
+karakura | town/day | building houses@ll houses@rr
+naruki | city/sunset | skyline
+garganta | rift #2a2a34 | rift_mouth*1.2
+las-noches | desert/night | whitedome*1.25
+menos-forest | cave #3a3a4a | quartztree@l quartztree@r hollowmask@c*.6
+gates-of-hell | lava/dark | biggate:#6a4a5a*1.1 skull@ll skull@rr
+karakura-return | sky/day | arrow_up:#ffffff houses@b*1.6
+kurosaki-clinic | town/day | hospital*.95 houses@rr
+karakura-high | field/day | school*1.1
+urahara-shop | town/day | shop_urahara candy@tr
+urahara-basement | rocks/day | rockpillars*1.1
+masaki-riverbank | field/storm | river*1.2 flower@br
+karakura-cemetery | field/mist | tombs tree@rr
+orihime-apartment | room #c8a07a | bed flower@tr bread@tl
+karakura-hospital | city/day | hospital*1.1 quincy_cross@tr
+visored-warehouse | town/sunset | warehouse hollowmask@tr
+karakura-field | field/purple | crater*1.2
+karakura-center | city/day | skyline station@b*1.6
+abandoned-hospital | town/dark | hospital soul@tr bars@b
+replica-karakura | city/mist | skyline mirror@tr
+pillar-ikkaku | city/day | pillar_guard fist@tr
+pillar-yumichika | city/day | pillar_guard peacock@tr
+pillar-kira | city/mist | pillar_guard hooksword@tr
+pillar-hisagi | city/sunset | pillar_guard scythe@tr
+seireitei-return | field/day | bigwall arrow_up:#ffffff@t
+division-1 | town/day #e8e0d0 | mansion:#f0e8d8 flower6:#c8a83a@t num/1:white@tr
+division-2 | town/night | mansion:#e8d8a0 bee@t num/2:white@tr
+division-3 | town/dawn | mansion:#d8d0e0 flower:#ffb84a@t num/3:white@tr
+division-4 | town/day | hospital plus:#4ac07a@t num/4:white@tr
+division-5 | town/dawn | mansion:#e8d8e0 bellflower:white@t num/5:white@tr
+division-6 | town/pink | mansion:#f0e0e4 petals@t num/6:white@tr
+division-7 | town/gold | mansion:#e0d0b0 beast/wolf:#c89a6a@t*1.2 num/7:white@tr
+division-8 | town/pink | mansion:#f8e0e8 cup@t num/8:white@tr
+division-9 | town/mist | mansion:#d8d8e0 papers@t num/9:white@tr
+division-10 | snow/day | mansion:#d8e8f0 snow:white@t num/10:white@tr
+division-11 | rocks/sunset | mansion:#c8b8a8 swords_crossed@t num/11:white@tr
+division-12 | lab #3a5a5a | pod_tank@l pod_tank@r vial@c*.7 num/12:white@tr
+division-13 | shore/day | mansion:#d8e8e0 snowdrop@t num/13:white@tr
+sokyoku-hill | rocks/sunset | sokyoku*1.2
+senzaikyu | rocks/day | tower:#f8f8f4*1.2
+sokyoku-training-ground | cave #7a5a4a | rockpillars pool/steam@br*1.4
+central-46 | hall #4a4a5a | screens_dark num/46:white@t*1.4
+muken | cave #1a1822 | chair_bound
+kuchiki-manor | town/pink | mansion*1.05 petals@t pool@br*1.2
+shino-academy | town/day | school katana@tr
+senkaimon | rift #8a7a4a | gate_slide
+hakutomon | town/day | bigwall gate_slide@c*.7 axe@tr
+silbern | ice/day | castle:#d8e8f8:#4a7ab8*1.1 quincy_cross@t
+hm-return | rift #2a2a34 | rift_mouth arrow_up:#ffffff@t
+hm-desert | desert/night #e8e8f0 | dunes:#e8e8f0 quartztree@rr
+las-noches-wall | desert/night #e8e8f0 | bigwall:#f4f4f8*1.15
+las-noches-corridors | hall #d8d8e0 | tunnel@l*.8 tunnel@r*.8 tunnel@c*.8
+orihime-quarters | room #c8c8d8 | bars@t*1.3 moon@tr sofa
+throne-room | hall #c8c8d4 | throne:#f0f0f4*1.1
+dome-summit | desert/night #e8e8f0 | whitedome moon@t
+grimmjow-arena | desert/day #f0ecdc | pillars_red@l pillars_red@r claws@t
+szayel-palace | lab #7a4a6a | pod_tank brain@tr
+aaroniero-palace | desert/night | tower:#e8e8f0 orb_black@tr
+las-noches-inner-desert | desert/day #f0ecdc | pillars_red*1.1
+wandenreich-camp | desert/night #e8e8f0 | tent:#f0f4ff quincy_cross@t fire@rr
+reiokyu-return | sky/gold | capsule_pillar arrow_up:#ffffff@t
+soul-king-palace | sky/gold | crystal_king
+kirinden | sky/gold | pool/steam palace_float@t*1.4
+gatonden | sky/gold | palace_float meat@bl*1.4 bowl@br*1.4
+hooden | sky/gold | anvil katana@tr palace_float@tl
+senjumaru-palace | sky/gold | loom palace_float@tr
+ichibe-palace | sky/gold | stairs brush@tr palace_float@t*1.4
+wahrwelt | sky/dark | castle:#d8e8f8:#3a5a9a quincy_cross@t*1.4 cloud@ll
+`;
 export const arcs = `
 agent | town/night | moon@tl*1.4 who/ichigo@wl who/rukia@wr
 ss-entry | town/day | gate@up*1.2 who/ichigo@wl beast/cat:#26242e:gold@wr*.8
