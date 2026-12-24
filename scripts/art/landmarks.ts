@@ -75,6 +75,34 @@ export const LANDMARKS: Record<string, Glyph> = {
   brain_tower: () => cel('M-70 0 H70 L50 124 H-50Z', '#e8ecf4', { k: 11, inside: L('M-60 40 H60 M-56 80 H56', '#6a9ac8', 7) }) + at(0, -56, 0.92, P('brain')) + two(tube('M60 20 C120 20 120 -40 70 -50', '#6a9ac8', 9)),
   egg_island: () => cel('M-146 100 C-90 74 90 74 146 100 C90 126 -90 126 -146 100Z', '#5aa84a', { k: 6 }) + at(0, -14, 0.92, P('egg_dome')) + at(-104, 60, 0.4, P('gears')) + at(104, 62, 0.4, P('factorydome')),
   fountain_city: () => cel('M-140 124 C-130 60 -90 60 -80 30 H80 C90 60 130 60 140 124Z', '#e8dcc0', { k: 10 }) + [[-90, 84], [-40, 70], [40, 70], [90, 84], [0, 96]].map(([x, y]) => at(x, y, 0.24, P('houses'))).join('') + at(0, -40, 0.86, P('fountain')),
+  /** Palazzo dell'Hokage: corpi tondi rossi a gradoni, tettoie gialle, disco con la fiamma. */
+  hokagetower: () => {
+    const red = '#d8583a', yellow = '#e8b040';
+    const tier = (y: number, w: number, h: number) => cel(`M${-w} ${y} C${-w * 0.5} ${y + 9} ${w * 0.5} ${y + 9} ${w} ${y} V${y + h} H${-w}Z`, red, { k: 12, w: 5 });
+    const eave = (y: number, w: number) => cel(`M${-w + 14} ${y - 16} C${-w * 0.5} ${y - 8} ${w * 0.5} ${y - 8} ${w - 14} ${y - 16} L${w} ${y + 4} C${w * 0.5} ${y + 14} ${-w * 0.5} ${y + 14} ${-w} ${y + 4}Z`, yellow, { k: 6, w: 4.6, inside: L([-0.75, -0.5, -0.25, 0, 0.25, 0.5, 0.75].map((t) => `M${w * t * 0.9} ${y - 16} L${w * t} ${y + 14}`).join(' '), dark(yellow, 0.35), 3.2) });
+    return [-108, 108].map((x) => at(x, 0, 1, cel('M-26 34 H26 V120 H-26Z', red, { k: 6, w: 4.6 }) + cel('M-36 36 C-30 10 -12 6 0 4 C12 6 30 10 36 36Z', yellow, { k: 5, w: 4.6 }) + wins([[-10, 56], [10, 56]], win, 12, 20))).join('')
+      + [-34, 0, 34].map((x) => cel(`M${x - 8} -72 L${x} ${x ? -106 : -126} L${x + 8} -72Z`, '#f0e8dc', { k: 3, w: 4.2 })).join('')
+      + tier(-76, 60, 52) + tier(-14, 82, 62) + eave(-18, 92) + tier(56, 98, 64) + eave(52, 112)
+      + wins([-60, -30, 30, 60].map((x) => [x, 4] as [number, number]), win, 14, 20) + wins([-76, -46, 46, 76].map((x) => [x, 76] as [number, number]), win, 15, 22) + door(0, 120, 36, 50)
+      + C(0, -44, 21, '#f8f0e0', 1, ` stroke="${INK}" stroke-width="4.6"`) + at(0, -44, 0.2, P('fire'));
+  },
+  /** Ristorante galleggiante: tre piani tondi verde acqua, vele a righe, prua a testa di pesce, ponti a pinna. */
+  baratie: () => {
+    const wall = '#a8dcc4', white = '#f8f4ea', red = '#d8503c', orange = '#f08a34';
+    const sail = (x: number, y: number, w: number, h: number) => cel(`M${x - w} ${y} H${x + w} C${x + w + 7} ${y + h * 0.5} ${x + w + 4} ${y + h * 0.8} ${x + w - 2} ${y + h} C${x + w * 0.4} ${y + h - 9} ${x - w * 0.4} ${y + h - 9} ${x - w + 2} ${y + h} C${x - w + 6} ${y + h * 0.6} ${x - w + 5} ${y + h * 0.3} ${x - w} ${y}Z`, white, { k: 4, w: 4.4, inside: [-0.62, 0.02, 0.66].map((t) => L(`M${x + w * t} ${y - 4} V${y + h + 6}`, '#f0b030', w * 0.3)).join('') }) + tube(`M${x - w - 6} ${y} H${x + w + 6}`, wood, 5);
+    const rail = (x: number, y: number, w: number) => cel(`M${x - w} ${y} H${x + w} v9 h${-2 * w}Z`, red, { k: 2, w: 3.8 });
+    const mast = (x: number, top: number, foot: number) => tube(`M${x} ${foot} V${top}`, '#5aa88a', 7) + cel(`M${x} ${top - 2} l24 7 l-24 9Z`, red, { k: 2, w: 3.6 });
+    return mast(-84, -112, 40) + sail(-84, -92, 27, 38) + mast(4, -152, 0) + sail(4, -132, 36, 44)
+      + cel('M-52 -44 H24 V-8 H-52Z', wall, { k: 7, w: 4.6 }) + wins([[-32, -34], [4, -34]], win, 14, 17) + cel('M-66 -42 L-44 -78 H16 L38 -42Z', red, { k: 6, w: 4.8 })
+      + cel('M-92 -8 H52 V36 H-92Z', wall, { k: 10, w: 4.8 }) + rail(-20, -10, 80) + wins([[-72, 6], [-40, 6], [18, 6]], win, 16, 20) + door(-11, 34, 20, 30, red)
+      + cel('M-122 36 H78 C80 66 74 88 62 104 H-104 C-116 88 -122 64 -122 36Z', wall, { k: 13, w: 5 }) + rail(-22, 34, 106) + wins([[-94, 54], [-60, 54], [-26, 54], [8, 54], [40, 54]], win, 17, 24)
+      + cel('M-150 88 C-90 76 40 76 88 88 L62 114 C0 124 -90 124 -128 112Z', '#e8cf9c', { k: 7, w: 5, inside: L('M-140 98 C-80 106 20 106 80 98', '#c8a86c', 3.4) })
+      + cel('M56 34 C70 14 104 12 128 34 C142 48 146 66 140 82 C130 104 86 112 58 98 C50 76 50 54 56 34Z', white, { k: 11, w: 5 })
+      + cel('M58 40 C52 58 52 78 58 96 L72 98 C66 78 66 54 72 32Z', '#f0b030', { k: 3, w: 4 })
+      + cel(`M136 40 C152 38 160 54 158 68 C156 84 144 92 134 88 C142 74 143 54 136 40Z`, orange, { k: 5, w: 4.6 })
+      + C(102, 52, 12, '#ffffff', 1, ` stroke="${INK}" stroke-width="4.4"`) + C(104, 52, 5.4, INK)
+      + cel('M84 16 L92 2 H116 L122 18Z', red, { k: 3, w: 4 });
+  },
   fishship: () => cel('M-134 30 C-110 110 110 110 134 30 C80 50 -80 50 -134 30Z', '#5a9a7a', { k: 12 }) + cel('M-80 -30 H60 V40 H-80Z', '#f0e0b8', { k: 7 }) + roof(-10, -26, 92, 30, '#c0503a') + cel('M104 34 C124 -10 150 -10 144 24 C140 50 120 56 104 50Z', '#5a9a7a', { k: 5 }) + C(128, 16, 6, INK) + wins([[-54, -6], [-10, -6], [34, -6]], win, 22, 24) + tube('M-10 -56 V-124', wood, 7) + cel('M-6 -122 C30 -130 50 -100 60 -112 V-76 C40 -70 20 -90 -6 -82Z', '#ffffff', { k: 6 }) + cel('M-134 34 L-150 0 L-116 20Z', '#5a9a7a', { k: 4 }),
   whaleship: () => cel('M-140 20 C-130 100 100 120 140 40 C146 10 130 -20 100 -16 H-110 C-130 -14 -142 0 -140 20Z', '#2f3444', { k: 14 }) + L('M-120 60 C-40 90 60 90 124 50', '#e8ecf4', 6) + C(98, 16, 8, '#ffffff') + [[-80, 0], [-20, 1], [40, 0]].map(([x, h]) => cel(`M${x - 30} ${-50 - h * 24} H${x + 24} V-14 H${x - 30}Z`, '#d8dce8', { k: 5, inside: L(`M${x - 30} -34 H${x + 24}`, '#6a7a94', 6) })).join('') + cel('M-140 16 C-164 -10 -160 -40 -144 -52 C-138 -30 -130 -10 -120 0Z', '#2f3444', { k: 4 }),
   ghostship: () => at(0, 0, 1, P('ship', '#4a4a5a', '#8a94a0', 'skull')) + F('M8 -92 L30 -60 L14 -40 L34 -14 L10 -20Z', '#3a4454', 0.7) + L('M-140 100 H-40 M10 112 H130 M-120 120 H20', '#ffffff', 11, 0.6),

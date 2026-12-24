@@ -184,7 +184,7 @@ organ-island | sea/day | island houses@0,-10,.5
 gecko-islands | sea/day | island beast/lizard:#6ab85a@tr*1.3
 syrup-village | field/day | mansion cliff@rr houses@ll
 mirror-ball-island | shore/night | ball_mirror palmtree@ll palmtree@rr
-baratie | sea/day | fishship*1.2
+baratie | sea/day | baratie@0,14,.98
 conomi-islands | sea/day | island@l island@r houses@c*.7
 cocoyashi-village | field/day | orangetrees houses@ll windmill_pin@tr
 arlong-park | shore/day | pagoda:#4a8ab8 fin:#6a9ac8@b*1.4 bigwall@bg*.6

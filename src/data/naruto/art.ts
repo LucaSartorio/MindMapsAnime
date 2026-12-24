@@ -215,7 +215,7 @@ export const emblems = `
 =faction-kaminarimon | hex #3a6ab8 | bolt:#ffe45a gear@b
 `;
 export const places = `
-konoha | town/day | monument@up*1.5 houses@l houses@r gate:#4a8a5a@c*.7
+konoha | town/day | monument@up*1.55 hokagetower@0,30,.72 houses@ll houses@rr tree@bl*.8 tree@br*.8
 suna | desert/day | domehouses domehouses@ll domehouses@rr
 kiri | shore/mist | tower houses@ll houses@rr
 iwa | rocks/day | rockpillars tower@ll houses@rr
@@ -256,7 +256,7 @@ sea | sea/day | island boat@rr
 claws | shore/sunset | claws@tr*1.5 island
 fangs | mountains/dawn | fangs@tr*1.4 houses
 ricefields | field/gold | ricefield houses@rr
-konoha-hokage-residence | town/day | domehouses:#d8583a*1.1 monument@up*1.2 tree@ll
+konoha-hokage-residence | town/day | monument@up*1.2 hokagetower*1.1 tree@ll tree@rr
 konoha-ichiraku | town/sunset | counter:#d8583a bowl@b*1.5 lantern@l*.6 lantern@r*.6
 konoha-academy | field/day | school*1.1 tree@ll swing@rr
 konoha-training-7 | field/day | log@l*.8 log_post log@r*.8 tree@rr
