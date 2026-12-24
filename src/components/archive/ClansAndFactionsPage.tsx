@@ -125,8 +125,6 @@ export function ClansAndFactionsPage({ dataset, resolved }: ClansAndFactionsPage
             kind="clan"
             id={f.id}
             name={name}
-            villageId={f.villageLocationId}
-            fit="cover"
           />
         ),
         onClick: () => openFactionModal(f.id),

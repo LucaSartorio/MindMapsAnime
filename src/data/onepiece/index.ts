@@ -5,10 +5,6 @@ import { onepieceBattles } from './battles';
 import { withBattles } from '../shared/battleKit';
 import { onepieceFamily } from './family';
 import { withFamily } from '../shared/familyKit';
-import { withAppearance } from '../shared/appearanceKit';
-import { withFruitLooks } from '../shared/fruitKit';
-import { onepieceFruitLooks } from './fruitLooks';
-import { onepieceAppearance } from './appearance';
 import { onepieceStructure } from './structure';
 import { withFactionExtras } from '../shared/factionKit';
 import type { Character, Faction, Jutsu, Location, PoneglyphRef, StoryArc, TimelineEvent, WorldDataset } from '@/types';
@@ -479,7 +475,7 @@ const factions: Faction[] = [
   return jutsuIds.length ? { ...f, jutsuIds } : f;
 });
 
-const onepieceBaseDataset: WorldDataset = withSourceNames(withEventTags(withFactionExtras(withFamily(withBattles({
+export const onepieceDataset: WorldDataset = withSourceNames(withEventTags(withFactionExtras(withFamily(withBattles({
   // Slug SEO pubblicati (congelati): vedi src/seo/slug.ts e `npm run seo:slugs`.
   seoSlugs: onepieceSlugs,
   world: onepiece,
@@ -515,9 +511,3 @@ const onepieceBaseDataset: WorldDataset = withSourceNames(withEventTags(withFact
 }, onepieceBattles), onepieceFamily, 'char-op-'), onepieceStructure), onepieceMarkerTags), onepieceNames);
 
 export { ONEPIECE_MAP_VIEWBOX } from './mapLevels';
-
-/** Aspetto dei personaggi (`appearance.ts`) e dei Frutti mostrati (`fruitLooks.ts`) per le immagini generate. */
-export const onepieceDataset: WorldDataset = withFruitLooks(
-  withAppearance(onepieceBaseDataset, onepieceAppearance, 'char-op-'),
-  onepieceFruitLooks,
-);

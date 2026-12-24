@@ -337,9 +337,8 @@ export function LocationDetailsModal({
           const assets = (location.assetIds ?? [])
             .map((id) => dataset.assets.find((a) => a.id === id))
             .filter((a): a is NonNullable<typeof a> => !!a);
-          const slots = assets.length > 0 ? assets : [null, null, null];
+          const slots = assets.length > 0 ? assets : [null];
           return slots.map((a, i) => {
-            const entityId = i === 0 ? location.id : `${location.id}-${i + 1}`;
             return (
               <button
                 key={a?.id ?? i}
@@ -348,7 +347,7 @@ export function LocationDetailsModal({
                   setLightbox(
                     a?.url
                       ? { url: a.url, name: a.name }
-                      : { entityId, name: locName },
+                      : { entityId: location.id, name: locName },
                   )
                 }
                 className="aspect-square w-full overflow-hidden rounded-lg border border-line transition hover:border-interactive focus:outline-none focus:ring-2 focus:ring-focus"
@@ -363,10 +362,8 @@ export function LocationDetailsModal({
                 ) : (
                   <EntityImage
                     kind="location"
-                    id={entityId}
+                    id={location.id}
                     name={locName}
-                    villageId={location.id}
-                    locationType={location.type}
                   />
                 )}
               </button>
@@ -431,9 +428,6 @@ export function LocationDetailsModal({
           kind="location"
           id={location.id}
           name={locName}
-          villageId={location.id}
-          locationType={location.type}
-          fit="cover"
         />
       }
       eyebrow={
@@ -534,8 +528,6 @@ export function LocationDetailsModal({
             kind="location"
             id={lightbox.entityId}
             name={lightbox.name}
-            villageId={location.id}
-            locationType={location.type}
           />
         ) : null}
       </ImageLightbox>

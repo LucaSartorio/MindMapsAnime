@@ -1,4 +1,5 @@
 /** Disegni di tecniche, stemmi, luoghi e archi. Formato: `scripts/art/compose.ts`. */
+export const prefixes = { character: 'char-sl-', jutsu: 'tec-sl-', clan: 'faction-sl-', location: 'loc-sl-', arc: 'arc-sl-' };
 export const abilities = `
 the-system | dark #1f5ac8 | sys_window:#5ab8ff
 level-up-ability | aura #2a6ad8 | arrow_up:#6ad0ff letter/LV:white@br*1.6 sparkle:#a8e8ff@tl

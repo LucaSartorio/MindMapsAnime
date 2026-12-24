@@ -1,7 +1,6 @@
-import type { CharacterAppearance } from '../../src/types';
 
 /**
- * Formato compatto degli aspetti (`src/data/<mondo>/appearance.ts`), una riga per personaggio:
+ * Formato compatto degli aspetti (`src/data/<mondo>/looks.ts`), una riga per personaggio:
  *
  *   id | capelli acconciatura | abito colore[/secondario[/dettagli]] | volto occhi sopracciglia bocca [naso] | occhi pelle [accento] | segni…
  *
@@ -9,7 +8,18 @@ import type { CharacterAppearance } from '../../src/types';
  * - acconciatura: `fronte+retro` o un nome unico (`scripts/art/hair.ts`). Volto animale: `beast:<forma>` al posto del volto.
  * - segni: elenco separato da spazi; `eyes2= hair2= fur= eyeL= eyeR=` per le asimmetrie; `-` = valore predefinito.
  */
-export interface Look extends CharacterAppearance { unsure?: boolean; /** Colore del bianco dell'occhio (es. occhi neri dei ghoul/hollow). */ sclera?: string }
+export interface LookFace { shape?: string; eyes?: string; eyeL?: string; eyeR?: string; brows?: string; nose?: string; mouth?: string }
+export interface Look {
+  /** I colori sono nomi della palette (`palette.ts`) o hex. */
+  hair?: string; hair2?: string; hairStyle?: string;
+  eyes?: string; eyes2?: string; skin?: string; accent?: string; fur?: string;
+  /** Colore del bianco dell'occhio (es. occhi neri dei ghoul/hollow). */
+  sclera?: string;
+  clothes?: string; outfit?: string; outfit2?: string; outfit3?: string;
+  marks?: string[]; species?: 'beast'; face?: LookFace;
+  /** Aspetto non documentato con certezza. */
+  unsure?: boolean;
+}
 
 export function parseLooks(text: string, prefix: string): Map<string, Look> {
   const out = new Map<string, Look>();

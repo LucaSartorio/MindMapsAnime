@@ -42,9 +42,6 @@ function JutsuCardComponent({ jutsu, dataset, active, onSelect }: JutsuCardProps
             kind="jutsu"
             id={jutsu.id}
             name={name}
-            chakraNature={jutsu.chakraNature?.[0]}
-            ability={jutsu}
-            fit="cover"
           />
         </div>
         <div className="min-w-0 flex-1">

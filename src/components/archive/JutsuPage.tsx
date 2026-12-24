@@ -129,9 +129,6 @@ export function JutsuPage({ dataset, resolved }: JutsuPageProps) {
             kind="jutsu"
             id={j.id}
             name={n}
-            chakraNature={j.chakraNature?.[0]}
-            ability={j}
-            fit="cover"
           />
         ),
         onClick: () => openJutsuModal(j.id),

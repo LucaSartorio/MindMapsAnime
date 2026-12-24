@@ -13,7 +13,7 @@ export type NameMap = { en: string } & Partial<Record<Exclude<SupportedLocale, '
  * file su disco: `scripts/vite/homeDataPlugin.ts` lo trasforma in import `?url`).
  *  - `image`: immagine reale esistente (drop-in del luogo/personaggio o artwork del mondo), intera;
  *  - `map`: anteprima della mappa del mondo, ritagliata attorno a `focus` (frazioni 0–1 del piano del luogo);
- *  - `placeholder`: segnaposto SVG del progetto (ritratto composto o motivo del mondo), generato al build.
+ *  - `placeholder`: disegno SVG dell'entità (`scripts/art/`), generato al build.
  */
 export interface DiscoverImage {
   kind: 'image' | 'map' | 'placeholder';

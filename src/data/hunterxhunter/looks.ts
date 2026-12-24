@@ -12,7 +12,7 @@ biscuit|blond bangs+twin_drills|dress #d8408a/white/red|round big thin smile|pin
 kite|white slick+long|coat #7a8a6a/#3a5a8a|long narrow thin neutral|black pale|cap:#5a6ab0
 mito|#e87a3a side+bun|dress #e8a0a8/white|female big thin smile|brown fair|
 silva|white widow+long_wavy|tank #4a3a7a|square sharp thick frown|blue fair|
-zeno|white slick+swept_up|robe #4a3a8a/white|long narrow thick smirk|blue light|long_beard_none curled_mustache goatee wrinkles
+zeno|white slick+swept_up|robe #4a3a8a/white|long narrow thick smirk|blue light| curled_mustache goatee wrinkles
 kikyo|black bangs+buns_big|dress purple/white|female none none lips|black pale|cyber_visor bandage_head hat:#6a3a7a
 milluki|black slick+nape|tshirt #e8c84a|fat small thin frown|black light|
 alluka|black bangs+long|kimono #d8a0b8/#c83a5a|round big thin smile|blue fair|headscarf_beads

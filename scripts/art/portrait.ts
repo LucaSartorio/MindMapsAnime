@@ -11,7 +11,7 @@ import { backdrop, pickTint } from './backdrop';
 export interface PortraitSpec { world: string; id: string; look: Look }
 
 const FLAGS = new Set(['pointy_ears', 'cyclops', 'child', 'slim', 'big_body', 'cards', 'dropped']);
-/** Controllo dei dati: un nome sbagliato in `appearance.ts` ferma il build, mai un ritratto incompleto. */
+/** Controllo dei dati: un nome sbagliato in `looks.ts` ferma il build, mai un ritratto incompleto. */
 function check(world: string, id: string, look: Look) {
   const bad = (what: string, v: string) => { throw new Error(`entity-art: ${world}/${id}: ${what} sconosciuto "${v}"`); };
   for (const m of (look.marks ?? []).map((x) => x.split(':')[0])) if (!FLAGS.has(m) && !SKIN_MARKS[m] && !OVER_MARKS[m] && !BODY_MARKS[m] && !BEHIND_MARKS[m]) bad('segno', m);

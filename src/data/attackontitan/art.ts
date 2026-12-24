@@ -1,4 +1,5 @@
 /** Disegni di tecniche, stemmi, luoghi e archi. Formato: `scripts/art/compose.ts`. */
+export const prefixes = { character: 'char-aot-', jutsu: 'tit-aot-', clan: 'faction-aot-', location: 'loc-aot-', arc: 'arc-aot-' };
 export const abilities = `
 founding-titan | rays #b88a4a | tree_light:#d8f0ff@c*1.1 titan_long:#e0b896@c*.9
 attack-titan | speed #3a6a4a | who/eren{hair=darkbrown;style=wild;skin=#c89a78;eyes=#4ae0a0;look=sharp;mouth=teeth;clothes=shirtless;-;+pointy_ears;+cheek_stripe}

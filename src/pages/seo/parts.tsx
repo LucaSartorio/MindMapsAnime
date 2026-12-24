@@ -7,8 +7,10 @@ import { entityRefLabel } from '@/lib/graphRefs';
 import { getLocalizedText } from '@/utils/localization';
 import { useLocaleStore } from '@/store/useLocaleStore';
 import { Breadcrumbs } from '@/components/seo/Breadcrumbs';
+import { EntityImage } from '@/components/common/EntityImage';
 import { SectionHeading } from '@/components/seo/SectionHeading';
 import { cn } from '@/lib/cn';
+import type { EntityImageKind } from '@/utils/entityImage';
 import { refPath } from '@/seo/links';
 import type { ResolvedPage } from '@/seo/metadata';
 import { aboutCorrectionsPath, categoryPath, timelinePath } from '@/seo/paths';
@@ -159,7 +161,8 @@ export function LinkCards({
   items,
   list,
 }: {
-  items: { key: string; href: string; title: string; description?: string; meta?: string }[];
+  /** `image`: tipo di entità di cui mostrare il disegno (id = `key`). */
+  items: { key: string; href: string; title: string; description?: string; meta?: string; image?: EntityImageKind }[];
   /** Vista a elenco (una colonna): stesso markup, altra griglia. */
   list?: boolean;
 }) {
@@ -171,8 +174,17 @@ export function LinkCards({
             to={it.href}
             className="block h-full rounded-xl border border-line bg-surface p-4 transition hover:border-wa-ui"
           >
-            <span className="block font-sans text-base font-bold text-fg-strong">{it.title}</span>
-            {it.meta && <span className="block text-[11px] font-mono uppercase tracking-wide text-wa-text mt-0.5">{it.meta}</span>}
+            <span className="flex items-center gap-3">
+              {it.image && (
+                <span className="block h-12 w-12 shrink-0 overflow-hidden rounded-lg bg-surface-raised">
+                  <EntityImage kind={it.image} id={it.key} name={it.title} />
+                </span>
+              )}
+              <span className="block min-w-0 flex-1">
+                <span className="block font-sans text-base font-bold text-fg-strong">{it.title}</span>
+                {it.meta && <span className="block text-[11px] font-mono uppercase tracking-wide text-wa-text mt-0.5">{it.meta}</span>}
+              </span>
+            </span>
             {it.description && (
               <span className="block text-sm text-fg leading-relaxed mt-1.5 line-clamp-3">{it.description}</span>
             )}

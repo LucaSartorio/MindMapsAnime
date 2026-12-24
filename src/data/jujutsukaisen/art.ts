@@ -1,4 +1,5 @@
 /** Disegni di tecniche, stemmi, luoghi e archi. Formato: `scripts/art/compose.ts`. */
+export const prefixes = { character: 'char-jjk-', jutsu: 'tec-jjk-', clan: 'faction-jjk-', location: 'loc-jjk-', arc: 'arc-jjk-' };
 export const abilities = `
 cursed-energy | dark #2a4a9a | blackfire:#3a6ae0 fist:#f0d0b8@0,40,.7
 reverse-cursed-technique | aura #c8d8e8 | plus:#7ae0b0 swap:#ffffff@b*1.2

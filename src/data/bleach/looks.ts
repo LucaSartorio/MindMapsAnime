@@ -139,7 +139,7 @@ quilge|#6a4a2a slick|uniform white/#26242e|long narrow thin neutral|black light|
 mask|- none|cape white/#c83a3a|square round none grin|black tan|wrestler_star big_mustache
 cang-du|black slick+braid|uniform white/#26242e|male narrow thick neutral|red light|mask_lower:#c8ccd8 cheek_scar_lines
 bg9|- none|robot charcoal/-/red|square none none none|red #4a4a58|helmet_full:#4a4a58
-driscoll|- none|uniform white/#26242e|square small thick grin big|black tan|beard_none earrings scars
+driscoll|- none|uniform white/#26242e|square small thick grin big|black tan|earrings scars
 royd|- none|uniform white/#26242e|long blank none neutral|gray pale|forehead_tattoo
 gremmy|blond side+nape|cloak white|round calm thin smile|pink pale|hood_down
 candice|#a8d068 slick+long_wavy|uniform white/#26242e|female sharp thin smirk|green light|earrings

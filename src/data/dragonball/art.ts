@@ -1,4 +1,5 @@
 /** Disegni di tecniche, stemmi, luoghi e archi. Formato: `scripts/art/compose.ts`. */
+export const prefixes = { character: 'char-', jutsu: 'jutsu-dbz-', clan: 'faction-dbz-', location: 'loc-dbz-', arc: 'arc-dbz-' };
 export const abilities = `
 kamehameha | speed #1f5fc0 | who/dbz-goku@-90,40,.62 beam:#6ad0ff@66,10,1.2 orb:#a8ecff@-6,34,.55
 genkidama | rays #2a7ad8 | orb:#7ad8ff@0,-52,1.5 who/dbz-goku@0,120,.5

@@ -559,118 +559,6 @@ export interface CharacterTransformation {
   canonStatus?: CanonStatus;
 }
 
-/** Capigliature note del ritratto (stringa libera: un id ignoto ricade su `short`). */
-export type HairStyle =
-  | 'short'
-  | 'spiky'
-  | 'saiyan'
-  | 'messy'
-  | 'swept'
-  | 'long'
-  | 'long_spiky'
-  | 'hime'
-  | 'bob'
-  | 'ponytail'
-  | 'bun'
-  | 'twin_tails'
-  | 'slick'
-  | 'buzz'
-  | 'mohawk'
-  | 'afro'
-  | 'bald'
-  | 'dome'
-  | 'crest';
-
-/** Segni distintivi / accessori del ritratto (stringa libera: un id ignoto è ignorato). */
-export type PortraitMark =
-  | 'headband'
-  | 'strawhat'
-  | 'hat'
-  | 'bandana'
-  | 'goggles'
-  | 'glasses'
-  | 'sunglasses'
-  | 'eyepatch'
-  | 'blindfold'
-  | 'mask_lower'
-  | 'scar_eye'
-  | 'scar_cheek'
-  | 'scar_nose'
-  | 'stitches'
-  | 'whiskers'
-  | 'cheek_marks'
-  | 'eye_lines'
-  | 'forehead_mark'
-  | 'forehead_tattoo'
-  | 'third_eye'
-  | 'horns'
-  | 'antennae'
-  | 'animal_ears'
-  | 'halo'
-  | 'crown'
-  | 'earrings'
-  | 'beard'
-  | 'mustache'
-  | 'fur_collar'
-  | 'bone_fragment'
-  | 'split_face'
-  | 'cyclops';
-
-/**
- * Aspetto simbolico di un personaggio, da cui si compone il ritratto SVG.
- * I colori sono nomi della palette (`PORTRAIT_COLORS` in `src/lib/portrait.ts`,
- * es. `black`, `blond`, `tan`) o hex. Tutto facoltativo.
- */
-export interface CharacterAppearance {
-  hair?: string;
-  hairStyle?: HairStyle | (string & {});
-  eyes?: string;
-  skin?: string;
-  outfit?: string;
-  /** Colore di cappelli, fasce, segni sul viso… */
-  accent?: string;
-  marks?: (PortraitMark | (string & {}))[];
-  /** `beast`: testa animale (pelo = `hair`); default umanoide. */
-  species?: 'humanoid' | 'beast';
-  /**
-   * Ritratto DETTAGLIATO (se presente): volto anime con occhi/sopracciglia/naso/
-   * bocca propri del personaggio, abiti veri e capigliatura disegnata a mano.
-   * Destra/sinistra (`eyeL`/`eyeR`) sono dal punto di vista di chi guarda.
-   */
-  face?: PortraitFace;
-  /** Abito: vest_open, robe, tank, overalls, suit, tshirt, coat, cloak, haori, jacket… */
-  clothes?: string;
-  /** Colori secondari dell'abito (camicia, cravatta, fodera…). */
-  outfit2?: string;
-  outfit3?: string;
-  /** Sagome dei capelli disegnate a mano (path SVG nel viewBox 100×100): davanti e dietro la testa. */
-  hairFront?: string;
-  hairBack?: string;
-  /** Ciocche: linee interne dei capelli (path SVG, solo tratto). */
-  hairDetail?: string;
-  /** Secondo colore dei capelli, sulla metà destra (capelli bicolore). */
-  hair2?: string;
-  /** Colore dell'occhio di destra quando differisce dal sinistro (es. Sharingan + Rinnegan). */
-  eyes2?: string;
-  /** Colore del collo di pelliccia (`fur_collar`), se diverso da `accent`. */
-  fur?: string;
-}
-
-export interface PortraitFace {
-  /** male (default) · female · round · square · long */
-  shape?: string;
-  /** round · sharp · big · small · narrow · closed · hidden */
-  eyes?: string;
-  eyeL?: string;
-  eyeR?: string;
-  /** normal · thick · angry · thin · raised · spiral · none */
-  brows?: string;
-  /** small · long · flat · none */
-  nose?: string;
-  /** grin · smile · neutral · smirk · lips · open */
-  mouth?: string;
-}
-
 export interface Character extends SeoSlugFields {
   id: string;
   worldId: string;
@@ -759,11 +647,6 @@ export interface Character extends SeoSlugFields {
   parents?: string[];
   /** Coniugi / compagni con cui ha avuto figli. */
   spouses?: string[];
-  /**
-   * Aspetto per il ritratto SVG generato (nessuna immagine reale): colori e
-   * capigliatura simbolici, scritti in `src/data/<world>/appearance.ts`.
-   */
-  appearance?: CharacterAppearance;
   /** Alleati ricorrenti */
   allies?: string[];
   /** Nemici principali */
@@ -1031,7 +914,7 @@ export interface Team {
 
 /**
  * Illustrazione di un'abilità a forma di frutto/oggetto (One Piece: i Frutti del
- * Diavolo), disegnata da `FruitArt`. Forme e dettagli sono id noti al renderer
+ * Diavolo), disegnata al build da `scripts/art/fruit.ts`. Forme e dettagli sono id noti al renderer
  * (stringa libera: un id ignoto ricade su `round` / viene ignorato).
  */
 export interface FruitLook {
@@ -1086,8 +969,6 @@ export interface Jutsu extends SeoSlugFields {
   /** Macro-serie / blocchi narrativi in cui appare la tecnica. */
   series?: Series[];
   tags?: string[];
-  /** Aspetto illustrato (frutto) per l'immagine generata, quando è noto. */
-  fruit?: FruitLook;
 }
 
 /* ------------------------------ World Config ------------------------------ */

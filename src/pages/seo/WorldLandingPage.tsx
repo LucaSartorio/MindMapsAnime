@@ -325,6 +325,7 @@ export function WorldLandingPage({ resolved, dataset }: { resolved: ResolvedPage
         <LinkCards
           items={mainPlaces.map((l) => ({
             key: l.id,
+            image: 'location',
             href: href('locations', l.id),
             title: getEntityDisplayName(l, locale),
             meta: getLocationTypeLabel(l.type, locale) || humanizeId(l.type),
@@ -337,6 +338,7 @@ export function WorldLandingPage({ resolved, dataset }: { resolved: ResolvedPage
         <LinkCards
           items={mainCharacters.map((c) => ({
             key: c.id,
+            image: 'character',
             href: href('characters', c.id),
             title: getEntityDisplayName(c, locale),
             description: short(c.shortDescription),
@@ -377,6 +379,7 @@ export function WorldLandingPage({ resolved, dataset }: { resolved: ResolvedPage
           <LinkCards
             items={featuredFactions.map((f) => ({
               key: f.id,
+              image: 'clan',
               href: href('factions', f.id),
               title: getEntityDisplayName(f, locale),
               meta: getFactionTypeLabel(String(f.type), locale) || humanizeId(String(f.type)),
@@ -391,6 +394,7 @@ export function WorldLandingPage({ resolved, dataset }: { resolved: ResolvedPage
           <LinkCards
             items={abilities.map((j) => ({
               key: j.id,
+              image: 'jutsu',
               href: href('abilities', j.id),
               title: getEntityDisplayName(j, locale),
               description: short(j.shortDescription),

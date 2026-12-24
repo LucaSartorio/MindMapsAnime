@@ -1,4 +1,5 @@
 /** Disegni di tecniche, stemmi, luoghi e archi. Formato: `scripts/art/compose.ts`. */
+export const prefixes = { character: 'char-', jutsu: 'jutsu-', clan: '', location: 'loc-', arc: 'arc-' };
 export const abilities = `
 kage-bunshin | speed #e0701a | who/naruto@-100,-20,.5 who/naruto@100,-20,.5 who/naruto@0,40,.7 smoke:white@bl smoke:white@br
 bunshin | plain #6a8ab8 | persons:#a8c8e8 smoke:white@b*1.5

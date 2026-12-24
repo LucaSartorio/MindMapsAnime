@@ -73,6 +73,7 @@ export function DirectoryPage({
                 list={view === 'list'}
                 items={list.map((l) => ({
                   key: l.id,
+                  image: 'location',
                   href: entityPath(lang, dataset, 'locations', l.id)!,
                   title: getEntityDisplayName(l, locale),
                   meta: getLocationTypeLabel(l.type, locale) || humanizeId(l.type),

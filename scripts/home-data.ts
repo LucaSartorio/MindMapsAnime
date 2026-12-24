@@ -7,17 +7,14 @@
  * disponibili come `validate-data.ts` (registro + overlay es/fr).
  *
  * Immagini: ogni campo immagine contiene `asset:<percorso assoluto>`; il plugin lo trasforma in un import `?url`
- * (file con hash in `dist/assets`, scaricato solo da chi lo mostra). L'unica scrittura su disco sono i segnaposto SVG
- * delle tessere Discover (`node_modules/.cache/animapverse/discover-art/<sha>.svg`): lo stesso `EntityImage` delle
- * schede, reso al build con un server Vite in-process (serve `import.meta.glob`), così la home non carica il codice
- * dei ritratti.
+ * (file con hash in `dist/assets`, scaricato solo da chi lo mostra). L'unica scrittura su disco sono i disegni SVG
+ * delle tessere Discover (`node_modules/.cache/animapverse/discover-art/<sha>.svg`), gli stessi delle schede
+ * (`scripts/art/`).
  */
 import { createHash } from 'node:crypto';
 import { existsSync, mkdirSync, readFileSync, statSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { createElement } from 'react';
-import { renderToStaticMarkup } from 'react-dom/server';
 import type { Character, Location, WorldDataset } from '../src/types';
 import { SUPPORTED_LOCALES, type SupportedLocale } from '../src/types/i18n';
 import { animeWorlds } from '../src/data/worlds';
@@ -26,6 +23,7 @@ import { getEntityDisplayName, getLocalizedText } from '../src/utils/localizatio
 import { entitySlug } from '../src/seo/slug';
 import { worldAccentVars } from '../src/lib/worldAccents';
 import { imageSize } from './image-size';
+import { loadWorldArt, type WorldArt as EntityArt } from './art/render';
 import { SEO_LOCALES, worldHasSeoLocale } from '../src/seo/config';
 import { entityPath } from '../src/seo/paths';
 import { isIndexable, resolveSeoPath } from '../src/seo/metadata';
@@ -166,42 +164,8 @@ function dropIn(slug: string, folder: 'characters' | 'locations', id: string): s
   return null;
 }
 
-type Renderer = (props: Record<string, unknown>) => string;
-let renderer: Promise<{ render: Renderer; close: () => Promise<void> }> | undefined;
-
-/** `EntityImage` caricato con un server Vite in-process (risolve `import.meta.glob` e l'alias `@/`). */
-function getRenderer() {
-  renderer ??= (async () => {
-    const { createServer } = await import('vite');
-    const vite = await createServer({
-      root: ROOT,
-      configFile: false,
-      logLevel: 'error',
-      appType: 'custom',
-      server: { middlewareMode: true, hmr: false, watch: null },
-      resolve: { alias: { '@': join(ROOT, 'src') } },
-      esbuild: { jsx: 'automatic' },
-      optimizeDeps: { noDiscovery: true, include: [] },
-    });
-    const mod = (await vite.ssrLoadModule('/src/components/common/EntityImage.tsx')) as {
-      EntityImage: (p: Record<string, unknown>) => unknown;
-    };
-    return {
-      render: (props) => renderToStaticMarkup(createElement(mod.EntityImage as never, props as never)),
-      close: () => vite.close(),
-    };
-  })();
-  return renderer;
-}
-
-/** Segnaposto SVG autonomo (stesso disegno delle schede), scritto una volta per contenuto in `PLACEHOLDER_DIR`. */
-async function placeholder(props: Record<string, unknown>): Promise<DiscoverImage> {
-  const { render } = await getRenderer();
-  const svg = render(props).replace(
-    /^<svg ([^>]*?)class="[^"]*" role="img" aria-label="[^"]*">/,
-    '<svg xmlns="http://www.w3.org/2000/svg" width="400" height="400" $1>',
-  );
-  if (!svg.startsWith('<svg xmlns=')) throw new Error(`home-data: unexpected EntityImage markup for ${String(props.id)}`);
+function drawing(art: EntityArt, kind: 'character' | 'location', id: string): DiscoverImage {
+  const svg = art.render(kind, id);
   const file = join(PLACEHOLDER_DIR, `${createHash('sha256').update(svg).digest('hex').slice(0, 16)}.svg`);
   if (!existsSync(file)) {
     mkdirSync(PLACEHOLDER_DIR, { recursive: true });
@@ -287,6 +251,7 @@ async function main() {
       .sort((a, b) => (a.id < b.id ? -1 : 1))
       .slice(0, PER_KIND_CAP);
 
+    const entityArt = await loadWorldArt(w.slug, d);
     const entry = (kind: DiscoverEntry['kind'], e: Character | Location, image: DiscoverImage): DiscoverEntry => ({
       worldId: w.id,
       kind,
@@ -295,20 +260,13 @@ async function main() {
       names: nameMap((l) => getEntityDisplayName(e, l)),
       image,
     });
-    // Personaggio: immagine reale esistente, altrimenti il segnaposto delle schede (ritratto composto se ha `appearance`).
+    // Personaggio: immagine reale esistente, altrimenti il disegno delle schede.
     const characterImage = async (c: Character): Promise<DiscoverImage> => {
       const real = dropIn(w.slug, 'characters', c.id);
       if (real) return { kind: 'image', src: asset(real) };
-      return placeholder({
-        kind: 'character',
-        id: `${c.id}~home`,
-        name: getEntityDisplayName(c, 'en'),
-        worldSlug: w.slug,
-        villageId: c.villageLocationId,
-        appearance: c.appearance,
-      });
+      return drawing(entityArt, 'character', c.id);
     };
-    // Luogo: immagine reale esistente → ritaglio della mappa principale attorno al pin → segnaposto delle schede.
+    // Luogo: immagine reale esistente → ritaglio della mappa principale attorno al pin → disegno delle schede.
     const locationImage = async (l: Location): Promise<DiscoverImage> => {
       const real = dropIn(w.slug, 'locations', l.id);
       if (real) return { kind: 'image', src: asset(real) };
@@ -319,8 +277,7 @@ async function main() {
           return { kind: 'map', src: asset(preview), focus: { x: Math.round(x * 1000) / 1000, y: Math.round(y * 1000) / 1000 } };
         }
       }
-      // Id con suffisso: `EntityImage` non deve riprendere un drop-in scartato perché oltre il tetto di peso.
-      return placeholder({ kind: 'location', id: `${l.id}~home`, name: getEntityDisplayName(l, 'en'), worldSlug: w.slug, locationType: l.type });
+      return drawing(entityArt, 'location', l.id);
     };
     for (const c of chars) {
       const e = entry('character', c, await characterImage(c));
@@ -333,7 +290,6 @@ async function main() {
     }
     for (const l of locs) pool.locations.push(entry('location', l, await locationImage(l)));
   }
-  if (renderer) await (await renderer).close();
 
   const heroWorldId = pickHeroWorldId(pool.worldIds, day);
   const data: HomeData = {

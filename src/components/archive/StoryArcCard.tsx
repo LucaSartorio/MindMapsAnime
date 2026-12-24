@@ -2,6 +2,7 @@ import { memo } from 'react';
 import type { StoryArc, WorldDataset } from '@/types';
 import { Badge } from '@/components/common/Badge';
 import { CanonPill, ReferencePill } from '@/components/common/StatusPill';
+import { EntityImage } from '@/components/common/EntityImage';
 import { cn } from '@/lib/cn';
 import { CardLink } from '@/components/seo/CardLink';
 import { entityPath } from '@/seo/paths';
@@ -47,7 +48,12 @@ function StoryArcCardComponent({
         <span className="font-bold text-wa-text">#{arc.order}</span>
         {saga && <span>{saga}</span>}
       </div>
-      <h3 className="font-sans text-base font-bold leading-tight text-fg-strong">{name}</h3>
+      <div className="flex items-center gap-3">
+        <div className="relative h-12 w-12 shrink-0 overflow-hidden rounded-lg bg-surface-raised">
+          <EntityImage kind="arc" id={arc.id} name={name} />
+        </div>
+        <h3 className="min-w-0 flex-1 font-sans text-base font-bold leading-tight text-fg-strong">{name}</h3>
+      </div>
         <p className="text-sm leading-relaxed text-fg line-clamp-3">
           {getLocalizedText(arc.description, locale)}
         </p>

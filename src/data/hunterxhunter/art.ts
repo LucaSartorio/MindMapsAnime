@@ -1,4 +1,5 @@
 /** Disegni di tecniche, stemmi, luoghi e archi. Formato: `scripts/art/compose.ts`. */
+export const prefixes = { character: 'char-hxh-', jutsu: 'jutsu-hxh-', clan: 'faction-hxh-', location: 'loc-hxh-', arc: 'arc-hxh-' };
 export const abilities = `
 nen | aura #3a9a6a | who/gon{+aura:#c8f0a0} orb:#e0ffc0@br*1.3
 ten | aura #5a9ac8 | person:#4a6a8a@c*.8 barrier:#c8ecff

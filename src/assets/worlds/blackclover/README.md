@@ -1,6 +1,6 @@
 # Black Clover — immagini delle entità (drop-in)
 
-`EntityImage` mostra un placeholder SVG generato localmente finché non trova
+`EntityImage` mostra il disegno generato al build (`scripts/art/`) finché non trova
 un file **con lo stesso nome dell'id dell'entità** in una di queste cartelle:
 
 ```
@@ -25,4 +25,4 @@ lì per il piano coordinate).
 
 Non aggiungere qui immagini ufficiali del manga o dell'anime: il mondo di
 Black Clover è © Yūki Tabata / Shueisha. Usa solo materiale di cui hai il
-diritto d'uso, oppure lascia i placeholder generati localmente.
+diritto d'uso, oppure lascia i disegni generati al build.

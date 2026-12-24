@@ -1,4 +1,5 @@
 /** Disegni di tecniche, stemmi, luoghi e archi. Formato: `scripts/art/compose.ts`. */
+export const prefixes = { character: 'char-bl-', jutsu: 'zan-bl-', clan: 'faction-bl-', location: 'loc-bl-', arc: 'arc-bl-' };
 export const abilities = `
 zangetsu | speed #2a4a8a | cleaver:#c6cdd9 moon:#a8d0ff@tl*1.3
 sode-no-shirayuki | plain #7ab0d8 | katana:white ribbon_swirl:white@c*.9 snow@tl snow@br

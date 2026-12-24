@@ -57,9 +57,6 @@ export function JutsuDetailsModal({ dataset, jutsuId }: JutsuDetailsModalProps) 
           kind="jutsu"
           id={jutsu.id}
           name={getLocalizedText(jutsu.localizedName, locale) || jutsu.name}
-          chakraNature={jutsu.chakraNature?.[0]}
-          ability={jutsu}
-          fit="cover"
         />
       }
       eyebrow={t('modals.jutsu', { term: getAbilityTerm(world, locale) })}

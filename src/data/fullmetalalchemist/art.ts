@@ -1,4 +1,5 @@
 /** Disegni di tecniche, stemmi, luoghi e archi. Formato: `scripts/art/compose.ts`. */
+export const prefixes = { character: 'char-fma-', jutsu: 'tec-fma-', clan: 'faction-fma-', location: 'loc-fma-', arc: 'arc-fma-' };
 export const abilities = `
 equivalent-exchange | rays #b8983a | scale:gold
 transmutation-circle | aura #3a8ac8 | alchemy:#a8e8ff bolts:#d8f8ff@c*1.1

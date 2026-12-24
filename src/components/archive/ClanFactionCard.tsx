@@ -43,8 +43,6 @@ function ClanFactionCardComponent({
             kind="clan"
             id={faction.id}
             name={name}
-            villageId={faction.villageLocationId}
-            fit="cover"
           />
         </div>
         <div className="min-w-0 flex-1">

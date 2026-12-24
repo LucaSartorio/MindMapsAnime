@@ -146,9 +146,6 @@ export function CharacterDetailsModal({
           kind="character"
           id={character.id}
           name={getEntityDisplayName(character, locale)}
-          villageId={character.villageLocationId}
-          appearance={character.appearance}
-          fit="cover"
         />
       }
       eyebrow={t("modals.character")}

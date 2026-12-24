@@ -1,4 +1,5 @@
 /** Disegni di tecniche, stemmi, luoghi e archi. Formato: `scripts/art/compose.ts`. */
+export const prefixes = { character: 'char-op-', jutsu: '', clan: '', location: 'loc-op-', arc: 'arc-op-' };
 export const abilities = `
 fruit-op-magu-magu? | fruit #c8402a | lava@bg*.7 fist:#b8301c:#ffb03a@0,-6,.86
 fruit-op-pika-pika? | fruit gold | light:#ffe45a star:white@c*.5

@@ -132,9 +132,6 @@ export function CharactersPage({ dataset, resolved }: CharactersPageProps) {
             kind="character"
             id={c.id}
             name={getEntityDisplayName(c, locale)}
-            villageId={c.villageLocationId}
-            appearance={c.appearance}
-            fit="cover"
           />
         ),
         onClick: () => openCharacterModal(c.id),

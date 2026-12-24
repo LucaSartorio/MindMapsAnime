@@ -79,8 +79,6 @@ export function FactionDetailsModal({
           kind="clan"
           id={faction.id}
           name={getLocalizedText(faction.localizedName, locale) || faction.name}
-          villageId={faction.villageLocationId}
-          fit="cover"
         />
       }
       eyebrow={getFactionTypeLabel(faction.type, locale) || humanizeId(faction.type)}
