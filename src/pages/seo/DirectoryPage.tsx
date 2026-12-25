@@ -99,6 +99,7 @@ export function DirectoryPage({
             <LinkCards
               items={list.map((r) => ({
                 key: r.id,
+                image: 'route',
                 href: entityPath(lang, dataset, 'journeys', r.id)!,
                 title: getEntityDisplayName(r, locale),
                 meta: t('modals.stepCount', { count: r.steps.length }),
@@ -115,6 +116,7 @@ export function DirectoryPage({
       <LinkCards
         items={dataset.nations.map((n) => ({
           key: n.id,
+          image: 'nation',
           href: entityPath(lang, dataset, 'regions', n.id)!,
           title: getEntityDisplayName(n, locale),
           meta: t('modals.locationCount', { count: places.filter((l) => l.nationId === n.id).length }),

@@ -1,5 +1,5 @@
 /** Disegni di tecniche, stemmi, luoghi e archi. Formato: `scripts/art/compose.ts`. */
-export const prefixes = { character: 'char-', jutsu: 'jutsu-dbz-', clan: 'faction-dbz-', location: 'loc-dbz-', arc: 'arc-dbz-' };
+export const prefixes = { character: 'char-', jutsu: 'jutsu-dbz-', clan: 'faction-dbz-', location: 'loc-dbz-', arc: 'arc-dbz-', nation: 'nation-dbz-' };
 export const abilities = `
 kamehameha | speed #1f5fc0 | who/dbz-goku@-90,40,.62 beam:#6ad0ff@66,10,1.2 orb:#a8ecff@-6,34,.55
 genkidama | rays #2a7ad8 | orb:#7ad8ff@0,-52,1.5 who/dbz-goku@0,120,.5
@@ -288,4 +288,12 @@ movie-db-classics | field/dawn | film@up cloud:gold@c who/dbz-goku@wc
 special-bardock | space #5a1a2a | planet:#e0603a@up who/dbz-bardock@wc
 special-history-of-trunks | city/storm | who/dbz-future-trunks@wl who/dbz-gohan@wr
 filler-other-world-tournament | sky/gold | ringstage@c*1.4 halo:gold@up who/dbz-goku@wc
+`;
+export const nations = `
+earth | field/day | capsule_dome domehouses@rr mountain@bg*.6 dball@tr*1.2 who/dbz-goku@-116,26,.42
+namek | field/green #4a9ab8 | guruhouse@c*.95 namektree@ll namektree@rr dball@tl*1.2 who/dbz-nail@116,26,.42
+planet-vegeta | rocks/red | rockpillars pod@ll fullmoon@tl*1.3 who/dbz-king-vegeta@116,26,.42
+beerus-planet | space | pyramid_planet*1.1 who/dbz-beerus@-116,26,.42 who/dbz-whis@116,26,.42
+other-world | sky/pink | kaioplanet snakeway@b*1.7 halo:gold@t*1.4 who/dbz-king-kai@116,26,.42
+gt-space | space | planet@ll*1.4 planet_rock@rr*1.4 spaceship@c*.9 dball@tr*1.1 who/dbz-gt-pan@0,26,.4
 `;

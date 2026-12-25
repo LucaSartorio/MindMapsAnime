@@ -1,3 +1,4 @@
+import { EntityImage } from '@/components/common/EntityImage';
 import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { Seo } from '@/components/seo/Seo';
@@ -13,6 +14,8 @@ import type { AnimeWorld, SupportedLocale } from '@/types';
 
 const WORLD_LINK =
   'inline-flex min-h-11 items-center rounded-lg border border-line bg-surface px-4 text-sm font-semibold text-fg-strong hover:border-interactive';
+const PLANNED_CARD =
+  'block h-full overflow-hidden rounded-xl border border-line bg-surface text-sm font-semibold text-fg-strong hover:border-interactive';
 
 /** Data `YYYY-MM-DD` nella lingua UI: fuso fisso UTC, così server e client producono lo stesso testo. */
 function formatDate(date: string, locale: SupportedLocale): string {
@@ -116,15 +119,30 @@ function Roadmap({ lang, locale }: { lang: ReturnType<typeof useSeoLang>; locale
           <h2 id={`roadmap-${g.id}`} className="font-display text-xl text-fg-strong">
             {t(g.heading, { count: g.items.length })}
           </h2>
-          <ul className="flex flex-wrap gap-2">
-            {g.items.map(({ world, title }) => (
-              <li key={world.id}>
-                <Link to={worldPath(lang, world)} className={WORLD_LINK}>
-                  {title}
-                </Link>
-              </li>
-            ))}
-          </ul>
+          {g.id === 'planned' ? (
+            <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+              {g.items.map(({ world, title }) => (
+                <li key={world.id}>
+                  <Link to={worldPath(lang, world)} className={PLANNED_CARD}>
+                    <span className="block" style={{ aspectRatio: '4 / 3' }}>
+                      <EntityImage kind="world" worldSlug="worlds" id={world.slug} name="" />
+                    </span>
+                    <span className="block p-4">{title}</span>
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          ) : (
+            <ul className="flex flex-wrap gap-2">
+              {g.items.map(({ world, title }) => (
+                <li key={world.id}>
+                  <Link to={worldPath(lang, world)} className={WORLD_LINK}>
+                    {title}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          )}
         </section>
       ))}
     </>

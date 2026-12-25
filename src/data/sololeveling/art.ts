@@ -1,5 +1,5 @@
 /** Disegni di tecniche, stemmi, luoghi e archi. Formato: `scripts/art/compose.ts`. */
-export const prefixes = { character: 'char-sl-', jutsu: 'tec-sl-', clan: 'faction-sl-', location: 'loc-sl-', arc: 'arc-sl-' };
+export const prefixes = { character: 'char-sl-', jutsu: 'tec-sl-', clan: 'faction-sl-', location: 'loc-sl-', arc: 'arc-sl-', nation: 'nation-sl-' };
 export const abilities = `
 the-system | dark #1f5ac8 | sys_window:#5ab8ff who/sung-jinwoo@-104,104,.44
 level-up-ability | aura #2a6ad8 | arrow_up:#6ad0ff letter/LV:white@br*1.6 sparkle:#a8e8ff@tl who/sung-jinwoo@-104,104,.44
@@ -71,4 +71,10 @@ monarchs-war | snow/storm | who/sillad@wr who/sung-jinwoo@wl
 final-battle | mountains/red | beast/dragon:#c83a2a@up who/sung-jinwoo@wl who/antares@wr
 epilogue | city/dawn | clock@up who/sung-jinwoo@wc
 side-story | field/pink | hearts@up who/sung-jinwoo@wl who/cha-hae-in@wr
+`;
+export const nations = `
+south-korea | city/day | tower_seoul skyline@ll skyline@rr taeguk@tr*1.2 who/sung-jinwoo@-116,26,.42
+japan | shore/day | mountain:#7a9ac8@bg*.6 pagoda torii@rr katana@tl*1.2 who/goto-ryuji@-116,26,.42
+united-states | city/sunset | skyline skyscraper@rr star:gold@tl*1.2 who/thomas-andre@-116,26,.42 who/christopher-reed@116,26,.42
+china | mountains/dawn | pagoda:#c83a34*1.05 dragoncoil@tr*1.4 who/liu-zhigang@-116,26,.42
 `;

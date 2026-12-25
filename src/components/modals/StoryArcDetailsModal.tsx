@@ -3,6 +3,7 @@ import { useNavigate } from 'react-router-dom';
 import { Modal } from '@/components/common/Modal';
 import { useTranslation } from 'react-i18next';
 import { Badge } from '@/components/common/Badge';
+import { EntityImage } from '@/components/common/EntityImage';
 import { Button } from '@/components/common/Button';
 import { CanonPill, ReferencePill } from '@/components/common/StatusPill';
 import { useUiStore } from '@/store';
@@ -68,6 +69,7 @@ export function StoryArcDetailsModal({
     <Modal
       open
       onClose={close}
+      media={<EntityImage kind="arc" id={arc.id} name={getLocalizedText(arc.localizedName, locale) || arc.name} />}
       eyebrow={arc.saga ? t('modals.saga', { saga: getLocalizedText(arc.saga, locale) }) : t('modals.storyArc')}
       title={getLocalizedText(arc.localizedName, locale) || arc.name}
       badges={

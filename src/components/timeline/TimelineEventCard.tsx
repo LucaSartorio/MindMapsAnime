@@ -1,4 +1,5 @@
 import type { TimelineEvent, WorldDataset } from '@/types';
+import { EntityImage } from '@/components/common/EntityImage';
 import { CanonPill, ReferencePill } from '@/components/common/StatusPill';
 import { useMapStore, useUiStore } from '@/store';
 import { useLocaleStore } from '@/store/useLocaleStore';
@@ -53,6 +54,9 @@ export function TimelineEventCard({
         <span>#{event.order}</span>
         <span>{period}</span>
       </div>
+      <span className="float-right ml-2 block w-16 overflow-hidden rounded-lg" style={{ aspectRatio: '4 / 3' }}>
+        <EntityImage kind="event" id={event.id} name="" />
+      </span>
       <h4 className="text-sm font-semibold text-fg line-clamp-2">
         {title}
       </h4>

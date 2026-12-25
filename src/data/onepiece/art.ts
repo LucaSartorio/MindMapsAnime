@@ -1,5 +1,5 @@
 /** Disegni di tecniche, stemmi, luoghi e archi. Formato: `scripts/art/compose.ts`. */
-export const prefixes = { character: 'char-op-', jutsu: '', clan: '', location: 'loc-op-', arc: 'arc-op-' };
+export const prefixes = { character: 'char-op-', jutsu: '', clan: '', location: 'loc-op-', arc: 'arc-op-', nation: 'nation-op-' };
 export const abilities = `
 fruit-op-magu-magu? | fruit #c8402a | lava@bg*.7 fist:#b8301c:#ffb03a@0,-6,.86 who/akainu@-104,104,.44
 fruit-op-pika-pika? | fruit gold | light:#ffe45a star:white@c*.5 who/kizaru@-104,104,.44
@@ -484,6 +484,27 @@ first-world | rift | fire sun@t
 second-world | rift | cloud_forest@c moon@t
 third-world | rift | wave sun@t
 all-blue | sea/day | beast/fish:#e07a4a@l*.9 beast/fish:#4a9ae0@r*.9 beast/fish:#ffd84a@b*1.2
+kuren-village? | field/day | houses pines@ll boat@rr windmill_pin@tr
+rubeck-island? | sea/mist | island*1.2 pines@-20,-54,.42 houses@34,-34,.34 ship@ll
+swallow-island? | sea/day #3a7ab0 | island*1.2 houses@-10,-42,.42 pine@40,-52,.3 beast/bird:#4a5a8a@tr
+rakesh? | mountains/day | houses:#d8d0c0 hill@ll pine@rr
+notice-town? | town/day | houses paper:#f4ead0@tr well@ll house_big@rr
+deol-kingdom? | snow/day | castle:#c8d0e0 houses@ll pines@rr
+downs-island? | sea/day | island*1.2 hill@0,-46,.42 tree@30,-60,.26 boat@rr
+ilisia-kingdom? | shore/gold | castle:#e8d0b0:#4a7a9a palmtree@ll houses@rr
+toron-island? | sea/dawn | island*1.2 lighthouse@10,-54,.44 gull:white@tl
+bailywood-kingdom? | field/sunset | palace_dome:#d8a890 bigtrees@ll houses@rr
+briss-kingdom? | shore/day | castle_white cliff:#b04a34@rr houses@ll
+centaurea-kingdom? | field/day | castle:#e8d8e8:#8a5ab0 flower:#b06ad0@ll houses@rr
+betorilla-island? | sea/gold | island*1.2 flower:#e0506a@0,-60,.42 houses@-44,-34,.3 palmtree@48,-50,.3
+renaise? | sea/day | island*1.2 castle@0,-50,.4 ship@ll
+nanimonai-island? | sea/mist | island*1.2 question@0,-66,.36
+ukkari-island? | shore/dawn | pool/steam*1.05 island@bg*.5 palmtree@ll houses@rr
+foolshout-island? | sea/sunset | island*1.2 cliff@-10,-46,.4 jolly@tr ship@rr
+harahetania? | field/sunset #b8a070 | houses/broken deadtree@ll deadtree@rr bowl@tr
+mansera-island? | sea/day | island*1.2 market@0,-40,.4 train@b*1.2
+newbari-island? | sea/mist | island*1.2 house_small@-16,-44,.4 deadtree@40,-50,.32 ghost_cute@tr
+chol? | sea/pink | island*1.15 pagoda_small@0,-52,.4 petals:pink@tl boat@rr
 `;
 export const arcs = `
 romance-dawn | sea/dawn | boat@c*1.2 straw@up*1.1 who/luffy@wl who/shanks@wr
@@ -523,4 +544,14 @@ little-garden | forest/green | beast/dino:#6a9a5a@up who/dorry@wl who/brogy@wr
 post-enies-lobby | shore/day | ship/skull:#c8843a:#fbf6e8@up who/franky@wl who/garp@wr
 return-to-sabaody | forest/dawn | bubbletree@up*1.6 num/2:white@tr who/luffy@wl who/zoro@wr
 elbaf | snow/gold | elbaf@up*1.1 who/loki@wr who/luffy@wl
+`;
+export const nations = `
+east-blue | sea/day | island*1.15 windmill@0,-50,.46 baratie@150,20,.5 who/luffy@-116,26,.42
+north-blue | sea/mist | island*1.15 pines@0,-52,.46 snow:white@tl houses@30,-24,.3 who/law@-116,26,.42
+west-blue | sea/sunset | island*1.15 tree_giant@0,-56,.5 book@tr*1.2 who/robin@-116,26,.42
+south-blue | sea/gold | island*1.15 palmtree@-20,-52,.46 castle@36,-40,.36 flower:#e0506a@tr who/rouge@-116,26,.42
+grand-line-paradise | sea/day | reverse_mountain*1.05 logpose@tr*1.3 ship@ll
+grand-line-new-world | sea/storm | volcano@bg*.6 ship@c*.8 jolly@t*1.2 who/kaido@-124,26,.44 who/big-mom@124,26,.44
+calm-belt | sea/day | beast/snake:#3a7a9a@c*1.1 fin:#4a7a6a@ll*1.2 fin:#4a7a6a@rr*1.2 boat@b*1.1
+red-line | sea/day | cliff_wall:#b04a34*1.3 castle_white@0,-86,.5 cloud@ll cloud@rr
 `;

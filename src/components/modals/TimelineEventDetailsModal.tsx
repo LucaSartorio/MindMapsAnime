@@ -4,6 +4,7 @@ import { useTranslation } from 'react-i18next';
 import type { WorldDataset } from '@/types';
 import { Modal } from '@/components/common/Modal';
 import { Badge } from '@/components/common/Badge';
+import { EntityImage } from '@/components/common/EntityImage';
 import { Button } from '@/components/common/Button';
 import { YouTubeEmbed } from '@/components/common/YouTubeEmbed';
 import { CanonPill, ReferencePill } from '@/components/common/StatusPill';
@@ -72,6 +73,7 @@ export function TimelineEventDetailsModal({
     <Modal
       open
       onClose={close}
+      media={<EntityImage kind="event" id={event.id} name={getLocalizedText(event.title, locale)} />}
       eyebrow={`${t('modals.event')} · ${getLocalizedText(event.period, locale)}`}
       title={getLocalizedText(event.title, locale)}
       badges={

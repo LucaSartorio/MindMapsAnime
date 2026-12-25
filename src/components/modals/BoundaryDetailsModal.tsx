@@ -3,6 +3,7 @@ import { useTranslation } from 'react-i18next';
 import type { WorldDataset } from '@/types';
 import { Modal } from '@/components/common/Modal';
 import { Badge } from '@/components/common/Badge';
+import { EntityImage } from '@/components/common/EntityImage';
 import { Button } from '@/components/common/Button';
 import { CanonPill, ReferencePill } from '@/components/common/StatusPill';
 import { useMapStore, useUiStore } from '@/store';
@@ -72,6 +73,7 @@ export function BoundaryDetailsModal({
     <Modal
       open
       onClose={close}
+      media={nation && <EntityImage kind="nation" id={nation.id} name={getEntityDisplayName(nation, locale)} />}
       eyebrow={`${t('modals.boundary')} · ${boundary.type.replace('_', ' ')}`}
       title={getLocalizedText(boundary.localizedName, locale) || boundary.name}
       badges={

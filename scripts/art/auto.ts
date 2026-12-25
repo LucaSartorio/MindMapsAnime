@@ -38,5 +38,5 @@ export function autoPlace({ id, name, type }: AutoInfo): Sketch {
 /** Targa con l'iniziale del nome. */
 export const autoEmblem = ({ id, name }: AutoInfo): Sketch => sketch(pick(['disc', 'shield', 'banner', 'hex', 'diamond'], id, 'p'), `letter/${/[a-z]/i.exec(name)?.[0].toUpperCase() ?? 'A'}:white@c`);
 /** Bagliore generico con una forma scelta dall'id. */
-export const autoAbility = ({ id }: AutoInfo): Sketch => sketch(pick(['aura', 'rays', 'speed'], id, 'f'), `${pick(['orb', 'star', 'impact', 'swirl'], id, 'g')}@c`);
-export const autoArc = ({ id }: AutoInfo): Sketch => sketch(pick(['field/sunset', 'mountains/dawn', 'sea/sunset'], id, 's'), pick(['swords_crossed@c', 'flagpole@c', 'book@c'], id, 'b'));
+export const autoAbility = ({ id }: AutoInfo): Sketch => sketch(pick(['aura', 'rays', 'speed'], id, 'f'), `${pick(['orb', 'star', 'impact', 'spiral'], id, 'g')}@c`);
+export const autoArc = ({ id }: AutoInfo): Sketch => sketch(pick(['field/sunset', 'mountains/dawn', 'sea/sunset'], id, 's'), pick(['swords_crossed@c', 'flag@c', 'book@c'], id, 'b'));

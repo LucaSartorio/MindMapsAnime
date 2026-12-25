@@ -51,7 +51,7 @@ function generate(root: string): { dir: string; version: string } {
       cwd: root, encoding: 'utf8', stdio: ['ignore', 'pipe', 'inherit'], env: { PATH: process.env.PATH },
     });
     writeFileSync(join(tmp, 'version.json'), out.trim().split('\n').pop() ?? '');
-    // Si tiene solo l'ultima generazione: le altre cartelle della cache (~60 MB l'una) sono di questo plugin.
+    // Si tiene solo l'ultima generazione: le altre cartelle della cache (~170 MB l'una) sono di questo plugin.
     for (const old of readdirSync(base)) if (join(base, old) !== tmp && !old.endsWith('.tmp')) rmSync(join(base, old), { recursive: true, force: true });
     renameSync(tmp, dir);
   }
@@ -67,7 +67,7 @@ export function entityArt({ root, build, ssr }: EntityArtOptions): Plugin {
     name: 'animapverse-entity-art',
     resolveId: (id) => (id === MODULE ? `\0${MODULE}` : undefined),
     load: (id) => (id === `\0${MODULE}` ? `export const ART_BASE = ${JSON.stringify(`/${ART_DIR}/${art().version}`)};` : undefined),
-    // Copia diretta e non `emitFile`: quasi 4.000 file riempirebbero il manifest e il log di Vite.
+    // Copia diretta e non `emitFile`: oltre 5.000 file riempirebbero il manifest e il log di Vite.
     writeBundle(options) {
       if (!build || ssr) return;
       const out = join(options.dir ?? dirname(options.file ?? resolve(root, 'dist/x')), ART_DIR, art().version);

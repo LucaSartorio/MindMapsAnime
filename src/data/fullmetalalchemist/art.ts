@@ -1,5 +1,5 @@
 /** Disegni di tecniche, stemmi, luoghi e archi. Formato: `scripts/art/compose.ts`. */
-export const prefixes = { character: 'char-fma-', jutsu: 'tec-fma-', clan: 'faction-fma-', location: 'loc-fma-', arc: 'arc-fma-' };
+export const prefixes = { character: 'char-fma-', jutsu: 'tec-fma-', clan: 'faction-fma-', location: 'loc-fma-', arc: 'arc-fma-', nation: 'nation-fma-' };
 export const abilities = `
 equivalent-exchange | rays #b8983a | scale:gold who/alphonse-elric@-104,104,.44
 transmutation-circle | aura #3a8ac8 | alchemy:#a8e8ff bolts:#d8f8ff@c*1.1 who/edward-elric@-104,104,.44
@@ -84,4 +84,11 @@ belly-of-the-beast | cave #7a1a2a | eye/plain:#d8303a@up who/envy@wl who/ling-ya
 scars-of-ishval | desert/red | who/riza-hawkeye@wl who/scar@wr explosion@up
 briggs | snow/storm | bigwall@c*1.4 who/olivier-mira-armstrong@wc
 promised-day | city/dark | orb_black@up who/edward-elric@wl who/father@wr
+`;
+export const nations = `
+amestris | city/day | centralhq*1.05 alchemy:#5ab0ff@tl*1.4 who/roy-mustang@116,26,.42
+drachma | snow/storm | mountain@bg*.8 fortress:#6a7088 pines@ll cannon@rr
+creta? | rocks/sunset | houses hill@ll flag:#c87a3a@rr
+aerugo? | shore/gold | houses church@rr boat@ll sun@tl
+xing | mountains/dawn | pagoda:#c83a34 dragoncoil@tr*1.4 who/ling-yao@-116,26,.42 who/may-chang@116,26,.42
 `;

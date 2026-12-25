@@ -504,7 +504,7 @@ in the same listbox (keyboard nav unchanged). Turns search into a relation explo
 
 ### Entity drawings: one SVG file per entity, drawn at build time
 `src/components/common/EntityImage.tsx` renders one lazy `<img>` per entity: a **drop-in** file named
-`<entityId>.<ext>` under `src/assets/worlds/<slug>/{characters,jutsu,clans,locations,arcs}/` when it exists
+`<entityId>.<ext>` under `src/assets/worlds/<slug>/{characters,jutsu,clans,locations,arcs,nations,events,routes,covers}/` when it exists
 (auto-discovered via `import.meta.glob`, for ALL worlds), otherwise the entity's own drawing,
 `/assets/art/<version>/<world>/<entityId>.svg`. World logos: `src/assets/worlds/logos/<slug>.png`. World cursor:
 `src/utils/worldCursor.ts`. The world comes from `useWorldStore` (`worldSlug` prop for cross-world cards).
@@ -524,9 +524,16 @@ photorealistic. All geometry is original (see Copyright below).
 exist, or an unknown shape/mark/symbol, stops the build):
 - `src/data/<world>/looks.ts` — characters: hair, clothes, face, colours, marks (format: `scripts/art/looks.ts`). A
   trailing `?` on the id means the look is not documented with certainty and was derived from the dataset facts.
-- `src/data/<world>/art.ts` — `prefixes`, `abilities`, `emblems`, `places`, `arcs`: a background/plate/scene plus the
+- `src/data/<world>/art.ts` — `prefixes`, `abilities`, `emblems`, `places`, `arcs`, `nations`: a background/plate/scene plus the
   symbols placed on it (format and tokens: `scripts/art/compose.ts`; `who/<character>` reuses a portrait). A trailing `?`
   marks a symbolic drawing (for example the Devil Fruits whose look the series never shows).
+- `src/data/comingSoonArt.ts` — one cover per `coming_soon` world (its heroes as looks lines + a scene line), written to
+  `/assets/art/<version>/worlds/<slug>.svg`. A coming-soon world without a cover, or a cover for a world that is no
+  longer coming soon, stops the build.
+- **Timeline events and journeys have no lines**: `moments.ts` composes them from the dataset. An event shows its place
+  (else its arc or nation) with up to three participants, the two `battle.sides` facing each other, and the technique
+  when the text names one a participant has; a journey shows its first, middle and last stop on a map with its
+  protagonists. To change one, fix the dataset or the lines of its place/characters.
 - `src/data/onepiece/fruitLooks.ts` — ONLY the Devil Fruits the series actually shows, from textual descriptions.
 
 **Engine**: `portrait.ts` (+ `hair`, `face`, `body`, `marks`, `beast`), `glyphs.ts` / `props.ts` / `places.ts` /

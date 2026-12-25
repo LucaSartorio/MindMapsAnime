@@ -1,5 +1,5 @@
 /** Disegni di tecniche, stemmi, luoghi e archi. Formato: `scripts/art/compose.ts`. */
-export const prefixes = { character: 'char-hxh-', jutsu: 'jutsu-hxh-', clan: 'faction-hxh-', location: 'loc-hxh-', arc: 'arc-hxh-' };
+export const prefixes = { character: 'char-hxh-', jutsu: 'jutsu-hxh-', clan: 'faction-hxh-', location: 'loc-hxh-', arc: 'arc-hxh-', nation: 'nation-hxh-' };
 export const abilities = `
 nen | aura #3a9a6a | who/gon{+aura:#c8f0a0} orb:#e0ffc0@br*1.3
 ten | aura #5a9ac8 | person:#4a6a8a@c*.8 barrier:#c8ecff
@@ -189,4 +189,23 @@ greed-island | field/green | cards@up who/gon@wl who/genthru@wr
 chimera-ant | rocks/red | who/meruem@wc who/netero@w1 who/neferpitou@w2
 election | hall #a87a3a | wheel12@up who/ging@wl who/pariston@wr
 succession-contest | sea/dark | ship/star:#26242e:#c8ccd8@up*1.4 crown@tr*1.4 who/kurapika@wl who/tserriednich@wr
+`;
+export const nations = `
+yorbian | sea/day | continent:#8ab85a*1.2 skyline@0,-14,.5 airship@tr
+azian | sea/dawn | continent:#7aa85a*1.2 palace_dome:#c8883a@0,-14,.5 pagoda@rr*.8
+new-continent | sea/mist | continent:#6a8a6a*1.15 whaleship@ll*1.2 question@tr
+dark-continent | forest/dark | bigtrees@bg*.9 eyes:#e03a3a@t*1.4 who/brion@-116,26,.44 who/ai@0,26,.44 who/hellbell@116,26,.44
+padokia | mountains/night | volcano_plain@bg*.9 mansion@c*.8 airship@tl who/silva@116,26,.42
+mimbo | rocks/day | houses hill@ll airship@tl flag:#c87a3a@rr
+kukanyu | city/day | castle skyline@rr card_hunter@tr*1.2 houses@ll
+saherta | city/day | skyline skyscraper@rr star:gold@tr*1.1 flag:#3a5ac8@ll
+mitene | shore/day | palace_dome houses@ll palmtree@rr boat@b*1.1
+ngl | field/green | tree houses@ll nest@rr noentry@tr*1.2
+kakin | town/gold | palace_dome:#c8883a*1.05 crown:gold@tl*1.2 houses@ll who/nasubi@116,26,.42
+ochima | swamp/day | houses:#d8e0e8 skyscraper@bg*.5 flag:#3a7ac8@rr deadtree@ll
+east-gorteau | town/night | palace_dome*1.05 soldiers_row@b*1.4 who/meruem@116,26,.42
+begerosse | sea/day | island@ll*1.3 island@rr*1.3 island@c*.8 ship@b*1.1
+rokario | shore/day | dock whaleship@rr stage@ll flag:#c83a4a@tl
+hass | field/day | houses windmill@rr hill@ll tree@br
+west-gorteau | town/day | palace_dome:#8ab0c8 houses@ll houses@rr flag:#5a9a6a@tr
 `;

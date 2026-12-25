@@ -1,5 +1,5 @@
 /** Disegni di tecniche, stemmi, luoghi e archi. Formato: `scripts/art/compose.ts`. */
-export const prefixes = { character: 'char-aot-', jutsu: 'tit-aot-', clan: 'faction-aot-', location: 'loc-aot-', arc: 'arc-aot-' };
+export const prefixes = { character: 'char-aot-', jutsu: 'tit-aot-', clan: 'faction-aot-', location: 'loc-aot-', arc: 'arc-aot-', nation: 'nation-aot-' };
 export const abilities = `
 founding-titan | rays #b88a4a | tree_light:#d8f0ff@c*1.1 titan_long:#e0b896@c*.9 who/ymir-fritz@-104,104,.44
 attack-titan | speed #3a6a4a | who/eren{hair=darkbrown;style=wild;skin=#c89a78;eyes=#4ae0a0;look=sharp;mouth=teeth;clothes=shirtless;-;+pointy_ears;+cheek_stripe}
@@ -161,4 +161,14 @@ beyond-the-sea | shore/day | who/eren@wc who/mikasa@w1 who/armin@w2
 marley | city/gold | star9:#a82a2a@up who/reiner@wl who/falco@wr
 war-for-paradis | town/sunset | fist@up who/yelena@wl who/zeke@wr
 heaven-and-earth | field/red | colossal@ul colossal@ur who/eren@wc
+`;
+export const nations = `
+wall-maria | field/day | bigwall@bg*.9 houses@c*.8 bigtrees@rr titan_smile@tl*1.5 tree@ll
+wall-rose | town/day | wallgate*1.05 houses@ll houses@rr rose:#c83a4a@tr*1.2
+wall-sina | town/gold | castle_white houses@ll houses@rr crown:gold@tr*1.2 who/historia@-116,26,.42
+paradis | sea/day | paradis_isle*1.2 wings2@tr*1.2 who/eren@-116,26,.42
+marley | city/sunset | skyline airship@tl armorhelm@rr who/reiner@-116,26,.42 who/zeke@116,26,.42
+mid-east | desert/red | palace_dome:#d8b070 cannon@ll cannon@rr explosion@tr
+hizuru | shore/pink | pagoda*1.05 three_swords@tr*1.2 petals:pink@tl who/kiyomi@-116,26,.42
+paths | field/night #e8dcc8 | tree_light*1.15 who/ymir-fritz@0,30,.44
 `;

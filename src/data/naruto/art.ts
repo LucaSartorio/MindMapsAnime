@@ -1,5 +1,5 @@
 /** Disegni di tecniche, stemmi, luoghi e archi. Formato: `scripts/art/compose.ts`. */
-export const prefixes = { character: 'char-', jutsu: 'jutsu-', clan: '', location: 'loc-', arc: 'arc-' };
+export const prefixes = { character: 'char-', jutsu: 'jutsu-', clan: '', location: 'loc-', arc: 'arc-', nation: 'nation-' };
 export const abilities = `
 kage-bunshin | speed #e0701a | who/naruto@-100,-20,.5 who/naruto@100,-20,.5 who/naruto@0,40,.7 smoke:white@bl smoke:white@br
 bunshin | plain #6a8ab8 | persons:#a8c8e8 smoke:white@b*1.5
@@ -357,4 +357,33 @@ mitsuki-disappearance | forest/night | beast/snake:#c8e0f0@wr*1.1 who/mitsuki@wl
 academy-mission | field/green | school@up who/boruto@wl fan@wr*.6
 funato-war | sea/storm | ship:#6a4a3a:#c84a3a@c anchor@br*1.4
 two-blue-vortex | field/purple | rasengan@ur who/boruto@wl who/kawaki@wr
+`;
+export const nations = `
+fire | forest/day | monument@up*1.25 hokagetower@0,34,.62 houses@ll houses@rr fire@tl*1.2
+wind | desert/day | suna@c*.86 tornado:#e8d0a0@ll fan4@tr*1.1 cactus@rr
+water | sea/mist | island@ll*1.2 island@rr*1.2 kiri@c*.72 drop:#4a9ae0@tl
+earth | rocks/day | iwa@c*.86 rockpillars@ll boulder@rr mountain:#a87a4a@tl*.9
+lightning | mountains/storm | kumo@c*.9 bolt:#ffe45a@tl*1.4 bolt:#ffe45a@tr*1.4
+rain | city/storm | ame@c*.86 umbrella_paper@rr drop:#8ac0e8@tl who/nagato@-116,26,.42
+sound | field/dark | cave@c*.9 beast/snake:white@rr note:#c8a8e0@tl note:#c8a8e0@tr who/orochimaru@-116,26,.42
+frost | snow/mist | mountain@bg*.7 houses:#d8e0ea pines@ll pines@rr snow:white@tl
+grass | field/green | mushroom@c*.8 bamboo@ll bamboo@rr leaves:#7ac05a@tr houses@b*1.2
+waterfalls | forest/day | waterfall*1.1 longtree@ll tree@rr drop:#6ac0f0@tl who/fu@116,26,.42
+hotwater | town/dawn | pool/steam*1.1 houses@ll pagoda@rr
+iron | snow/day | fortress:#8a94a8 pines@ll katana@rr who/mifune@-116,26,.42
+waves | sea/mist | bridge_stone*1.3 boat@ll houses@rr*.8 who/tazuna@-116,26,.42
+rivers | forest/day | river*1.25 cave@ll redcloud@tr who/deidara@116,26,.42
+ricefields | field/gold | ricefield*1.2 houses@ll houses@rr beast/snake:#c8c0d8@tr
+bears | rocks/night | mountain@bg*.7 beast/bear:#6a4a34@c star:gold@tl*1.2 houses@rr
+mountains | mountains/day | mountain*1.2 rockpillars@ll pine@rr
+forests | forest/green | bigtrees*1.1 pine@ll tree@rr leaf@tr
+tea | shore/day | teafield*1.15 houses@ll cups_tea@tr*1.2 who/idate-morino@116,26,.42
+birds | field/day | castle:#d8c8a0 beast/bird:#b88a5a@tr*1.4 feathers:white@tl tree@rr
+snow | snow/day | castle snow:white@tl train@rr who/koyuki@-116,26,.42
+demons | rocks/dark | temple:#8a7a98 magic_circle@tr candle@ll who/shion@-116,26,.42
+sea | sea/day | island@c island@ll*1.1 island@rr*1.1 shell_big@br beast/fish:#4a9ac8@tr
+claws | rocks/sunset | houses mountain@bg*.6 claws:#c83a3a@tr*1.3 pine@rr
+fangs | field/sunset | houses hill@bg*.7 beast/wolf:#8a8a9a@tr*1.2 tree@ll
+sky | sky/day | castle:#c8b890:#8a6a4a@0,-16,.9 airship@tr houses@ll houses@rr who/amaru@-116,26,.42
+whirlpools | sea/storm | whirlpool*1.2 temple:#a8a498@0,-46,.6 spiral:#c8582a@tr*1.3 who/kushina@-116,26,.42
 `;

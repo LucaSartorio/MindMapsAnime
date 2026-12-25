@@ -1,5 +1,5 @@
 /** Disegni di tecniche, stemmi, luoghi e archi. Formato: `scripts/art/compose.ts`. */
-export const prefixes = { character: 'char-bc-', jutsu: 'magic-bc-', clan: 'faction-bc-', location: 'loc-bc-', arc: 'arc-bc-' };
+export const prefixes = { character: 'char-bc-', jutsu: 'magic-bc-', clan: 'faction-bc-', location: 'loc-bc-', arc: 'arc-bc-', nation: 'nation-bc-' };
 export const abilities = `
 fire | rays #c84a1a | book/fire:#8a2a1a@0,60,1 fire:#ff7a2a@0,-60,.8 who/fuegoleon@-104,104,.44
 water | waves #2a7ac0 | book/drop:#2a5a9a@0,60,1 wave:#6ac0f0@0,-60,.8 who/noelle@-104,104,.44
@@ -250,4 +250,14 @@ spade-raid | mountains/red | castle_dark@up who/asta@wl who/zenon@wr
 lucius-paladins | sky/gold | wings:white@up who/lucius@wc
 final-arc | sky/red | swords_crossed@up who/asta@wl who/lucius@wr
 movie-sword-wizard-king | hall #a8883a | sword:gold@up who/conrad@wc
+`;
+export const nations = `
+clover | field/day | castle clover/4:#5ab85a@t*1.4 houses@ll houses@rr who/asta@-116,26,.42 who/yuno@116,26,.42
+diamond | rocks/day | fortress:#a8b8d0 diamond:#8ad8f8@t*1.4 crystal@ll who/mars@116,26,.42
+spade | snow/dark | castle_dark mark_spade@t*1.3 deadtree@ll who/dante@116,26,.42
+heart | forest/green | castle_white heart:#f08ab0@t*1.3 waterfall@ll who/lolopechka@116,26,.42
+elysia | forest/dawn | houses tree_light@bg*.8 leaf@tr who/licht@-116,26,.42
+hino | shore/gold | pagoda torii@rr sun@tl*1.2 petals:pink@tr who/ryuya@-116,26,.42
+neutral | forest/mist | ruins cave@ll dungeon_gate@rr hat_witch@tr*1.2
+underworld | lava/dark | biggate:#4a3a5a*1.1 tree_qliphoth@bg*.6 who/lucifero@116,26,.42
 `;

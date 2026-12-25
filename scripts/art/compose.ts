@@ -181,17 +181,26 @@ export function crest(id: string, sketch: Sketch, ctx: Ctx): string {
   return PLATES[sketch.fx](sketch.tint ? portraitColor(sketch.tint, 'red') : pickTint(ctx.world, id, [])) + marks.map(([t, i]) => item(t.includes('@') ? t : `${t}@${['c*.86', 'b*.8', 't*.8', 'tl*.7', 'tr*.7'][i] ?? 'c'}`, i, ctx, id, false)).join('');
 }
 
-/** Luoghi e archi: scena con orizzonte (480 × 360), i simboli poggiano a terra. */
-export function place(id: string, sketch: Sketch | undefined, ctx: Ctx): string {
-  resetIds();
-  if (!sketch) throw new Error(`entity-art: scena senza disegno "${id}"`);
+/** Paesaggio di un luogo (480 × 360) senza personaggi: fondale di eventi e percorsi. Non azzera gli id. */
+export const scenery = (id: string, sketch: Sketch, ctx: Ctx): string => landscape(id, sketch, ctx, false);
+export const mount = svg;
+/** Un simbolo o un personaggio con posizione esplicita, nel sistema dei luoghi. */
+export const draw = (token: string, ctx: Ctx, id: string): string => item(token, 0, ctx, id, false);
+
+function landscape(id: string, sketch: Sketch, ctx0: Ctx, people: boolean): string {
   const [name, time = 'day'] = sketch.fx.split('/');
   const scene = SCENES[name];
   if (!scene) throw new Error(`entity-art: ${id}: scena sconosciuta "${name}"`);
   const { back, front } = scene(time, sketch.tint ? portraitColor(sketch.tint, 'red') : undefined, rng(id));
-  ctx = { ...ctx, night: ['night', 'dark', 'purple', 'storm'].includes(time) };
+  const ctx = { ...ctx0, night: ['night', 'dark', 'purple', 'storm'].includes(time) };
   const who = (t: string) => t.startsWith('who/'), bg = (t: string) => /@bg\b/.test(t);
   // I personaggi stanno davanti al primo piano, altrimenti erba e onde coprono i volti.
-  const inner = `${back}${G('translate(240 196)', items(sketch, ctx, id, true, bg) + items(sketch, ctx, id, true, (t) => !who(t) && !bg(t)))}${front}${G('translate(240 196)', items(sketch, ctx, id, true, who))}`;
-  return svg(480, 360, inner);
+  return `${back}${G('translate(240 196)', items(sketch, ctx, id, true, bg) + items(sketch, ctx, id, true, (t) => !who(t) && !bg(t)))}${front}${people ? G('translate(240 196)', items(sketch, ctx, id, true, who)) : ''}`;
+}
+
+/** Luoghi, nazioni, archi e copertine: scena con orizzonte (480 × 360), i simboli poggiano a terra. */
+export function place(id: string, sketch: Sketch | undefined, ctx: Ctx): string {
+  resetIds();
+  if (!sketch) throw new Error(`entity-art: scena senza disegno "${id}"`);
+  return svg(480, 360, landscape(id, sketch, ctx, true));
 }

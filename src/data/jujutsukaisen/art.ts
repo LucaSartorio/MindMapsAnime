@@ -1,5 +1,5 @@
 /** Disegni di tecniche, stemmi, luoghi e archi. Formato: `scripts/art/compose.ts`. */
-export const prefixes = { character: 'char-jjk-', jutsu: 'tec-jjk-', clan: 'faction-jjk-', location: 'loc-jjk-', arc: 'arc-jjk-' };
+export const prefixes = { character: 'char-jjk-', jutsu: 'tec-jjk-', clan: 'faction-jjk-', location: 'loc-jjk-', arc: 'arc-jjk-', nation: 'nation-jjk-' };
 export const abilities = `
 cursed-energy | dark #2a4a9a | blackfire:#3a6ae0 fist:#f0d0b8@0,40,.7
 reverse-cursed-technique | aura #c8d8e8 | plus:#7ae0b0 swap:#ffffff@b*1.2
@@ -152,4 +152,18 @@ perfect-preparation | hall #3a3a4a | screens_dark@up who/maki@wl who/tengen@wr
 culling-game | city/purple | colony@up*1.2 who/hakari@wl who/kashimo@wr
 shinjuku-showdown | city/red | explosion@up who/gojo@wl who/sukuna@wr
 epilogue | field/dawn | flower@tr who/yuji@wc who/megumi@w1 who/nobara@w2
+`;
+export const nations = `
+tokyo | city/day | tokyotower skyline@ll skyscraper@rr who/yuji@-116,26,.42
+kanagawa | shore/day | ferris cinema@ll boat@rr jellyfish@tr who/junpei@-116,26,.42
+saitama | forest/day | bridge*1.2 river@b*1.8 pine@ll pine@rr who/nobara@-116,26,.42
+miyagi | city/dawn | school castle@rr pines@ll finger@tr*1.2 who/yuji@-116,26,.42
+kyoto | town/pink | pagoda*1.05 torii@rr lantern@tl petals:pink@tr who/todo@-116,26,.42
+kagoshima | shore/day | volcano*1.15 smoke@t houses@ll palmtree@rr
+okinawa | shore/day | beachset palmtree@ll palmtree@rr beast/whale@tr*1.3 who/riko@-116,26,.42
+aomori | snow/day | houses pines@ll castle@rr lantern@tr*1.2 snow:white@tl
+iwate | mountains/day | temple pines@ll river@rr bowl@tr
+aichi | city/day | castle:#f0ece0:#4a8a6a*1.05 skyline@ll skyscraper@rr
+osaka | city/sunset | castle:#f0ece0:#3a7a6a*1.05 skyline@ll lantern@tr boatcanal@b*1.5
+hiroshima | sea/day | torii:#e0502a*1.3 mountain:#5a9a5a@bg*.5 boat@rr gull:white@tl
 `;

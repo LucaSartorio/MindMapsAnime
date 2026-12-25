@@ -1,5 +1,5 @@
 /** Disegni di tecniche, stemmi, luoghi e archi. Formato: `scripts/art/compose.ts`. */
-export const prefixes = { character: 'char-bl-', jutsu: 'zan-bl-', clan: 'faction-bl-', location: 'loc-bl-', arc: 'arc-bl-' };
+export const prefixes = { character: 'char-bl-', jutsu: 'zan-bl-', clan: 'faction-bl-', location: 'loc-bl-', arc: 'arc-bl-', nation: 'nation-bl-' };
 export const abilities = `
 zangetsu | speed #2a4a8a | cleaver:#c6cdd9 moon:#a8d0ff@tl*1.3 who/ichigo@-104,104,.44
 sode-no-shirayuki | plain #7ab0d8 | katana:white ribbon_swirl:white@c*.9 snow@tl snow@br who/rukia@-104,104,.44
@@ -237,4 +237,13 @@ tybw-separation | sky/gold | palace_float@up who/ichibe@wl who/ichigo@wr
 tybw-conflict | ice/storm | star5q:#8ad0ff@up who/ichigo@wl who/bambietta@wr
 tybw-calamity | sky/dark | eyes:#e0303a@up who/yhwach@wc
 hell | lava/dark | biggate:#6a4a5a@up skull@b
+`;
+export const nations = `
+living-world | town/day | school houses@ll skyline@bg*.6 who/ichigo@-116,26,.42 who/orihime@116,26,.42
+soul-society | town/day | seireitei@0,22,.95 houses@ll houses@rr butterfly:#26242e@tr who/yamamoto@-116,26,.42
+hueco-mundo | desert/night | lasnoches@c*.86 quartztree@ll quartztree@rr hollowmask:white@tl*1.3
+dangai | rift #6a4a2a | tunnel*1.1 butterfly:#26242e@tl butterfly:#26242e@tr lantern@rr
+reiokyu | sky/gold | palace_float*1.15 halo:gold@t*1.4 who/soul-king@0,30,.44
+wandenreich | snow/night | castle_white*1.05 quincy_cross@tl*1.4 who/yhwach@116,26,.42
+hell | lava/dark | biggate:#6a4a5a*1.05 chains@ll chains@rr skull:white@t*1.2
 `;

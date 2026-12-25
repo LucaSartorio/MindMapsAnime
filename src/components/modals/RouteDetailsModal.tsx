@@ -5,6 +5,7 @@ import { cn } from '@/lib/cn';
 import type { WorldDataset } from '@/types';
 import { Modal } from '@/components/common/Modal';
 import { Badge } from '@/components/common/Badge';
+import { EntityImage } from '@/components/common/EntityImage';
 import { Button } from '@/components/common/Button';
 import { RouteStepper } from '@/components/map/RouteStepper';
 import { ReferencePill } from '@/components/common/StatusPill';
@@ -61,6 +62,7 @@ export function RouteDetailsModal({
     <Modal
       open
       onClose={close}
+      media={<EntityImage kind="route" id={route.id} name={getLocalizedText(route.localizedName, locale) || route.name} />}
       eyebrow={t("modals.route")}
       title={getLocalizedText(route.localizedName, locale) || route.name}
       badges={

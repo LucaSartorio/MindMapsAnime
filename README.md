@@ -465,7 +465,8 @@ modifiche ai componenti.
 `author`, `source`, `url`). `WorldMapBackground` mostra l'immagine se `url` è
 valorizzato, altrimenti un placeholder SVG generato.
 
-**Schede entità** — ogni personaggio, tecnica, clan, luogo e arco ha un disegno
+**Schede entità** — ogni personaggio, tecnica, clan, luogo, arco, nazione,
+evento e percorso (più la copertina dei mondi in arrivo) ha un disegno
 originale in linea anime, generato al build come file SVG (`scripts/art/`, dati in
 `src/data/<slug>/looks.ts` e `art.ts`; vedi `docs/ARCHITECTURE.md` › Entity images
 and portraits). Un'entità senza riga dedicata riceve un disegno neutro con i colori

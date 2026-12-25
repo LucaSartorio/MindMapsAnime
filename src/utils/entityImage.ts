@@ -6,7 +6,12 @@ export type EntityImageKind =
   | 'jutsu'
   | 'clan'
   | 'location'
-  | 'arc';
+  | 'arc'
+  | 'nation'
+  | 'event'
+  | 'route'
+  /** Copertina di un mondo in arrivo: `worldSlug="worlds"`, `id` = slug del mondo. */
+  | 'world';
 
 const KIND_FOLDER: Record<EntityImageKind, string> = {
   character: 'characters',
@@ -14,6 +19,10 @@ const KIND_FOLDER: Record<EntityImageKind, string> = {
   clan: 'clans',
   location: 'locations',
   arc: 'arcs',
+  nation: 'nations',
+  event: 'events',
+  route: 'routes',
+  world: 'covers',
 };
 
 /**
@@ -26,7 +35,7 @@ const KIND_FOLDER: Record<EntityImageKind, string> = {
  * Gli id sono prefissati per mondo, quindi non collidono tra anime.
  */
 const DROP_IN = import.meta.glob(
-  '../assets/worlds/*/{characters,jutsu,clans,locations,arcs}/*.{jpg,jpeg,png,webp,avif,svg}',
+  '../assets/worlds/*/{characters,jutsu,clans,locations,arcs,nations,events,routes,covers}/*.{jpg,jpeg,png,webp,avif,svg}',
   { eager: true, query: '?url', import: 'default' },
 ) as Record<string, string>;
 

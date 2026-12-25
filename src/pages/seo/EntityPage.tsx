@@ -77,7 +77,11 @@ const IMAGE_KIND: Partial<Record<SeoCategory, EntityImageKind>> = {
   factions: 'clan',
   arcs: 'arc',
   abilities: 'jutsu',
+  regions: 'nation',
+  journeys: 'route',
 };
+/** Disegni orizzontali (480 × 360): scene intere, senza ritaglio. */
+const WIDE_ART = new Set<EntityImageKind>(['location', 'arc', 'nation', 'route']);
 
 /** Categorie con preferito e cronologia (My Universe): categoria SEO → categoria preferiti e tipo di cronologia. */
 const MY_UNIVERSE: Partial<Record<SeoCategory, { fav: FavCategory; kind: HistoryKind }>> = {
@@ -617,7 +621,10 @@ export function EntityPage({
       mediaFirst
       media={
         imageKind ? (
-          <div className="relative aspect-square w-full max-w-[16rem] overflow-hidden rounded-xl border border-line bg-surface">
+          <div
+            className="relative aspect-square w-full max-w-[16rem] overflow-hidden rounded-xl border border-line bg-surface"
+            style={WIDE_ART.has(imageKind) ? { aspectRatio: '4 / 3', maxWidth: '20rem' } : undefined}
+          >
             <EntityImage
               kind={imageKind}
               id={id}

@@ -365,6 +365,7 @@ export function WorldLandingPage({ resolved, dataset }: { resolved: ResolvedPage
           <LinkCards
             items={dataset.routes.slice(0, TOP).map((r) => ({
               key: r.id,
+              image: 'route',
               href: href('journeys', r.id),
               title: getEntityDisplayName(r, locale),
               meta: t('modals.stepCount', { count: r.steps.length }),
