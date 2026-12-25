@@ -4,8 +4,11 @@ import { portraitColor } from './palette';
 import { C, F, G, L, clip, dark, light, rays, resetIds, rng, spiral, star } from './draw';
 import { backdrop, pickTint } from './backdrop';
 import { BEASTS, defaultBelly } from './beast';
+import { CREATURES } from './creatures';
 import { figure } from './portrait';
 import { GLYPHS, INK, at, cel, tube, type Glyph } from './glyphs';
+import { ARCHITECTURE } from './architecture';
+import { ICONIC } from './iconic';
 import { LANDMARKS } from './landmarks';
 import { PLACES } from './places';
 import { PROPS } from './props';
@@ -48,7 +51,7 @@ const ORDER = ['c', 'br', 'tl', 'tr', 'bl', 't', 'b'];
 const GROUND: Record<string, [number, number, number]> = { c: [0, 0, 1.16], l: [-134, 8, 0.86], r: [134, 8, 0.86], t: [0, -96, 0.5], b: [0, 74, 0.46], tl: [-168, -104, 0.46], tr: [168, -104, 0.46], bl: [-166, 58, 0.46], br: [166, 58, 0.46], bg: [0, -24, 1.5], ll: [-186, 14, 0.6], rr: [186, 14, 0.6], wc: [0, 14, 0.94], wl: [-104, 18, 0.88], wr: [104, 18, 0.88], w1: [-158, 30, 0.78], w2: [158, 30, 0.78], up: [0, -88, 0.72], ul: [-130, -84, 0.72], ur: [130, -84, 0.72] };
 const GROUND_ORDER = ['c', 'll', 'rr', 'tr', 'bl', 'br', 'tl'];
 
-export interface Ctx { world: string; prefix: string; looks: Map<string, Look>; fruits?: Record<string, FruitLook> }
+export interface Ctx { /** Finestre accese (scene notturne). */ night?: boolean; world: string; prefix: string; looks: Map<string, Look>; fruits?: Record<string, FruitLook> }
 const color = (v: string | undefined) => (v ? portraitColor(v, 'red') : '');
 
 function who(arg: string, ctx: Ctx, id: string): string {
@@ -105,12 +108,15 @@ function item(token: string, i: number, ctx: Ctx, id: string, ground: boolean): 
     const fur = portraitColor(c1, 'brown');
     return at(x, y + 16, s * 0.72, G('translate(-200 -220)', BEASTS[arg]({ fur, belly: defaultBelly(fur), iris: portraitColor(c2, 'amber'), accent: '#c8303a', hasAccent: false })), rot);
   }
-  const g: Glyph | undefined = LANDMARKS[name] ?? PROPS[name] ?? PLACES[name] ?? GLYPHS[name];
+  const build = ground ? ICONIC[name] ?? ARCHITECTURE[name] : undefined;
+  const g: Glyph | undefined = build ? (k) => build(k, { world: ctx.world, night: ctx.night ?? false, r: seeded(`${id}${name}${x}`) }) : CREATURES[name] ?? LANDMARKS[name] ?? PROPS[name] ?? PLACES[name] ?? GLYPHS[name];
   if (!g) throw new Error(`entity-art: ${id}: simbolo sconosciuto "${name}"`);
   const body = g({ c: color(c1), c2: color(c2), has: Boolean(c1), has2: Boolean(c2), arg });
   if (arg === 'upside') return at(x, y, s, G('rotate(180)', body), rot);
   return at(x, y, s, WRECKABLE.has(name) && (arg === 'broken' || arg === 'ruin') ? wreck(body) : body, rot);
 }
+/** Il primo valore di `rng` è simile per id simili: si scartano i primi tre. */
+const seeded = (id: string) => { const r = rng(id); r(); r(); r(); return r; };
 /** Edifici distrutti (`/broken`, `/ruin`): inclinati, con una crepa, macerie e fumo. */
 const WRECKABLE = new Set(['houses', 'building', 'skyline', 'castle', 'school', 'tower', 'fortress', 'house_big', 'house_small']);
 const plain = { c: '', c2: '', has: false, has2: false, arg: '' };
@@ -176,6 +182,7 @@ export function place(id: string, sketch: Sketch | undefined, ctx: Ctx): string 
   const scene = SCENES[name];
   if (!scene) throw new Error(`entity-art: ${id}: scena sconosciuta "${name}"`);
   const { back, front } = scene(time, sketch.tint ? portraitColor(sketch.tint, 'red') : undefined, rng(id));
+  ctx = { ...ctx, night: ['night', 'dark', 'purple', 'storm'].includes(time) };
   const who = (t: string) => t.startsWith('who/'), bg = (t: string) => /@bg\b/.test(t);
   // I personaggi stanno davanti al primo piano, altrimenti erba e onde coprono i volti.
   const inner = `${back}${G('translate(240 196)', items(sketch, ctx, id, true, bg) + items(sketch, ctx, id, true, (t) => !who(t) && !bg(t)))}${front}${G('translate(240 196)', items(sketch, ctx, id, true, who))}`;

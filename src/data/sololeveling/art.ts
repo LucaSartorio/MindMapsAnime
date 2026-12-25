@@ -1,34 +1,34 @@
 /** Disegni di tecniche, stemmi, luoghi e archi. Formato: `scripts/art/compose.ts`. */
 export const prefixes = { character: 'char-sl-', jutsu: 'tec-sl-', clan: 'faction-sl-', location: 'loc-sl-', arc: 'arc-sl-' };
 export const abilities = `
-the-system | dark #1f5ac8 | sys_window:#5ab8ff
-level-up-ability | aura #2a6ad8 | arrow_up:#6ad0ff letter/LV:white@br*1.6 sparkle:#a8e8ff@tl
-shadow-extraction | dark #3a3ac8 | skeleton_hand:#6a7aff smoke:#4a4ab8@b*1.8
-shadow-soldiers | dark #2a3ab0 | armorhelm:#2a2a4a@-90,20,.7 armorhelm:#2a2a4a@90,20,.7 armorhelm:#1c1c38:#8a7aff
-shadow-preservation | dark #3a3a7a | person:#26243a soldiers_shadow@b*1.8
-shadow-exchange | dark #4a3ab8 | swap:#a89aff person:#1c1c38@bl*1.5 person:#e8c8a8@tr*1.4
-monarchs-domain | dark #3a2a9a | mud:#2a2470@0,70,1.4 crown:#8a7aff rings_ground:#8a7aff@0,70,1.3
+the-system | dark #1f5ac8 | sys_window:#5ab8ff who/sung-jinwoo@-104,104,.44
+level-up-ability | aura #2a6ad8 | arrow_up:#6ad0ff letter/LV:white@br*1.6 sparkle:#a8e8ff@tl who/sung-jinwoo@-104,104,.44
+shadow-extraction | dark #3a3ac8 | skeleton_hand:#6a7aff smoke:#4a4ab8@b*1.8 who/sung-jinwoo@-104,104,.44
+shadow-soldiers | dark #2a3ab0 | armorhelm:#2a2a4a@-92,-10,.72 armorhelm:#2a2a4a@92,-10,.72 who/igris@0,44,.62
+shadow-preservation | dark #3a3a7a | who/sung-jinwoo@0,10,.6 soldiers_shadow@b*1.8
+shadow-exchange | dark #4a3ab8 | swap:#a89aff@0,-60,1 who/igris@-76,66,.5 who/sung-jinwoo@76,66,.5
+monarchs-domain | dark #3a2a9a | mud:#2a2470@0,70,1.4 crown:#8a7aff rings_ground:#8a7aff@0,70,1.3 who/sung-jinwoo@0,108,.48
 ashborn-inheritance | dark #3a2ab0 | who/ashborn heart:#5a4ad8@br*1.4
-rulers-authority | waves #7a5ac8 | palm:#f0d0c0 rock@tl rock@tr dagger@br*1.2
-rulers-vessel | rays #d8b84a | person:#f0e0b0@c*.9 wings:#fff4c8@c*1.1 halo:gold@t*1.3
-transformation-magic | impact #b8803a | beast/tiger:#f0f0f0:gold claws:#ffe0a0@br*1.6
-fire-magic | impact #c8421a | fire:#ff7a2a staff@br*1.5
-healing-magic | aura #4aa85a | plus:#7ae08a sparkle:#d8ffb8@tr light:#d8ffb8@b*1.2
-swordsmanship | speed #c8a83a | sword:#e8ecf4 slashes:#ffe45a@tl*1.4
+rulers-authority | waves #7a5ac8 | palm:#f0d0c0 rock@tl rock@tr dagger@br*1.2 who/sung-jinwoo@-104,104,.44
+rulers-vessel | rays #d8b84a | wings:#fff4c8@c*1.15 who/sung-ilhwan@0,30,.6 halo:gold@t*1.3
+transformation-magic | impact #b8803a | beast/tiger:#f0f0f0:gold claws:#ffe0a0@br*1.6 who/baek-yoonho@-104,104,.44
+fire-magic | impact #c8421a | fire:#ff7a2a staff@br*1.5 who/choi-jongin@-104,104,.44
+healing-magic | aura #4aa85a | plus:#7ae08a sparkle:#d8ffb8@tr light:#d8ffb8@b*1.2 who/min-byunggu@-104,104,.44
+swordsmanship | speed #c8a83a | sword:#e8ecf4 slashes:#ffe45a@tl*1.4 who/cha-hae-in@-104,104,.44
 taunt | waves #a83a2a | shield:#8a92a8 scream:#ff8a6a@c*1.1 
 kaisel-flight | speed #3a4ab8 | beast/dragon:#2a2a58:#8a7aff batwings:#2a2a58@t*2
-kamishs-wrath | dark #a82a3a | dagger:#d8dce8@-50,0,1.2,-20 dagger:#d8dce8@50,0,1.2,20 
-cup-of-reincarnation | rays #c8a03a | cup:gold rewind:#a8d8ff@b*1.3
+kamishs-wrath | dark #a82a3a | dagger:#d8dce8@-50,0,1.2,-20 dagger:#d8dce8@50,0,1.2,20 who/sung-jinwoo@0,108,.48
+cup-of-reincarnation | rays #c8a03a | cup:gold rewind:#a8d8ff@b*1.3 who/sung-jinwoo@-104,104,.44
 `;
 export const emblems = `
-korean-hunters-association | shield #2a4a8a | shield:#d8dce8 taeguk@c*.45
-japanese-hunters-association | shield #c83a3a | shield:#d8dce8 ball:#e03a3a@c*.3
-hunters-guild | shield #c8582a | bow:#ffe0b0 arrow:#ffffff@c*.9 fire@b
-white-tiger-guild | shield #4a6a8a | beast/tiger:#f8f8f8:#5ab0e0@0,4,.95
-ahjin-guild | shield #26244a | letter/A:#a89aff wings:#8a7aff@c*.9
-knights-guild | shield #7a7a84 | knighthelm:#c8d0dc
-scavenger-guild | shield #a87a2a | beast/lion:gold@0,4,.95
-draw-sword-guild | banner #3a3a5a | katana:#e8ecf8 crescent_mark:#ffd84a@t
+korean-hunters-association | shield #2a4a8a | shield:#d8dce8 taeguk@c*.45 who/go-gunhee@-104,104,.42
+japanese-hunters-association | shield #c83a3a | shield:#d8dce8 ball:#e03a3a@c*.3 who/matsumoto-shigeo@-104,104,.42
+hunters-guild | shield #c8582a | bow:#ffe0b0 arrow:#ffffff@c*.9 fire@b who/choi-jongin@-104,104,.42
+white-tiger-guild | shield #4a6a8a | beast/tiger:#f8f8f8:#5ab0e0@0,4,.95 who/baek-yoonho@-104,104,.42
+ahjin-guild | shield #26244a | letter/A:#a89aff wings:#8a7aff@c*.9 who/sung-jinwoo@-104,104,.42
+knights-guild | shield #7a7a84 | knighthelm:#c8d0dc who/park-jongsoo@-104,104,.42
+scavenger-guild | shield #a87a2a | beast/lion:gold@0,4,.95 who/thomas-andre@-104,104,.42
+draw-sword-guild | banner #3a3a5a | katana:#e8ecf8 crescent_mark:#ffd84a@t who/goto-ryuji@-104,104,.42
 shadow-army | none #2a2a8a | who/igris@-100,-10,.6 who/beru@100,-10,.6 soldiers_shadow@b*2.4
 monarchs | none #3a1a5a | who/antares@-104,-10,.54 who/sillad@104,-10,.54 who/baran@-54,64,.56 who/legia@62,64,.54
 rulers | none #c8a83a | wings:white@bg*.7 person:#fff4c8@c*.9 halo:gold@t*1.2

@@ -18,7 +18,7 @@ export const around = (k: number, fn: (i: number) => string, from = 0) => Array.
 export function cel(d: string, c: string, { k = 11, w = 5, inside = '', line = INK, hi = 5 }: { k?: number; w?: number; inside?: string; line?: string; hi?: number } = {}): string {
   const p = nextId(), q = nextId();
   const l = lum(c) > 0.86 ? '#ffffff' : light(c, lum(c) < 0.18 ? 0.22 : 0.45), base = lum(c) > 0.86 ? mix(c, '#cfd3e4', 0.16) : c;
-  return `<path id="${p}" d="${d}" fill="${hi ? l : base}"/><clipPath id="${q}"><use href="#${p}"/></clipPath><g clip-path="url(#${q})">${hi ? `<path d="${d}" fill="${base}" transform="translate(${hi} ${hi + 1})"/>` : ''}${k ? `<path d="M-400 -400H400V400H-400Z${d}" fill="${dark(c, 0.36)}" fill-rule="evenodd" transform="translate(${-k} ${-k})"/>` : ''}${inside}</g>${w ? L(d, line, w) : ''}`;
+  return `<clipPath id="${q}"><path id="${p}" d="${d}"/></clipPath><use href="#${p}" fill="${hi ? l : base}"/><g clip-path="url(#${q})">${hi ? `<use href="#${p}" fill="${base}" transform="translate(${hi} ${hi + 1})"/>` : ''}${k ? `<path d="M-400 -400H400V400H-400Z${d}" fill="${dark(c, 0.36)}" fill-rule="evenodd" transform="translate(${-k} ${-k})"/>` : ''}${inside}</g>${w ? `<use href="#${p}" fill="none" stroke="${line}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"/>` : ''}`;
 }
 export const tube = (d: string, c: string, w: number, line = INK) => L(d, line, w + 9) + L(d, c, w) + G(`translate(${r1(-w * 0.18)} ${r1(-w * 0.2)})`, L(d, light(c, 0.55), Math.max(1.6, w * 0.2)));
 /** Energia: strati di colore con nucleo chiaro, senza nero. */
@@ -71,7 +71,9 @@ const eye = (k: GlyphCtx) => {
 /* --------------------------------------------------------------- lame */
 const katana = (k: GlyphCtx) => {
   const b = col(k, metal), h = col2(k, '#3a2a5a');
-  return cel('M-9 44 L-12 -86 C-10 -112 2 -128 14 -138 L12 44Z', b, { k: 7, hi: 4 }) + L('M-4 40 L-6 -84 C-4 -100 2 -110 8 -118', '#ffffff', 3, 0.9) + cel('M-32 42 H34 C40 42 40 56 34 56 H-32 C-38 56 -38 42 -32 42Z', gold, { k: 4 }) + cel('M-11 56 H13 L12 134 H-10Z', h, { k: 6 }) + L('M-9 68 L12 82 M12 68 L-9 82 M-9 92 L12 106 M12 92 L-9 106 M-9 116 L12 130 M12 116 L-9 130', light(h, 0.6), 3);
+  return cel('M-15 46 C-19 -20 -14 -84 20 -142 C24 -84 18 -20 16 46Z', b, { k: 9, hi: 4 }) + F('M-13 44 C-15 -10 -10 -70 12 -122 C2 -90 6 -70 -2 -50 C4 -34 -6 -16 -2 4 C-8 18 0 30 -3 44Z', '#ffffff', 0.75) + L('M8 40 C10 -14 12 -66 17 -112', dark(b, 0.32), 3)
+    + cel('M-44 48 C-46 38 -20 36 0 38 C20 36 46 38 44 48 C46 60 20 62 0 60 C-20 62 -46 60 -44 48Z', gold, { k: 4 }) + C(-24, 49, 4, dark(gold, 0.45)) + C(24, 49, 4, dark(gold, 0.45))
+    + cel('M-14 60 H14 L15 132 C10 140 -10 140 -15 132Z', h, { k: 6 }) + [70, 88, 106].map((y) => F(`M0 ${y} l9 8 l-9 8 l-9 -8Z`, light(h, 0.66))).join('') + L('M-12 62 L12 82 M12 62 L-12 82 M-12 82 L12 100 M12 82 L-12 100 M-12 100 L12 118 M12 100 L-12 118', INK, 3) + cel('M-16 122 H16 V136 C8 142 -8 142 -16 136Z', gold, { k: 3, w: 4 });
 };
 const broad = (k: GlyphCtx) => {
   const b = col(k, metal);
@@ -89,7 +91,14 @@ const hull = (c: string, extra = '') => cel('M-118 20 C-100 34 -60 40 0 40 C60 4
 const sail = (c: string, mark = '') => cel('M-52 -98 C-20 -90 20 -90 54 -98 C68 -58 66 -28 54 6 C20 0 -20 0 -52 6 C-40 -28 -40 -58 -52 -98Z', c) + mark;
 const skull = (c: string, w = 5) => cel('M0 -92 C62 -92 88 -48 82 0 C80 26 66 38 50 44 L46 82 H-46 L-50 44 C-66 38 -80 26 -82 0 C-88 -48 -62 -92 0 -92Z', c, { w }) + F('M-58 -6 C-54 -34 -14 -32 -14 -4 C-16 22 -52 26 -58 -6Z M58 -6 C54 -34 14 -32 14 -4 C16 22 52 26 58 -6Z M0 16 L-11 40 H11Z', INK) + L('M-46 56 H46 M-24 48 V80 M0 48 V80 M24 48 V80', INK, 4.4);
 const bone = (c: string) => cel('M-88 -14 C-126 -46 -84 -74 -68 -40 C-66 -26 -40 -18 0 -18 C40 -18 66 -26 68 -40 C84 -74 126 -46 88 -14 V14 C126 46 84 74 68 40 C66 26 40 18 0 18 C-40 18 -66 26 -68 40 C-84 74 -126 46 -88 14Z'.replace('V14', 'C84 -4 84 4 88 14'), c, { k: 8 });
-export const person = (c: string) => cel('M-26 -34 C-44 -56 -36 -106 0 -108 C36 -106 44 -56 26 -34 C62 -26 74 6 78 60 L86 124 H-86 L-78 60 C-74 6 -62 -26 -26 -34Z', c);
+/** Sagoma di persona in stile manga: ciuffi, mento, colletto e occhi appena accennati. */
+export const person = (c: string) => {
+  const e = lum(c) > 0.42 ? dark(c, 0.62) : light(c, 0.62);
+  return cel('M-92 124 C-92 70 -78 38 -34 26 L-20 14 H20 L34 26 C78 38 92 70 92 124Z', c, { k: 13, inside: F('M-24 18 L0 62 L24 18 L14 8 H-14Z', dark(c, 0.42)) + L('M-34 26 L-6 84 L0 124 M34 26 L6 84 M-58 124 L-52 84 M58 124 L52 84', dark(c, 0.5), 4) })
+    + cel('M-40 -66 C-42 -30 -24 2 0 10 C24 2 42 -30 40 -66 C30 -96 -30 -96 -40 -66Z', light(c, 0.12), { k: 9 })
+    + cel('M-46 -36 C-58 -60 -56 -84 -66 -94 C-54 -94 -48 -98 -44 -104 L-48 -124 C-36 -120 -26 -122 -18 -126 L-10 -138 C-2 -130 12 -128 22 -128 L40 -134 C38 -122 46 -112 52 -104 L70 -102 C58 -86 60 -60 46 -36 L38 -62 L28 -46 L18 -70 L2 -48 L-10 -72 L-24 -46 L-34 -64Z', dark(c, 0.28), { k: 7 })
+    + F('M-27 -36 L-9 -31 L-11 -25 L-24 -28Z M27 -36 L9 -31 L11 -25 L24 -28Z', e);
+};
 const orbE = (c: string, r = 84) => C(0, 0, r * 1.22, c, 0.32) + nrg(poly(0, 0, r, 40), c, 0.74) + El(-r * 0.4, -r * 0.44, r * 0.2, r * 0.12, '#ffffff', ' transform="rotate(-40)"');
 const wing = (c: string) => cel('M10 60 C20 0 40 -60 120 -112 C122 -84 116 -66 108 -52 C116 -52 120 -52 124 -54 C118 -32 106 -18 94 -10 C100 -8 106 -8 110 -10 C102 12 86 22 72 26 C76 30 82 32 86 32 C70 52 40 64 10 60Z', c) + L('M34 40 C46 0 70 -40 100 -66 M44 48 C60 24 76 4 92 -8', dark(c, 0.45), 4);
 

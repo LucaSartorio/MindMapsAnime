@@ -1,70 +1,70 @@
 /** Disegni di tecniche, stemmi, luoghi e archi. Formato: `scripts/art/compose.ts`. */
 export const prefixes = { character: 'char-aot-', jutsu: 'tit-aot-', clan: 'faction-aot-', location: 'loc-aot-', arc: 'arc-aot-' };
 export const abilities = `
-founding-titan | rays #b88a4a | tree_light:#d8f0ff@c*1.1 titan_long:#e0b896@c*.9
+founding-titan | rays #b88a4a | tree_light:#d8f0ff@c*1.1 titan_long:#e0b896@c*.9 who/ymir-fritz@-104,104,.44
 attack-titan | speed #3a6a4a | who/eren{hair=darkbrown;style=wild;skin=#c89a78;eyes=#4ae0a0;look=sharp;mouth=teeth;clothes=shirtless;-;+pointy_ears;+cheek_stripe}
-colossal-titan | impact #b83a1a | bigwall@b*2.2 colossal@0,-40,1.1
-armored-titan | rays #a87a3a | armored:#d8b070
+colossal-titan | impact #b83a1a | bigwall@b*2.2 colossal@0,-40,1.1 who/bertolt@104,104,.44
+armored-titan | rays #a87a3a | armored:#d8b070 who/reiner@-104,104,.44
 female-titan | speed #4a7a9a | who/annie{hair=blond;skin=#d8907a;eyes=#5ab8f0;clothes=shirtless;-}
-beast-titan | rays #7a5a3a | beast/ape:#8a5a3a rock@br*1.5
-jaw-titan | speed #8a6a3a | jawmask:#e0c090 claws@br*1.4
-cart-titan | speed #6a6a5a | carttitan:#a8785a crates@t*1.1
-war-hammer-titan | dark #4a5a7a | hammer:#e8ecf4 crystal:#e8f0f8@b*1.6
-titan-transformation | impact #c8a01a | bolt:#ffe45a@bg*.8 giant:#d8a080
+beast-titan | rays #7a5a3a | beast/ape:#8a5a3a rock@br*1.5 who/zeke@-104,104,.44
+jaw-titan | speed #8a6a3a | jawmask:#e0c090 claws@br*1.4 who/porco@-104,104,.44
+cart-titan | speed #6a6a5a | carttitan:#a8785a crates@t*1.1 who/pieck@-104,104,.44
+war-hammer-titan | dark #4a5a7a | hammer:#e8ecf4 crystal:#e8f0f8@b*1.6 who/lara-tybur@-104,104,.44
+titan-transformation | impact #c8a01a | bolt:#ffe45a@bg*.8 giant:#d8a080 who/eren@-104,104,.44
 regeneration | plain #9a4a3a | arm:#d8907a smoke:white@tl*1.5 smoke:white@br*1.3
-hardening | plain #5a8a9a | fist:#a8d8e0 crystal:#c8f0f8@br*1.5
-crystallization | dark #3a7a9a | crystal:#a8e8f8@bg*.8 person:#5a8aa0@c*.6
+hardening | plain #5a8a9a | fist:#a8d8e0 crystal:#c8f0f8@br*1.5 who/eren@-104,104,.44
+crystallization | dark #3a7a9a | crystal:#a8e8f8@bg*.8 who/annie@0,24,.56
 partial-transformation | impact #a86a3a | arm:#c87a5a bolt:#ffe45a@tl*1.4 bones:#f0e8d8@br*1.2
 steam-emission | speed #b84a2a | smoke:#fff0e8@bg*.8 colossal@c*.8
-female-scream | waves #7a3a5a | mouth:#c84a5a wave_rings:#ffd0d8@c*1.1
-zeke-scream | waves #7a5a3a | beast/ape:#8a5a3a soundwave:#ffe0a0@tr*1.6
-future-memories | dark #5a5aa8 | eye/plain:#4ae0a0 clock@br*1.4 rewind@bl
+female-scream | waves #7a3a5a | mouth:#c84a5a wave_rings:#ffd0d8@c*1.1 who/annie@-104,104,.44
+zeke-scream | waves #7a5a3a | beast/ape:#8a5a3a soundwave:#ffe0a0@tr*1.6 who/zeke@-104,104,.44
+future-memories | dark #5a5aa8 | eye/plain:#4ae0a0 clock@br*1.4 rewind@bl who/eren@0,108,.48
 memory-inheritance | waves #5a7a9a | persons:#8aa8c8 brain:#f0a8b0@t*1.3 dashes@b
 curse-of-ymir | dark #7a3a3a | hourglass:#d84a3a num/13:white@br*1.6
 pure-titans | plain #a8845a | titan_smile:#e0b090 titan:#d8a080@br*1.4
-coordinate | dark #3a4a9a | sand:#e8e0f0@b*1.8 tree_light:#d8f0ff
-memory-manipulation | waves #7a5a9a | brain:#f0a8b0 crown@t*1.3 scissors@br*1.3
+coordinate | dark #3a4a9a | sand:#e8e0f0@b*1.8 tree_light:#d8f0ff who/ymir-fritz@-104,104,.44
+memory-manipulation | waves #7a5a9a | brain:#f0a8b0 crown@t*1.3 scissors@br*1.3 who/frieda-reiss@-104,104,.44
 wall-titans | plain #a89a7a | bigwall colossal@0,-6,.62 
-rumbling | impact #a83a1a | colossal@-110,-20,.62 colossal@110,-20,.62 colossal@0,20,.86 smoke:#f0d8c8@b*1.7
+rumbling | impact #a83a1a | colossal@-110,-20,.62 colossal@110,-20,.62 colossal@0,20,.86 smoke:#f0d8c8@b*1.7 who/eren@-104,104,.44
 ackerman-power | speed #4a5a6a | who/levi bolts:#a8d8ff@c*1.1
 titan-serum | plain #8a5a5a | syringe:#e8c04a
 hardening-serum | plain #5a7a8a | vial:#8ad8e8 crystal:#c8f0f8@br*1.3
 spinal-fluid | dark #7a5a3a | bottle_wine:#8a2a3a drop:#f0e0a0@br*1.3
 iceburst-stone | dark #3a5a8a | crystal:#7ad0f0 light:#d8f8ff@c*.5
-odm-gear | speed #4a7a5a | odm
-ultrahard-blades | speed #5a6a7a | blades
-anti-personnel-odm | dark #4a4a5a | pistols chain@b*1.4
-flare-signals | speed #4a8ac8 | flare smoke:#e03a3a@tl*1.2 smoke:#4ac05a@tr*1.2
+odm-gear | speed #4a7a5a | odm who/mikasa@0,108,.48
+ultrahard-blades | speed #5a6a7a | blades who/levi@0,108,.48
+anti-personnel-odm | dark #4a4a5a | pistols chain@b*1.4 who/kenny@0,108,.48
+flare-signals | speed #4a8ac8 | flare smoke:#e03a3a@tl*1.2 smoke:#4ac05a@tr*1.2 who/armin@-104,104,.44
 flying-boat | speed #4a8ad0 | seaplane
 airship | plain #6a8ab0 | airship
-thunder-spear | impact #b8782a | missile bolts:#ffe45a@c*1.1
-anti-titan-rifle | speed #7a7a5a | rifle target:#e03a3a@tr*1.3
+thunder-spear | impact #b8782a | missile bolts:#ffe45a@c*1.1 who/hange@-104,104,.44
+anti-titan-rifle | speed #7a7a5a | rifle target:#e03a3a@tr*1.3 who/gabi@-104,104,.44
 anti-titan-artillery | impact #8a7a5a | cannon explosion:#ffb04a@tr*1.4
-long-range-formation | plain #5a8a4a | formation beast/horse:#8a5a3a@br*1.3
+long-range-formation | plain #5a8a4a | formation beast/horse:#8a5a3a@br*1.3 who/erwin@-104,104,.44
 `;
 export const emblems = `
-survey-corps | shield #8a7a5a | wings2:#3a5ab8:#ffffff
-garrison | shield #a84a3a | rose2:#d83a3a
-military-police | shield #4a8a4a | beast/horse:#f0f0f0@0,4,.9
-training-corps | shield #6a5a4a | swords_crossed:#d8dce8
+survey-corps | shield #8a7a5a | wings2:#3a5ab8:#ffffff who/erwin@-104,104,.42
+garrison | shield #a84a3a | rose2:#d83a3a who/pixis@-104,104,.42
+military-police | shield #4a8a4a | beast/horse:#f0f0f0@0,4,.9 who/nile@-104,104,.42
+training-corps | shield #6a5a4a | swords_crossed:#d8dce8 who/shadis@-104,104,.42
 cadets-104 | none #8a6a3a | who/mikasa@-100,-10,.56 who/armin@100,-10,.56 who/eren@0,50,.7
 levi-squad | none #3a6a4a | who/petra@-104,-10,.52 who/oluo@104,-10,.52 who/eld@-54,64,.5 who/gunther@58,64,.5 who/levi@0,20,.6
-anti-personnel | shield #3a3a40 | pistols skull@b
-royal-government | shield #6a4a7a | crown:gold bigwall@b
-wall-cult | shield #8a8a7a | bigwall@c*.74 key3@b
-reeves-company | disc #a87a3a | crates coin@b
-eldian-empire | banner #8a6a3a | star9:#ffffff
-fritz-royal | shield #7a2a3a | crown:gold tree_light:#ffe9c0@b
-reiss-family | shield #3a5a8a | crown:gold key@b
-ackerman | shield #4a4a54 | blades bolt@b
-azumabito | banner #a83a4a | three_swords:#ffffff
-tybur-family | shield #e8e0d0 | hammer:#8a92a8 star9:#c83a3a@b
-marley-military | cloth #b8a878 | star9:#a82a2a rifle@b
+anti-personnel | shield #3a3a40 | pistols skull@b who/kenny@-104,104,.42
+royal-government | shield #6a4a7a | crown:gold bigwall@b who/rod-reiss@-104,104,.42
+wall-cult | shield #8a8a7a | bigwall@c*.74 key3@b who/nick@-104,104,.42
+reeves-company | disc #a87a3a | crates coin@b who/dimo-reeves@-104,104,.42
+eldian-empire | banner #8a6a3a | star9:#ffffff who/king-fritz@-104,104,.42
+fritz-royal | shield #7a2a3a | crown:gold tree_light:#ffe9c0@b who/ymir-fritz@-104,104,.42
+reiss-family | shield #3a5a8a | crown:gold key@b who/historia@-104,104,.42
+ackerman | shield #4a4a54 | blades bolt@b who/levi@-104,104,.42
+azumabito | banner #a83a4a | three_swords:#ffffff who/kiyomi@-104,104,.42
+tybur-family | shield #e8e0d0 | hammer:#8a92a8 star9:#c83a3a@b who/willy-tybur@-104,104,.42
+marley-military | cloth #b8a878 | star9:#a82a2a rifle@b who/magath@-104,104,.42
 warriors | none #a83a2a | who/annie@-104,-10,.54 who/bertolt@104,-10,.54 who/zeke@-50,60,.58 who/reiner@60,60,.58
 warrior-candidates | none #a8883a | who/falco@-84,20,.62 who/gabi@84,20,.62
-restorationists | disc #5a6a5a | star9:#e8d8a0 fist:#e8c0a0@b
+restorationists | disc #5a6a5a | star9:#e8d8a0 fist:#e8c0a0@b who/grisha@-104,104,.42
 volunteers | none #5a6a4a | who/yelena@-76,20,.68 who/onyankopon@84,30,.66
-yeagerists | shield #6a3a2a | fist:#f0c8a8 wings2:#3a5ab8:#ffffff@t
+yeagerists | shield #6a3a2a | fist:#f0c8a8 wings2:#3a5ab8:#ffffff@t who/floch@-104,104,.42
 alliance | none #4a6a8a | who/mikasa@-108,-20,.48 who/reiner@108,-20,.48 who/hange@-58,64,.5 who/jean@62,64,.5 who/armin@0,10,.56
 mid-east-allies | flag #6a7a8a | cannon anchor@b
 `;
@@ -101,9 +101,9 @@ coordinate | field/night #e8dcc8 | tree_light:#ffe9c0*1.1 star9@t
 ymir-sand | desert/night | sand tree_light@tr*1.4 shovel@rr
 zeke-paths | desert/night | ball_play tree_light@tr*1.4 shackle@rr
 walls-return | sky/day | arrow_up:#ffffff walls_rings@b*2
-wall-maria | field/day | bigwall*1.2 wallface:#c8b890@c*.42
-wall-rose | field/dawn | bigwall:#c8a8a0*1.2 rose@c*.42
-wall-sina | field/gold | bigwall:#d8c890*1.2 crown@c*.36
+wall-maria | field/day | bigwall/maria
+wall-rose | field/dawn | bigwall/rose:#c4aca4
+wall-sina | field/gold | bigwall/sina:#d0c090
 mitras | town/gold | castle houses@ll houses@rr
 royal-palace | field/gold | castle:#f0e8d0:#4a5a8a*1.15 crown@t
 underground-city | cave #5a5044 | houses@l houses@r stairs@c*.8
