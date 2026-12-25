@@ -174,6 +174,13 @@ export function emblem(id: string, sketch: Sketch | undefined, ctx: Ctx): string
   return svg(400, 400, `${backdrop(ctx.world, sketch.fx === 'none' && sketch.tint ? c : bg, id, 400, 400)}${sketch.fx === 'none' ? FX.rays(c, id) : ''}${G('translate(200 202)', plate(c) + sketch.items.map((t, i) => item(t.includes('@') || t.startsWith('who/') ? t : `${t}@${['c*.86', 'b*.8', 't*.8', 'tl*.7', 'tr*.7'][i] ?? 'c'}`, i, ctx, id, false)).join(''))}`);
 }
 
+/** Solo targa e simboli, senza volti né numeri secondari: è il segno del gruppo dietro i ritratti. Vuoto se lo stemma è fatto di persone. */
+export function crest(id: string, sketch: Sketch, ctx: Ctx): string {
+  const marks = sketch.items.map((t, i) => [t, i] as const).filter(([t, i]) => !t.startsWith('who/') && !t.startsWith('person') && !(i && t.startsWith('num/')));
+  if (!marks.length || marks[0][1] > 0) return '';
+  return PLATES[sketch.fx](sketch.tint ? portraitColor(sketch.tint, 'red') : pickTint(ctx.world, id, [])) + marks.map(([t, i]) => item(t.includes('@') ? t : `${t}@${['c*.86', 'b*.8', 't*.8', 'tl*.7', 'tr*.7'][i] ?? 'c'}`, i, ctx, id, false)).join('');
+}
+
 /** Luoghi e archi: scena con orizzonte (480 × 360), i simboli poggiano a terra. */
 export function place(id: string, sketch: Sketch | undefined, ctx: Ctx): string {
   resetIds();

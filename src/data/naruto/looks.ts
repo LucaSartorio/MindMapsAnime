@@ -18,14 +18,14 @@ ino|blond one_eye+ponytail_long|high_collar purple/white|female big thin smirk|b
 kiba|brown spiky|jacket charcoal/black|male slit thick grin|black tan #c83030|cheek_triangles headband
 hinata|navy bangs+long|hoodie lavender/navy|female big thin smile|byakugan fair|blush
 shino|black spiky|high_collar #8a9a8a|male sharp thin none|black light|sunglasses headband_up
-rock-lee|black bangs+nape|jacket jonin/#2f8a4a|male wide bushy grin|black light #c83030|scarf:red
+rock-lee|black bowl|bodysuit #2f8a4a/-/orange|male wide bushy grin|black light|
 neji|darkbrown parted|robe white/black|male sharp thin neutral|byakugan fair #22232b|headband
 tenten|brown bangs+twin_buns|tshirt pink/red|female round thin smile|brown light|headband_up
 sai|black short|jacket black/charcoal|male sharp thin smile|black pale|
 yamato|brown short|flak_vest jonin/navy|male round thin neutral|black light|happuri
 konohamaru|darkbrown spiky|jacket jonin/navy|male round normal grin|black light #2b4a8a|headband scarf
 iruka|darkbrown slick+topknot|flak_vest jonin/navy|male round normal smile|black tan|headband scar_nose
-guy|black bangs+nape|flak_vest jonin/#2f8a4a|square round bushy grin|black tan|
+guy|black bowl|flak_vest jonin/#2f8a4a|square round bushy grin|black tan|
 asuma|black short+nape|flak_vest jonin/navy|square narrow thick smirk|brown tan|headband beard cigarette
 kurenai|black messy+long_wavy|robe red/white|female big thin lips|red fair|headband
 anko|#4a3a6a side+topknot|coat #c8a26a/charcoal|female big thin grin|brown fair|headband necklace
@@ -162,7 +162,7 @@ chocho|orange side+pigtails|dress red/white|fat big thin smirk|amber dark|earrin
 toneri|#d8e4ec jagged+messy|kimono white/black|male closed thin neutral|blue pale|beads:#5a6ab8
 iwabe|darkbrown side+topknot|tank purple/black|male sharp thick smirk|black tan|cheek_marks headband
 sumire|purple side+ponytail_long|dress pink/purple|female big thin smile|purple fair|
-metal-lee|black bangs+nape|bodysuit #2f8a4a/-/orange|male wide bushy frown|black light|headband
+metal-lee|black bowl|bodysuit #2f8a4a/-/orange|male wide bushy frown|black light|headband
 momoshiki|#d8e4ec sweep_eye+ponytail|robe white/navy|male calm none neutral|byakugan pale|horns third_eye:red
 kinshiki|#d8e4ec slick+topknot|armor white/black|square narrow none frown|byakugan #c8c8d8|horns_big goatee
 isshiki|white swept+flame|robe white/black|male sharp thin neutral|red pale|horn_single eyes2=byakugan

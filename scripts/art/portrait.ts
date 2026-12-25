@@ -8,7 +8,7 @@ import { CLOTHES } from './body';
 import { BEASTS, defaultBelly } from './beast';
 import { backdrop, pickTint } from './backdrop';
 
-export interface PortraitSpec { world: string; id: string; look: Look }
+export interface PortraitSpec { world: string; id: string; look: Look; /** Segno del gruppo (`crest`), dietro la testa. */ crest?: () => string }
 
 const FLAGS = new Set(['pointy_ears', 'cyclops', 'child', 'slim', 'big_body', 'cards', 'dropped']);
 /** Controllo dei dati: un nome sbagliato in `looks.ts` ferma il build, mai un ritratto incompleto. */
@@ -29,7 +29,8 @@ const drawer = (marks: string[], ctx: MarkCtx) => (m: Record<string, (c: MarkCtx
 export function portrait(spec: PortraitSpec): string {
   resetIds();
   const { world, id, look } = spec;
-  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 500">${backdrop(world, pickTint(world, id, [portraitColor(look.hair, 'black'), portraitColor(look.outfit, '#2b2f3d')]), id)}${figure(spec)}</svg>`;
+  const sign = spec.crest?.() ?? '';
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 500">${backdrop(world, pickTint(world, id, [portraitColor(look.hair, 'black'), portraitColor(look.outfit, '#2b2f3d')]), id)}${sign && G('translate(318 96) rotate(8) scale(.5)', sign)}${figure(spec)}</svg>`;
 }
 
 /** Solo la figura (riquadro 400 × 500), senza sfondo: usata anche dalle tecniche e dagli archi. */

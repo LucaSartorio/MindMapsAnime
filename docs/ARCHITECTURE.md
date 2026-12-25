@@ -531,7 +531,8 @@ exist, or an unknown shape/mark/symbol, stops the build):
 
 **Engine**: `portrait.ts` (+ `hair`, `face`, `body`, `marks`, `beast`), `glyphs.ts` / `props.ts` / `places.ts` /
 `landmarks.ts` / `creatures.ts` (named symbols), `architecture.ts` (varied buildings per world, seeded by entity id) and
-`iconic.ts` (landmarks with a known look; both only in place/arc scenes, `iconic` wins), `scene.ts` (landscapes by time of day), `backdrop.ts` + `palette.ts` (per-world
+`iconic.ts` (landmarks with a known look; both only in place/arc scenes, `iconic` wins), `scene.ts` (landscapes by time of day), `compose.ts` → `crest` (the emblem of the
+character's first faction/clan, without faces, behind the portrait), `backdrop.ts` + `palette.ts` (per-world
 background and tints), `render.ts` (one world: dataset + data → SVG). `auto.ts` draws what has no line: a scene by place
 type and name, an emblem with the initial, a glow, a silhouette. So **a new entity or world always has an image** and
 needs no component edit; add its lines to give it a proper one. A world without background style falls back to a

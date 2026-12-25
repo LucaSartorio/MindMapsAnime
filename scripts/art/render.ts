@@ -4,7 +4,7 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 import type { FruitLook, WorldDataset } from '../../src/types';
 import { autoAbility, autoArc, autoEmblem, autoPlace, type AutoInfo } from './auto';
 import { backdrop, pickTint } from './backdrop';
-import { ability, emblem, parseSketches, place, type Ctx, type Sketch, type Sketches } from './compose';
+import { ability, crest, emblem, parseSketches, place, type Ctx, type Sketch, type Sketches } from './compose';
 import { G, resetIds } from './draw';
 import { person } from './glyphs';
 import { parseLooks, type Look } from './looks';
@@ -64,6 +64,12 @@ export async function loadWorldArt(slug: string, dataset: WorldDataset): Promise
     const n = e.localizedName as { en?: string } | string | undefined;
     return { id, name: (typeof n === 'string' ? n : n?.en) ?? e.name, type: e.type ?? '' };
   };
+  /** Stemma del primo gruppo con un segno proprio: prima le fazioni, poi i clan. */
+  const crestOf = (id: string) => {
+    const c = known.character.get(id) as { factionIds?: string[]; clanIds?: string[] } | undefined;
+    for (const f of [...(c?.factionIds ?? []), ...(c?.clanIds ?? [])]) { const s = sketches.clan.get(f), art = s ? crest(f, s, ctx) : ''; if (art) return art; }
+    return '';
+  };
   const silhouette = (id: string) => {
     resetIds();
     const tint = pickTint(slug, id, []);
@@ -75,7 +81,7 @@ export async function loadWorldArt(slug: string, dataset: WorldDataset): Promise
   return {
     render(kind, id) {
       const i = info(kind, id);
-      if (kind === 'character') { const look = looks.get(id); return look ? portrait({ world: slug, id, look }) : silhouette(id); }
+      if (kind === 'character') { const look = looks.get(id); return look ? portrait({ world: slug, id, look, crest: () => crestOf(id) }) : silhouette(id); }
       const [draw, auto] = DRAW[kind];
       return draw(id, sketches[kind].get(id) ?? auto(i), ctx);
     },
