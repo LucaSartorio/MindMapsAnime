@@ -123,20 +123,20 @@ export function TimelineBottomSheet({ dataset }: TimelineBottomSheetProps) {
     return (
       <section
         aria-label={t('map.timeline.nowPlaying')}
-        className="panel pointer-events-auto flex w-full items-center gap-2 bg-ink-900/90 px-3 py-2 shadow-panel animate-fadeIn"
+        className="panel pointer-events-auto flex w-full items-center gap-2 bg-overlay px-3 py-2 shadow-panel animate-fadeIn"
       >
-        <span aria-hidden className="shrink-0 text-chakra-300">
+        <span aria-hidden className="shrink-0 text-interactive">
           ⌛
         </span>
         <div className="min-w-0 flex-1">
-          <p className="truncate text-xs text-ink-100" aria-live="polite">
-            <span className="font-mono text-[11px] tabular-nums text-ink-300">
+          <p className="truncate text-xs text-fg" aria-live="polite">
+            <span className="font-mono text-[11px] tabular-nums text-fg">
               {index + 1}/{events.length}
             </span>{' '}
             · {currentName}
           </p>
           <div
-            className="mt-1 h-1 overflow-hidden rounded-full bg-ink-700/60"
+            className="mt-1 h-1 overflow-hidden rounded-full bg-line"
             role="progressbar"
             aria-label={t('map.timeline.nowPlaying')}
             aria-valuemin={1}
@@ -144,7 +144,7 @@ export function TimelineBottomSheet({ dataset }: TimelineBottomSheetProps) {
             aria-valuenow={index + 1}
           >
             <div
-              className="h-full rounded-full bg-chakra-500 transition-all"
+              className="h-full rounded-full bg-interactive transition-all"
               style={{ width: `${((index + 1) / Math.max(1, events.length)) * 100}%` }}
             />
           </div>
@@ -165,7 +165,7 @@ export function TimelineBottomSheet({ dataset }: TimelineBottomSheetProps) {
           onClick={stopPlayback}
           aria-label={t('map.timeline.stop')}
           title={t('map.timeline.stop')}
-          className="grid h-8 w-8 shrink-0 place-items-center rounded-md border border-ink-600/70 text-ink-100 transition hover:bg-ink-800/70"
+          className="grid h-8 w-8 shrink-0 place-items-center rounded-md border border-line text-fg transition hover:bg-surface-raised"
         >
           <span aria-hidden className="block h-2.5 w-2.5 rounded-[2px] bg-current" />
         </button>
@@ -177,7 +177,7 @@ export function TimelineBottomSheet({ dataset }: TimelineBottomSheetProps) {
   return (
     <section
       aria-label={t('map.timeline.title')}
-      className="panel pointer-events-auto flex w-full flex-col overflow-hidden bg-ink-900/90"
+      className="panel pointer-events-auto flex w-full flex-col overflow-hidden bg-overlay"
     >
       <header>
         <button
@@ -188,17 +188,17 @@ export function TimelineBottomSheet({ dataset }: TimelineBottomSheetProps) {
           className="flex w-full select-none items-center justify-between gap-3 px-3 py-1.5 text-left"
         >
           <span className="flex min-w-0 items-center gap-2">
-            <span aria-hidden className="text-chakra-300">
+            <span aria-hidden className="text-interactive">
               ⌛
             </span>
-            <span className="font-display text-[11px] uppercase tracking-widest text-chakra-300">
+            <span className="font-display text-[11px] uppercase tracking-widest text-interactive">
               {t('map.timeline.title')}
             </span>
-            <span className="shrink-0 text-[10px] text-ink-200">
+            <span className="shrink-0 text-[10px] text-fg">
               {t('map.timeline.events', { count: events.length })}
             </span>
             {route && (
-              <span className="hidden truncate text-[10px] text-ember-300 sm:inline">
+              <span className="hidden truncate text-[10px] text-brand sm:inline">
                 · {t('map.timeline.filteredOnRoute', {
                   name: getLocalizedText(route.localizedName, locale) || route.name,
                 })}
@@ -231,7 +231,7 @@ export function TimelineBottomSheet({ dataset }: TimelineBottomSheetProps) {
                   <button
                     type="button"
                     onClick={() => setSelectedRoute(null)}
-                    className="rounded px-2 py-0.5 text-[11px] text-ink-300 hover:text-white"
+                    className="rounded px-2 py-0.5 text-[11px] text-fg hover:text-fg-strong"
                   >
                     {t('map.timeline.showAll')}
                   </button>

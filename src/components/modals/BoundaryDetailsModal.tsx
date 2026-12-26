@@ -3,6 +3,7 @@ import { useTranslation } from 'react-i18next';
 import type { WorldDataset } from '@/types';
 import { Modal } from '@/components/common/Modal';
 import { Badge } from '@/components/common/Badge';
+import { EntityImage } from '@/components/common/EntityImage';
 import { Button } from '@/components/common/Button';
 import { CanonPill, ReferencePill } from '@/components/common/StatusPill';
 import { useMapStore, useUiStore } from '@/store';
@@ -72,6 +73,7 @@ export function BoundaryDetailsModal({
     <Modal
       open
       onClose={close}
+      media={nation && <EntityImage kind="nation" id={nation.id} name={getEntityDisplayName(nation, locale)} />}
       eyebrow={`${t('modals.boundary')} · ${boundary.type.replace('_', ' ')}`}
       title={getLocalizedText(boundary.localizedName, locale) || boundary.name}
       badges={
@@ -82,7 +84,7 @@ export function BoundaryDetailsModal({
             <button
               type="button"
               onClick={() => openNation(nation.id)}
-              className="chip-accent hover:border-chakra-300 hover:text-white"
+              className="chip-accent hover:border-chakra-300 hover:text-fg-strong"
             >
               {getLocalizedText(nation.localizedName, locale) || nation.name}
             </button>
@@ -138,7 +140,7 @@ export function BoundaryDetailsModal({
                 key={l.id}
                 type="button"
                 onClick={() => openLocation(l.id)}
-                className="chip hover:border-chakra-500/70 hover:text-white"
+                className="chip hover:border-chakra-500/70 hover:text-fg-strong"
               >
                 ⛩ {l.name}
               </button>
@@ -155,7 +157,7 @@ export function BoundaryDetailsModal({
                 key={l.id}
                 type="button"
                 onClick={() => openLocation(l.id)}
-                className="chip hover:border-chakra-500/70 hover:text-white"
+                className="chip hover:border-chakra-500/70 hover:text-fg-strong"
               >
                 {l.name}
               </button>
@@ -172,7 +174,7 @@ export function BoundaryDetailsModal({
                 key={c.id}
                 type="button"
                 onClick={() => openCharacter(c.id)}
-                className="chip hover:border-chakra-500/70 hover:text-white"
+                className="chip hover:border-chakra-500/70 hover:text-fg-strong"
               >
                 {getEntityDisplayName(c, locale)}
               </button>
@@ -231,7 +233,7 @@ export function BoundaryDetailsModal({
                 key={r.id}
                 type="button"
                 onClick={() => openRoute(r.id)}
-                className="chip hover:border-chakra-500/70 hover:text-white"
+                className="chip hover:border-chakra-500/70 hover:text-fg-strong"
               >
                 <span
                   aria-hidden

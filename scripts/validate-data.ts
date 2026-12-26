@@ -8,6 +8,7 @@
  *  - 0 → nessun errore (eventuali warning sono solo informativi)
  *  - 1 → almeno un errore di integrità
  */
+import assert from 'node:assert/strict';
 import type { WorldDataset } from '../src/types';
 import { validateDataset } from '../src/utils/validateDataset';
 import { animeWorlds, getWorldUrlSlug } from '../src/data/worlds';
@@ -17,6 +18,8 @@ import { SEO_CATEGORIES, categoryEntities } from '../src/seo/categories';
 import { getSlugIndex, slugify } from '../src/seo/slug';
 import { STATIC_PAGES } from '../src/seo/paths';
 import { entityQuality } from '../src/seo/quality';
+import { ACCENT_SURFACES, accentViolations, contrast, deriveWorldAccent, minContrast } from '../src/lib/accentContrast';
+import { WORLD_ACCENTS } from '../src/lib/worldAccents.generated';
 
 // Mondi pubblicati + mondi in costruzione (`coming_soon` con un loader già registrato, vedi /add-anime-world):
 // questi ultimi restano privati ovunque (sito, sitemap, catalogo social filtrano su `status === 'available'`),
@@ -148,6 +151,50 @@ for (const dataset of datasets) {
     }
     seen.set(u, w.slug);
   }
+}
+
+// Casi limite della funzione di contrasto (falliscono la build se la matematica WCAG cambia).
+assert.equal(contrast('#FFFFFF', '#000000').toFixed(2), '21.00');
+assert.equal(contrast('#777777', '#777777'), 1);
+assert.throws(() => deriveWorldAccent('red'));
+assert.throws(() => deriveWorldAccent('#fff'));
+for (const extreme of ['#000000', '#FFFFFF', '#0A1018', '#F4F6F8', '#808080', '#FF0000']) {
+  const a = deriveWorldAccent(extreme);
+  assert.deepEqual(accentViolations(a), [], `accento derivato da ${extreme} non conforme`);
+}
+// Un colore già leggibile resta invariato (nessuna miscela inutile).
+assert.equal(deriveWorldAccent('#FFFFFF').d.text, '#FFFFFF');
+assert.ok(minContrast(deriveWorldAccent('#FFFFFF').l.text, ACCENT_SURFACES.l) >= 4.5);
+
+// Accenti di mondo accessibili (UX-01): il file generato deve corrispondere ad `AnimeWorld.theme.primary`
+// e rispettare le soglie WCAG in entrambi i temi. Rigenera: scripts/world-accents.ts --write.
+for (const w of animeWorlds) {
+  const stored = WORLD_ACCENTS[w.slug];
+  let expected;
+  try {
+    expected = deriveWorldAccent(w.theme.primary);
+  } catch (err) {
+    anyErrors = true;
+    lines.push(`[ERR ] world/${w.slug} · world_accent · ${(err as Error).message}`);
+    continue;
+  }
+  if (!stored || JSON.stringify(stored) !== JSON.stringify(expected)) {
+    anyErrors = true;
+    lines.push(
+      `[ERR ] world/${w.slug} · world_accent_stale · src/lib/worldAccents.generated.ts non allineato a theme.primary ` +
+        '(npx tsx --tsconfig scripts/tsconfig.json scripts/world-accents.ts --write)',
+    );
+    continue;
+  }
+  for (const v of accentViolations(stored)) {
+    anyErrors = true;
+    lines.push(`[ERR ] world/${w.slug} · world_accent_contrast · ${v}`);
+  }
+}
+const extraAccents = Object.keys(WORLD_ACCENTS).filter((slug) => !animeWorlds.some((w) => w.slug === slug));
+if (extraAccents.length) {
+  anyErrors = true;
+  lines.push(`[ERR ] world_accent_orphan · mondi non registrati in worldAccents.generated.ts: ${extraAccents.join(', ')}`);
 }
 
 // eslint-disable-next-line no-console

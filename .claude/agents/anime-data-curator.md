@@ -18,7 +18,7 @@ your context, and the world's progress manifest `docs/world-pipeline/<slug>.md` 
   reputable secondary sources → community wikis for discovery only (confirm elsewhere when it matters).
 - Respect copyright, robots and rate limits; never copy prose - write original `{ it, en }` text from facts.
   Never download or trace official images. If you have no web tool, say so and list what must be checked.
-- Reuse the existing shapes and kits (`battleKit`, `familyKit`, `factionKit`, `appearanceKit`, `withEventTags`,
+- Reuse the existing shapes and kits (`battleKit`, `familyKit`, `factionKit`, `withEventTags`,
   `L(...)` forms) - read how the world already does it before adding a file.
 - IDs are stable kebab-case with the world's prefix convention; never rename an existing id (slugs/URLs depend on it).
 - Work in small batches (one entity kind or one arc at a time); keep every batch valid.

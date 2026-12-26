@@ -12,6 +12,7 @@ import {
   type NodeTypes,
 } from '@xyflow/react';
 import '@xyflow/react/dist/style.css';
+import '@/styles/map-canvas.css';
 import type { Character, WorldDataset } from '@/types';
 import { Modal } from '@/components/common/Modal';
 import { Button } from '@/components/common/Button';
@@ -190,7 +191,7 @@ export function RelationsGraphModal({ dataset, characterId }: RelationsGraphModa
           da tastiera passa dall'elenco sotto. */}
       <div
         aria-hidden
-        className="h-72 overflow-hidden rounded-lg border border-ink-700/60 bg-ink-950/40"
+        className="theme-dark h-72 overflow-hidden rounded-lg border border-ink-700/60 bg-ink-950/40"
       >
         <ReactFlow
           key={focusId}
@@ -227,7 +228,7 @@ export function RelationsGraphModal({ dataset, characterId }: RelationsGraphModa
                 <button
                   type="button"
                   onClick={() => setFocusId(c.char.id)}
-                  className="inline-flex items-center gap-1.5 rounded-full border border-ink-600/60 bg-ink-800/60 py-1 pl-1.5 pr-2.5 text-xs text-ink-100 transition hover:border-chakra-500/60 hover:text-white"
+                  className="inline-flex items-center gap-1.5 rounded-full border border-ink-600/60 bg-ink-800/60 py-1 pl-1.5 pr-2.5 text-xs text-ink-100 transition hover:border-chakra-500/60 hover:text-fg-strong"
                 >
                   <span
                     aria-hidden

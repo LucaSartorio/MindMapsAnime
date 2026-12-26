@@ -36,16 +36,16 @@ export function MapFocusBreadcrumb({ dataset }: MapFocusBreadcrumbProps) {
   if (!name) return null;
 
   return (
-    <div className="panel pointer-events-auto inline-flex items-center gap-2 bg-ink-900/90 py-1 pl-3 pr-1 text-xs shadow-panel animate-fadeIn">
-      <span className="font-mono text-[10px] uppercase tracking-widest text-chakra-300">
+    <div className="panel pointer-events-auto inline-flex items-center gap-2 bg-overlay py-1 pl-3 pr-1 text-xs shadow-panel animate-fadeIn">
+      <span className="font-mono text-[10px] uppercase tracking-widest text-interactive">
         {t('map.focus.label')}
       </span>
-      <span className="max-w-[40vw] truncate text-ink-100">{name}</span>
+      <span className="max-w-[40vw] truncate text-fg">{name}</span>
       <button
         type="button"
         onClick={resetSelections}
         aria-label={t('map.focus.exitAria')}
-        className="inline-flex min-h-6 items-center gap-1 rounded-full px-2 py-0.5 text-ink-200 transition hover:bg-ink-800/70 hover:text-white"
+        className="inline-flex min-h-6 items-center gap-1 rounded-full px-2 py-0.5 text-fg transition hover:bg-surface-raised hover:text-fg-strong"
       >
         {t('map.focus.exit')}
         <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" aria-hidden>

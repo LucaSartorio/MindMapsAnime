@@ -1,4 +1,5 @@
 import type { TimelineEvent, WorldDataset } from '@/types';
+import { EntityImage } from '@/components/common/EntityImage';
 import { CanonPill, ReferencePill } from '@/components/common/StatusPill';
 import { useMapStore, useUiStore } from '@/store';
 import { useLocaleStore } from '@/store/useLocaleStore';
@@ -40,21 +41,26 @@ export function TimelineEventCard({
     <button
       type="button"
       onClick={handleClick}
+      aria-current={active ? 'true' : undefined}
       className={cn(
         'snap-start min-w-[260px] max-w-[260px] text-left panel-soft p-3 transition',
+        // Stato attivo non solo cromatico: anello di 2 px (spessore) + aria-current.
         active
-          ? 'border-ember-500/70 shadow-ember'
-          : 'hover:border-chakra-500/60',
+          ? 'border-brand ring-2 ring-brand'
+          : 'hover:border-interactive',
       )}
     >
-      <div className="flex items-center justify-between text-[10px] uppercase tracking-widest text-ink-300 mb-1 font-mono">
+      <div className="flex items-center justify-between text-[10px] uppercase tracking-widest text-fg mb-1 font-mono">
         <span>#{event.order}</span>
         <span>{period}</span>
       </div>
-      <h4 className="text-sm font-semibold text-ink-100 line-clamp-2">
+      <span className="float-right ml-2 block w-16 overflow-hidden rounded-lg" style={{ aspectRatio: '4 / 3' }}>
+        <EntityImage kind="event" id={event.id} name="" />
+      </span>
+      <h4 className="text-sm font-semibold text-fg line-clamp-2">
         {title}
       </h4>
-      <p className="mt-1 text-xs text-ink-300 line-clamp-3 leading-relaxed">
+      <p className="mt-1 text-xs text-fg line-clamp-3 leading-relaxed">
         {description}
       </p>
       <div className="mt-2 flex flex-wrap gap-1">
@@ -62,7 +68,7 @@ export function TimelineEventCard({
         <ReferencePill status={event.referenceStatus} />
         {location && (
           <span className="chip text-[10px]">
-            <span className="text-chakra-300">⌖</span>{' '}
+            <span className="text-interactive">⌖</span>{' '}
             {getLocalizedText(location.localizedName, locale) || location.name}
           </span>
         )}

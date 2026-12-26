@@ -14,13 +14,13 @@ import { findWorldBySlug } from '@/data/worlds';
 import { isSeoLocale, seoLocaleFor } from '@/seo/config';
 import { worldOfPath, worldPath } from '@/seo/paths';
 import { useIsomorphicLayoutEffect } from '@/lib/useHydrated';
-import { WorldRoute } from './lazyPages';
+import { InfoHub, WorldRoute } from './lazyPages';
 
 /**
  * Albero delle rotte (condiviso da client e pre-rendering: il router lo
  * fornisce il chiamante — `BrowserRouter` qui, `StaticRouter` al build).
  *
- * Convenzione URL in docs/SEO.md: tutto vive sotto `/{lang}` (it | en | es). Le
+ * Convenzione URL in docs/SEO.md: tutto vive sotto `/{lang}` (it | en | es | fr). Le
  * vecchie rotte (`/worlds/...`, `/about`, `/supporta`…) sono rediretti 308
  * da vercel.json; i `<Navigate>` qui sotto coprono dev server e link interni.
  */
@@ -106,18 +106,19 @@ function LazyBoundary({ children }: { children: ReactNode }) {
 /**
  * Rotte sotto `/{lang}`. Allinea la lingua dell'interfaccia a quella dell'URL
  * (senza toccare la preferenza salvata); le lingue UI senza URL propri
- * (ja/fr/de, e es sui mondi non ancora tradotti) restano attive sugli URL `/en`.
+ * (ja/de, ed es/fr sui mondi non ancora tradotti) restano attive sugli URL `/en`.
  */
 function LangRoutes() {
   const { lang } = useParams();
   const { pathname } = useLocation();
-  const ui = useLocaleStore((s) => s.locale);
   const syncLocale = useLocaleStore((s) => s.syncLocale);
   const valid = isSeoLocale(lang);
 
+  // Solo quando cambia l'URL, non la lingua: una scelta dal selettore arriva insieme alla navigazione (transizione)
+  // verso il prefisso giusto, e la pagina che sta per essere sostituita non deve riportarla alla propria lingua.
   useIsomorphicLayoutEffect(() => {
-    if (valid && seoLocaleFor(ui, worldOfPath(pathname)) !== lang) syncLocale(lang);
-  }, [valid, lang, ui, pathname, syncLocale]);
+    if (valid && seoLocaleFor(useLocaleStore.getState().locale, worldOfPath(pathname)) !== lang) syncLocale(lang);
+  }, [valid, lang, pathname, syncLocale]);
 
   if (!valid) return <NotFoundPage />;
   return (
@@ -125,6 +126,22 @@ function LangRoutes() {
       <Route index element={<HomePage />} />
       <Route path="about" element={<AboutPage />} />
       <Route path="support" element={<SupportPage />} />
+      <Route
+        path="whats-new"
+        element={
+          <LazyBoundary>
+            <InfoHub tab="whats-new" />
+          </LazyBoundary>
+        }
+      />
+      <Route
+        path="roadmap"
+        element={
+          <LazyBoundary>
+            <InfoHub tab="roadmap" />
+          </LazyBoundary>
+        }
+      />
       <Route path="privacy" element={<PrivacyPolicyPage />} />
       <Route path="cookie-policy" element={<CookiePolicyPage />} />
       <Route

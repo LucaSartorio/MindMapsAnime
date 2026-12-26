@@ -70,7 +70,7 @@ src/seo/
   images.ts       immagine della mappa principale (LCP) con dimensioni esplicite
   useSeoLang.ts / useEntityPage.ts   hook client
 src/pages/seo/    landing del mondo, pagina mappa, entità, directory, timeline (SSR-safe)
-src/components/seo/  <Seo> (sync head), <Breadcrumbs>, <CardLink>
+src/components/seo/  <Seo> (sync head via il chunk lazy src/seo/runtime.ts), <Breadcrumbs>, <CardLink>
 scripts/prerender.ts · scripts/seo-check.ts · scripts/test-seo.ts · scripts/serve-static.ts
 ```
 

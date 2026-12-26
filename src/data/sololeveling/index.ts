@@ -19,8 +19,6 @@ import { slStructure } from './structure';
 import { slFamily } from './family';
 import { withFactionExtras } from '../shared/factionKit';
 import { withFamily } from '../shared/familyKit';
-import { withAppearance } from '../shared/appearanceKit';
-import { slAppearance } from './appearance';
 import { applyBattles } from '../shared/battleKit';
 import { withEventTags } from '../shared/eventTagKit';
 import { slBattles } from './battles';
@@ -78,9 +76,4 @@ const slBaseDataset: WorldDataset = {
   assets: slAssets,
 };
 
-/** Aspetto dei personaggi principali per i ritratti SVG generati (`appearance.ts`), applicato per ultimo. */
-export const slDataset: WorldDataset = withAppearance(
-  withEventTags(withFactionExtras(withFamily(slBaseDataset, slFamily, 'char-sl-'), slStructure), slMarkerTags),
-  slAppearance,
-  'char-sl-',
-);
+export const slDataset: WorldDataset = withEventTags(withFactionExtras(withFamily(slBaseDataset, slFamily, 'char-sl-'), slStructure), slMarkerTags);

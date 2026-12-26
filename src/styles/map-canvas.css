@@ -1,0 +1,142 @@
+/* Stili del canvas React Flow (mappa del mondo, grafo delle relazioni): caricati con il chunk lazy di
+   React Flow insieme a `@xyflow/react/dist/style.css`, non nel CSS bloccante. Il canvas monta solo dopo il
+   boot (pagina lazy, nessun nodo React Flow nell'HTML pre-renderizzato), quindi qui va solo ciò che vive
+   dentro `.react-flow`; ciò che l'SSR rende (ToolRail, pannelli, anteprima statica) resta in globals.css. */
+/* Override leggero per React Flow */
+.react-flow__attribution {
+  display: none !important;
+}
+.react-flow__background {
+  background: transparent !important;
+}
+.react-flow__node {
+  font-family: 'Inter', sans-serif;
+}
+/* Pin e cluster sono a dimensione COSTANTE: il contenuto è contro-scalato di
+   1/zoom, ma il box di layout del nodo resta a grandezza naturale, quindi a zoom
+   alto il wrapper React Flow diventa un enorme rettangolo trasparente che
+   intercetterebbe i click (bloccando mappa e altri pin). Lo rendiamo trasparente
+   agli eventi: solo il contenuto visibile (pointer-events:auto, vedi MapNode /
+   MapClusterNode) è cliccabile, e il click risale comunque a onNodeClick. */
+.react-flow__node-map-node,
+.react-flow__node-map-cluster {
+  pointer-events: none !important;
+}
+/* Focus mode (UX-02): i pin non collegati restano leggibili. Si attenuano solo
+   pallino e icona di tipo; l'etichetta passa a un fondo più scuro con testo
+   ink-200 (≥ 4.5:1 anche sopra le zone chiare della mappa). I pin marcati
+   (Poneglyph, marcatori di mondo) tengono la loro etichetta rossa. Hover e focus
+   da tastiera sul nodo React Flow ripristinano l'enfasi piena. */
+.map-pin[data-dimmed] .map-pin-dot,
+.map-pin[data-dimmed] .map-pin-icon {
+  opacity: 0.4;
+}
+.map-pin[data-dimmed]:not([data-marked]) .map-pin-label {
+  background-color: theme('colors.ink.950 / 88%');
+  border-color: theme('colors.ink.600 / 35%');
+  color: theme('colors.ink.200');
+}
+.map-pin[data-dimmed]:hover .map-pin-dot,
+.map-pin[data-dimmed]:hover .map-pin-icon,
+.react-flow__node:focus-visible .map-pin[data-dimmed] .map-pin-dot,
+.react-flow__node:focus-visible .map-pin[data-dimmed] .map-pin-icon {
+  opacity: 1;
+}
+.map-pin[data-dimmed]:not([data-marked]):hover .map-pin-label,
+.react-flow__node:focus-visible .map-pin[data-dimmed]:not([data-marked]) .map-pin-label {
+  background-color: theme('colors.ink.900 / 80%');
+  border-color: theme('colors.chakra.500 / 60%'); /* come group-hover:border-chakra-500/60 */
+  color: theme('colors.ink.100');
+}
+/* Minimappa (solo desktop, comprimibile: MapMiniMap.tsx): token semantici, valida in entrambi i temi. */
+.map-minimap-dock {
+  margin-top: 56px; /* sotto il pill "Guida alla mappa" */
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 6px;
+}
+.map-minimap-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 28px;
+  padding: 0 10px;
+  border-radius: 8px;
+  border: 1px solid rgb(var(--c-line));
+  background: rgb(var(--c-overlay) / 0.94);
+  color: rgb(var(--c-fg));
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1;
+  cursor: pointer;
+}
+.map-minimap-toggle:hover {
+  background: rgb(var(--c-surface-raised));
+  color: rgb(var(--c-fg-strong));
+}
+.map-minimap-toggle:focus-visible {
+  outline: 2px solid rgb(var(--c-focus));
+  outline-offset: 2px;
+}
+.map-minimap-chevron {
+  transition: transform 150ms;
+  transform: rotate(180deg);
+}
+.map-minimap-chevron.is-open {
+  transform: none;
+}
+.react-flow__minimap {
+  --xy-minimap-mask-background-color: rgb(var(--c-page) / 0.6);
+  --xy-minimap-mask-stroke-color: rgb(var(--c-interactive));
+  background: rgb(var(--c-overlay) / 0.94) !important;
+  border: 1px solid rgb(var(--c-line)) !important;
+  border-radius: 8px;
+  overflow: hidden;
+}
+.react-flow__minimap-node.map-mm-layer {
+  fill: rgb(var(--c-fg-muted) / 0.35);
+}
+.react-flow__minimap-node.map-mm-skip {
+  fill: none;
+}
+.react-flow__minimap-node.map-mm-pin,
+.react-flow__minimap-node.map-mm-cluster {
+  fill: rgb(var(--c-brand));
+}
+@media (prefers-reduced-motion: reduce) {
+  .map-minimap-chevron {
+    transition: none;
+  }
+}
+.react-flow__controls {
+  background: rgb(var(--c-overlay)) !important;
+  border: 1px solid rgb(var(--c-line)) !important;
+  border-radius: 10px;
+  overflow: hidden;
+}
+.react-flow__controls-button {
+  background: transparent !important;
+  border: none !important;
+  border-bottom: 1px solid rgb(var(--c-line)) !important;
+  color: rgb(var(--c-fg)) !important;
+}
+.react-flow__controls-button svg:not([fill="none"]) {
+  fill: currentColor;
+}
+.react-flow__controls-button:hover {
+  background: rgb(var(--c-surface-raised)) !important;
+  color: rgb(var(--c-fg-strong)) !important;
+}
+.react-flow__controls-button:focus-visible {
+  outline: 2px solid rgb(var(--c-focus));
+  outline-offset: -2px;
+}
+
+/* Telefono: i pulsanti dei Controls (zoom, fit, schermo intero) hanno target da 44 px. */
+@media (max-width: 767.98px) {
+  .react-flow__controls-button {
+    width: 44px;
+    height: 44px;
+  }
+}

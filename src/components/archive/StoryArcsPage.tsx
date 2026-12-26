@@ -6,6 +6,7 @@ import type { ResolvedPage } from '@/seo/metadata';
 import { Breadcrumbs } from '@/components/seo/Breadcrumbs';
 import { StoryArcCard } from './StoryArcCard';
 import { EmptyState } from '@/components/common/EmptyState';
+import { ArchiveHead, ArchiveToolbar, ARCHIVE_SELECT } from './ArchiveParts';
 import { SourceNotice } from '@/components/common/SourceNotice';
 import { useMapStore, useUiStore } from '@/store';
 import { useLocaleStore } from '@/store/useLocaleStore';
@@ -67,32 +68,27 @@ export function StoryArcsPage({ dataset, resolved }: StoryArcsPageProps) {
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 py-8 space-y-6">
       {resolved && <Breadcrumbs resolved={resolved} />}
-      <header className="space-y-2">
-        <p className="font-mono text-xs uppercase tracking-widest text-chakra-300">
-          {getLocalizedText(dataset.world.title, locale)}
-        </p>
-        <h1 className="font-display text-3xl text-ink-100">
-          {t('seoPages.arcsH1', { world: getLocalizedText(dataset.world.title, locale) })}
-        </h1>
-        <p className="text-sm text-ink-300 max-w-2xl">
-          {t('arcs.archiveLead')}
-          {sagas.length > 1 &&
-            ` ${t('seoPages.arcsSagas', { count: dataset.arcs.length, sagas: sagas.length, list: sagas.join(', ') })}`}
-        </p>
-      </header>
+      <ArchiveHead
+        eyebrow={getLocalizedText(dataset.world.title, locale)}
+        title={t('seoPages.arcsH1', { world: getLocalizedText(dataset.world.title, locale) })}
+        lead={<>
+            {t('arcs.archiveLead')}
+            {sagas.length > 1 &&
+              ` ${t('seoPages.arcsSagas', { count: dataset.arcs.length, sagas: sagas.length, list: sagas.join(', ') })}`}
+          </>}
+      />
 
-      <div className="flex flex-wrap items-center gap-3">
-        <input
-          type="search"
-          placeholder={t('arcs.searchPlaceholder')}
-          value={query}
-          onChange={(e) => setQuery(e.target.value)}
-          className="panel-soft px-3 py-2 text-sm flex-1 min-w-[200px]"
-        />
+      <ArchiveToolbar
+        query={query}
+        onQuery={setQuery}
+        placeholder={t('arcs.searchPlaceholder')}
+        shown={items.length}
+        total={dataset.arcs.length}
+      >
         <select
           value={saga}
           onChange={(e) => setSaga(e.target.value)}
-          className="panel-soft px-3 py-2 text-sm"
+          className={ARCHIVE_SELECT}
           aria-label={t('arcs.sagaFilterAria')}
         >
           <option value="">{t('arcs.sagaFilterAll')}</option>
@@ -102,11 +98,9 @@ export function StoryArcsPage({ dataset, resolved }: StoryArcsPageProps) {
             </option>
           ))}
         </select>
-      </div>
+      </ArchiveToolbar>
 
-      <SourceNotice compact />
-
-      <h2 className="font-display text-xl text-ink-100">{t('seoPages.arcsListTitle')}</h2>
+      <h2 className="font-sans text-xl font-bold text-fg-strong">{t('seoPages.arcsListTitle')}</h2>
 
       {items.length === 0 ? (
         <EmptyState
@@ -114,7 +108,7 @@ export function StoryArcsPage({ dataset, resolved }: StoryArcsPageProps) {
           description={t('arcs.emptyDescription')}
         />
       ) : (
-        <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
           {items.map((a) => (
             <li key={a.id} className="cv-auto">
               <StoryArcCard
@@ -126,6 +120,8 @@ export function StoryArcsPage({ dataset, resolved }: StoryArcsPageProps) {
           ))}
         </ul>
       )}
+
+      <SourceNotice />
     </div>
   );
 }

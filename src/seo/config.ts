@@ -29,7 +29,9 @@ export const SITE = {
   ogImage: '/og-image.png',
   ogImageWidth: 1200,
   ogImageHeight: 630,
-  logo: '/icon-512.png',
+  /** Logo JSON-LD (Organization): «Sigillo kira» 512×512 PNG su fondo pieno (≥ 112 px, PNG, stesso
+   *  origin). `icon-512.png` (vecchio marchio) resta solo al social engine. */
+  logo: '/app-icon-512.png',
   themeColor: '#070709',
   author: 'Luca Sartorio',
   /**

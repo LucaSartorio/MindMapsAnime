@@ -1,0 +1,1127 @@
+{
+ "milestone": "M1",
+ "date": "2026-12-13",
+ "baseCommit": "f3bc3c5658516eccd32053bd6a3da0e109ec2ea4",
+ "appCodeEqualsMain": "0b4a53ee592473058f01ce39712a3bcf680d472b",
+ "stateFingerprint": "51fa6a4d7eebe0e4bf67",
+ "environment": {
+  "surface": "Claude Code cloud container",
+  "cpus": 4,
+  "memGiB": 15,
+  "node": "v22.23.5",
+  "npm": "10.9.9",
+  "chromium": "Playwright chromium-1243 (headless)",
+  "lighthouse": "12.8.2 (simulated throttling)"
+ },
+ "timingsSec": {
+  "npmCi": 10.6,
+  "smokeTotal": 187.2,
+  "buildTotal": 104.2,
+  "browserSmoke": 83,
+  "phases": {
+   "validateData": 1.3,
+   "validateI18n": 1.3,
+   "validate3d": 1.6,
+   "test3dUnit": "~0.4 + tsc -b ~10",
+   "testSeo": 7.4,
+   "i18nAudit": "~1 + vite build 11.1 (client)",
+   "ssrBuild": 3.8,
+   "prerender": 53.8,
+   "seoCheck": 9.3,
+   "perfBudget": 0.7
+  },
+  "a11yAudit": 47.3,
+  "contrastAudit": 244.1,
+  "perfInteractions": 187.1,
+  "socialValidate": 27.5,
+  "test3d": 280.2
+ },
+ "seo": {
+  "prerender": {
+   "pages": 17254,
+   "indexableUrls": 15896,
+   "sitemaps": 11,
+   "slugRedirects": 12,
+   "perLocaleIndexable": {
+    "it": 3974,
+    "en": 3974,
+    "es": 3974,
+    "fr": 3974
+   }
+  },
+  "seoCheck": {
+   "pages": 17267,
+   "indexable": 15896,
+   "canonicalizedElsewhere": 428,
+   "sitemapUrls": 15896,
+   "internalLinksVerified": 850519,
+   "result": "OK"
+  },
+  "inventory": {
+   "htmlPages": {
+    "pages": 17268,
+    "indexable": 16324,
+    "noindex": 944,
+    "selfCanonical": 16826,
+    "canonicalElsewhere": 441,
+    "missingCanonical": 1,
+    "withHreflang": 15896,
+    "hreflangLinks": 79480,
+    "jsonLd": 17255
+   },
+   "byLang": {
+    "404": {
+     "pages": 1,
+     "indexable": 0
+    },
+    "en": {
+     "pages": 4328,
+     "indexable": 4081
+    },
+    "es": {
+     "pages": 4305,
+     "indexable": 4081
+    },
+    "fr": {
+     "pages": 4305,
+     "indexable": 4081
+    },
+    "(root)": {
+     "pages": 1,
+     "indexable": 0
+    },
+    "it": {
+     "pages": 4328,
+     "indexable": 4081
+    }
+   },
+   "urlListSha256": "db27da27247a2ae9",
+   "sitemaps": {
+    "files": [
+     "sitemap-attack-on-titan.xml",
+     "sitemap-black-clover.xml",
+     "sitemap-bleach.xml",
+     "sitemap-dragon-ball.xml",
+     "sitemap-fullmetal-alchemist.xml",
+     "sitemap-hunter-x-hunter.xml",
+     "sitemap-jujutsu-kaisen.xml",
+     "sitemap-naruto.xml",
+     "sitemap-one-piece.xml",
+     "sitemap-pages.xml",
+     "sitemap-solo-leveling.xml",
+     "sitemap.xml"
+    ],
+    "locEntries": 15907,
+    "pageLocs": 15896,
+    "pageLocSha256": "57fe030680b2b0a4"
+   }
+  },
+  "seoBaselineUpdated": false,
+  "inventoryNotes": {
+   "missingCanonical": "404.html (noindex)",
+   "canonicalElsewhere441": "428 canonicalized + 12 slug redirects + root / (canonical /en, noindex)"
+  }
+ },
+ "performance": {
+  "pagesChecked": 342,
+  "budgetKiB": {
+   "criticalJs": {
+    "home": 175,
+    "world": 230,
+    "map": 540
+   },
+   "eagerJs": {
+    "home": 175,
+    "world": 540,
+    "map": 540
+   },
+   "css": 13,
+   "fontPreloads": 2,
+   "imgMax": 64,
+   "domElements": 15500,
+   "mapPreviewMax": 170,
+   "mapRasterMax": 400
+  },
+  "maxKiB": {
+   "criticalJs": {
+    "home": 170.6,
+    "world": 220,
+    "map": 508.1
+   },
+   "eagerJs": {
+    "home": 170.6,
+    "world": 508.1,
+    "map": 508.1
+   },
+   "css": 11.4
+  },
+  "maxDom": 14103,
+  "maxFontPreloads": 2,
+  "perWorld": {
+   "en/attack-on-titan": {
+    "type": "world",
+    "critJs": 219.8,
+    "eagerJs": 322.4,
+    "dom": 656,
+    "mapImg": null
+   },
+   "en/attack-on-titan/map": {
+    "type": "map",
+    "critJs": 322.4,
+    "eagerJs": 322.4,
+    "dom": 546,
+    "mapImg": 149.4
+   },
+   "en/black-clover": {
+    "type": "world",
+    "critJs": 220,
+    "eagerJs": 331.9,
+    "dom": 670,
+    "mapImg": null
+   },
+   "en/black-clover/map": {
+    "type": "map",
+    "critJs": 331.9,
+    "eagerJs": 331.9,
+    "dom": 562,
+    "mapImg": 52.8
+   },
+   "en/bleach": {
+    "type": "world",
+    "critJs": 219.4,
+    "eagerJs": 385.8,
+    "dom": 655,
+    "mapImg": null
+   },
+   "en/bleach/map": {
+    "type": "map",
+    "critJs": 385.8,
+    "eagerJs": 385.8,
+    "dom": 539,
+    "mapImg": 261.3
+   },
+   "en/dragon-ball": {
+    "type": "world",
+    "critJs": 219.8,
+    "eagerJs": 371.1,
+    "dom": 709,
+    "mapImg": null
+   },
+   "en/dragon-ball/map": {
+    "type": "map",
+    "critJs": 371.1,
+    "eagerJs": 371.1,
+    "dom": 583,
+    "mapImg": 48.4
+   },
+   "en/fullmetal-alchemist": {
+    "type": "world",
+    "critJs": 219.8,
+    "eagerJs": 283.3,
+    "dom": 593,
+    "mapImg": null
+   },
+   "en/fullmetal-alchemist/map": {
+    "type": "map",
+    "critJs": 283.3,
+    "eagerJs": 283.3,
+    "dom": 392,
+    "mapImg": 76.5
+   },
+   "en/hunter-x-hunter": {
+    "type": "world",
+    "critJs": 220,
+    "eagerJs": 326.8,
+    "dom": 677,
+    "mapImg": null
+   },
+   "en/hunter-x-hunter/map": {
+    "type": "map",
+    "critJs": 326.8,
+    "eagerJs": 326.8,
+    "dom": 589,
+    "mapImg": 13.6
+   },
+   "en/jujutsu-kaisen": {
+    "type": "world",
+    "critJs": 220,
+    "eagerJs": 300.1,
+    "dom": 662,
+    "mapImg": null
+   },
+   "en/jujutsu-kaisen/map": {
+    "type": "map",
+    "critJs": 300.1,
+    "eagerJs": 300.1,
+    "dom": 498,
+    "mapImg": 384.2
+   },
+   "en/naruto": {
+    "type": "world",
+    "critJs": 220,
+    "eagerJs": 405.1,
+    "dom": 754,
+    "mapImg": null
+   },
+   "en/naruto/map": {
+    "type": "map",
+    "critJs": 405.1,
+    "eagerJs": 405.1,
+    "dom": 666,
+    "mapImg": 26.7
+   },
+   "en/one-piece": {
+    "type": "world",
+    "critJs": 220,
+    "eagerJs": 508.1,
+    "dom": 765,
+    "mapImg": null
+   },
+   "en/one-piece/map": {
+    "type": "map",
+    "critJs": 508.1,
+    "eagerJs": 508.1,
+    "dom": 971,
+    "mapImg": 15.2
+   },
+   "en/solo-leveling": {
+    "type": "world",
+    "critJs": 219.8,
+    "eagerJs": 270.2,
+    "dom": 597,
+    "mapImg": null
+   },
+   "en/solo-leveling/map": {
+    "type": "map",
+    "critJs": 270.2,
+    "eagerJs": 270.2,
+    "dom": 384,
+    "mapImg": 68.6
+   }
+  }
+ },
+ "lighthouseMedianOf3": {
+  "en-desktop": {
+   "perf": 99,
+   "a11y": 100,
+   "bp": 100,
+   "seo": 100,
+   "fcpMs": 607,
+   "lcpMs": 748,
+   "tbtMs": 0,
+   "cls": 0,
+   "siMs": 607,
+   "transferKiB": 540
+  },
+  "en-mobile": {
+   "perf": 84,
+   "a11y": 100,
+   "bp": 100,
+   "seo": 100,
+   "fcpMs": 2860,
+   "lcpMs": 3760,
+   "tbtMs": 47,
+   "cls": 0,
+   "siMs": 2860,
+   "transferKiB": 564
+  },
+  "en/one-piece-desktop": {
+   "perf": 98,
+   "a11y": 100,
+   "bp": 100,
+   "seo": 100,
+   "fcpMs": 737,
+   "lcpMs": 1114,
+   "tbtMs": 0,
+   "cls": 0.0003,
+   "siMs": 737,
+   "transferKiB": 801
+  },
+  "en/one-piece-mobile": {
+   "perf": 73,
+   "a11y": 100,
+   "bp": 100,
+   "seo": 100,
+   "fcpMs": 3215,
+   "lcpMs": 5422,
+   "tbtMs": 68,
+   "cls": 0,
+   "siMs": 3215,
+   "transferKiB": 824
+  },
+  "en/one-piece/map-desktop": {
+   "perf": 95,
+   "a11y": 100,
+   "bp": 100,
+   "seo": 100,
+   "fcpMs": 1025,
+   "lcpMs": 1256,
+   "tbtMs": 0,
+   "cls": 0.001,
+   "siMs": 1025,
+   "transferKiB": 1701
+  },
+  "en/one-piece/map-mobile": {
+   "perf": 66,
+   "a11y": 100,
+   "bp": 100,
+   "seo": 100,
+   "fcpMs": 4814,
+   "lcpMs": 5573,
+   "tbtMs": 120,
+   "cls": 0,
+   "siMs": 4814,
+   "transferKiB": 1651
+  }
+ },
+ "interactionsMedianCpu4x": {
+  "entity:search-open": {
+   "medianMs": 40,
+   "delayProcPres": "19/11/10",
+   "runs": "[56,40,40]",
+   "longTasksAfterMs": 0
+  },
+  "entity:lang-open": {
+   "medianMs": 64,
+   "delayProcPres": "25/10/29",
+   "runs": "[64,72,56]",
+   "longTasksAfterMs": 0
+  },
+  "entity:menu-open": {
+   "medianMs": 80,
+   "delayProcPres": "19/20/41",
+   "runs": "[80,72,80]",
+   "longTasksAfterMs": 0
+  },
+  "entity:nav-related": {
+   "medianMs": 56,
+   "delayProcPres": "33/8/15",
+   "runs": "[64,56,56]",
+   "longTasksAfterMs": 0
+  },
+  "entity:nav-to-list": {
+   "medianMs": 48,
+   "delayProcPres": "29/11/9",
+   "runs": "[48,40,48]",
+   "longTasksAfterMs": 67
+  },
+  "entity:nav-to-map": {
+   "medianMs": 48,
+   "delayProcPres": "31/7/9",
+   "runs": "[40,48,48]",
+   "longTasksAfterMs": 335
+  },
+  "location:nav-related": {
+   "medianMs": 40,
+   "delayProcPres": "25/8/7",
+   "runs": "[48,40,40]",
+   "longTasksAfterMs": 0
+  },
+  "list:filter-type": {
+   "medianMs": 48,
+   "delayProcPres": "8/2/38",
+   "runs": "[48,48,56]",
+   "longTasksAfterMs": 0
+  },
+  "list:open-card": {
+   "medianMs": 120,
+   "delayProcPres": "36/40/44",
+   "runs": "[112,120,136]",
+   "longTasksAfterMs": 76
+  },
+  "home:nav-world": {
+   "medianMs": 80,
+   "delayProcPres": "48/10/23",
+   "runs": "[56,80,80]",
+   "longTasksAfterMs": 240
+  },
+  "home:consent-accept": {
+   "medianMs": 96,
+   "delayProcPres": "22/28/47",
+   "runs": "[120,96,72]",
+   "longTasksAfterMs": 0
+  },
+  "hub:nav-map": {
+   "medianMs": 48,
+   "delayProcPres": "28/8/12",
+   "runs": "[48,48,48]",
+   "longTasksAfterMs": 250
+  },
+  "timeline:nav-event": {
+   "medianMs": 56,
+   "delayProcPres": "29/8/18",
+   "runs": "[80,56,56]",
+   "longTasksAfterMs": 266
+  },
+  "map:pin-open": {
+   "medianMs": 112,
+   "delayProcPres": "11/2/99",
+   "runs": "[128,112,112]",
+   "longTasksAfterMs": 50
+  },
+  "map:zoom-in": {
+   "medianMs": 104,
+   "delayProcPres": "6/4/94",
+   "runs": "[104,120,88]",
+   "longTasksAfterMs": 52
+  }
+ },
+ "accessibility": {
+  "a11yAudit": {
+   "scenarios": 44,
+   "failed": 0,
+   "uniqueViolations": 0,
+   "incompleteNodes": 9528
+  },
+  "contrastAudit": {
+   "scenarios": 77,
+   "failed": 0,
+   "textsChecked": 19912,
+   "ok": 17927,
+   "insufficient": 0,
+   "toVerify": 0,
+   "exempt": 1985,
+   "axeViolations": 0
+  }
+ },
+ "data": {
+  "validateData": {
+   "errors": 0,
+   "warnings": 0,
+   "worlds": 10
+  },
+  "coverage": [
+   {
+    "world": "naruto",
+    "counts": {
+     "characters": 253,
+     "locations": 108,
+     "nations": 27,
+     "factions": 57,
+     "teams": 14,
+     "arcs": 32,
+     "events": 160,
+     "battles": 31,
+     "routes": 47,
+     "handWrittenRoutes": 43,
+     "abilities": 153,
+     "tournaments": 3,
+     "mapLevels": 10
+    },
+    "gaps": [
+     "thin_characters:8",
+     "orphan_characters:1",
+     "thin_locations:31",
+     "orphan_locations:3",
+     "thin_abilities:5",
+     "orphan_abilities:3",
+     "thin_regions:10",
+     "orphan_regions:2",
+     "char_no_place:27",
+     "char_no_event:123",
+     "main_char_no_long:1",
+     "loc_no_event:72",
+     "loc_no_char:54",
+     "loc_no_arc:71",
+     "event_no_place:32",
+     "event_no_arc:7",
+     "event_no_chapters:14",
+     "faction_no_member:3",
+     "needs_verification:70"
+    ]
+   },
+   {
+    "world": "hunterxhunter",
+    "counts": {
+     "characters": 165,
+     "locations": 77,
+     "nations": 17,
+     "factions": 24,
+     "teams": 0,
+     "arcs": 8,
+     "events": 112,
+     "battles": 14,
+     "routes": 20,
+     "handWrittenRoutes": 16,
+     "abilities": 73,
+     "tournaments": 2,
+     "mapLevels": 9
+    },
+    "gaps": [
+     "thin_characters:2",
+     "orphan_characters:1",
+     "thin_locations:7",
+     "orphan_locations:1",
+     "thin_regions:2",
+     "orphan_regions:2",
+     "char_no_place:53",
+     "char_no_event:62",
+     "loc_no_event:27",
+     "loc_no_char:53",
+     "loc_no_arc:5",
+     "event_no_place:11",
+     "event_no_chapters:5",
+     "faction_no_member:2",
+     "needs_verification:37"
+    ]
+   },
+   {
+    "world": "onepiece",
+    "counts": {
+     "characters": 418,
+     "locations": 331,
+     "nations": 8,
+     "factions": 83,
+     "teams": 0,
+     "arcs": 37,
+     "events": 226,
+     "battles": 76,
+     "routes": 46,
+     "handWrittenRoutes": 22,
+     "abilities": 125,
+     "tournaments": 2,
+     "mapLevels": 27
+    },
+    "gaps": [
+     "thin_locations:91",
+     "orphan_locations:1",
+     "orphan_abilities:1",
+     "char_no_place:11",
+     "char_no_event:157",
+     "loc_no_event:231",
+     "loc_no_char:150",
+     "loc_no_arc:156",
+     "event_no_place:1",
+     "event_no_arc:17",
+     "faction_no_member:3",
+     "needs_verification:37"
+    ]
+   },
+   {
+    "world": "dragonball",
+    "counts": {
+     "characters": 184,
+     "locations": 113,
+     "nations": 6,
+     "factions": 21,
+     "teams": 0,
+     "arcs": 37,
+     "events": 190,
+     "battles": 75,
+     "routes": 27,
+     "handWrittenRoutes": 21,
+     "abilities": 110,
+     "tournaments": 9,
+     "mapLevels": 8
+    },
+    "gaps": [
+     "thin_characters:19",
+     "thin_locations:11",
+     "thin_abilities:3",
+     "orphan_regions:1",
+     "char_no_place:25",
+     "char_no_event:33",
+     "loc_no_event:27",
+     "loc_no_char:24",
+     "loc_no_arc:11",
+     "event_no_place:28",
+     "event_no_chapters:22",
+     "needs_verification:20"
+    ]
+   },
+   {
+    "world": "attackontitan",
+    "counts": {
+     "characters": 82,
+     "locations": 76,
+     "nations": 8,
+     "factions": 24,
+     "teams": 0,
+     "arcs": 14,
+     "events": 111,
+     "battles": 16,
+     "routes": 33,
+     "handWrittenRoutes": 14,
+     "abilities": 40,
+     "tournaments": 0,
+     "mapLevels": 7
+    },
+    "gaps": [
+     "char_no_place:5",
+     "char_no_event:5",
+     "main_char_no_long:27",
+     "loc_no_event:11",
+     "loc_no_char:7",
+     "loc_no_arc:11",
+     "event_no_chapters:5",
+     "faction_no_member:1"
+    ]
+   },
+   {
+    "world": "bleach",
+    "counts": {
+     "characters": 147,
+     "locations": 77,
+     "nations": 7,
+     "factions": 34,
+     "teams": 0,
+     "arcs": 17,
+     "events": 136,
+     "battles": 52,
+     "routes": 31,
+     "handWrittenRoutes": 13,
+     "abilities": 102,
+     "tournaments": 0,
+     "mapLevels": 5
+    },
+    "gaps": [
+     "loc_no_event:7",
+     "event_no_chapters:1",
+     "needs_verification:49"
+    ]
+   },
+   {
+    "world": "fullmetalalchemist",
+    "counts": {
+     "characters": 52,
+     "locations": 18,
+     "nations": 5,
+     "factions": 11,
+     "teams": 0,
+     "arcs": 18,
+     "events": 57,
+     "battles": 11,
+     "routes": 6,
+     "handWrittenRoutes": 0,
+     "abilities": 30,
+     "tournaments": 0,
+     "mapLevels": 1
+    },
+    "gaps": [
+     "thin_locations:8",
+     "thin_abilities:1",
+     "thin_regions:4",
+     "orphan_regions:2",
+     "char_no_place:23",
+     "char_no_event:13",
+     "loc_no_event:7",
+     "loc_no_char:15",
+     "loc_no_arc:7",
+     "event_no_place:37",
+     "needs_verification:64"
+    ]
+   },
+   {
+    "world": "jujutsukaisen",
+    "counts": {
+     "characters": 72,
+     "locations": 49,
+     "nations": 12,
+     "factions": 15,
+     "teams": 0,
+     "arcs": 13,
+     "events": 83,
+     "battles": 37,
+     "routes": 24,
+     "handWrittenRoutes": 12,
+     "abilities": 68,
+     "tournaments": 1,
+     "mapLevels": 6
+    },
+    "gaps": [
+     "thin_characters:1",
+     "thin_regions:5",
+     "char_no_place:2",
+     "char_no_event:2",
+     "main_char_no_long:4",
+     "loc_no_event:1",
+     "loc_no_char:6",
+     "loc_no_arc:1",
+     "event_no_place:2",
+     "event_no_chapters:5",
+     "needs_verification:12"
+    ]
+   },
+   {
+    "world": "blackclover",
+    "counts": {
+     "characters": 137,
+     "locations": 90,
+     "nations": 8,
+     "factions": 43,
+     "teams": 0,
+     "arcs": 19,
+     "events": 83,
+     "battles": 15,
+     "routes": 23,
+     "handWrittenRoutes": 11,
+     "abilities": 91,
+     "tournaments": 1,
+     "mapLevels": 6
+    },
+    "gaps": [
+     "thin_characters:6",
+     "thin_locations:3",
+     "thin_abilities:2",
+     "char_no_event:29",
+     "loc_no_event:45",
+     "loc_no_char:7",
+     "loc_no_arc:10",
+     "event_no_place:3",
+     "event_no_chapters:2",
+     "faction_no_member:1",
+     "needs_verification:51"
+    ]
+   },
+   {
+    "world": "sololeveling",
+    "counts": {
+     "characters": 49,
+     "locations": 13,
+     "nations": 4,
+     "factions": 11,
+     "teams": 0,
+     "arcs": 22,
+     "events": 59,
+     "battles": 10,
+     "routes": 2,
+     "handWrittenRoutes": 0,
+     "abilities": 18,
+     "tournaments": 0,
+     "mapLevels": 3
+    },
+    "gaps": [
+     "char_no_place:14",
+     "char_no_event:3",
+     "main_char_no_portrait:1",
+     "loc_no_event:1",
+     "loc_no_char:1",
+     "loc_no_arc:2",
+     "event_no_place:34",
+     "event_no_arc:3",
+     "event_no_chapters:3",
+     "needs_verification:94"
+    ]
+   }
+  ]
+ },
+ "social": {
+  "socialValidate": {
+   "tsc": "ok",
+   "engineTests": "141 passed, 0 failed",
+   "stateTests": "34 passed"
+  },
+  "agentDryRun": "ok, STEP 1-12 all passed, coldstart selection, nothing queued",
+  "writes": "none (git status clean)"
+ },
+ "explorer3d": {
+  "validate3d": "OK, 3 public scenes, 671 files checked for isolation, 3 rights-not-verified warnings (pre-existing, owner-approved publication)",
+  "smoke3d": "no 3D request in ordinary navigation; 3 scenes open on click",
+  "test3d": "48/48 passed (flag-on build, SwiftShader)"
+ },
+ "i18n": {
+  "uiLocales": [
+   "it",
+   "en",
+   "es",
+   "fr",
+   "de",
+   "ja"
+  ],
+  "urlLocales": [
+   "it",
+   "en",
+   "es",
+   "fr"
+  ],
+  "validateI18n": "OK",
+  "i18nAudit": "OK",
+  "smokeLanguageSwitch": "EN→IT/ES/FR ok",
+  "screenshotsLocales": "it, es, fr (URL) + de, ja (UI preference): status 200, no overflow, no console errors"
+ },
+ "visual": {
+  "shots": 52,
+  "viewports": [
+   "320x640",
+   "390x844",
+   "430x932",
+   "768x1024",
+   "1440x900",
+   "3440x1440",
+   "844x390 landscape",
+   "932x430 landscape"
+  ],
+  "non200": 0,
+  "overflowX": 0,
+  "consoleErrors": 0,
+  "expandedInnerScrollPx": {
+   "home-en@m390": 5725,
+   "home-en@d1440": 2705,
+   "home-en@uw3440": 2705,
+   "world-en@m390": 23843,
+   "world-en@d1440": 7671,
+   "world-en@uw3440": 6973,
+   "chars-en@m390": 141200,
+   "chars-en@d1440": 35185,
+   "chars-en@uw3440": 34538,
+   "entity-en@m390": 20610,
+   "entity-en@d1440": 13376,
+   "entity-en@uw3440": 13376
+  },
+  "storage": "screenshots and contact sheets kept outside the repo (scratchpad)",
+  "documentTallerThanViewportPx": {
+   "home-en@320x640": 706,
+   "home-en@844x390": 627,
+   "home-en@932x430": 627,
+   "note": "home only; all other routes equal the viewport height"
+  },
+  "expandedCaptureCaveat": ".cv-auto (content-visibility:auto, contain-intrinsic-size 320px) leaves off-screen sections unpainted in expanded captures (world@390 97/119 blank 200px bands, chars@390 695/706); heights may include 320px placeholders; home captures complete"
+ },
+ "integrityHashes": {
+  "generatedAt": "2026-12-13",
+  "note": "Aggregated hashes only: sha256 over sorted (path, sha256(content)) pairs, truncated to 16 hex.",
+  "datasets": {
+   "attackontitan": {
+    "files": 32,
+    "bytes": 1048797,
+    "sha256": "9a0afad4886fde4f"
+   },
+   "blackclover": {
+    "files": 35,
+    "bytes": 1319335,
+    "sha256": "f3455c302d44574e"
+   },
+   "bleach": {
+    "files": 32,
+    "bytes": 1692977,
+    "sha256": "9bec402d362306f1"
+   },
+   "dragonball": {
+    "files": 38,
+    "bytes": 1711075,
+    "sha256": "4f2f60a82e12860b"
+   },
+   "fullmetalalchemist": {
+    "files": 32,
+    "bytes": 658865,
+    "sha256": "7182baec39f679b3"
+   },
+   "hunterxhunter": {
+    "files": 47,
+    "bytes": 1218822,
+    "sha256": "9cdf98f4d4c5e25c"
+   },
+   "jujutsukaisen": {
+    "files": 33,
+    "bytes": 814029,
+    "sha256": "3ca72da09aee0a93"
+   },
+   "naruto": {
+    "files": 61,
+    "bytes": 2221675,
+    "sha256": "d5deba7421499b4a"
+   },
+   "onepiece": {
+    "files": 120,
+    "bytes": 3262624,
+    "sha256": "a51bf6ebfbe49401"
+   },
+   "shared": {
+    "files": 9,
+    "bytes": 30994,
+    "sha256": "89c0cd4817ab233b"
+   },
+   "sololeveling": {
+    "files": 32,
+    "bytes": 598012,
+    "sha256": "2318aed8e8e5b325"
+   },
+   "worldTexts": {
+    "files": 8,
+    "bytes": 47936,
+    "sha256": "03512bd939ac5691"
+   }
+  },
+  "datasetRootFiles": {
+   "files": 4,
+   "bytes": 101659,
+   "sha256": "0511d97f84bc42a9"
+  },
+  "worldAssets": {
+   "blackclover": {
+    "files": 1,
+    "bytes": 1226,
+    "sha256": "f5c4f9b1dec2d004"
+   },
+   "cursors": {
+    "files": 2,
+    "bytes": 4093,
+    "sha256": "6ae2dae64aca6f21"
+   },
+   "logos": {
+    "files": 36,
+    "bytes": 750498,
+    "sha256": "03868f06cc54e96a"
+   },
+   "map-previews": {
+    "files": 12,
+    "bytes": 1269860,
+    "sha256": "98ee2c98e51bb7d5"
+   },
+   "naruto": {
+    "files": 6,
+    "bytes": 73622,
+    "sha256": "052d938ae87cf4b2"
+   },
+   "onepiece": {
+    "files": 2,
+    "bytes": 78363,
+    "sha256": "4f35eaa711d71301"
+   }
+  },
+  "assetsAll": {
+   "files": 61,
+   "bytes": 2193880,
+   "sha256": "8d5d99c97789efb1"
+  },
+  "publicAll": {
+   "files": 101,
+   "bytes": 16247817,
+   "sha256": "71b368991a63dd79"
+  },
+  "mapgen": {
+   "files": 17,
+   "bytes": 1068269,
+   "sha256": "abd3320e3dc8ad32"
+  },
+  "explorer3d": {
+   "files": 35,
+   "bytes": 385796,
+   "sha256": "9ba8893e0ff5d214"
+  },
+  "socialEngine": {
+   "analytics": {
+    "files": 5,
+    "bytes": 13732,
+    "sha256": "fa07798304afdcc9"
+   },
+   "audio": {
+    "files": 1,
+    "bytes": 324,
+    "sha256": "2ea1bb70cedd8ef8"
+   },
+   "catalog": {
+    "files": 4,
+    "bytes": 1245664,
+    "sha256": "13fdf412ee053f60"
+   },
+   "ci": {
+    "files": 5,
+    "bytes": 73103,
+    "sha256": "7f05958420cc097e"
+   },
+   "cli": {
+    "files": 14,
+    "bytes": 69925,
+    "sha256": "8022658542f203e5"
+   },
+   "components": {
+    "files": 16,
+    "bytes": 39382,
+    "sha256": "72c8b03f43d2df8b"
+   },
+   "config": {
+    "files": 4,
+    "bytes": 12249,
+    "sha256": "d136576987125049"
+   },
+   "content": {
+    "files": 91,
+    "bytes": 54391,
+    "sha256": "33cb9c97ed63d84e"
+   },
+   "data": {
+    "files": 6,
+    "bytes": 26456,
+    "sha256": "5b995de86f078f27"
+   },
+   "examples": {
+    "files": 5,
+    "bytes": 2268,
+    "sha256": "0def1dd04ccc5836"
+   },
+   "growth": {
+    "files": 12,
+    "bytes": 82547,
+    "sha256": "84bba97cd7f378d5"
+   },
+   "history": {
+    "files": 2,
+    "bytes": 575254,
+    "sha256": "bd929d1c83f908cf"
+   },
+   "lib": {
+    "files": 6,
+    "bytes": 11653,
+    "sha256": "09ad76181b9bac65"
+   },
+   "output": {
+    "files": 1,
+    "bytes": 0,
+    "sha256": "08d4c0f135d8b3e1"
+   },
+   "pipeline": {
+    "files": 21,
+    "bytes": 145401,
+    "sha256": "a33c6f2d5c88ec87"
+   },
+   "publication": {
+    "files": 356,
+    "bytes": 431989,
+    "sha256": "e1f3e8b6393b7359"
+   },
+   "render": {
+    "files": 3,
+    "bytes": 6406,
+    "sha256": "8db08e5ba386ab6d"
+   },
+   "schemas": {
+    "files": 1,
+    "bytes": 19632,
+    "sha256": "c9a909c91017a66d"
+   },
+   "templates": {
+    "files": 28,
+    "bytes": 101200,
+    "sha256": "a547fcc748b3ca82"
+   },
+   "tests": {
+    "files": 9,
+    "bytes": 154810,
+    "sha256": "834ae4bdf9e8adf0"
+   }
+  },
+  "i18nResources": {
+   "files": 7,
+   "bytes": 278940,
+   "sha256": "e50b8744c4ebfae4"
+  },
+  "seoLayer": {
+   "files": 20,
+   "bytes": 126609,
+   "sha256": "3f57fa5ac14fdf0a"
+  },
+  "seoBaselineFile": {
+   "files": 1,
+   "bytes": 131311,
+   "sha256": "153e3f81b89c8232"
+  },
+  "perfBudgetScript": {
+   "files": 1,
+   "bytes": 10463,
+   "sha256": "cae00e6f110ccafd"
+  }
+ },
+ "stateFingerprintNote": "value of the tree without docs/redesign-v15/baseline/ (the fingerprint hashes untracked files)",
+ "m9CompareNote": "social-engine catalog/, history/, publication/ hashes change daily through the automations: compare separately"
+}

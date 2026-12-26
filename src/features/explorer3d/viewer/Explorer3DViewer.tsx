@@ -231,7 +231,7 @@ export function Explorer3DViewer({ dataset, manifest, onExit, onOpenEntity }: Vi
       data-explorer3d="viewer"
       data-status={status}
       data-mode={mode}
-      className="fixed inset-0 z-[70] bg-ink-950 text-ink-100 outline-none"
+      className="theme-dark fixed inset-0 z-[70] bg-ink-950 text-ink-100 outline-none"
     >
       <div ref={host} className="absolute inset-0" />
 

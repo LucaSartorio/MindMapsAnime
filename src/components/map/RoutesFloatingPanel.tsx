@@ -65,7 +65,7 @@ export function RoutesFloatingPanel({ dataset }: RoutesFloatingPanelProps) {
           <button
             type="button"
             onClick={() => setSelectedRoute(null)}
-            className="inline-flex min-h-6 items-center text-[11px] text-ink-300 hover:text-white px-2 py-0.5 rounded"
+            className="inline-flex min-h-6 items-center text-[11px] text-fg hover:text-fg-strong px-2 py-0.5 rounded"
           >
             {t('map.routesPanel.reset')}
           </button>
@@ -73,7 +73,7 @@ export function RoutesFloatingPanel({ dataset }: RoutesFloatingPanelProps) {
       }
     >
       {routes.length === 0 ? (
-        <div className="p-4 text-xs text-ink-300">
+        <div className="p-4 text-xs text-fg">
           {t('map.routesPanel.empty')}
         </div>
       ) : (
@@ -81,7 +81,7 @@ export function RoutesFloatingPanel({ dataset }: RoutesFloatingPanelProps) {
           {groups.map((g) => (
             <div key={g.label || '_default'} className="space-y-1">
               {g.label && (
-                <h4 className="text-[10px] uppercase tracking-widest text-chakra-300 font-mono px-1">
+                <h4 className="text-[10px] uppercase tracking-widest text-interactive font-mono px-1">
                   {g.label}
                 </h4>
               )}
@@ -94,8 +94,8 @@ export function RoutesFloatingPanel({ dataset }: RoutesFloatingPanelProps) {
                         className={
                           'group flex items-center gap-2 px-2 py-0.5 rounded-md transition ' +
                           (active
-                            ? 'bg-ember-500/20 border border-ember-500/50'
-                            : 'border border-transparent hover:bg-ink-800/70')
+                            ? 'bg-brand/15 border border-brand/50'
+                            : 'border border-transparent hover:bg-surface-raised')
                         }
                       >
                         <span
@@ -109,16 +109,16 @@ export function RoutesFloatingPanel({ dataset }: RoutesFloatingPanelProps) {
                           onClick={() =>
                             setSelectedRoute(active ? null : r.id)
                           }
-                          className="flex-1 min-w-0 truncate py-1 text-left text-xs text-ink-100"
+                          className="flex-1 min-w-0 truncate py-1 text-left text-xs text-fg"
                         >
                           {getLocalizedText(r.localizedName, locale) || r.name}
                         </button>
                         {active && (
-                          <span className="shrink-0 rounded-full bg-ember-500/25 px-1.5 text-[9px] font-semibold uppercase tracking-wide text-ember-200">
+                          <span className="shrink-0 rounded-full bg-brand/20 px-1.5 text-[9px] font-semibold uppercase tracking-wide text-brand">
                             {t('map.routesPanel.active')}
                           </span>
                         )}
-                        <span className="shrink-0 text-[10px] text-ink-300">
+                        <span className="shrink-0 text-[10px] text-fg">
                           {r.steps.length}
                           <span className="sr-only"> {t('map.routesPanel.stepsLabel')}</span>
                         </span>
@@ -126,7 +126,7 @@ export function RoutesFloatingPanel({ dataset }: RoutesFloatingPanelProps) {
                           type="button"
                           onClick={() => openRouteModal(r.id)}
                           aria-label={`${t('map.routesPanel.details')} · ${getLocalizedText(r.localizedName, locale) || r.name}`}
-                          className="opacity-60 group-hover:opacity-100 h-6 w-6 grid place-items-center rounded text-ink-200 hover:text-white hover:bg-ink-700/70 shrink-0"
+                          className="opacity-60 group-hover:opacity-100 h-6 w-6 grid place-items-center rounded text-fg hover:text-fg-strong hover:bg-surface-raised shrink-0"
                         >
                           ⓘ
                         </button>
@@ -139,8 +139,8 @@ export function RoutesFloatingPanel({ dataset }: RoutesFloatingPanelProps) {
           ))}
 
           {selected && (
-            <div className="border-t border-ink-700/60 pt-2 space-y-2">
-              <p className="text-[11px] text-ink-300 leading-relaxed">
+            <div className="border-t border-line pt-2 space-y-2">
+              <p className="text-[11px] text-fg leading-relaxed">
                 {getLocalizedText(selected.description, locale)}
               </p>
               <Button

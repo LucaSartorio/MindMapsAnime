@@ -8,7 +8,7 @@ import { entitySlug } from './slug';
  * Costruttori e parser degli URL pubblici. Convenzione (vedi docs/SEO.md):
  *
  *   /{lang}                                   home
- *   /{lang}/about | /support | /privacy | /cookie-policy
+ *   /{lang}/about | /support | /whats-new | /roadmap | /privacy | /cookie-policy
  *   /{lang}/{world}                           landing del mondo
  *   /{lang}/{world}/map                       mappa interattiva
  *   /{lang}/{world}/{category}                indice di categoria
@@ -19,13 +19,27 @@ import { entitySlug } from './slug';
  * Minuscolo, senza slash finale, senza query. Gli URL sono PERMANENTI.
  */
 
-export type StaticPage = 'about' | 'support' | 'privacy' | 'cookie-policy';
-export const STATIC_PAGES: readonly StaticPage[] = ['about', 'support', 'privacy', 'cookie-policy'];
+export type StaticPage = 'about' | 'support' | 'whats-new' | 'roadmap' | 'privacy' | 'cookie-policy';
+export const STATIC_PAGES: readonly StaticPage[] = ['about', 'support', 'whats-new', 'roadmap', 'privacy', 'cookie-policy'];
+/** Hub informativo (Novità + Roadmap): due URL distinti, un solo layout lazy. */
+export const INFO_HUB_PAGES = ['whats-new', 'roadmap'] as const satisfies readonly StaticPage[];
+export type InfoHubPage = (typeof INFO_HUB_PAGES)[number];
+export const isInfoHubPage = (page: string): page is InfoHubPage => (INFO_HUB_PAGES as readonly string[]).includes(page);
 
 type WorldLike = AnimeWorld | WorldDataset;
 const worldOf = (w: WorldLike): AnimeWorld => ('world' in w ? w.world : w);
 
 export const homePath = (lang: SeoLocale) => `/${lang}`;
+/** Ancora della sezione mondi nella home (stessa pagina, nessun URL nuovo): footer e bottom bar mobile. */
+export const HOME_WORLDS_ID = 'worlds-heading';
+export const homeWorldsPath = (lang: SeoLocale) => `${homePath(lang)}#${HOME_WORLDS_ID}`;
+
+/** Ancora della sezione Multiverso della home (solo ancora, nessuna pagina/URL propri). */
+export const HOME_MULTIVERSE_ID = 'multiverse-heading';
+export const homeMultiversePath = (lang: SeoLocale) => `${homePath(lang)}#${HOME_MULTIVERSE_ID}`;
+/** Ancora della sezione Discover della home (link "Discover" dell'header). Frammento: nessun URL nuovo. */
+export const HOME_DISCOVER_ID = 'discover-heading';
+export const homeDiscoverPath = (lang: SeoLocale) => `${homePath(lang)}#${HOME_DISCOVER_ID}`;
 export const staticPagePath = (lang: SeoLocale, page: StaticPage) => `/${lang}/${page}`;
 /** Ancora della sezione "come segnalare un errore" nella pagina About (stessa pagina, nessun URL nuovo). */
 export const ABOUT_CORRECTIONS_ID = 'corrections';

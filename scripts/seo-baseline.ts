@@ -25,6 +25,8 @@
  * Funzioni pure: testate in `scripts/test-seo.ts`.
  */
 
+import { STATIC_PAGES } from '../src/seo/paths';
+
 export const BASELINE_VERSION = 1;
 
 export const THRESHOLDS = {
@@ -81,7 +83,8 @@ export function groupOf(url: string): string {
   const lang = parts[0] ?? '-';
   if (parts.length < 2) return `${lang}|-|static`;
   const second = parts[1];
-  if (parts.length === 2) return ['about', 'support', 'privacy', 'cookie-policy'].includes(second) ? `${lang}|-|static` : `${lang}|${second}|landing`;
+  // Pagine statiche dalla stessa lista del router (`STATIC_PAGES`): una nuova pagina statica non diventa un «mondo».
+  if (parts.length === 2) return (STATIC_PAGES as readonly string[]).includes(second) ? `${lang}|-|static` : `${lang}|${second}|landing`;
   const kind = parts[2];
   if (kind === 'map' || kind === 'timeline') return `${lang}|${second}|${kind}`;
   if (parts.length === 3 || (parts.length === 5 && parts[3] === 'page' && /^\d+$/.test(parts[4]))) return `${lang}|${second}|${kind}:index`;

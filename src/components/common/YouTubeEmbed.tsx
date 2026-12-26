@@ -37,7 +37,7 @@ export function YouTubeEmbed({ url, title }: YouTubeEmbedProps) {
         href={url}
         target="_blank"
         rel="noreferrer noopener"
-        className="chip hover:border-chakra-500/70 hover:text-white"
+        className="chip hover:border-chakra-500/70 hover:text-fg-strong"
       >
         YouTube ↗
       </a>

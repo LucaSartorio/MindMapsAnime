@@ -3,6 +3,7 @@ import { useTranslation } from 'react-i18next';
 import type { WorldDataset } from '@/types';
 import { Modal } from '@/components/common/Modal';
 import { Badge } from '@/components/common/Badge';
+import { EntityImage } from '@/components/common/EntityImage';
 import { Button } from '@/components/common/Button';
 import { CanonPill, ReferencePill } from '@/components/common/StatusPill';
 import { useMapStore, useUiStore } from '@/store';
@@ -67,6 +68,7 @@ export function NationDetailsModal({
     <Modal
       open
       onClose={close}
+      media={<EntityImage kind="nation" id={nation.id} name={getLocalizedText(nation.localizedName, locale) || nation.name} />}
       eyebrow={`${t('modals.nation')} · ${nation.type?.replace('_', ' ') ?? ''}`}
       title={getLocalizedText(nation.localizedName, locale) || nation.name}
       badges={
@@ -128,7 +130,7 @@ export function NationDetailsModal({
                 key={l.id}
                 type="button"
                 onClick={() => openLocation(l.id)}
-                className="chip-accent hover:border-chakra-300 hover:text-white"
+                className="chip-accent hover:border-chakra-300 hover:text-fg-strong"
               >
                 ⛩ {l.name}
               </button>
@@ -145,7 +147,7 @@ export function NationDetailsModal({
                 key={l.id}
                 type="button"
                 onClick={() => openLocation(l.id)}
-                className="chip hover:border-chakra-500/70 hover:text-white"
+                className="chip hover:border-chakra-500/70 hover:text-fg-strong"
               >
                 {l.name}
               </button>

@@ -24,7 +24,7 @@ const only = process.argv[2]?.split(',').filter(Boolean);
 
 /** Each scenario: page, optional setup steps (not measured), measured steps. Selectors are world-agnostic where possible. */
 const SCENARIOS = {
-  'entity:search-open': { url: '/en/one-piece/characters/monkey-d-luffy', steps: [['tap', 'button[aria-label^="Search in world"]']] },
+  'entity:search-open': { url: '/en/one-piece/characters/monkey-d-luffy', steps: [['tap', 'button[aria-label^="Search in world"], button[aria-label="Search all worlds"]']] }, // M7: ricerca globale
   'entity:lang-open': { url: '/en/one-piece/characters/monkey-d-luffy', steps: [['tap', 'button[aria-label="Change language"]']] },
   'entity:menu-open': { url: '/en/one-piece/characters/monkey-d-luffy', steps: [['tap', 'button[aria-label="Open world navigation"]']] },
   'entity:nav-related': { url: '/en/one-piece/characters/monkey-d-luffy', steps: [['tap', 'main a[href="/en/one-piece/characters/roronoa-zoro"]']] },

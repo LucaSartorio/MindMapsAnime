@@ -4,6 +4,7 @@ import { useTranslation } from 'react-i18next';
 import type { WorldDataset } from '@/types';
 import { Modal } from '@/components/common/Modal';
 import { Badge } from '@/components/common/Badge';
+import { EntityImage } from '@/components/common/EntityImage';
 import { Button } from '@/components/common/Button';
 import { YouTubeEmbed } from '@/components/common/YouTubeEmbed';
 import { CanonPill, ReferencePill } from '@/components/common/StatusPill';
@@ -72,6 +73,7 @@ export function TimelineEventDetailsModal({
     <Modal
       open
       onClose={close}
+      media={<EntityImage kind="event" id={event.id} name={getLocalizedText(event.title, locale)} />}
       eyebrow={`${t('modals.event')} · ${getLocalizedText(event.period, locale)}`}
       title={getLocalizedText(event.title, locale)}
       badges={
@@ -149,7 +151,7 @@ export function TimelineEventDetailsModal({
                 key={l.id}
                 type="button"
                 onClick={() => openLocation(l.id)}
-                className="chip hover:border-chakra-500/70 hover:text-white"
+                className="chip hover:border-chakra-500/70 hover:text-fg-strong"
               >
                 {getLocalizedText(l.localizedName, locale) || l.name}
               </button>
@@ -199,7 +201,7 @@ export function TimelineEventDetailsModal({
                 key={c.id}
                 type="button"
                 onClick={() => openCharacter(c.id)}
-                className="chip hover:border-chakra-500/70 hover:text-white"
+                className="chip hover:border-chakra-500/70 hover:text-fg-strong"
               >
                 {getEntityDisplayName(c, locale)}
               </button>
@@ -231,7 +233,7 @@ export function TimelineEventDetailsModal({
                 key={f.id}
                 type="button"
                 onClick={() => openFaction(f.id)}
-                className="chip-accent hover:border-chakra-300 hover:text-white"
+                className="chip-accent hover:border-chakra-300 hover:text-fg-strong"
               >
                 {f.name}
               </button>

@@ -80,7 +80,7 @@ export function AboutPage() {
                   href={href}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="chip hover:border-chakra-500/60 hover:text-white"
+                  className="chip hover:border-chakra-500/60 hover:text-fg-strong"
                 >
                   {label}
                 </a>
