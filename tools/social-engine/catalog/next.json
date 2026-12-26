@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-26T05:06:52.354Z",
-  "status": "backlog",
+  "generatedAt": "2026-12-26T06:27:21.453Z",
+  "status": "ready",
   "feedTail": [
     {
       "renderId": "guess-character:sololeveling:sung-jinwoo@en",
@@ -92,28 +92,493 @@
     "error": null
   },
   "backlog": {
-    "unpublished": [
-      {
-        "renderId": "character-versus:naruto:sasuke-uchiha-vs-fullmetalalchemist-scar@en",
-        "contentType": "character-versus",
-        "renderedAt": "2026-12-26T05:06:51.486Z",
-        "missing": [
-          "instagram",
-          "facebook",
-          "tiktok",
-          "youtube"
-        ]
-      }
-    ],
+    "unpublished": [],
     "unfinished": [],
     "inProgress": []
   },
   "mode": "coldstart",
-  "seed": "",
-  "reason": "publish the existing render first: character-versus:naruto:sasuke-uchiha-vs-fullmetalalchemist-scar@en (it counts as today's video; no new content)",
-  "alternatives": [],
-  "rejected": {},
-  "considered": 0,
-  "eligible": 0,
-  "trace": null
+  "seed": "feed102:hcb0781f3:samples0",
+  "rejected": {
+    "MAX_SAME_CHARACTER_STREAK": 42,
+    "JOURNEY_PART_ORDER": 30
+  },
+  "considered": 718,
+  "trace": {
+    "traceVersion": 1,
+    "mode": "coldstart",
+    "seed": "feed102:hcb0781f3:samples0",
+    "analytics": {
+      "coldStart": true,
+      "samples": 0,
+      "contents": 0,
+      "minimumSamples": 8
+    },
+    "recent": [
+      {
+        "renderId": "guess-character:sololeveling:sung-jinwoo@en",
+        "contentType": "guess-character",
+        "animes": [
+          "sololeveling"
+        ],
+        "characters": [
+          "sololeveling:sung-jinwoo"
+        ]
+      },
+      {
+        "renderId": "character-journey:blackclover:asta:part-03@en",
+        "contentType": "character-journey",
+        "animes": [
+          "blackclover"
+        ],
+        "characters": [
+          "blackclover:asta"
+        ]
+      },
+      {
+        "renderId": "character-versus:dragonball:goku-vs-attackontitan-armin-arlert@en",
+        "contentType": "character-versus",
+        "animes": [
+          "dragonball",
+          "attackontitan"
+        ],
+        "characters": [
+          "dragonball:goku",
+          "attackontitan:armin-arlert"
+        ]
+      },
+      {
+        "renderId": "character-journey:jujutsukaisen:mahito@en",
+        "contentType": "character-journey",
+        "animes": [
+          "jujutsukaisen"
+        ],
+        "characters": [
+          "jujutsukaisen:mahito"
+        ]
+      },
+      {
+        "renderId": "guess-character:hunterxhunter:gon-freecss@en",
+        "contentType": "guess-character",
+        "animes": [
+          "hunterxhunter"
+        ],
+        "characters": [
+          "hunterxhunter:gon-freecss"
+        ]
+      },
+      {
+        "renderId": "character-versus:naruto:sasuke-uchiha-vs-fullmetalalchemist-scar@en",
+        "contentType": "character-versus",
+        "animes": [
+          "naruto",
+          "fullmetalalchemist"
+        ],
+        "characters": [
+          "naruto:sasuke-uchiha",
+          "fullmetalalchemist:scar"
+        ]
+      }
+    ],
+    "constraints": {
+      "sameAnimeStreak": {
+        "animes": [
+          "naruto",
+          "fullmetalalchemist"
+        ],
+        "length": 1
+      },
+      "forcedAnimeRotation": false,
+      "blockedAnimes": [],
+      "blockedCharacters": [
+        "naruto:sasuke-uchiha",
+        "fullmetalalchemist:scar"
+      ],
+      "characterCooldown": [
+        "sololeveling:sung-jinwoo",
+        "blackclover:asta",
+        "dragonball:goku",
+        "attackontitan:armin-arlert",
+        "jujutsukaisen:mahito",
+        "hunterxhunter:gon-freecss",
+        "naruto:sasuke-uchiha",
+        "fullmetalalchemist:scar"
+      ],
+      "contentTypeStreak": {
+        "contentType": "character-versus",
+        "length": 1
+      }
+    },
+    "hardRulesTriggered": {
+      "MAX_SAME_CHARACTER_STREAK": 42,
+      "JOURNEY_PART_ORDER": 30
+    },
+    "candidates": {
+      "considered": 718,
+      "eligible": 647,
+      "byContentType": {
+        "character-journey": {
+          "considered": 404,
+          "eligible": 372
+        },
+        "guess-character": {
+          "considered": 67,
+          "eligible": 65
+        },
+        "character-versus": {
+          "considered": 247,
+          "eligible": 210
+        }
+      }
+    },
+    "excluded": [
+      {
+        "renderId": "character-journey:naruto:sasuke-uchiha:part-01@en",
+        "contentType": "character-journey",
+        "animes": [
+          "naruto"
+        ],
+        "characters": [
+          "naruto:sasuke-uchiha"
+        ],
+        "reasons": [
+          "MAX_SAME_CHARACTER_STREAK"
+        ],
+        "messages": [
+          "character streak: naruto:sasuke-uchiha is in the last 1 item(s) (max 1)"
+        ],
+        "potentialScore": 62
+      },
+      {
+        "renderId": "character-journey:naruto:sasuke-uchiha:part-02@en",
+        "contentType": "character-journey",
+        "animes": [
+          "naruto"
+        ],
+        "characters": [
+          "naruto:sasuke-uchiha"
+        ],
+        "reasons": [
+          "JOURNEY_PART_ORDER",
+          "MAX_SAME_CHARACTER_STREAK"
+        ],
+        "messages": [
+          "sequence: Part 2 before Part 1 (never publish parts out of order)",
+          "character streak: naruto:sasuke-uchiha is in the last 1 item(s) (max 1)"
+        ],
+        "potentialScore": 62
+      },
+      {
+        "renderId": "character-versus:attackontitan:armin-arlert-vs-fullmetalalchemist-scar@en",
+        "contentType": "character-versus",
+        "animes": [
+          "attackontitan",
+          "fullmetalalchemist"
+        ],
+        "characters": [
+          "attackontitan:armin-arlert",
+          "fullmetalalchemist:scar"
+        ],
+        "reasons": [
+          "MAX_SAME_CHARACTER_STREAK"
+        ],
+        "messages": [
+          "character streak: fullmetalalchemist:scar is in the last 1 item(s) (max 1)"
+        ],
+        "potentialScore": 62
+      },
+      {
+        "renderId": "character-versus:attackontitan:mikasa-ackerman-vs-fullmetalalchemist-scar@en",
+        "contentType": "character-versus",
+        "animes": [
+          "attackontitan",
+          "fullmetalalchemist"
+        ],
+        "characters": [
+          "attackontitan:mikasa-ackerman",
+          "fullmetalalchemist:scar"
+        ],
+        "reasons": [
+          "MAX_SAME_CHARACTER_STREAK"
+        ],
+        "messages": [
+          "character streak: fullmetalalchemist:scar is in the last 1 item(s) (max 1)"
+        ],
+        "potentialScore": 62
+      },
+      {
+        "renderId": "character-versus:attackontitan:reiner-braun-vs-fullmetalalchemist-scar@en",
+        "contentType": "character-versus",
+        "animes": [
+          "attackontitan",
+          "fullmetalalchemist"
+        ],
+        "characters": [
+          "attackontitan:reiner-braun",
+          "fullmetalalchemist:scar"
+        ],
+        "reasons": [
+          "MAX_SAME_CHARACTER_STREAK"
+        ],
+        "messages": [
+          "character streak: fullmetalalchemist:scar is in the last 1 item(s) (max 1)"
+        ],
+        "potentialScore": 62
+      },
+      {
+        "renderId": "character-versus:bleach:ichigo-kurosaki-vs-fullmetalalchemist-scar@en",
+        "contentType": "character-versus",
+        "animes": [
+          "bleach",
+          "fullmetalalchemist"
+        ],
+        "characters": [
+          "bleach:ichigo-kurosaki",
+          "fullmetalalchemist:scar"
+        ],
+        "reasons": [
+          "MAX_SAME_CHARACTER_STREAK"
+        ],
+        "messages": [
+          "character streak: fullmetalalchemist:scar is in the last 1 item(s) (max 1)"
+        ],
+        "potentialScore": 62
+      },
+      {
+        "renderId": "character-versus:bleach:rukia-kuchiki-vs-fullmetalalchemist-scar@en",
+        "contentType": "character-versus",
+        "animes": [
+          "bleach",
+          "fullmetalalchemist"
+        ],
+        "characters": [
+          "bleach:rukia-kuchiki",
+          "fullmetalalchemist:scar"
+        ],
+        "reasons": [
+          "MAX_SAME_CHARACTER_STREAK"
+        ],
+        "messages": [
+          "character streak: fullmetalalchemist:scar is in the last 1 item(s) (max 1)"
+        ],
+        "potentialScore": 62
+      },
+      {
+        "renderId": "character-versus:bleach:yasutora-chad-sado-vs-fullmetalalchemist-scar@en",
+        "contentType": "character-versus",
+        "animes": [
+          "bleach",
+          "fullmetalalchemist"
+        ],
+        "characters": [
+          "bleach:yasutora-chad-sado",
+          "fullmetalalchemist:scar"
+        ],
+        "reasons": [
+          "MAX_SAME_CHARACTER_STREAK"
+        ],
+        "messages": [
+          "character streak: fullmetalalchemist:scar is in the last 1 item(s) (max 1)"
+        ],
+        "potentialScore": 62
+      },
+      {
+        "renderId": "character-versus:dragonball:goku-vs-fullmetalalchemist-scar@en",
+        "contentType": "character-versus",
+        "animes": [
+          "dragonball",
+          "fullmetalalchemist"
+        ],
+        "characters": [
+          "dragonball:goku",
+          "fullmetalalchemist:scar"
+        ],
+        "reasons": [
+          "MAX_SAME_CHARACTER_STREAK"
+        ],
+        "messages": [
+          "character streak: fullmetalalchemist:scar is in the last 1 item(s) (max 1)"
+        ],
+        "potentialScore": 62
+      },
+      {
+        "renderId": "character-versus:dragonball:vegeta-vs-fullmetalalchemist-scar@en",
+        "contentType": "character-versus",
+        "animes": [
+          "dragonball",
+          "fullmetalalchemist"
+        ],
+        "characters": [
+          "dragonball:vegeta",
+          "fullmetalalchemist:scar"
+        ],
+        "reasons": [
+          "MAX_SAME_CHARACTER_STREAK"
+        ],
+        "messages": [
+          "character streak: fullmetalalchemist:scar is in the last 1 item(s) (max 1)"
+        ],
+        "potentialScore": 62
+      }
+    ],
+    "status": "selected",
+    "selectedId": "guess-character:bleach:rukia-kuchiki",
+    "renderId": "guess-character:bleach:rukia-kuchiki@en",
+    "contentType": "guess-character",
+    "animes": [
+      "bleach"
+    ],
+    "characters": [
+      "bleach:rukia-kuchiki"
+    ],
+    "score": 92.09,
+    "base": 80.09,
+    "reasons": [
+      "coldstart: novelty +24.5, jitter +5.6",
+      "+12 main character"
+    ],
+    "ranked": [
+      {
+        "renderId": "guess-character:bleach:rukia-kuchiki@en",
+        "contentType": "guess-character",
+        "animes": [
+          "bleach"
+        ],
+        "score": 92.09,
+        "reasons": [
+          "coldstart: novelty +24.5, jitter +5.6",
+          "+12 main character"
+        ]
+      },
+      {
+        "renderId": "guess-character:bleach:yasutora-chad-sado@en",
+        "contentType": "guess-character",
+        "animes": [
+          "bleach"
+        ],
+        "score": 91.88,
+        "reasons": [
+          "coldstart: novelty +24.5, jitter +5.4",
+          "+12 main character"
+        ]
+      },
+      {
+        "renderId": "character-journey:dragonball:vegeta:part-01@en",
+        "contentType": "character-journey",
+        "animes": [
+          "dragonball"
+        ],
+        "score": 91.46,
+        "reasons": [
+          "coldstart: novelty +21.5, jitter +6.0",
+          "+12 main character",
+          "+2 format below its target share (45% < 50%)"
+        ]
+      },
+      {
+        "renderId": "guess-character:attackontitan:hange-zoe@en",
+        "contentType": "guess-character",
+        "animes": [
+          "attackontitan"
+        ],
+        "score": 91.44,
+        "reasons": [
+          "coldstart: novelty +23.5, jitter +5.9",
+          "+12 main character"
+        ]
+      },
+      {
+        "renderId": "character-journey:bleach:orihime-inoue:part-01@en",
+        "contentType": "character-journey",
+        "animes": [
+          "bleach"
+        ],
+        "score": 91.18,
+        "reasons": [
+          "coldstart: novelty +22.0, jitter +5.2",
+          "+12 main character",
+          "+2 format below its target share (45% < 50%)"
+        ]
+      },
+      {
+        "renderId": "guess-character:blackclover:yami-sukehiro@en",
+        "contentType": "guess-character",
+        "animes": [
+          "blackclover"
+        ],
+        "score": 91.15,
+        "reasons": [
+          "coldstart: novelty +24.0, jitter +5.1",
+          "+12 main character"
+        ]
+      }
+    ],
+    "explanation": [
+      "Cold start: 0 scored video(s) < minimumSamples 8 → editorial/variety selection (performance not used yet).",
+      "naruto:sasuke-uchiha, fullmetalalchemist:scar excluded in every format (maxSameCharacterStreak 1).",
+      "Selected guess-character:bleach:rukia-kuchiki@en (guess-character, bleach) — coldstart, score 92.09 among 647 valid candidate(s)."
+    ]
+  },
+  "pick": {
+    "contentId": "guess-character:bleach:rukia-kuchiki",
+    "renderId": "guess-character:bleach:rukia-kuchiki@en",
+    "contentType": "guess-character",
+    "animes": [
+      "bleach"
+    ],
+    "characters": [
+      "bleach:rukia-kuchiki"
+    ],
+    "part": null,
+    "partCount": null,
+    "score": 92.09,
+    "reasons": [
+      "coldstart: novelty +24.5, jitter +5.6",
+      "+12 main character"
+    ]
+  },
+  "request": {
+    "template": "guessCharacter",
+    "anime": "bleach",
+    "subject": "rukia-kuchiki",
+    "locale": "en",
+    "hook": "Only real Bleach fans get this before the last place.",
+    "hookType": "challenge",
+    "hookId": "gc-challenge-2",
+    "cta": "Follow for the next one.",
+    "ctaType": "follow-for-more",
+    "selection": {
+      "mode": "coldstart",
+      "score": 92.09,
+      "seed": "feed102:hcb0781f3:samples0"
+    },
+    "notes": "growth selector (coldstart): coldstart: novelty +24.5, jitter +5.6; +12 main character"
+  },
+  "alternatives": [
+    {
+      "renderId": "guess-character:bleach:yasutora-chad-sado@en",
+      "contentType": "guess-character",
+      "score": 91.88
+    },
+    {
+      "renderId": "character-journey:dragonball:vegeta:part-01@en",
+      "contentType": "character-journey",
+      "score": 91.46
+    },
+    {
+      "renderId": "guess-character:attackontitan:hange-zoe@en",
+      "contentType": "guess-character",
+      "score": 91.44
+    },
+    {
+      "renderId": "character-journey:bleach:orihime-inoue:part-01@en",
+      "contentType": "character-journey",
+      "score": 91.18
+    },
+    {
+      "renderId": "guess-character:blackclover:yami-sukehiro@en",
+      "contentType": "guess-character",
+      "score": 91.15
+    }
+  ],
+  "eligible": 647
 }

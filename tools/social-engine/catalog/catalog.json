@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-26T05:06:52.354Z",
+  "generatedAt": "2026-12-26T06:27:21.453Z",
   "locales": [
     "en",
     "it"
@@ -22979,7 +22979,9 @@
           "renderedLocales": [
             "en"
           ],
-          "scheduledLocales": [],
+          "scheduledLocales": [
+            "en"
+          ],
           "publishedLocales": [],
           "queuedLocales": [],
           "renderedBefore": true,
@@ -22989,12 +22991,12 @@
               "renderId": "character-versus:naruto:sasuke-uchiha-vs-fullmetalalchemist-scar@en",
               "locale": "en",
               "variant": null,
-              "status": "notPublished",
+              "status": "scheduled",
               "platforms": {
-                "instagram": "notScheduled",
-                "facebook": "notScheduled",
-                "tiktok": "notScheduled",
-                "youtube": "notScheduled"
+                "instagram": "scheduled",
+                "facebook": "scheduled",
+                "tiktok": "scheduled",
+                "youtube": "scheduled"
               }
             }
           ],
@@ -31480,69 +31482,13 @@
     "summary": {
       "rendered": 107,
       "unavailable": 5,
-      "notPublished": 6,
-      "scheduled": 95,
+      "notPublished": 5,
+      "scheduled": 96,
       "partiallyPublished": 3,
       "published": 3,
       "failed": 0
     },
-    "ready": [
-      {
-        "renderId": "character-versus:naruto:sasuke-uchiha-vs-fullmetalalchemist-scar@en",
-        "contentId": "character-versus:naruto:sasuke-uchiha-vs-fullmetalalchemist-scar",
-        "anime": "naruto",
-        "subject": "sasuke-uchiha-vs-fullmetalalchemist-scar",
-        "subjectName": "Sasuke Uchiha vs Scar",
-        "locale": "en",
-        "variant": null,
-        "segment": null,
-        "partNumber": null,
-        "partCount": null,
-        "renderedAt": "2026-12-26T05:06:51.486Z",
-        "durationSeconds": 22,
-        "publicationStatus": "notPublished",
-        "platforms": {
-          "instagram": "notScheduled",
-          "facebook": "notScheduled",
-          "tiktok": "notScheduled",
-          "youtube": "notScheduled"
-        },
-        "artifact": {
-          "name": "animapverse-social-render-51900634067-1",
-          "runId": "51900634067",
-          "runAttempt": "1",
-          "runUrl": "https://github.com/LucaSartorio/MindMapsAnime/actions/runs/51900634067",
-          "video": "videos/naruto_sasuke-uchiha-vs-fullmetalalchemist-scar_character-versus_en.mp4",
-          "manifest": "manifests/naruto_sasuke-uchiha-vs-fullmetalalchemist-scar_character-versus_en.manifest.json",
-          "sha256": "ee110bce5afda2d0a76b1887c40d922b63ce6f2788cf815c90090ea2f8b1f0ef",
-          "cover": "covers/naruto_sasuke-uchiha-vs-fullmetalalchemist-scar_character-versus_en.cover.png",
-          "expiresAt": "2027-01-25T05:06:51.486Z"
-        },
-        "contentType": "character-versus",
-        "platformMetadata": {
-          "instagramCaption": "Who covered more ground, Sasuke Uchiha or Scar?\n\nSasuke Uchiha (Naruto) vs Scar (Fullmetal Alchemist): every place on the map, one winner.\n\nSasuke Uchiha or Scar? Pick a side 👇\n\nSave it for your next rewatch.\n\n#naruto #narutoshippuden #fullmetalalchemist #sasukeuchiha #scar #anime #animemap #AniMapVerse",
-          "tiktokCaption": "Who covered more ground, Sasuke Uchiha or Scar? Sasuke Uchiha or Scar? Pick a side 👇 #naruto #narutoshippuden #fullmetalalchemist #sasukeuchiha #scar",
-          "youtubeTitle": "Sasuke Uchiha vs Scar: Who Travelled More? 🍥",
-          "youtubeDescription": "Who covered more ground, Sasuke Uchiha or Scar?\n\nSasuke Uchiha (Naruto) vs Scar (Fullmetal Alchemist): every place on the map, one winner.\n\nSasuke Uchiha or Scar? Pick a side 👇\n\nInteractive map: https://animapverse.com\n\n#naruto #narutoshippuden #fullmetalalchemist",
-          "facebookCaption": "Who covered more ground, Sasuke Uchiha or Scar?\n\nSasuke Uchiha (Naruto) vs Scar (Fullmetal Alchemist): every place on the map, one winner.\n\nSasuke Uchiha or Scar? Pick a side 👇\n\nInteractive map: https://animapverse.com",
-          "hashtags": [
-            "#naruto",
-            "#narutoshippuden",
-            "#fullmetalalchemist",
-            "#sasukeuchiha",
-            "#scar",
-            "#anime",
-            "#animemap",
-            "#AniMapVerse"
-          ],
-          "youtube": {
-            "madeForKids": false
-          },
-          "madeForKids": false
-        },
-        "waitFor": {}
-      }
-    ],
+    "ready": [],
     "unavailable": [
       {
         "renderId": "character-journey:naruto:itachi-uchiha@it",

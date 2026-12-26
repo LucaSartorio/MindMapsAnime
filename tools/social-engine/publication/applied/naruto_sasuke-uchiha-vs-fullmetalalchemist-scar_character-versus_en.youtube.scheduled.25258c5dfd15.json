@@ -1,0 +1,31 @@
+{
+  "receiptId": "naruto_sasuke-uchiha-vs-fullmetalalchemist-scar_character-versus_en.youtube.scheduled.25258c5dfd15",
+  "outcome": "applied",
+  "transition": {
+    "from": "notScheduled",
+    "to": "scheduled"
+  },
+  "note": null,
+  "appliedAt": "2026-12-26T06:27:21.416Z",
+  "sourceFile": "20261226T061800Z-naruto_sasuke-uchiha-vs-fullmetalalchemist-scar_character-versus_en-youtube-scheduled.json",
+  "run": {
+    "runId": "51909123323",
+    "runAttempt": "1",
+    "runUrl": "https://github.com/LucaSartorio/MindMapsAnime/actions/runs/51909123323",
+    "workflow": "Social publication state"
+  },
+  "receipt": {
+    "receiptVersion": 1,
+    "renderId": "character-versus:naruto:sasuke-uchiha-vs-fullmetalalchemist-scar@en",
+    "platform": "youtube",
+    "provider": "metricool",
+    "status": "scheduled",
+    "scheduledFor": "2026-12-26T09:00:00+01:00",
+    "providerPostId": "486404049",
+    "providerPostUuid": "8819035022187054200",
+    "plannerUrl": "https://app.metricool.com/planner/calendar?blogId=6468337&openWithPostUuid=8819035022187054200",
+    "recordedAt": "2026-12-26T06:18:08.950Z",
+    "recordedBy": "chatgpt-work-publishing-agent",
+    "notes": "Approved am_fenrir audio-only derivative verified SUCCESS/PASS, AAC22s and unchanged encoded video; original CI artifact preserved. Planner and hosted media verified individually."
+  }
+}
