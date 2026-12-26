@@ -13860,6 +13860,83 @@
         }
       ]
     },
+    "guess-character:bleach:rukia-kuchiki@en": {
+      "renderId": "guess-character:bleach:rukia-kuchiki@en",
+      "contentId": "guess-character:bleach:rukia-kuchiki",
+      "template": "guessCharacter",
+      "anime": "bleach",
+      "subject": "rukia-kuchiki",
+      "locale": "en",
+      "variant": null,
+      "segment": null,
+      "segmentFingerprint": null,
+      "createdAt": "2026-12-26T15:03:03.079Z",
+      "updatedAt": "2026-12-26T15:04:18.253Z",
+      "renderStatus": "rendered",
+      "renderedAt": "2026-12-26T15:04:18.253Z",
+      "outputFile": "tools/social-engine/output/bleach_rukia-kuchiki_guess-character_en.mp4",
+      "manifestFile": "tools/social-engine/output/bleach_rukia-kuchiki_guess-character_en.manifest.json",
+      "sourceFile": "0108-bleach_rukia-kuchiki_guess-character_en.json",
+      "durationSeconds": 26,
+      "attempts": 1,
+      "lastError": null,
+      "artifact": {
+        "name": "animapverse-social-render-51965143885-1",
+        "runId": "51965143885",
+        "runAttempt": "1",
+        "runUrl": "https://github.com/LucaSartorio/MindMapsAnime/actions/runs/51965143885",
+        "video": "videos/bleach_rukia-kuchiki_guess-character_en.mp4",
+        "manifest": "manifests/bleach_rukia-kuchiki_guess-character_en.manifest.json",
+        "sha256": "08ce23949115e92aab62b1a90801749fbebdf49162512e5e978a5044a6597c00",
+        "cover": "covers/bleach_rukia-kuchiki_guess-character_en.cover.png",
+        "expiresAt": "2027-01-25T15:04:18.253Z"
+      },
+      "social": {
+        "contentType": "guess-character",
+        "animes": [
+          "bleach"
+        ],
+        "characters": [
+          "bleach:rukia-kuchiki"
+        ],
+        "characterNames": [
+          "Rukia Kuchiki"
+        ],
+        "part": null,
+        "partCount": null,
+        "hookType": "challenge",
+        "hookId": "gc-challenge-2",
+        "hook": "Only real Bleach fans get this before the last place.",
+        "ctaType": "follow-for-more",
+        "cta": "Follow for the next one.",
+        "durationSeconds": 26,
+        "selection": {
+          "mode": "coldstart",
+          "score": 92.09,
+          "seed": "feed102:hcb0781f3:samples0"
+        },
+        "platformMetadata": {
+          "instagramCaption": "Only real Bleach fans get this before the last place.\n\n6 places, one Bleach character. Guess before the reveal!\n\nFollow for more anime journeys.\n\nSave it for your next rewatch.\n\n#bleach #anime #animemap #AniMapVerse",
+          "tiktokCaption": "Only real Bleach fans get this before the last place. Follow for more anime journeys. #bleach #anime #animemap #AniMapVerse",
+          "youtubeTitle": "Guess the Bleach Character From the Places They Visited ⚔️",
+          "youtubeDescription": "Only real Bleach fans get this before the last place.\n\n6 places, one Bleach character. Guess before the reveal!\n\nSubscribe for more anime journeys.\n\nInteractive map: https://animapverse.com/en/bleach/map\n\n#bleach #anime #animemap",
+          "facebookCaption": "Only real Bleach fans get this before the last place.\n\n6 places, one Bleach character. Guess before the reveal!\n\nFollow for more anime journeys.\n\nInteractive map: https://animapverse.com/en/bleach/map",
+          "hashtags": [
+            "#bleach",
+            "#anime",
+            "#animemap",
+            "#AniMapVerse"
+          ],
+          "youtube": {
+            "madeForKids": false
+          },
+          "madeForKids": false
+        }
+      },
+      "publicationStatus": "notPublished",
+      "publishedAt": null,
+      "platforms": []
+    },
     "guess-character:bleach:sosuke-aizen@en": {
       "renderId": "guess-character:bleach:sosuke-aizen@en",
       "contentId": "guess-character:bleach:sosuke-aizen",
