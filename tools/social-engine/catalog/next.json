@@ -1,19 +1,8 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-24T06:35:28.790Z",
-  "status": "ready",
+  "generatedAt": "2026-12-26T05:06:52.354Z",
+  "status": "backlog",
   "feedTail": [
-    {
-      "renderId": "character-journey:naruto:sakura-haruno:part-01@en",
-      "contentType": "character-journey",
-      "animes": [
-        "naruto"
-      ],
-      "characters": [
-        "naruto:sakura-haruno"
-      ],
-      "part": 1
-    },
     {
       "renderId": "guess-character:sololeveling:sung-jinwoo@en",
       "contentType": "guess-character",
@@ -70,6 +59,19 @@
         "hunterxhunter:gon-freecss"
       ],
       "part": null
+    },
+    {
+      "renderId": "character-versus:naruto:sasuke-uchiha-vs-fullmetalalchemist-scar@en",
+      "contentType": "character-versus",
+      "animes": [
+        "naruto",
+        "fullmetalalchemist"
+      ],
+      "characters": [
+        "naruto:sasuke-uchiha",
+        "fullmetalalchemist:scar"
+      ],
+      "part": null
     }
   ],
   "rules": {
@@ -90,502 +92,28 @@
     "error": null
   },
   "backlog": {
-    "unpublished": [],
+    "unpublished": [
+      {
+        "renderId": "character-versus:naruto:sasuke-uchiha-vs-fullmetalalchemist-scar@en",
+        "contentType": "character-versus",
+        "renderedAt": "2026-12-26T05:06:51.486Z",
+        "missing": [
+          "instagram",
+          "facebook",
+          "tiktok",
+          "youtube"
+        ]
+      }
+    ],
     "unfinished": [],
     "inProgress": []
   },
   "mode": "coldstart",
-  "seed": "feed101:guess-character:hunterxhunter:gon-freecss@en:samples0",
-  "rejected": {
-    "JOURNEY_PART_ORDER": 30,
-    "MAX_SAME_CHARACTER_STREAK": 21
-  },
-  "considered": 719,
-  "trace": {
-    "traceVersion": 1,
-    "mode": "coldstart",
-    "seed": "feed101:guess-character:hunterxhunter:gon-freecss@en:samples0",
-    "analytics": {
-      "coldStart": true,
-      "samples": 0,
-      "contents": 0,
-      "minimumSamples": 8
-    },
-    "recent": [
-      {
-        "renderId": "character-journey:naruto:sakura-haruno:part-01@en",
-        "contentType": "character-journey",
-        "animes": [
-          "naruto"
-        ],
-        "characters": [
-          "naruto:sakura-haruno"
-        ]
-      },
-      {
-        "renderId": "guess-character:sololeveling:sung-jinwoo@en",
-        "contentType": "guess-character",
-        "animes": [
-          "sololeveling"
-        ],
-        "characters": [
-          "sololeveling:sung-jinwoo"
-        ]
-      },
-      {
-        "renderId": "character-journey:blackclover:asta:part-03@en",
-        "contentType": "character-journey",
-        "animes": [
-          "blackclover"
-        ],
-        "characters": [
-          "blackclover:asta"
-        ]
-      },
-      {
-        "renderId": "character-versus:dragonball:goku-vs-attackontitan-armin-arlert@en",
-        "contentType": "character-versus",
-        "animes": [
-          "dragonball",
-          "attackontitan"
-        ],
-        "characters": [
-          "dragonball:goku",
-          "attackontitan:armin-arlert"
-        ]
-      },
-      {
-        "renderId": "character-journey:jujutsukaisen:mahito@en",
-        "contentType": "character-journey",
-        "animes": [
-          "jujutsukaisen"
-        ],
-        "characters": [
-          "jujutsukaisen:mahito"
-        ]
-      },
-      {
-        "renderId": "guess-character:hunterxhunter:gon-freecss@en",
-        "contentType": "guess-character",
-        "animes": [
-          "hunterxhunter"
-        ],
-        "characters": [
-          "hunterxhunter:gon-freecss"
-        ]
-      }
-    ],
-    "constraints": {
-      "sameAnimeStreak": {
-        "animes": [
-          "hunterxhunter"
-        ],
-        "length": 1
-      },
-      "forcedAnimeRotation": false,
-      "blockedAnimes": [],
-      "blockedCharacters": [
-        "hunterxhunter:gon-freecss"
-      ],
-      "characterCooldown": [
-        "naruto:sakura-haruno",
-        "sololeveling:sung-jinwoo",
-        "blackclover:asta",
-        "dragonball:goku",
-        "attackontitan:armin-arlert",
-        "jujutsukaisen:mahito",
-        "hunterxhunter:gon-freecss"
-      ],
-      "contentTypeStreak": {
-        "contentType": "guess-character",
-        "length": 1
-      }
-    },
-    "hardRulesTriggered": {
-      "JOURNEY_PART_ORDER": 30,
-      "MAX_SAME_CHARACTER_STREAK": 21
-    },
-    "candidates": {
-      "considered": 719,
-      "eligible": 668,
-      "byContentType": {
-        "character-journey": {
-          "considered": 404,
-          "eligible": 374
-        },
-        "guess-character": {
-          "considered": 67,
-          "eligible": 67
-        },
-        "character-versus": {
-          "considered": 248,
-          "eligible": 227
-        }
-      }
-    },
-    "excluded": [
-      {
-        "renderId": "character-versus:hunterxhunter:gon-freecss-vs-attackontitan-armin-arlert@en",
-        "contentType": "character-versus",
-        "animes": [
-          "hunterxhunter",
-          "attackontitan"
-        ],
-        "characters": [
-          "hunterxhunter:gon-freecss",
-          "attackontitan:armin-arlert"
-        ],
-        "reasons": [
-          "MAX_SAME_CHARACTER_STREAK"
-        ],
-        "messages": [
-          "character streak: hunterxhunter:gon-freecss is in the last 1 item(s) (max 1)"
-        ],
-        "potentialScore": 62
-      },
-      {
-        "renderId": "character-versus:hunterxhunter:gon-freecss-vs-attackontitan-mikasa-ackerman@en",
-        "contentType": "character-versus",
-        "animes": [
-          "hunterxhunter",
-          "attackontitan"
-        ],
-        "characters": [
-          "hunterxhunter:gon-freecss",
-          "attackontitan:mikasa-ackerman"
-        ],
-        "reasons": [
-          "MAX_SAME_CHARACTER_STREAK"
-        ],
-        "messages": [
-          "character streak: hunterxhunter:gon-freecss is in the last 1 item(s) (max 1)"
-        ],
-        "potentialScore": 62
-      },
-      {
-        "renderId": "character-versus:hunterxhunter:gon-freecss-vs-attackontitan-reiner-braun@en",
-        "contentType": "character-versus",
-        "animes": [
-          "hunterxhunter",
-          "attackontitan"
-        ],
-        "characters": [
-          "hunterxhunter:gon-freecss",
-          "attackontitan:reiner-braun"
-        ],
-        "reasons": [
-          "MAX_SAME_CHARACTER_STREAK"
-        ],
-        "messages": [
-          "character streak: hunterxhunter:gon-freecss is in the last 1 item(s) (max 1)"
-        ],
-        "potentialScore": 62
-      },
-      {
-        "renderId": "character-versus:hunterxhunter:gon-freecss-vs-blackclover-asta@en",
-        "contentType": "character-versus",
-        "animes": [
-          "hunterxhunter",
-          "blackclover"
-        ],
-        "characters": [
-          "hunterxhunter:gon-freecss",
-          "blackclover:asta"
-        ],
-        "reasons": [
-          "MAX_SAME_CHARACTER_STREAK"
-        ],
-        "messages": [
-          "character streak: hunterxhunter:gon-freecss is in the last 1 item(s) (max 1)"
-        ],
-        "potentialScore": 62
-      },
-      {
-        "renderId": "character-versus:hunterxhunter:gon-freecss-vs-blackclover-noelle-silva@en",
-        "contentType": "character-versus",
-        "animes": [
-          "hunterxhunter",
-          "blackclover"
-        ],
-        "characters": [
-          "hunterxhunter:gon-freecss",
-          "blackclover:noelle-silva"
-        ],
-        "reasons": [
-          "MAX_SAME_CHARACTER_STREAK"
-        ],
-        "messages": [
-          "character streak: hunterxhunter:gon-freecss is in the last 1 item(s) (max 1)"
-        ],
-        "potentialScore": 62
-      },
-      {
-        "renderId": "character-versus:hunterxhunter:gon-freecss-vs-bleach-ichigo-kurosaki@en",
-        "contentType": "character-versus",
-        "animes": [
-          "hunterxhunter",
-          "bleach"
-        ],
-        "characters": [
-          "hunterxhunter:gon-freecss",
-          "bleach:ichigo-kurosaki"
-        ],
-        "reasons": [
-          "MAX_SAME_CHARACTER_STREAK"
-        ],
-        "messages": [
-          "character streak: hunterxhunter:gon-freecss is in the last 1 item(s) (max 1)"
-        ],
-        "potentialScore": 62
-      },
-      {
-        "renderId": "character-versus:hunterxhunter:gon-freecss-vs-bleach-rukia-kuchiki@en",
-        "contentType": "character-versus",
-        "animes": [
-          "hunterxhunter",
-          "bleach"
-        ],
-        "characters": [
-          "hunterxhunter:gon-freecss",
-          "bleach:rukia-kuchiki"
-        ],
-        "reasons": [
-          "MAX_SAME_CHARACTER_STREAK"
-        ],
-        "messages": [
-          "character streak: hunterxhunter:gon-freecss is in the last 1 item(s) (max 1)"
-        ],
-        "potentialScore": 62
-      },
-      {
-        "renderId": "character-versus:hunterxhunter:gon-freecss-vs-bleach-yasutora-chad-sado@en",
-        "contentType": "character-versus",
-        "animes": [
-          "hunterxhunter",
-          "bleach"
-        ],
-        "characters": [
-          "hunterxhunter:gon-freecss",
-          "bleach:yasutora-chad-sado"
-        ],
-        "reasons": [
-          "MAX_SAME_CHARACTER_STREAK"
-        ],
-        "messages": [
-          "character streak: hunterxhunter:gon-freecss is in the last 1 item(s) (max 1)"
-        ],
-        "potentialScore": 62
-      },
-      {
-        "renderId": "character-versus:hunterxhunter:gon-freecss-vs-dragonball-goku@en",
-        "contentType": "character-versus",
-        "animes": [
-          "hunterxhunter",
-          "dragonball"
-        ],
-        "characters": [
-          "hunterxhunter:gon-freecss",
-          "dragonball:goku"
-        ],
-        "reasons": [
-          "MAX_SAME_CHARACTER_STREAK"
-        ],
-        "messages": [
-          "character streak: hunterxhunter:gon-freecss is in the last 1 item(s) (max 1)"
-        ],
-        "potentialScore": 62
-      },
-      {
-        "renderId": "character-versus:hunterxhunter:gon-freecss-vs-dragonball-piccolo@en",
-        "contentType": "character-versus",
-        "animes": [
-          "hunterxhunter",
-          "dragonball"
-        ],
-        "characters": [
-          "hunterxhunter:gon-freecss",
-          "dragonball:piccolo"
-        ],
-        "reasons": [
-          "MAX_SAME_CHARACTER_STREAK"
-        ],
-        "messages": [
-          "character streak: hunterxhunter:gon-freecss is in the last 1 item(s) (max 1)"
-        ],
-        "potentialScore": 62
-      }
-    ],
-    "status": "selected",
-    "selectedId": "character-versus:naruto:sasuke-uchiha-vs-fullmetalalchemist-scar",
-    "renderId": "character-versus:naruto:sasuke-uchiha-vs-fullmetalalchemist-scar@en",
-    "contentType": "character-versus",
-    "animes": [
-      "naruto",
-      "fullmetalalchemist"
-    ],
-    "characters": [
-      "naruto:sasuke-uchiha",
-      "fullmetalalchemist:scar"
-    ],
-    "score": 92,
-    "base": 80,
-    "reasons": [
-      "coldstart: novelty +24.0, jitter +6.0",
-      "+12 main character"
-    ],
-    "ranked": [
-      {
-        "renderId": "character-versus:naruto:sasuke-uchiha-vs-fullmetalalchemist-scar@en",
-        "contentType": "character-versus",
-        "animes": [
-          "naruto",
-          "fullmetalalchemist"
-        ],
-        "score": 92,
-        "reasons": [
-          "coldstart: novelty +24.0, jitter +6.0",
-          "+12 main character"
-        ]
-      },
-      {
-        "renderId": "character-versus:dragonball:piccolo-vs-fullmetalalchemist-edward-elric@en",
-        "contentType": "character-versus",
-        "animes": [
-          "dragonball",
-          "fullmetalalchemist"
-        ],
-        "score": 92,
-        "reasons": [
-          "coldstart: novelty +24.0, jitter +6.0",
-          "+12 main character"
-        ]
-      },
-      {
-        "renderId": "character-versus:naruto:obito-uchiha-vs-dragonball-vegeta@en",
-        "contentType": "character-versus",
-        "animes": [
-          "naruto",
-          "dragonball"
-        ],
-        "score": 91.93,
-        "reasons": [
-          "coldstart: novelty +24.0, jitter +5.9",
-          "+12 main character"
-        ]
-      },
-      {
-        "renderId": "character-versus:naruto:naruto-uzumaki-vs-bleach-ichigo-kurosaki@en",
-        "contentType": "character-versus",
-        "animes": [
-          "naruto",
-          "bleach"
-        ],
-        "score": 91.88,
-        "reasons": [
-          "coldstart: novelty +24.0, jitter +5.9",
-          "+12 main character"
-        ]
-      },
-      {
-        "renderId": "character-versus:naruto:sasuke-uchiha-vs-fullmetalalchemist-alphonse-elric@en",
-        "contentType": "character-versus",
-        "animes": [
-          "naruto",
-          "fullmetalalchemist"
-        ],
-        "score": 91.79,
-        "reasons": [
-          "coldstart: novelty +24.0, jitter +5.8",
-          "+12 main character"
-        ]
-      },
-      {
-        "renderId": "character-versus:naruto:naruto-uzumaki-vs-blackclover-noelle-silva@en",
-        "contentType": "character-versus",
-        "animes": [
-          "naruto",
-          "blackclover"
-        ],
-        "score": 91.68,
-        "reasons": [
-          "coldstart: novelty +24.0, jitter +5.7",
-          "+12 main character"
-        ]
-      }
-    ],
-    "explanation": [
-      "Cold start: 0 scored video(s) < minimumSamples 8 → editorial/variety selection (performance not used yet).",
-      "hunterxhunter:gon-freecss excluded in every format (maxSameCharacterStreak 1).",
-      "Selected character-versus:naruto:sasuke-uchiha-vs-fullmetalalchemist-scar@en (character-versus, naruto + fullmetalalchemist) — coldstart, score 92 among 668 valid candidate(s)."
-    ]
-  },
-  "pick": {
-    "contentId": "character-versus:naruto:sasuke-uchiha-vs-fullmetalalchemist-scar",
-    "renderId": "character-versus:naruto:sasuke-uchiha-vs-fullmetalalchemist-scar@en",
-    "contentType": "character-versus",
-    "animes": [
-      "naruto",
-      "fullmetalalchemist"
-    ],
-    "characters": [
-      "naruto:sasuke-uchiha",
-      "fullmetalalchemist:scar"
-    ],
-    "part": null,
-    "partCount": null,
-    "score": 92,
-    "reasons": [
-      "coldstart: novelty +24.0, jitter +6.0",
-      "+12 main character"
-    ]
-  },
-  "request": {
-    "template": "characterVersus",
-    "anime": "naruto",
-    "subject": "sasuke-uchiha",
-    "opponent": {
-      "anime": "fullmetalalchemist",
-      "subject": "scar"
-    },
-    "locale": "en",
-    "hook": "Who covered more ground, Sasuke Uchiha or Scar?",
-    "hookType": "question",
-    "hookId": "cv-question-1",
-    "cta": "Sasuke Uchiha or Scar? Tell us.",
-    "ctaType": "comment-pick-side",
-    "selection": {
-      "mode": "coldstart",
-      "score": 92,
-      "seed": "feed101:guess-character:hunterxhunter:gon-freecss@en:samples0"
-    },
-    "notes": "growth selector (coldstart): coldstart: novelty +24.0, jitter +6.0; +12 main character"
-  },
-  "alternatives": [
-    {
-      "renderId": "character-versus:dragonball:piccolo-vs-fullmetalalchemist-edward-elric@en",
-      "contentType": "character-versus",
-      "score": 92
-    },
-    {
-      "renderId": "character-versus:naruto:obito-uchiha-vs-dragonball-vegeta@en",
-      "contentType": "character-versus",
-      "score": 91.93
-    },
-    {
-      "renderId": "character-versus:naruto:naruto-uzumaki-vs-bleach-ichigo-kurosaki@en",
-      "contentType": "character-versus",
-      "score": 91.88
-    },
-    {
-      "renderId": "character-versus:naruto:sasuke-uchiha-vs-fullmetalalchemist-alphonse-elric@en",
-      "contentType": "character-versus",
-      "score": 91.79
-    },
-    {
-      "renderId": "character-versus:naruto:naruto-uzumaki-vs-blackclover-noelle-silva@en",
-      "contentType": "character-versus",
-      "score": 91.68
-    }
-  ],
-  "eligible": 668
+  "seed": "",
+  "reason": "publish the existing render first: character-versus:naruto:sasuke-uchiha-vs-fullmetalalchemist-scar@en (it counts as today's video; no new content)",
+  "alternatives": [],
+  "rejected": {},
+  "considered": 0,
+  "eligible": 0,
+  "trace": null
 }

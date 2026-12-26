@@ -11204,6 +11204,90 @@
         }
       ]
     },
+    "character-versus:naruto:sasuke-uchiha-vs-fullmetalalchemist-scar@en": {
+      "renderId": "character-versus:naruto:sasuke-uchiha-vs-fullmetalalchemist-scar@en",
+      "contentId": "character-versus:naruto:sasuke-uchiha-vs-fullmetalalchemist-scar",
+      "template": "characterVersus",
+      "anime": "naruto",
+      "subject": "sasuke-uchiha-vs-fullmetalalchemist-scar",
+      "locale": "en",
+      "variant": null,
+      "segment": null,
+      "segmentFingerprint": null,
+      "createdAt": "2026-12-26T05:06:03.264Z",
+      "updatedAt": "2026-12-26T05:06:51.486Z",
+      "renderStatus": "rendered",
+      "renderedAt": "2026-12-26T05:06:51.486Z",
+      "outputFile": "tools/social-engine/output/naruto_sasuke-uchiha-vs-fullmetalalchemist-scar_character-versus_en.mp4",
+      "manifestFile": "tools/social-engine/output/naruto_sasuke-uchiha-vs-fullmetalalchemist-scar_character-versus_en.manifest.json",
+      "sourceFile": "0107-naruto_sasuke-uchiha-vs-fullmetalalchemist-scar_character-versus_en.json",
+      "durationSeconds": 22,
+      "attempts": 1,
+      "lastError": null,
+      "artifact": {
+        "name": "animapverse-social-render-51900634067-1",
+        "runId": "51900634067",
+        "runAttempt": "1",
+        "runUrl": "https://github.com/LucaSartorio/MindMapsAnime/actions/runs/51900634067",
+        "video": "videos/naruto_sasuke-uchiha-vs-fullmetalalchemist-scar_character-versus_en.mp4",
+        "manifest": "manifests/naruto_sasuke-uchiha-vs-fullmetalalchemist-scar_character-versus_en.manifest.json",
+        "sha256": "ee110bce5afda2d0a76b1887c40d922b63ce6f2788cf815c90090ea2f8b1f0ef",
+        "cover": "covers/naruto_sasuke-uchiha-vs-fullmetalalchemist-scar_character-versus_en.cover.png",
+        "expiresAt": "2027-01-25T05:06:51.486Z"
+      },
+      "social": {
+        "contentType": "character-versus",
+        "animes": [
+          "naruto",
+          "fullmetalalchemist"
+        ],
+        "characters": [
+          "naruto:sasuke-uchiha",
+          "fullmetalalchemist:scar"
+        ],
+        "characterNames": [
+          "Sasuke Uchiha",
+          "Scar"
+        ],
+        "part": null,
+        "partCount": null,
+        "hookType": "question",
+        "hookId": "cv-question-1",
+        "hook": "Who covered more ground, Sasuke Uchiha or Scar?",
+        "ctaType": "comment-pick-side",
+        "cta": "Sasuke Uchiha or Scar? Tell us.",
+        "durationSeconds": 22,
+        "selection": {
+          "mode": "coldstart",
+          "score": 92,
+          "seed": "feed101:guess-character:hunterxhunter:gon-freecss@en:samples0"
+        },
+        "platformMetadata": {
+          "instagramCaption": "Who covered more ground, Sasuke Uchiha or Scar?\n\nSasuke Uchiha (Naruto) vs Scar (Fullmetal Alchemist): every place on the map, one winner.\n\nSasuke Uchiha or Scar? Pick a side 👇\n\nSave it for your next rewatch.\n\n#naruto #narutoshippuden #fullmetalalchemist #sasukeuchiha #scar #anime #animemap #AniMapVerse",
+          "tiktokCaption": "Who covered more ground, Sasuke Uchiha or Scar? Sasuke Uchiha or Scar? Pick a side 👇 #naruto #narutoshippuden #fullmetalalchemist #sasukeuchiha #scar",
+          "youtubeTitle": "Sasuke Uchiha vs Scar: Who Travelled More? 🍥",
+          "youtubeDescription": "Who covered more ground, Sasuke Uchiha or Scar?\n\nSasuke Uchiha (Naruto) vs Scar (Fullmetal Alchemist): every place on the map, one winner.\n\nSasuke Uchiha or Scar? Pick a side 👇\n\nInteractive map: https://animapverse.com\n\n#naruto #narutoshippuden #fullmetalalchemist",
+          "facebookCaption": "Who covered more ground, Sasuke Uchiha or Scar?\n\nSasuke Uchiha (Naruto) vs Scar (Fullmetal Alchemist): every place on the map, one winner.\n\nSasuke Uchiha or Scar? Pick a side 👇\n\nInteractive map: https://animapverse.com",
+          "hashtags": [
+            "#naruto",
+            "#narutoshippuden",
+            "#fullmetalalchemist",
+            "#sasukeuchiha",
+            "#scar",
+            "#anime",
+            "#animemap",
+            "#AniMapVerse"
+          ],
+          "youtube": {
+            "madeForKids": false
+          },
+          "madeForKids": false
+        }
+      },
+      "publicationStatus": "notPublished",
+      "publishedAt": null,
+      "platforms": []
+    },
     "character-versus:naruto:sasuke-uchiha-vs-hunterxhunter-kurapika@en": {
       "renderId": "character-versus:naruto:sasuke-uchiha-vs-hunterxhunter-kurapika@en",
       "contentId": "character-versus:naruto:sasuke-uchiha-vs-hunterxhunter-kurapika",
