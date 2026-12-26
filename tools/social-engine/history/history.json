@@ -13871,7 +13871,7 @@
       "segment": null,
       "segmentFingerprint": null,
       "createdAt": "2026-12-26T15:03:03.079Z",
-      "updatedAt": "2026-12-26T15:04:18.253Z",
+      "updatedAt": "2026-12-26T16:23:55.002Z",
       "renderStatus": "rendered",
       "renderedAt": "2026-12-26T15:04:18.253Z",
       "outputFile": "tools/social-engine/output/bleach_rukia-kuchiki_guess-character_en.mp4",
@@ -13933,9 +13933,86 @@
           "madeForKids": false
         }
       },
-      "publicationStatus": "notPublished",
+      "publicationStatus": "scheduled",
       "publishedAt": null,
-      "platforms": []
+      "platforms": [
+        {
+          "platform": "instagram",
+          "provider": "metricool",
+          "status": "scheduled",
+          "scheduledFor": "2026-12-26T20:00:00+01:00",
+          "scheduledAt": "2026-12-26T16:16:01.363Z",
+          "publishedAt": null,
+          "failedAt": null,
+          "providerPostId": "486957762",
+          "providerPostUuid": "341245175081879517",
+          "plannerUrl": "https://app.metricool.com/planner/calendar?blogId=6468337&openWithPostUuid=341245175081879517",
+          "publicUrl": null,
+          "lastError": null,
+          "attempts": 1,
+          "receipts": [
+            "bleach_rukia-kuchiki_guess-character_en.instagram.scheduled.b74259e360d6"
+          ],
+          "updatedAt": "2026-12-26T16:23:55.002Z"
+        },
+        {
+          "platform": "facebook",
+          "provider": "metricool",
+          "status": "scheduled",
+          "scheduledFor": "2026-12-26T20:00:00+01:00",
+          "scheduledAt": "2026-12-26T16:16:01.363Z",
+          "publishedAt": null,
+          "failedAt": null,
+          "providerPostId": "486957831",
+          "providerPostUuid": "-6405866906558116719",
+          "plannerUrl": "https://app.metricool.com/planner/calendar?blogId=6468337&openWithPostUuid=-6405866906558116719",
+          "publicUrl": null,
+          "lastError": null,
+          "attempts": 1,
+          "receipts": [
+            "bleach_rukia-kuchiki_guess-character_en.facebook.scheduled.2c0445e3d1fe"
+          ],
+          "updatedAt": "2026-12-26T16:23:55.002Z"
+        },
+        {
+          "platform": "tiktok",
+          "provider": "metricool",
+          "status": "scheduled",
+          "scheduledFor": "2026-12-26T20:00:00+01:00",
+          "scheduledAt": "2026-12-26T16:16:01.363Z",
+          "publishedAt": null,
+          "failedAt": null,
+          "providerPostId": "486957941",
+          "providerPostUuid": "-1688612780744424883",
+          "plannerUrl": "https://app.metricool.com/planner/calendar?blogId=6468337&openWithPostUuid=-1688612780744424883",
+          "publicUrl": null,
+          "lastError": null,
+          "attempts": 1,
+          "receipts": [
+            "bleach_rukia-kuchiki_guess-character_en.tiktok.scheduled.c621c8d6bae4"
+          ],
+          "updatedAt": "2026-12-26T16:23:55.002Z"
+        },
+        {
+          "platform": "youtube",
+          "provider": "metricool",
+          "status": "scheduled",
+          "scheduledFor": "2026-12-26T20:00:00+01:00",
+          "scheduledAt": "2026-12-26T16:16:01.363Z",
+          "publishedAt": null,
+          "failedAt": null,
+          "providerPostId": "486957891",
+          "providerPostUuid": "-7410807287223202454",
+          "plannerUrl": "https://app.metricool.com/planner/calendar?blogId=6468337&openWithPostUuid=-7410807287223202454",
+          "publicUrl": null,
+          "lastError": null,
+          "attempts": 1,
+          "receipts": [
+            "bleach_rukia-kuchiki_guess-character_en.youtube.scheduled.8acd7a7f8eb7"
+          ],
+          "updatedAt": "2026-12-26T16:23:55.002Z"
+        }
+      ]
     },
     "guess-character:bleach:sosuke-aizen@en": {
       "renderId": "guess-character:bleach:sosuke-aizen@en",

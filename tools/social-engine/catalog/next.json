@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-26T15:04:19.326Z",
-  "status": "backlog",
+  "generatedAt": "2026-12-26T16:23:55.025Z",
+  "status": "ready",
   "feedTail": [
     {
       "renderId": "character-journey:blackclover:asta:part-03@en",
@@ -92,28 +92,501 @@
     "error": null
   },
   "backlog": {
-    "unpublished": [
-      {
-        "renderId": "guess-character:bleach:rukia-kuchiki@en",
-        "contentType": "guess-character",
-        "renderedAt": "2026-12-26T15:04:18.253Z",
-        "missing": [
-          "instagram",
-          "facebook",
-          "tiktok",
-          "youtube"
-        ]
-      }
-    ],
+    "unpublished": [],
     "unfinished": [],
     "inProgress": []
   },
   "mode": "coldstart",
-  "seed": "",
-  "reason": "publish the existing render first: guess-character:bleach:rukia-kuchiki@en (it counts as today's video; no new content)",
-  "alternatives": [],
-  "rejected": {},
-  "considered": 0,
-  "eligible": 0,
-  "trace": null
+  "seed": "feed103:guess-character:bleach:rukia-kuchiki@en:samples0",
+  "rejected": {
+    "JOURNEY_PART_ORDER": 30,
+    "MAX_SAME_CHARACTER_STREAK": 22
+  },
+  "considered": 717,
+  "trace": {
+    "traceVersion": 1,
+    "mode": "coldstart",
+    "seed": "feed103:guess-character:bleach:rukia-kuchiki@en:samples0",
+    "analytics": {
+      "coldStart": true,
+      "samples": 0,
+      "contents": 0,
+      "minimumSamples": 8
+    },
+    "recent": [
+      {
+        "renderId": "character-journey:blackclover:asta:part-03@en",
+        "contentType": "character-journey",
+        "animes": [
+          "blackclover"
+        ],
+        "characters": [
+          "blackclover:asta"
+        ]
+      },
+      {
+        "renderId": "character-versus:dragonball:goku-vs-attackontitan-armin-arlert@en",
+        "contentType": "character-versus",
+        "animes": [
+          "dragonball",
+          "attackontitan"
+        ],
+        "characters": [
+          "dragonball:goku",
+          "attackontitan:armin-arlert"
+        ]
+      },
+      {
+        "renderId": "character-journey:jujutsukaisen:mahito@en",
+        "contentType": "character-journey",
+        "animes": [
+          "jujutsukaisen"
+        ],
+        "characters": [
+          "jujutsukaisen:mahito"
+        ]
+      },
+      {
+        "renderId": "guess-character:hunterxhunter:gon-freecss@en",
+        "contentType": "guess-character",
+        "animes": [
+          "hunterxhunter"
+        ],
+        "characters": [
+          "hunterxhunter:gon-freecss"
+        ]
+      },
+      {
+        "renderId": "character-versus:naruto:sasuke-uchiha-vs-fullmetalalchemist-scar@en",
+        "contentType": "character-versus",
+        "animes": [
+          "naruto",
+          "fullmetalalchemist"
+        ],
+        "characters": [
+          "naruto:sasuke-uchiha",
+          "fullmetalalchemist:scar"
+        ]
+      },
+      {
+        "renderId": "guess-character:bleach:rukia-kuchiki@en",
+        "contentType": "guess-character",
+        "animes": [
+          "bleach"
+        ],
+        "characters": [
+          "bleach:rukia-kuchiki"
+        ]
+      }
+    ],
+    "constraints": {
+      "sameAnimeStreak": {
+        "animes": [
+          "bleach"
+        ],
+        "length": 1
+      },
+      "forcedAnimeRotation": false,
+      "blockedAnimes": [],
+      "blockedCharacters": [
+        "bleach:rukia-kuchiki"
+      ],
+      "characterCooldown": [
+        "blackclover:asta",
+        "dragonball:goku",
+        "attackontitan:armin-arlert",
+        "jujutsukaisen:mahito",
+        "hunterxhunter:gon-freecss",
+        "naruto:sasuke-uchiha",
+        "fullmetalalchemist:scar",
+        "bleach:rukia-kuchiki"
+      ],
+      "contentTypeStreak": {
+        "contentType": "guess-character",
+        "length": 1
+      }
+    },
+    "hardRulesTriggered": {
+      "JOURNEY_PART_ORDER": 30,
+      "MAX_SAME_CHARACTER_STREAK": 22
+    },
+    "candidates": {
+      "considered": 717,
+      "eligible": 667,
+      "byContentType": {
+        "character-journey": {
+          "considered": 404,
+          "eligible": 373
+        },
+        "guess-character": {
+          "considered": 66,
+          "eligible": 66
+        },
+        "character-versus": {
+          "considered": 247,
+          "eligible": 228
+        }
+      }
+    },
+    "excluded": [
+      {
+        "renderId": "character-journey:bleach:rukia-kuchiki:part-01@en",
+        "contentType": "character-journey",
+        "animes": [
+          "bleach"
+        ],
+        "characters": [
+          "bleach:rukia-kuchiki"
+        ],
+        "reasons": [
+          "MAX_SAME_CHARACTER_STREAK"
+        ],
+        "messages": [
+          "character streak: bleach:rukia-kuchiki is in the last 1 item(s) (max 1)"
+        ],
+        "potentialScore": 62
+      },
+      {
+        "renderId": "character-journey:bleach:rukia-kuchiki:part-02@en",
+        "contentType": "character-journey",
+        "animes": [
+          "bleach"
+        ],
+        "characters": [
+          "bleach:rukia-kuchiki"
+        ],
+        "reasons": [
+          "JOURNEY_PART_ORDER",
+          "MAX_SAME_CHARACTER_STREAK"
+        ],
+        "messages": [
+          "sequence: Part 2 before Part 1 (never publish parts out of order)",
+          "character streak: bleach:rukia-kuchiki is in the last 1 item(s) (max 1)"
+        ],
+        "potentialScore": 62
+      },
+      {
+        "renderId": "character-journey:bleach:rukia-kuchiki:part-03@en",
+        "contentType": "character-journey",
+        "animes": [
+          "bleach"
+        ],
+        "characters": [
+          "bleach:rukia-kuchiki"
+        ],
+        "reasons": [
+          "JOURNEY_PART_ORDER",
+          "MAX_SAME_CHARACTER_STREAK"
+        ],
+        "messages": [
+          "sequence: Part 3 before Part 2 (never publish parts out of order)",
+          "character streak: bleach:rukia-kuchiki is in the last 1 item(s) (max 1)"
+        ],
+        "potentialScore": 62
+      },
+      {
+        "renderId": "character-versus:attackontitan:armin-arlert-vs-bleach-rukia-kuchiki@en",
+        "contentType": "character-versus",
+        "animes": [
+          "attackontitan",
+          "bleach"
+        ],
+        "characters": [
+          "attackontitan:armin-arlert",
+          "bleach:rukia-kuchiki"
+        ],
+        "reasons": [
+          "MAX_SAME_CHARACTER_STREAK"
+        ],
+        "messages": [
+          "character streak: bleach:rukia-kuchiki is in the last 1 item(s) (max 1)"
+        ],
+        "potentialScore": 62
+      },
+      {
+        "renderId": "character-versus:attackontitan:mikasa-ackerman-vs-bleach-rukia-kuchiki@en",
+        "contentType": "character-versus",
+        "animes": [
+          "attackontitan",
+          "bleach"
+        ],
+        "characters": [
+          "attackontitan:mikasa-ackerman",
+          "bleach:rukia-kuchiki"
+        ],
+        "reasons": [
+          "MAX_SAME_CHARACTER_STREAK"
+        ],
+        "messages": [
+          "character streak: bleach:rukia-kuchiki is in the last 1 item(s) (max 1)"
+        ],
+        "potentialScore": 62
+      },
+      {
+        "renderId": "character-versus:attackontitan:reiner-braun-vs-bleach-rukia-kuchiki@en",
+        "contentType": "character-versus",
+        "animes": [
+          "attackontitan",
+          "bleach"
+        ],
+        "characters": [
+          "attackontitan:reiner-braun",
+          "bleach:rukia-kuchiki"
+        ],
+        "reasons": [
+          "MAX_SAME_CHARACTER_STREAK"
+        ],
+        "messages": [
+          "character streak: bleach:rukia-kuchiki is in the last 1 item(s) (max 1)"
+        ],
+        "potentialScore": 62
+      },
+      {
+        "renderId": "character-versus:bleach:rukia-kuchiki-vs-blackclover-asta@en",
+        "contentType": "character-versus",
+        "animes": [
+          "bleach",
+          "blackclover"
+        ],
+        "characters": [
+          "bleach:rukia-kuchiki",
+          "blackclover:asta"
+        ],
+        "reasons": [
+          "MAX_SAME_CHARACTER_STREAK"
+        ],
+        "messages": [
+          "character streak: bleach:rukia-kuchiki is in the last 1 item(s) (max 1)"
+        ],
+        "potentialScore": 62
+      },
+      {
+        "renderId": "character-versus:bleach:rukia-kuchiki-vs-blackclover-noelle-silva@en",
+        "contentType": "character-versus",
+        "animes": [
+          "bleach",
+          "blackclover"
+        ],
+        "characters": [
+          "bleach:rukia-kuchiki",
+          "blackclover:noelle-silva"
+        ],
+        "reasons": [
+          "MAX_SAME_CHARACTER_STREAK"
+        ],
+        "messages": [
+          "character streak: bleach:rukia-kuchiki is in the last 1 item(s) (max 1)"
+        ],
+        "potentialScore": 62
+      },
+      {
+        "renderId": "character-versus:bleach:rukia-kuchiki-vs-fullmetalalchemist-alphonse-elric@en",
+        "contentType": "character-versus",
+        "animes": [
+          "bleach",
+          "fullmetalalchemist"
+        ],
+        "characters": [
+          "bleach:rukia-kuchiki",
+          "fullmetalalchemist:alphonse-elric"
+        ],
+        "reasons": [
+          "MAX_SAME_CHARACTER_STREAK"
+        ],
+        "messages": [
+          "character streak: bleach:rukia-kuchiki is in the last 1 item(s) (max 1)"
+        ],
+        "potentialScore": 62
+      },
+      {
+        "renderId": "character-versus:bleach:rukia-kuchiki-vs-fullmetalalchemist-scar@en",
+        "contentType": "character-versus",
+        "animes": [
+          "bleach",
+          "fullmetalalchemist"
+        ],
+        "characters": [
+          "bleach:rukia-kuchiki",
+          "fullmetalalchemist:scar"
+        ],
+        "reasons": [
+          "MAX_SAME_CHARACTER_STREAK"
+        ],
+        "messages": [
+          "character streak: bleach:rukia-kuchiki is in the last 1 item(s) (max 1)"
+        ],
+        "potentialScore": 62
+      }
+    ],
+    "status": "selected",
+    "selectedId": "character-journey:naruto:sakura-haruno:part-02",
+    "renderId": "character-journey:naruto:sakura-haruno:part-02@en",
+    "contentType": "character-journey",
+    "animes": [
+      "naruto"
+    ],
+    "characters": [
+      "naruto:sakura-haruno"
+    ],
+    "score": 100.87,
+    "base": 72.87,
+    "reasons": [
+      "coldstart: novelty +21.5, jitter +1.4",
+      "+12 main character",
+      "+14 continues a started series (Part 2 promised)",
+      "+2 format below its target share (45% < 50%)"
+    ],
+    "ranked": [
+      {
+        "renderId": "character-journey:naruto:sakura-haruno:part-02@en",
+        "contentType": "character-journey",
+        "animes": [
+          "naruto"
+        ],
+        "score": 100.87,
+        "reasons": [
+          "coldstart: novelty +21.5, jitter +1.4",
+          "+12 main character",
+          "+14 continues a started series (Part 2 promised)",
+          "+2 format below its target share (45% < 50%)"
+        ]
+      },
+      {
+        "renderId": "character-journey:onepiece:brook@en",
+        "contentType": "character-journey",
+        "animes": [
+          "onepiece"
+        ],
+        "score": 91.99,
+        "reasons": [
+          "coldstart: novelty +22.0, jitter +6.0",
+          "+12 main character",
+          "+2 format below its target share (45% < 50%)"
+        ]
+      },
+      {
+        "renderId": "character-journey:dragonball:frieza@en",
+        "contentType": "character-journey",
+        "animes": [
+          "dragonball"
+        ],
+        "score": 91.94,
+        "reasons": [
+          "coldstart: novelty +22.0, jitter +5.9",
+          "+12 main character",
+          "+2 format below its target share (45% < 50%)"
+        ]
+      },
+      {
+        "renderId": "character-journey:blackclover:yami-sukehiro:part-01@en",
+        "contentType": "character-journey",
+        "animes": [
+          "blackclover"
+        ],
+        "score": 91.76,
+        "reasons": [
+          "coldstart: novelty +22.0, jitter +5.8",
+          "+12 main character",
+          "+2 format below its target share (45% < 50%)"
+        ]
+      },
+      {
+        "renderId": "character-journey:attackontitan:grisha-yeager@en",
+        "contentType": "character-journey",
+        "animes": [
+          "attackontitan"
+        ],
+        "score": 91.48,
+        "reasons": [
+          "coldstart: novelty +21.5, jitter +6.0",
+          "+12 main character",
+          "+2 format below its target share (45% < 50%)"
+        ]
+      },
+      {
+        "renderId": "character-journey:dragonball:majin-buu@en",
+        "contentType": "character-journey",
+        "animes": [
+          "dragonball"
+        ],
+        "score": 91.17,
+        "reasons": [
+          "coldstart: novelty +22.0, jitter +5.2",
+          "+12 main character",
+          "+2 format below its target share (45% < 50%)"
+        ]
+      }
+    ],
+    "explanation": [
+      "Cold start: 0 scored video(s) < minimumSamples 8 → editorial/variety selection (performance not used yet).",
+      "bleach:rukia-kuchiki excluded in every format (maxSameCharacterStreak 1).",
+      "Selected character-journey:naruto:sakura-haruno:part-02@en (character-journey, naruto) — coldstart, score 100.87 among 667 valid candidate(s)."
+    ]
+  },
+  "pick": {
+    "contentId": "character-journey:naruto:sakura-haruno:part-02",
+    "renderId": "character-journey:naruto:sakura-haruno:part-02@en",
+    "contentType": "character-journey",
+    "animes": [
+      "naruto"
+    ],
+    "characters": [
+      "naruto:sakura-haruno"
+    ],
+    "part": 2,
+    "partCount": 2,
+    "score": 100.87,
+    "reasons": [
+      "coldstart: novelty +21.5, jitter +1.4",
+      "+12 main character",
+      "+14 continues a started series (Part 2 promised)",
+      "+2 format below its target share (45% < 50%)"
+    ]
+  },
+  "request": {
+    "template": "characterJourney",
+    "anime": "naruto",
+    "subject": "sakura-haruno",
+    "segment": "part-02",
+    "locale": "en",
+    "hook": "The final stretch of Sakura Haruno's journey — Part 2 of 2.",
+    "hookType": "fact",
+    "hookId": "cj-last-fact-1",
+    "cta": "Which journey should we map next?",
+    "ctaType": "comment-next-journey",
+    "selection": {
+      "mode": "coldstart",
+      "score": 100.87,
+      "seed": "feed103:guess-character:bleach:rukia-kuchiki@en:samples0"
+    },
+    "notes": "growth selector (coldstart): coldstart: novelty +21.5, jitter +1.4; +12 main character; +14 continues a started series (Part 2 promised)"
+  },
+  "alternatives": [
+    {
+      "renderId": "character-journey:onepiece:brook@en",
+      "contentType": "character-journey",
+      "score": 91.99
+    },
+    {
+      "renderId": "character-journey:dragonball:frieza@en",
+      "contentType": "character-journey",
+      "score": 91.94
+    },
+    {
+      "renderId": "character-journey:blackclover:yami-sukehiro:part-01@en",
+      "contentType": "character-journey",
+      "score": 91.76
+    },
+    {
+      "renderId": "character-journey:attackontitan:grisha-yeager@en",
+      "contentType": "character-journey",
+      "score": 91.48
+    },
+    {
+      "renderId": "character-journey:dragonball:majin-buu@en",
+      "contentType": "character-journey",
+      "score": 91.17
+    }
+  ],
+  "eligible": 667
 }
