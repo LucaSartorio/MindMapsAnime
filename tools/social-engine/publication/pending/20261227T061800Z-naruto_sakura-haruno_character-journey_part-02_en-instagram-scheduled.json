@@ -1,0 +1,14 @@
+{
+  "receiptVersion": 1,
+  "renderId": "character-journey:naruto:sakura-haruno:part-02@en",
+  "platform": "instagram",
+  "provider": "metricool",
+  "status": "scheduled",
+  "scheduledFor": "2026-12-27T09:00:00+01:00",
+  "providerPostId": "487775165",
+  "providerPostUuid": "2386427890394222024",
+  "plannerUrl": "https://app.metricool.com/planner/calendar?blogId=6468337&openWithPostUuid=2386427890394222024",
+  "recordedAt": "2026-12-27T06:18:58.832Z",
+  "recordedBy": "chatgpt-work-publishing-agent",
+  "notes": "Verified audio-only distribution derivative; original CI asset and encoded video stream preserved. Worker SUCCESS/PASS. Previous journey part already scheduled."
+}
