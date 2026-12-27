@@ -1,21 +1,8 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-27T06:28:28.589Z",
-  "status": "ready",
+  "generatedAt": "2026-12-27T15:14:50.786Z",
+  "status": "backlog",
   "feedTail": [
-    {
-      "renderId": "character-versus:dragonball:goku-vs-attackontitan-armin-arlert@en",
-      "contentType": "character-versus",
-      "animes": [
-        "dragonball",
-        "attackontitan"
-      ],
-      "characters": [
-        "dragonball:goku",
-        "attackontitan:armin-arlert"
-      ],
-      "part": null
-    },
     {
       "renderId": "character-journey:jujutsukaisen:mahito@en",
       "contentType": "character-journey",
@@ -72,6 +59,19 @@
         "naruto:sakura-haruno"
       ],
       "part": 2
+    },
+    {
+      "renderId": "character-versus:dragonball:piccolo-vs-blackclover-asta@en",
+      "contentType": "character-versus",
+      "animes": [
+        "dragonball",
+        "blackclover"
+      ],
+      "characters": [
+        "dragonball:piccolo",
+        "blackclover:asta"
+      ],
+      "part": null
     }
   ],
   "rules": {
@@ -92,484 +92,28 @@
     "error": null
   },
   "backlog": {
-    "unpublished": [],
+    "unpublished": [
+      {
+        "renderId": "character-versus:dragonball:piccolo-vs-blackclover-asta@en",
+        "contentType": "character-versus",
+        "renderedAt": "2026-12-27T15:14:49.503Z",
+        "missing": [
+          "instagram",
+          "facebook",
+          "tiktok",
+          "youtube"
+        ]
+      }
+    ],
     "unfinished": [],
     "inProgress": []
   },
   "mode": "coldstart",
-  "seed": "feed104:character-journey:naruto:sakura-haruno:part-02@en:samples0",
-  "rejected": {
-    "JOURNEY_PART_ORDER": 30,
-    "MAX_SAME_CHARACTER_STREAK": 1
-  },
-  "considered": 716,
-  "trace": {
-    "traceVersion": 1,
-    "mode": "coldstart",
-    "seed": "feed104:character-journey:naruto:sakura-haruno:part-02@en:samples0",
-    "analytics": {
-      "coldStart": true,
-      "samples": 0,
-      "contents": 0,
-      "minimumSamples": 8
-    },
-    "recent": [
-      {
-        "renderId": "character-versus:dragonball:goku-vs-attackontitan-armin-arlert@en",
-        "contentType": "character-versus",
-        "animes": [
-          "dragonball",
-          "attackontitan"
-        ],
-        "characters": [
-          "dragonball:goku",
-          "attackontitan:armin-arlert"
-        ]
-      },
-      {
-        "renderId": "character-journey:jujutsukaisen:mahito@en",
-        "contentType": "character-journey",
-        "animes": [
-          "jujutsukaisen"
-        ],
-        "characters": [
-          "jujutsukaisen:mahito"
-        ]
-      },
-      {
-        "renderId": "guess-character:hunterxhunter:gon-freecss@en",
-        "contentType": "guess-character",
-        "animes": [
-          "hunterxhunter"
-        ],
-        "characters": [
-          "hunterxhunter:gon-freecss"
-        ]
-      },
-      {
-        "renderId": "character-versus:naruto:sasuke-uchiha-vs-fullmetalalchemist-scar@en",
-        "contentType": "character-versus",
-        "animes": [
-          "naruto",
-          "fullmetalalchemist"
-        ],
-        "characters": [
-          "naruto:sasuke-uchiha",
-          "fullmetalalchemist:scar"
-        ]
-      },
-      {
-        "renderId": "guess-character:bleach:rukia-kuchiki@en",
-        "contentType": "guess-character",
-        "animes": [
-          "bleach"
-        ],
-        "characters": [
-          "bleach:rukia-kuchiki"
-        ]
-      },
-      {
-        "renderId": "character-journey:naruto:sakura-haruno:part-02@en",
-        "contentType": "character-journey",
-        "animes": [
-          "naruto"
-        ],
-        "characters": [
-          "naruto:sakura-haruno"
-        ]
-      }
-    ],
-    "constraints": {
-      "sameAnimeStreak": {
-        "animes": [
-          "naruto"
-        ],
-        "length": 1
-      },
-      "forcedAnimeRotation": false,
-      "blockedAnimes": [],
-      "blockedCharacters": [
-        "naruto:sakura-haruno"
-      ],
-      "characterCooldown": [
-        "dragonball:goku",
-        "attackontitan:armin-arlert",
-        "jujutsukaisen:mahito",
-        "hunterxhunter:gon-freecss",
-        "naruto:sasuke-uchiha",
-        "fullmetalalchemist:scar",
-        "bleach:rukia-kuchiki",
-        "naruto:sakura-haruno"
-      ],
-      "contentTypeStreak": {
-        "contentType": "character-journey",
-        "length": 1
-      }
-    },
-    "hardRulesTriggered": {
-      "JOURNEY_PART_ORDER": 30,
-      "MAX_SAME_CHARACTER_STREAK": 1
-    },
-    "candidates": {
-      "considered": 716,
-      "eligible": 685,
-      "byContentType": {
-        "character-journey": {
-          "considered": 403,
-          "eligible": 373
-        },
-        "guess-character": {
-          "considered": 66,
-          "eligible": 65
-        },
-        "character-versus": {
-          "considered": 247,
-          "eligible": 247
-        }
-      }
-    },
-    "excluded": [
-      {
-        "renderId": "guess-character:naruto:sakura-haruno@en",
-        "contentType": "guess-character",
-        "animes": [
-          "naruto"
-        ],
-        "characters": [
-          "naruto:sakura-haruno"
-        ],
-        "reasons": [
-          "MAX_SAME_CHARACTER_STREAK"
-        ],
-        "messages": [
-          "character streak: naruto:sakura-haruno is in the last 1 item(s) (max 1)"
-        ],
-        "potentialScore": 62
-      },
-      {
-        "renderId": "character-journey:blackclover:noelle-silva:part-02@en",
-        "contentType": "character-journey",
-        "animes": [
-          "blackclover"
-        ],
-        "characters": [
-          "blackclover:noelle-silva"
-        ],
-        "reasons": [
-          "JOURNEY_PART_ORDER"
-        ],
-        "messages": [
-          "sequence: Part 2 before Part 1 (never publish parts out of order)"
-        ],
-        "potentialScore": 62
-      },
-      {
-        "renderId": "character-journey:blackclover:yami-sukehiro:part-02@en",
-        "contentType": "character-journey",
-        "animes": [
-          "blackclover"
-        ],
-        "characters": [
-          "blackclover:yami-sukehiro"
-        ],
-        "reasons": [
-          "JOURNEY_PART_ORDER"
-        ],
-        "messages": [
-          "sequence: Part 2 before Part 1 (never publish parts out of order)"
-        ],
-        "potentialScore": 62
-      },
-      {
-        "renderId": "character-journey:bleach:byakuya-kuchiki:part-02@en",
-        "contentType": "character-journey",
-        "animes": [
-          "bleach"
-        ],
-        "characters": [
-          "bleach:byakuya-kuchiki"
-        ],
-        "reasons": [
-          "JOURNEY_PART_ORDER"
-        ],
-        "messages": [
-          "sequence: Part 2 before Part 1 (never publish parts out of order)"
-        ],
-        "potentialScore": 62
-      },
-      {
-        "renderId": "character-journey:bleach:ichigo-kurosaki:part-02@en",
-        "contentType": "character-journey",
-        "animes": [
-          "bleach"
-        ],
-        "characters": [
-          "bleach:ichigo-kurosaki"
-        ],
-        "reasons": [
-          "JOURNEY_PART_ORDER"
-        ],
-        "messages": [
-          "sequence: Part 2 before Part 1 (never publish parts out of order)"
-        ],
-        "potentialScore": 62
-      },
-      {
-        "renderId": "character-journey:bleach:ichigo-kurosaki:part-03@en",
-        "contentType": "character-journey",
-        "animes": [
-          "bleach"
-        ],
-        "characters": [
-          "bleach:ichigo-kurosaki"
-        ],
-        "reasons": [
-          "JOURNEY_PART_ORDER"
-        ],
-        "messages": [
-          "sequence: Part 3 before Part 2 (never publish parts out of order)"
-        ],
-        "potentialScore": 62
-      },
-      {
-        "renderId": "character-journey:bleach:ichigo-kurosaki:part-04@en",
-        "contentType": "character-journey",
-        "animes": [
-          "bleach"
-        ],
-        "characters": [
-          "bleach:ichigo-kurosaki"
-        ],
-        "reasons": [
-          "JOURNEY_PART_ORDER"
-        ],
-        "messages": [
-          "sequence: Part 4 before Part 3 (never publish parts out of order)"
-        ],
-        "potentialScore": 62
-      },
-      {
-        "renderId": "character-journey:bleach:orihime-inoue:part-02@en",
-        "contentType": "character-journey",
-        "animes": [
-          "bleach"
-        ],
-        "characters": [
-          "bleach:orihime-inoue"
-        ],
-        "reasons": [
-          "JOURNEY_PART_ORDER"
-        ],
-        "messages": [
-          "sequence: Part 2 before Part 1 (never publish parts out of order)"
-        ],
-        "potentialScore": 62
-      },
-      {
-        "renderId": "character-journey:bleach:renji-abarai:part-02@en",
-        "contentType": "character-journey",
-        "animes": [
-          "bleach"
-        ],
-        "characters": [
-          "bleach:renji-abarai"
-        ],
-        "reasons": [
-          "JOURNEY_PART_ORDER"
-        ],
-        "messages": [
-          "sequence: Part 2 before Part 1 (never publish parts out of order)"
-        ],
-        "potentialScore": 62
-      },
-      {
-        "renderId": "character-journey:bleach:rukia-kuchiki:part-02@en",
-        "contentType": "character-journey",
-        "animes": [
-          "bleach"
-        ],
-        "characters": [
-          "bleach:rukia-kuchiki"
-        ],
-        "reasons": [
-          "JOURNEY_PART_ORDER"
-        ],
-        "messages": [
-          "sequence: Part 2 before Part 1 (never publish parts out of order)"
-        ],
-        "potentialScore": 62
-      }
-    ],
-    "status": "selected",
-    "selectedId": "character-versus:dragonball:piccolo-vs-blackclover-asta",
-    "renderId": "character-versus:dragonball:piccolo-vs-blackclover-asta@en",
-    "contentType": "character-versus",
-    "animes": [
-      "dragonball",
-      "blackclover"
-    ],
-    "characters": [
-      "dragonball:piccolo",
-      "blackclover:asta"
-    ],
-    "score": 91.47,
-    "base": 79.47,
-    "reasons": [
-      "coldstart: novelty +23.5, jitter +6.0",
-      "+12 main character"
-    ],
-    "ranked": [
-      {
-        "renderId": "character-versus:dragonball:piccolo-vs-blackclover-asta@en",
-        "contentType": "character-versus",
-        "animes": [
-          "dragonball",
-          "blackclover"
-        ],
-        "score": 91.47,
-        "reasons": [
-          "coldstart: novelty +23.5, jitter +6.0",
-          "+12 main character"
-        ]
-      },
-      {
-        "renderId": "guess-character:blackclover:yuno-grinberryall@en",
-        "contentType": "guess-character",
-        "animes": [
-          "blackclover"
-        ],
-        "score": 91.44,
-        "reasons": [
-          "coldstart: novelty +24.0, jitter +5.4",
-          "+12 main character"
-        ]
-      },
-      {
-        "renderId": "character-versus:onepiece:sanji-vs-bleach-ichigo-kurosaki@en",
-        "contentType": "character-versus",
-        "animes": [
-          "onepiece",
-          "bleach"
-        ],
-        "score": 91.41,
-        "reasons": [
-          "coldstart: novelty +23.5, jitter +5.9",
-          "+12 main character"
-        ]
-      },
-      {
-        "renderId": "character-versus:bleach:ichigo-kurosaki-vs-blackclover-noelle-silva@en",
-        "contentType": "character-versus",
-        "animes": [
-          "bleach",
-          "blackclover"
-        ],
-        "score": 91.31,
-        "reasons": [
-          "coldstart: novelty +23.5, jitter +5.8",
-          "+12 main character"
-        ]
-      },
-      {
-        "renderId": "character-versus:bleach:yasutora-chad-sado-vs-blackclover-noelle-silva@en",
-        "contentType": "character-versus",
-        "animes": [
-          "bleach",
-          "blackclover"
-        ],
-        "score": 91.29,
-        "reasons": [
-          "coldstart: novelty +23.5, jitter +5.8",
-          "+12 main character"
-        ]
-      },
-      {
-        "renderId": "character-versus:onepiece:sanji-vs-sololeveling-sung-jinwoo@en",
-        "contentType": "character-versus",
-        "animes": [
-          "onepiece",
-          "sololeveling"
-        ],
-        "score": 91.26,
-        "reasons": [
-          "coldstart: novelty +23.5, jitter +5.8",
-          "+12 main character"
-        ]
-      }
-    ],
-    "explanation": [
-      "Cold start: 0 scored video(s) < minimumSamples 8 → editorial/variety selection (performance not used yet).",
-      "naruto:sakura-haruno excluded in every format (maxSameCharacterStreak 1).",
-      "Selected character-versus:dragonball:piccolo-vs-blackclover-asta@en (character-versus, dragonball + blackclover) — coldstart, score 91.47 among 685 valid candidate(s)."
-    ]
-  },
-  "pick": {
-    "contentId": "character-versus:dragonball:piccolo-vs-blackclover-asta",
-    "renderId": "character-versus:dragonball:piccolo-vs-blackclover-asta@en",
-    "contentType": "character-versus",
-    "animes": [
-      "dragonball",
-      "blackclover"
-    ],
-    "characters": [
-      "dragonball:piccolo",
-      "blackclover:asta"
-    ],
-    "part": null,
-    "partCount": null,
-    "score": 91.47,
-    "reasons": [
-      "coldstart: novelty +23.5, jitter +6.0",
-      "+12 main character"
-    ]
-  },
-  "request": {
-    "template": "characterVersus",
-    "anime": "dragonball",
-    "subject": "piccolo",
-    "opponent": {
-      "anime": "blackclover",
-      "subject": "asta"
-    },
-    "locale": "en",
-    "hook": "Who travelled more: Piccolo or Asta?",
-    "hookType": "versus",
-    "hookId": "cv-versus-1",
-    "cta": "Who should compete next?",
-    "ctaType": "comment-next-matchup",
-    "selection": {
-      "mode": "coldstart",
-      "score": 91.47,
-      "seed": "feed104:character-journey:naruto:sakura-haruno:part-02@en:samples0"
-    },
-    "notes": "growth selector (coldstart): coldstart: novelty +23.5, jitter +6.0; +12 main character"
-  },
-  "alternatives": [
-    {
-      "renderId": "guess-character:blackclover:yuno-grinberryall@en",
-      "contentType": "guess-character",
-      "score": 91.44
-    },
-    {
-      "renderId": "character-versus:onepiece:sanji-vs-bleach-ichigo-kurosaki@en",
-      "contentType": "character-versus",
-      "score": 91.41
-    },
-    {
-      "renderId": "character-versus:bleach:ichigo-kurosaki-vs-blackclover-noelle-silva@en",
-      "contentType": "character-versus",
-      "score": 91.31
-    },
-    {
-      "renderId": "character-versus:bleach:yasutora-chad-sado-vs-blackclover-noelle-silva@en",
-      "contentType": "character-versus",
-      "score": 91.29
-    },
-    {
-      "renderId": "character-versus:onepiece:sanji-vs-sololeveling-sung-jinwoo@en",
-      "contentType": "character-versus",
-      "score": 91.26
-    }
-  ],
-  "eligible": 685
+  "seed": "",
+  "reason": "publish the existing render first: character-versus:dragonball:piccolo-vs-blackclover-asta@en (it counts as today's video; no new content)",
+  "alternatives": [],
+  "rejected": {},
+  "considered": 0,
+  "eligible": 0,
+  "trace": null
 }

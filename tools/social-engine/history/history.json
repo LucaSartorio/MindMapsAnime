@@ -8938,6 +8938,90 @@
         }
       ]
     },
+    "character-versus:dragonball:piccolo-vs-blackclover-asta@en": {
+      "renderId": "character-versus:dragonball:piccolo-vs-blackclover-asta@en",
+      "contentId": "character-versus:dragonball:piccolo-vs-blackclover-asta",
+      "template": "characterVersus",
+      "anime": "dragonball",
+      "subject": "piccolo-vs-blackclover-asta",
+      "locale": "en",
+      "variant": null,
+      "segment": null,
+      "segmentFingerprint": null,
+      "createdAt": "2026-12-27T15:13:51.825Z",
+      "updatedAt": "2026-12-27T15:14:49.503Z",
+      "renderStatus": "rendered",
+      "renderedAt": "2026-12-27T15:14:49.503Z",
+      "outputFile": "tools/social-engine/output/dragonball_piccolo-vs-blackclover-asta_character-versus_en.mp4",
+      "manifestFile": "tools/social-engine/output/dragonball_piccolo-vs-blackclover-asta_character-versus_en.manifest.json",
+      "sourceFile": "0110-dragonball_piccolo-vs-blackclover-asta_character-versus_en.json",
+      "durationSeconds": 22,
+      "attempts": 1,
+      "lastError": null,
+      "artifact": {
+        "name": "animapverse-social-render-52128362493-1",
+        "runId": "52128362493",
+        "runAttempt": "1",
+        "runUrl": "https://github.com/LucaSartorio/MindMapsAnime/actions/runs/52128362493",
+        "video": "videos/dragonball_piccolo-vs-blackclover-asta_character-versus_en.mp4",
+        "manifest": "manifests/dragonball_piccolo-vs-blackclover-asta_character-versus_en.manifest.json",
+        "sha256": "c16d144b99933085331deeaabe76e29fe6e7ba99f67e0c9777ebe18f55aa9b30",
+        "cover": "covers/dragonball_piccolo-vs-blackclover-asta_character-versus_en.cover.png",
+        "expiresAt": "2027-01-26T15:14:49.503Z"
+      },
+      "social": {
+        "contentType": "character-versus",
+        "animes": [
+          "dragonball",
+          "blackclover"
+        ],
+        "characters": [
+          "dragonball:piccolo",
+          "blackclover:asta"
+        ],
+        "characterNames": [
+          "Piccolo",
+          "Asta"
+        ],
+        "part": null,
+        "partCount": null,
+        "hookType": "versus",
+        "hookId": "cv-versus-1",
+        "hook": "Who travelled more: Piccolo or Asta?",
+        "ctaType": "comment-next-matchup",
+        "cta": "Who should compete next?",
+        "durationSeconds": 22,
+        "selection": {
+          "mode": "coldstart",
+          "score": 91.47,
+          "seed": "feed104:character-journey:naruto:sakura-haruno:part-02@en:samples0"
+        },
+        "platformMetadata": {
+          "instagramCaption": "Who travelled more: Piccolo or Asta?\n\nPiccolo (Dragon Ball) vs Asta (Black Clover): every place on the map, one winner.\n\nWho should compete next? Drop a match-up 👇\n\nSave it for your next rewatch.\n\n#dragonball #dbz #blackclover #piccolo #asta #anime #animemap #AniMapVerse",
+          "tiktokCaption": "Who travelled more: Piccolo or Asta? Who should compete next? Drop a match-up 👇 #dragonball #dbz #blackclover #piccolo #asta",
+          "youtubeTitle": "Piccolo vs Asta: Who Travelled More? 🐉",
+          "youtubeDescription": "Who travelled more: Piccolo or Asta?\n\nPiccolo (Dragon Ball) vs Asta (Black Clover): every place on the map, one winner.\n\nWho should compete next? Drop a match-up 👇\n\nInteractive map: https://animapverse.com\n\n#dragonball #dbz #blackclover",
+          "facebookCaption": "Who travelled more: Piccolo or Asta?\n\nPiccolo (Dragon Ball) vs Asta (Black Clover): every place on the map, one winner.\n\nWho should compete next? Drop a match-up 👇\n\nInteractive map: https://animapverse.com",
+          "hashtags": [
+            "#dragonball",
+            "#dbz",
+            "#blackclover",
+            "#piccolo",
+            "#asta",
+            "#anime",
+            "#animemap",
+            "#AniMapVerse"
+          ],
+          "youtube": {
+            "madeForKids": false
+          },
+          "madeForKids": false
+        }
+      },
+      "publicationStatus": "notPublished",
+      "publishedAt": null,
+      "platforms": []
+    },
     "character-versus:dragonball:piccolo-vs-bleach-ichigo-kurosaki@en": {
       "renderId": "character-versus:dragonball:piccolo-vs-bleach-ichigo-kurosaki@en",
       "contentId": "character-versus:dragonball:piccolo-vs-bleach-ichigo-kurosaki",
