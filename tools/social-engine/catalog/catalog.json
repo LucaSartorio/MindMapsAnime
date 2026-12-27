@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-27T05:06:59.967Z",
+  "generatedAt": "2026-12-27T06:28:28.589Z",
   "locales": [
     "en",
     "it"
@@ -499,7 +499,9 @@
           "renderedLocales": [
             "en"
           ],
-          "scheduledLocales": [],
+          "scheduledLocales": [
+            "en"
+          ],
           "publishedLocales": [],
           "queuedLocales": [],
           "renderedBefore": true,
@@ -509,12 +511,12 @@
               "renderId": "character-journey:naruto:sakura-haruno:part-02@en",
               "locale": "en",
               "variant": null,
-              "status": "notPublished",
+              "status": "scheduled",
               "platforms": {
-                "instagram": "notScheduled",
-                "facebook": "notScheduled",
-                "tiktok": "notScheduled",
-                "youtube": "notScheduled"
+                "instagram": "scheduled",
+                "facebook": "scheduled",
+                "tiktok": "scheduled",
+                "youtube": "scheduled"
               }
             }
           ]
@@ -31514,67 +31516,13 @@
     "summary": {
       "rendered": 109,
       "unavailable": 5,
-      "notPublished": 6,
-      "scheduled": 97,
+      "notPublished": 5,
+      "scheduled": 98,
       "partiallyPublished": 3,
       "published": 3,
       "failed": 0
     },
-    "ready": [
-      {
-        "renderId": "character-journey:naruto:sakura-haruno:part-02@en",
-        "contentId": "character-journey:naruto:sakura-haruno:part-02",
-        "anime": "naruto",
-        "subject": "sakura-haruno",
-        "subjectName": "Sakura Haruno",
-        "locale": "en",
-        "variant": null,
-        "segment": "part-02",
-        "partNumber": 2,
-        "partCount": 2,
-        "renderedAt": "2026-12-27T05:06:59.215Z",
-        "durationSeconds": 24,
-        "publicationStatus": "notPublished",
-        "platforms": {
-          "instagram": "notScheduled",
-          "facebook": "notScheduled",
-          "tiktok": "notScheduled",
-          "youtube": "notScheduled"
-        },
-        "artifact": {
-          "name": "animapverse-social-render-52060512145-1",
-          "runId": "52060512145",
-          "runAttempt": "1",
-          "runUrl": "https://github.com/LucaSartorio/MindMapsAnime/actions/runs/52060512145",
-          "video": "videos/naruto_sakura-haruno_character-journey_part-02_en.mp4",
-          "manifest": "manifests/naruto_sakura-haruno_character-journey_part-02_en.manifest.json",
-          "sha256": "238aa067db0471dd47c25bd0c659a53605ca8cd2572927f1e726444ab38557d7",
-          "cover": "covers/naruto_sakura-haruno_character-journey_part-02_en.cover.png",
-          "expiresAt": "2027-01-26T05:06:59.215Z"
-        },
-        "contentType": "character-journey",
-        "platformMetadata": {
-          "instagramCaption": "The final stretch of Sakura Haruno's journey — Part 2 of 2.\n\nSakura Haruno's journey across Naruto — Part 2/2: 11 places on the world map.\n\nWhich journey should we map next? 👇\n\nSave it for your next rewatch.\n\n#naruto #narutoshippuden #sakuraharuno #anime #animemap #AniMapVerse",
-          "tiktokCaption": "The final stretch of Sakura Haruno's journey — Part 2 of 2. Which journey should we map next? 👇 #naruto #narutoshippuden #sakuraharuno #anime #animemap",
-          "youtubeTitle": "Every Place Sakura Haruno Visited 🍥 | Naruto Journey Part 2 of 2",
-          "youtubeDescription": "The final stretch of Sakura Haruno's journey — Part 2 of 2.\n\nSakura Haruno's journey across Naruto — Part 2/2: 11 places on the world map.\n\nWhich journey should we map next? 👇\n\nInteractive map: https://animapverse.com/en/naruto/characters/sakura-haruno\n\n#naruto #narutoshippuden #sakuraharuno",
-          "facebookCaption": "The final stretch of Sakura Haruno's journey — Part 2 of 2.\n\nSakura Haruno's journey across Naruto — Part 2/2: 11 places on the world map.\n\nWhich journey should we map next? 👇\n\nInteractive map: https://animapverse.com/en/naruto/characters/sakura-haruno",
-          "hashtags": [
-            "#naruto",
-            "#narutoshippuden",
-            "#sakuraharuno",
-            "#anime",
-            "#animemap",
-            "#AniMapVerse"
-          ],
-          "youtube": {
-            "madeForKids": false
-          },
-          "madeForKids": false
-        },
-        "waitFor": {}
-      }
-    ],
+    "ready": [],
     "unavailable": [
       {
         "renderId": "character-journey:naruto:itachi-uchiha@it",

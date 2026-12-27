@@ -1,0 +1,31 @@
+{
+  "receiptId": "naruto_sakura-haruno_character-journey_part-02_en.facebook.scheduled.4842c8e9bce6",
+  "outcome": "applied",
+  "transition": {
+    "from": "notScheduled",
+    "to": "scheduled"
+  },
+  "note": null,
+  "appliedAt": "2026-12-27T06:28:28.558Z",
+  "sourceFile": "20261227T061800Z-naruto_sakura-haruno_character-journey_part-02_en-facebook-scheduled.json",
+  "run": {
+    "runId": "52068902967",
+    "runAttempt": "1",
+    "runUrl": "https://github.com/LucaSartorio/MindMapsAnime/actions/runs/52068902967",
+    "workflow": "Social publication state"
+  },
+  "receipt": {
+    "receiptVersion": 1,
+    "renderId": "character-journey:naruto:sakura-haruno:part-02@en",
+    "platform": "facebook",
+    "provider": "metricool",
+    "status": "scheduled",
+    "scheduledFor": "2026-12-27T09:00:00+01:00",
+    "providerPostId": "487775186",
+    "providerPostUuid": "-5078510731658769690",
+    "plannerUrl": "https://app.metricool.com/planner/calendar?blogId=6468337&openWithPostUuid=-5078510731658769690",
+    "recordedAt": "2026-12-27T06:18:58.832Z",
+    "recordedBy": "chatgpt-work-publishing-agent",
+    "notes": "Verified audio-only distribution derivative; original CI asset and encoded video stream preserved. Worker SUCCESS/PASS. Previous journey part already scheduled."
+  }
+}
