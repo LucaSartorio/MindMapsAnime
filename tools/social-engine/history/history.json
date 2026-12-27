@@ -8949,7 +8949,7 @@
       "segment": null,
       "segmentFingerprint": null,
       "createdAt": "2026-12-27T15:13:51.825Z",
-      "updatedAt": "2026-12-27T15:14:49.503Z",
+      "updatedAt": "2026-12-27T16:28:41.766Z",
       "renderStatus": "rendered",
       "renderedAt": "2026-12-27T15:14:49.503Z",
       "outputFile": "tools/social-engine/output/dragonball_piccolo-vs-blackclover-asta_character-versus_en.mp4",
@@ -9018,9 +9018,86 @@
           "madeForKids": false
         }
       },
-      "publicationStatus": "notPublished",
+      "publicationStatus": "scheduled",
       "publishedAt": null,
-      "platforms": []
+      "platforms": [
+        {
+          "platform": "instagram",
+          "provider": "metricool",
+          "status": "scheduled",
+          "scheduledFor": "2026-12-27T20:00:00+01:00",
+          "scheduledAt": "2026-12-27T16:18:15.623Z",
+          "publishedAt": null,
+          "failedAt": null,
+          "providerPostId": "488408586",
+          "providerPostUuid": "8436041104970302084",
+          "plannerUrl": "https://app.metricool.com/planner/calendar?blogId=6468337&openWithPostUuid=8436041104970302084",
+          "publicUrl": null,
+          "lastError": null,
+          "attempts": 1,
+          "receipts": [
+            "dragonball_piccolo-vs-blackclover-asta_character-versus_en.instagram.scheduled.405f2990c4ee"
+          ],
+          "updatedAt": "2026-12-27T16:28:41.766Z"
+        },
+        {
+          "platform": "facebook",
+          "provider": "metricool",
+          "status": "scheduled",
+          "scheduledFor": "2026-12-27T20:00:00+01:00",
+          "scheduledAt": "2026-12-27T16:18:15.623Z",
+          "publishedAt": null,
+          "failedAt": null,
+          "providerPostId": "488408636",
+          "providerPostUuid": "180125527775726226",
+          "plannerUrl": "https://app.metricool.com/planner/calendar?blogId=6468337&openWithPostUuid=180125527775726226",
+          "publicUrl": null,
+          "lastError": null,
+          "attempts": 1,
+          "receipts": [
+            "dragonball_piccolo-vs-blackclover-asta_character-versus_en.facebook.scheduled.b58a659b9cd7"
+          ],
+          "updatedAt": "2026-12-27T16:28:41.766Z"
+        },
+        {
+          "platform": "tiktok",
+          "provider": "metricool",
+          "status": "scheduled",
+          "scheduledFor": "2026-12-27T20:00:00+01:00",
+          "scheduledAt": "2026-12-27T16:18:15.623Z",
+          "publishedAt": null,
+          "failedAt": null,
+          "providerPostId": "488408725",
+          "providerPostUuid": "7027882054000133681",
+          "plannerUrl": "https://app.metricool.com/planner/calendar?blogId=6468337&openWithPostUuid=7027882054000133681",
+          "publicUrl": null,
+          "lastError": null,
+          "attempts": 1,
+          "receipts": [
+            "dragonball_piccolo-vs-blackclover-asta_character-versus_en.tiktok.scheduled.f4f36f1dc235"
+          ],
+          "updatedAt": "2026-12-27T16:28:41.766Z"
+        },
+        {
+          "platform": "youtube",
+          "provider": "metricool",
+          "status": "scheduled",
+          "scheduledFor": "2026-12-27T20:00:00+01:00",
+          "scheduledAt": "2026-12-27T16:18:15.623Z",
+          "publishedAt": null,
+          "failedAt": null,
+          "providerPostId": "488408684",
+          "providerPostUuid": "-6692718811452650763",
+          "plannerUrl": "https://app.metricool.com/planner/calendar?blogId=6468337&openWithPostUuid=-6692718811452650763",
+          "publicUrl": null,
+          "lastError": null,
+          "attempts": 1,
+          "receipts": [
+            "dragonball_piccolo-vs-blackclover-asta_character-versus_en.youtube.scheduled.1ca6989913bc"
+          ],
+          "updatedAt": "2026-12-27T16:28:41.766Z"
+        }
+      ]
     },
     "character-versus:dragonball:piccolo-vs-bleach-ichigo-kurosaki@en": {
       "renderId": "character-versus:dragonball:piccolo-vs-bleach-ichigo-kurosaki@en",

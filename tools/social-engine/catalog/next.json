@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-27T15:14:50.786Z",
-  "status": "backlog",
+  "generatedAt": "2026-12-27T16:28:41.789Z",
+  "status": "ready",
   "feedTail": [
     {
       "renderId": "character-journey:jujutsukaisen:mahito@en",
@@ -92,28 +92,497 @@
     "error": null
   },
   "backlog": {
-    "unpublished": [
-      {
-        "renderId": "character-versus:dragonball:piccolo-vs-blackclover-asta@en",
-        "contentType": "character-versus",
-        "renderedAt": "2026-12-27T15:14:49.503Z",
-        "missing": [
-          "instagram",
-          "facebook",
-          "tiktok",
-          "youtube"
-        ]
-      }
-    ],
+    "unpublished": [],
     "unfinished": [],
     "inProgress": []
   },
   "mode": "coldstart",
-  "seed": "",
-  "reason": "publish the existing render first: character-versus:dragonball:piccolo-vs-blackclover-asta@en (it counts as today's video; no new content)",
-  "alternatives": [],
-  "rejected": {},
-  "considered": 0,
-  "eligible": 0,
-  "trace": null
+  "seed": "feed105:character-versus:dragonball:piccolo-vs-blackclover-asta@en:samples0",
+  "rejected": {
+    "JOURNEY_PART_ORDER": 30,
+    "MAX_SAME_CHARACTER_STREAK": 41
+  },
+  "considered": 715,
+  "trace": {
+    "traceVersion": 1,
+    "mode": "coldstart",
+    "seed": "feed105:character-versus:dragonball:piccolo-vs-blackclover-asta@en:samples0",
+    "analytics": {
+      "coldStart": true,
+      "samples": 0,
+      "contents": 0,
+      "minimumSamples": 8
+    },
+    "recent": [
+      {
+        "renderId": "character-journey:jujutsukaisen:mahito@en",
+        "contentType": "character-journey",
+        "animes": [
+          "jujutsukaisen"
+        ],
+        "characters": [
+          "jujutsukaisen:mahito"
+        ]
+      },
+      {
+        "renderId": "guess-character:hunterxhunter:gon-freecss@en",
+        "contentType": "guess-character",
+        "animes": [
+          "hunterxhunter"
+        ],
+        "characters": [
+          "hunterxhunter:gon-freecss"
+        ]
+      },
+      {
+        "renderId": "character-versus:naruto:sasuke-uchiha-vs-fullmetalalchemist-scar@en",
+        "contentType": "character-versus",
+        "animes": [
+          "naruto",
+          "fullmetalalchemist"
+        ],
+        "characters": [
+          "naruto:sasuke-uchiha",
+          "fullmetalalchemist:scar"
+        ]
+      },
+      {
+        "renderId": "guess-character:bleach:rukia-kuchiki@en",
+        "contentType": "guess-character",
+        "animes": [
+          "bleach"
+        ],
+        "characters": [
+          "bleach:rukia-kuchiki"
+        ]
+      },
+      {
+        "renderId": "character-journey:naruto:sakura-haruno:part-02@en",
+        "contentType": "character-journey",
+        "animes": [
+          "naruto"
+        ],
+        "characters": [
+          "naruto:sakura-haruno"
+        ]
+      },
+      {
+        "renderId": "character-versus:dragonball:piccolo-vs-blackclover-asta@en",
+        "contentType": "character-versus",
+        "animes": [
+          "dragonball",
+          "blackclover"
+        ],
+        "characters": [
+          "dragonball:piccolo",
+          "blackclover:asta"
+        ]
+      }
+    ],
+    "constraints": {
+      "sameAnimeStreak": {
+        "animes": [
+          "dragonball",
+          "blackclover"
+        ],
+        "length": 1
+      },
+      "forcedAnimeRotation": false,
+      "blockedAnimes": [],
+      "blockedCharacters": [
+        "dragonball:piccolo",
+        "blackclover:asta"
+      ],
+      "characterCooldown": [
+        "jujutsukaisen:mahito",
+        "hunterxhunter:gon-freecss",
+        "naruto:sasuke-uchiha",
+        "fullmetalalchemist:scar",
+        "bleach:rukia-kuchiki",
+        "naruto:sakura-haruno",
+        "dragonball:piccolo",
+        "blackclover:asta"
+      ],
+      "contentTypeStreak": {
+        "contentType": "character-versus",
+        "length": 1
+      }
+    },
+    "hardRulesTriggered": {
+      "JOURNEY_PART_ORDER": 30,
+      "MAX_SAME_CHARACTER_STREAK": 41
+    },
+    "candidates": {
+      "considered": 715,
+      "eligible": 645,
+      "byContentType": {
+        "character-journey": {
+          "considered": 403,
+          "eligible": 372
+        },
+        "guess-character": {
+          "considered": 66,
+          "eligible": 65
+        },
+        "character-versus": {
+          "considered": 246,
+          "eligible": 208
+        }
+      }
+    },
+    "excluded": [
+      {
+        "renderId": "character-journey:dragonball:piccolo:part-01@en",
+        "contentType": "character-journey",
+        "animes": [
+          "dragonball"
+        ],
+        "characters": [
+          "dragonball:piccolo"
+        ],
+        "reasons": [
+          "MAX_SAME_CHARACTER_STREAK"
+        ],
+        "messages": [
+          "character streak: dragonball:piccolo is in the last 1 item(s) (max 1)"
+        ],
+        "potentialScore": 62
+      },
+      {
+        "renderId": "character-journey:dragonball:piccolo:part-02@en",
+        "contentType": "character-journey",
+        "animes": [
+          "dragonball"
+        ],
+        "characters": [
+          "dragonball:piccolo"
+        ],
+        "reasons": [
+          "JOURNEY_PART_ORDER",
+          "MAX_SAME_CHARACTER_STREAK"
+        ],
+        "messages": [
+          "sequence: Part 2 before Part 1 (never publish parts out of order)",
+          "character streak: dragonball:piccolo is in the last 1 item(s) (max 1)"
+        ],
+        "potentialScore": 62
+      },
+      {
+        "renderId": "character-versus:attackontitan:armin-arlert-vs-blackclover-asta@en",
+        "contentType": "character-versus",
+        "animes": [
+          "attackontitan",
+          "blackclover"
+        ],
+        "characters": [
+          "attackontitan:armin-arlert",
+          "blackclover:asta"
+        ],
+        "reasons": [
+          "MAX_SAME_CHARACTER_STREAK"
+        ],
+        "messages": [
+          "character streak: blackclover:asta is in the last 1 item(s) (max 1)"
+        ],
+        "potentialScore": 62
+      },
+      {
+        "renderId": "character-versus:attackontitan:mikasa-ackerman-vs-blackclover-asta@en",
+        "contentType": "character-versus",
+        "animes": [
+          "attackontitan",
+          "blackclover"
+        ],
+        "characters": [
+          "attackontitan:mikasa-ackerman",
+          "blackclover:asta"
+        ],
+        "reasons": [
+          "MAX_SAME_CHARACTER_STREAK"
+        ],
+        "messages": [
+          "character streak: blackclover:asta is in the last 1 item(s) (max 1)"
+        ],
+        "potentialScore": 62
+      },
+      {
+        "renderId": "character-versus:attackontitan:reiner-braun-vs-blackclover-asta@en",
+        "contentType": "character-versus",
+        "animes": [
+          "attackontitan",
+          "blackclover"
+        ],
+        "characters": [
+          "attackontitan:reiner-braun",
+          "blackclover:asta"
+        ],
+        "reasons": [
+          "MAX_SAME_CHARACTER_STREAK"
+        ],
+        "messages": [
+          "character streak: blackclover:asta is in the last 1 item(s) (max 1)"
+        ],
+        "potentialScore": 62
+      },
+      {
+        "renderId": "character-versus:blackclover:asta-vs-sololeveling-sung-jinwoo@en",
+        "contentType": "character-versus",
+        "animes": [
+          "blackclover",
+          "sololeveling"
+        ],
+        "characters": [
+          "blackclover:asta",
+          "sololeveling:sung-jinwoo"
+        ],
+        "reasons": [
+          "MAX_SAME_CHARACTER_STREAK"
+        ],
+        "messages": [
+          "character streak: blackclover:asta is in the last 1 item(s) (max 1)"
+        ],
+        "potentialScore": 62
+      },
+      {
+        "renderId": "character-versus:bleach:ichigo-kurosaki-vs-blackclover-asta@en",
+        "contentType": "character-versus",
+        "animes": [
+          "bleach",
+          "blackclover"
+        ],
+        "characters": [
+          "bleach:ichigo-kurosaki",
+          "blackclover:asta"
+        ],
+        "reasons": [
+          "MAX_SAME_CHARACTER_STREAK"
+        ],
+        "messages": [
+          "character streak: blackclover:asta is in the last 1 item(s) (max 1)"
+        ],
+        "potentialScore": 62
+      },
+      {
+        "renderId": "character-versus:bleach:rukia-kuchiki-vs-blackclover-asta@en",
+        "contentType": "character-versus",
+        "animes": [
+          "bleach",
+          "blackclover"
+        ],
+        "characters": [
+          "bleach:rukia-kuchiki",
+          "blackclover:asta"
+        ],
+        "reasons": [
+          "MAX_SAME_CHARACTER_STREAK"
+        ],
+        "messages": [
+          "character streak: blackclover:asta is in the last 1 item(s) (max 1)"
+        ],
+        "potentialScore": 62
+      },
+      {
+        "renderId": "character-versus:dragonball:goku-vs-blackclover-asta@en",
+        "contentType": "character-versus",
+        "animes": [
+          "dragonball",
+          "blackclover"
+        ],
+        "characters": [
+          "dragonball:goku",
+          "blackclover:asta"
+        ],
+        "reasons": [
+          "MAX_SAME_CHARACTER_STREAK"
+        ],
+        "messages": [
+          "character streak: blackclover:asta is in the last 1 item(s) (max 1)"
+        ],
+        "potentialScore": 62
+      },
+      {
+        "renderId": "character-versus:dragonball:piccolo-vs-attackontitan-armin-arlert@en",
+        "contentType": "character-versus",
+        "animes": [
+          "dragonball",
+          "attackontitan"
+        ],
+        "characters": [
+          "dragonball:piccolo",
+          "attackontitan:armin-arlert"
+        ],
+        "reasons": [
+          "MAX_SAME_CHARACTER_STREAK"
+        ],
+        "messages": [
+          "character streak: dragonball:piccolo is in the last 1 item(s) (max 1)"
+        ],
+        "potentialScore": 62
+      }
+    ],
+    "status": "selected",
+    "selectedId": "character-journey:sololeveling:sung-jinwoo",
+    "renderId": "character-journey:sololeveling:sung-jinwoo@en",
+    "contentType": "character-journey",
+    "animes": [
+      "sololeveling"
+    ],
+    "characters": [
+      "sololeveling:sung-jinwoo"
+    ],
+    "score": 91.77,
+    "base": 77.77,
+    "reasons": [
+      "coldstart: novelty +22.5, jitter +5.3",
+      "+12 main character",
+      "+2 format below its target share (45% < 50%)"
+    ],
+    "ranked": [
+      {
+        "renderId": "character-journey:sololeveling:sung-jinwoo@en",
+        "contentType": "character-journey",
+        "animes": [
+          "sololeveling"
+        ],
+        "score": 91.77,
+        "reasons": [
+          "coldstart: novelty +22.5, jitter +5.3",
+          "+12 main character",
+          "+2 format below its target share (45% < 50%)"
+        ]
+      },
+      {
+        "renderId": "guess-character:onepiece:tony-tony-chopper@en",
+        "contentType": "guess-character",
+        "animes": [
+          "onepiece"
+        ],
+        "score": 91.61,
+        "reasons": [
+          "coldstart: novelty +24.5, jitter +5.1",
+          "+12 main character"
+        ]
+      },
+      {
+        "renderId": "character-journey:attackontitan:historia-reiss@en",
+        "contentType": "character-journey",
+        "animes": [
+          "attackontitan"
+        ],
+        "score": 91.5,
+        "reasons": [
+          "coldstart: novelty +21.5, jitter +6.0",
+          "+12 main character",
+          "+2 format below its target share (45% < 50%)"
+        ]
+      },
+      {
+        "renderId": "guess-character:onepiece:monkey-d-luffy@en",
+        "contentType": "guess-character",
+        "animes": [
+          "onepiece"
+        ],
+        "score": 91.46,
+        "reasons": [
+          "coldstart: novelty +24.5, jitter +5.0",
+          "+12 main character"
+        ]
+      },
+      {
+        "renderId": "character-journey:attackontitan:jean-kirstein@en",
+        "contentType": "character-journey",
+        "animes": [
+          "attackontitan"
+        ],
+        "score": 91.36,
+        "reasons": [
+          "coldstart: novelty +21.5, jitter +5.9",
+          "+12 main character",
+          "+2 format below its target share (45% < 50%)"
+        ]
+      },
+      {
+        "renderId": "character-journey:attackontitan:ymir-fritz@en",
+        "contentType": "character-journey",
+        "animes": [
+          "attackontitan"
+        ],
+        "score": 90.94,
+        "reasons": [
+          "coldstart: novelty +21.5, jitter +5.4",
+          "+12 main character",
+          "+2 format below its target share (45% < 50%)"
+        ]
+      }
+    ],
+    "explanation": [
+      "Cold start: 0 scored video(s) < minimumSamples 8 → editorial/variety selection (performance not used yet).",
+      "dragonball:piccolo, blackclover:asta excluded in every format (maxSameCharacterStreak 1).",
+      "Selected character-journey:sololeveling:sung-jinwoo@en (character-journey, sololeveling) — coldstart, score 91.77 among 645 valid candidate(s)."
+    ]
+  },
+  "pick": {
+    "contentId": "character-journey:sololeveling:sung-jinwoo",
+    "renderId": "character-journey:sololeveling:sung-jinwoo@en",
+    "contentType": "character-journey",
+    "animes": [
+      "sololeveling"
+    ],
+    "characters": [
+      "sololeveling:sung-jinwoo"
+    ],
+    "part": null,
+    "partCount": null,
+    "score": 91.77,
+    "reasons": [
+      "coldstart: novelty +22.5, jitter +5.3",
+      "+12 main character",
+      "+2 format below its target share (45% < 50%)"
+    ]
+  },
+  "request": {
+    "template": "characterJourney",
+    "anime": "sololeveling",
+    "subject": "sung-jinwoo",
+    "locale": "en",
+    "hook": "Sung Jinwoo's journey is bigger than you remember.",
+    "hookType": "curiosity",
+    "hookId": "cj-curiosity-1",
+    "cta": "Which location did we miss?",
+    "ctaType": "comment-missed-location",
+    "selection": {
+      "mode": "coldstart",
+      "score": 91.77,
+      "seed": "feed105:character-versus:dragonball:piccolo-vs-blackclover-asta@en:samples0"
+    },
+    "notes": "growth selector (coldstart): coldstart: novelty +22.5, jitter +5.3; +12 main character; +2 format below its target share (45% < 50%)"
+  },
+  "alternatives": [
+    {
+      "renderId": "guess-character:onepiece:tony-tony-chopper@en",
+      "contentType": "guess-character",
+      "score": 91.61
+    },
+    {
+      "renderId": "character-journey:attackontitan:historia-reiss@en",
+      "contentType": "character-journey",
+      "score": 91.5
+    },
+    {
+      "renderId": "guess-character:onepiece:monkey-d-luffy@en",
+      "contentType": "guess-character",
+      "score": 91.46
+    },
+    {
+      "renderId": "character-journey:attackontitan:jean-kirstein@en",
+      "contentType": "character-journey",
+      "score": 91.36
+    },
+    {
+      "renderId": "character-journey:attackontitan:ymir-fritz@en",
+      "contentType": "character-journey",
+      "score": 90.94
+    }
+  ],
+  "eligible": 645
 }

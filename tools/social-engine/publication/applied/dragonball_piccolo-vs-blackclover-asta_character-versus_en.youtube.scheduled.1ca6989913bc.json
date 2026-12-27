@@ -1,0 +1,31 @@
+{
+  "receiptId": "dragonball_piccolo-vs-blackclover-asta_character-versus_en.youtube.scheduled.1ca6989913bc",
+  "outcome": "applied",
+  "transition": {
+    "from": "notScheduled",
+    "to": "scheduled"
+  },
+  "note": null,
+  "appliedAt": "2026-12-27T16:28:41.766Z",
+  "sourceFile": "20261227T161700Z-dragonball_piccolo-vs-blackclover-asta_character-versus_en-youtube-scheduled.json",
+  "run": {
+    "runId": "52137697752",
+    "runAttempt": "1",
+    "runUrl": "https://github.com/LucaSartorio/MindMapsAnime/actions/runs/52137697752",
+    "workflow": "Social publication state"
+  },
+  "receipt": {
+    "receiptVersion": 1,
+    "renderId": "character-versus:dragonball:piccolo-vs-blackclover-asta@en",
+    "platform": "youtube",
+    "provider": "metricool",
+    "status": "scheduled",
+    "scheduledFor": "2026-12-27T20:00:00+01:00",
+    "providerPostId": "488408684",
+    "providerPostUuid": "-6692718811452650763",
+    "plannerUrl": "https://app.metricool.com/planner/calendar?blogId=6468337&openWithPostUuid=-6692718811452650763",
+    "recordedAt": "2026-12-27T16:18:15.623Z",
+    "recordedBy": "chatgpt-work-publishing-agent",
+    "notes": "Verified audio-only distribution derivative; original CI asset and encoded video stream preserved. Worker SUCCESS/PASS."
+  }
+}
