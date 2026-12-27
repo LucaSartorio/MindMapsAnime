@@ -1,0 +1,22 @@
+{
+  "$schema": "../../schemas/social-content.schema.json",
+  "template": "characterVersus",
+  "anime": "dragonball",
+  "subject": "piccolo",
+  "opponent": {
+    "anime": "blackclover",
+    "subject": "asta"
+  },
+  "locale": "en",
+  "hook": "Who travelled more: Piccolo or Asta?",
+  "hookType": "versus",
+  "hookId": "cv-versus-1",
+  "cta": "Who should compete next?",
+  "ctaType": "comment-next-matchup",
+  "selection": {
+    "mode": "coldstart",
+    "score": 91.47,
+    "seed": "feed104:character-journey:naruto:sakura-haruno:part-02@en:samples0"
+  },
+  "notes": "growth selector (coldstart): coldstart: novelty +23.5, jitter +6.0; +12 main character"
+}
