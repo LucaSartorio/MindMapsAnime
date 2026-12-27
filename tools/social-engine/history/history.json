@@ -5015,6 +5015,85 @@
         }
       ]
     },
+    "character-journey:naruto:sakura-haruno:part-02@en": {
+      "renderId": "character-journey:naruto:sakura-haruno:part-02@en",
+      "contentId": "character-journey:naruto:sakura-haruno:part-02",
+      "template": "characterJourney",
+      "anime": "naruto",
+      "subject": "sakura-haruno",
+      "locale": "en",
+      "variant": null,
+      "segment": "part-02",
+      "segmentFingerprint": "dec0a38b",
+      "createdAt": "2026-12-27T05:06:05.279Z",
+      "updatedAt": "2026-12-27T05:06:59.215Z",
+      "renderStatus": "rendered",
+      "renderedAt": "2026-12-27T05:06:59.215Z",
+      "outputFile": "tools/social-engine/output/naruto_sakura-haruno_character-journey_part-02_en.mp4",
+      "manifestFile": "tools/social-engine/output/naruto_sakura-haruno_character-journey_part-02_en.manifest.json",
+      "sourceFile": "0109-naruto_sakura-haruno_character-journey_part-02_en.json",
+      "durationSeconds": 24,
+      "attempts": 1,
+      "lastError": null,
+      "artifact": {
+        "name": "animapverse-social-render-52060512145-1",
+        "runId": "52060512145",
+        "runAttempt": "1",
+        "runUrl": "https://github.com/LucaSartorio/MindMapsAnime/actions/runs/52060512145",
+        "video": "videos/naruto_sakura-haruno_character-journey_part-02_en.mp4",
+        "manifest": "manifests/naruto_sakura-haruno_character-journey_part-02_en.manifest.json",
+        "sha256": "238aa067db0471dd47c25bd0c659a53605ca8cd2572927f1e726444ab38557d7",
+        "cover": "covers/naruto_sakura-haruno_character-journey_part-02_en.cover.png",
+        "expiresAt": "2027-01-26T05:06:59.215Z"
+      },
+      "social": {
+        "contentType": "character-journey",
+        "animes": [
+          "naruto"
+        ],
+        "characters": [
+          "naruto:sakura-haruno"
+        ],
+        "characterNames": [
+          "Sakura Haruno"
+        ],
+        "part": 2,
+        "partCount": 2,
+        "hookType": "fact",
+        "hookId": "cj-last-fact-1",
+        "hook": "The final stretch of Sakura Haruno's journey — Part 2 of 2.",
+        "ctaType": "comment-next-journey",
+        "cta": "Which journey should we map next?",
+        "durationSeconds": 24,
+        "selection": {
+          "mode": "coldstart",
+          "score": 100.87,
+          "seed": "feed103:guess-character:bleach:rukia-kuchiki@en:samples0"
+        },
+        "platformMetadata": {
+          "instagramCaption": "The final stretch of Sakura Haruno's journey — Part 2 of 2.\n\nSakura Haruno's journey across Naruto — Part 2/2: 11 places on the world map.\n\nWhich journey should we map next? 👇\n\nSave it for your next rewatch.\n\n#naruto #narutoshippuden #sakuraharuno #anime #animemap #AniMapVerse",
+          "tiktokCaption": "The final stretch of Sakura Haruno's journey — Part 2 of 2. Which journey should we map next? 👇 #naruto #narutoshippuden #sakuraharuno #anime #animemap",
+          "youtubeTitle": "Every Place Sakura Haruno Visited 🍥 | Naruto Journey Part 2 of 2",
+          "youtubeDescription": "The final stretch of Sakura Haruno's journey — Part 2 of 2.\n\nSakura Haruno's journey across Naruto — Part 2/2: 11 places on the world map.\n\nWhich journey should we map next? 👇\n\nInteractive map: https://animapverse.com/en/naruto/characters/sakura-haruno\n\n#naruto #narutoshippuden #sakuraharuno",
+          "facebookCaption": "The final stretch of Sakura Haruno's journey — Part 2 of 2.\n\nSakura Haruno's journey across Naruto — Part 2/2: 11 places on the world map.\n\nWhich journey should we map next? 👇\n\nInteractive map: https://animapverse.com/en/naruto/characters/sakura-haruno",
+          "hashtags": [
+            "#naruto",
+            "#narutoshippuden",
+            "#sakuraharuno",
+            "#anime",
+            "#animemap",
+            "#AniMapVerse"
+          ],
+          "youtube": {
+            "madeForKids": false
+          },
+          "madeForKids": false
+        }
+      },
+      "publicationStatus": "notPublished",
+      "publishedAt": null,
+      "platforms": []
+    },
     "character-journey:onepiece:jinbe@en": {
       "renderId": "character-journey:onepiece:jinbe@en",
       "contentId": "character-journey:onepiece:jinbe",
