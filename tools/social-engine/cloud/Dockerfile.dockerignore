@@ -1,0 +1,21 @@
+# Only what the worker runs. Queue, history, receipts and catalog stay out: the worker is not a writer of the social
+# state, and the daily state commits must not make the image look old.
+*
+!package.json
+!package-lock.json
+!tsconfig*.json
+!public
+!src
+!tools/social-engine
+**/*.tsbuildinfo
+**/.env*
+**/*.mp4
+tools/social-engine/output
+tools/social-engine/.cache
+tools/social-engine/content
+tools/social-engine/history
+tools/social-engine/catalog
+tools/social-engine/publication
+tools/social-engine/analytics
+tools/social-engine/audio
+tools/social-engine/tests
