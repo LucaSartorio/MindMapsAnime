@@ -1,0 +1,6 @@
+{
+  "rule": [
+    { "action": { "type": "Delete" }, "condition": { "age": 30, "matchesPrefix": ["shadow/", "benchmark/", "requests/"] } },
+    { "action": { "type": "Delete" }, "condition": { "age": 90, "matchesPrefix": ["orchestration/", "handoff/", "archive/files/", "archive/reports/"] } }
+  ]
+}

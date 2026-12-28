@@ -1,0 +1,77 @@
+# AniMapVerse — INTERNAL social engine: the two daily videos on Cloud Run, step by step (docs/SOCIAL_CLOUD.md ›
+# Orchestration). Each run does the next step and ends; one that is late or skipped is made up by the next.
+#
+# It writes nothing in the repository, publishes nothing and does not touch the daily production (Social render, agents):
+# mode "shadow" makes the same videos next to it, "dry-run" only says what it would do. All logic is in cloud/orchestrate.ts.
+# Off until the repository variable SOCIAL_CLOUD_ORCHESTRATE is "dry-run" or "shadow".
+name: Social cloud orchestrate
+
+on:
+  # Hours of Rome, away from the full hour, when GitHub is busiest. Morning video 09:00, evening video 20:00 (cloud/schedule.ts).
+  schedule:
+    - cron: '37,53 5 * * *'
+      timezone: 'Europe/Rome'
+    - cron: '11,31,51 6-8,16-19 * * *'
+      timezone: 'Europe/Rome'
+    # Receipts and archive.
+    - cron: '41 9,21 * * *'
+      timezone: 'Europe/Rome'
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: 'dry-run writes and starts nothing'
+        type: choice
+        options: [dry-run, shadow]
+        default: dry-run
+
+concurrency:
+  group: social-cloud-orchestrate
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  tick:
+    name: Next step
+    if: github.ref == 'refs/heads/main' && (vars.SOCIAL_CLOUD_ORCHESTRATE == 'dry-run' || vars.SOCIAL_CLOUD_ORCHESTRATE == 'shadow')
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+      id-token: write
+    env:
+      PROJECT: ${{ vars.GCP_PROJECT }}
+      PROVIDER: ${{ vars.GCP_WORKLOAD_PROVIDER }}
+      SERVICE_ACCOUNT: social-orchestrator@${{ vars.GCP_PROJECT }}.iam.gserviceaccount.com
+      MODE: ${{ inputs.mode || vars.SOCIAL_CLOUD_ORCHESTRATE }}
+      ARCHIVE: ${{ vars.SOCIAL_CLOUD_ARCHIVE == 'on' && '--archive' || '' }}
+      SOCIAL_CLOUD_MONTHLY_VCPU_SECONDS: ${{ vars.SOCIAL_CLOUD_MONTHLY_VCPU_SECONDS }}
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+          filter: blob:none
+
+      - name: Setup Node.js
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: '22'
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci --no-audit --no-fund
+
+      - name: Google identity (no key)
+        run: tools/social-engine/cloud/infra/github-auth.sh
+
+      # Requests are written with the code and data of the installed image, never with a newer commit.
+      - name: Commit of the installed image
+        run: |
+          COMMIT="$(npm run --silent social:cloud:orchestrate -- installed)"
+          tools/social-engine/cloud/infra/at-installed.sh "$COMMIT"
+
+      - name: Next step of each video
+        run: npm run --silent social:cloud:orchestrate -- tick --mode "$MODE" $ARCHIVE

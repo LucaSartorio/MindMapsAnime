@@ -1,0 +1,165 @@
+# AniMapVerse — INTERNAL social engine: keeps the Cloud Run worker up to date with `main`.
+#
+# Whatever a video depends on (engine, datasets, assets, packages, container) is followed by hash, not by this list of
+# folders: `paths` only avoids useless runs, the step "Plan" decides (cloud/fingerprint.ts). The daily state commits
+# (queue, history, catalog, receipts) never build anything. The schedule repairs a run that failed or never started.
+# It publishes nothing and touches no video. No key: Workload Identity Federation, only from `main`.
+# Off until the repository variable SOCIAL_CLOUD_DEPLOY is "on". Set up, rollback: docs/SOCIAL_CLOUD.md › Deployment.
+name: Social cloud deploy
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'src/**'
+      - 'public/**'
+      - 'package.json'
+      - 'package-lock.json'
+      - 'tsconfig*.json'
+      - 'tools/social-engine/**'
+      - '!tools/social-engine/analytics/**'
+      - '!tools/social-engine/catalog/**'
+      - '!tools/social-engine/content/**'
+      - '!tools/social-engine/history/**'
+      - '!tools/social-engine/publication/**'
+      - '!tools/social-engine/tests/**'
+      - '!**/*.md'
+      - '.github/workflows/social-cloud-deploy.yml'
+  schedule:
+    - cron: '23 3 * * *'
+  workflow_dispatch:
+    inputs:
+      action:
+        description: 'deploy = if needed · force = build and install anyway · rollback = the image before'
+        type: choice
+        options: [deploy, force, rollback]
+        default: deploy
+      digest:
+        description: 'rollback only: sha256:… of another image (empty = the one before)'
+        type: string
+        default: ''
+
+# One deployment at a time, never interrupted half way. Of the ones waiting GitHub keeps the last, which contains the
+# others; one that starts late is refused by `release` (the installed commit must be an ancestor of the new one).
+concurrency:
+  group: social-cloud-deploy
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+env:
+  PROJECT: ${{ vars.GCP_PROJECT }}
+  PROVIDER: ${{ vars.GCP_WORKLOAD_PROVIDER }}
+  SERVICE_ACCOUNT: social-deployer@${{ vars.GCP_PROJECT }}.iam.gserviceaccount.com
+
+jobs:
+  plan:
+    name: Plan
+    if: vars.SOCIAL_CLOUD_DEPLOY == 'on' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+      id-token: write
+    outputs:
+      action: ${{ steps.plan.outputs.action }}
+      fingerprint: ${{ steps.plan.outputs.fingerprint }}
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+          filter: blob:none
+
+      - name: Setup Node.js
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: '22'
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci --no-audit --no-fund
+
+      - name: Google identity (no key)
+        run: tools/social-engine/cloud/infra/github-auth.sh
+
+      - name: Rollback
+        if: inputs.action == 'rollback'
+        env:
+          DIGEST: ${{ inputs.digest }}
+        run: npm run --silent social:cloud:deploy -- rollback ${DIGEST:+--to "$DIGEST"}
+
+      - name: Plan
+        id: plan
+        if: inputs.action != 'rollback'
+        env:
+          FORCE: ${{ inputs.action == 'force' && '--force' || '' }}
+        run: npm run --silent social:cloud:deploy -- plan $FORCE
+
+  # Without any access to Google Cloud.
+  check:
+    name: Check
+    needs: plan
+    if: needs.plan.outputs.action == 'deploy'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+
+      - name: Setup Node.js
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: '22'
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci --no-audit --no-fund
+
+      - name: Social engine tests
+        run: npm run social:validate
+
+  deploy:
+    name: Build, try, install
+    needs: [plan, check]
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    permissions:
+      contents: read
+      id-token: write
+    env:
+      FINGERPRINT: ${{ needs.plan.outputs.fingerprint }}
+      FORCE: ${{ inputs.action == 'force' && '--force' || '' }}
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+          filter: blob:none
+
+      - name: Setup Node.js
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: '22'
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci --no-audit --no-fund
+
+      - name: Google identity (no key)
+        run: tools/social-engine/cloud/infra/github-auth.sh
+
+      # Real container, limits of Cloud Run, a real video made and checked. Only then the same layers are pushed.
+      - name: Build, try and push the image
+        id: image
+        run: tools/social-engine/cloud/infra/build.sh
+
+      - name: Install, then one dry run (the image before comes back if it fails)
+        env:
+          DIGEST: ${{ steps.image.outputs.digest }}
+        run: npm run --silent social:cloud:deploy -- release --digest "$DIGEST" $FORCE

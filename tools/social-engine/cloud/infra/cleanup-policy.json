@@ -1,4 +1,17 @@
 [
-  { "name": "keep-the-last-three", "action": { "type": "Keep" }, "mostRecentVersions": { "keepCount": 3 } },
-  { "name": "delete-after-thirty-days", "action": { "type": "Delete" }, "condition": { "olderThan": "30d" } }
+  {
+    "name": "social-media-worker-keep-installed-and-rollback",
+    "action": { "type": "Keep" },
+    "condition": { "tagState": "tagged", "tagPrefixes": ["keep-"], "packageNamePrefixes": ["social-media-worker"] }
+  },
+  {
+    "name": "social-media-worker-keep-last-five",
+    "action": { "type": "Keep" },
+    "mostRecentVersions": { "packageNamePrefixes": ["social-media-worker"], "keepCount": 5 }
+  },
+  {
+    "name": "social-media-worker-delete-after-14-days",
+    "action": { "type": "Delete" },
+    "condition": { "tagState": "any", "olderThan": "14d", "packageNamePrefixes": ["social-media-worker"] }
+  }
 ]

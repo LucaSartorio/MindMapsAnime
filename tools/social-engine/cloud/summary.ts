@@ -1,4 +1,15 @@
 import type { JobReport } from './job';
+import type { ObjectStore } from './store';
+
+/** Reports of the runs started in a month (`2026-12`) or on a day, several at a time. */
+export async function readReports(store: ObjectStore, lane: string, when: string): Promise<JobReport[]> {
+  const names = (await store.list(`${lane}/executions/${when}`)).map((o) => o.name);
+  const reports: JobReport[] = [];
+  for (let i = 0; i < names.length; i += 8) {
+    for (const found of await Promise.all(names.slice(i, i + 8).map((n) => store.read(n)))) if (found) reports.push(JSON.parse(found.text) as JobReport);
+  }
+  return reports;
+}
 
 /** Totals of many job reports: what ran, how it ended, what it used. Rates are of the reports given, nothing is estimated. */
 export function summarize(reports: JobReport[]) {

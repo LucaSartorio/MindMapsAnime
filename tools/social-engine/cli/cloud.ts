@@ -1,18 +1,25 @@
 import { spawnSync } from 'node:child_process';
+import { mkdtempSync, rmSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
 import path from 'node:path';
+import { enqueueFile, runArchive, type Area } from '../cloud/archive';
+import type { FileEntry } from '../cloud/checkpoint';
 import { compareRenders } from '../cloud/compare';
 import { DEFAULT_PROFILE, EXIT, LANES, LIMITS, MODES, PROFILES, type JobMode, type Lane, type Profile } from '../cloud/config';
-import { runJob, type JobReport } from '../cloud/job';
+import { Drive } from '../cloud/drive';
+import { diagnose, fetchFiles, fetchPlan, mib, PARALLEL, speed } from '../cloud/fetch';
+import { runJob } from '../cloud/job';
 import { parseJobRequest, REQUEST_ID, requestForArtifact, requestForContent, runKey, stemOf, type JobRequest } from '../cloud/request';
 import { objectName, openStore, PreconditionError, type ObjectStore } from '../cloud/store';
-import { summarize } from '../cloud/summary';
+import { monthlyReport } from '../cloud/costs';
 import { mediaSettings } from '../media/config';
+import { fileSha256 } from '../media/files';
 import { findSource, SourceError } from '../media/source';
 import { pipelineDirs } from '../pipeline/dirs';
 import { readJsonFile, safeJoin, writeJsonAtomic } from '../pipeline/fs';
 import { REPO_ROOT } from '../render/paths';
 import { parseArgs, type FlagSpec } from './args';
-import { fail, setupLogs, stringFlag } from './common';
+import { fail, numberFlag, setupLogs, stringFlag } from './common';
 
 const HELP = `
 Cloud worker of the social engine: one request, one video.
@@ -25,8 +32,13 @@ Cloud worker of the social engine: one request, one video.
               --mode ${MODES.join('|')}   (default full, or media for an existing video)
               --lane ${LANES.join('|')}   --profile ${Object.keys(PROFILES).join('|')}   --correlation <name>   --dry-run
   run       do it: --request <id> (or SOCIAL_CLOUD_REQUEST). Again = goes on from the last finished stage
-  fetch     download the finished files of a request, each checked: --request <id> --out <folder>
-  report    totals of the runs: --month 2026-12 [--lane shadow]
+  fetch     download the finished files of a request, each checked: --request <id> --out <folder> [--parallel ${PARALLEL.default}]
+              Interrupted? The same command goes on from the last byte; files already complete are not downloaded again
+  diagnose  time of identity, answers and one download from this machine: --request <id>
+  report    runs, consumption and cost of a month: --month 2026-12 [--lane shadow]
+  archive   copy to Google Drive what waits (the job "social-archive"); --check only tries the connection
+  archive-add   keep a file made outside the engine: --kind cover|post|receipts --file <file> --date YYYY-MM-DD
+              --render-id <id> (not for post)  --area production|test (default test)
   compare   the same video from two folders: --render-id <id> --reference <folder> --candidate <folder>
               (each with the video files and media/<name>/, as made by the engine or by fetch) [--out <file.json>]
 
@@ -34,7 +46,7 @@ SOCIAL_CLOUD_STORE can replace --store. Exit codes: 0 done · 1 malfunction (try
 4 content blocked · 5 checks failed · 143 stopped
 Docs: docs/SOCIAL_CLOUD.md
 `;
-const SPEC: FlagSpec = { store: 'string', content: 'string', 'render-id': 'string', source: 'string', mode: 'string', lane: 'string', profile: 'string', correlation: 'string', 'dry-run': 'boolean', request: 'string', out: 'string', month: 'string', reference: 'string', candidate: 'string', help: 'boolean' };
+const SPEC: FlagSpec = { store: 'string', content: 'string', 'render-id': 'string', source: 'string', mode: 'string', lane: 'string', profile: 'string', correlation: 'string', 'dry-run': 'boolean', request: 'string', out: 'string', month: 'string', reference: 'string', candidate: 'string', parallel: 'string', check: 'boolean', owner: 'string', kind: 'string', file: 'string', date: 'string', area: 'string', help: 'boolean' };
 const requestName = (id: string) => objectName(`requests/${id}.json`);
 
 function choice<T extends string>(flags: Record<string, string | boolean>, key: string, allowed: readonly T[], fallback: T): T {
@@ -95,22 +107,63 @@ async function submit(store: ObjectStore, flags: Record<string, string | boolean
   return EXIT.ok;
 }
 
-async function fetchResults(store: ObjectStore, flags: Record<string, string | boolean>): Promise<number> {
+/** Progress and warnings: apart from the output for a person, one more event (with its own severity) for the worker. */
+const say = (line: string) => (process.env.SOCIAL_LOG_FORMAT === 'json' ? console.log(line) : console.error(line));
+
+type Results = { stem: string; base: string; doc: { files: Record<string, FileEntry> } };
+async function readResults(store: ObjectStore, flags: Record<string, string | boolean>): Promise<Results> {
   const request = await readRequest(store, stringFlag(flags, 'request'));
   const base = `${request.lane}/renders/${stemOf(request)}/${runKey(request)}`;
   const result = await store.read(objectName(`${base}/result.json`));
   if (!result) fail('no complete and valid result yet for this request', EXIT.invalid);
-  const doc = JSON.parse(result.text) as { files: Record<string, { sha256: string }> };
+  return { stem: stemOf(request), base, doc: JSON.parse(result.text) as Results['doc'] };
+}
+
+async function fetchResults(store: ObjectStore, flags: Record<string, string | boolean>): Promise<number> {
   const out = path.resolve(stringFlag(flags, 'out') ?? fail('--out <folder> is needed', EXIT.usage));
-  // Same layout the engine writes: the video files, and media/<name>/.
-  for (const [name, { sha256 }] of Object.entries(doc.files)) {
-    const [tree, ...rest] = objectName(name).split('/');
-    const target = tree === 'media' ? safeJoin(out, 'media', stemOf(request), ...rest) : safeJoin(out, ...rest);
-    if (!(await store.download(`${base}/${name}`, target, sha256))) fail(`${name} is missing in the store`);
-  }
-  writeJsonAtomic(safeJoin(out, 'media', stemOf(request), 'reports', 'cloud-result.json'), doc);
-  console.log(`✔ ${Object.keys(doc.files).length} files, every SHA-256 checked → ${out}`);
+  const parallel = numberFlag(flags, 'parallel') ?? PARALLEL.default;
+  if (!Number.isInteger(parallel) || parallel < 1 || parallel > PARALLEL.max) fail(`--parallel must be 1..${PARALLEL.max}`, EXIT.usage);
+  const { stem, base, doc } = await readResults(store, flags);
+  const from = Date.now();
+  const files = await fetchFiles(store, fetchPlan(out, stem, base, doc.files), { parallel, log: say });
+  writeJsonAtomic(safeJoin(out, 'media', stem, 'reports', 'cloud-result.json'), doc);
+  const moved = files.filter((f) => !f.cached).reduce((t, f) => t + f.bytes, 0);
+  const seconds = (Date.now() - from) / 1000;
+  console.log(`✔ ${files.length} files, every SHA-256 checked → ${out}  (${mib(moved)} downloaded in ${seconds.toFixed(1)}s, ${speed(moved, seconds)}; ${files.filter((f) => f.cached).length} already here)`);
   return EXIT.ok;
+}
+
+/** Downloads the smallest file of at least 1 MiB (or the largest there is) and throws it away. */
+async function diagnoseStore(store: ObjectStore, flags: Record<string, string | boolean>): Promise<number> {
+  const { stem, base, doc } = await readResults(store, flags);
+  const dir = mkdtempSync(path.join(tmpdir(), 'social-diagnose-'));
+  try {
+    const items = fetchPlan(dir, stem, base, doc.files).sort((a, b) => a.bytes - b.bytes);
+    const item = items.find((i) => i.bytes >= 1024 * 1024) ?? items[items.length - 1];
+    console.log(JSON.stringify(await diagnose(store, item, `${base}/result.json`, say), null, 2));
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
+  return EXIT.ok;
+}
+
+async function archive(store: ObjectStore, flags: Record<string, string | boolean>): Promise<number> {
+  const drive = new Drive({ log: say });
+  if (flags.check) {
+    const dir = mkdtempSync(path.join(tmpdir(), 'social-drive-'));
+    try {
+      const file = path.join(dir, 'check.txt');
+      writeFileSync(file, 'AniMapVerse social archive: this program can write here.\n');
+      const found = await drive.check(file, fileSha256(file));
+      console.log(`✔ Google Drive answers, the SHA-256 is right: ${found.webViewLink ?? found.id}`);
+    } finally {
+      rmSync(dir, { recursive: true, force: true });
+    }
+    return EXIT.ok;
+  }
+  const report = await runArchive({ store, drive, log: say, owner: stringFlag(flags, 'owner') ?? process.env.CLOUD_RUN_EXECUTION ?? `local-${process.pid}` });
+  console.log(`${report.archived} archived, ${report.existing} already there, ${report.failed} not: they are tried again later${report.needsPerson ? `. A person is needed: ${report.needsPerson}` : ''}`);
+  return report.failed ? EXIT.error : EXIT.ok;
 }
 
 async function main(): Promise<number> {
@@ -141,22 +194,31 @@ async function main(): Promise<number> {
   if (!where) fail('--store (or SOCIAL_CLOUD_STORE) is needed', EXIT.usage);
   let store: ObjectStore;
   try {
-    store = openStore(where);
+    store = openStore(where, { log: say });
   } catch (err) {
     fail((err as Error).message, EXIT.usage);
   }
   if (command === 'submit') return submit(store, flags);
   if (command === 'fetch') return fetchResults(store, flags);
+  if (command === 'diagnose') return diagnoseStore(store, flags);
   if (command === 'run') {
     const request = await readRequest(store, stringFlag(flags, 'request') ?? process.env.SOCIAL_CLOUD_REQUEST);
     return (await runJob(request, { store })).exitCode ?? EXIT.error;
   }
+  if (command === 'archive') return archive(store, flags);
+  if (command === 'archive-add') {
+    const kind = choice<'cover' | 'post' | 'receipts'>(flags, 'kind', ['cover', 'post', 'receipts'], 'cover');
+    const date = stringFlag(flags, 'date') ?? '';
+    const subject = kind === 'post' ? date : stringFlag(flags, 'render-id') ?? fail('--render-id is needed', EXIT.usage);
+    const item = await enqueueFile(store, path.resolve(stringFlag(flags, 'file') ?? fail('--file is needed', EXIT.usage)), { kind, subject, date, area: choice<Area>(flags, 'area', ['production', 'test'], 'test') });
+    console.log(item.id);
+    return EXIT.ok;
+  }
   if (command === 'report') {
     const month = stringFlag(flags, 'month') ?? new Date().toISOString().slice(0, 7);
     if (!/^\d{4}-\d\d$/.test(month)) fail('--month must be YYYY-MM', EXIT.usage);
-    const reports: JobReport[] = [];
-    for (const o of await store.list(`${choice<Lane>(flags, 'lane', LANES, 'shadow')}/executions/${month}-`)) reports.push(JSON.parse((await store.read(o.name))!.text) as JobReport);
-    console.log(JSON.stringify(summarize(reports), null, 2));
+    const lane = choice<Lane>(flags, 'lane', LANES, 'shadow');
+    console.log(JSON.stringify(await monthlyReport(store, lane, month), null, 2));
     return EXIT.ok;
   }
   return fail(`unknown command "${command}" (--help lists them)`, EXIT.usage);

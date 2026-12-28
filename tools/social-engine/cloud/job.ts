@@ -7,8 +7,10 @@ import { stopChildren } from '../media/process';
 import { findSource, SourceError } from '../media/source';
 import { pipelineDirs } from '../pipeline/dirs';
 import { isRegularFile, readJsonFile, safeJoin, writeJsonAtomic } from '../pipeline/fs';
-import { Checkpoint, type FileEntry, type Transfer } from './checkpoint';
+import { Checkpoint, type FileEntry, type RunState, type Transfer } from './checkpoint';
 import { EXIT, isPermanent, LIMITS, PROFILES, REPORT_CONTRACT, RESULT_CONTRACT, type ExitCode } from './config';
+import { classify, type ErrorClass } from './errors';
+import { faultFor } from './fault';
 import { Lease } from './lease';
 import { createLog, severityOf, type Fields, type Log } from './log';
 import { memoryLimitMiB, Meter, type Usage } from './metrics';
@@ -45,6 +47,13 @@ export type JobReport = {
   /** Another attempt may succeed. */
   retryable: boolean;
   error: string | null;
+  errorClass: ErrorClass | null;
+  /** Attempts of this request so far, this one included, over all its executions. */
+  attemptsOfRequest: number | null;
+  /** Seconds waited before starting, because of the failure before. */
+  waitedSeconds: number;
+  /** Test fault armed for this attempt (`fault.ts`). */
+  fault: string | null;
   warnings: string[];
   phases: Phase[];
   cache: { hits: number; misses: number };
@@ -67,6 +76,7 @@ export type JobOptions = {
   settings?: MediaSettings;
   /** Tests: stop as if the machine disappeared after this phase. */
   onPhase?: (name: string) => void | Promise<void>;
+  pause?: (ms: number) => Promise<void>;
 };
 
 const STATUS: Record<ExitCode, JobStatus> = { 0: 'SUCCESS', 1: 'ERROR', 2: 'REJECTED', 3: 'REJECTED', 4: 'BLOCKED', 5: 'INVALID', 143: 'INTERRUPTED' };
@@ -104,6 +114,10 @@ export async function runJob(request: JobRequest, options: JobOptions): Promise<
     exitCode: null,
     retryable: false,
     error: null,
+    errorClass: null,
+    attemptsOfRequest: null,
+    waitedSeconds: 0,
+    fault: null,
     warnings: [],
     phases: [],
     cache: { hits: 0, misses: 0 },
@@ -125,6 +139,7 @@ export async function runJob(request: JobRequest, options: JobOptions): Promise<
   let lease = null as Lease | null;
   let checkpoint = null as Checkpoint | null;
   let interrupted = false;
+  let failure: ErrorClass = 'unknown';
 
   /** Measures a phase, logs it and makes it durable. */
   const phase = async <T>(name: string, work: () => Promise<T>): Promise<T> => {
@@ -134,6 +149,7 @@ export async function runJob(request: JobRequest, options: JobOptions): Promise<
     const value = await work();
     done(name, close(), false);
     await options.onPhase?.(name);
+    if (name === 'save render') fault?.after('render');
     return value;
   };
   const done = (name: string, usage: Usage, cached: boolean) => {
@@ -141,13 +157,16 @@ export async function runJob(request: JobRequest, options: JobOptions): Promise<
     report.cache[cached ? 'hits' : 'misses']++;
     log('INFO', cached ? `${name}: already done` : `${name} finished`, { phase: name, status: cached ? 'cached' : 'finished', cache: cached ? 'hit' : 'miss', seconds: usage.seconds, cpuSeconds: usage.cpuSeconds, peakMemoryMiB: usage.peakMemoryMiB });
   };
+  const { fault, warning: faultWarning } = faultFor(request.lane, report.attempt, env);
+  report.fault = fault?.text ?? null;
+  const pause = options.pause ?? ((ms: number) => new Promise<void>((r) => setTimeout(r, ms)));
   const none: Usage = { seconds: 0, cpuSeconds: 0, peakMemoryMiB: null };
 
   /** Ends the report. Written last: whoever reads a finished status can trust the rest. */
   const finish = async (code: ExitCode, error: string | null): Promise<JobReport> => {
     const seconds = Math.ceil(process.uptime() * 10) / 10;
     const billed = Math.max(60, seconds);
-    Object.assign(report, { finishedAt: now().toISOString(), status: STATUS[code], exitCode: code, error, retryable: code === EXIT.error || code === EXIT.interrupted, transfer: checkpoint?.transfer ?? null, total: meter.total(), billable: { seconds: billed, vcpuSeconds: Math.round(billed * profile.cpus), gibSeconds: Math.round((billed * profile.memoryMiB) / 1024) } } satisfies Partial<JobReport>);
+    Object.assign(report, { finishedAt: now().toISOString(), status: STATUS[code], exitCode: code, error, retryable: code === EXIT.error || code === EXIT.interrupted, errorClass: code === EXIT.ok ? null : code === EXIT.error ? failure : code === EXIT.interrupted ? 'temporary' : 'permanent', transfer: checkpoint?.transfer ?? null, total: meter.total(), billable: { seconds: billed, vcpuSeconds: Math.round(billed * profile.cpus), gibSeconds: Math.round((billed * profile.memoryMiB) / 1024) } } satisfies Partial<JobReport>);
     phaseName = 'end';
     log(code === EXIT.ok ? 'INFO' : 'ERROR', `${report.status}${error ? `: ${error}` : ''}`, { status: report.status, exitCode: code, seconds: report.total?.seconds, cpuSeconds: report.total?.cpuSeconds, peakMemoryMiB: report.total?.peakMemoryMiB, cacheHits: report.cache.hits, cacheMisses: report.cache.misses, uploadedBytes: report.transfer?.uploadedBytes, downloadedBytes: report.transfer?.downloadedBytes });
     if (!request.dryRun) await store.write(reportName, `${JSON.stringify(report, null, 2)}\n`);
@@ -175,13 +194,17 @@ export async function runJob(request: JobRequest, options: JobOptions): Promise<
   } catch (err) {
     if (interrupted) return await new Promise<never>(() => undefined);
     const code: ExitCode = err instanceof SourceError ? EXIT.input : err instanceof BlockedError ? EXIT.blocked : EXIT.error;
+    failure = classify(err);
     outcome = { code, error: message(err) };
   }
   try {
     if (interrupted) return await new Promise<never>(() => undefined);
     if (checkpoint && lease) {
       const { code, error } = outcome;
-      await checkpoint.update((s) => void (s.last = { requestId: request.requestId, imageCommit: report.imageCommit, exitCode: code, error })).catch((err: unknown) => log('WARNING', `the outcome was not saved: ${message(err)}`));
+      await checkpoint.update((s) => {
+        s.last = { requestId: request.requestId, imageCommit: report.imageCommit, exitCode: code, error };
+        s.trouble = code === EXIT.error && failure === 'unknown' ? again(s, error!) : null;
+      }).catch((err: unknown) => log('WARNING', `the outcome was not saved: ${message(err)}`));
       await lease.release();
     }
     return await finish(outcome.code, outcome.error);
@@ -193,8 +216,17 @@ export async function runJob(request: JobRequest, options: JobOptions): Promise<
     if (lease) rmSync(root, { recursive: true, force: true });
   }
 
+  /** Counts the same unexplained failure of this request with this image; another failure starts from one. */
+  function again(state: RunState, error: string): NonNullable<RunState['trouble']> {
+    const same = error.replace(/\d+/g, '#').slice(0, 500);
+    const { trouble } = state;
+    const times = trouble && trouble.requestId === request.requestId && trouble.imageCommit === report.imageCommit && trouble.error === same ? trouble.times : 0;
+    return { requestId: request.requestId, imageCommit: report.imageCommit, error: same, times: times + 1 };
+  }
+
   async function work(): Promise<{ code: ExitCode; error: string | null }> {
     log('INFO', `request ${request.requestId}: ${request.mode}${request.dryRun ? ' (dry run)' : ''}, ${request.profile}`, { mode: request.mode, profile: request.profile });
+    if (faultWarning) log('WARNING', faultWarning);
     if (report.memoryLimitMiB !== null && report.memoryLimitMiB < profile.memoryMiB * 0.95) throw new RequestError('machine', [`this container has ${report.memoryLimitMiB} MiB, ${request.profile} needs ${profile.memoryMiB}`]);
     // Cheap checks first: nothing is downloaded or rendered for a request that can't succeed.
     const plan = await verifyPlan(dirs, request);
@@ -222,7 +254,16 @@ export async function runJob(request: JobRequest, options: JobOptions): Promise<
     if (today.length >= max) throw new Error(`daily limit reached: ${today.length} runs in lane "${request.lane}" today, the limit is ${max} (SOCIAL_CLOUD_MAX_RUNS_PER_DAY). Nothing was produced for ${request.renderId}`);
     await store.write(reportName, `${JSON.stringify(report, null, 2)}\n`);
 
-    lease = await Lease.acquire(store, current.name('lock.json'), { owner: execution, attempt: report.attempt });
+    await current.load();
+    const before = current.state.last;
+    // Only after a failure that may pass: an answer that can't change is given again without waiting.
+    if (report.attempt > 0 && !(before?.requestId === request.requestId && isPermanent(before.exitCode))) {
+      const wait = Math.round(Math.min(LIMITS.retryPauseMaxMs, LIMITS.retryPauseMs * 2 ** (report.attempt - 1)) * (0.75 + Math.random() / 2));
+      log('INFO', `attempt ${report.attempt + 1} of this execution after: ${before?.error ?? 'no word from the previous one'}. Waiting ${Math.round(wait / 1000)}s`, { status: 'waiting' });
+      report.waitedSeconds = Math.round(wait / 1000);
+      await pause(wait);
+    }
+    lease = await Lease.acquireOrWait(store, current.name('lock.json'), { owner: execution, attempt: report.attempt }, pause, (line) => log('WARNING', line));
     checkpoint = current;
     await current.load();
     const { last, attempts } = current.state;
@@ -231,10 +272,14 @@ export async function runJob(request: JobRequest, options: JobOptions): Promise<
     const tries = attempts[request.requestId] ?? 0;
     const allowed = positive(env.SOCIAL_CLOUD_MAX_ATTEMPTS, LIMITS.attempts);
     // The state still shows an attempt that began and wrote no outcome: it was killed, usually for lack of memory.
-    if (last?.exitCode !== EXIT.ok && tries >= allowed) throw new RequestError('attempts', [`${tries} attempts already failed (the last one: ${last?.error ?? 'stopped without a word, maybe out of memory'}). Find the cause, then send a new request`]);
+    const silent = last === null && tries > 0;
+    const trouble = silent ? again(current.state, 'stopped without a word, maybe out of memory') : current.state.trouble;
+    const repeated = trouble?.requestId === request.requestId && trouble.imageCommit === report.imageCommit && trouble.times >= LIMITS.sameError;
+    if (last?.exitCode !== EXIT.ok && (repeated || tries >= allowed)) throw new RequestError('attempts', [`${tries} attempts already failed${repeated ? `, the last ${trouble.times} in the same way` : ''} (the last one: ${last?.error ?? 'stopped without a word, maybe out of memory'}). Find the cause, then send a new request`]);
     await current.update((s) => {
-      s.attempts[request.requestId] = (last?.exitCode === EXIT.ok ? 0 : tries) + 1;
+      s.attempts[request.requestId] = report.attemptsOfRequest = (last?.exitCode === EXIT.ok ? 0 : tries) + 1;
       s.last = null;
+      s.trouble = trouble ?? null;
     });
 
     // Before any file changes, the published result goes: it would no longer describe them.
@@ -295,6 +340,7 @@ export async function runJob(request: JobRequest, options: JobOptions): Promise<
           done(stage, close!(), false);
           await current.save('media');
           await options.onPhase?.(stage);
+          fault?.after(stage);
         },
       });
       for (const s of result.stages.filter((x) => x.cached)) done(s.stage, none, true);
