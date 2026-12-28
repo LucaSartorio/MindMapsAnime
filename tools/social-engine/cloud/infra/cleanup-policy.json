@@ -1,0 +1,4 @@
+[
+  { "name": "keep-the-last-three", "action": { "type": "Keep" }, "mostRecentVersions": { "keepCount": 3 } },
+  { "name": "delete-after-thirty-days", "action": { "type": "Delete" }, "condition": { "olderThan": "30d" } }
+]
