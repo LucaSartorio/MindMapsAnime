@@ -11,8 +11,8 @@ import { readReports, summarize } from './summary';
 export const PRICES = {
   readOn: '2026-12-28',
   run: { vcpuSecond: 0.000018, gibSecond: 0.000002, free: { vcpuSeconds: 240_000, gibSeconds: 450_000 } },
-  /** No free gigabytes in Europe: those are only for us-central1, us-east1 and us-west1. */
-  storageGibMonth: 0.02,
+  /** No free gigabytes in Europe: those are only for us-central1, us-east1 and us-west1. The highest of the figures found for Belgium. */
+  storageGibMonth: 0.025,
   registryGibMonth: 0.1,
   registryFreeGib: 0.5,
 } as const;

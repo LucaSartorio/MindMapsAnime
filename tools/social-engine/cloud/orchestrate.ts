@@ -135,7 +135,7 @@ export class Orchestrator {
     if (!this.job) throw new Error(`there is no Cloud Run job ${google.cloud.job}`);
     const { commit } = installedIn(this.job);
     // The contract of every request: it is written with the data and code that will carry it out.
-    if (commit !== this.o.commit) throw new Error(`the installed image is of commit ${commit ?? 'unknown'}, this checkout is ${this.o.commit}: requests must be written from the installed commit (ci/installed-commit.sh)`);
+    if (commit !== this.o.commit) throw new Error(`the installed image is of commit ${commit ?? 'unknown'}, this checkout is ${this.o.commit}: requests must be written from the installed commit (cloud/infra/at-installed.sh)`);
 
     const names = (await store.list(`orchestration/${mode}/`)).map((x) => x.name);
     const slots = recentSlots(now, ORCHESTRATOR_LIMITS.days);
@@ -351,8 +351,9 @@ export class Orchestrator {
   private async archive(now: Date): Promise<string> {
     const { google, store } = this.o;
     const left = await waiting(store, now);
-    // Once a day is enough: nothing is lost, the files are still in the store.
-    if (left.stuck.length && romeTime(now).time.startsWith('09:')) this.alerts.push(`archive: ${left.stuck.length} files given up after many attempts, the first: ${left.stuck[0].name} (${left.stuck[0].lastError})`);
+    // Once a day is enough (the run of 09:41, even if it is late): the files are still in the store.
+    const { time } = romeTime(now);
+    if (left.stuck.length && time >= '09:00' && time < '16:00') this.alerts.push(`archive: ${left.stuck.length} files given up after many attempts, the first: ${left.stuck[0].name} (${left.stuck[0].lastError})`);
     if (!left.due) return left.total ? `${left.total} waiting, none due now` : 'nothing to do';
     const job = await google.job(google.cloud.archiveJob);
     if (!job) return `${left.due} to do, but there is no job ${google.cloud.archiveJob} (infra/setup-automation.sh)`;

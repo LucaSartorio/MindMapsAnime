@@ -19,7 +19,7 @@ on:
   workflow_dispatch:
     inputs:
       mode:
-        description: 'dry-run writes and starts nothing'
+        description: 'dry-run writes and starts nothing · shadow only if the variable says so'
         type: choice
         options: [dry-run, shadow]
         default: dry-run
@@ -44,7 +44,8 @@ jobs:
       PROJECT: ${{ vars.GCP_PROJECT }}
       PROVIDER: ${{ vars.GCP_WORKLOAD_PROVIDER }}
       SERVICE_ACCOUNT: social-orchestrator@${{ vars.GCP_PROJECT }}.iam.gserviceaccount.com
-      MODE: ${{ inputs.mode || vars.SOCIAL_CLOUD_ORCHESTRATE }}
+      # The variable is the limit: by hand a run can only do less.
+      MODE: ${{ vars.SOCIAL_CLOUD_ORCHESTRATE == 'shadow' && (inputs.mode || 'shadow') || 'dry-run' }}
       ARCHIVE: ${{ vars.SOCIAL_CLOUD_ARCHIVE == 'on' && '--archive' || '' }}
       SOCIAL_CLOUD_MONTHLY_VCPU_SECONDS: ${{ vars.SOCIAL_CLOUD_MONTHLY_VCPU_SECONDS }}
     steps:
