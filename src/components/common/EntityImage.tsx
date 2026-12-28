@@ -1,7 +1,13 @@
+import { createContext, useContext } from 'react';
 import { ART_BASE } from 'virtual:entity-art';
 import { cn } from '@/lib/cn';
-import { useWorldStore } from '@/store/useWorldStore';
 import { resolveDropInImage, type EntityImageKind } from '@/utils/entityImage';
+
+/**
+ * Slug interno del mondo della pagina, fornito da `WorldLayout`. Non si usa lo store: si aggiorna in un effetto, quindi
+ * arrivando da un'altra pagina il primo render chiederebbe il disegno a un indirizzo inesistente.
+ */
+export const PageWorldContext = createContext<string | null>(null);
 
 interface EntityImageProps {
   kind: EntityImageKind;
@@ -9,8 +15,8 @@ interface EntityImageProps {
   name: string;
   className?: string;
   /**
-   * Mondo di appartenenza. Di norma si risolve da solo dal mondo attivo: passalo
-   * solo per mostrare entità di un mondo diverso da quello aperto.
+   * Mondo di appartenenza. Di norma si risolve da solo dal mondo della pagina: passalo
+   * solo fuori da `WorldLayout` o per un mondo diverso da quello aperto.
    */
   worldSlug?: string;
   /** Immagine principale della pagina: caricata subito invece che all'avvicinarsi. */
@@ -24,10 +30,10 @@ interface EntityImageProps {
  * di `src/data/<mondo>/{looks,art}.ts` (ogni entità di ogni mondo ne ha sempre uno).
  */
 export function EntityImage({ kind, id, name, className, worldSlug, eager }: EntityImageProps) {
-  const activeSlug = useWorldStore((s) => s.worldSlug);
+  const pageWorld = useContext(PageWorldContext);
   return (
     <img
-      src={resolveDropInImage(kind, id) ?? `${ART_BASE}/${worldSlug ?? activeSlug}/${id}.svg`}
+      src={resolveDropInImage(kind, id) ?? `${ART_BASE}/${worldSlug ?? pageWorld}/${id}.svg`}
       alt={name}
       loading={eager ? undefined : 'lazy'}
       decoding="async"

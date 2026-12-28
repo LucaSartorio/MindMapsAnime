@@ -1420,11 +1420,11 @@ async function main() {
       await guide.waitFor({ timeout: 5000 }).catch(() => linkProblems.push('la guida non si apre dopo la scheda'));
       await lp.keyboard.press('Escape');
       await lp.waitForTimeout(800);
+      // Niente funzioni con nome dentro evaluate: tsx le avvolge in `__name`, che nella pagina non esiste.
       const seen = await lp.evaluate(() => {
-        const box = (el?: Element | null) => el?.getBoundingClientRect();
-        const pin = box([...document.querySelectorAll('.react-flow__node')].find((n) => /Seul/.test(n.textContent ?? '')));
-        const focus = box([...document.querySelectorAll('.panel')].find((n) => /^In evidenza/i.test(n.textContent ?? '')));
-        const index = box(document.querySelector('main summary'));
+        const pin = [...document.querySelectorAll('.react-flow__node')].find((n) => /Seul/.test(n.textContent ?? ''))?.getBoundingClientRect();
+        const focus = [...document.querySelectorAll('.panel')].find((n) => /^In evidenza/i.test(n.textContent ?? ''))?.getBoundingClientRect();
+        const index = document.querySelector('main summary')?.getBoundingClientRect();
         return {
           pin: !!pin && pin.left >= 0 && pin.left < innerWidth - 40 && pin.top > 60 && pin.top < innerHeight - 100,
           focus: !!focus && !!index && focus.top >= index.bottom,
@@ -1991,6 +1991,12 @@ async function main() {
   if (consoleErrors.length) {
     console.log('\n--- errori console/page raccolti ---');
     for (const e of consoleErrors) console.log('  ' + e);
+    // Un file del sito chiesto a un indirizzo inesistente (es. un disegno senza mondo) è un difetto, non un avviso.
+    const lost = consoleErrors.filter((e) => /^http 4\d\d: .*\/assets\//.test(e));
+    if (lost.length) {
+      failures += 1;
+      console.log(`✗ file del sito non trovati: ${lost.length}`);
+    }
   }
 
   if (failures > 0) {

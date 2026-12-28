@@ -1,6 +1,7 @@
 import { useEffect, type CSSProperties, type ReactNode } from 'react';
 import type { WorldDataset } from '@/types';
 import { cn } from '@/lib/cn';
+import { PageWorldContext } from '@/components/common/EntityImage';
 import { useMapStore, useUiStore, useWorldStore } from '@/store';
 import { FiltersDrawer } from '@/components/drawers/FiltersDrawer';
 import { LayersDrawer } from '@/components/drawers/LayersDrawer';
@@ -37,7 +38,15 @@ interface WorldLayoutProps {
  * - Tutti i controlli sono FLOATING, posizionati sopra il canvas.
  * - Modali e drawer sono renderizzati come fixed sopra tutto.
  */
-export function WorldLayout({
+export function WorldLayout(props: WorldLayoutProps) {
+  return (
+    <PageWorldContext.Provider value={props.dataset.world.slug}>
+      <WorldLayoutInner {...props} />
+    </PageWorldContext.Provider>
+  );
+}
+
+function WorldLayoutInner({
   dataset,
   children,
   mapOverlays = true,
