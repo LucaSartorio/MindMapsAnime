@@ -7331,6 +7331,84 @@
         }
       ]
     },
+    "character-journey:sololeveling:sung-jinwoo@en": {
+      "renderId": "character-journey:sololeveling:sung-jinwoo@en",
+      "contentId": "character-journey:sololeveling:sung-jinwoo",
+      "template": "characterJourney",
+      "anime": "sololeveling",
+      "subject": "sung-jinwoo",
+      "locale": "en",
+      "variant": null,
+      "segment": null,
+      "segmentFingerprint": null,
+      "createdAt": "2026-12-28T05:09:11.011Z",
+      "updatedAt": "2026-12-28T05:10:36.171Z",
+      "renderStatus": "rendered",
+      "renderedAt": "2026-12-28T05:10:36.171Z",
+      "outputFile": "tools/social-engine/output/sololeveling_sung-jinwoo_character-journey_en.mp4",
+      "manifestFile": "tools/social-engine/output/sololeveling_sung-jinwoo_character-journey_en.manifest.json",
+      "sourceFile": "0111-sololeveling_sung-jinwoo_character-journey_en.json",
+      "durationSeconds": 33,
+      "attempts": 1,
+      "lastError": null,
+      "artifact": {
+        "name": "animapverse-social-render-52229244271-1",
+        "runId": "52229244271",
+        "runAttempt": "1",
+        "runUrl": "https://github.com/LucaSartorio/MindMapsAnime/actions/runs/52229244271",
+        "video": "videos/sololeveling_sung-jinwoo_character-journey_en.mp4",
+        "manifest": "manifests/sololeveling_sung-jinwoo_character-journey_en.manifest.json",
+        "sha256": "d030051c23d65247a98ae8179e1397f38b0b7c2756db665d0acff8410b2825ac",
+        "cover": "covers/sololeveling_sung-jinwoo_character-journey_en.cover.png",
+        "expiresAt": "2027-01-27T05:10:36.171Z"
+      },
+      "social": {
+        "contentType": "character-journey",
+        "animes": [
+          "sololeveling"
+        ],
+        "characters": [
+          "sololeveling:sung-jinwoo"
+        ],
+        "characterNames": [
+          "Sung Jinwoo"
+        ],
+        "part": null,
+        "partCount": null,
+        "hookType": "curiosity",
+        "hookId": "cj-curiosity-1",
+        "hook": "Sung Jinwoo's journey is bigger than you remember.",
+        "ctaType": "comment-missed-location",
+        "cta": "Which location did we miss?",
+        "durationSeconds": 33,
+        "selection": {
+          "mode": "coldstart",
+          "score": 91.77,
+          "seed": "feed105:character-versus:dragonball:piccolo-vs-blackclover-asta@en:samples0"
+        },
+        "platformMetadata": {
+          "instagramCaption": "Sung Jinwoo's journey is bigger than you remember.\n\nSung Jinwoo's journey across Solo Leveling: 7 places on the world map.\n\nWhich location did we miss? 👇\n\nSave it for your next rewatch.\n\n#sololeveling #sungjinwoo #anime #animemap #AniMapVerse",
+          "tiktokCaption": "Sung Jinwoo's journey is bigger than you remember. Which location did we miss? 👇 #sololeveling #sungjinwoo #anime #animemap #AniMapVerse",
+          "youtubeTitle": "Every Place Sung Jinwoo Visited 🗺️ | Solo Leveling Journey",
+          "youtubeDescription": "Sung Jinwoo's journey is bigger than you remember.\n\nSung Jinwoo's journey across Solo Leveling: 7 places on the world map.\n\nWhich location did we miss? 👇\n\nInteractive map: https://animapverse.com/en/solo-leveling/characters/sung-jinwoo\n\n#sololeveling #sungjinwoo #anime",
+          "facebookCaption": "Sung Jinwoo's journey is bigger than you remember.\n\nSung Jinwoo's journey across Solo Leveling: 7 places on the world map.\n\nWhich location did we miss? 👇\n\nInteractive map: https://animapverse.com/en/solo-leveling/characters/sung-jinwoo",
+          "hashtags": [
+            "#sololeveling",
+            "#sungjinwoo",
+            "#anime",
+            "#animemap",
+            "#AniMapVerse"
+          ],
+          "youtube": {
+            "madeForKids": false
+          },
+          "madeForKids": false
+        }
+      },
+      "publicationStatus": "notPublished",
+      "publishedAt": null,
+      "platforms": []
+    },
     "character-versus:attackontitan:mikasa-ackerman-vs-blackclover-noelle-silva@en": {
       "renderId": "character-versus:attackontitan:mikasa-ackerman-vs-blackclover-noelle-silva@en",
       "contentId": "character-versus:attackontitan:mikasa-ackerman-vs-blackclover-noelle-silva",
