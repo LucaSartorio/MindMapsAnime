@@ -1,0 +1,31 @@
+{
+  "receiptId": "onepiece_roronoa-zoro-vs-fullmetalalchemist-alphonse-elric_character-versus_en.tiktok.scheduled.6654d5e249a3",
+  "outcome": "applied",
+  "transition": {
+    "from": "notScheduled",
+    "to": "scheduled"
+  },
+  "note": null,
+  "appliedAt": "2026-12-28T16:28:14.060Z",
+  "sourceFile": "20261228T161658Z-onepiece_roronoa-zoro-vs-fullmetalalchemist-alphonse-elric_character-versus_en-tiktok-scheduled.json",
+  "run": {
+    "runId": "52336855547",
+    "runAttempt": "1",
+    "runUrl": "https://github.com/LucaSartorio/MindMapsAnime/actions/runs/52336855547",
+    "workflow": "Social publication state"
+  },
+  "receipt": {
+    "receiptVersion": 1,
+    "renderId": "character-versus:onepiece:roronoa-zoro-vs-fullmetalalchemist-alphonse-elric@en",
+    "platform": "tiktok",
+    "provider": "metricool",
+    "status": "scheduled",
+    "scheduledFor": "2026-12-28T20:00:00+01:00",
+    "providerPostId": "490305247",
+    "providerPostUuid": "-5569795743283655682",
+    "plannerUrl": "https://app.metricool.com/planner/calendar?blogId=6468337&openWithPostUuid=-5569795743283655682",
+    "recordedAt": "2026-12-28T17:16:58+01:00",
+    "recordedBy": "chatgpt-work-publishing-agent",
+    "notes": "Verified narrated distribution derivative: am_fenrir SUCCESS/PASS; original CI H264 stream unchanged. Same derivative on all target platforms; provider PENDING confirmed."
+  }
+}

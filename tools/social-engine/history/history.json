@@ -12171,7 +12171,7 @@
       "segment": null,
       "segmentFingerprint": null,
       "createdAt": "2026-12-28T15:05:15.334Z",
-      "updatedAt": "2026-12-28T15:06:14.916Z",
+      "updatedAt": "2026-12-28T16:28:14.060Z",
       "renderStatus": "rendered",
       "renderedAt": "2026-12-28T15:06:14.916Z",
       "outputFile": "tools/social-engine/output/onepiece_roronoa-zoro-vs-fullmetalalchemist-alphonse-elric_character-versus_en.mp4",
@@ -12239,9 +12239,86 @@
           "madeForKids": false
         }
       },
-      "publicationStatus": "notPublished",
+      "publicationStatus": "scheduled",
       "publishedAt": null,
-      "platforms": []
+      "platforms": [
+        {
+          "platform": "instagram",
+          "provider": "metricool",
+          "status": "scheduled",
+          "scheduledFor": "2026-12-28T20:00:00+01:00",
+          "scheduledAt": "2026-12-28T17:16:58+01:00",
+          "publishedAt": null,
+          "failedAt": null,
+          "providerPostId": "490305025",
+          "providerPostUuid": "-6554784580186125593",
+          "plannerUrl": "https://app.metricool.com/planner/calendar?blogId=6468337&openWithPostUuid=-6554784580186125593",
+          "publicUrl": null,
+          "lastError": null,
+          "attempts": 1,
+          "receipts": [
+            "onepiece_roronoa-zoro-vs-fullmetalalchemist-alphonse-elric_character-versus_en.instagram.scheduled.7d64bc5e3806"
+          ],
+          "updatedAt": "2026-12-28T16:28:14.060Z"
+        },
+        {
+          "platform": "facebook",
+          "provider": "metricool",
+          "status": "scheduled",
+          "scheduledFor": "2026-12-28T20:00:00+01:00",
+          "scheduledAt": "2026-12-28T17:16:58+01:00",
+          "publishedAt": null,
+          "failedAt": null,
+          "providerPostId": "490305082",
+          "providerPostUuid": "-1476760247719803494",
+          "plannerUrl": "https://app.metricool.com/planner/calendar?blogId=6468337&openWithPostUuid=-1476760247719803494",
+          "publicUrl": null,
+          "lastError": null,
+          "attempts": 1,
+          "receipts": [
+            "onepiece_roronoa-zoro-vs-fullmetalalchemist-alphonse-elric_character-versus_en.facebook.scheduled.478e6aa8ac23"
+          ],
+          "updatedAt": "2026-12-28T16:28:14.060Z"
+        },
+        {
+          "platform": "tiktok",
+          "provider": "metricool",
+          "status": "scheduled",
+          "scheduledFor": "2026-12-28T20:00:00+01:00",
+          "scheduledAt": "2026-12-28T17:16:58+01:00",
+          "publishedAt": null,
+          "failedAt": null,
+          "providerPostId": "490305247",
+          "providerPostUuid": "-5569795743283655682",
+          "plannerUrl": "https://app.metricool.com/planner/calendar?blogId=6468337&openWithPostUuid=-5569795743283655682",
+          "publicUrl": null,
+          "lastError": null,
+          "attempts": 1,
+          "receipts": [
+            "onepiece_roronoa-zoro-vs-fullmetalalchemist-alphonse-elric_character-versus_en.tiktok.scheduled.6654d5e249a3"
+          ],
+          "updatedAt": "2026-12-28T16:28:14.060Z"
+        },
+        {
+          "platform": "youtube",
+          "provider": "metricool",
+          "status": "scheduled",
+          "scheduledFor": "2026-12-28T20:00:00+01:00",
+          "scheduledAt": "2026-12-28T17:16:58+01:00",
+          "publishedAt": null,
+          "failedAt": null,
+          "providerPostId": "490305168",
+          "providerPostUuid": "-4695622180321670553",
+          "plannerUrl": "https://app.metricool.com/planner/calendar?blogId=6468337&openWithPostUuid=-4695622180321670553",
+          "publicUrl": null,
+          "lastError": null,
+          "attempts": 1,
+          "receipts": [
+            "onepiece_roronoa-zoro-vs-fullmetalalchemist-alphonse-elric_character-versus_en.youtube.scheduled.fc0c51499485"
+          ],
+          "updatedAt": "2026-12-28T16:28:14.060Z"
+        }
+      ]
     },
     "character-versus:onepiece:sanji-vs-blackclover-yami-sukehiro@en": {
       "renderId": "character-versus:onepiece:sanji-vs-blackclover-yami-sukehiro@en",
