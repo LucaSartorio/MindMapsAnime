@@ -1,0 +1,18 @@
+{
+  "$schema": "../../schemas/social-content.schema.json",
+  "template": "characterJourney",
+  "anime": "sololeveling",
+  "subject": "sung-jinwoo",
+  "locale": "en",
+  "hook": "Sung Jinwoo's journey is bigger than you remember.",
+  "hookType": "curiosity",
+  "hookId": "cj-curiosity-1",
+  "cta": "Which location did we miss?",
+  "ctaType": "comment-missed-location",
+  "selection": {
+    "mode": "coldstart",
+    "score": 91.77,
+    "seed": "feed105:character-versus:dragonball:piccolo-vs-blackclover-asta@en:samples0"
+  },
+  "notes": "growth selector (coldstart): coldstart: novelty +22.5, jitter +5.3; +12 main character; +2 format below its target share (45% < 50%)"
+}
