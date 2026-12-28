@@ -321,7 +321,7 @@ export function TopNav() {
         )}
 
         {/* DESTRA: ricerca + utility compatte + lingua + menu mobile. */}
-        <div className="ml-[var(--hdr-gap)] flex shrink-0 items-center gap-1">
+        <div className="ml-[var(--hdr-gap)] flex shrink-0 items-center gap-1 max-md:ml-auto">
           {/* Ricerca unica: lente in ogni pagina (home e mondi). */}
             <div ref={searchRef} className="md:relative">
               <button

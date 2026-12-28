@@ -1391,6 +1391,19 @@ async function main() {
       }
       console.log(`${headerFailures ? '✗' : '✓'} header responsive: ${cases.length} route × 6 viewport verificate`);
 
+      // Sotto md le tab sono fuori dalla barra: le utility stanno comunque al bordo destro.
+      const adrift: string[] = [];
+      for (const width of [320, 390, 640]) {
+        await hp.setViewportSize({ width, height: 800 });
+        for (const path of ['/it', '/it/one-piece']) {
+          await hp.goto(`${BASE}${path}`, { waitUntil: 'networkidle', timeout: 30_000 });
+          const gap = await hp.evaluate(() => innerWidth - document.querySelector('header')!.firstElementChild!.lastElementChild!.getBoundingClientRect().right);
+          if (gap < 0 || gap > 24) adrift.push(`${path} ${width}px: ${Math.round(gap)}px dal bordo`);
+        }
+      }
+      if (adrift.length) failures += 1;
+      console.log(`${adrift.length ? '✗' : '✓'} header mobile allineato a destra ${adrift.join(', ')}`);
+
       // Selettore anime: da una scheda porta SEMPRE alla Panoramica del nuovo mondo.
       await hp.setViewportSize({ width: 1440, height: 900 });
       await hp.goto(`${BASE}/it/one-piece/characters/monkey-d-luffy`, { waitUntil: 'networkidle', timeout: 30_000 });
