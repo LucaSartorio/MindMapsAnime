@@ -10,13 +10,14 @@ import { MapStage } from '../../components/MapStage';
 import { Reveal } from '../../components/Reveal';
 import { RouteLayer } from '../../components/RouteLayer';
 import { CountUp, VersusBars } from '../../components/Versus';
-import { cameraAt, clampToMap, fitCamera, keepInView, toScreen, type CameraKey } from '../../lib/camera';
+import { cameraAt, toScreen } from '../../lib/camera';
 import { easeInOut, lerp, progress } from '../../lib/easing';
-import { fillTemplate } from '../../config/copy';
+import { countArcs, fillTemplate } from '../../config/copy';
 import { fitFontSize, useBrandFonts } from '../../lib/fonts';
-import { boundsOf, buildLeg } from '../../lib/geometry';
+import { buildLeg } from '../../lib/geometry';
 import { accentText, COLORS, FONTS, SAFE } from '../../lib/theme';
 import type { Span } from '../characterJourney/timeline';
+import { buildSideCamera } from './camera';
 import { planVersus } from './timeline';
 import type { CharacterVersusData, CharacterVersusProps, VersusSide } from './types';
 
@@ -24,24 +25,12 @@ export function versusVideoText(d: CharacterVersusData): string {
   return [d.hook, d.cta, d.siteLabel, ...Object.values(d.copy), ...[d.a, d.b].flatMap((s) => [s.name, s.worldTitle, s.map.name, String(s.places)]), 'VS'].join(' ');
 }
 
-const BOX = { w: 780, h: 760, fy: 900 };
-const SAFE_BOX = { left: 140, right: 940, top: 560, bottom: 1300 };
-
 /** One side: its world map, the journey drawn quickly, the places counter. */
 function SideScene({ side, span, copy }: { side: VersusSide; span: Span; copy: CharacterVersusData['copy'] }) {
   const frame = useCurrentFrame();
   const { width } = useVideoConfig();
   const legs = useMemo(() => side.route.slice(1).map((p, i) => buildLeg(side.route[i], p)), [side.route]);
-  const keys = useMemo<CameraKey[]>(() => {
-    const overview = { x: side.map.width / 2, y: side.map.height / 2, zoom: (width / side.map.width) * 1.1, fy: 900 };
-    const fitted = fitCamera(boundsOf(side.route), BOX, [overview.zoom * 1.02, 2.2]);
-    const framed = keepInView(clampToMap(fitted, side.map, { width, top: 420, bottom: 1640 }), side.route, SAFE_BOX, width);
-    return [
-      { frame: span.start, cam: overview },
-      { frame: span.start + 18, cam: framed, easing: easeInOut },
-      { frame: span.end, cam: { ...framed, zoom: framed.zoom * 1.05 }, easing: (t) => t },
-    ];
-  }, [side, span, width]);
+  const keys = useMemo(() => buildSideCamera(side, span, width), [side, span, width]);
   if (frame < span.start || frame >= span.end) return null;
   const camera = cameraAt(keys, frame);
   const draw = span.end - span.start - 40;
@@ -85,14 +74,14 @@ export function CharacterVersus({ data }: CharacterVersusProps) {
   const plan = useMemo(() => planVersus(data.durationSeconds, fps), [data.durationSeconds, fps]);
   const { a, b, copy } = data;
   const winnerSide = data.winner === 'a' ? a : data.winner === 'b' ? b : null;
-  const entry = (s: VersusSide, isWinner: boolean) => ({ name: s.name, world: s.worldTitle, value: s.places, secondary: `${s.arcs} ${copy.arcs}`, accent: s.accent, winner: isWinner });
+  const entry = (s: VersusSide, isWinner: boolean) => ({ name: s.name, world: s.worldTitle, value: s.places, secondary: countArcs(s.arcs, copy), accent: s.accent, winner: isWinner });
   const revealTitle = winnerSide ? fillTemplate(copy.wins, { name: winnerSide.name }) : copy.tie;
   const loser = data.winner === 'a' ? b : a;
   const detail = winnerSide
     ? data.decidedBy === 'places'
       ? `${winnerSide.places} ${copy.places} vs ${loser.places}`
-      : `${winnerSide.arcs} ${copy.arcs} vs ${loser.arcs}`
-    : `${a.places} ${copy.places} · ${a.arcs} ${copy.arcs}`;
+      : `${countArcs(winnerSide.arcs, copy)} vs ${loser.arcs}`
+    : `${a.places} ${copy.places} · ${countArcs(a.arcs, copy)}`;
 
   return (
     <AbsoluteFill style={{ backgroundColor: COLORS.ink950, fontFamily: FONTS.sans }}>

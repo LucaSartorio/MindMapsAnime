@@ -1,6 +1,7 @@
 import { VERTICAL_FORMAT } from '../../config/defaults';
 import { counted, entity, fromBank, scene, verbatim } from '../../narration/story';
 import type { StoryPlan } from '../../narration/types';
+import { versusAreas } from './areas';
 import { planVersus } from './timeline';
 import type { CharacterVersusData, VersusSide } from './types';
 
@@ -59,6 +60,7 @@ export function versusStory(data: CharacterVersusData): StoryPlan {
       ),
       scene('cta', 'cta', plan.cta, verbatim('cta', data.cta), { speechFloor: plan.cta.start - f(1), speechEnd: plan.total - f(0.1), sources: ['request.cta'] }),
     ],
+    areas: versusAreas(data, plan),
     guard: {
       reason: 'outcome',
       untilFrame: plan.reveal.start,

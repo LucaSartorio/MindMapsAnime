@@ -2,6 +2,7 @@ import { createHash } from 'node:crypto';
 import { existsSync, readFileSync, rmSync } from 'node:fs';
 import path from 'node:path';
 import { buildCoverPrompt } from '../creative/coverPrompt';
+import { onScreen } from '../narration/areas';
 import { LINE_GAP_SECONDS, narrate } from '../narration/engine';
 import { subtitleTrack } from '../narration/subtitles';
 import { revealFrameOf } from '../narration/sync';
@@ -89,6 +90,7 @@ export function buildStoryOutputs(plan: PlannedContent, video: VideoRef | null):
         sources: s.sources,
         text: byId.get(s.id)?.text ?? null,
       })),
+      areas: story.areas.filter(onScreen),
       narration: { status: narration.status, scriptChecksum: checksum, issues: narration.issues },
       subtitles: narration.status === 'valid' ? subtitleTrack(narration.segments, story.guard) : null,
     }),

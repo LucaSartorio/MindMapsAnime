@@ -5,6 +5,7 @@ export type VersusCopy = {
   formatLabel: string;
   kicker: string;
   places: string;
+  arc: string;
   arcs: string;
   wins: string;
   tie: string;

@@ -11,22 +11,19 @@ import { Countdown, StepDots } from '../../components/Progress';
 import { Reveal } from '../../components/Reveal';
 import { RouteLayer } from '../../components/RouteLayer';
 import { StopCard } from '../../components/StopCard';
-import { cameraAt, clampToMap, fitCamera, keepInView, type CameraKey } from '../../lib/camera';
+import { cameraAt } from '../../lib/camera';
 import { easeInOut, fadeWindow, lerp, progress } from '../../lib/easing';
 import { useBrandFonts } from '../../lib/fonts';
-import { boundsOf, buildLeg } from '../../lib/geometry';
+import { buildLeg } from '../../lib/geometry';
 import { COLORS, FONTS, SAFE } from '../../lib/theme';
 import { Kicker } from '../../components/Kicker';
+import { buildGuessCamera } from './camera';
 import { planGuess } from './timeline';
 import type { GuessCharacterData, GuessCharacterProps } from './types';
 
 export function guessVideoText(d: GuessCharacterData): string {
   return [d.hook, d.cta, d.siteLabel, d.pageLabel, d.world.title, d.answer.name, d.answer.tagline ?? '', ...Object.values(d.copy), ...d.places.flatMap((p) => [p.name, p.region ?? ''])].join(' ');
 }
-
-/** Clue framing: all clue pins inside the map band above the clue card. */
-const BOX = { w: 760, h: 700, fy: 800 };
-const SAFE_BOX = { left: 150, right: 930, top: 420, bottom: 1180 };
 
 /**
  * GuessCharacter — hook → places revealed one by one on the world map (clue
@@ -41,17 +38,7 @@ export function GuessCharacter({ data }: GuessCharacterProps) {
   const plan = useMemo(() => planGuess(data.durationSeconds, fps, data.places.length), [data.durationSeconds, fps, data.places.length]);
   const points = useMemo(() => data.places.map((p) => p.point), [data.places]);
   const legs = useMemo(() => points.slice(1).map((p, i) => buildLeg(points[i], p)), [points]);
-  const keys = useMemo<CameraKey[]>(() => {
-    const overview = { x: data.map.width / 2, y: data.map.height / 2, zoom: (width / data.map.width) * 1.1, fy: 900 };
-    const fitted = fitCamera(boundsOf(points), BOX, [overview.zoom * 1.05, 2.4]);
-    const framed = keepInView(clampToMap(fitted, data.map, { width, top: 330, bottom: 1640 }), points, SAFE_BOX, width);
-    return [
-      { frame: 0, cam: overview },
-      { frame: plan.clues[0].start + 12, cam: framed, easing: easeInOut },
-      { frame: plan.think.end, cam: { ...framed, zoom: framed.zoom * 1.06 }, easing: (t) => t },
-      { frame: plan.reveal.start + 20, cam: { ...framed, zoom: framed.zoom * 0.92 }, easing: easeInOut },
-    ];
-  }, [data.map, points, plan, width]);
+  const keys = useMemo(() => buildGuessCamera(points, data.map, plan, width), [data.map, points, plan, width]);
   const camera = cameraAt(keys, frame);
   const reveal = progress(frame, plan.hook.end - 8, 18, easeInOut);
   const clueIndex = plan.clues.reduce((acc, s, i) => (frame >= s.start ? i : acc), -1);
