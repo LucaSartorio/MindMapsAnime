@@ -121,7 +121,7 @@ export function buildPlatformMetadata(f: SocialFacts, hook: string, ctaType: Cta
       break;
     case 'character-versus':
       youtubeTitle = `${f.characterNames[0]} vs ${f.characterNames[1]}: Who Travelled More? ${emoji}`;
-      summary = `${f.characterNames[0]} (${f.animeTitles[0]}) vs ${f.characterNames[1]} (${f.animeTitles[1] ?? f.animeTitles[0]}): every place on the map, one winner.`;
+      summary = `${f.characterNames[0]} (${f.animeTitles[0]}) vs ${f.characterNames[1]} (${f.animeTitles[1] ?? f.animeTitles[0]}): who visited more places on the map?`;
       break;
     default:
       youtubeTitle = `Every Place ${name} Visited ${emoji} | ${anime} Journey${partLabel ? ` ${partLabel.replace('/', ' of ')}` : ''}`;

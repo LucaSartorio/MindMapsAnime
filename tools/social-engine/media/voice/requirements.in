@@ -1,0 +1,7 @@
+# Voice worker of the social media engine. The five packages below decide the audio: keep them in step with
+# PYTHON_PACKAGES in media/config.ts. requirements.txt = every package with its hashes (npm run social:media -- setup).
+kokoro-onnx==0.7.0
+onnxruntime==1.32.0
+numpy==2.5.5
+phonemizer==3.6.0
+espeakng-loader==0.2.4

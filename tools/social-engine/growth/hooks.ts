@@ -49,7 +49,7 @@ export const HOOK_BANK: HookTemplate[] = [
 export type HookChoice = { hookId: string; hookType: HookType; hook: string };
 
 export function fillHook(t: HookTemplate, vars: Record<string, string>): string | null {
-  const text = fillTemplate(t.text, vars);
+  const text = fillTemplate(t.text, vars).replace(/\b1 story arcs\b/, '1 story arc');
   if (/\{\w+\}/.test(text) || text.length > MAX_HOOK_CHARS) return null;
   return text;
 }

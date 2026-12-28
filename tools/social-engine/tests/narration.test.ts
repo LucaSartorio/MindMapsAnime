@@ -1,10 +1,12 @@
 /** Unified story + narration engine + cover prompt, on fixtures and on EVERY content of the catalog. */
 import assert from 'node:assert/strict';
+import { VIDEO_COPY, countArcs } from '../config/copy';
 import type { SocialVideoConfig } from '../config/types';
 import { PROMPT_START, buildCoverPrompt } from '../creative/coverPrompt';
 import { availableWorldSlugs, loadWorld } from '../data/world';
 import { ctaOptions } from '../growth/ctas';
-import { hookOptions, type HookRole } from '../growth/hooks';
+import { fillHook, HOOK_BANK, hookOptions, type HookRole } from '../growth/hooks';
+import { buildPlatformMetadata } from '../growth/metadata';
 import { LINE_GAP_SECONDS, narrate } from '../narration/engine';
 import { estimateSeconds, tidy, toSpeech, unpronounceable } from '../narration/speech';
 import { wordsOf } from '../narration/story';
@@ -170,7 +172,7 @@ await test('level on places → arcs decide; level on both → a tie', async () 
 
 section('validation & fallbacks');
 const oneScene = (text: string, seconds: number): StoryPlan => ({
-  contentType: 'test', locale: 'en', fps: 30, totalFrames: seconds * 30, guard: null,
+  contentType: 'test', locale: 'en', fps: 30, totalFrames: seconds * 30, areas: [], guard: null,
   brief: { subjects: [], era: [], events: [], settings: [], mapNames: [], part: null },
   scenes: [{ id: 'hook', type: 'hook', window: { start: 0, end: seconds * 30 }, speechFloor: 0, speechEnd: seconds * 30, speechLimit: seconds * 30, line: { kind: 'verbatim', source: 'hook', text }, required: true, entities: [], sources: [] }],
 });
@@ -269,4 +271,17 @@ await test('every producible content has a valid script with every hook and CTA 
   }
   assert.ok(scripts > 1000);
   assert.deepEqual(failures.slice(0, 5), [], `${failures.length}/${scripts} scripts`);
+});
+
+section('wording on screen and in captions');
+await test('one arc is singular on screen and in the hook; a versus caption never promises a winner', () => {
+  assert.equal(countArcs(1, VIDEO_COPY.en), '1 story arc');
+  assert.equal(countArcs(3, VIDEO_COPY.en), '3 story arcs');
+  assert.equal(countArcs(1, VIDEO_COPY.it), '1 arco narrativo');
+  const hook = HOOK_BANK.find((h) => h.text.includes('story arcs'))!;
+  const vars = { character: 'Choso', anime: 'Jujutsu Kaisen', places: '4', count: '4' };
+  assert.match(fillHook(hook, { ...vars, arcs: '1' })!, /\b1 story arc\b(?!s)/);
+  assert.match(fillHook(hook, { ...vars, arcs: '11' })!, /11 story arcs/);
+  const metadata = buildPlatformMetadata({ contentType: 'character-versus', animes: ['naruto', 'bleach'], animeTitles: ['Naruto', 'Bleach'], characterNames: ['A', 'B'], part: null, partCount: null, places: null, pageUrl: 'https://animapverse.com/en', spoilerFree: false }, 'Who travelled more?', null);
+  assert.ok(!/winner/i.test(JSON.stringify(metadata)));
 });

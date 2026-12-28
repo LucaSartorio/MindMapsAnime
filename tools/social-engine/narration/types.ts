@@ -1,4 +1,5 @@
 import type { VideoLocale } from '../config/types';
+import type { ScreenArea } from './areas';
 
 /**
  * The story of a video: ONE plan, derived by each template from the data and the timeline that
@@ -66,6 +67,8 @@ export type StoryPlan = {
   fps: number;
   totalFrames: number;
   scenes: StoryScene[];
+  /** Parts of the frame the scenes already use (subtitles go elsewhere). */
+  areas: ScreenArea[];
   guard: StoryGuard | null;
   brief: StoryBrief;
 };

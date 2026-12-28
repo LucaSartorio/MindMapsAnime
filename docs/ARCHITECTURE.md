@@ -777,8 +777,13 @@ CONTENT → PUBLISH → ANALYTICS → PERFORMANCE → SELECTION + DIVERSITY RULE
 
 **STORY & NARRATION** (docs/SOCIAL_NARRATION_CONTRACT.md) — each template maps its resolved data + scene timeline to one
 `story`; from it the engine writes a deterministic English narration script (per scene, spoiler-guarded), a narrative
-timeline with the subtitle model (no invented timings) and a cover prompt, next to every MP4. Text only: voice, subtitles
-and artistic covers are made elsewhere, and a missing script never fails a video.
+timeline with the subtitle model (no invented timings) and a cover prompt, next to every MP4. Text only; a missing script
+never fails a video.
+
+**VOICE & SUBTITLES** (docs/SOCIAL_MEDIA_ENGINE.md) — `media/` + `social:media`: from a finished render, a local Kokoro
+voice, word times returned by the model, SRT/ASS and two derivatives (narrated; narrated + burned subtitles) with a
+validation report. A separate, manual step: no workflow or automation calls it, the original MP4 is only read, and the
+subtitled derivative is not approved for distribution.
 
 **SOCIAL ENGINE ARCHITECTURE** — `data` (site datasets, read-only) → `social:catalog` (`catalog/catalog.json`:
 what's really renderable + history status) → [future agent, not connected] → JSON requests in

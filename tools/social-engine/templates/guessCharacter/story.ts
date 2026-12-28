@@ -1,6 +1,7 @@
 import { VERTICAL_FORMAT } from '../../config/defaults';
 import { counted, entity, fromBank, pad, scene, verbatim, wordsOf } from '../../narration/story';
 import type { StoryPlan } from '../../narration/types';
+import { guessAreas } from './areas';
 import { planGuess } from './timeline';
 import type { GuessCharacterData } from './types';
 
@@ -47,6 +48,7 @@ export function guessStory(data: GuessCharacterData): StoryPlan {
       ),
       scene('cta', 'cta', plan.cta, verbatim('cta', data.cta), { speechFloor: plan.cta.start - f(1), speechEnd: plan.total - f(0.1), sources: ['request.cta'] }),
     ],
+    areas: guessAreas(data, plan),
     guard: {
       reason: 'answer',
       untilFrame: plan.reveal.start,

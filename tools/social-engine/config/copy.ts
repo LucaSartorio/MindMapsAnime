@@ -12,6 +12,8 @@ export type VideoCopy = {
   mapKicker: string;
   stop: string;
   stops: string;
+  /** One arc / more arcs ("1 story arc", "3 story arcs"): use `countArcs`. */
+  arc: string;
   arcs: string;
   keyLocations: string;
   start: string;
@@ -37,6 +39,7 @@ export const VIDEO_COPY: Record<VideoLocale, VideoCopy> = {
     mapKicker: 'The map',
     stop: 'Stop',
     stops: 'stops',
+    arc: 'story arc',
     arcs: 'story arcs',
     keyLocations: 'Key locations',
     start: 'Start',
@@ -58,6 +61,7 @@ export const VIDEO_COPY: Record<VideoLocale, VideoCopy> = {
     mapKicker: 'La mappa',
     stop: 'Tappa',
     stops: 'tappe',
+    arc: 'arco narrativo',
     arcs: 'archi narrativi',
     keyLocations: 'Luoghi chiave',
     start: 'Inizio',
@@ -75,6 +79,9 @@ export const VIDEO_COPY: Record<VideoLocale, VideoCopy> = {
 };
 
 /** Fills `{key}` placeholders. Unknown keys are left untouched. */
+/** "1 story arc" / "3 story arcs", from the copy of a template. */
+export const countArcs = (n: number, copy: { arc: string; arcs: string }): string => `${n} ${n === 1 ? copy.arc : copy.arcs}`;
+
 export function fillTemplate(template: string, vars: Record<string, string>): string {
   return template.replace(/\{(\w+)\}/g, (match, key: string) => vars[key] ?? match);
 }

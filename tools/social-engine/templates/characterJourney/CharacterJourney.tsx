@@ -11,6 +11,7 @@ import { LocationMarker } from '../../components/LocationMarker';
 import { MapStage } from '../../components/MapStage';
 import { RouteLayer } from '../../components/RouteLayer';
 import { StopCard } from '../../components/StopCard';
+import { countArcs } from '../../config/copy';
 import { cameraAt, toScreen } from '../../lib/camera';
 import { easeInOut, fadeWindow, lerp, progress } from '../../lib/easing';
 import { fitFontSize, useBrandFonts } from '../../lib/fonts';
@@ -84,7 +85,7 @@ export function CharacterJourney({ data }: CharacterJourneyProps) {
     });
   }, [cameraKeys, plan, fps, data.highlights, data.stops, points, width]);
   // "0 story arcs" says nothing: the arcs count only appears when the data has arcs.
-  const statsLine = [`${data.stats.stops} ${copy.stops}`, ...(data.stats.arcs > 0 ? [`${data.stats.arcs} ${copy.arcs}`] : [])].join(' · ');
+  const statsLine = [`${data.stats.stops} ${copy.stops}`, ...(data.stats.arcs > 0 ? [countArcs(data.stats.arcs, copy)] : [])].join(' · ');
   const screen = points.map((p) => toScreen(camera, p, width));
   // Paint order: in the recap, key stops go on top of other pins at the same place.
   const markerOrder = points.map((_, i) => i).sort((a, b) => (inRecap ? Number(highlightSet.has(a)) - Number(highlightSet.has(b)) : 0) || a - b);

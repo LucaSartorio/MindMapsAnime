@@ -1,6 +1,7 @@
 import { VERTICAL_FORMAT } from '../../config/defaults';
 import { counted, entity, fromBank, pad, scene, verbatim, wordsOf, wordsWithin } from '../../narration/story';
 import type { StoryPlan, StoryScene } from '../../narration/types';
+import { journeyAreas } from './areas';
 import { planJourney } from './timeline';
 import type { CharacterJourneyData, JourneyStopView } from './types';
 
@@ -107,6 +108,7 @@ export function journeyStory(data: CharacterJourneyData): StoryPlan {
     fps,
     totalFrames: plan.total,
     scenes,
+    areas: journeyAreas(data, plan),
     guard: null,
     brief: {
       subjects: [{ name: character.name, world: world.title }],
