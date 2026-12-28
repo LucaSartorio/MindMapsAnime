@@ -39,6 +39,9 @@ export const REFERENCE_VOICE = { engine: 'kokoro-onnx', name: 'am_fenrir', speed
 
 /** The MP4 a script was written for (path inside the artifact). */
 export type VideoRef = { file: string; sha256: string };
+/** Reference of an MP4 already on disk, null when there is none. */
+export const videoRefOf = (video: string): VideoRef | null =>
+  existsSync(video) ? { file: `videos/${path.basename(video)}`, sha256: sha256(readFileSync(video)) } : null;
 export const sha256 = (data: string | Buffer): string => createHash('sha256').update(data).digest('hex');
 const seconds = (frames: number, fps: number) => Math.round((frames / fps) * 1000) / 1000;
 const json = (value: unknown) => `${JSON.stringify(value, null, 2)}\n`;

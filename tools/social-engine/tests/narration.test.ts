@@ -36,6 +36,7 @@ await test('written text becomes speakable text', () => {
   assert.equal(toSpeech('Only real Hunter x Hunter fans know.', 'en'), 'Only real Hunter Hunter fans know.');
   assert.equal(toSpeech('Alabasta → Water 7 · “Enies Lobby” (1/2)', 'en'), 'Alabasta to Water 7, Enies Lobby');
   assert.equal(toSpeech('Where next? 🔥 Fire & ice', 'en'), 'Where next? Fire and ice');
+  assert.equal(toSpeech('Only 1% know place #3 + more', 'en'), 'Only 1 percent know place number 3 plus more');
   assert.equal(tidy('It ends!.'), 'It ends!');
   assert.equal(tidy('(only parentheses)'), 'only parentheses');
   assert.deepEqual(unpronounceable('Kyōraku, Bazz-B: 12 places!'), []);
@@ -148,6 +149,7 @@ await test('winner only at the reveal, with the computed numbers', async () => {
   assert.deepEqual(reveal.text.match(/\d+/g)?.map(Number), [win.places, lose.places]);
   for (const s of segments.filter((x) => x.window.start < r.story.guard!.untilFrame && x.type !== 'hook')) assert.equal(guardHit(s.text, r.story.guard!), null);
   assert.ok(!/strong|power|defeat|fight/i.test(spoken(segments)));
+  assert.equal(guardHit("You won't believe this", r.story.guard!), null);
   const spoiler = narrate({ ...r.story, scenes: r.story.scenes.map((s) => (s.id === 'hook' ? { ...s, line: { kind: 'verbatim' as const, source: 'hook' as const, text: `${win.name} wins this one.` } } : s)) }, 'v');
   assert.equal(spoiler.issues[0]?.code, 'early-reveal');
 });

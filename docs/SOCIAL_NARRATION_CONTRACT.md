@@ -40,7 +40,7 @@ rewrites past files.
 | `scriptVersion`, `narrationEngineVersion` | shape of the file · generator |
 | `renderId`, `contentId`, `contentType`, `language` | what it belongs to |
 | `checksum` | sha256 of words + timing limits (independent of the MP4) |
-| `video` | `{ file, sha256 }` of the MP4 in the artifact; `null` when written with `--story-only` |
+| `video` | `{ file, sha256 }` of the MP4 in the artifact; `null` when `--story-only` finds no MP4 |
 | `fps`, `totalFrames`, `availableSeconds`, `estimatedSpeechSeconds` | time available · prudent estimate |
 | `referenceVoice` | `kokoro-onnx` · `am_fenrir` · speed 1: the approved voice the estimates are calibrated on |
 | `sync` | `mode: per-segment`, `gapSeconds`, `revealFrame`, `rule` |

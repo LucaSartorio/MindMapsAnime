@@ -29,7 +29,7 @@ const plan = async (dirs: PipelineDirs, input: Record<string, unknown>): Promise
 };
 const ITACHI = { template: 'characterJourney', anime: 'naruto', subject: 'itachi-uchiha' };
 const STEM = 'naruto_itachi-uchiha_character-journey_en';
-const read = (file: string) => JSON.parse(readFileSync(file, 'utf8')) as Record<string, any>; // eslint-disable-line @typescript-eslint/no-explicit-any
+const read = (file: string) => JSON.parse(readFileSync(file, 'utf8')) as Record<string, any>;
 let renders = 0;
 const renderer = (over: Partial<ItemRenderer> = {}): RendererFactory => async () => ({
   async render(p, out) {

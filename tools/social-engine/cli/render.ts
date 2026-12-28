@@ -15,7 +15,7 @@ import { planContent, parseContentRequest, socialMetaFor } from '../pipeline/con
 import { pipelineDirs } from '../pipeline/dirs';
 import { safeJoin } from '../pipeline/fs';
 import { writeManifest } from '../pipeline/manifest';
-import { speechSeconds, writeStoryOutputs } from '../pipeline/storyOutputs';
+import { speechSeconds, videoRefOf, writeStoryOutputs } from '../pipeline/storyOutputs';
 import { ENTRY_POINT, detectBrowserExecutable } from '../render/paths';
 import { createRenderSession } from '../render/session';
 import { templateNames } from '../templates/registry';
@@ -104,7 +104,7 @@ async function main() {
   if (flags['dry-run']) return console.log('\n✔ Config and data are valid (dry run, nothing rendered).\n');
 
   if (flags['story-only']) {
-    const { narration, outputs } = writeStoryOutputs(dirs, plan, outputLocation, null);
+    const { narration, outputs } = writeStoryOutputs(dirs, plan, outputLocation, videoRefOf(outputLocation));
     for (const ref of Object.values(outputs)) if (ref) console.log(`  ✔ ${ref.file}`);
     if (narration.status === 'valid') return console.log(`\n✔ Narration: ${narration.segments.length} lines, ~${speechSeconds(narration)}s of speech in ${plan.resolved.durationSeconds}s.\n`);
     fail(`No valid narration script:\n  - ${narration.issues.map((i) => `${i.sceneId ?? 'script'}: ${i.message}`).join('\n  - ')}`);

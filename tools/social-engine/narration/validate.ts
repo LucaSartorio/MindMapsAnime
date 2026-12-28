@@ -3,7 +3,8 @@ import type { NarrationIssue, NarrationSegment, StoryGuard, StoryPlan } from './
 
 /** Checks of a finished narration, independent of how it was written (also run on every fixture by the tests). */
 
-const words = (s: string) => ` ${s.toLowerCase().normalize('NFD').replace(/\p{M}/gu, '').replace(/[^\p{L}\p{N}]+/gu, ' ').trim()} `;
+// "won't" is not "won"; every other apostrophe splits, so "Mikasa's" still contains "Mikasa".
+const words = (s: string) => ` ${s.toLowerCase().replace(/n['’]t\b/g, 'nt').normalize('NFD').replace(/\p{M}/gu, '').replace(/[^\p{L}\p{N}]+/gu, ' ').trim()} `;
 
 /** First forbidden word heard in a text, or null. */
 export function guardHit(text: string, guard: StoryGuard): string | null {

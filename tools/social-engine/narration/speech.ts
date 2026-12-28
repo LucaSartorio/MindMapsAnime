@@ -29,6 +29,9 @@ const PROFILES: Partial<Record<VideoLocale, SpeechProfile>> = {
       [/\bhunter x hunter\b/gi, 'Hunter Hunter'],
       [/\bvs\b\.?/gi, 'versus'],
       [/\bNo\. ?(?=\d)/g, 'Number '],
+      [/#\s?(?=\d)/g, 'number '],
+      [/(\d)\s?%/g, '$1 percent'],
+      [/\s*\+\s*/g, ' plus '],
       [/\s*&\s*/g, ' and '],
       [/\s*×\s*/g, ' and '],
       [/\s*→\s*/g, ' to '],
@@ -65,6 +68,7 @@ export function tidy(text: string): string {
     .replace(/["“”«»]/g, '')
     .replace(/…/g, '...')
     .replace(/\s+·\s+/g, ', ')
+    .replace(/\.{4,}/g, '...')
     .replace(/\s+/g, ' ')
     .replace(/\s+([,.;:!?])/g, '$1')
     .replace(/([!?])\.(?!\.)/g, '$1')

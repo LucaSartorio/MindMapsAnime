@@ -153,7 +153,7 @@ export async function runBatch(opts: BatchOptions): Promise<BatchResult> {
                 manifest: `manifests/${path.basename(manifestFile)}`,
                 sha256,
                 cover: coverFile ? `covers/${path.basename(coverFile)}` : null,
-                expiresAt: new Date(Date.parse(renderedAt) + a.retentionDays * 86_400_000).toISOString(),
+                expiresAt: new Date(Date.parse(done ? now() : renderedAt) + a.retentionDays * 86_400_000).toISOString(),
               }
             : null,
         });
