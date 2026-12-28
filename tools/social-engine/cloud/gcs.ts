@@ -6,16 +6,16 @@ import { fileSha256, produceFile } from '../media/files';
 import { IntegrityError, objectName, PreconditionError, StoreError, type ObjectStore, type StoredObject } from './store';
 
 /**
- * Cloud Storage through its JSON API: no SDK, no key file. The token comes from the metadata server of Cloud Run (the
- * job's service account); on a developer machine from CLOUDSDK_AUTH_ACCESS_TOKEN (`gcloud auth print-access-token`).
+ * Cloud Storage through its JSON API. Who we are is the business of Google's own library: on Cloud Run the identity of the
+ * job, on a person's machine `gcloud auth application-default login`. No key file, no credential passes through this code.
  * Temporary failures are repeated with growing pauses; everything else is an error at once.
  */
-type Options = { bucket: string; prefix: string; env?: NodeJS.ProcessEnv; fetch?: typeof fetch; pause?: (ms: number) => Promise<void>; log?: (line: string) => void };
+type Authorize = () => Promise<Record<string, string>>;
+type Options = { bucket: string; prefix: string; env?: NodeJS.ProcessEnv; fetch?: typeof fetch; pause?: (ms: number) => Promise<void>; authorize?: Authorize; log?: (line: string) => void };
 type Resource = { name: string; size?: string; generation: string; md5Hash?: string; metadata?: { sha256?: string } };
 
 const ATTEMPTS = 6;
 const CHUNK = 8 * 1024 * 1024; // multiple of 256 KiB, as the resumable protocol asks
-const METADATA = 'http://metadata.google.internal/computeMetadata/v1/instance/service-accounts/default/token';
 const temporary = (status: number) => status === 408 || status === 429 || status >= 500;
 const mime = (name: string) => ({ json: 'application/json', mp4: 'video/mp4', m4a: 'audio/mp4', wav: 'audio/wav', png: 'image/png' })[name.split('.').pop()!] ?? 'text/plain; charset=utf-8';
 
@@ -31,8 +31,20 @@ function fileMd5(file: string): string {
   return hash.digest('base64');
 }
 
+async function googleIdentity(): Promise<Authorize> {
+  const { GoogleAuth } = await import('google-auth-library');
+  const auth = new GoogleAuth({ scopes: ['https://www.googleapis.com/auth/devstorage.read_write'] });
+  return async () => {
+    try {
+      return Object.fromEntries(await auth.getRequestHeaders());
+    } catch (err) {
+      throw new StoreError(`no Google identity: run on Google Cloud, or after "gcloud auth application-default login" (${(err as Error).message})`);
+    }
+  };
+}
+
 export class GcsStore implements ObjectStore {
-  private token: { value: string; until: number } | null = null;
+  private identity: Authorize | null = null;
   private readonly origin: string;
   private readonly emulator: boolean;
   private readonly fetch: typeof fetch;
@@ -55,19 +67,11 @@ export class GcsStore implements ObjectStore {
     return `${this.origin}/storage/v1/b/${this.options.bucket}/o/${encodeURIComponent(this.full(name))}`;
   }
 
-  /** The token never goes to an emulator and never to a log. */
+  /** Headers that prove who we are. An emulator gets none. */
   private async authorization(fresh = false): Promise<Record<string, string>> {
     if (this.emulator) return {};
-    const own = (this.options.env ?? process.env).CLOUDSDK_AUTH_ACCESS_TOKEN;
-    if (own) return { authorization: `Bearer ${own}` };
-    if (fresh || !this.token || this.token.until < Date.now()) {
-      const res = await this.fetch(METADATA, { headers: { 'metadata-flavor': 'Google' }, signal: AbortSignal.timeout(10_000) }).catch(() => null);
-      if (!res) throw new StoreError('no Google credentials: not on Google Cloud and CLOUDSDK_AUTH_ACCESS_TOKEN is not set');
-      if (!res.ok) throw new StoreError(`the metadata server answered ${res.status} to the token request`);
-      const body = (await res.json()) as { access_token: string; expires_in: number };
-      this.token = { value: body.access_token, until: Date.now() + (body.expires_in - 120) * 1000 };
-    }
-    return { authorization: `Bearer ${this.token.value}` };
+    if (fresh || !this.identity) this.identity = this.options.authorize ?? (await googleIdentity());
+    return this.identity();
   }
 
   /** One request, repeated while the failure is temporary. `accept` = statuses the caller handles. */

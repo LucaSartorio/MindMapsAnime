@@ -114,6 +114,7 @@
     "@vitejs/plugin-react": "^4.7.0",
     "autoprefixer": "^10.4.20",
     "axe-core": "^4.12.1",
+    "google-auth-library": "11.4.1",
     "playwright": "^1.56.0",
     "pngjs": "^7.0.0",
     "postcss": "^8.5.35",

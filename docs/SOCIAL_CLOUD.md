@@ -174,7 +174,6 @@ Not done, on purpose: the browser bundle is built again in each run. Keeping Web
 | `SOCIAL_RENDER_CONCURRENCY`, `SOCIAL_MEDIA_THREADS` | browser tabs and threads: the number of vCPUs |
 | `SOCIAL_CLOUD_MAX_RUNS_PER_DAY`, `SOCIAL_CLOUD_MAX_ATTEMPTS` | limits, 20 and 3 |
 | `SOCIAL_LOG_FORMAT=json` | events for Cloud Logging (set in the image) |
-| `CLOUDSDK_AUTH_ACCESS_TOKEN` | only on a person's machine, never in the job |
 
 **Recommended: 2 vCPU, 4 GiB, everything in one job.** Compared on the same machine:
 
@@ -327,7 +326,11 @@ By a person with access to the project. **1 changes nothing; 2 creates resources
 Same content as production, another place, nothing published. Each run costs at most what [Costs](#costs) says for one video.
 
 ```bash
-export SOCIAL_CLOUD_STORE=gs://<bucket> CLOUDSDK_AUTH_ACCESS_TOKEN="$(gcloud auth print-access-token)"
+gcloud auth application-default login
+```
+
+```bash
+export SOCIAL_CLOUD_STORE=gs://<bucket>
 ```
 
 ```bash
@@ -360,8 +363,8 @@ everything: delete job, image, bucket and identity, after saving what is needed.
 
 ## Security
 
-- No key file anywhere: on Cloud Run the token comes from the machine's identity, is kept in memory, is sent only to Cloud Storage and is
-  never logged; the render process does not receive it.
+- No key file anywhere: Google's own library (`google-auth-library`) uses the identity of the job on Cloud Run, and the login of the person
+  on a computer. No credential passes through the engine's code, its logs or the environment of the render process.
 - The identity can read and write one bucket. No project role, no Owner, no Editor. No public endpoint: a job has no address.
 - A request can't name a command, a path or a destination. Names of files and objects are checked (`safeJoin`, `objectName`), hashes
   are checked before use.

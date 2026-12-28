@@ -144,18 +144,21 @@ await test('bucket: an interrupted upload goes on from the last byte; a damaged 
   bucket.control.damage = false;
   assert.equal(bucket.objects.has('social/c/other.mp4'), false);
 });
-await test('names and addresses are checked; a token is sent only to Google and never shown', async () => {
+await test('names and addresses are checked; the identity is sent only to Google and never shown', async () => {
   for (const bad of ['../x', '/x', 'a//b', 'a/../b', 'a b', '', 'a/.env', 'a\\b']) assert.throws(() => objectName(bad), /Unsafe object name/);
   for (const bad of ['s3://x', 'relative', 'gs://', 'gs://b/../x']) assert.throws(() => openStore(bad));
   assert.equal(openStore('gs://my-bucket/social/', {}).location, 'gs://my-bucket/social/');
   const calls: [string, string | undefined][] = [];
-  const fake = (answer: Response) => (async (url: string, init: RequestInit) => (calls.push([url, (init.headers as Record<string, string>).authorization]), answer)) as unknown as typeof fetch;
-  await new GcsStore({ bucket: 'b', prefix: '', env: { CLOUDSDK_AUTH_ACCESS_TOKEN: 'secret-token' }, fetch: fake(new Response('{}', { status: 404 })) }).read('x');
+  const answer = (status: number) => (async (url: string, init: RequestInit) => (calls.push([url, (init.headers as Record<string, string>).authorization]), new Response('no', { status }))) as unknown as typeof fetch;
+  const store = (status: number, env: NodeJS.ProcessEnv = {}) => new GcsStore({ bucket: 'b', prefix: '', env, fetch: answer(status), authorize: async () => ({ authorization: 'Bearer secret-token' }) });
+  await store(404).read('x');
   assert.deepEqual(calls.pop(), ['https://storage.googleapis.com/storage/v1/b/b/o/x?alt=media', 'Bearer secret-token']);
-  await new GcsStore({ bucket: 'b', prefix: '', env: { CLOUDSDK_AUTH_ACCESS_TOKEN: 'secret-token', STORAGE_EMULATOR_HOST: 'http://127.0.0.1:1' }, fetch: fake(new Response('{}', { status: 404 })) }).read('x');
+  await store(404, { STORAGE_EMULATOR_HOST: 'http://127.0.0.1:1' }).read('x');
   assert.equal(calls.pop()![1], undefined);
-  const denied = new GcsStore({ bucket: 'b', prefix: '', env: { CLOUDSDK_AUTH_ACCESS_TOKEN: 'secret-token' }, fetch: fake(new Response('no', { status: 403 })) });
-  await assert.rejects(() => denied.read('x'), (err: Error) => !err.message.includes('secret-token'));
+  await assert.rejects(() => store(403).read('x'), (err: Error) => !err.message.includes('secret-token'));
+  calls.length = 0;
+  await assert.rejects(() => store(401).read('x'), StoreError);
+  assert.equal(calls.length, 2, 'one more try with a new identity');
 });
 
 section('cloud: lock and checkpoints');
@@ -283,7 +286,7 @@ await test('a busy render, a missing artifact and a missing video are refused be
   assert.match((await job(await requestForContent(dirs, MIKASA, { ...options, mode: 'media' }), store)).report.error!, /has not been rendered yet/);
 });
 await test('logs: one JSON object per line, with the ids to find a run and no secret', async () => {
-  const { lines } = await job(request, new FolderStore(path.join(temp, 'logs')), { CLOUDSDK_AUTH_ACCESS_TOKEN: 'secret-token', CLOUD_RUN_JOB: 'social-media' }, { render: async () => { throw new Error('x'); } });
+  const { lines } = await job(request, new FolderStore(path.join(temp, 'logs')), { SOME_SECRET: 'secret-token', CLOUD_RUN_JOB: 'social-media' }, { render: async () => { throw new Error('x'); } });
   for (const line of lines) {
     const event = JSON.parse(line) as Record<string, unknown>;
     assert.deepEqual([event.job, event.execution, event.requestId, event.renderId, event.commit], ['social-media', 'exec-1', request.requestId, request.renderId, COMMIT]);

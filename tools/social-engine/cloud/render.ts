@@ -22,8 +22,8 @@ export const renderVideo: RenderVideo = async (request, dirs, { tabs, log }) => 
   if (request.source.type !== 'content') throw new RequestError('source', ['nothing to render']);
   mkdirSync(dirs.queue, { recursive: true });
   writeJsonAtomic(safeJoin(dirs.queue, `0001-${stemOf(request)}.json`), request.source.content);
-  // The renderer needs no access to anything outside.
-  const { CLOUDSDK_AUTH_ACCESS_TOKEN: _token, ...env } = process.env;
+  // Only what a render needs: nothing about the cloud goes in.
+  const env = Object.fromEntries(Object.entries(process.env).filter(([k]) => /^(PATH|HOME|TMPDIR|LANG|LC_ALL|TZ|NODE_ENV)$|^SOCIAL_(?!CLOUD_)/.test(k)));
   const child = spawn(process.execPath, ['--import', 'tsx', path.join(ENGINE_DIR, 'cli', 'render-queue.ts'), '--id', request.renderId, '--no-catalog'], {
     cwd: REPO_ROOT,
     stdio: ['ignore', 'pipe', 'pipe'],
