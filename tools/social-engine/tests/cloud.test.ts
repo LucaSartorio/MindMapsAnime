@@ -139,6 +139,10 @@ await test('bucket: an interrupted upload goes on from the last byte; a damaged 
   assert.equal(bucket.objects.get('social/c/file.mp4')!.metadata!.sha256, digest);
   assert.equal(puts, 5, 'three pieces, one repeated, one question');
   bucket.control.fail = () => undefined;
+  const none = path.join(temp, 'empty');
+  writeFileSync(none, '');
+  await bucket.store.upload('c/empty.txt', none, fileSha256(none));
+  assert.equal(bucket.objects.get('social/c/empty.txt')!.body.length, 0);
   bucket.control.damage = true;
   await rejects(() => bucket.store.upload('c/other.mp4', local, digest), /400/, StoreError);
   bucket.control.damage = false;
@@ -251,6 +255,7 @@ await test('a malfunction can be tried again, up to a limit; the lock is always 
   }
   const { report } = await job(request, store, { CLOUD_RUN_EXECUTION: 'exec-2' }, { render });
   assert.match(report.error!, /3 attempts already failed.*browser crashed/);
+  assert.deepEqual([report.exitCode, report.retryable], [EXIT.input, false]);
   assert.equal(renders, 3);
   const names = (await store.list('')).map((o) => o.name);
   assert.equal(names.filter((n) => n.includes('/executions/2026-12-28/')).length, 4, 'one report per attempt');
@@ -282,6 +287,7 @@ await test('a busy render, a missing artifact and a missing video are refused be
   assert.match((await job(request, store)).report.error!, /exec-9 is working on this render/);
   await other.release();
   const lost = await job(artifact.request, store);
+  assert.match((await job(requestForArtifact(files, { ...options, mode: 'media', dryRun: true }).request, store)).report.error!, /missing in the store/);
   assert.deepEqual([lost.report.exitCode, /missing or different in the store/.test(lost.report.error!)], [EXIT.input, true]);
   assert.match((await job(await requestForContent(dirs, MIKASA, { ...options, mode: 'media' }), store)).report.error!, /has not been rendered yet/);
 });

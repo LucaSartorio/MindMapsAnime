@@ -1,7 +1,7 @@
 import { rmSync } from 'node:fs';
 import { hostname, tmpdir } from 'node:os';
 import path from 'node:path';
-import { mediaSettings, type MediaSettings } from '../media/config';
+import { mediaSettings, VERSIONS, type MediaSettings } from '../media/config';
 import { BlockedError, MEDIA_FILES, runMedia, type MediaOptions } from '../media/pipeline';
 import { stopChildren } from '../media/process';
 import { findSource, SourceError } from '../media/source';
@@ -36,6 +36,8 @@ export type JobReport = {
   attempt: number;
   sourceCommit: string;
   imageCommit: string;
+  /** Versions of the voice and subtitle engine. */
+  engine: typeof VERSIONS;
   startedAt: string;
   finishedAt: string | null;
   status: JobStatus;
@@ -95,6 +97,7 @@ export async function runJob(request: JobRequest, options: JobOptions): Promise<
     attempt: positive(env.CLOUD_RUN_TASK_ATTEMPT, 0),
     sourceCommit: request.sourceCommit,
     imageCommit: env.SOCIAL_IMAGE_COMMIT || 'unknown',
+    engine: VERSIONS,
     startedAt: started.toISOString(),
     finishedAt: null,
     status: 'RUNNING',
@@ -191,7 +194,7 @@ export async function runJob(request: JobRequest, options: JobOptions): Promise<
 
   async function work(): Promise<{ code: ExitCode; error: string | null }> {
     log('INFO', `request ${request.requestId}: ${request.mode}${request.dryRun ? ' (dry run)' : ''}, ${request.profile}`, { mode: request.mode, profile: request.profile });
-    if (report.memoryLimitMiB !== null && report.memoryLimitMiB < profile.memoryMiB) throw new RequestError('machine', [`this container has ${report.memoryLimitMiB} MiB, ${request.profile} needs ${profile.memoryMiB}`]);
+    if (report.memoryLimitMiB !== null && report.memoryLimitMiB < profile.memoryMiB * 0.95) throw new RequestError('machine', [`this container has ${report.memoryLimitMiB} MiB, ${request.profile} needs ${profile.memoryMiB}`]);
     // Cheap checks first: nothing is downloaded or rendered for a request that can't succeed.
     const plan = await verifyPlan(dirs, request);
     if (plan) log('INFO', `content verified: ${plan.resolved.story.scenes.length} scenes, ${plan.resolved.durationSeconds}s`);
@@ -203,6 +206,11 @@ export async function runJob(request: JobRequest, options: JobOptions): Promise<
     }, held);
     if (request.dryRun) {
       await current.load();
+      if (request.source.type === 'artifact') {
+        const there = new Set((await store.list(`${report.results}/source/`)).map((o) => o.name));
+        const missing = request.source.files.filter((f) => !there.has(current.name(`source/${f.path}`)));
+        if (missing.length) throw new RequestError('artifact', [`missing in the store: ${missing.map((f) => f.path).join(', ')}`]);
+      }
       const files = Object.keys(current.state.files);
       log('INFO', `valid. Already done: ${files.length ? `${files.length} files` : 'nothing'}. Nothing was written.`);
       return { code: EXIT.ok, error: null };
@@ -221,8 +229,21 @@ export async function runJob(request: JobRequest, options: JobOptions): Promise<
     if (last && last.requestId === request.requestId && last.imageCommit === report.imageCommit && isPermanent(last.exitCode)) return { code: last.exitCode, error: `same request, same image, same result: ${last.error}` };
     const tries = attempts[request.requestId] ?? 0;
     const allowed = positive(env.SOCIAL_CLOUD_MAX_ATTEMPTS, LIMITS.attempts);
-    if (last?.exitCode !== EXIT.ok && tries >= allowed) throw new Error(`${tries} attempts already failed (the last one: ${last?.error ?? 'stopped without a word, maybe out of memory'}). Find the cause, then send a new request`);
-    await current.update((s) => void (s.attempts[request.requestId] = (last?.exitCode === EXIT.ok ? 0 : tries) + 1));
+    // The state still shows an attempt that began and wrote no outcome: it was killed, usually for lack of memory.
+    if (last?.exitCode !== EXIT.ok && tries >= allowed) throw new RequestError('attempts', [`${tries} attempts already failed (the last one: ${last?.error ?? 'stopped without a word, maybe out of memory'}). Find the cause, then send a new request`]);
+    await current.update((s) => {
+      s.attempts[request.requestId] = (last?.exitCode === EXIT.ok ? 0 : tries) + 1;
+      s.last = null;
+    });
+
+    // Before any file changes, the published result goes: it would no longer describe them.
+    let published = true;
+    const unpublish = async () => {
+      if (!published) return;
+      lease?.assertHeld();
+      await store.remove(current.name('result.json'));
+      published = false;
+    };
 
     // --- the original video ---------------------------------------------------------
     rmSync(root, { recursive: true, force: true });
@@ -237,6 +258,7 @@ export async function runJob(request: JobRequest, options: JobOptions): Promise<
       if (current.has('source') && !lost.length) done('render', none, true);
       else {
         if (request.mode === 'media' || request.mode === 'validate') throw new RequestError('no-render', ['this video has not been rendered yet: send a "full" or "render" request first']);
+        await unpublish();
         await phase('render', () => (options.render ?? renderVideo)(request, dirs, { tabs: profile.cpus, log }));
         await phase('save render', () => current.save('source'));
       }
@@ -252,7 +274,6 @@ export async function runJob(request: JobRequest, options: JobOptions): Promise<
     if (request.mode === 'validate') forgetValidation(safeJoin(mediaDir, stem));
     const settings = options.settings ?? mediaSettings(dirs.cache, { SOCIAL_MEDIA_THREADS: String(profile.cpus), ...env });
     let close: (() => Usage) | null = null;
-    let changed = false;
     try {
       const result = await runMedia(files, {
         outRoot: mediaDir,
@@ -263,9 +284,7 @@ export async function runJob(request: JobRequest, options: JobOptions): Promise<
         onStage: async (stage, step) => {
           phaseName = stage;
           if (step === 'start') {
-            // From here on the published result, if any, no longer describes the files.
-            if (!changed) await store.remove(current.name('result.json'));
-            changed = true;
+            await unpublish();
             close = meter.phase();
             return;
           }

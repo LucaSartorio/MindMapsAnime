@@ -146,7 +146,7 @@ export class GcsStore implements ObjectStore {
         let res: Response | null = null;
         let why = '';
         try {
-          res = await this.fetch(session, { method: 'PUT', body: chunk, headers: { 'content-range': `bytes ${at}-${at + chunk.length - 1}/${total}` }, signal: AbortSignal.timeout(300_000) });
+          res = await this.fetch(session, { method: 'PUT', body: chunk, headers: { 'content-range': total ? `bytes ${at}-${at + chunk.length - 1}/${total}` : 'bytes */0' }, signal: AbortSignal.timeout(300_000) });
           if (res.status !== 200 && res.status !== 201 && res.status !== 308) why = `${res.status} ${(await res.text()).slice(0, 200)}`;
         } catch (err) {
           why = (err as Error).message;
@@ -165,7 +165,9 @@ export class GcsStore implements ObjectStore {
           return;
         }
         const range = /bytes=0-(\d+)/.exec(res!.headers.get('range') ?? '');
-        at = range ? Number(range[1]) + 1 : 0;
+        const next = range ? Number(range[1]) + 1 : 0;
+        if (next <= at && !why && ++failures >= ATTEMPTS) throw new StoreError(`upload ${name}: Cloud Storage stopped at byte ${at}`);
+        at = next;
       }
     } finally {
       closeSync(fd);

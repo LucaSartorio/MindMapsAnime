@@ -1,4 +1,4 @@
-import { existsSync, readdirSync, rmSync, statSync } from 'node:fs';
+import { existsSync, readdirSync, statSync } from 'node:fs';
 import path from 'node:path';
 import { fileSha256 } from '../media/files';
 import { safeJoin } from '../pipeline/fs';
@@ -125,9 +125,5 @@ export class Checkpoint {
       await this.writeState();
       await each(gone, (rel) => this.store.remove(this.name(rel)));
     });
-  }
-
-  clearLocal(): void {
-    rmSync(this.trees.media.dir, { recursive: true, force: true });
   }
 }

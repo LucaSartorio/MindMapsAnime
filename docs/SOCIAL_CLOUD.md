@@ -103,9 +103,9 @@ one. Two requests for the same input share the folder, and the second finds the 
 | Code | Meaning | Again? |
 | --- | --- | --- |
 | 0 | done, every check passed | nothing to do |
-| 1 | malfunction, storage unreachable, render busy, limit reached | yes |
+| 1 | malfunction, storage unreachable, render busy, daily limit reached | yes |
 | 2 | wrong command | no |
-| 3 | request refused: changed, other data, missing file, machine too small | no |
+| 3 | request refused: changed, other data, missing file, machine too small, 3 failed attempts | no |
 | 4 | content blocked: the voice does not fit, subtitles not reliable | no |
 | 5 | checks failed | no |
 | 143 | stopped | yes |
