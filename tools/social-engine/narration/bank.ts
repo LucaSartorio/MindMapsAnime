@@ -57,7 +57,7 @@ const EN: NarrationBank = {
   'versus.side.b.same-world': ['Now {name}. Same map, same question.', 'On the other side, {name}. Same map, same question.'],
   'versus.side.b.short': ['Now {name}.'],
   'versus.compare.places': ['We count distinct places on the map. Who has more?', 'Every distinct place on the map counts. Who has more?'],
-  'versus.compare.arcs': ['Level on places. So story arcs decide.', 'Same number of places. Story arcs decide.'],
+  'versus.compare.arcs': ['Level on places. Now we compare story arcs.', 'Same number of places. Next, story arcs.'],
   'versus.reveal.places': ['{winner} travelled more: {x} places to {y}.', '{winner} takes it, {x} places to {y}.', '{winner}! {x} places to {y}.'],
   'versus.reveal.arcs': ['{winner} takes it on story arcs: {x} to {y}.', '{winner}! {x} story arcs to {y}.'],
   'versus.reveal.tie': ["It's a tie: {places} and {arcs} each.", "It's a tie, with {places} each."],

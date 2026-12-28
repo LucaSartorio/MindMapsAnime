@@ -158,7 +158,7 @@ await test('level on places → arcs decide; level on both → a tie', async () 
   const story = (winner: 'a' | 'tie', arcsB: number) =>
     versusStory({ ...d, winner, decidedBy: winner === 'tie' ? 'tie' : 'arcs', a: { ...d.a, places: 9, arcs: 5 }, b: { ...d.b, places: 9, arcs: arcsB } });
   const arcs = valid(narrate(story('a', 3), 's'));
-  assert.match(arcs.find((s) => s.id === 'compare')!.text, /arcs decide/i);
+  assert.match(arcs.find((s) => s.id === 'compare')!.text, /story arcs/i);
   assert.match(arcs.find((s) => s.id === 'reveal')!.text, /Naruto Uzumaki.*5( story arcs)? to 3/);
   const tie = valid(narrate(story('tie', 5), 's'));
   assert.match(tie.find((s) => s.id === 'reveal')!.text, /tie/);
