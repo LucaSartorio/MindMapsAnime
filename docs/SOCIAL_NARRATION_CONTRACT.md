@@ -83,21 +83,20 @@ says why. English is the only language today; another one = a bank in `narration
 - A line that doesn't fit is replaced by a shorter one. A long hook may finish over the next scene, and a long CTA may
   start up to 1 s early; nothing crosses a reveal.
 
+The implementation of these rules in this repository is `npm run social:media` ([SOCIAL_MEDIA_ENGINE.md](SOCIAL_MEDIA_ENGINE.md)).
+
 Estimates come from ~100 lines measured with the approved voice, rounded up. Kokoro may still mispronounce Japanese
 names: listen before distributing.
 
-## Subtitles (prepared, not produced)
+## Subtitles
 
-`timeline.json › subtitles` splits every line into sentences and words. All `startMs`/`endMs` are `null` and `status` is
-`awaiting-audio` until they are **measured on the final voice**. Planned path, local tools only:
+`timeline.json › subtitles` splits every line into sentences and words. Here all `startMs`/`endMs` are `null` and `status`
+is `awaiting-audio`: this file is written before a voice exists. The media engine measures the times on the final voice
+and writes them in a copy, `timeline.aligned.json`; it never changes this one
+([SOCIAL_MEDIA_ENGINE.md](SOCIAL_MEDIA_ENGINE.md)).
 
-1. timings: token timestamps from the TTS when it gives them, else forced alignment of the known text, else local Whisper;
-2. offset each segment by its cue from `syncToAudio`; fill `timingSource` and `audioDurationSeconds`; `status: aligned`;
-3. export SRT (plain) and ASS (word karaoke: white text, current word in V15 gold, dark box);
-4. at most two lines, inside the safe area (`layout`), above the platforms' bottom UI, never over the stop card;
-   respect `hiddenUntil`, also for upcoming karaoke words;
-5. burning them in creates a **new video derivative** (FFmpeg or Remotion). Today's contract only approves an
-   audio-only derivative: it needs the owner's explicit approval first.
+`timeline.json › areas` (optional, additive) says what is drawn where, from which frame to which: `clear` boxes must stay
+visible, `avoid` ones should. Pixels of the 1080×1920 video. Older timelines do not have it.
 
 ## Covers: three different things
 

@@ -126,6 +126,12 @@ Never re-render, edit or re-encode the original video; never commit it, the zip 
 
 **Approved audio-only distribution derivative (AniMapVerse Media Engine).** The original CI artifact and manifest remain immutable and authoritative. A publishing agent may distribute a separate MP4 with a generated English narration (Kokoro ONNX, am_fenrir) only after verifying the original SHA-256 against the render manifest and the following evidence: the request identifies the exact renderId, original Drive file and source SHA-256; the worker report confirms SUCCESS, matching source and output IDs, source and derivative SHA-256, unchanged encoded video stream (stream hash comparison), matching resolution and duration (within 0.25 seconds), and an AAC audio stream. Use stream copy for the video; do not re-encode, crop, edit frames, regenerate or overwrite the original. Preserve both assets, request and report privately; record their mapping in the operational registry. Distribute the same verified derivative on all target platforms; the renderId, metadata, deduplication rules and receipt schema remain unchanged. No fallback to an unverified derivative or silent video; report the blocked slot if evidence is missing. This exception does not authorize sponsorship content, additional music, changes to the selector, or changes to the CI-generated artifacts.
 
+**Subtitled derivative (`subtitled/1`): NOT APPROVED, do not distribute.** The repository can also produce the same video
+with the voice and burned-in subtitles (`video-final.mp4`, `docs/SOCIAL_MEDIA_ENGINE.md`). It re-encodes the video, so the
+paragraph above does not cover it. Its report says `distributionEnabled: false`: as long as it does, a publishing agent
+ignores the file, even when its `status` is `SUCCESS`. The owner activates it with a pull request that changes that flag
+and this paragraph together.
+
 ## 4. Avoiding duplicates (BEFORE calling Metricool)
 
 The repository rejects a second scheduling record — but only **you** can avoid creating the second

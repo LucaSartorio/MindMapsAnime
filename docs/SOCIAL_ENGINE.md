@@ -55,6 +55,7 @@ npm run social:retry:failed                      # failed → queue → render (
 npm run social:render -- --config tools/social-engine/examples/itachi-character-journey.json   # ad-hoc preview
 npm run social:render -- --template character-journey --anime naruto --character itachi --still 40,200,520
 npm run social:render -- --template guess-character --anime naruto --character itachi-uchiha --story-only   # script, timeline, cover prompt, no video
+npm run social:media -- run --render-id <id>      # voice, subtitles and derivatives of a finished render (docs/SOCIAL_MEDIA_ENGINE.md)
 npm run social:studio                            # Remotion Studio
 npm run social:schema                            # regenerate the content + publication-receipt JSON Schemas
 npm run social:validate                          # typecheck + engine/pipeline/publication tests
@@ -123,11 +124,12 @@ tools/social-engine/
                  (config, resolve, catalog scan, timeline, camera, story, composition)
   narration/     story types · line bank · scheduler · speech estimates · validation · audio sync · subtitle model
   creative/      cover prompt
+  media/         voice (Kokoro) · word times · subtitles · derivatives · validation (docs/SOCIAL_MEDIA_ENGINE.md)
   pipeline/      ids · content (request parsing/planning) · queue · enqueue · duplicates ·
                  history · batch (+ retry) · catalog · manifest · storyOutputs · artifact · lock · fs (path guards) ·
                  schema (JSON Schema generator) · dirs
   render/        paths · webpack alias · session (one shared Remotion bundle per run)
-  cli/           render · catalog · queue · validate-queue · render-queue · schema · args · common
+  cli/           media · render · catalog · queue · validate-queue · render-queue · schema · args · common
   tests/         harness · engine.test · pipeline.test · run
   ── source, versioned ───────────────────────────────────────────────
   catalog/       catalog.json (agent menu) · excluded.json (with reasons)
