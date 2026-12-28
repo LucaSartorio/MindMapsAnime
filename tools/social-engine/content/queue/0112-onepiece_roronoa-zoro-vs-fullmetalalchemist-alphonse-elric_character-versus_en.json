@@ -1,0 +1,22 @@
+{
+  "template": "characterVersus",
+  "anime": "onepiece",
+  "subject": "roronoa-zoro",
+  "opponent": {
+    "anime": "fullmetalalchemist",
+    "subject": "alphonse-elric"
+  },
+  "locale": "en",
+  "hook": "Who covered more ground, Roronoa Zoro or Alphonse Elric?",
+  "hookType": "question",
+  "hookId": "cv-question-1",
+  "cta": "Follow for the next match-up.",
+  "ctaType": "follow-for-more",
+  "selection": {
+    "mode": "coldstart",
+    "score": 91.69,
+    "seed": "feed106:character-journey:sololeveling:sung-jinwoo@en:samples0"
+  },
+  "notes": "growth selector (coldstart): coldstart: novelty +24.0, jitter +5.7; +12 main character",
+  "$schema": "../../schemas/social-content.schema.json"
+}
