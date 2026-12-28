@@ -1,6 +1,6 @@
 import { portraitColor } from './palette';
 import { C, F, L, clip, dark, light, rays, resetIds, rng, star } from './draw';
-import { draw, mount, scenery, type Ctx, type Sketch } from './compose';
+import { draw, mount, scenery, smallItems, type Ctx, type Sketch } from './compose';
 import { INK, at, cel } from './glyphs';
 
 /**
@@ -36,7 +36,7 @@ export function moment(id: string, m: Moment, ctx: Ctx): string {
   const r = rng(id);
   r(); r(); r();
   // Stesso luogo, inquadratura diversa da evento a evento: si avvicina e si sposta, senza specchiare insegne e numeri.
-  const zoom = 1 + Math.round(r() * 5) * 0.07, px = Math.round((W * zoom - W) * r()), py = Math.round((H * zoom - H) * r() * 0.8);
+  const zoom = 1 + Math.round(r() * 5) * 0.07, [px, py] = pan(smallItems(m.place.id, m.place.sketch), zoom, r(), r());
   const view = `<g transform="translate(${-px} ${-py}) scale(${zoom.toFixed(2)})">${scenery(m.place.id, m.place.sketch, ctx)}</g>`;
   const veil = m.mourning ? F(`M0 0H${W}V${H}H0Z`, '#1c1a44', 0.34) + L('M60 40 l-10 34 M150 20 l-10 34 M250 54 l-10 34 M340 18 l-10 34 M430 60 l-10 34 M110 120 l-10 34 M400 140 l-10 34', '#cfd8ff', 3, 0.5) : '';
   const power = (at0: string) => (m.power?.length ? G2(at0, m.power.map((t) => draw(t, ctx, id)).join('')) : '');
@@ -49,6 +49,20 @@ export function moment(id: string, m: Moment, ctx: Ctx): string {
   const cast = m.cast.slice(0, 3), spots = CAST[cast.length] ?? [];
   const glow = m.power?.length ? rays(cast.length === 1 ? 352 : 240, 120, 16, 260, 0.1, '#ffffff', 0.35) : '';
   return frame(view + veil + glow + power(`translate(${cast.length > 1 ? 240 : cast.length ? 362 : 240} ${cast.length ? 112 : 170}) scale(${cast.length ? 0.5 : 0.8})`) + [...cast.keys()].reverse().map((i) => bust(cast[i], cast.length === 1 && m.power?.length ? 176 : spots[i][0], spots[i][1], ctx, id, m.mourning)).join(''));
+}
+/** Spostamento dell'inquadratura: tra nove possibili, partendo da quello estratto, il primo che taglia meno simboli piccoli. */
+function pan(marks: number[][], zoom: number, u: number, v: number): [number, number] {
+  let best: [number, number] = [0, 0], least = Infinity;
+  for (let i = 0; i < 9; i += 1) {
+    const px = Math.round((W * zoom - W) * ((u + (i % 3) / 3) % 1)), py = Math.round((H * zoom - H) * ((v + Math.floor(i / 3) / 3) % 1) * 0.8);
+    const cost = marks.reduce((sum, q) => {
+      const [x0, y0, x1, y1] = [q[0] * zoom - px, q[1] * zoom - py, q[2] * zoom - px, q[3] * zoom - py];
+      const seen = Math.max(0, Math.min(x1, W) - Math.max(x0, 0)) * Math.max(0, Math.min(y1, H) - Math.max(y0, 0)) / ((x1 - x0) * (y1 - y0));
+      return sum + (seen > 0.04 && seen < 0.96 ? 1 - seen : 0);
+    }, 0);
+    if (cost < least - 0.001) { least = cost; best = [px, py]; }
+  }
+  return best;
 }
 /** Fondali degli scontri: lampo d'impatto, campo diviso dal fulmine, colpi incrociati. */
 const CLASH: ((k: number) => string)[] = [

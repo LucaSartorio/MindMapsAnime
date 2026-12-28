@@ -97,6 +97,9 @@ export async function loadWorldArt(slug: string, dataset: WorldDataset): Promise
     }
     return hit && sketches.jutsu.get(hit.j.id)?.items.filter((t) => !t.startsWith('who/') && !t.startsWith('person')).slice(0, 1);
   };
+  /** Eventi tristi riconosciuti da id e titolo quando manca il tag; non le morti finte né i nomi come «Foresta della Morte». */
+  const GRIEF = /(?<!-fake|-faked|-of)-(death(?!-paint)|massacre|tragedy|sacrifice|funeral|murder|killed|dies|devoured|destruction)\b/;
+  const GRIEF_TITLE = /'s (death|sacrifice)\b|\b(execution|death) of\b|\bsacrifices (him|her)self\b/i;
   /** Luogo dell'evento; senza luogo, la scena del suo arco o della sua nazione. */
   const event = (id: string) => {
     const e = dataset.events.find((x) => x.id === id) as TimelineEvent;
@@ -105,7 +108,7 @@ export async function loadWorldArt(slug: string, dataset: WorldDataset): Promise
     const place = locId ? at(locId) : e.arcId && arcs.has(e.arcId) ? inArc(e.arcId) : nation ? { id: nation, sketch: sketches.nation.get(nation) as Sketch } : { id, sketch: { fx: 'forest/night', items: [], symbolic: false } };
     const sides = e.battle?.sides.slice(0, 2).map(cast), tags = e.tags ?? [];
     return moment(id, {
-      place, cast: cast(e.characterIds), power: powerIn(e), mourning: tags.includes('lutto') || (!e.battle && (tags.includes('morte') || /-death\b/.test(id))),
+      place, cast: cast(e.characterIds), power: powerIn(e), mourning: tags.includes('lutto') || (!e.battle && (tags.includes('morte') || GRIEF.test(id) || GRIEF_TITLE.test(typeof e.title === 'string' ? e.title : e.title.en ?? ''))),
       sides: sides?.length === 2 && sides.every((x) => x.length) ? [sides[0], sides[1]] : undefined,
     }, ctx);
   };

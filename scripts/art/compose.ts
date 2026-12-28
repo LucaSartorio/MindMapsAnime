@@ -80,27 +80,37 @@ function items(sketch: Sketch, ctx: Ctx, id: string, ground: boolean, only?: (t:
   return sketch.items.filter(only ?? (() => true)).map((t) => item(t, t.lastIndexOf('@') < 0 ? free++ : 0, ctx, id, ground)).join('');
 }
 
-/** Un simbolo della riga, già posizionato. */
-function item(token: string, i: number, ctx: Ctx, id: string, ground: boolean): string {
+/** Nome e posizione di un simbolo della riga (`i` = posto automatico quando la riga non dà la posizione). */
+function locate(token: string, i: number, id: string, ground: boolean): { head: string; name0: string; placed: boolean; x: number; y: number; s: number; rot: number } {
   const cut = token.lastIndexOf('@');
   const own = cut < 0 ? /\*([\d.]+)$/.exec(token) : null;
   const head = cut >= 0 ? token.slice(0, cut) : own ? token.slice(0, own.index) : token;
   const pos = cut >= 0 ? token.slice(cut + 1) : (ground ? GROUND_ORDER : ORDER)[Math.min(i, 6)] + (own?.[0] ?? '');
   const table = ground ? GROUND : ANCHORS;
-  let x: number, y: number, s: number, rot = 0;
   const [name0, mul] = pos.split('*');
-  if (table[name0]) { [x, y, s] = table[name0]; s *= mul ? Number(mul) : 1; } else {
-    const p = pos.split(',').map(Number);
-    if (p.some(Number.isNaN)) throw new Error(`entity-art: ${id}: posizione "${pos}" sconosciuta`);
-    x = p[0]; y = p[1]; s = p[2] ?? 1; rot = p[3] ?? 0;
-  }
+  if (table[name0]) { const [x, y, s] = table[name0]; return { head, name0, placed: cut >= 0, x, y, s: s * (mul ? Number(mul) : 1), rot: 0 }; }
+  const p = pos.split(',').map(Number);
+  if (p.some(Number.isNaN)) throw new Error(`entity-art: ${id}: posizione "${pos}" sconosciuta`);
+  return { head, name0, placed: cut >= 0, x: p[0], y: p[1], s: p[2] ?? 1, rot: p[3] ?? 0 };
+}
+
+/** Riquadri [x0, y0, x1, y1] dei simboli piccoli di un luogo: un'inquadratura ravvicinata non deve tagliarli a metà. */
+export function smallItems(id: string, sketch: Sketch): number[][] {
+  let free = 0;
+  return sketch.items.filter((t) => !t.startsWith('who/')).map((t) => locate(t, t.lastIndexOf('@') < 0 ? free++ : 0, id, true)).filter((q) => q.s < 0.6)
+    .map(({ x, y, s }) => [240 + x - 74 * s, 196 + y - 96 * s, 240 + x + 74 * s, 196 + y + 96 * s]);
+}
+
+/** Un simbolo della riga, già posizionato. */
+function item(token: string, i: number, ctx: Ctx, id: string, ground: boolean): string {
+  const { head, name0, placed, x, y, s, rot } = locate(token, i, id, ground);
   const brace = head.indexOf('{');
   const flat = brace < 0 ? head : head.slice(0, brace);
   const [nameArg, c1, c2] = flat.split(':');
   const slash = nameArg.indexOf('/'), name = slash < 0 ? nameArg : nameArg.slice(0, slash), arg = slash < 0 ? '' : nameArg.slice(slash + 1);
   if (name === 'who') {
     // Il busto deve uscire dal bordo inferiore del riquadro.
-    const k = cut < 0 || ANCHORS[name0] || GROUND[name0] ? s * (ground ? 0.72 : 0.68) : s;
+    const k = !placed || ANCHORS[name0] || GROUND[name0] ? s * (ground ? 0.72 : 0.68) : s;
     return at(x, y + (ground ? 18 : 22), k, who(head.slice(4), ctx, id), rot);
   }
   if (name === 'beast') {
