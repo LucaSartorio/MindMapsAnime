@@ -33,7 +33,7 @@ export type CoverProps = {
   sides?: [string, string];
 };
 
-const FORMAT_COLOR: Record<CoverFormat, string> = { journey: COLORS.red500, guess: '#f5b21a', versus: '#1f9aff' };
+const FORMAT_COLOR: Record<CoverFormat, string> = { journey: COLORS.brand, guess: COLORS.interactive, versus: COLORS.ink100 };
 export const COVER_COMPOSITION_ID = 'SocialCover';
 
 export function coverText(p: CoverProps): string {
@@ -53,7 +53,7 @@ function MapBackground({ src, accent, style }: { src?: string; accent: string; s
 export function Cover(props: CoverProps) {
   useBrandFonts(coverText(props));
   const { width, height } = VERTICAL_FORMAT;
-  const accent = props.accents[0] ?? COLORS.red500;
+  const accent = props.accents[0] ?? COLORS.brand;
   const maxWidth = width - SAFE.side * 2;
   const titleSize = fitFontSize(props.title, { maxWidth, maxLines: 3, max: 132, min: 72, glyph: 0.62 });
   return (
@@ -89,7 +89,7 @@ export function Cover(props: CoverProps) {
         </div>
       </AbsoluteFill>
       <div style={{ position: 'absolute', left: 0, right: 0, bottom: SAFE.bottom - 120, display: 'flex', justifyContent: 'center' }}>
-        <BrandMark size={64} />
+        <BrandMark size={76} />
       </div>
     </AbsoluteFill>
   );
@@ -99,9 +99,9 @@ export function VersusTitle({ sides, accents, maxWidth, scale = 1 }: { sides: [s
   const size = (name: string) => fitFontSize(name, { maxWidth, maxLines: 2, max: 104 * scale, min: 60 * scale, glyph: 0.62 });
   return (
     <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 18 * scale }}>
-      <div style={{ fontFamily: FONTS.display, fontWeight: 700, fontSize: size(sides[0]), lineHeight: 1.05, color: COLORS.white, textShadow: `0 6px 40px ${accents[0] ?? COLORS.red500}aa` }}>{sides[0]}</div>
-      <div style={{ fontFamily: FONTS.sans, fontWeight: 800, fontSize: 88 * scale, color: COLORS.red500, letterSpacing: '0.04em' }}>VS</div>
-      <div style={{ fontFamily: FONTS.display, fontWeight: 700, fontSize: size(sides[1]), lineHeight: 1.05, color: COLORS.white, textShadow: `0 6px 40px ${accents[1] ?? COLORS.red500}aa` }}>{sides[1]}</div>
+      <div style={{ fontFamily: FONTS.display, fontWeight: 700, fontSize: size(sides[0]), lineHeight: 1.05, color: COLORS.white, textShadow: `0 6px 40px ${accents[0] ?? COLORS.brand}aa` }}>{sides[0]}</div>
+      <div style={{ fontFamily: FONTS.sans, fontWeight: 800, fontSize: 88 * scale, color: COLORS.brand, letterSpacing: '0.04em' }}>VS</div>
+      <div style={{ fontFamily: FONTS.display, fontWeight: 700, fontSize: size(sides[1]), lineHeight: 1.05, color: COLORS.white, textShadow: `0 6px 40px ${accents[1] ?? COLORS.brand}aa` }}>{sides[1]}</div>
     </div>
   );
 }

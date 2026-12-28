@@ -875,8 +875,8 @@ async function main() {
     assert.equal(logo.url, absoluteUrl(SITE.logo));
     const l = png(SITE.logo);
     assert.ok(l.width === logo.width && l.height === logo.height && l.width >= 112, `logo ${l.width}×${l.height}`);
-    // Il social engine usa ancora `icon-512.png` come marchio dei video: deve restare (non va sovrascritto).
-    assert.ok(existsSync(join(PUBLIC_DIR, 'icon-512.png')), 'icon-512.png del social engine rimosso');
+    // `icon-512.png` è il marchio dei video pubblicati prima del V15: deve restare per riprodurli (non va sovrascritto).
+    assert.ok(existsSync(join(PUBLIC_DIR, 'icon-512.png')), 'icon-512.png (marchio storico dei video) rimosso');
     assert.notEqual(SITE.logo, '/icon-512.png', 'il logo JSON-LD deve usare il marchio attuale, non l\'asset del social engine');
     const manifest = JSON.parse(readFileSync(join(PUBLIC_DIR, 'manifest.webmanifest'), 'utf8')) as {
       icons: { src: string; sizes: string; purpose?: string }[];

@@ -1,7 +1,7 @@
 import type { ReactNode } from 'react';
 import { AbsoluteFill, Img, staticFile, useVideoConfig } from 'remotion';
 import type { Camera } from '../lib/camera';
-import { COLORS } from '../lib/theme';
+import { alpha, COLORS } from '../lib/theme';
 
 const OVERLAY_MASK = 'linear-gradient(to bottom, transparent 0%, transparent 13%, black 21%, black 100%)';
 
@@ -11,7 +11,7 @@ export type MapStageMap = { width: number; height: number; backgroundSrc?: strin
  * Native map renderer for videos (NOT a screenshot, NOT the site's React Flow
  * canvas, which is tied to browser interaction): the world-map image of the
  * level + its boundary paths, in the SAME viewBox as the site's pin
- * coordinates, moved by a camera. Image graded darker so the red route pops.
+ * coordinates, moved by a camera. Image graded darker so the gold route pops.
  */
 export function MapStage({ map, camera, opacity = 1, blur = 0, children }: {
   map: MapStageMap;
@@ -42,7 +42,7 @@ export function MapStage({ map, camera, opacity = 1, blur = 0, children }: {
           <>
             <Img src={staticFile(map.backgroundSrc)} style={{ position: 'absolute', inset: 0, width: '100%', height: '100%' }} />
             {/* Dark grade as an overlay (a CSS filter would be re-rasterized every frame). */}
-            <div style={{ position: 'absolute', inset: 0, background: 'rgba(9,10,14,0.5)' }} />
+            <div style={{ position: 'absolute', inset: 0, background: alpha(COLORS.ink950, 0.5) }} />
           </>
         ) : (
           <div style={{ position: 'absolute', inset: 0, background: COLORS.ink800 }} />

@@ -42,7 +42,7 @@ export function LocationMarker({ x, y, index, appear, active, pulse, emphasis = 
                 width: (r + 44 * t) * 2,
                 height: (r + 44 * t) * 2,
                 borderRadius: '50%',
-                border: `3px solid ${COLORS.red500}`,
+                border: `3px solid ${COLORS.interactive}`,
                 opacity: 0.8 * (1 - t),
               }}
             />
@@ -56,16 +56,16 @@ export function LocationMarker({ x, y, index, appear, active, pulse, emphasis = 
           width: r * 2,
           height: r * 2,
           borderRadius: '50%',
-          background: active ? COLORS.red500 : COLORS.red600,
+          background: active ? COLORS.interactive : COLORS.brand,
           border: `${Math.round(4 * emphasis)}px solid ${COLORS.white}`,
-          boxShadow: `0 0 ${active ? 30 : 14}px ${COLORS.red500}aa, 0 4px 14px rgba(0,0,0,0.6)`,
+          boxShadow: `0 0 ${active ? 30 : 14}px ${active ? COLORS.interactive : COLORS.brand}aa, 0 4px 14px rgba(0,0,0,0.6)`,
           display: 'flex',
           alignItems: 'center',
           justifyContent: 'center',
           fontFamily: FONTS.sans,
           fontWeight: 800,
           fontSize: 24 * emphasis,
-          color: COLORS.white,
+          color: COLORS.onBrand,
         }}
       >
         {index + 1}
