@@ -1,0 +1,31 @@
+{
+  "receiptId": "sololeveling_sung-jinwoo_character-journey_en.youtube.scheduled.e04e23909483",
+  "outcome": "applied",
+  "transition": {
+    "from": "notScheduled",
+    "to": "scheduled"
+  },
+  "note": null,
+  "appliedAt": "2026-12-28T06:30:45.123Z",
+  "sourceFile": "20261228T062302Z-sololeveling_sung-jinwoo_character-journey_en-youtube-scheduled.json",
+  "run": {
+    "runId": "52239921518",
+    "runAttempt": "1",
+    "runUrl": "https://github.com/LucaSartorio/MindMapsAnime/actions/runs/52239921518",
+    "workflow": "Social publication state"
+  },
+  "receipt": {
+    "receiptVersion": 1,
+    "renderId": "character-journey:sololeveling:sung-jinwoo@en",
+    "platform": "youtube",
+    "provider": "metricool",
+    "status": "scheduled",
+    "scheduledFor": "2026-12-28T09:00:00+01:00",
+    "providerPostId": "489393783",
+    "providerPostUuid": "-5114153884704751017",
+    "recordedAt": "2026-12-28T07:23:02+01:00",
+    "recordedBy": "chatgpt-work-publishing-agent",
+    "notes": "Verified narrated distribution derivative: am_fenrir SUCCESS/PASS; original CI video stream unchanged. Same derivative on all target platforms; provider PENDING confirmed.",
+    "plannerUrl": "https://app.metricool.com/planner/calendar?blogId=6468337&openWithPostUuid=-5114153884704751017"
+  }
+}

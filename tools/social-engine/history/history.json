@@ -7342,7 +7342,7 @@
       "segment": null,
       "segmentFingerprint": null,
       "createdAt": "2026-12-28T05:09:11.011Z",
-      "updatedAt": "2026-12-28T05:10:36.171Z",
+      "updatedAt": "2026-12-28T06:30:45.123Z",
       "renderStatus": "rendered",
       "renderedAt": "2026-12-28T05:10:36.171Z",
       "outputFile": "tools/social-engine/output/sololeveling_sung-jinwoo_character-journey_en.mp4",
@@ -7405,9 +7405,86 @@
           "madeForKids": false
         }
       },
-      "publicationStatus": "notPublished",
+      "publicationStatus": "scheduled",
       "publishedAt": null,
-      "platforms": []
+      "platforms": [
+        {
+          "platform": "instagram",
+          "provider": "metricool",
+          "status": "scheduled",
+          "scheduledFor": "2026-12-28T09:00:00+01:00",
+          "scheduledAt": "2026-12-28T07:23:02+01:00",
+          "publishedAt": null,
+          "failedAt": null,
+          "providerPostId": "489393713",
+          "providerPostUuid": "-4179265959286848100",
+          "plannerUrl": "https://app.metricool.com/planner/calendar?blogId=6468337&openWithPostUuid=-4179265959286848100",
+          "publicUrl": null,
+          "lastError": null,
+          "attempts": 1,
+          "receipts": [
+            "sololeveling_sung-jinwoo_character-journey_en.instagram.scheduled.83da1c8c7871"
+          ],
+          "updatedAt": "2026-12-28T06:30:45.123Z"
+        },
+        {
+          "platform": "facebook",
+          "provider": "metricool",
+          "status": "scheduled",
+          "scheduledFor": "2026-12-28T09:00:00+01:00",
+          "scheduledAt": "2026-12-28T07:23:02+01:00",
+          "publishedAt": null,
+          "failedAt": null,
+          "providerPostId": "489393750",
+          "providerPostUuid": "-2426379863598151191",
+          "plannerUrl": "https://app.metricool.com/planner/calendar?blogId=6468337&openWithPostUuid=-2426379863598151191",
+          "publicUrl": null,
+          "lastError": null,
+          "attempts": 1,
+          "receipts": [
+            "sololeveling_sung-jinwoo_character-journey_en.facebook.scheduled.80a10b895a90"
+          ],
+          "updatedAt": "2026-12-28T06:30:45.123Z"
+        },
+        {
+          "platform": "tiktok",
+          "provider": "metricool",
+          "status": "scheduled",
+          "scheduledFor": "2026-12-28T09:00:00+01:00",
+          "scheduledAt": "2026-12-28T07:23:02+01:00",
+          "publishedAt": null,
+          "failedAt": null,
+          "providerPostId": "489393821",
+          "providerPostUuid": "368745630701077914",
+          "plannerUrl": "https://app.metricool.com/planner/calendar?blogId=6468337&openWithPostUuid=368745630701077914",
+          "publicUrl": null,
+          "lastError": null,
+          "attempts": 1,
+          "receipts": [
+            "sololeveling_sung-jinwoo_character-journey_en.tiktok.scheduled.a63d71bbc5f8"
+          ],
+          "updatedAt": "2026-12-28T06:30:45.123Z"
+        },
+        {
+          "platform": "youtube",
+          "provider": "metricool",
+          "status": "scheduled",
+          "scheduledFor": "2026-12-28T09:00:00+01:00",
+          "scheduledAt": "2026-12-28T07:23:02+01:00",
+          "publishedAt": null,
+          "failedAt": null,
+          "providerPostId": "489393783",
+          "providerPostUuid": "-5114153884704751017",
+          "plannerUrl": "https://app.metricool.com/planner/calendar?blogId=6468337&openWithPostUuid=-5114153884704751017",
+          "publicUrl": null,
+          "lastError": null,
+          "attempts": 1,
+          "receipts": [
+            "sololeveling_sung-jinwoo_character-journey_en.youtube.scheduled.e04e23909483"
+          ],
+          "updatedAt": "2026-12-28T06:30:45.123Z"
+        }
+      ]
     },
     "character-versus:attackontitan:mikasa-ackerman-vs-blackclover-noelle-silva@en": {
       "renderId": "character-versus:attackontitan:mikasa-ackerman-vs-blackclover-noelle-silva@en",
