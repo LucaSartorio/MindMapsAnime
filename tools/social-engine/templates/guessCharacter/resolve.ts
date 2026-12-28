@@ -35,7 +35,7 @@ export async function resolveGuessCharacter(config: GuessCharacterConfig): Promi
   const places = clues.places.map((p) => {
     const name = clueName(dataset, p.locationId, locale);
     const region = p.anchorLocationId !== p.locationId ? clueName(dataset, p.anchorLocationId, locale) : undefined;
-    return { point: p.point, name, ...(region && region !== name ? { region } : {}) };
+    return { locationId: p.locationId, point: p.point, name, ...(region && region !== name ? { region } : {}) };
   });
   const site = SITE.origin.replace(/^https?:\/\//, '');
   const path = entityPath(locale, dataset, 'characters', character.id);
@@ -44,8 +44,8 @@ export async function resolveGuessCharacter(config: GuessCharacterConfig): Promi
   return {
     locale,
     copy,
-    world: { slug: world.slug, title: worldTitle, accent: world.theme?.primary ?? COLORS.red500 },
-    answer: { slug, name, ...(factions[0] ? { tagline: factions[0] } : {}) },
+    world: { slug: world.slug, title: worldTitle, accent: world.theme?.primary ?? COLORS.brand },
+    answer: { id: character.id, slug, name, ...(factions[0] ? { tagline: factions[0] } : {}) },
     map,
     places,
     journeyPlaces: clues.journeyPlaces,

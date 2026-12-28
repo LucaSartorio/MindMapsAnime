@@ -4,12 +4,14 @@ import { findWorld } from '../../data/world';
 import { GUESS_MAX_PLACES, GUESS_MIN_PLACES, VERTICAL_FORMAT } from '../../config/defaults';
 import type { GuessCharacterConfig } from '../../config/types';
 import { SITE } from '@/seo/config';
+import { BRAND_ASSETS } from '../../lib/theme';
 import type { TemplateDefinition } from '../types';
 import { fillTemplate } from '../../config/copy';
 import { parseGuessCharacterConfig } from './config';
 import { GuessCharacter } from './GuessCharacter';
 import { resolveGuessCharacter } from './resolve';
 import { scanGuessCharacter } from './scan';
+import { guessStory } from './story';
 import type { GuessCharacterProps } from './types';
 
 const COMPOSITION_ID = 'GuessCharacter';
@@ -62,7 +64,7 @@ export const guessCharacterTemplate: TemplateDefinition<GuessCharacterConfig> = 
       segment: null,
       props,
       durationSeconds: data.durationSeconds,
-      publicAssets: ['icon-512.png', ...(data.map.backgroundSrc ? [data.map.backgroundSrc] : [])],
+      publicAssets: [...BRAND_ASSETS, ...(data.map.backgroundSrc ? [data.map.backgroundSrc] : [])],
       manifest: {
         title: `${data.copy.coverTitle} · ${data.world.title}`,
         hook: data.hook,
@@ -82,6 +84,7 @@ export const guessCharacterTemplate: TemplateDefinition<GuessCharacterConfig> = 
         pageUrl: mapUrl,
         spoilerFree: true,
       },
+      story: guessStory(data),
       cover: {
         format: 'guess',
         title: data.copy.coverTitle,

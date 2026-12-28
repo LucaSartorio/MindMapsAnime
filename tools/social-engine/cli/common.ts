@@ -1,3 +1,4 @@
+import { format } from 'node:util';
 import { ENTRY_POINT, detectBrowserExecutable } from '../render/paths';
 import { createRenderSession } from '../render/session';
 import type { RendererFactory } from '../pipeline/batch';
@@ -20,6 +21,34 @@ export function numberFlag(flags: Record<string, string | boolean>, key: string)
   const n = Number(raw);
   if (!Number.isFinite(n)) fail(`--${key} must be a number (got "${raw}")`, 2);
   return n;
+}
+
+/** Positive integer from the environment (containers and CI, where flags are awkward). */
+export function envInteger(name: string): number | undefined {
+  const raw = process.env[name];
+  if (!raw) return undefined;
+  const n = Number(raw);
+  if (!Number.isInteger(n) || n < 1) fail(`${name} must be a positive integer (got "${raw}")`, 2);
+  return n;
+}
+
+/**
+ * SOCIAL_LOG_FORMAT=json → one JSON object per line on stdout/stderr (`severity`, `message`), the
+ * shape Cloud Logging and most collectors index. Default: the readable text, unchanged.
+ */
+export function setupLogs(component: string): void {
+  if (process.env.SOCIAL_LOG_FORMAT !== 'json') return;
+  const emit = (stream: NodeJS.WriteStream, severity: string) => (...args: unknown[]) => {
+    for (const line of format(...args).split('\n')) {
+      const message = line.trim();
+      if (!message) continue;
+      const level = severity === 'INFO' && message.startsWith('✖') ? 'ERROR' : severity === 'INFO' && message.startsWith('⚠') ? 'WARNING' : severity;
+      stream.write(`${JSON.stringify({ severity: level, component, message })}\n`);
+    }
+  };
+  console.log = emit(process.stdout, 'INFO');
+  console.warn = emit(process.stderr, 'WARNING');
+  console.error = emit(process.stderr, 'ERROR');
 }
 
 /** Comma-separated list flag (`--id a,b`). */
@@ -52,7 +81,7 @@ export function remotionRendererFactory(dirs: PipelineDirs, opts: { browserExecu
               const pct = Math.floor(p * 100);
               if (pct >= last + 25 || pct === 100) {
                 last = pct;
-                process.stdout.write(`  rendering ${pct}%\n`);
+                console.log(`  rendering ${pct}%`);
               }
             },
           },

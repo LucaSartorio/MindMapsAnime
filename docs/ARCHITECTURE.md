@@ -759,7 +759,7 @@ videos (1080×1920 H.264, Shorts/TikTok/Reels) from the site's datasets. **SOCIA
 **FINAL ARCHITECTURE** — two external ChatGPT Work agents, the repository is the source of truth:
 - **Social (Content) Agent** → PR with queue JSON (`Social validate` workflow, read-only) → merge → `Social render`
   workflow (GitHub Actions = the cloud renderer, `ubuntu-latest`, same npm scripts as local) → Remotion → MP4
-  **workflow artifact** `animapverse-social-render-<run_id>-<attempt>` (`videos/`, `manifests/`, `render-summary.json`)
+  **workflow artifact** `animapverse-social-render-<run_id>-<attempt>` (`videos/`, `manifests/`, `covers/`, `scripts/`, `timelines/`, `creative/`, `render-summary.json`)
   → state commit by `github-actions[bot]` (history record gets `artifact`: name, run, paths, sha256, expiresAt).
 - **Publishing Agent** (ChatGPT Work + Metricool plugin) → reads `catalog.publishing.ready` → downloads the artifact →
   schedules/publishes via Metricool → PR adding a **publication receipt** in `publication/pending/` (`Social
@@ -774,6 +774,11 @@ CONTENT → PUBLISH → ANALYTICS → PERFORMANCE → SELECTION + DIVERSITY RULE
 `guess-character` (clues = journey places, never a place naming the answer; main/major only), `character-versus`
 (real counts only: distinct world-map places, arcs break ties; no cross-map distances); `guess-location` /
 `journey-comparison` declared, not implemented. Every render also gets a cover (`SocialCover` still).
+
+**STORY & NARRATION** (docs/SOCIAL_NARRATION_CONTRACT.md) — each template maps its resolved data + scene timeline to one
+`story`; from it the engine writes a deterministic English narration script (per scene, spoiler-guarded), a narrative
+timeline with the subtitle model (no invented timings) and a cover prompt, next to every MP4. Text only: voice, subtitles
+and artistic covers are made elsewhere, and a missing script never fails a video.
 
 **SOCIAL ENGINE ARCHITECTURE** — `data` (site datasets, read-only) → `social:catalog` (`catalog/catalog.json`:
 what's really renderable + history status) → [future agent, not connected] → JSON requests in

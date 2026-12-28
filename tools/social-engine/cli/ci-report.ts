@@ -1,16 +1,16 @@
 /**
  * social:ci:report — turns the last batch's output/render-summary.json into:
- *   1. the artifact folder  .cache/artifact/{videos/*.mp4, manifests/*.json, render-summary.json}
+ *   1. the artifact folder  .cache/artifact/{videos,manifests,covers,scripts,timelines,creative}/ + render-summary.json
  *      (only what this run produced — no source, cache, bundle or browser);
  *   2. a readable report in $GITHUB_STEP_SUMMARY (stdout when run locally);
  *   3. job outputs in $GITHUB_OUTPUT: rendered_count, failed_count, remaining_count,
  *      has_videos, has_summary, artifact_name.
  * Same code locally and in GitHub Actions (env vars are optional).
  */
-import { appendFileSync, copyFileSync, existsSync, mkdirSync, readFileSync, rmSync } from 'node:fs';
+import { appendFileSync, existsSync, readFileSync, rmSync } from 'node:fs';
 import path from 'node:path';
-import { pipelineDirs, relToRepo } from '../pipeline/dirs';
-import { writeJsonAtomic } from '../pipeline/fs';
+import { assembleArtifact } from '../pipeline/artifact';
+import { pipelineDirs } from '../pipeline/dirs';
 import { RUN_SUMMARY_FILE, type RunSummary } from '../pipeline/runSummary';
 
 const dirs = pipelineDirs();
@@ -39,21 +39,7 @@ if (!existsSync(summaryFile)) {
 }
 
 const summary = JSON.parse(readFileSync(summaryFile, 'utf8')) as RunSummary;
-mkdirSync(path.join(artifactDir, 'videos'), { recursive: true });
-mkdirSync(path.join(artifactDir, 'manifests'), { recursive: true });
-mkdirSync(path.join(artifactDir, 'covers'), { recursive: true });
-const missing: string[] = [];
-for (const item of summary.rendered) {
-  const stem = path.basename(item.video, '.mp4');
-  const video = path.join(dirs.output, `${stem}.mp4`);
-  const manifest = path.join(dirs.output, path.basename(item.manifest));
-  if (existsSync(video)) copyFileSync(video, path.join(artifactDir, item.video));
-  else missing.push(relToRepo(dirs, video));
-  if (existsSync(manifest)) copyFileSync(manifest, path.join(artifactDir, item.manifest));
-  const cover = item.cover ? path.join(dirs.output, path.basename(item.cover)) : null;
-  if (cover && item.cover && existsSync(cover)) copyFileSync(cover, path.join(artifactDir, item.cover));
-}
-writeJsonAtomic(path.join(artifactDir, RUN_SUMMARY_FILE), summary);
+const { missing } = assembleArtifact(dirs, summary, artifactDir);
 
 const c = summary.counts;
 const lines = [
@@ -66,7 +52,7 @@ const lines = [
 ];
 if (summary.rendered.length) {
   lines.push('## Videos', '');
-  for (const r of summary.rendered) lines.push(`- **${r.title}** (${r.locale}${r.variant ? `, ${r.variant}` : ''}, ${r.durationSeconds}s) — \`${r.renderId}\` → \`${r.video}\``);
+  for (const r of summary.rendered) lines.push(`- **${r.title}** (${r.locale}${r.variant ? `, ${r.variant}` : ''}, ${r.durationSeconds}s) — \`${r.renderId}\` → \`${r.video}\`${r.narrationStatus === 'unavailable' ? ' — ⚠ no narration script (see the manifest)' : ''}`);
   lines.push('');
 }
 if (summary.planned.length) {
@@ -83,8 +69,8 @@ if (summary.failed.length) {
   lines.push('', 'Failed content was moved to `tools/social-engine/content/failed/` (with a `.error.json`). Fix it and run `npm run social:retry:failed`.', '');
 }
 if (!summary.dryRun && c.remainingInQueue > 0) lines.push(`> ${c.remainingInQueue} item(s) are still queued (per-run limit). Run the workflow again to render them.`, '');
-if (missing.length) lines.push(`> ⚠ Missing video file(s): ${missing.join(', ')}`, '');
-if (!summary.dryRun && mode === 'render') lines.push(`**Artifact:** \`${artifactName ?? '(local run)'}\` — \`videos/\`, \`manifests/\`, \`render-summary.json\``);
+if (missing.length) lines.push(`> ⚠ Missing or altered file(s): ${missing.join(', ')}`, '');
+if (!summary.dryRun && mode === 'render') lines.push(`**Artifact:** \`${artifactName ?? '(local run)'}\` — \`videos/\`, \`manifests/\`, \`covers/\`, \`scripts/\`, \`timelines/\`, \`creative/\`, \`render-summary.json\``);
 report(lines.join('\n'));
 
 output({

@@ -13,6 +13,10 @@
  *
  * Environment (CI-friendly, no npm argument forwarding needed):
  *   SOCIAL_RENDER_LIMIT=<n>   same as --limit
+ *   SOCIAL_RENDER_CONCURRENCY=<n>   same as --concurrency (CPU and memory use of a container)
+ *   SOCIAL_LOG_FORMAT=json    one JSON log line per event (Cloud Logging)
+ *
+ * Exit codes: 0 all rendered · 1 something failed or was rejected · 2 usage error.
  */
 import { buildCatalog, writeCatalog } from '../pipeline/catalog';
 import { buildRunSummary, writeRunSummary } from '../pipeline/runSummary';
@@ -23,7 +27,7 @@ import { loadHistory } from '../pipeline/history';
 import { LockError } from '../pipeline/lock';
 import path from 'node:path';
 import { parseArgs, type FlagSpec } from './args';
-import { fail, listFlag, numberFlag, remotionRendererFactory, stringFlag } from './common';
+import { envInteger, fail, listFlag, numberFlag, remotionRendererFactory, setupLogs, stringFlag } from './common';
 
 const SPEC: FlagSpec = {
   'dry-run': 'boolean', id: 'string', limit: 'string', concurrency: 'string', 'browser-executable': 'string',
@@ -41,15 +45,8 @@ const HELP = `Usage: npm run social:render:queue -- [options]
   --no-catalog          don't refresh catalog/catalog.json at the end
 `;
 
-function envLimit(): number | undefined {
-  const raw = process.env.SOCIAL_RENDER_LIMIT;
-  if (!raw) return undefined;
-  const n = Number(raw);
-  if (!Number.isInteger(n) || n < 1) fail(`SOCIAL_RENDER_LIMIT must be a positive integer (got "${raw}")`, 2);
-  return n;
-}
-
 async function main() {
+  setupLogs('social-render-queue');
   const { flags, errors } = parseArgs(process.argv.slice(2), SPEC);
   if (flags.help) return console.log(HELP);
   if (errors.length) fail(`${errors.join('\n  ')}\n\n${HELP}`, 2);
@@ -71,8 +68,8 @@ async function main() {
     dryRun,
     ids: flags['retry-failed'] ? undefined : ids,
     files,
-    limit: numberFlag(flags, 'limit') ?? envLimit(),
-    createRenderer: remotionRendererFactory(dirs, { browserExecutable: stringFlag(flags, 'browser-executable'), concurrency: numberFlag(flags, 'concurrency') ?? null }),
+    limit: numberFlag(flags, 'limit') ?? envInteger('SOCIAL_RENDER_LIMIT'),
+    createRenderer: remotionRendererFactory(dirs, { browserExecutable: stringFlag(flags, 'browser-executable'), concurrency: numberFlag(flags, 'concurrency') ?? envInteger('SOCIAL_RENDER_CONCURRENCY') ?? null }),
     log: (line) => console.log(line),
     artifact: dryRun ? null : ciArtifactFromEnv(),
   });

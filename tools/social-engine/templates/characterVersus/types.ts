@@ -15,6 +15,8 @@ export type VersusCopy = {
 };
 
 export type VersusSide = {
+  /** Dataset id of the character. */
+  id: string;
   anime: string;
   worldTitle: string;
   accent: string;

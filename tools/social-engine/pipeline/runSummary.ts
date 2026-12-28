@@ -6,6 +6,7 @@ import { writeJsonAtomic } from './fs';
 import { parseContentId, parseRenderId } from './ids';
 import type { RenderManifest } from './manifest';
 import { listContentFiles } from './queue';
+import { STORY_OUTPUTS, type StoryOutputKind } from './storyOutputs';
 
 /**
  * Machine-readable report of ONE batch run — `output/render-summary.json`.
@@ -35,6 +36,12 @@ export type RunSummaryItem = {
   manifest: string;
   /** Cover still inside the artifact, null when none. */
   cover: string | null;
+  /** Text outputs inside the artifact, null when not produced (see `narrationStatus`). */
+  script: string | null;
+  scriptText: string | null;
+  timeline: string | null;
+  coverPrompt: string | null;
+  narrationStatus: 'valid' | 'unavailable' | null;
   sourceFile: string;
 };
 
@@ -61,6 +68,10 @@ export type RunSummary = {
   planned: { file: string; renderId: string }[];
 };
 
+const storyPath = (m: RenderManifest, kind: StoryOutputKind): string | null => {
+  const ref = m.outputs?.[kind];
+  return ref ? `${STORY_OUTPUTS[kind].artifactDir}/${path.basename(ref.file)}` : null;
+};
 const str = (v: unknown) => (typeof v === 'string' ? v : null);
 
 export function buildRunSummary(dirs: PipelineDirs, result: BatchResult, now: string): RunSummary {
@@ -84,6 +95,11 @@ export function buildRunSummary(dirs: PipelineDirs, result: BatchResult, now: st
       video: `videos/${path.basename(r.outputFile)}`,
       manifest: `manifests/${path.basename(r.manifestFile)}`,
       cover: manifest.cover ? `covers/${path.basename(manifest.cover)}` : null,
+      script: storyPath(manifest, 'script'),
+      scriptText: storyPath(manifest, 'scriptText'),
+      timeline: storyPath(manifest, 'timeline'),
+      coverPrompt: storyPath(manifest, 'coverPrompt'),
+      narrationStatus: manifest.narrative?.status ?? null,
       sourceFile: r.file,
     };
   });

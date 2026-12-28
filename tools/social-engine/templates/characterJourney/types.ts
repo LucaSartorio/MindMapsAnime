@@ -18,6 +18,9 @@ export type JourneyStopView = {
   /** World-map place containing it, when different (compact, e.g. "Konohagakure"). */
   regionName?: string;
   arcName?: string;
+  /** Dataset ids behind the stop (story engine provenance; not drawn). */
+  arcId?: string;
+  eventId?: string;
   source: 'route' | 'event';
   score: number;
 };

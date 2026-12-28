@@ -17,6 +17,7 @@ growth engine ──► catalog/next.json                 next video: rotation r
 social:queue / drop JSON ──► content/queue/*.json  validated, de-duplicated, canonical
         ↓
 social:render:queue ──► template → Remotion ──► output/<stem>.mp4 + <stem>.manifest.json
+        │                                           + script · timeline · cover prompt (docs/SOCIAL_NARRATION_CONTRACT.md)
         ↓                                           (failures → content/failed/ + .error.json)
 history/history.json                               render status + publication state per platform
         ↓
@@ -53,6 +54,7 @@ npm run social:retry:failed                      # failed → queue → render (
 # develop
 npm run social:render -- --config tools/social-engine/examples/itachi-character-journey.json   # ad-hoc preview
 npm run social:render -- --template character-journey --anime naruto --character itachi --still 40,200,520
+npm run social:render -- --template guess-character --anime naruto --character itachi-uchiha --story-only   # script, timeline, cover prompt, no video
 npm run social:studio                            # Remotion Studio
 npm run social:schema                            # regenerate the content + publication-receipt JSON Schemas
 npm run social:validate                          # typecheck + engine/pipeline/publication tests
@@ -73,7 +75,7 @@ npm run social:publication:list                  # rendered videos × instagram/
 ```
 
 Ad-hoc `social:render` (flags: `--locale --hook --cta --duration --max-stops --variant --audio
---out --still --frames --concurrency --browser-executable --dry-run`) writes to
+--out --still --frames --cover --story-only --concurrency --browser-executable --dry-run`) writes to
 `output/preview/` and is **not recorded in history** — anything meant for publishing goes
 through the queue.
 
@@ -86,6 +88,10 @@ failure · `2` usage error.
 tools/social-engine/output/
   naruto_itachi-uchiha_character-journey_en.mp4
   naruto_itachi-uchiha_character-journey_en.manifest.json
+  naruto_itachi-uchiha_character-journey_en.cover.png
+  naruto_itachi-uchiha_character-journey_en.script.json · .script.txt    narration script
+  naruto_itachi-uchiha_character-journey_en.timeline.json                scenes + subtitle model
+  naruto_itachi-uchiha_character-journey_en.cover-prompt.txt
   preview/…                                   (ad-hoc renders and stills)
 ```
 
@@ -98,7 +104,9 @@ tools/social-engine/output/
   `lastArc`, `segmentStopCount`, `fullJourneyStopCount`, `segmentationVersion`, `fingerprint`;
   `null` for a single video), duration, frames, resolution, `renderedAt`, file size + sha256,
   publication facts (title incl. "Part 2 of 5", hook, CTA, page URL, stops, arc range) and the
-  source config — what a future publisher/analytics step needs.
+  source config — what a future publisher/analytics step needs. Newer manifests also carry `versions`
+  (rendering, Remotion, branding, narration), `narrative`, `outputs` (checksums) and `inputDigest`; older ones
+  don't, and stay valid.
 - Same request + same data → same video (no randomness, no network, no AI; verified
   byte-identical across runs).
 
@@ -112,9 +120,11 @@ tools/social-engine/
                  projection, journey builder, arc-based segmentation `segments.ts`)
   lib/ · components/    camera, easing, geometry, fonts, theme · shared video components
   templates/     registry.ts (THE list) · types.ts (contract) · characterJourney/
-                 (config, resolve, catalog scan, timeline, camera, composition)
+                 (config, resolve, catalog scan, timeline, camera, story, composition)
+  narration/     story types · line bank · scheduler · speech estimates · validation · audio sync · subtitle model
+  creative/      cover prompt
   pipeline/      ids · content (request parsing/planning) · queue · enqueue · duplicates ·
-                 history · batch (+ retry) · catalog · manifest · lock · fs (path guards) ·
+                 history · batch (+ retry) · catalog · manifest · storyOutputs · artifact · lock · fs (path guards) ·
                  schema (JSON Schema generator) · dirs
   render/        paths · webpack alias · session (one shared Remotion bundle per run)
   cli/           render · catalog · queue · validate-queue · render-queue · schema · args · common
@@ -319,6 +329,15 @@ which makes **206 videos** (43 of them parts of 17 series).
 **Portraits.** Official artwork is never pulled in. The header uses a monogram
 (initials) in the brand style, so the template works for every character.
 
+## Branding (V15)
+
+`lib/theme.ts` holds the dark tokens of the site's V15 design system (navy ink, gold brand, cyan for what is live now);
+`social:validate` fails if they drift from `src/styles/globals.css`. The mark is `public/social-mark-512.png`, the
+«Sigillo kira» on a transparent background, generated from the official shapes with
+`node scripts/brand-icons.mjs --only social`. `public/icon-512.png` is the mark of the videos made before V15: kept, not
+used by new renders. `BRANDING_VERSION` and `RENDERING_VERSION` (`render/version.ts`) are written in each manifest; bump
+the second when the same data would be drawn differently. Published videos are never re-rendered.
+
 ## Adding a template
 
 1. Create `templates/<id>/` with `config.ts` (parse its fields with the helpers
@@ -330,7 +349,8 @@ which makes **206 videos** (43 of them parts of 17 series).
 3. Implement the pipeline hooks of `TemplateDefinition`: `configKeys`, `configFor`
    (queue CLI), `scan` (catalog: candidates + exclusion reasons), `schema` (its JSON-Schema
    fields) and `resolve` returning an `identity` (canonical anime + subject slugs → ids,
-   file names) and `manifest` facts.
+   file names), `manifest` facts and a `story` (`story.ts`: scenes of the same timeline, lines of the
+   narration bank, a `guard` if something must not be told early).
 4. Add one line to `TEMPLATES` in `templates/registry.ts`. The CLIs, catalog, queue,
    schema, Studio and `social:validate` pick it up from there (no switch elsewhere).
    Then `npm run social:schema && npm run social:catalog`.
@@ -458,7 +478,8 @@ npm run social:render:queue
 3. valid items → history `queued`; one Remotion bundle for all;
 4. for each item, **one at a time, in order**: `rendering` → MP4 + manifest → `rendered`
    (file → `content/rendered/`) — or `failed` (file → `content/failed/` + `.error.json`,
-   partial MP4 deleted). One failure never stops the batch; only a critical error (lock,
+   partial MP4 and derived files deleted). An MP4 left by a killed run is reused only if render id, input
+   digest and sha256 match. One failure never stops the batch; only a critical error (lock,
    bundling) aborts it, leaving items queued;
 5. history saved after every step (a crash leaves `rendering`, recovered on the next run);
 6. summary + catalog refresh. `--id`, `--limit`, `--concurrency` (frames per video; videos
@@ -610,6 +631,10 @@ the run's artifacts API). Retention 30 days. Content (nothing else — no source
 ```
 videos/<anime>_<subject>_<template>_<locale>.mp4
 manifests/<anime>_<subject>_<template>_<locale>.manifest.json
+covers/<…>.cover.png
+scripts/<…>.script.json · <…>.script.txt
+timelines/<…>.timeline.json
+creative/<…>.cover-prompt.txt
 render-summary.json
 ```
 
@@ -631,6 +656,8 @@ render-summary.json
                  "durationSeconds": 36, "sha256": "…",
                  "video": "videos/naruto_sasuke-uchiha_character-journey_part-01_en.mp4",
                  "manifest": "manifests/naruto_sasuke-uchiha_character-journey_part-01_en.manifest.json",
+                 "cover": "covers/….cover.png", "script": "scripts/….script.json", "scriptText": "scripts/….script.txt",
+                 "timeline": "timelines/….timeline.json", "coverPrompt": "creative/….cover-prompt.txt", "narrationStatus": "valid",
                  "sourceFile": "0006-naruto_sasuke-uchiha_character-journey_part-01_en.json" }],
   "failed": [{ "file": "0007-….json", "kind": "data", "renderId": null, "template": "characterJourney",
                "anime": "naruto", "subject": "sasuke-uchia", "segment": "part-01", "contentId": null,
@@ -973,7 +1000,7 @@ Outputs regenerated with the catalog (after every render, publication or analyti
 
 Every queued render also produces a **cover** still (`<stem>.cover.png`, 1080×1920) through the
 `SocialCover` composition: AniMapVerse identity (ink, grid, Cinzel, brand mark) + the world's theme
-colour as accent + a format pill (JOURNEY red · GUESS amber · VERSUS blue) and layout (versus = split
+colour as accent + a format pill (JOURNEY gold · GUESS cyan · VERSUS white) and layout (versus = split
 map). Journeys keep the naming "Goku's Journey" + "Part 2 of 6" badge + arc range. The cover travels in
 the artifact (`covers/`), its path is in the manifest, the history `artifact.cover` and the run summary.
 A cover failure never fails the video (logged; `cover: null`). Preview: `npm run social:render -- … --cover`.

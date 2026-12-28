@@ -16,14 +16,14 @@ export type GuessCopy = {
   brandTagline: string;
 };
 
-export type GuessPlaceView = { point: WorldPoint; name: string; region?: string };
+export type GuessPlaceView = { locationId: string; point: WorldPoint; name: string; region?: string };
 
 /** Fully-resolved, serializable input of the GuessCharacter composition. */
 export type GuessCharacterData = {
   locale: VideoLocale;
   copy: GuessCopy;
   world: { slug: string; title: string; accent: string };
-  answer: { slug: string; name: string; tagline?: string };
+  answer: { id: string; slug: string; name: string; tagline?: string };
   map: MapViewData;
   /** Clues, in journey order (no place name contains the answer). */
   places: GuessPlaceView[];

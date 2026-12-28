@@ -4,6 +4,7 @@ import type { SocialVideoConfig, TemplateId, VideoLocale } from '../config/types
 import type { LoadedWorld } from '../data/world';
 import type { SocialFacts } from '../growth/metadata';
 import type { CoverProps } from '../components/Cover';
+import type { StoryPlan } from '../narration/types';
 
 /** Who/what a video is about, in canonical (permanent) slugs — the basis of content ids. */
 export type ContentIdentity = {
@@ -51,6 +52,11 @@ export type ResolvedVideo = {
   canonicalConfig?: Record<string, unknown>;
   /** Editorial facts for the growth engine (feed rules, captions). */
   social: SocialFacts;
+  /**
+   * What the video tells, scene by scene, on the SAME data and timeline as the composition:
+   * source of the narration script, the narrative timeline and the cover prompt.
+   */
+  story: StoryPlan;
   /** Cover still, rendered next to the MP4. */
   cover: CoverProps;
 };

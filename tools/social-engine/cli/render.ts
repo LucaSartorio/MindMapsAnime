@@ -11,22 +11,23 @@
 import { existsSync, readFileSync, statSync } from 'node:fs';
 import path from 'node:path';
 import { SocialEngineError } from '../lib/errors';
-import { planContent, parseContentRequest } from '../pipeline/content';
+import { planContent, parseContentRequest, socialMetaFor } from '../pipeline/content';
 import { pipelineDirs } from '../pipeline/dirs';
 import { safeJoin } from '../pipeline/fs';
 import { writeManifest } from '../pipeline/manifest';
+import { speechSeconds, writeStoryOutputs } from '../pipeline/storyOutputs';
 import { ENTRY_POINT, detectBrowserExecutable } from '../render/paths';
 import { createRenderSession } from '../render/session';
 import { templateNames } from '../templates/registry';
 import { COVER_COMPOSITION_ID } from '../components/Cover';
 import { parseArgs, type FlagSpec } from './args';
-import { fail, numberFlag, stringFlag } from './common';
+import { envInteger, fail, numberFlag, setupLogs, stringFlag } from './common';
 
 const SPEC: FlagSpec = {
   config: 'string', template: 'string', anime: 'string', character: 'string', subject: 'string', segment: 'string', locale: 'string',
   hook: 'string', cta: 'string', duration: 'string', 'max-stops': 'string', variant: 'string', audio: 'string',
   'audio-volume': 'string', out: 'string', 'browser-executable': 'string', concurrency: 'string', still: 'string',
-  frames: 'string', cover: 'boolean', 'dry-run': 'boolean', help: 'boolean',
+  frames: 'string', cover: 'boolean', 'story-only': 'boolean', 'dry-run': 'boolean', help: 'boolean',
 };
 
 const HELP = `Usage: npm run social:render -- [options]      (ad-hoc; use the queue for real content)
@@ -41,6 +42,7 @@ const HELP = `Usage: npm run social:render -- [options]      (ad-hoc; use the qu
   --out <file.mp4>            default tools/social-engine/output/preview/<anime>_<subject>_<template>_<locale>.mp4
   --still <f1,f2,…>           PNG stills instead of the MP4      --frames <from-to>  partial MP4
   --cover                     also render the cover still (<stem>.cover.png)
+  --story-only                narration script, timeline and cover prompt only (no video)
   --browser-executable <path> headless Chromium (auto-detected from PLAYWRIGHT_BROWSERS_PATH)
   --concurrency <n>           frames rendered in parallel      --dry-run  validate + print the plan
 `;
@@ -75,6 +77,7 @@ function rawFrom(flags: Record<string, string | boolean>): Record<string, unknow
 }
 
 async function main() {
+  setupLogs('social-render');
   const { flags, errors } = parseArgs(process.argv.slice(2), SPEC);
   if (flags.help) return console.log(HELP);
   if (errors.length) fail(`${errors.join('\n  ')}\n\n${HELP}`, 2);
@@ -100,6 +103,13 @@ async function main() {
   console.log(`  output: ${path.relative(process.cwd(), outputLocation)}`);
   if (flags['dry-run']) return console.log('\n✔ Config and data are valid (dry run, nothing rendered).\n');
 
+  if (flags['story-only']) {
+    const { narration, outputs } = writeStoryOutputs(dirs, plan, outputLocation, null);
+    for (const ref of Object.values(outputs)) if (ref) console.log(`  ✔ ${ref.file}`);
+    if (narration.status === 'valid') return console.log(`\n✔ Narration: ${narration.segments.length} lines, ~${speechSeconds(narration)}s of speech in ${plan.resolved.durationSeconds}s.\n`);
+    fail(`No valid narration script:\n  - ${narration.issues.map((i) => `${i.sceneId ?? 'script'}: ${i.message}`).join('\n  - ')}`);
+  }
+
   console.log('\n… bundling');
   const session = await createRenderSession({
     dirs,
@@ -110,9 +120,11 @@ async function main() {
   });
   const job = { compositionId: plan.template.compositionId, props: plan.resolved.props, durationSeconds: plan.resolved.durationSeconds };
 
+  let cover: string | null = null;
   if (flags.cover) {
     const output = outputLocation.replace(/\.mp4$/i, '.cover.png');
     await session.renderStill({ compositionId: COVER_COMPOSITION_ID, props: plan.resolved.cover as unknown as Record<string, unknown>, durationSeconds: 1 }, 0, output).catch((err: Error) => fail(err.message));
+    cover = output;
     console.log(`  ✔ ${path.relative(process.cwd(), output)}`);
   }
   const still = stringFlag(flags, 'still');
@@ -134,7 +146,7 @@ async function main() {
   const started = Date.now();
   let last = -1;
   const info = await session.renderVideo(job, outputLocation, {
-    concurrency: numberFlag(flags, 'concurrency') ?? null,
+    concurrency: numberFlag(flags, 'concurrency') ?? envInteger('SOCIAL_RENDER_CONCURRENCY') ?? null,
     frameRange,
     muted: !plan.audio,
     onProgress: (p) => {
@@ -145,7 +157,7 @@ async function main() {
       }
     },
   });
-  if (!frameRange) writeManifest(dirs, plan, outputLocation, info, new Date().toISOString(), raw);
+  if (!frameRange) writeManifest(dirs, plan, outputLocation, info, new Date().toISOString(), raw, { cover, social: socialMetaFor(plan) });
   const size = (statSync(outputLocation).size / 1024 / 1024).toFixed(1);
   const seconds = ((frameRange ? frameRange[1] - frameRange[0] + 1 : info.durationInFrames) / info.fps).toFixed(1);
   console.log(`\n✔ ${path.relative(process.cwd(), outputLocation)} · ${info.width}×${info.height} · ${info.fps} fps · ${seconds}s · ${size} MB · ${((Date.now() - started) / 1000).toFixed(0)}s\n`);

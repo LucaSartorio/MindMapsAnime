@@ -120,7 +120,8 @@ export async function resolveCharacterJourney(config: CharacterJourneyConfig): P
       placeName,
       shortName: shortName(placeName),
       ...(regionName ? { regionName } : {}),
-      ...(arc ? { arcName: getEntityDisplayName(arc, locale) } : {}),
+      ...(arc ? { arcId: arc.id, arcName: getEntityDisplayName(arc, locale) } : {}),
+      ...(s.eventId ? { eventId: s.eventId } : {}),
       source: s.source,
       score: s.score,
     };
