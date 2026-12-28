@@ -26,17 +26,9 @@ make '2. Private registry for the image' gcloud artifacts repositories describe 
 echo '# Old images of the worker are removed; the installed one, the one of the rollback and the last five always stay'
 clean_registry
 
-RULES=()
-if [ -n "${RETENTION_DAYS:-}" ]; then
-  [[ "$RETENTION_DAYS" =~ ^[0-9]+$ ]] || { echo '✖ RETENTION_DAYS must be a number' >&2; exit 2; }
-  echo "# Test results are deleted after $RETENTION_DAYS days (owner's choice: without RETENTION_DAYS nothing is deleted)"
-  FILE="$(mktemp)"
-  printf '{"rule":[{"action":{"type":"Delete"},"condition":{"age":%s,"matchesPrefix":["shadow/","benchmark/","requests/"]}}]}\n' "$RETENTION_DAYS" >"$FILE"
-  RULES=("--lifecycle-file=$FILE")
-fi
-make '3. Private bucket (public access impossible)' gcloud storage buckets describe "gs://$BUCKET" -- \
-  gcloud storage buckets create "gs://$BUCKET" --location="$REGION" --default-storage-class=STANDARD --uniform-bucket-level-access --public-access-prevention "${RULES[@]}"
-$CREATED || echo '⚠ this bucket was here before: its deletion rules stay as they are (RETENTION_DAYS was not applied)' >&2
+make '3. Private bucket (public access impossible). By age only small records are deleted, after a year; never a video' gcloud storage buckets describe "gs://$BUCKET" -- \
+  gcloud storage buckets create "gs://$BUCKET" --location="$REGION" --default-storage-class=STANDARD --uniform-bucket-level-access --public-access-prevention --lifecycle-file=lifecycle.json
+$CREATED || echo '⚠ this bucket was here before: its deletion rules stay as they are; setup-automation.sh checks them' >&2
 
 make '4. Identity of the worker: no key, no role in the project, only the objects of this bucket' gcloud iam service-accounts describe "$WORKER" -- \
   gcloud iam service-accounts create "$WORKER_NAME" --display-name='Social media worker'

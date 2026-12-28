@@ -13,7 +13,7 @@ import { IntegrityError, objectName, PreconditionError, StoreError, type ObjectS
  * `gcloud auth application-default login` (http.ts).
  */
 type Options = { bucket: string; prefix: string; env?: NodeJS.ProcessEnv; fetch?: typeof fetch; pause?: (ms: number) => Promise<void>; authorize?: Authorize; log?: (line: string) => void; idleMs?: number };
-type Resource = { name: string; size?: string; generation: string; md5Hash?: string; metadata?: { sha256?: string } };
+type Resource = { name: string; size?: string; generation: string; timeCreated: string; md5Hash?: string; metadata?: { sha256?: string } };
 
 /** Broken connections accepted for one file (three in a row without a single new byte are enough to stop). */
 const DOWNLOAD_ATTEMPTS = 12;
@@ -168,9 +168,9 @@ export class GcsStore implements ObjectStore {
     const found: StoredObject[] = [];
     let page = '';
     do {
-      const url = `${this.origin}/storage/v1/b/${this.options.bucket}/o?prefix=${encodeURIComponent(this.options.prefix + prefix)}&fields=${encodeURIComponent('nextPageToken,items(name,size,generation,metadata)')}${page ? `&pageToken=${encodeURIComponent(page)}` : ''}`;
+      const url = `${this.origin}/storage/v1/b/${this.options.bucket}/o?prefix=${encodeURIComponent(this.options.prefix + prefix)}&fields=${encodeURIComponent('nextPageToken,items(name,size,generation,timeCreated,metadata)')}${page ? `&pageToken=${encodeURIComponent(page)}` : ''}`;
       const body = (await (await this.http.call(`list ${prefix}`, url)).res.json()) as { items?: Resource[]; nextPageToken?: string };
-      for (const o of body.items ?? []) found.push({ name: o.name.slice(this.options.prefix.length), bytes: Number(o.size), generation: o.generation, sha256: o.metadata?.sha256 ?? null });
+      for (const o of body.items ?? []) found.push({ name: o.name.slice(this.options.prefix.length), bytes: Number(o.size), generation: o.generation, sha256: o.metadata?.sha256 ?? null, createdAt: o.timeCreated });
       page = body.nextPageToken ?? '';
     } while (page);
     return found;

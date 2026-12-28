@@ -59,7 +59,10 @@ await test('only our names; no scheduler, no key, no role in the project, no oth
   const provider = changes.find((c) => c.includes('create-oidc'))!;
   for (const part of ["assertion.repository_id == '1244257144'", "assertion.ref == 'refs/heads/main'", "social-cloud-deploy.yml@refs/heads/main' ? 'deploy'"]) assert.ok(provider.includes(part), part);
   // Every write in the bucket by the new identities is limited to some folders.
-  for (const c of changes.filter((x) => x.includes('storage.objectUser'))) assert.match(c, /--condition=title=[a-z-]+,expression=resource\.name\.startsWith\('projects\/_\/buckets\/proj-test-social-media\/objects\/[a-z]+\/'\)/);
+  for (const c of changes.filter((x) => x.includes('storage.objectUser'))) assert.match(c, /--condition=title=[a-z-]+,expression=resource\.name\.startsWith\('projects\/_\/buckets\/proj-test-social-media\/objects\/[a-z]+(\/renders)?\/'\)/);
+  // The secret: one reader; and who starts the job that holds it can not change its variables or arguments.
+  assert.deepEqual(changes.filter((c) => c.includes('secretAccessor')).map((c) => /serviceAccount:([a-z-]+)/.exec(c)![1]), ['social-archiver']);
+  assert.deepEqual(changes.filter((c) => /jobs add-iam-policy-binding social-archive .*social-orchestrator/.test(c)).map((c) => c.split('--role=')[1]), ['roles/run.jobsExecutor', 'roles/run.viewer']);
   assert.ok(changes.filter((c) => c.includes('workloadIdentityUser')).every((c) => /attribute\.task\/(deploy|orchestrate) /.test(c)));
 });
 await test('again: what exists is left alone', () => {
@@ -80,7 +83,15 @@ await test('rules of others stay: deletion rules of the bucket, cleanup of the s
   const kept = setup(['--apply'], { bucket });
   assert.match(kept.stderr, /other rules, not touched/);
   assert.ok(!kept.changes.some((c) => c.includes('buckets update')));
+  assert.deepEqual([kept.status, /do not switch on/.test(kept.stderr)], [1, true], 'a rule by age on everything would delete videos');
   assert.ok(setup(['--apply'], { bucket, env: { REPLACE_LIFECYCLE: 'yes' } }).changes.some((c) => c.includes('buckets update')));
+  const rule = (condition: object, type = 'Delete') => setup(['--apply'], { bucket: JSON.stringify({ lifecycle_config: { rule: [{ action: { type }, condition }] } }) });
+  for (const c of [{ age: 30, matchesPrefix: ['shadow/'] }, { age: 30, matchesPrefix: ['shadow/renders/naruto'] }, { age: 90, matchesPrefix: ['x/', 'archive/files/'] }]) assert.equal(rule(c).status, 1, JSON.stringify(c));
+  for (const c of [{ age: 30, matchesPrefix: ['other/'] }, { daysSinceNoncurrentTime: 3 }, { age: 3, isLive: false }]) assert.equal(rule(c).status, 0, JSON.stringify(c));
+  assert.equal(rule({ age: 30 }, 'SetStorageClass').status, 0);
+  // The one an earlier setup.sh could write is ours: replaced without asking, because the new one deletes less.
+  const former = rule({ age: 30, matchesPrefix: ['shadow/', 'benchmark/', 'requests/'] });
+  assert.deepEqual([former.status, former.changes.some((c) => c.includes('buckets update'))], [0, true]);
   const theirs = { 'delete-after-thirty-days': { id: 'delete-after-thirty-days', action: 'DELETE', condition: { olderThan: '2592000s' } }, theirs: { id: 'theirs', action: 'DELETE', condition: { olderThan: '100s', packageNamePrefixes: ['other'] } }, 'social-media-worker-keep-last-five': { id: 'x', action: 'KEEP', mostRecentVersions: { keepCount: 1 } } };
   const run = setup(['--apply'], { registry: JSON.stringify({ cleanupPolicies: theirs, cleanupPolicyDryRun: true }) });
   const policy = run.changes.find((c) => c.includes('set-cleanup-policies'))!;
@@ -96,9 +107,9 @@ await test('cleanup rules: only our images, and the tags of the deployment are t
   const [prefix] = rules.find((r) => r.condition?.tagPrefixes)!.condition!.tagPrefixes!;
   assert.ok(Object.values(KEPT_TAGS).every((t) => t.startsWith(prefix)));
   const { rule } = JSON.parse(readFileSync(path.join(infra, 'lifecycle.json'), 'utf8')) as { rule: { condition: { age: number; matchesPrefix: string[] } }[] };
-  // What is not archived yet, and what says which image is installed, is never deleted by itself.
-  for (const p of ['archive/pending/', 'archive/done/', 'deployments/']) assert.ok(!rule.some((r) => r.condition.matchesPrefix.some((m) => p.startsWith(m))), p);
-  assert.ok(rule.every((r) => r.condition.age >= 30));
+  // Age does not say whether a video is in Drive: videos, files to archive and what says which image is installed are never in a rule.
+  for (const p of ['shadow/renders/', 'benchmark/renders/', 'production/renders/', 'archive/files/', 'archive/pending/', 'archive/done/', 'deployments/']) assert.ok(!rule.some((r) => r.condition.matchesPrefix.some((m) => p.startsWith(m) || m.startsWith(p))), p);
+  assert.ok(rule.every((r) => r.condition.age >= 365));
 });
 await test('scripts and code use the same names', () => {
   const r = spawnSync('bash', ['-c', `source ${path.join(infra, 'settings.sh')}; echo "$REGION $REPOSITORY $IMAGE_NAME $JOB $ARCHIVE_JOB"`], { encoding: 'utf8', env: { PATH: process.env.PATH, PROJECT: 'proj-test' } });
@@ -117,7 +128,7 @@ await test('off by default, only from main, no secret, no key, read-only in the 
     assert.doesNotMatch(text, /pull_request|secrets\.|secrets: inherit|credentials_json|contents: write|continue-on-error|\|\| true|git push/);
     assert.match(text, /^permissions:\n {2}contents: read\n/m);
     assert.match(text, /cancel-in-progress: false/);
-    for (const [, ref] of text.matchAll(/uses: (\S+)/g)) assert.match(ref, /^actions\/[a-z-]+@[0-9a-f]{40}$/);
+    for (const [, ref] of text.matchAll(/uses: (\S+)/g)) assert.match(ref, /^actions\/[a-z/-]+@[0-9a-f]{40}$/);
     assert.equal(text.match(/uses: actions\/checkout/g)!.length, text.match(/persist-credentials: false/g)!.length);
     // No install script of a package runs in a job that can ask for an identity.
     for (const job of text.split(/\n(?= {2}[a-z]+:\n)/)) if (job.includes('id-token: write')) assert.doesNotMatch(job, /npm ci(?!.*--ignore-scripts)/);

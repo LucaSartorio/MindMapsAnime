@@ -5,7 +5,7 @@ import { fileSha256 } from '../media/files';
 import { fileStemFor, parseRenderId } from '../pipeline/ids';
 import { sha256 } from '../pipeline/storyOutputs';
 import type { Drive } from './drive';
-import { DriveError } from './drive';
+import { DriveError, LostIdError } from './drive';
 import { Lease } from './lease';
 import { ABSENT, objectName, PreconditionError, StoreError, type ObjectStore } from './store';
 
@@ -163,6 +163,7 @@ export async function runArchive({ store, drive, owner, log, now = () => new Dat
           report.needsPerson = why;
           break;
         }
+        if (err instanceof LostIdError) item.driveId = null;
         item.attempts++;
         item.lastError = why;
         item.notBefore = new Date(now().getTime() + Math.min(ARCHIVE_LIMITS.longestPauseMs, ARCHIVE_LIMITS.firstPauseMs * 2 ** (item.attempts - 1))).toISOString();

@@ -147,6 +147,34 @@ await test('switched on in the middle of a day: slots already over are not count
   assert.deepEqual((await w.tick('2026-12-28T12:00:00Z')).slots, []);
 });
 
+await test('no run for a whole evening, or for days: the slots are said to be missed, and their video goes to the next one', async () => {
+  const w = world();
+  await w.tick('2026-12-28T04:40:00Z');
+  await w.finish(MORNING);
+  await w.tick('2026-12-28T06:05:00Z');
+  w.state({ status: 'ready', request: OTHER });
+  // Nothing from the 28th at 07:05 to the 30th at 05:40 (Rome).
+  const report = await w.tick('2026-12-30T04:40:00Z');
+  assert.deepEqual(report.slots.map((s) => [s.slot, s.status]), [[MORNING, 'ready'], [EVENING, 'missed'], ['2026-12-29-morning', 'missed'], ['2026-12-29-evening', 'missed'], ['2026-12-30-morning', 'running']]);
+  assert.equal(report.alerts.length, 3);
+  assert.deepEqual([w.executions.size, (await w.tick('2026-12-30T05:00:00Z')).alerts], [2, []]);
+});
+await test('the nights the clocks change: both slots of the day once, at the right moment, however the runs fall', async () => {
+  for (const [day, morningStart, eveningStart] of [['2026-03-29', '03:30', '14:00'], ['2026-10-25', '04:30', '15:00']]) {
+    const w = world();
+    // A run every 10 minutes for the whole day, in UTC.
+    for (let t = Date.parse(`${day}T00:00:00Z`) - 3 * 3_600_000; t < Date.parse(`${day}T22:59:00Z`); t += 600_000) {
+      if (t === Date.parse(`${day}T12:00:00Z`)) {
+        await w.finish(`${day}-morning`);
+        w.state({ status: 'ready', request: OTHER });
+      }
+      await w.tick(new Date(t).toISOString());
+    }
+    const asked = await Promise.all(['morning', 'evening'].map(async (s) => (await w.record(`${day}-${s}`)).executions.map((e) => e.askedAt.slice(11, 16))));
+    assert.deepEqual(asked, [[morningStart], [eveningStart]], day);
+  }
+});
+
 section('cloud: when something goes wrong');
 await test('requests come only from the commit of the installed image', async () => {
   const w = world();
@@ -188,6 +216,55 @@ await test('the answer of Cloud Run is lost: nobody starts a second one before l
   await w.finish(MORNING);
   assert.equal((await w.tick('2026-12-28T05:05:00Z')).slots[0].status, 'ready');
   assert.equal(w.executions.size, 1);
+});
+await test('the answer is lost and the worker is slow: found by its report, never doubled, never given up while it works', async () => {
+  const w = world();
+  w.control.before = (call) => (call.endsWith(':run') ? 'lost' : undefined);
+  await w.tick('2026-12-28T04:40:00Z');
+  w.control.before = () => undefined;
+  const { requestId } = await w.record(MORNING);
+  await w.store.write(`shadow/executions/2026-12-28/${requestId}.social-media-1.0.json`, JSON.stringify({ status: 'RUNNING', cache: { hits: 0, misses: 0 }, billable: null }));
+  // Long after the ten minutes of patience.
+  const { slots } = await w.tick('2026-12-28T05:30:00Z');
+  assert.deepEqual([slots[0].status, w.executions.size, (await w.record(MORNING)).executions[0].name], ['running', 1, 'social-media-1']);
+  w.end(0);
+  await w.tick('2026-12-28T05:50:00Z');
+  assert.equal(w.executions.size, 2, 'ended without a result: one more');
+  w.end(1);
+  delete [...w.executions.values()][0].completionTime;
+  assert.equal((await w.tick('2026-12-28T06:10:00Z')).slots[0].status, 'running', 'the first one is still at work');
+});
+await test('stopped between two steps, wherever: the next run goes on, one execution', async () => {
+  for (let stop = 1; stop < 12; stop++) {
+    const w = world();
+    const { write } = w.store;
+    let writes = 0;
+    w.store.write = async (...args) => {
+      if (++writes === stop) throw new Error('GitHub stopped the run');
+      return write.apply(w.store, args);
+    };
+    await w.tick('2026-12-28T04:40:00Z').catch(() => undefined);
+    w.store.write = write;
+    // What a worker that has started leaves.
+    const request = /^requests\/(job-\w+)\.json$/.exec((await w.store.list('requests/'))[0]?.name ?? '')?.[1];
+    if (w.executions.size) await w.store.write(`shadow/executions/2026-12-28/${request}.social-media-1.0.json`, JSON.stringify({ status: 'RUNNING', cache: { hits: 0, misses: 0 }, billable: null }));
+    for (const at of ['05:00', '05:20', '05:40']) await w.tick(`2026-12-28T${at}:00Z`);
+    assert.equal(w.executions.size, 1, `stopped at write ${stop}`);
+    await w.finish(MORNING);
+    assert.equal((await w.tick('2026-12-28T06:05:00Z')).slots[0].status, 'ready', String(stop));
+    if (writes < stop) break;
+  }
+});
+await test('a new image after a failed execution: the attempts already made are passed on', async () => {
+  const w = world();
+  await w.tick('2026-12-28T04:40:00Z');
+  await w.outcome(MORNING, 1, 'upload: 503');
+  w.end(0);
+  const next = 'b'.repeat(40);
+  w.jobs.get('social-media')!.labels!['source-commit'] = next;
+  await w.tick('2026-12-28T05:20:00Z', { commit: next });
+  const { requestId, attemptsBefore } = await w.record(MORNING);
+  assert.deepEqual([[...w.executions.values()][1].args, attemptsBefore], [['run', '--request', requestId, '--attempts-before', '3'], 3]);
 });
 await test('refused by Cloud Run: nothing is counted as started, and the next tick tries again', async () => {
   const w = world();

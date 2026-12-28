@@ -6,7 +6,7 @@ import { Drive, type DriveFile } from '../cloud/drive';
 import { GcsStore } from '../cloud/gcs';
 import { GoogleCloud, type Cloud, type Execution, type RunJob } from '../cloud/google';
 
-type Stored = { body: Buffer; generation: number; metadata?: Record<string, string> };
+type Stored = { body: Buffer; generation: number; at?: string; metadata?: Record<string, string> };
 export const COMMIT = 'a'.repeat(40);
 
 export async function fakeBucket(prefix = '') {
@@ -24,7 +24,7 @@ export async function fakeBucket(prefix = '') {
   });
   const resource = (name: string) => {
     const o = objects.get(name)!;
-    return { name, size: String(o.body.length), generation: String(o.generation), md5Hash: createHash('md5').update(o.body).digest('base64'), metadata: o.metadata };
+    return { name, size: String(o.body.length), generation: String(o.generation), timeCreated: o.at ?? '2026-12-28T10:00:00.000Z', md5Hash: createHash('md5').update(o.body).digest('base64'), metadata: o.metadata };
   };
   const server = createServer(async (req: IncomingMessage, res: ServerResponse) => {
     const url = new URL(req.url!, 'http://x');
@@ -136,7 +136,7 @@ export function fakeGoogle() {
       if (run[2]) {
         if (body.etag !== job.etag) return done(409);
         const name = `${run[1]}-${executions.size + 1}`;
-        executions.set(name, { name, job: run[1], args: (body as unknown as { overrides: { containerOverrides: { args: string[] }[] } }).overrides.containerOverrides[0].args });
+        executions.set(name, { name, job: run[1], args: (body as unknown as { overrides?: { containerOverrides: { args: string[] }[] } }).overrides?.containerOverrides[0].args ?? [] });
         job.latestCreatedExecution = { name, createTime: new Date().toISOString() };
         return done(200, { metadata: { name: `projects/proj/locations/europe-west1/jobs/${run[1]}/executions/${name}` } });
       }

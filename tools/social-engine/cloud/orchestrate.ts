@@ -1,4 +1,3 @@
-import { randomUUID } from 'node:crypto';
 import { GROWTH_CONFIG } from '../growth/config';
 import { buildFeed, feedItemFromSocial } from '../growth/feed';
 import type { NextPlan } from '../growth/plan';
@@ -12,7 +11,9 @@ import { sha256 } from '../pipeline/storyOutputs';
 import { archiveItem, enqueue, waiting, type Area } from './archive';
 import type { FileEntry, RunState } from './checkpoint';
 import { LANES, RESULT_CONTRACT, isPermanent, type Lane } from './config';
+import { CLEANUP, cleanup } from './cleanup';
 import { installedIn } from './deploy';
+import { SLOT_REQUEST } from './fault';
 import { ChangedError, type GoogleCloud, type RunJob } from './google';
 import { requestForContent, runKey, stemOf, type JobRequest } from './request';
 import { recentSlots, romeTime, TIME_ZONE, type Slot } from './schedule';
@@ -55,8 +56,12 @@ export type SlotRecord = {
   results: string | null;
   /** Executions asked to Cloud Run. `name` null = asked, and the answer was lost. */
   executions: { name: string | null; askedAt: string }[];
+  /** Attempts of the requests this one replaced: the limit of the worker is for the video, not for the request. */
+  attemptsBefore?: number;
   history: { status: SlotStatus; at: string; detail: string }[];
 };
+/** What the publishing side of the next phase reads. */
+export type Handoff = { publishable: boolean; [key: string]: unknown };
 export const ORCHESTRATOR_LIMITS = {
   /** Executions of one slot: Cloud Run already repeats each one twice. */
   executions: 2,
@@ -81,12 +86,14 @@ export type OrchestratorOptions = {
   archive?: boolean;
   monthlyVcpuSeconds?: number;
 };
-export type TickReport = { mode: RunMode; at: string; rome: string; slots: { slot: string; status: SlotStatus | 'waiting' | 'would-start'; renderId: string | null; detail: string }[]; alerts: string[]; archive: string | null };
+export type TickReport = { mode: RunMode; at: string; rome: string; slots: { slot: string; status: SlotStatus | 'waiting' | 'would-start'; renderId: string | null; detail: string }[]; alerts: string[]; archive: string | null; cleanup: string | null };
 
 type Choice = { kind: 'content'; from: 'selection' | 'backlog'; content: Record<string, unknown>; renderId: string } | { kind: 'wait' | 'blocked'; reason: string };
 /** Requests and results of both modes are in the test lane: there is no other until production is approved. */
 const LANE: Lane = 'shadow';
 const recordName = (mode: RunMode, id: string) => objectName(`orchestration/${mode}/${id}.json`);
+/** Sorts slots by time: morning before evening. */
+const orderOf = (slot: string) => `${slot.slice(0, 10)}${slot.includes('morning') ? 0 : 1}`;
 const message = (err: unknown) => (err instanceof Error ? err.message : String(err));
 
 /** What the growth engine says to make now. A video already chosen comes first, exactly as for the daily agent. */
@@ -130,7 +137,7 @@ export class Orchestrator {
     const now = this.now();
     const { mode, google, store, log } = this.o;
     const rome = romeTime(now);
-    const report: TickReport = { mode, at: now.toISOString(), rome: `${rome.date} ${rome.time}`, slots: [], alerts: this.alerts, archive: null };
+    const report: TickReport = { mode, at: now.toISOString(), rome: `${rome.date} ${rome.time}`, slots: [], alerts: this.alerts, archive: null, cleanup: null };
     this.job = await google.job(google.cloud.job);
     if (!this.job) throw new Error(`there is no Cloud Run job ${google.cloud.job}`);
     const { commit } = installedIn(this.job);
@@ -145,9 +152,12 @@ export class Orchestrator {
       const saved = names.includes(name) ? await store.read(name) : null;
       if (saved) records.set(slot.id, { record: JSON.parse(saved.text) as SlotRecord, generation: saved.generation });
     }
+    const oldest = names.map((n) => orderOf(n.split('/').at(-1)!)).sort()[0];
     for (const slot of slots) {
       const saved = records.get(slot.id);
-      if (!saved && (now < slot.from || (now > slot.lastStart && (slot.date !== rome.date || !records.size)))) continue; // not yet, or before this was switched on
+      if (!saved && now < slot.from) continue;
+      // Over and never seen: missed, also days later when GitHub was silent. Before the first record this was not switched on.
+      if (!saved && now > slot.lastStart && (!oldest || orderOf(slot.id) < oldest)) continue;
       try {
         const others = [...records].filter(([id, r]) => id !== slot.id && LIVE.includes(r.record.status)).map(([id, r]) => ({ id, renderId: r.record.renderId }));
         const line = await this.advance(slot, saved ?? null, others, (r) => records.set(slot.id, { record: r, generation: '' }));
@@ -161,6 +171,12 @@ export class Orchestrator {
       }
     }
     if (this.o.archive && mode !== 'dry-run') report.archive = await this.archive(now).catch((err) => (this.alerts.push(`archive: ${message(err)}`), message(err)));
+    // Between the two videos, never next to one. Only when there is an archive: what is not in Drive is not deleted.
+    if (this.o.archive && mode !== 'dry-run' && !(rome.time < '09:00' || (rome.time >= '16:00' && rome.time < '20:00')))
+      report.cleanup = await cleanup({ store, history: this.history, now, log }).then(
+        ({ deleted, kept, recent }) => `${deleted.length} deleted, ${kept.length} older than ${CLEANUP.afterDays} days kept${kept.length ? ` (${kept[0].folder}: ${kept[0].why})` : ''}, ${recent} recent`,
+        (err) => (this.alerts.push(`cleanup: ${message(err)}`), message(err)),
+      );
     return report;
   }
 
@@ -232,6 +248,15 @@ export class Orchestrator {
   private async run(slot: Slot, record: SlotRecord, save: (status: SlotStatus, detail: string, change?: Partial<SlotRecord>) => Promise<void>): Promise<void> {
     const { store, google } = this.o;
     const now = this.now();
+    if (record.executions.some((e) => !e.name)) {
+      // The answer was lost, but the worker writes a report as soon as it starts, with the name of its execution.
+      const found = await this.startedFor(record);
+      if (found.length) {
+        const executions = record.executions.map((e) => (e.name ? e : { ...e, name: found.shift() ?? null }));
+        await save('running', 'execution found by its report', { executions });
+        record = { ...record, executions };
+      }
+    }
     const last = record.executions.at(-1);
     let state: RunState | null = null;
     if (last) {
@@ -240,10 +265,12 @@ export class Orchestrator {
       const outcome = state?.last?.requestId === record.requestId ? state!.last : null;
       // What can not change is final at once; the attempts of Cloud Run that follow only repeat the answer.
       if (outcome && isPermanent(outcome.exitCode)) return save('failed', `exit ${outcome.exitCode}: ${outcome.error}`);
-      if (last.name) {
-        const execution = await google.execution(google.cloud.job, last.name);
-        if (execution && !execution.completionTime) return now > slot.publish ? save('missed', `${last.name} is still running after the hour of publication`) : save('running', last.name);
-      } else if (now.getTime() - Date.parse(last.askedAt) < ORCHESTRATOR_LIMITS.lostAnswerMs) return save('running', 'waiting for a sign of the execution');
+      // All of them, not only the last: after a lost answer an earlier one may be the one at work.
+      for (const { name } of record.executions) {
+        const execution = name && (await google.execution(google.cloud.job, name));
+        if (execution && !execution.completionTime) return now > slot.publish ? save('missed', `${name} is still running after the hour of publication`) : save('running', name);
+      }
+      if (!last.name && now.getTime() - Date.parse(last.askedAt) < ORCHESTRATOR_LIMITS.lostAnswerMs) return save('running', 'waiting for a sign of the execution');
       const why = outcome?.error ?? 'no outcome was written';
       if (record.executions.length >= ORCHESTRATOR_LIMITS.executions) return save('failed', `${record.executions.length} executions without a result: ${why}`);
       if (now > slot.lastStart) return save('failed', `too late for another execution: ${why}`);
@@ -255,11 +282,13 @@ export class Orchestrator {
     if (used >= limit) throw new Error(`${used} vCPU seconds used this month, the limit is ${limit}: nothing starts until it is raised (SOCIAL_CLOUD_MONTHLY_VCPU_SECONDS)`);
     // A new image since the request was written: same content, written again with the data it holds now.
     let requestId = record.requestId!;
+    let attemptsBefore = record.attemptsBefore ?? 0;
     if (record.sourceCommit !== this.o.commit) {
       const request = await this.request(slot, record.content!);
       await this.writeRequest(request);
+      attemptsBefore = Math.max(attemptsBefore, state?.attempts[requestId] ?? 0);
       requestId = request.requestId;
-      await save(record.status, `request written again for commit ${this.o.commit.slice(0, 12)}`, identity(request));
+      await save(record.status, `request written again for commit ${this.o.commit.slice(0, 12)}`, { ...identity(request), attemptsBefore });
       if (await store.read(objectName(`${request.lane}/renders/${stemOf(request)}/${runKey(request)}/result.json`))) return save('rendered', 'already made');
     }
     // Written down before asking: if the answer is lost, the next tick knows that something may be running.
@@ -267,7 +296,7 @@ export class Orchestrator {
     const before = record.executions;
     await save('running', 'asking Cloud Run', { executions: [...before, { name: null, askedAt }] });
     try {
-      const name = await google.start(this.job!, { args: ['run', '--request', requestId] });
+      const name = await google.start(this.job!, { args: ['run', '--request', requestId, ...(attemptsBefore ? ['--attempts-before', String(attemptsBefore)] : [])] });
       await save('running', name, { executions: [...before, { name, askedAt }] });
     } catch (err) {
       // Refused: surely nothing is running. Anything else could have started, and stays written as such.
@@ -276,8 +305,16 @@ export class Orchestrator {
     }
   }
 
+  /** Executions that have begun to work on this request and are not written in the record yet, oldest first. */
+  private async startedFor({ requestId, executions }: SlotRecord): Promise<string[]> {
+    const days = new Set([executions[0].askedAt.slice(0, 10), this.now().toISOString().slice(0, 10)]);
+    const found = (await Promise.all([...days].map((d) => this.o.store.list(`${LANE}/executions/${d}/${requestId}.`)))).flat().sort((a, b) => a.createdAt.localeCompare(b.createdAt));
+    const names = found.map((o) => /\.([a-z0-9-]+)\.\d+\.json$/.exec(o.name)?.[1]).filter((n): n is string => Boolean(n));
+    return [...new Set(names)].filter((n) => !executions.some((e) => e.name === n));
+  }
+
   private request(slot: Slot, content: Record<string, unknown>): Promise<JobRequest> {
-    return requestForContent(this.o.dirs, content, { mode: 'full', lane: LANE, correlationId: `slot-${slot.id}`, sourceCommit: this.o.commit, now: this.now().toISOString() });
+    return requestForContent(this.o.dirs, content, { mode: 'full', lane: LANE, correlationId: `${SLOT_REQUEST}${slot.id}`, sourceCommit: this.o.commit, now: this.now().toISOString() });
   }
   private async writeRequest(request: JobRequest): Promise<void> {
     await this.o.store.write(objectName(`requests/${request.requestId}.json`), `${JSON.stringify(request, null, 2)}\n`);
@@ -309,7 +346,7 @@ export class Orchestrator {
       files: result.files,
       archive: [item('video', at(narrated)), ...(subtitled?.status === 'PASS' ? [item('subtitled', at(subtitled))] : [])],
       /** For the publishing side of the next phase: what may be scheduled, when, and with which words. */
-      document: {
+      document: <Handoff>{
         contract: HANDOFF_CONTRACT,
         mode,
         /** Never true here: a test video is not for the public, whatever its checks say. */
@@ -359,7 +396,7 @@ export class Orchestrator {
     if (!job) return `${left.due} to do, but there is no job ${google.cloud.archiveJob} (infra/setup-automation.sh)`;
     const last = job.latestCreatedExecution as { createTime?: string; completionTime?: string } | undefined;
     if (last?.createTime && (!last.completionTime || now.getTime() - Date.parse(last.createTime) < 30 * 60_000)) return `${left.due} to do, an archive run is recent`;
-    return `${left.due} to do: ${await google.start(job, { args: ['archive', '--owner', `tick-${randomUUID().slice(0, 8)}`] })}`;
+    return `${left.due} to do: ${await google.start(job)}`;
   }
 }
 

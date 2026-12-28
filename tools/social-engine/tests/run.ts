@@ -15,6 +15,7 @@ await import('./cloudDeploy.test');
 await import('./cloudOrchestrate.test');
 await import('./cloudArchive.test');
 await import('./cloudSetup.test');
+await import('./cloudCleanup.test');
 await import('./publication.test');
 await import('./growth.test');
 report();

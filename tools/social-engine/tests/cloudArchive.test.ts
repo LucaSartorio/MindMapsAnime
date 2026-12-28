@@ -81,6 +81,52 @@ await test('stopped after the upload and before writing it down: found again, no
   assert.equal(drive.stored().length, 1);
   assert.equal((await w.state(item.id)).drive!.existing, true);
 });
+await test('in Drive but never written down, whatever fails: every record, then the removal, then the pause itself', async () => {
+  const w = await world();
+  const item = await w.add('video');
+  const { write, remove } = w.store;
+  const broken = (what: string) => async () => { throw new Error(`${what}: storage does not answer`); };
+  // From the moment the upload is done nothing can be saved, not even the failure.
+  w.store.write = async (name, ...rest) => (drive.stored().length && !name.includes('lock') ? broken('write')() : write.call(w.store, name, ...rest));
+  for (let i = 0; i < 3; i++) assert.equal((await w.run()).archived, 0);
+  assert.equal(drive.stored().length, 1);
+  assert.equal((await w.state(item.id)).attempts, 0, 'the failure could not be saved either');
+  // Written down, but the waiting record stays: it is finished again without an upload.
+  w.store.write = write;
+  w.store.remove = async (name, ...rest) => (name.startsWith('archive/pending/') ? broken('remove')() : remove.call(w.store, name, ...rest));
+  await w.run();
+  w.store.remove = remove;
+  time += ARCHIVE_LIMITS.longestPauseMs;
+  assert.equal((await w.run()).existing, 1);
+  assert.deepEqual([drive.stored().length, (await waiting(w.store)).total, seen.filter((s) => s.startsWith('POST /upload/')).length >= 1], [1, 0, true]);
+  assert.equal((await w.state(item.id)).drive!.fileId, [...files.values()].find((f) => f.body)!.id);
+});
+await test('two runs that upload the same item at the same moment: one file', async () => {
+  const w = await world();
+  const item = await w.add('video');
+  const file = path.join(temp, 'same.mp4');
+  writeFileSync(file, 'video');
+  const put = () => drive.client().put({ itemId: item.id, name: item.name, mimeType: item.mimeType, file, sha256: item.sha256, folder: ['Test'] }, 'id-same');
+  await put();
+  files.get('id-same')!.appProperties.animapverse = 'not indexed yet';
+  assert.equal((await put()).file.id, 'id-same');
+  assert.equal(drive.stored().length, 1);
+});
+await test('deleted by the owner before it was written down: made again with a new id, not refused for ever', async () => {
+  const w = await world();
+  const item = await w.add('video');
+  const { write } = w.store;
+  w.store.write = async (name, ...rest) => (name.startsWith('archive/done/') ? Promise.reject(new Error('lost')) : write.call(w.store, name, ...rest));
+  await w.run();
+  w.store.write = write;
+  const first = [...files.values()].find((f) => f.body)!;
+  first.trashed = true;
+  time += ARCHIVE_LIMITS.longestPauseMs;
+  assert.match((await w.run()).items[0].error!, /was deleted/);
+  time += ARCHIVE_LIMITS.longestPauseMs;
+  assert.equal((await w.run()).archived, 1);
+  assert.notEqual((await w.state(item.id)).drive!.fileId, first.id);
+});
 await test('answers lost at every step: one file, one folder of each', async () => {
   const w = await world();
   await w.add('video');

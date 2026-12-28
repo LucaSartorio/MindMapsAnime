@@ -56,6 +56,13 @@ await test('temporary errors: growing pauses, five attempts in all over two exec
   assert.ok(waits[1] >= 7_500 && waits[1] <= 12_500 && waits[2] >= 15_000 && waits[2] <= 25_000, waits.join());
   assert.equal(seen[1].waitedSeconds, Math.round(waits[1] / 1000));
 });
+await test('a request written again for a new image does not start counting from nothing', async () => {
+  const store = new FolderStore(path.join(temp, 'replaced'));
+  let renders = 0;
+  const reports: JobReport[] = [];
+  for (let n = 0; n < 3; n++) reports.push((await attempt(store, n, () => (renders++, new StoreError('503', true)), { attemptsBefore: 3 })).report);
+  assert.deepEqual([renders, reports.map((r) => r.attemptsOfRequest), reports[2].exitCode], [2, [4, 5, null], 3]);
+});
 await test('the same unexplained error three times is a defect, not bad luck; different ones are counted apart', async () => {
   const store = new FolderStore(path.join(temp, 'unknown'));
   let renders = 0;
@@ -129,18 +136,19 @@ await test('two that wait for the same dead worker: only one goes on', async () 
 
 section('cloud: faults made on purpose');
 await test('off by default; never outside the test lanes; a wrong one does nothing and says so', () => {
-  assert.deepEqual(faultFor('shadow', 0, {}), { fault: null, warning: null });
+  assert.deepEqual(faultFor({ lane: 'shadow', correlationId: 'test' }, 0, {}), { fault: null, warning: null });
   for (const lane of ['production', 'live', '']) {
-    const { fault, warning } = faultFor(lane, 0, { SOCIAL_CLOUD_FAULT: 'error@render' });
+    const { fault, warning } = faultFor({ lane, correlationId: 'test' }, 0, { SOCIAL_CLOUD_FAULT: 'error@render' });
     assert.equal(fault, null);
     assert.match(warning!, /ignored/);
   }
-  for (const lane of LANES) assert.ok(faultFor(lane, 0, { SOCIAL_CLOUD_FAULT: 'error@render' }).fault);
-  for (const bad of ['error', 'error@upload', 'rm@render', 'error@render#0', 'error@render; x']) assert.deepEqual([faultFor('shadow', 0, { SOCIAL_CLOUD_FAULT: bad }).fault, /ignored/.test(faultFor('shadow', 0, { SOCIAL_CLOUD_FAULT: bad }).warning!)], [null, true], bad);
+  for (const lane of LANES) assert.equal(faultFor({ lane, correlationId: 'slot-2026-12-28-morning' }, 0, { SOCIAL_CLOUD_FAULT: 'error@render' }).fault, null, 'a video of the day, with the variable left in the job');
+  for (const lane of LANES) assert.ok(faultFor({ lane, correlationId: 'test' }, 0, { SOCIAL_CLOUD_FAULT: 'error@render' }).fault);
+  for (const bad of ['error', 'error@upload', 'rm@render', 'error@render#0', 'error@render; x']) assert.deepEqual([faultFor({ lane: 'shadow', correlationId: 'test' }, 0, { SOCIAL_CLOUD_FAULT: bad }).fault, /ignored/.test(faultFor({ lane: 'shadow', correlationId: 'test' }, 0, { SOCIAL_CLOUD_FAULT: bad }).warning!)], [null, true], bad);
 });
 await test('each kind does its thing, at its point, for the attempts asked', () => {
   let killed = 0;
-  const make = (text: string, n = 0) => faultFor('shadow', n, { SOCIAL_CLOUD_FAULT: text }, () => killed++).fault;
+  const make = (text: string, n = 0) => faultFor({ lane: 'shadow', correlationId: 'test' }, n, { SOCIAL_CLOUD_FAULT: text }, () => killed++).fault;
   make('error@voice')!.after('render');
   assert.throws(() => make('error@voice')!.after('voice'), FaultError);
   assert.throws(() => make('permanent@final')!.after('final'), BlockedError);

@@ -9,7 +9,8 @@ import { GcsStore } from './gcs';
  * Where requests, checkpoints and results live. Two implementations: a Cloud Storage bucket and a local folder (tests,
  * or a mounted volume). `generation` changes at every write: a conditional write is the base of the lock.
  */
-export type StoredObject = { name: string; bytes: number; generation: string; sha256: string | null };
+/** `createdAt`: when this content was written (a new content is a new object). */
+export type StoredObject = { name: string; bytes: number; generation: string; sha256: string | null; createdAt: string };
 /** Generation of an object that does not exist: "write only if nobody has". */
 export const ABSENT = '0';
 export class PreconditionError extends Error {}
@@ -102,7 +103,7 @@ export class FolderStore implements ObjectStore {
     return found
       .filter((f) => f.startsWith(prefix) && !/\.tmp$|\.part-/.test(f) && statSync(path.join(this.root, f)).isFile())
       .sort()
-      .map((name) => ({ name, bytes: statSync(this.at(name)).size, generation: this.generationOf(this.at(name)), sha256: null }));
+      .map((name) => ({ name, bytes: statSync(this.at(name)).size, generation: this.generationOf(this.at(name)), sha256: null, createdAt: statSync(this.at(name)).mtime.toISOString() }));
   }
   async remove(name: string, ifGeneration?: string): Promise<void> {
     const file = this.at(name);

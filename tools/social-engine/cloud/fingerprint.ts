@@ -42,6 +42,8 @@ export function importGraph(entries: string[], exists: (file: string) => boolean
     if (!style && !SOURCE.test(file)) continue;
     const text = read(file);
     if (/import\.meta\.glob\w*\s*[(<]/.test(text)) throw new Error(`${file} uses import.meta.glob: the fingerprint can't follow it`);
+    // A dynamic import whose name is made at run time.
+    if (/\bimport\(\s*[`\w$]/.test(text)) throw new Error(`${file} has an import whose name is not written out: the fingerprint can't follow it`);
     const names = style ? [...text.matchAll(/(?:@import\s+(?:url\()?|url\()\s*['"]?([^'")]+)/g)].map((m) => m[1]) : ts.preProcessFile(text, true, true).importedFiles.map((i) => i.fileName);
     for (const name of names) {
       const base = name.startsWith('@/') ? `src/${name.slice(2)}` : name.startsWith('.') ? path.posix.join(path.posix.dirname(file), name) : null;

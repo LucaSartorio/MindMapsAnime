@@ -18,6 +18,8 @@ export type DriveFile = { id: string; name: string; size?: string; sha256Checksu
 export type DriveUpload = { itemId: string; name: string; mimeType: string; file: string; sha256: string; folder: string[]; description?: string };
 /** Needs a person: permission withdrawn, or no space left. A `StoreError` that asking again does not change. */
 export class DriveError extends StoreError {}
+/** The id is spent (its file was put in the bin or deleted by the owner): the next attempt needs a new one. */
+export class LostIdError extends IntegrityError {}
 
 /** Credentials written once by `social:cloud:drive-login`, given to the archive job by Secret Manager as a file. */
 export function driveIdentity(env: NodeJS.ProcessEnv = process.env): () => Promise<Authorize> {
@@ -115,21 +117,30 @@ export class Drive {
   async put(upload: DriveUpload, id: string): Promise<{ file: DriveFile; folderId: string; existing: boolean }> {
     const same = (f: DriveFile | null): f is DriveFile => Boolean(f && !f.trashed && f.sha256Checksum === upload.sha256);
     const folderId = await this.folder([this.root, ...upload.folder]);
-    const before = [await this.get(id), ...(await this.find(upload.itemId))].find(same);
+    const known = await this.get(id);
+    const before = [known, ...(await this.find(upload.itemId))].find(same);
     if (before) return { file: before, folderId, existing: true };
+    const deleted = () => new LostIdError(`${upload.name}: the copy in Drive was deleted, the next attempt makes it again`);
+    if (known?.trashed) throw deleted();
     const bytes = statSync(upload.file).size;
     const start = await this.ask<unknown>(`upload ${upload.name}`, `${this.origin}/upload/drive/v3/files?uploadType=resumable&fields=${encodeURIComponent(FIELDS)}`, {
       method: 'POST',
       headers: { 'content-type': 'application/json; charset=utf-8', 'x-upload-content-type': upload.mimeType, 'x-upload-content-length': String(bytes) },
       body: JSON.stringify({ id, name: upload.name, mimeType: upload.mimeType, parents: [folderId], description: upload.description, appProperties: { [KEY]: upload.itemId, sha256: upload.sha256 } }),
     }, [409]);
-    if (start.status !== 409) {
+    let conflict = start.status === 409;
+    if (!conflict) {
       const session = start.headers.get('location');
       if (!session || new URL(session).origin !== new URL(this.origin).origin) throw new StoreError(`upload ${upload.name}: no usable upload address`);
-      await sendFile<DriveFile>(this.http, `upload ${upload.name}`, session, upload.file);
+      // 409 at the end: another run has just finished the same upload, or the id is spent. What Drive holds decides.
+      await sendFile<DriveFile>(this.http, `upload ${upload.name}`, session, upload.file).catch((err: Error) => {
+        if (!(err instanceof StoreError) || !err.message.includes(': 409 ')) throw err;
+        conflict = true;
+      });
     }
     // Read again: what counts is what Drive holds, not what it answered.
     const after = await this.get(id);
+    if (conflict && (!after || after.trashed)) throw deleted();
     const holds = after ? `${after.size} bytes${after.trashed ? ', in the bin' : ''}` : 'nothing';
     if (!same(after)) throw new IntegrityError(`${upload.name}: Drive holds a different file (${holds})`);
     return { file: after, folderId, existing: false };

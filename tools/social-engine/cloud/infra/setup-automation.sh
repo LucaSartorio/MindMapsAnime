@@ -59,6 +59,8 @@ on_job "$JOB" "$ORCHESTRATOR" roles/run.jobsExecutorWithOverrides
 on_job "$JOB" "$ORCHESTRATOR" roles/run.viewer
 run gcloud storage buckets add-iam-policy-binding "gs://$BUCKET" --member="serviceAccount:$ORCHESTRATOR" --role=roles/storage.objectViewer --condition=None
 on_folders "$ORCHESTRATOR" roles/storage.objectUser social-orchestrator-folders requests orchestration handoff archive
+# To delete the videos that are safe in Drive (cloud/cleanup.ts).
+on_folders "$ORCHESTRATOR" roles/storage.objectUser social-orchestrator-cleanup shadow/renders benchmark/renders
 
 echo '# 6. Archiver: reads results, writes only its own records, reads one secret'
 run gcloud storage buckets add-iam-policy-binding "gs://$BUCKET" --member="serviceAccount:$ARCHIVER" --role=roles/storage.objectViewer --condition=None
@@ -67,14 +69,23 @@ make 'secret for the permission on Google Drive (empty: cli/drive-login.ts fills
   gcloud secrets create "$DRIVE_SECRET" --replication-policy=automatic
 run gcloud secrets add-iam-policy-binding "$DRIVE_SECRET" --member="serviceAccount:$ARCHIVER" --role=roles/secretmanager.secretAccessor
 
-echo '# 7. Temporary files are deleted: results after 30 days, small records and files already archived after 90'
+echo '# 7. Deletion by age: small records after a year. Videos never: only cloud/cleanup.ts deletes them, once they are in Drive'
 RULES="$(jq -cS . lifecycle.json)"
 THERE="$(gcloud storage buckets describe "gs://$BUCKET" --format=json 2>/dev/null | jq -cS '.lifecycle_config // empty' || true)"
+# What an earlier setup.sh wrote with RETENTION_DAYS: one rule, by age, on videos and requests. Ours, and replaced: it deletes too much.
+FORMER='(.rule | length) == 1 and .rule[0].action.type == "Delete" and (.rule[0].condition | keys) == ["age", "matchesPrefix"] and (.rule[0].condition.matchesPrefix | sort) == ["benchmark/", "requests/", "shadow/"]'
+# Could a rule delete, by age, a video or a file that waits for the archive?
+DANGER='any(.rule[]?; .action.type == "Delete" and .condition.isLive != false and .condition.numNewerVersions == null and .condition.daysSinceNoncurrentTime == null
+  and ((.condition.matchesPrefix // [""]) | any(. as $p | ["shadow/renders/", "benchmark/renders/", "archive/files/", "archive/pending/", "archive/done/", "deployments/"] | any(startswith($p) or (. as $q | $p | startswith($q))))))'
+UNSAFE=false
 if [ "$THERE" = "$RULES" ]; then echo '  already so'
-elif [ -n "$THERE" ] && [ "${REPLACE_LIFECYCLE:-}" != yes ]; then
+elif [ -z "$THERE" ] || [ "${REPLACE_LIFECYCLE:-}" = yes ] || jq -e "$FORMER" >/dev/null <<<"$THERE"; then
+  run gcloud storage buckets update "gs://$BUCKET" --lifecycle-file=lifecycle.json
+else
   echo "⚠ the bucket has other rules, not touched: $THERE" >&2
   echo "  to put lifecycle.json in their place, run this again with REPLACE_LIFECYCLE=yes" >&2
-else run gcloud storage buckets update "gs://$BUCKET" --lifecycle-file=lifecycle.json; fi
+  if jq -e "$DANGER" >/dev/null <<<"$THERE"; then UNSAFE=true; fi
+fi
 
 echo '# 8. Old images of the worker are deleted; the installed one, the one of the rollback and the last five always stay'
 clean_registry
@@ -93,7 +104,8 @@ else
     --set-env-vars="SOCIAL_CLOUD_STORE=gs://$BUCKET,SOCIAL_DRIVE_CREDENTIALS=/secrets/drive/credentials.json,SOCIAL_LOG_FORMAT=json"
   on_job "$ARCHIVE_JOB" "$DEPLOYER" roles/run.developer
   run gcloud iam service-accounts add-iam-policy-binding "$ARCHIVER" --member="serviceAccount:$DEPLOYER" --role=roles/iam.serviceAccountUser
-  on_job "$ARCHIVE_JOB" "$ORCHESTRATOR" roles/run.jobsExecutorWithOverrides
+  # Without overrides: who can change the variables of this job could make it give away the permission on Drive.
+  on_job "$ARCHIVE_JOB" "$ORCHESTRATOR" roles/run.jobsExecutor
   on_job "$ARCHIVE_JOB" "$ORCHESTRATOR" roles/run.viewer
 fi
 
@@ -105,3 +117,7 @@ cat <<TEXT
 #   SOCIAL_CLOUD_DEPLOY     on
 TEXT
 $APPLY || echo $'\n(nothing was done: add --apply)'
+if $UNSAFE; then
+  echo "✖ the rules of the bucket can delete videos that are not in Drive yet: do not switch on the orchestrator before they are changed" >&2
+  exit 1
+fi

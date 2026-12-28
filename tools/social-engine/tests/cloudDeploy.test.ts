@@ -32,6 +32,7 @@ await test('imports are followed; what can not be found is an error, not a guess
   assert.deepEqual([...graph()].sort(), Object.keys(files).filter((f) => f !== 'src/pages/Home.tsx').sort());
   assert.throws(() => graph({ 'e/late.tsx': "import './gone'" }), /imports "\.\/gone"/);
   assert.throws(() => graph({ 'e/late.tsx': 'import.meta.glob("./*")' }), /import\.meta\.glob/);
+  for (const text of ['import(`./data/${x}`)', 'import(name)']) assert.throws(() => graph({ 'e/late.tsx': `const z = ${text};` }), /not written out/);
 });
 
 // A small repository with the same shape as the real one.
@@ -88,6 +89,17 @@ await test('the real repository: site pages are out, all data and the engine are
   const reached = importGraph(src.filter((f) => f.startsWith('tools/') && /\.tsx?$/.test(f) && inside(f)), (f) => src.includes(f), (f) => readFileSync(path.join(REPO_ROOT, f), 'utf8'));
   assert.ok(![...reached].some((f) => f.startsWith('src/components/') || f.startsWith('src/pages/') || f.startsWith('src/i18n/')), 'a change of the site would build an image');
   assert.ok(reached.has('src/data/worlds.ts') && reached.has('src/data/naruto/characters.ts'));
+});
+
+await test('the workflow starts for every file a video depends on, and never for the daily state', () => {
+  const text = readFileSync(path.join(REPO_ROOT, '.github/workflows/social-cloud-deploy.yml'), 'utf8');
+  const patterns = [.../\n {4}paths:\n((?: {6}- .*\n)+)/.exec(text)![1].matchAll(/- '(.+)'/g)].map((m) => m[1]);
+  const match = (p: string) => new RegExp(`^${p.split(/(\*\*\/|\*\*|\*)/).map((x) => (x === '**/' ? '(?:.*/)?' : x === '**' ? '.*' : x === '*' ? '[^/]*' : x.replace(/[.+^${}()|]/g, '\\$&'))).join('')}$`);
+  const starts = (f: string) => patterns.reduce((on, p) => (match(p.replace(/^!/, '')).test(f) ? !p.startsWith('!') : on), false);
+  const all = spawnSync('git', ['ls-files'], { cwd: REPO_ROOT, encoding: 'utf8', maxBuffer: 1 << 26 }).stdout.trim().split('\n');
+  const inside = contextFilter(ignore);
+  assert.deepEqual(all.filter((f) => inside(f) && !/\.md$/.test(f) && !starts(f)), []);
+  assert.deepEqual(['history/history.json', 'catalog/next.json', 'content/queue/1.json', 'publication/applied/a.json', 'analytics/metrics.json'].filter((f) => starts(`tools/social-engine/${f}`)), []);
 });
 
 section('cloud: install, in order, one at a time');

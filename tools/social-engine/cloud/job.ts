@@ -77,6 +77,8 @@ export type JobOptions = {
   /** Tests: stop as if the machine disappeared after this phase. */
   onPhase?: (name: string) => void | Promise<void>;
   pause?: (ms: number) => Promise<void>;
+  /** Attempts already made for the same video by a request this one replaces (new image): they count too. */
+  attemptsBefore?: number;
 };
 
 const STATUS: Record<ExitCode, JobStatus> = { 0: 'SUCCESS', 1: 'ERROR', 2: 'REJECTED', 3: 'REJECTED', 4: 'BLOCKED', 5: 'INVALID', 143: 'INTERRUPTED' };
@@ -157,7 +159,7 @@ export async function runJob(request: JobRequest, options: JobOptions): Promise<
     report.cache[cached ? 'hits' : 'misses']++;
     log('INFO', cached ? `${name}: already done` : `${name} finished`, { phase: name, status: cached ? 'cached' : 'finished', cache: cached ? 'hit' : 'miss', seconds: usage.seconds, cpuSeconds: usage.cpuSeconds, peakMemoryMiB: usage.peakMemoryMiB });
   };
-  const { fault, warning: faultWarning } = faultFor(request.lane, report.attempt, env);
+  const { fault, warning: faultWarning } = faultFor(request, report.attempt, env);
   report.fault = fault?.text ?? null;
   const pause = options.pause ?? ((ms: number) => new Promise<void>((r) => setTimeout(r, ms)));
   const none: Usage = { seconds: 0, cpuSeconds: 0, peakMemoryMiB: null };
@@ -269,7 +271,7 @@ export async function runJob(request: JobRequest, options: JobOptions): Promise<
     const { last, attempts } = current.state;
     // Cloud Run repeats every failed task: what can't change is answered again without doing the work.
     if (last && last.requestId === request.requestId && last.imageCommit === report.imageCommit && isPermanent(last.exitCode)) return { code: last.exitCode, error: `same request, same image, same result: ${last.error}` };
-    const tries = attempts[request.requestId] ?? 0;
+    const tries = Math.max(attempts[request.requestId] ?? 0, options.attemptsBefore ?? 0);
     const allowed = positive(env.SOCIAL_CLOUD_MAX_ATTEMPTS, LIMITS.attempts);
     // The state still shows an attempt that began and wrote no outcome: it was killed, usually for lack of memory.
     const silent = last === null && tries > 0;

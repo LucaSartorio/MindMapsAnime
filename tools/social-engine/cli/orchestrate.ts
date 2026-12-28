@@ -54,7 +54,7 @@ async function main(): Promise<void> {
   console.log(JSON.stringify(report, null, 2));
   if (process.env.GITHUB_STEP_SUMMARY) {
     const rows = report.slots.map((s) => `| ${s.slot} | ${s.status} | ${s.renderId ?? ''} | ${s.detail.replace(/[|\n]/g, ' ')} |`);
-    appendFileSync(process.env.GITHUB_STEP_SUMMARY, [`**${mode}**, ${report.rome} (Rome)`, '', '| Slot | Status | Video | |', '| --- | --- | --- | --- |', ...rows, '', report.archive ? `Archive: ${report.archive}` : '', ...report.alerts.map((a) => `- ⚠ ${a}`), ''].join('\n'));
+    appendFileSync(process.env.GITHUB_STEP_SUMMARY, [`**${mode}**, ${report.rome} (Rome)`, '', '| Slot | Status | Video | |', '| --- | --- | --- | --- |', ...rows, '', report.archive ? `Archive: ${report.archive}` : '', '', report.cleanup ? `Cleanup: ${report.cleanup}` : '', ...report.alerts.map((a) => `- ⚠ ${a}`), ''].join('\n'));
   }
   if (report.alerts.length) fail(report.alerts.join('\n  '));
 }

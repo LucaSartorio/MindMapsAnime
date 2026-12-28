@@ -76,11 +76,11 @@ export class GoogleCloud {
 
   /**
    * Starts an execution, only of the version of the job that was read. Asked ONCE: after a lost answer nobody knows
-   * whether it started, and asking again could start two.
+   * whether it started, and asking again could start two. Without `override` the job runs as it is configured.
    */
-  async start(job: RunJob, override: { args: string[] }): Promise<string> {
+  async start(job: RunJob, override?: { args: string[] }): Promise<string> {
     const name = last(job.name);
-    const { res } = await this.http.call(`start job ${name}`, `${this.jobUrl(name)}:run`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ etag: job.etag, overrides: { containerOverrides: [{ args: override.args }] } }) }, { accept: [409, 412], attempts: 1 });
+    const { res } = await this.http.call(`start job ${name}`, `${this.jobUrl(name)}:run`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ etag: job.etag, ...(override && { overrides: { containerOverrides: [{ args: override.args }] } }) }) }, { accept: [409, 412], attempts: 1 });
     if (!res.ok) throw new ChangedError(`job ${name} was changed in the meantime: nothing was started`);
     const { metadata } = (await res.json()) as { metadata?: { name?: string } };
     return last(metadata?.name ?? 'unknown');

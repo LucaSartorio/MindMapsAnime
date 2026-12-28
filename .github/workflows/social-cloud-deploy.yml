@@ -154,10 +154,30 @@ jobs:
       - name: Google identity (no key)
         run: tools/social-engine/cloud/infra/github-auth.sh
 
+      # System, packages and voice, about 1.7 GB: kept by GitHub, so nothing is downloaded from Google. After a change of
+      # packages the last ones are a good start, and the new ones are kept.
+      - name: Restore the heavy layers
+        id: layers
+        uses: actions/cache/restore@0057852bfaa89a56745cba8c7296529d2fc39830 # v4.3.0
+        with:
+          path: ${{ runner.temp }}/layers
+          key: social-cloud-layers-${{ hashFiles('package.json', 'package-lock.json', 'tools/social-engine/cloud/Dockerfile', 'tools/social-engine/media/voice/requirements.txt') }}
+          restore-keys: social-cloud-layers-
+
       # Real container, limits of Cloud Run, a real video made and checked. Only then the same layers are pushed.
       - name: Build, try and push the image
         id: image
+        env:
+          CACHE_DIR: ${{ runner.temp }}/layers
+          CACHE_COMPLETE: ${{ steps.layers.outputs.cache-hit }}
         run: tools/social-engine/cloud/infra/build.sh
+
+      - name: Keep the heavy layers
+        if: steps.layers.outputs.cache-hit != 'true'
+        uses: actions/cache/save@0057852bfaa89a56745cba8c7296529d2fc39830 # v4.3.0
+        with:
+          path: ${{ runner.temp }}/layers
+          key: ${{ steps.layers.outputs.cache-primary-key }}
 
       - name: Install, then one dry run (the image before comes back if it fails)
         env:
