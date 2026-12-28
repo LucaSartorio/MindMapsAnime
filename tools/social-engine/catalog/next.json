@@ -1,19 +1,8 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-28T06:30:45.145Z",
-  "status": "ready",
+  "generatedAt": "2026-12-28T15:06:16.220Z",
+  "status": "backlog",
   "feedTail": [
-    {
-      "renderId": "guess-character:hunterxhunter:gon-freecss@en",
-      "contentType": "guess-character",
-      "animes": [
-        "hunterxhunter"
-      ],
-      "characters": [
-        "hunterxhunter:gon-freecss"
-      ],
-      "part": null
-    },
     {
       "renderId": "character-versus:naruto:sasuke-uchiha-vs-fullmetalalchemist-scar@en",
       "contentType": "character-versus",
@@ -72,6 +61,19 @@
         "sololeveling:sung-jinwoo"
       ],
       "part": null
+    },
+    {
+      "renderId": "character-versus:onepiece:roronoa-zoro-vs-fullmetalalchemist-alphonse-elric@en",
+      "contentType": "character-versus",
+      "animes": [
+        "onepiece",
+        "fullmetalalchemist"
+      ],
+      "characters": [
+        "onepiece:roronoa-zoro",
+        "fullmetalalchemist:alphonse-elric"
+      ],
+      "part": null
     }
   ],
   "rules": {
@@ -92,504 +94,28 @@
     "error": null
   },
   "backlog": {
-    "unpublished": [],
+    "unpublished": [
+      {
+        "renderId": "character-versus:onepiece:roronoa-zoro-vs-fullmetalalchemist-alphonse-elric@en",
+        "contentType": "character-versus",
+        "renderedAt": "2026-12-28T15:06:14.916Z",
+        "missing": [
+          "instagram",
+          "facebook",
+          "tiktok",
+          "youtube"
+        ]
+      }
+    ],
     "unfinished": [],
     "inProgress": []
   },
   "mode": "coldstart",
-  "seed": "feed106:character-journey:sololeveling:sung-jinwoo@en:samples0",
-  "rejected": {
-    "JOURNEY_PART_ORDER": 30,
-    "MAX_SAME_CHARACTER_STREAK": 22
-  },
-  "considered": 714,
-  "trace": {
-    "traceVersion": 1,
-    "mode": "coldstart",
-    "seed": "feed106:character-journey:sololeveling:sung-jinwoo@en:samples0",
-    "analytics": {
-      "coldStart": true,
-      "samples": 0,
-      "contents": 0,
-      "minimumSamples": 8
-    },
-    "recent": [
-      {
-        "renderId": "guess-character:hunterxhunter:gon-freecss@en",
-        "contentType": "guess-character",
-        "animes": [
-          "hunterxhunter"
-        ],
-        "characters": [
-          "hunterxhunter:gon-freecss"
-        ]
-      },
-      {
-        "renderId": "character-versus:naruto:sasuke-uchiha-vs-fullmetalalchemist-scar@en",
-        "contentType": "character-versus",
-        "animes": [
-          "naruto",
-          "fullmetalalchemist"
-        ],
-        "characters": [
-          "naruto:sasuke-uchiha",
-          "fullmetalalchemist:scar"
-        ]
-      },
-      {
-        "renderId": "guess-character:bleach:rukia-kuchiki@en",
-        "contentType": "guess-character",
-        "animes": [
-          "bleach"
-        ],
-        "characters": [
-          "bleach:rukia-kuchiki"
-        ]
-      },
-      {
-        "renderId": "character-journey:naruto:sakura-haruno:part-02@en",
-        "contentType": "character-journey",
-        "animes": [
-          "naruto"
-        ],
-        "characters": [
-          "naruto:sakura-haruno"
-        ]
-      },
-      {
-        "renderId": "character-versus:dragonball:piccolo-vs-blackclover-asta@en",
-        "contentType": "character-versus",
-        "animes": [
-          "dragonball",
-          "blackclover"
-        ],
-        "characters": [
-          "dragonball:piccolo",
-          "blackclover:asta"
-        ]
-      },
-      {
-        "renderId": "character-journey:sololeveling:sung-jinwoo@en",
-        "contentType": "character-journey",
-        "animes": [
-          "sololeveling"
-        ],
-        "characters": [
-          "sololeveling:sung-jinwoo"
-        ]
-      }
-    ],
-    "constraints": {
-      "sameAnimeStreak": {
-        "animes": [
-          "sololeveling"
-        ],
-        "length": 1
-      },
-      "forcedAnimeRotation": false,
-      "blockedAnimes": [],
-      "blockedCharacters": [
-        "sololeveling:sung-jinwoo"
-      ],
-      "characterCooldown": [
-        "hunterxhunter:gon-freecss",
-        "naruto:sasuke-uchiha",
-        "fullmetalalchemist:scar",
-        "bleach:rukia-kuchiki",
-        "naruto:sakura-haruno",
-        "dragonball:piccolo",
-        "blackclover:asta",
-        "sololeveling:sung-jinwoo"
-      ],
-      "contentTypeStreak": {
-        "contentType": "character-journey",
-        "length": 1
-      }
-    },
-    "hardRulesTriggered": {
-      "JOURNEY_PART_ORDER": 30,
-      "MAX_SAME_CHARACTER_STREAK": 22
-    },
-    "candidates": {
-      "considered": 714,
-      "eligible": 662,
-      "byContentType": {
-        "character-journey": {
-          "considered": 402,
-          "eligible": 372
-        },
-        "guess-character": {
-          "considered": 66,
-          "eligible": 66
-        },
-        "character-versus": {
-          "considered": 246,
-          "eligible": 224
-        }
-      }
-    },
-    "excluded": [
-      {
-        "renderId": "character-versus:attackontitan:armin-arlert-vs-sololeveling-sung-jinwoo@en",
-        "contentType": "character-versus",
-        "animes": [
-          "attackontitan",
-          "sololeveling"
-        ],
-        "characters": [
-          "attackontitan:armin-arlert",
-          "sololeveling:sung-jinwoo"
-        ],
-        "reasons": [
-          "MAX_SAME_CHARACTER_STREAK"
-        ],
-        "messages": [
-          "character streak: sololeveling:sung-jinwoo is in the last 1 item(s) (max 1)"
-        ],
-        "potentialScore": 62
-      },
-      {
-        "renderId": "character-versus:attackontitan:mikasa-ackerman-vs-sololeveling-sung-jinwoo@en",
-        "contentType": "character-versus",
-        "animes": [
-          "attackontitan",
-          "sololeveling"
-        ],
-        "characters": [
-          "attackontitan:mikasa-ackerman",
-          "sololeveling:sung-jinwoo"
-        ],
-        "reasons": [
-          "MAX_SAME_CHARACTER_STREAK"
-        ],
-        "messages": [
-          "character streak: sololeveling:sung-jinwoo is in the last 1 item(s) (max 1)"
-        ],
-        "potentialScore": 62
-      },
-      {
-        "renderId": "character-versus:attackontitan:reiner-braun-vs-sololeveling-sung-jinwoo@en",
-        "contentType": "character-versus",
-        "animes": [
-          "attackontitan",
-          "sololeveling"
-        ],
-        "characters": [
-          "attackontitan:reiner-braun",
-          "sololeveling:sung-jinwoo"
-        ],
-        "reasons": [
-          "MAX_SAME_CHARACTER_STREAK"
-        ],
-        "messages": [
-          "character streak: sololeveling:sung-jinwoo is in the last 1 item(s) (max 1)"
-        ],
-        "potentialScore": 62
-      },
-      {
-        "renderId": "character-versus:blackclover:asta-vs-sololeveling-sung-jinwoo@en",
-        "contentType": "character-versus",
-        "animes": [
-          "blackclover",
-          "sololeveling"
-        ],
-        "characters": [
-          "blackclover:asta",
-          "sololeveling:sung-jinwoo"
-        ],
-        "reasons": [
-          "MAX_SAME_CHARACTER_STREAK"
-        ],
-        "messages": [
-          "character streak: sololeveling:sung-jinwoo is in the last 1 item(s) (max 1)"
-        ],
-        "potentialScore": 62
-      },
-      {
-        "renderId": "character-versus:blackclover:noelle-silva-vs-sololeveling-sung-jinwoo@en",
-        "contentType": "character-versus",
-        "animes": [
-          "blackclover",
-          "sololeveling"
-        ],
-        "characters": [
-          "blackclover:noelle-silva",
-          "sololeveling:sung-jinwoo"
-        ],
-        "reasons": [
-          "MAX_SAME_CHARACTER_STREAK"
-        ],
-        "messages": [
-          "character streak: sololeveling:sung-jinwoo is in the last 1 item(s) (max 1)"
-        ],
-        "potentialScore": 62
-      },
-      {
-        "renderId": "character-versus:blackclover:yami-sukehiro-vs-sololeveling-sung-jinwoo@en",
-        "contentType": "character-versus",
-        "animes": [
-          "blackclover",
-          "sololeveling"
-        ],
-        "characters": [
-          "blackclover:yami-sukehiro",
-          "sololeveling:sung-jinwoo"
-        ],
-        "reasons": [
-          "MAX_SAME_CHARACTER_STREAK"
-        ],
-        "messages": [
-          "character streak: sololeveling:sung-jinwoo is in the last 1 item(s) (max 1)"
-        ],
-        "potentialScore": 62
-      },
-      {
-        "renderId": "character-versus:bleach:ichigo-kurosaki-vs-sololeveling-sung-jinwoo@en",
-        "contentType": "character-versus",
-        "animes": [
-          "bleach",
-          "sololeveling"
-        ],
-        "characters": [
-          "bleach:ichigo-kurosaki",
-          "sololeveling:sung-jinwoo"
-        ],
-        "reasons": [
-          "MAX_SAME_CHARACTER_STREAK"
-        ],
-        "messages": [
-          "character streak: sololeveling:sung-jinwoo is in the last 1 item(s) (max 1)"
-        ],
-        "potentialScore": 62
-      },
-      {
-        "renderId": "character-versus:bleach:yasutora-chad-sado-vs-sololeveling-sung-jinwoo@en",
-        "contentType": "character-versus",
-        "animes": [
-          "bleach",
-          "sololeveling"
-        ],
-        "characters": [
-          "bleach:yasutora-chad-sado",
-          "sololeveling:sung-jinwoo"
-        ],
-        "reasons": [
-          "MAX_SAME_CHARACTER_STREAK"
-        ],
-        "messages": [
-          "character streak: sololeveling:sung-jinwoo is in the last 1 item(s) (max 1)"
-        ],
-        "potentialScore": 62
-      },
-      {
-        "renderId": "character-versus:dragonball:goku-vs-sololeveling-sung-jinwoo@en",
-        "contentType": "character-versus",
-        "animes": [
-          "dragonball",
-          "sololeveling"
-        ],
-        "characters": [
-          "dragonball:goku",
-          "sololeveling:sung-jinwoo"
-        ],
-        "reasons": [
-          "MAX_SAME_CHARACTER_STREAK"
-        ],
-        "messages": [
-          "character streak: sololeveling:sung-jinwoo is in the last 1 item(s) (max 1)"
-        ],
-        "potentialScore": 62
-      },
-      {
-        "renderId": "character-versus:dragonball:piccolo-vs-sololeveling-sung-jinwoo@en",
-        "contentType": "character-versus",
-        "animes": [
-          "dragonball",
-          "sololeveling"
-        ],
-        "characters": [
-          "dragonball:piccolo",
-          "sololeveling:sung-jinwoo"
-        ],
-        "reasons": [
-          "MAX_SAME_CHARACTER_STREAK"
-        ],
-        "messages": [
-          "character streak: sololeveling:sung-jinwoo is in the last 1 item(s) (max 1)"
-        ],
-        "potentialScore": 62
-      }
-    ],
-    "status": "selected",
-    "selectedId": "character-versus:onepiece:roronoa-zoro-vs-fullmetalalchemist-alphonse-elric",
-    "renderId": "character-versus:onepiece:roronoa-zoro-vs-fullmetalalchemist-alphonse-elric@en",
-    "contentType": "character-versus",
-    "animes": [
-      "onepiece",
-      "fullmetalalchemist"
-    ],
-    "characters": [
-      "onepiece:roronoa-zoro",
-      "fullmetalalchemist:alphonse-elric"
-    ],
-    "score": 91.69,
-    "base": 79.69,
-    "reasons": [
-      "coldstart: novelty +24.0, jitter +5.7",
-      "+12 main character"
-    ],
-    "ranked": [
-      {
-        "renderId": "character-versus:onepiece:roronoa-zoro-vs-fullmetalalchemist-alphonse-elric@en",
-        "contentType": "character-versus",
-        "animes": [
-          "onepiece",
-          "fullmetalalchemist"
-        ],
-        "score": 91.69,
-        "reasons": [
-          "coldstart: novelty +24.0, jitter +5.7",
-          "+12 main character"
-        ]
-      },
-      {
-        "renderId": "character-versus:onepiece:monkey-d-luffy-vs-dragonball-goku@en",
-        "contentType": "character-versus",
-        "animes": [
-          "onepiece",
-          "dragonball"
-        ],
-        "score": 91.35,
-        "reasons": [
-          "coldstart: novelty +23.5, jitter +5.8",
-          "+12 main character"
-        ]
-      },
-      {
-        "renderId": "character-versus:dragonball:vegeta-vs-fullmetalalchemist-alphonse-elric@en",
-        "contentType": "character-versus",
-        "animes": [
-          "dragonball",
-          "fullmetalalchemist"
-        ],
-        "score": 91.23,
-        "reasons": [
-          "coldstart: novelty +23.5, jitter +5.7",
-          "+12 main character"
-        ]
-      },
-      {
-        "renderId": "guess-character:attackontitan:mikasa-ackerman@en",
-        "contentType": "guess-character",
-        "animes": [
-          "attackontitan"
-        ],
-        "score": 91.2,
-        "reasons": [
-          "coldstart: novelty +23.5, jitter +5.7",
-          "+12 main character"
-        ]
-      },
-      {
-        "renderId": "character-versus:attackontitan:reiner-braun-vs-fullmetalalchemist-alphonse-elric@en",
-        "contentType": "character-versus",
-        "animes": [
-          "attackontitan",
-          "fullmetalalchemist"
-        ],
-        "score": 90.91,
-        "reasons": [
-          "coldstart: novelty +23.0, jitter +5.9",
-          "+12 main character"
-        ]
-      },
-      {
-        "renderId": "character-versus:dragonball:vegeta-vs-attackontitan-mikasa-ackerman@en",
-        "contentType": "character-versus",
-        "animes": [
-          "dragonball",
-          "attackontitan"
-        ],
-        "score": 90.89,
-        "reasons": [
-          "coldstart: novelty +23.0, jitter +5.9",
-          "+12 main character"
-        ]
-      }
-    ],
-    "explanation": [
-      "Cold start: 0 scored video(s) < minimumSamples 8 → editorial/variety selection (performance not used yet).",
-      "sololeveling:sung-jinwoo excluded in every format (maxSameCharacterStreak 1).",
-      "Selected character-versus:onepiece:roronoa-zoro-vs-fullmetalalchemist-alphonse-elric@en (character-versus, onepiece + fullmetalalchemist) — coldstart, score 91.69 among 662 valid candidate(s)."
-    ]
-  },
-  "pick": {
-    "contentId": "character-versus:onepiece:roronoa-zoro-vs-fullmetalalchemist-alphonse-elric",
-    "renderId": "character-versus:onepiece:roronoa-zoro-vs-fullmetalalchemist-alphonse-elric@en",
-    "contentType": "character-versus",
-    "animes": [
-      "onepiece",
-      "fullmetalalchemist"
-    ],
-    "characters": [
-      "onepiece:roronoa-zoro",
-      "fullmetalalchemist:alphonse-elric"
-    ],
-    "part": null,
-    "partCount": null,
-    "score": 91.69,
-    "reasons": [
-      "coldstart: novelty +24.0, jitter +5.7",
-      "+12 main character"
-    ]
-  },
-  "request": {
-    "template": "characterVersus",
-    "anime": "onepiece",
-    "subject": "roronoa-zoro",
-    "opponent": {
-      "anime": "fullmetalalchemist",
-      "subject": "alphonse-elric"
-    },
-    "locale": "en",
-    "hook": "Who covered more ground, Roronoa Zoro or Alphonse Elric?",
-    "hookType": "question",
-    "hookId": "cv-question-1",
-    "cta": "Follow for the next match-up.",
-    "ctaType": "follow-for-more",
-    "selection": {
-      "mode": "coldstart",
-      "score": 91.69,
-      "seed": "feed106:character-journey:sololeveling:sung-jinwoo@en:samples0"
-    },
-    "notes": "growth selector (coldstart): coldstart: novelty +24.0, jitter +5.7; +12 main character"
-  },
-  "alternatives": [
-    {
-      "renderId": "character-versus:onepiece:monkey-d-luffy-vs-dragonball-goku@en",
-      "contentType": "character-versus",
-      "score": 91.35
-    },
-    {
-      "renderId": "character-versus:dragonball:vegeta-vs-fullmetalalchemist-alphonse-elric@en",
-      "contentType": "character-versus",
-      "score": 91.23
-    },
-    {
-      "renderId": "guess-character:attackontitan:mikasa-ackerman@en",
-      "contentType": "guess-character",
-      "score": 91.2
-    },
-    {
-      "renderId": "character-versus:attackontitan:reiner-braun-vs-fullmetalalchemist-alphonse-elric@en",
-      "contentType": "character-versus",
-      "score": 90.91
-    },
-    {
-      "renderId": "character-versus:dragonball:vegeta-vs-attackontitan-mikasa-ackerman@en",
-      "contentType": "character-versus",
-      "score": 90.89
-    }
-  ],
-  "eligible": 662
+  "seed": "",
+  "reason": "publish the existing render first: character-versus:onepiece:roronoa-zoro-vs-fullmetalalchemist-alphonse-elric@en (it counts as today's video; no new content)",
+  "alternatives": [],
+  "rejected": {},
+  "considered": 0,
+  "eligible": 0,
+  "trace": null
 }

@@ -12160,6 +12160,89 @@
         }
       ]
     },
+    "character-versus:onepiece:roronoa-zoro-vs-fullmetalalchemist-alphonse-elric@en": {
+      "renderId": "character-versus:onepiece:roronoa-zoro-vs-fullmetalalchemist-alphonse-elric@en",
+      "contentId": "character-versus:onepiece:roronoa-zoro-vs-fullmetalalchemist-alphonse-elric",
+      "template": "characterVersus",
+      "anime": "onepiece",
+      "subject": "roronoa-zoro-vs-fullmetalalchemist-alphonse-elric",
+      "locale": "en",
+      "variant": null,
+      "segment": null,
+      "segmentFingerprint": null,
+      "createdAt": "2026-12-28T15:05:15.334Z",
+      "updatedAt": "2026-12-28T15:06:14.916Z",
+      "renderStatus": "rendered",
+      "renderedAt": "2026-12-28T15:06:14.916Z",
+      "outputFile": "tools/social-engine/output/onepiece_roronoa-zoro-vs-fullmetalalchemist-alphonse-elric_character-versus_en.mp4",
+      "manifestFile": "tools/social-engine/output/onepiece_roronoa-zoro-vs-fullmetalalchemist-alphonse-elric_character-versus_en.manifest.json",
+      "sourceFile": "0112-onepiece_roronoa-zoro-vs-fullmetalalchemist-alphonse-elric_character-versus_en.json",
+      "durationSeconds": 22,
+      "attempts": 1,
+      "lastError": null,
+      "artifact": {
+        "name": "animapverse-social-render-52321751345-1",
+        "runId": "52321751345",
+        "runAttempt": "1",
+        "runUrl": "https://github.com/LucaSartorio/MindMapsAnime/actions/runs/52321751345",
+        "video": "videos/onepiece_roronoa-zoro-vs-fullmetalalchemist-alphonse-elric_character-versus_en.mp4",
+        "manifest": "manifests/onepiece_roronoa-zoro-vs-fullmetalalchemist-alphonse-elric_character-versus_en.manifest.json",
+        "sha256": "66d8b562856a1c9802240846803b03f0c03169beaffe4dcb42f0f00316b6c6a4",
+        "cover": "covers/onepiece_roronoa-zoro-vs-fullmetalalchemist-alphonse-elric_character-versus_en.cover.png",
+        "expiresAt": "2027-01-27T15:06:14.916Z"
+      },
+      "social": {
+        "contentType": "character-versus",
+        "animes": [
+          "onepiece",
+          "fullmetalalchemist"
+        ],
+        "characters": [
+          "onepiece:roronoa-zoro",
+          "fullmetalalchemist:alphonse-elric"
+        ],
+        "characterNames": [
+          "Roronoa Zoro",
+          "Alphonse Elric"
+        ],
+        "part": null,
+        "partCount": null,
+        "hookType": "question",
+        "hookId": "cv-question-1",
+        "hook": "Who covered more ground, Roronoa Zoro or Alphonse Elric?",
+        "ctaType": "follow-for-more",
+        "cta": "Follow for the next match-up.",
+        "durationSeconds": 22,
+        "selection": {
+          "mode": "coldstart",
+          "score": 91.69,
+          "seed": "feed106:character-journey:sololeveling:sung-jinwoo@en:samples0"
+        },
+        "platformMetadata": {
+          "instagramCaption": "Who covered more ground, Roronoa Zoro or Alphonse Elric?\n\nRoronoa Zoro (One Piece) vs Alphonse Elric (Fullmetal Alchemist): every place on the map, one winner.\n\nFollow for more anime journeys.\n\nSave it for your next rewatch.\n\n#onepiece #fullmetalalchemist #roronoazoro #alphonseelric #anime #animemap #AniMapVerse",
+          "tiktokCaption": "Who covered more ground, Roronoa Zoro or Alphonse Elric? Follow for more anime journeys. #onepiece #fullmetalalchemist #roronoazoro #alphonseelric #anime",
+          "youtubeTitle": "Roronoa Zoro vs Alphonse Elric: Who Travelled More? 🏴‍☠️",
+          "youtubeDescription": "Who covered more ground, Roronoa Zoro or Alphonse Elric?\n\nRoronoa Zoro (One Piece) vs Alphonse Elric (Fullmetal Alchemist): every place on the map, one winner.\n\nSubscribe for more anime journeys.\n\nInteractive map: https://animapverse.com\n\n#onepiece #fullmetalalchemist #roronoazoro",
+          "facebookCaption": "Who covered more ground, Roronoa Zoro or Alphonse Elric?\n\nRoronoa Zoro (One Piece) vs Alphonse Elric (Fullmetal Alchemist): every place on the map, one winner.\n\nFollow for more anime journeys.\n\nInteractive map: https://animapverse.com",
+          "hashtags": [
+            "#onepiece",
+            "#fullmetalalchemist",
+            "#roronoazoro",
+            "#alphonseelric",
+            "#anime",
+            "#animemap",
+            "#AniMapVerse"
+          ],
+          "youtube": {
+            "madeForKids": false
+          },
+          "madeForKids": false
+        }
+      },
+      "publicationStatus": "notPublished",
+      "publishedAt": null,
+      "platforms": []
+    },
     "character-versus:onepiece:sanji-vs-blackclover-yami-sukehiro@en": {
       "renderId": "character-versus:onepiece:sanji-vs-blackclover-yami-sukehiro@en",
       "contentId": "character-versus:onepiece:sanji-vs-blackclover-yami-sukehiro",
