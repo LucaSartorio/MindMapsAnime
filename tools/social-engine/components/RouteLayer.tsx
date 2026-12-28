@@ -28,17 +28,19 @@ export function RouteLayer({ legs, legProgress, camera, opacity = 1 }: {
         pts.length > 1 ? (
           <g key={i}>
             {/* Glow = stacked translucent strokes (an SVG blur filter is far too slow to rasterize). */}
-            <path d={toSvgPath(pts)} fill="none" stroke={COLORS.red500} strokeOpacity={0.14} strokeWidth={34} strokeLinecap="round" strokeLinejoin="round" />
-            <path d={toSvgPath(pts)} fill="none" stroke={COLORS.red500} strokeOpacity={0.28} strokeWidth={20} strokeLinecap="round" strokeLinejoin="round" />
-            <path d={toSvgPath(pts)} fill="none" stroke={COLORS.red500} strokeWidth={8} strokeLinecap="round" strokeLinejoin="round" />
-            <path d={toSvgPath(pts)} fill="none" stroke={COLORS.white} strokeOpacity={0.85} strokeWidth={2.5} strokeDasharray="3 15" strokeLinecap="round" />
+            {/* Dark casing first: gold stays readable on sand- and parchment-coloured maps too. */}
+            <path d={toSvgPath(pts)} fill="none" stroke={COLORS.ink950} strokeOpacity={0.7} strokeWidth={15} strokeLinecap="round" strokeLinejoin="round" />
+            <path d={toSvgPath(pts)} fill="none" stroke={COLORS.brand} strokeOpacity={0.14} strokeWidth={34} strokeLinecap="round" strokeLinejoin="round" />
+            <path d={toSvgPath(pts)} fill="none" stroke={COLORS.brand} strokeOpacity={0.28} strokeWidth={20} strokeLinecap="round" strokeLinejoin="round" />
+            <path d={toSvgPath(pts)} fill="none" stroke={COLORS.brand} strokeWidth={8} strokeLinecap="round" strokeLinejoin="round" />
+            <path d={toSvgPath(pts)} fill="none" stroke={COLORS.ink950} strokeOpacity={0.55} strokeWidth={2.5} strokeDasharray="3 15" strokeLinecap="round" />
           </g>
         ) : null,
       )}
       {heads.map((p, i) => (
         <g key={i}>
-          <circle cx={p.x} cy={p.y} r={30} fill={COLORS.red500} opacity={0.18} />
-          <circle cx={p.x} cy={p.y} r={19} fill={COLORS.red500} opacity={0.4} />
+          <circle cx={p.x} cy={p.y} r={30} fill={COLORS.interactive} opacity={0.18} />
+          <circle cx={p.x} cy={p.y} r={19} fill={COLORS.interactive} opacity={0.4} />
           <circle cx={p.x} cy={p.y} r={10} fill={COLORS.white} />
         </g>
       ))}

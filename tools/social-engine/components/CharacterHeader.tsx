@@ -29,7 +29,7 @@ export function CharacterHeader({ name, initials, tagline, kicker, badge, appear
         gap: 26,
       }}
     >
-      <BrandMark size={50} />
+      <BrandMark size={60} />
       <div style={{ display: 'flex', alignItems: 'center', gap: 28 }}>
         <div
           style={{
@@ -37,9 +37,9 @@ export function CharacterHeader({ name, initials, tagline, kicker, badge, appear
             height: 118,
             flexShrink: 0,
             borderRadius: '50%',
-            border: `4px solid ${COLORS.red500}`,
+            border: `4px solid ${COLORS.brand}`,
             background: `radial-gradient(circle at 35% 30%, ${COLORS.ink600}, ${COLORS.ink900})`,
-            boxShadow: `0 0 28px ${COLORS.red500}66`,
+            boxShadow: `0 0 28px ${COLORS.brand}66`,
             display: 'flex',
             alignItems: 'center',
             justifyContent: 'center',
@@ -53,7 +53,7 @@ export function CharacterHeader({ name, initials, tagline, kicker, badge, appear
         </div>
         <div style={{ display: 'flex', flexDirection: 'column', gap: 8, minWidth: 0 }}>
           <div style={{ display: 'flex', alignItems: 'center', gap: 14 }}>
-            <span style={{ fontFamily: FONTS.mono, fontWeight: 500, fontSize: 24, letterSpacing: '0.2em', textTransform: 'uppercase', color: COLORS.red500 }}>
+            <span style={{ fontFamily: FONTS.mono, fontWeight: 500, fontSize: 24, letterSpacing: '0.2em', textTransform: 'uppercase', color: COLORS.brand }}>
               {kicker}
             </span>
             {badge && (
@@ -67,7 +67,7 @@ export function CharacterHeader({ name, initials, tagline, kicker, badge, appear
                   color: COLORS.ink100,
                   padding: '4px 12px',
                   borderRadius: 999,
-                  border: `1.5px solid ${COLORS.red500}`,
+                  border: `1.5px solid ${COLORS.brand}`,
                   whiteSpace: 'nowrap',
                 }}
               >

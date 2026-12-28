@@ -4,16 +4,18 @@
  * `src/components/layout/BrandMark.tsx`, qui con i colori fissi del tema scuro: sulle schede del browser e sulle
  * schermate home non ci sono i token CSS).
  *
- *     node scripts/brand-icons.mjs
+ *     node scripts/brand-icons.mjs               # tutte le icone
+ *     node scripts/brand-icons.mjs --only social # solo il marchio dei video (favicon e icone PWA non si toccano)
  *
  * Scrive in `public/`:
  *   - favicon-16/32/48.png e favicon.ico (16+32+48, PNG incorporati): riquadro arrotondato; a 16 px senza il quadrante
  *     di linee, che a quella misura diventa rumore;
  *   - apple-touch-icon.png (180), icon-192.png, app-icon-512.png (anche `maskable` nel manifest): fondo pieno, simbolo
- *     al 72 % e centrato, dentro la zona sicura delle icone mascherabili (raggio 40 %).
- * NON tocca `icon-512.png` né `favicon.png`: `icon-512.png` è il marchio usato dal social engine nei video
- * (`tools/social-engine/components/BrandMark.tsx`, `CallToAction.tsx`) e resta invariato finché l'owner non decide
- * altrimenti; `favicon.png` è il master del logo precedente.
+ *     al 72 % e centrato, dentro la zona sicura delle icone mascherabili (raggio 40 %);
+ *   - social-mark-512.png: il simbolo su fondo TRASPARENTE, senza riquadro, per i video e le cover del social engine
+ *     (`SOCIAL_MARK_ASSET` in `tools/social-engine/lib/theme.ts`). Il sito non lo usa.
+ * NON tocca `icon-512.png` né `favicon.png`: `icon-512.png` è il marchio dei video pubblicati prima del branding V15
+ * (serve a riprodurli), `favicon.png` è il master del logo precedente.
  * Rendering con il Chromium di Playwright (già dipendenza degli smoke test): deterministico a parità di browser.
  * Se cambia il simbolo, aggiornare insieme `BrandMark.tsx` e `SHAPES` qui sotto, poi rieseguire lo script.
  */
@@ -54,6 +56,10 @@ const tileSvg = (size) =>
 const appSvg = (size) =>
   `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40" width="${size}" height="${size}">` +
   `<rect width="40" height="40" fill="${NAVY}"/><g transform="translate(5.6 5.6) scale(.72)">${SHAPES({ dial: true })}</g></svg>`;
+
+/** Marchio dei video: solo il simbolo, fondo trasparente. Il viewBox taglia il margine vuoto (le linee arrivano a 2,8–37,2). */
+const socialSvg = (size) =>
+  `<svg xmlns="http://www.w3.org/2000/svg" viewBox="1 1 38 38" width="${size}" height="${size}">${SHAPES({ dial: true })}</svg>`;
 
 /** Come `scripts/smoke.ts`: Chromium di default, altrimenti uno già presente in PLAYWRIGHT_BROWSERS_PATH. */
 async function launchBrowser() {
@@ -96,6 +102,13 @@ function ico(pngs) {
   return Buffer.concat([header, ...pngs.map((p) => p.data)]);
 }
 
+const args = process.argv.slice(2);
+if (args.length && !(args.length === 2 && args[0] === '--only' && args[1] === 'social')) {
+  console.error('Uso: node scripts/brand-icons.mjs [--only social]');
+  process.exit(2);
+}
+const socialOnly = args.length > 0;
+
 const browser = await launchBrowser();
 const page = await browser.newPage({ deviceScaleFactor: 1 });
 async function render(svg, size) {
@@ -104,15 +117,19 @@ async function render(svg, size) {
   return page.screenshot({ clip: { x: 0, y: 0, width: size, height: size }, omitBackground: true });
 }
 
-const favicons = [];
-for (const size of [16, 32, 48]) {
-  const data = await render(tileSvg(size), size);
-  writeFileSync(join(OUT, `favicon-${size}.png`), data);
-  favicons.push({ size, data });
+if (!socialOnly) {
+  const favicons = [];
+  for (const size of [16, 32, 48]) {
+    const data = await render(tileSvg(size), size);
+    writeFileSync(join(OUT, `favicon-${size}.png`), data);
+    favicons.push({ size, data });
+  }
+  writeFileSync(join(OUT, 'favicon.ico'), ico(favicons));
+  for (const [file, size] of [['apple-touch-icon.png', 180], ['icon-192.png', 192], ['app-icon-512.png', 512]]) {
+    writeFileSync(join(OUT, file), await render(appSvg(size), size));
+  }
 }
-writeFileSync(join(OUT, 'favicon.ico'), ico(favicons));
-for (const [file, size] of [['apple-touch-icon.png', 180], ['icon-192.png', 192], ['app-icon-512.png', 512]]) {
-  writeFileSync(join(OUT, file), await render(appSvg(size), size));
-}
+writeFileSync(join(OUT, 'social-mark-512.png'), await render(socialSvg(512), 512));
 await browser.close();
-console.log('[brand-icons] public/: favicon-16/32/48.png, favicon.ico, apple-touch-icon.png, icon-192.png, app-icon-512.png');
+const icons = 'favicon-16/32/48.png, favicon.ico, apple-touch-icon.png, icon-192.png, app-icon-512.png, ';
+console.log(`[brand-icons] public/: ${socialOnly ? '' : icons}social-mark-512.png`);

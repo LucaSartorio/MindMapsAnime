@@ -8,7 +8,7 @@ import { moveInto, readJsonFile, safeJoin, writeJsonAtomic } from './fs';
 import { ensureRecord, loadHistory, saveHistory, transition, type History } from './history';
 import { listContentFiles, inspectQueue, type QueueItem } from './queue';
 import { acquireLock } from './lock';
-import { writeManifest } from './manifest';
+import { removeRenderOutputs, reusableRender, writeManifest } from './manifest';
 import { parseContentRequest, planContent, recordIdentity, socialMetaFor } from './content';
 import type { CiRun } from './ciRun';
 
@@ -116,8 +116,12 @@ export async function runBatch(opts: BatchOptions): Promise<BatchResult> {
       saveHistory(dirs, history);
       const outputFile = safeJoin(dirs.output, `${plan.fileStem}.mp4`);
       try {
-        const info = await renderer.render(plan, outputFile);
-        const renderedAt = now();
+        const done = reusableRender(plan, outputFile);
+        if (done) log('  ↺ verified render of an interrupted run reused');
+        else removeRenderOutputs(outputFile);
+        const [width, height] = (done?.resolution ?? '0x0').split('x').map(Number);
+        const info = done ? { width, height, fps: done.fps, durationInFrames: done.frames } : await renderer.render(plan, outputFile);
+        const renderedAt = done?.renderedAt ?? now();
         let coverFile: string | null = null;
         if (renderer.renderCover) {
           const target = safeJoin(dirs.output, `${plan.fileStem}.cover.png`);
@@ -149,7 +153,7 @@ export async function runBatch(opts: BatchOptions): Promise<BatchResult> {
                 manifest: `manifests/${path.basename(manifestFile)}`,
                 sha256,
                 cover: coverFile ? `covers/${path.basename(coverFile)}` : null,
-                expiresAt: new Date(Date.parse(renderedAt) + a.retentionDays * 86_400_000).toISOString(),
+                expiresAt: new Date(Date.parse(done ? now() : renderedAt) + a.retentionDays * 86_400_000).toISOString(),
               }
             : null,
         });
@@ -157,7 +161,7 @@ export async function runBatch(opts: BatchOptions): Promise<BatchResult> {
         log(`  ✔ ${relToRepo(dirs, outputFile)}`);
       } catch (err) {
         const message = err instanceof Error ? err.message : String(err);
-        rmSync(outputFile, { force: true }); // never leave a partial MP4 behind
+        removeRenderOutputs(outputFile); // never leave a partial MP4 (or files describing it) behind
         const moved = writeFailure(dirs, item.file, {
           kind: 'render',
           renderId: plan.renderId,

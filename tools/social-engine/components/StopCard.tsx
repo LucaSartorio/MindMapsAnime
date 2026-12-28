@@ -1,5 +1,5 @@
 import { fitFontSize } from '../lib/fonts';
-import { COLORS, FONTS, SAFE } from '../lib/theme';
+import { alpha, COLORS, FONTS, SAFE } from '../lib/theme';
 
 /** Lower card describing the current stop: counter + progress, event title, place, arc. */
 export function StopCard({ index, count, stopLabel, title, place, arc, appear, frameWidth }: {
@@ -27,9 +27,9 @@ export function StopCard({ index, count, stopLabel, title, place, arc, appear, f
         transform: `translateY(${(1 - appear) * 36}px)`,
         padding: '34px 40px 36px',
         borderRadius: 28,
-        background: 'rgba(12,13,17,0.88)',
+        background: alpha(COLORS.ink900, 0.88),
         border: `2px solid ${COLORS.ink600}`,
-        borderLeft: `8px solid ${COLORS.red500}`,
+        borderLeft: `8px solid ${COLORS.brand}`,
         boxShadow: '0 18px 50px rgba(0,0,0,0.6)',
         display: 'flex',
         flexDirection: 'column',
@@ -37,12 +37,12 @@ export function StopCard({ index, count, stopLabel, title, place, arc, appear, f
       }}
     >
       <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
-        <span style={{ fontFamily: FONTS.mono, fontWeight: 500, fontSize: 26, letterSpacing: '0.18em', color: COLORS.red500, textTransform: 'uppercase' }}>
+        <span style={{ fontFamily: FONTS.mono, fontWeight: 500, fontSize: 26, letterSpacing: '0.18em', color: COLORS.brand, textTransform: 'uppercase' }}>
           {stopLabel} {pad(index + 1)} / {pad(count)}
         </span>
         <div style={{ display: 'flex', gap: 8 }}>
           {Array.from({ length: count }, (_, i) => (
-            <div key={i} style={{ width: i === index ? 34 : 14, height: 14, borderRadius: 7, background: i <= index ? COLORS.red500 : COLORS.ink500 }} />
+            <div key={i} style={{ width: i === index ? 34 : 14, height: 14, borderRadius: 7, background: i <= index ? COLORS.brand : COLORS.ink500 }} />
           ))}
         </div>
       </div>
@@ -50,7 +50,7 @@ export function StopCard({ index, count, stopLabel, title, place, arc, appear, f
       <div style={{ display: 'flex', alignItems: 'center', gap: 14, flexWrap: 'wrap' }}>
         <span style={{ display: 'inline-flex', alignItems: 'center', gap: 12, fontFamily: FONTS.sans, fontWeight: 500, fontSize: 32, color: COLORS.ink200 }}>
           {/* Pin dot drawn in CSS: a glyph like ◉ isn't in the brand fonts and would come from the OS. */}
-          <span style={{ width: 16, height: 16, borderRadius: '50%', border: `3px solid ${COLORS.red500}`, boxSizing: 'border-box', flexShrink: 0 }} />
+          <span style={{ width: 16, height: 16, borderRadius: '50%', border: `3px solid ${COLORS.brand}`, boxSizing: 'border-box', flexShrink: 0 }} />
           {place}
         </span>
         {arc && (

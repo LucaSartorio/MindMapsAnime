@@ -3,12 +3,14 @@ import { SITE } from '@/seo/config';
 import { fillTemplate } from '../../config/copy';
 import { VERTICAL_FORMAT } from '../../config/defaults';
 import type { CharacterVersusConfig } from '../../config/types';
+import { BRAND_ASSETS } from '../../lib/theme';
 import type { TemplateDefinition } from '../types';
 import { CharacterVersus } from './CharacterVersus';
 import { parseCharacterVersusConfig } from './config';
 import { resolveCharacterVersus } from './resolve';
 import { scanCharacterVersus } from './scan';
 import { versusSubject } from './sides';
+import { versusStory } from './story';
 import type { CharacterVersusProps } from './types';
 
 const COMPOSITION_ID = 'CharacterVersus';
@@ -72,7 +74,7 @@ export const characterVersusTemplate: TemplateDefinition<CharacterVersusConfig> 
       segment: null,
       props,
       durationSeconds: data.durationSeconds,
-      publicAssets: ['icon-512.png', ...[a, b].flatMap((s) => (s.map.backgroundSrc ? [s.map.backgroundSrc] : []))],
+      publicAssets: [...BRAND_ASSETS, ...[a, b].flatMap((s) => (s.map.backgroundSrc ? [s.map.backgroundSrc] : []))],
       canonicalConfig: { subject: a.slug, opponent: { anime: b.anime, subject: b.slug } },
       manifest: {
         title: `${a.name} vs ${b.name} · ${data.copy.kicker}`,
@@ -93,6 +95,7 @@ export const characterVersusTemplate: TemplateDefinition<CharacterVersusConfig> 
         pageUrl: SITE.origin,
         spoilerFree: false,
       },
+      story: versusStory(data),
       cover: {
         format: 'versus',
         title: fillTemplate(data.copy.coverTitle, { a: a.name, b: b.name }),

@@ -238,6 +238,11 @@ await test('batch renders in order, isolates failures, keeps everything, writes 
     video: 'videos/naruto_itachi-uchiha_character-journey_en.mp4',
     manifest: 'manifests/naruto_itachi-uchiha_character-journey_en.manifest.json',
     cover: null,
+    script: 'scripts/naruto_itachi-uchiha_character-journey_en.script.json',
+    scriptText: 'scripts/naruto_itachi-uchiha_character-journey_en.script.txt',
+    timeline: 'timelines/naruto_itachi-uchiha_character-journey_en.timeline.json',
+    coverPrompt: 'creative/naruto_itachi-uchiha_character-journey_en.cover-prompt.txt',
+    narrationStatus: 'valid',
     sourceFile: '0001-naruto_itachi-uchiha_character-journey_en.json',
   });
   const part = summary.rendered[1];

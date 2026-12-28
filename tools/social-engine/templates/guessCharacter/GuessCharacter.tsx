@@ -1,6 +1,7 @@
 import { useMemo } from 'react';
 import { AbsoluteFill, Audio, staticFile, useCurrentFrame, useVideoConfig } from 'remotion';
 import { Backdrop } from '../../components/Backdrop';
+import { CornerMark } from '../../components/BrandMark';
 import { CallToAction } from '../../components/CallToAction';
 import { Hook } from '../../components/Hook';
 import { LocationLabel } from '../../components/LocationLabel';
@@ -89,6 +90,7 @@ export function GuessCharacter({ data }: GuessCharacterProps) {
           <StepDots count={data.places.length} current={inClues ? clueIndex : data.places.length} />
         </div>
       )}
+      {frame >= plan.clues[0].start && frame < plan.reveal.start && <CornerMark opacity={progress(frame, plan.clues[0].start, 10)} />}
 
       {inClues && clueIndex >= 0 && (
         <StopCard

@@ -15,7 +15,7 @@ import type { CharacterVersusData, VersusSide } from './types';
 
 const TEMPLATE = 'CharacterVersus';
 
-async function resolveSide(anime: string, subject: string, locale: VideoLocale): Promise<VersusSide & { id: string }> {
+async function resolveSide(anime: string, subject: string, locale: VideoLocale): Promise<VersusSide> {
   const { world, dataset } = await loadWorld(anime);
   const character = findCharacter(dataset, subject, TEMPLATE, world.slug);
   const slug = characterSlug(dataset, character);
@@ -30,7 +30,7 @@ async function resolveSide(anime: string, subject: string, locale: VideoLocale):
     id: character.id,
     anime: world.slug,
     worldTitle: getLocalizedText(world.title, locale),
-    accent: world.theme?.primary ?? COLORS.red500,
+    accent: world.theme?.primary ?? COLORS.brand,
     slug,
     name: getEntityDisplayName(character, locale),
     places: facts.placeCount,
@@ -44,9 +44,9 @@ async function resolveSide(anime: string, subject: string, locale: VideoLocale):
 export async function resolveCharacterVersus(config: CharacterVersusConfig): Promise<CharacterVersusData> {
   const locale = config.locale ?? DEFAULT_LOCALE;
   const copy = VERSUS_COPY[locale];
-  const { id: idA, ...a } = await resolveSide(config.anime, config.subject, locale);
-  const { id: idB, ...b } = await resolveSide(config.opponent.anime, config.opponent.subject, locale);
-  if (a.anime === b.anime && idA === idB) throw new RenderDataError(TEMPLATE, 'a character cannot compete against themself.');
+  const a = await resolveSide(config.anime, config.subject, locale);
+  const b = await resolveSide(config.opponent.anime, config.opponent.subject, locale);
+  if (a.anime === b.anime && a.id === b.id) throw new RenderDataError(TEMPLATE, 'a character cannot compete against themself.');
   const decidedBy = a.places !== b.places ? 'places' : a.arcs !== b.arcs ? 'arcs' : 'tie';
   const winner = decidedBy === 'places' ? (a.places > b.places ? 'a' : 'b') : decidedBy === 'arcs' ? (a.arcs > b.arcs ? 'a' : 'b') : 'tie';
   const site = SITE.origin.replace(/^https?:\/\//, '');

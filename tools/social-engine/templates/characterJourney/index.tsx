@@ -5,11 +5,12 @@ import { Collector, compact, isObj } from '../../config/schema';
 import type { CharacterJourneyConfig } from '../../config/types';
 import type { TemplateDefinition } from '../types';
 import { fillTemplate } from '../../config/copy';
-import { COLORS } from '../../lib/theme';
+import { BRAND_ASSETS, COLORS } from '../../lib/theme';
 import { scanCharacterJourney } from './catalog';
 import { CharacterJourney } from './CharacterJourney';
 import { SEGMENT_KEY_RE, parseCharacterJourneyConfig } from './config';
 import { resolveCharacterJourney } from './resolve';
+import { journeyStory } from './story';
 import type { CharacterJourneyProps } from './types';
 
 const COMPOSITION_ID = 'CharacterJourney';
@@ -114,7 +115,7 @@ export const characterJourneyTemplate: TemplateDefinition<CharacterJourneyConfig
         : null,
       props,
       durationSeconds: data.durationSeconds,
-      publicAssets: ['icon-512.png', ...(data.map.backgroundSrc ? [data.map.backgroundSrc] : [])],
+      publicAssets: [...BRAND_ASSETS, ...(data.map.backgroundSrc ? [data.map.backgroundSrc] : [])],
       manifest: {
         title,
         hook: data.hook,
@@ -136,13 +137,14 @@ export const characterJourneyTemplate: TemplateDefinition<CharacterJourneyConfig
         pageUrl: `https://${data.pageLabel}`,
         spoilerFree: false,
       },
+      story: journeyStory(data),
       cover: {
         format: 'journey',
         title: fillTemplate(data.copy.coverTitle, { name: data.character.name }),
         kicker: data.world.title,
         formatLabel: data.copy.coverFormat,
         ...(series ? { badge: series.label, subtitle: series.arcRange } : {}),
-        accents: [data.world.accent ?? COLORS.red500],
+        accents: [data.world.accent ?? COLORS.brand],
         backgrounds: data.map.backgroundSrc ? [data.map.backgroundSrc] : [],
       },
       summary: [

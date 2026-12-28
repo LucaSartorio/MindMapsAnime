@@ -2,11 +2,12 @@ import { AbsoluteFill, useCurrentFrame, useVideoConfig } from 'remotion';
 import { easeInOut, progress } from '../lib/easing';
 import { fitFontSize } from '../lib/fonts';
 import { COLORS, FONTS, SAFE } from '../lib/theme';
+import { BrandMark } from './BrandMark';
 import { Kicker } from './Kicker';
 
 /**
  * Opening hook (first ~2 s): one big, mobile-readable line (≤ 2 lines),
- * words rising in quickly, a red underline drawing, then a short exit.
+ * words rising in quickly, a gold underline drawing, then a short exit.
  * Restrained on purpose — the text must be readable from frame ~10.
  */
 export function Hook({ text, kicker, end }: { text: string; kicker: string; end: number }) {
@@ -27,6 +28,9 @@ export function Hook({ text, kicker, end }: { text: string; kicker: string; end:
         transform: `translateY(${-40 * exit}px)`,
       }}
     >
+      <div style={{ position: 'absolute', top: SAFE.top, left: SAFE.side, opacity: progress(frame, 0, 8) }}>
+        <BrandMark />
+      </div>
       <div style={{ width: maxWidth, display: 'flex', flexDirection: 'column', gap: 36, marginTop: -80 }}>
         <Kicker style={{ opacity: progress(frame, 0, 8) }}>{kicker}</Kicker>
         <div
@@ -49,7 +53,7 @@ export function Hook({ text, kicker, end }: { text: string; kicker: string; end:
             );
           })}
         </div>
-        <div style={{ height: 10, width: 260 * progress(frame, 8 + words.length * 2, 14), background: COLORS.red500, borderRadius: 5 }} />
+        <div style={{ height: 10, width: 260 * progress(frame, 8 + words.length * 2, 14), background: COLORS.brand, borderRadius: 5 }} />
       </div>
     </AbsoluteFill>
   );

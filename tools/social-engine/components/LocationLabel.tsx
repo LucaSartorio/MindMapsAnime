@@ -1,5 +1,5 @@
 import { useVideoConfig } from 'remotion';
-import { COLORS, FONTS, SAFE } from '../lib/theme';
+import { alpha, COLORS, FONTS, SAFE } from '../lib/theme';
 
 /**
  * Place name callout above a pin, kept inside the safe area. Width is
@@ -21,7 +21,7 @@ export function LocationLabel({ x, y, text, opacity, size = 34, offset = 52 }: {
         opacity,
         padding: `${size * 0.28}px ${size * 0.6}px`,
         borderRadius: 999,
-        background: 'rgba(7,7,9,0.86)',
+        background: alpha(COLORS.ink950, 0.86),
         border: `2px solid ${COLORS.ink500}`,
         boxShadow: '0 8px 24px rgba(0,0,0,0.55)',
         fontFamily: FONTS.sans,

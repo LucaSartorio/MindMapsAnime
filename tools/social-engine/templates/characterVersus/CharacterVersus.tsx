@@ -1,6 +1,7 @@
 import { useMemo } from 'react';
 import { AbsoluteFill, Audio, staticFile, useCurrentFrame, useVideoConfig } from 'remotion';
 import { Backdrop } from '../../components/Backdrop';
+import { CORNER_MARK_SPACE, CornerMark } from '../../components/BrandMark';
 import { CallToAction } from '../../components/CallToAction';
 import { Hook } from '../../components/Hook';
 import { Kicker } from '../../components/Kicker';
@@ -14,7 +15,7 @@ import { easeInOut, lerp, progress } from '../../lib/easing';
 import { fillTemplate } from '../../config/copy';
 import { fitFontSize, useBrandFonts } from '../../lib/fonts';
 import { boundsOf, buildLeg } from '../../lib/geometry';
-import { COLORS, FONTS, SAFE } from '../../lib/theme';
+import { accentText, COLORS, FONTS, SAFE } from '../../lib/theme';
 import type { Span } from '../characterJourney/timeline';
 import { planVersus } from './timeline';
 import type { CharacterVersusData, CharacterVersusProps, VersusSide } from './types';
@@ -58,8 +59,8 @@ function SideScene({ side, span, copy }: { side: VersusSide; span: Span; copy: C
         })}
       </MapStage>
       <div style={{ position: 'absolute', top: SAFE.top, left: SAFE.side, right: SAFE.side, display: 'flex', flexDirection: 'column', gap: 14 }}>
-        <Kicker color={side.accent}>{side.worldTitle}</Kicker>
-        <div style={{ fontFamily: FONTS.display, fontWeight: 700, fontSize: fitFontSize(side.name, { maxWidth: width - SAFE.side * 2, maxLines: 2, max: 92, min: 56, glyph: 0.62 }), color: COLORS.white, lineHeight: 1.04, textShadow: '0 4px 24px rgba(0,0,0,0.8)' }}>
+        <Kicker color={accentText(side.accent)}>{side.worldTitle}</Kicker>
+        <div style={{ maxWidth: width - SAFE.side * 2 - CORNER_MARK_SPACE, fontFamily: FONTS.display, fontWeight: 700, fontSize: fitFontSize(side.name, { maxWidth: width - SAFE.side * 2 - CORNER_MARK_SPACE, maxLines: 2, max: 92, min: 56, glyph: 0.62 }), color: COLORS.white, lineHeight: 1.04, textShadow: '0 4px 24px rgba(0,0,0,0.8)' }}>
           {side.name}
         </div>
       </div>
@@ -103,8 +104,9 @@ export function CharacterVersus({ data }: CharacterVersusProps) {
       )}
       <SideScene side={a} span={plan.a} copy={copy} />
       <SideScene side={b} span={plan.b} copy={copy} />
+      {frame >= plan.a.start && frame < plan.reveal.start && <CornerMark opacity={progress(frame, plan.a.start, 10)} />}
       {frame >= plan.compare.start && frame < plan.reveal.start + 6 && <VersusBars title={copy.kicker} unit={copy.places} entries={[entry(a, data.winner === 'a'), entry(b, data.winner === 'b')]} start={plan.compare.start} />}
-      {frame >= plan.reveal.start && frame < plan.cta.start + 4 && <Reveal kicker={copy.kicker} title={revealTitle} detail={detail} accent={winnerSide?.accent ?? COLORS.red500} start={plan.reveal.start} />}
+      {frame >= plan.reveal.start && frame < plan.cta.start + 4 && <Reveal kicker={copy.kicker} title={revealTitle} detail={detail} accent={winnerSide?.accent ?? COLORS.brand} start={plan.reveal.start} />}
       {frame >= plan.cta.start && <CallToAction cta={data.cta} tagline={copy.brandTagline} siteLabel={data.siteLabel} pageLabel={data.pageLabel} start={plan.cta.start} />}
       {data.audio && <Audio src={staticFile(data.audio.src)} volume={(f) => (data.audio?.volume ?? 0.8) * (1 - progress(f, plan.total - fps, fps, easeInOut))} />}
     </AbsoluteFill>

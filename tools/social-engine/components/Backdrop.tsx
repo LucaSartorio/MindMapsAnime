@@ -1,7 +1,7 @@
 import { AbsoluteFill } from 'remotion';
 import { COLORS } from '../lib/theme';
 
-/** Brand backdrop: ink black, faint atlas grid, a low red glow (same mood as the site/OG image). */
+/** Brand backdrop: navy ink, faint atlas grid, a low gold glow (V15 mood). */
 export function Backdrop() {
   return (
     <AbsoluteFill style={{ backgroundColor: COLORS.ink950 }}>
@@ -12,7 +12,7 @@ export function Backdrop() {
           backgroundSize: '54px 54px',
         }}
       />
-      <AbsoluteFill style={{ background: `radial-gradient(ellipse 80% 45% at 50% 100%, ${COLORS.red700}55, transparent 70%)` }} />
+      <AbsoluteFill style={{ background: `radial-gradient(ellipse 80% 45% at 50% 100%, ${COLORS.brand}26, transparent 70%)` }} />
     </AbsoluteFill>
   );
 }

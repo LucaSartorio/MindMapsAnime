@@ -1,4 +1,4 @@
-import { existsSync, lstatSync, mkdirSync, readFileSync, renameSync, writeFileSync } from 'node:fs';
+import { existsSync, lstatSync, mkdirSync, readFileSync, renameSync, rmSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
 
 /**
@@ -34,12 +34,21 @@ export function isRegularFile(file: string): boolean {
   }
 }
 
-/** Atomic JSON write (temp file + rename): a crash never leaves a half-written file. */
-export function writeJsonAtomic(file: string, value: unknown): void {
+/** Atomic write (temp file + rename): a crash never leaves a half-written file. */
+export function writeTextAtomic(file: string, content: string): void {
   mkdirSync(path.dirname(file), { recursive: true });
   const tmp = `${file}.${process.pid}.tmp`;
-  writeFileSync(tmp, `${JSON.stringify(value, null, 2)}\n`);
-  renameSync(tmp, file);
+  try {
+    writeFileSync(tmp, content);
+    renameSync(tmp, file);
+  } catch (err) {
+    rmSync(tmp, { force: true });
+    throw err;
+  }
+}
+
+export function writeJsonAtomic(file: string, value: unknown): void {
+  writeTextAtomic(file, `${JSON.stringify(value, null, 2)}\n`);
 }
 
 /** Pipeline-owned state files (history) grow with every video; only agent input gets the tiny limit. */
