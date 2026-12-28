@@ -80,6 +80,8 @@
     "social:editorial:check:selection": "tsx --tsconfig tools/social-engine/tsconfig.json tools/social-engine/cli/growth.ts editorial-check --require-selection",
     "social:agent": "tsx --tsconfig tools/social-engine/tsconfig.json tools/social-engine/cli/agent.ts",
     "social:agent:dry": "tsx --tsconfig tools/social-engine/tsconfig.json tools/social-engine/cli/agent.ts --dry-run",
+    "social:media": "tsx --tsconfig tools/social-engine/tsconfig.json tools/social-engine/cli/media.ts",
+    "social:media:test": "tsx --tsconfig tools/social-engine/tsconfig.json tools/social-engine/tests/run-media.ts",
     "social:growth:test": "tsx --tsconfig tools/social-engine/tsconfig.json tools/social-engine/tests/run-growth.ts"
   },
   "dependencies": {
