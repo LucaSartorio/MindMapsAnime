@@ -1404,6 +1404,46 @@ async function main() {
       if (adrift.length) failures += 1;
       console.log(`${adrift.length ? '✗' : '✓'} header mobile allineato a destra ${adrift.join(', ')}`);
 
+      // Link diretto a un luogo da telefono, prima visita: scheda in primo piano, guida solo dopo averla chiusa,
+      // sotto-mappa giusta con il pin in vista, «In evidenza» non coperto dalla guida testuale.
+      const linkCtx = await hp.context().browser()!.newContext({ viewport: { width: 375, height: 720 }, locale: 'it-IT' });
+      await linkCtx.addInitScript(
+        `try{localStorage.setItem('animeInteractiveMaps.cookieConsent',JSON.stringify({necessary:true,analytics:false,timestamp:new Date().toISOString(),version:2}))}catch(e){}`,
+      );
+      const lp = await linkCtx.newPage();
+      const linkProblems: string[] = [];
+      const guide = lp.getByRole('dialog').filter({ hasText: 'Come esplorare la mappa' });
+      await lp.goto(`${BASE}/it/solo-leveling/map?location=loc-sl-seoul`, { waitUntil: 'networkidle', timeout: 30_000 });
+      await lp.waitForTimeout(1500);
+      if (await guide.isVisible()) linkProblems.push('la guida copre la scheda');
+      await lp.keyboard.press('Escape');
+      await guide.waitFor({ timeout: 5000 }).catch(() => linkProblems.push('la guida non si apre dopo la scheda'));
+      await lp.keyboard.press('Escape');
+      await lp.waitForTimeout(800);
+      const seen = await lp.evaluate(() => {
+        const box = (el?: Element | null) => el?.getBoundingClientRect();
+        const pin = box([...document.querySelectorAll('.react-flow__node')].find((n) => /Seul/.test(n.textContent ?? '')));
+        const focus = box([...document.querySelectorAll('.panel')].find((n) => /^In evidenza/i.test(n.textContent ?? '')));
+        const index = box(document.querySelector('main summary'));
+        return {
+          pin: !!pin && pin.left >= 0 && pin.left < innerWidth - 40 && pin.top > 60 && pin.top < innerHeight - 100,
+          focus: !!focus && !!index && focus.top >= index.bottom,
+        };
+      });
+      if (!seen.pin) linkProblems.push('pin fuori vista');
+      if (!seen.focus) linkProblems.push('«In evidenza» sovrapposto alla guida testuale');
+      await lp.goto(`${BASE}/it/naruto/characters?relations=char-naruto`, { waitUntil: 'networkidle', timeout: 30_000 });
+      await lp.waitForTimeout(1500);
+      const relations = await lp.evaluate(() => {
+        const f = document.querySelector('.react-flow')!.getBoundingClientRect();
+        const nodes = [...document.querySelectorAll('.react-flow__node')].map((n) => n.getBoundingClientRect());
+        return { total: nodes.length, out: nodes.filter((r) => r.left < f.left || r.right > f.right || r.top < f.top || r.bottom > f.bottom).length };
+      });
+      if (relations.total < 2 || relations.out) linkProblems.push(`relazioni: ${relations.out} nomi fuori vista su ${relations.total}`);
+      await linkCtx.close();
+      if (linkProblems.length) failures += 1;
+      console.log(`${linkProblems.length ? '✗' : '✓'} link diretti da telefono (luogo in sotto-mappa, relazioni) ${linkProblems.join(', ')}`);
+
       // Selettore anime: da una scheda porta SEMPRE alla Panoramica del nuovo mondo.
       await hp.setViewportSize({ width: 1440, height: 900 });
       await hp.goto(`${BASE}/it/one-piece/characters/monkey-d-luffy`, { waitUntil: 'networkidle', timeout: 30_000 });

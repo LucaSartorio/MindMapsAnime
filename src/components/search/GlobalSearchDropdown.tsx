@@ -292,7 +292,7 @@ export function GlobalSearchDropdown({
           onFocus={() => setOpen(true)}
           onKeyDown={handleKeyDown}
           placeholder={t('search.placeholderAll')}
-          className="w-full panel-soft pl-8 pr-10 py-2 text-sm placeholder-fg-muted focus:border-interactive"
+          className="w-full panel-soft bg-overlay pl-8 pr-10 py-2 text-sm placeholder-fg-muted focus:border-interactive"
           role="combobox"
           aria-autocomplete="list"
           aria-expanded={open && results.length > 0}

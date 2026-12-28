@@ -480,9 +480,14 @@ function InteractiveWorldMapInner({ dataset }: InteractiveWorldMapProps) {
     void fitView(FIT_VIEW_OPTIONS);
   }, [fitView, setViewport]);
 
-  // fit al cambio level
+  // fit al cambio level. Telefono in verticale con un luogo selezionato in questo livello: vince la centratura sul
+  // luogo (effetto più sotto), perché lì la mappa riempie l'altezza e il pin potrebbe restare fuori vista.
+  const hasTarget = useRef(false);
+  hasTarget.current = spreadLocations.some((l) => l.id === selectedLocationId);
   useEffect(() => {
-    const id = setTimeout(fitMap, 80);
+    const id = setTimeout(() => {
+      if (!(hasTarget.current && isPhonePortrait())) fitMap();
+    }, 80);
     return () => clearTimeout(id);
   }, [activeLevel.id, fitMap]);
 

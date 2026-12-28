@@ -77,6 +77,15 @@ export function WorldLayout({
     return () => setActiveWorld(null, null);
   }, [worldSlug, dataset, setActiveWorld, setActiveMapLevel]);
 
+  // Entrando nella mappa con un link a un luogo (`?location=`, vedi `mapDeepLink`) si parte dal suo livello: se sta in una
+  // sotto-mappa, in quella principale il pin non ci sarebbe. Dopo l'effetto sopra, che imposta il livello di default.
+  useEffect(() => {
+    if (!mapOverlays) return;
+    const card = useUiStore.getState().activeModal; // aperta poco prima da ModalDeepLink (montato prima di questo layout)
+    const level = card?.kind === 'location' && dataset.locations.find((l) => l.id === card.id)?.mapLevelId;
+    if (level && useMapStore.getState().activeMapLevelId !== level) setActiveMapLevel(level);
+  }, [mapOverlays, dataset, setActiveMapLevel]);
+
   // Chiudiamo modali e drawer al cambio mondo per ripartire puliti.
   useEffect(() => {
     return () => {
@@ -137,7 +146,8 @@ export function WorldLayout({
                 onChange={setActiveMapLevel}
               />
             </div>
-            <div className="pointer-events-auto flex flex-wrap items-center justify-center gap-2">
+            {/* Su telefono sotto al pulsante «Guida alla mappa» (MapGuide), che sta alla stessa altezza. */}
+            <div className="pointer-events-auto flex flex-wrap items-center justify-center gap-2 max-md:ml-12 max-md:mt-10">
               <MapModeIndicator />
               <MapFocusBreadcrumb dataset={dataset} />
             </div>

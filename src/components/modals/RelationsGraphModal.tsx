@@ -107,9 +107,17 @@ export function RelationsGraphModal({ dataset, characterId }: RelationsGraphModa
 
   const nodes = useMemo<Node<RelNodeData>[]>(() => {
     if (!focus) return [];
-    // Raggio proporzionale al numero di legami: con tanti nodi il cerchio si
-    // allarga così non si accavallano (fitView riporta tutto in vista).
-    const R = Math.max(230, connections.length * 13);
+    // Pochi legami: un cerchio. Tanti: ellissi concentriche da 8, 14, 20… nodi, larghe come il riquadro, così fitView
+    // li mostra tutti a una scala leggibile (un solo cerchio diventava troppo alto e i nodi restavano fuori vista).
+    const spots: { x: number; y: number }[] = [];
+    const few = connections.length <= 12;
+    for (let ring = 1; spots.length < connections.length; ring += 1) {
+      const size = Math.min(few ? connections.length : 6 * ring + 2, connections.length - spots.length);
+      for (let i = 0; i < size; i += 1) {
+        const angle = (2 * Math.PI * (i + (ring % 2 ? 0 : 0.5))) / size - Math.PI / 2;
+        spots.push({ x: Math.cos(angle) * (few ? 230 : 190 * ring), y: Math.sin(angle) * (few ? 230 : 78 * ring) });
+      }
+    }
     const center: Node<RelNodeData> = {
       id: focus.id,
       type: 'rel-node',
@@ -117,20 +125,17 @@ export function RelationsGraphModal({ dataset, characterId }: RelationsGraphModa
       data: { name: getEntityDisplayName(focus, locale) || focus.name, isCenter: true },
       draggable: false,
     };
-    const ring = connections.map((c, i) => {
-      const angle = (2 * Math.PI * i) / Math.max(1, connections.length) - Math.PI / 2;
-      return {
-        id: c.char.id,
-        type: 'rel-node' as const,
-        position: { x: Math.cos(angle) * R, y: Math.sin(angle) * R },
-        data: {
-          name: getEntityDisplayName(c.char, locale) || c.char.name,
-          color: REL_COLOR[c.kind],
-        },
-        draggable: false,
-      };
-    });
-    return [center, ...ring];
+    const around = connections.map((c, i) => ({
+      id: c.char.id,
+      type: 'rel-node' as const,
+      position: spots[i],
+      data: {
+        name: getEntityDisplayName(c.char, locale) || c.char.name,
+        color: REL_COLOR[c.kind],
+      },
+      draggable: false,
+    }));
+    return [center, ...around];
   }, [focus, connections, locale]);
 
   const edges = useMemo<Edge[]>(() => {
@@ -191,7 +196,7 @@ export function RelationsGraphModal({ dataset, characterId }: RelationsGraphModa
           da tastiera passa dall'elenco sotto. */}
       <div
         aria-hidden
-        className="theme-dark h-72 overflow-hidden rounded-lg border border-ink-700/60 bg-ink-950/40"
+        className="theme-dark h-72 overflow-hidden rounded-lg border border-ink-700/60 bg-ink-950"
       >
         <ReactFlow
           key={focusId}
@@ -199,8 +204,8 @@ export function RelationsGraphModal({ dataset, characterId }: RelationsGraphModa
           edges={edges}
           nodeTypes={NODE_TYPES}
           fitView
-          fitViewOptions={{ padding: 0.25 }}
-          minZoom={0.3}
+          fitViewOptions={{ padding: 0.08 }}
+          minZoom={0.1}
           maxZoom={1.5}
           nodesDraggable={false}
           nodesFocusable={false}
