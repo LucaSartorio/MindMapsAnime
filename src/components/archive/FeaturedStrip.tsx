@@ -45,11 +45,11 @@ export function FeaturedStrip({ title, hint, items }: FeaturedStripProps) {
       <header className="flex items-baseline justify-between gap-3">
         <h2
           id="featured-strip-title"
-          className="font-display text-lg sm:text-xl text-ink-100"
+          className="font-sans text-lg font-bold text-fg-strong sm:text-xl"
         >
           {title}
         </h2>
-        {hint && <p className="text-xs text-ink-300">{hint}</p>}
+        {hint && <p className="text-xs text-fg">{hint}</p>}
       </header>
       <ul className="grid gap-3 grid-cols-2 sm:grid-cols-3 lg:grid-cols-6">
         {items.map((t) => (
@@ -57,7 +57,7 @@ export function FeaturedStrip({ title, hint, items }: FeaturedStripProps) {
             <button
               type="button"
               onClick={t.onClick}
-              className="group relative block w-full text-left aspect-[4/5] overflow-hidden rounded-xl border border-ink-700/60 bg-ink-900 shadow-lg transition hover:border-chakra-500/70 hover:shadow-chakra/40 focus:outline-none focus:ring-2 focus:ring-chakra-500/60"
+              className="theme-dark group relative block w-full text-left aspect-[4/5] overflow-hidden rounded-xl border border-line bg-surface-raised transition hover:border-wa-ui"
               aria-label={t.title}
             >
               {/* Immagine full-bleed. Lo zoom sutile su hover dà
@@ -76,7 +76,7 @@ export function FeaturedStrip({ title, hint, items }: FeaturedStripProps) {
                     {t.caption}
                   </p>
                 )}
-                <h3 className="font-display text-base sm:text-lg leading-tight line-clamp-2 drop-shadow">
+                <h3 className="font-sans font-bold text-base sm:text-lg leading-tight line-clamp-2 drop-shadow">
                   {t.title}
                 </h3>
                 {t.subtitle && (

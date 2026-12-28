@@ -16,7 +16,7 @@ import { NotFoundPage } from '@/pages/NotFoundPage';
 import { Seo } from '@/components/seo/Seo';
 import { ErrorBoundary } from '@/components/common/ErrorBoundary';
 import { ModalDeepLink } from '@/components/modals/ModalDeepLink';
-import { resolveSeoPath, type ResolvedPage } from '@/seo/metadata';
+import { resolveSeoPath, type ResolvedPage } from '@/seo/pages';
 import { buildWorldGraph } from '@/lib/graph';
 import {
   CharactersPage,

@@ -28,6 +28,24 @@ const MAP_PREVIEWS = import.meta.glob('../assets/worlds/map-previews/*.webp', {
   import: 'default',
 }) as Record<string, string>;
 
+/**
+ * Larghezza massima delle anteprime nel `srcset` della landing. La 2048 (dove esiste, ≤ 400 KB) è per la mappa
+ * interattiva: la sceglie il telefono in verticale (piano a tutta altezza) e, per lo stesso `srcset`, anche uno schermo
+ * desktop ad alta densità, dove sostituisce l'avvio con 1280w + raster completo.
+ */
+const LANDING_MAX_PREVIEW_WIDTH = 1280;
+
+/**
+ * Stessa query di `PHONE_PORTRAIT_QUERY` (`mapViewport.ts`) e di `.map-preview-img` in globals.css. Ripetuta qui perché
+ * `mapViewport.ts` è importabile solo dal chunk della mappa (un import da MapPage creerebbe un chunk condiviso).
+ */
+const PHONE_PORTRAIT_SIZES_QUERY = '(max-width: 767.98px) and (orientation: portrait)';
+/**
+ * Su telefono in verticale il piano riempie l'altezza dell'area mappa (≈ 93 % del viewport: header sticky sopra, la
+ * barra inferiore non toglie altezza). 90 % è prudente: meglio un'anteprima un po' più piccola che una più grande.
+ */
+const PHONE_FILL_HEIGHT_VH = 90;
+
 /** Anteprime `[larghezza px, url]` della mappa `url`, dalla più stretta alla più larga (vuoto se non ne ha). */
 function previewCandidates(url: string): [number, string][] {
   const stem = url.slice(url.lastIndexOf('/') + 1).replace(/\.[^.]+$/, '');
@@ -41,7 +59,7 @@ function previewCandidates(url: string): [number, string][] {
 
 /** `srcset` dell'anteprima della mappa `url` (originale incluso come candidato più largo), o `undefined`. */
 export function worldMapPreviewSrcSet(image: { url: string; width: number }): string | undefined {
-  const candidates = previewCandidates(image.url);
+  const candidates = previewCandidates(image.url).filter(([w]) => w <= LANDING_MAX_PREVIEW_WIDTH);
   if (!candidates.length) return undefined;
   // The original is the widest candidate (its exact pixel width only matters for the choice above the previews).
   const original = Math.max(image.width, candidates[candidates.length - 1][0] + 1);
@@ -59,7 +77,7 @@ export function worldMapPreviewSrcSet(image: { url: string; width: number }): st
 export interface MapRasterPreview {
   /** Solo le anteprime (l'originale NON è un candidato: arriva con l'upgrade). */
   srcSet: string;
-  /** Larghezza a schermo del piano inquadrato, in unità viewport (vedi `mapViewport.ts`: piano / 1.18). */
+  /** Larghezza a schermo del piano inquadrato, in unità viewport (vedi `mapViewport.ts`: piano / 1.18; telefono: altezza piena). */
   sizes: string;
   /** Larghezza in pixel dell'anteprima più grande: oltre, la mappa serve il raster completo. */
   maxWidth: number;
@@ -75,9 +93,11 @@ export function worldMapProgressive(image: { url: string; width: number; height:
   // Il piano è inquadrato con padding 0.18 (`MAP_FIT_PADDING`): larghezza ≈ min(100vw, 100vh · w/h) / 1.18.
   const vw = 100 / 1.18;
   const vh = (vw * width) / height;
+  // Telefono in verticale: larghezza = altezza · proporzione del piano (non limitata dal viewport: il resto è pan).
+  const phoneVh = (PHONE_FILL_HEIGHT_VH * width) / height;
   return {
     srcSet: candidates.map(([w, u]) => `${u} ${w}w`).join(', '),
-    sizes: `min(${vw.toFixed(1)}vw, ${vh.toFixed(1)}vh)`,
+    sizes: `${PHONE_PORTRAIT_SIZES_QUERY} ${phoneVh.toFixed(1)}vh, min(${vw.toFixed(1)}vw, ${vh.toFixed(1)}vh)`,
     maxWidth: candidates[candidates.length - 1][0],
   };
 }

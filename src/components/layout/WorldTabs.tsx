@@ -79,7 +79,7 @@ export function WorldTabs({ tabs, activeKey }: WorldTabsProps) {
                   'world-tab flex h-9 items-center rounded-md border text-sm whitespace-nowrap transition',
                   active
                     ? 'border-chakra-500/40 bg-chakra-500/20 text-chakra-100'
-                    : 'border-transparent text-ink-200 hover:bg-ink-800/70 hover:text-white',
+                    : 'border-transparent text-ink-200 hover:bg-ink-800/70 hover:text-fg-strong',
                 )}
               >
                 {tab.label}
@@ -96,7 +96,7 @@ export function WorldTabs({ tabs, activeKey }: WorldTabsProps) {
           onClick={() => setOpen((o) => !o)}
           aria-expanded={open}
           aria-controls={menuId}
-          className="wt-more world-tab relative h-9 items-center gap-1 rounded-md border border-transparent text-sm whitespace-nowrap text-ink-200 transition hover:bg-ink-800/70 hover:text-white"
+          className="wt-more world-tab relative h-9 items-center gap-1 rounded-md border border-transparent text-sm whitespace-nowrap text-ink-200 transition hover:bg-ink-800/70 hover:text-fg-strong"
         >
           {/* Indicatore "la sezione attiva è qui dentro" (mostrato dal CSS). */}
           <span
@@ -128,7 +128,7 @@ export function WorldTabs({ tabs, activeKey }: WorldTabsProps) {
                   onClick={() => setOpen(false)}
                   className={cn(
                     'block rounded-md px-3 py-2 text-sm whitespace-nowrap transition',
-                    active ? 'bg-chakra-500/15 text-chakra-100' : 'text-ink-100 hover:bg-ink-800/70 hover:text-white',
+                    active ? 'bg-chakra-500/15 text-chakra-100' : 'text-ink-100 hover:bg-ink-800/70 hover:text-fg-strong',
                   )}
                 >
                   {tab.label}

@@ -16,7 +16,11 @@
  *  - CSS: brotli bytes of the render-blocking stylesheet(s);
  *  - font preloads: at most 2 (only the above-the-fold faces);
  *  - images on the homepage: no single eager-loadable `<img>` asset above IMG_MAX (world logos were 3840×2160
- *    PNGs shown at 151×85);
+ *    PNGs shown at 151×85; /en and /it). In addition, on every localized home page (`/` + hreflang alternates:
+ *    en, it, es, fr), every image reference of the HTML — `<img src|srcset>`, `<picture><source srcset>`, image
+ *    preloads — is validated (srcset grammar) and each local file must exist inside dist/ and stay within IMG_MAX
+ *    (`scripts/perf-budget-images.mjs`, tests `scripts/perf-budget-images.test.mjs`). CSS images, runtime-only
+ *    images and other origins are not covered;
  *  - DOM size: HTML elements of the pre-rendered page (≈ DOM nodes after hydration). An index that renders a
  *    heavy subtree per card (e.g. one SVG gradient set per placeholder) multiplies it by hundreds of cards;
  *  - /map LCP image: the raster the HTML preloads. A world with map previews must preload them (`imagesrcset`,
@@ -31,6 +35,7 @@
 import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs';
 import { join } from 'node:path';
 import { brotliCompressSync, constants } from 'node:zlib';
+import { SITE_ORIGIN, checkImageCandidates, localizedHomePages, resolveReference } from './perf-budget-images.mjs';
 
 const DIST = process.env.DIST ?? 'dist';
 const report = process.argv.includes('--report');
@@ -99,6 +104,7 @@ function samplePages() {
 
 const violations = [];
 const rows = [];
+const weighedSrc = new Map(); // home page → <img src> paths weighed by the rule below (not weighed twice)
 for (const { file, type } of samplePages()) {
   const html = readFileSync(join(DIST, file), 'utf8');
   const head = html.slice(0, html.indexOf('</head>'));
@@ -135,14 +141,20 @@ for (const { file, type } of samplePages()) {
   check('render-blocking CSS (brotli)', css, BUDGET.css);
   check('font preloads', fonts, BUDGET.fontPreloads, 'n');
   if (type === 'home') {
+    const checkedSrc = new Set();
     for (const img of html.match(/<img\b[^>]*>/g) ?? []) {
       const src = attr(img, 'src');
       if (!src || !src.startsWith('/assets/') || src.includes('..')) continue;
       const p = join(DIST, src.slice(1));
+      // Recorded only when the decoded, normalised path (the key of checkImageCandidates) is the very file weighed
+      // here: `%20`, `?v=` or `//` in src never let a file go unweighed by both checks.
+      const ref = resolveReference(src, `${SITE_ORIGIN}/`);
+      if (ref.kind === 'local' && join(DIST, ...ref.segments) === p) checkedSrc.add(ref.segments.join('/'));
       if (existsSync(p) && statSync(p).size > BUDGET.imgMax) {
         violations.push(`${file}: image ${src} is ${(statSync(p).size / KB).toFixed(0)} KB > ${BUDGET.imgMax / KB} KB (resize it to ~3× its displayed size)`);
       }
     }
+    weighedSrc.set(file, checkedSrc);
   }
   const dom = (html.match(/<[a-zA-Z][\w-]*[\s/>]/g) ?? []).length;
   check('HTML elements (DOM size)', dom, BUDGET.domElements, 'n');
@@ -173,6 +185,20 @@ for (const { file, type } of samplePages()) {
 }
 
 if (rows.length < 10) violations.push(`only ${rows.length} pages sampled: is dist/ complete?`);
+
+// Additive (scripts/perf-budget-images.mjs): every image reference of EVERY localized home page (`/` and the
+// hreflang alternates of /en: en, it, es, fr today) — <img src|srcset>, <picture><source>, image preloads — is
+// validated and each local file must exist inside dist/ and stay within IMG_MAX. The <img src="/assets/…"> files the
+// rule above already weighed on /en and /it are not weighed twice. Not covered: CSS images, runtime-only images,
+// other origins (see the module header).
+const VERCEL_JSON = new URL('../vercel.json', import.meta.url); // repository file, whatever the cwd
+const vercel = existsSync(VERCEL_JSON) ? JSON.parse(readFileSync(VERCEL_JSON, 'utf8')) : {};
+const homes = localizedHomePages(DIST);
+for (const file of homes.missing) violations.push(`${file}: home page declared in hreflang but missing from dist/`);
+for (const file of homes.files) {
+  const html = readFileSync(join(DIST, file), 'utf8');
+  violations.push(...checkImageCandidates({ html, file, dist: DIST, max: BUDGET.imgMax, alreadyWeighed: weighedSrc.get(file), trailingSlash: vercel.trailingSlash === true }));
+}
 
 if (report) {
   const k = (n) => (n / KB).toFixed(1).padStart(7);

@@ -117,7 +117,7 @@ export function Drawer({
         aria-label={ariaLabel}
         tabIndex={-1}
         className={cn(
-          'fixed z-50 panel transition-transform duration-300 ease-out outline-none',
+          'fixed z-50 panel bg-overlay transition-transform duration-300 ease-out outline-none',
           sideClasses,
           slide,
           className,

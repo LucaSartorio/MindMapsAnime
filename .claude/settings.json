@@ -46,6 +46,7 @@
       "Edit(/src/data/*/slugs.ts)",
       "Edit(/src/data/translationIndex.ts)",
       "Edit(/src/data/*/i18n/*.meta.json)",
+      "Edit(/src/lib/worldAccents.generated.ts)",
       "Edit(/tools/social-engine/history/**)",
       "Edit(/tools/social-engine/catalog/**)",
       "Edit(/tools/social-engine/publication/applied/**)",

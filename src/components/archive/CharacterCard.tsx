@@ -1,6 +1,5 @@
 import { memo } from 'react';
 import type { Character, WorldDataset } from '@/types';
-import { Card } from '@/components/common/Card';
 import { Badge } from '@/components/common/Badge';
 import { EntityImage } from '@/components/common/EntityImage';
 import { ReferencePill } from '@/components/common/StatusPill';
@@ -18,6 +17,8 @@ interface CharacterCardProps {
   character: Character;
   dataset: WorldDataset;
   active?: boolean;
+  /** Vista a elenco: stesso markup, griglia a due colonne (ritratto a sinistra). */
+  list?: boolean;
   onSelect: (id: string) => void;
 }
 
@@ -25,6 +26,7 @@ function CharacterCardComponent({
   character,
   dataset,
   active,
+  list,
   onSelect,
 }: CharacterCardProps) {
   const locale = useLocaleStore((s) => s.locale);
@@ -41,72 +43,51 @@ function CharacterCardComponent({
     : undefined;
 
   return (
-    <Card
-      interactive
-      className={cn(
-        'cursor-pointer p-0 h-full overflow-hidden',
-        active && 'border-ember-500/70 shadow-ember',
-      )}
+    <CardLink
+      href={entityPath(lang, dataset, 'characters', character.id)!}
+      onOpen={() => onSelect(character.id)}
+      className={cn('flex h-full flex-col gap-2 overflow-hidden rounded-xl border border-line bg-surface p-3 text-left transition hover:border-wa-ui', active && 'border-wa-ui')}
+      style={list ? { display: 'grid', gridTemplateColumns: '5rem minmax(0,1fr)', columnGap: '0.75rem', rowGap: '0.25rem' } : undefined}
     >
-      <CardLink
-        href={entityPath(lang, dataset, 'characters', character.id)!}
-        onOpen={() => onSelect(character.id)}
-        className="flex flex-col text-left w-full h-full p-4 gap-3"
+      {/* Ritratto: rapporto fisso (nessun CLS); in elenco occupa la colonna sinistra. */}
+      <div
+        className="relative overflow-hidden rounded-lg bg-surface-raised"
+        style={list ? { aspectRatio: '1 / 1', gridRow: 'span 6' } : { aspectRatio: '5 / 4' }}
       >
-        {/* Riga superiore: miniatura quadrata + titolo (stesso linguaggio del modale) */}
-        <div className="flex items-start gap-3">
-          <div className="relative h-16 w-16 shrink-0 overflow-hidden rounded-xl border border-ink-700/60 bg-ink-900 shadow-md">
-            <EntityImage
-              kind="character"
-              id={character.id}
-              name={getEntityDisplayName(character, locale)}
-              villageId={character.villageLocationId}
-              appearance={character.appearance}
-              fit="cover"
+        <EntityImage
+          kind="character"
+          id={character.id}
+          name={getEntityDisplayName(character, locale)}
+        />
+      </div>
+      <h3 className="font-sans text-base font-bold leading-tight text-fg-strong line-clamp-2">
+        {getEntityDisplayName(character, locale)}
+      </h3>
+      {character.nameLocal && (
+        <p className="truncate text-xs italic text-fg">{getLocalizedText(character.nameLocal, locale)}</p>
+      )}
+      {natures.length > 0 && (
+        <div
+          className="flex items-center gap-1"
+          aria-label={natures.map((n) => getChakraNatureLabel(n, locale)).join(', ')}
+          title={natures.map((n) => getChakraNatureLabel(n, locale)).join(' · ')}
+        >
+          {natures.slice(0, 6).map((n) => (
+            <span
+              key={n}
+              aria-hidden
+              className="inline-block h-2 w-2 rounded-full ring-1 ring-black/40"
+              style={{ backgroundColor: CHAKRA_COLORS[n] }}
             />
-          </div>
-          <div className="flex-1 min-w-0">
-            <div className="flex items-start justify-between gap-2">
-              <h3 className="font-display text-lg text-ink-100 leading-tight line-clamp-2">
-                {getEntityDisplayName(character, locale)}
-              </h3>
-              {character.referenceStatus && (
-                <ReferencePill status={character.referenceStatus} />
-              )}
-            </div>
-            {character.nameLocal && (
-              <p className="text-xs text-ink-300 italic truncate mt-0.5">
-                {getLocalizedText(character.nameLocal, locale)}
-              </p>
-            )}
-            {natures.length > 0 && (
-              <div
-                className="mt-1 flex items-center gap-1"
-                aria-label={natures
-                  .map((n) => getChakraNatureLabel(n, locale))
-                  .join(', ')}
-                title={natures
-                  .map((n) => getChakraNatureLabel(n, locale))
-                  .join(' · ')}
-              >
-                {natures.slice(0, 6).map((n) => (
-                  <span
-                    key={n}
-                    aria-hidden
-                    className="inline-block h-2 w-2 rounded-full ring-1 ring-black/40"
-                    style={{ backgroundColor: CHAKRA_COLORS[n] }}
-                  />
-                ))}
-              </div>
-            )}
-          </div>
+          ))}
         </div>
-
-        <p className="text-sm text-ink-300 leading-relaxed line-clamp-3">
+      )}
+        <p className="text-sm leading-relaxed text-fg line-clamp-3">
           {getLocalizedText(character.shortDescription, locale)}
         </p>
 
-        <div className="flex flex-wrap gap-1.5 mt-auto">
+        <div className="mt-auto flex flex-wrap gap-1.5">
+          {character.referenceStatus && <ReferencePill status={character.referenceStatus} />}
           {raceLabel && <Badge variant="danger">{raceLabel}</Badge>}
           {character.ninjaRank && rankSystem ? (
             <Badge variant="accent">
@@ -146,8 +127,7 @@ function CharacterCardComponent({
             {getCharacterStatusLabel(character.status, locale)}
           </Badge>
         </div>
-      </CardLink>
-    </Card>
+    </CardLink>
   );
 }
 

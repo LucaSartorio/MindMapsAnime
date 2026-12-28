@@ -1,0 +1,24 @@
+// M1 baseline manifest: aggregated sha256 per area (no file contents, no secrets). Usage: node manifest.mjs <repoRoot> <out.json>
+import { createHash } from 'node:crypto';
+import { readFileSync, readdirSync, statSync, existsSync, writeFileSync } from 'node:fs';
+import { join, relative } from 'node:path';
+const root = process.argv[2]; const out = process.argv[3];
+const walk = (d) => existsSync(d) ? readdirSync(d, { withFileTypes: true }).flatMap((e) => e.isDirectory() ? walk(join(d, e.name)) : [join(d, e.name)]) : [];
+const agg = (files) => { const h = createHash('sha256'); let bytes = 0; for (const f of files.sort()) { const b = readFileSync(f); bytes += b.length; h.update(relative(root, f)).update('\0').update(createHash('sha256').update(b).digest()); } return { files: files.length, bytes, sha256: h.digest('hex').slice(0, 16) }; };
+const sub = (d) => existsSync(d) ? readdirSync(d, { withFileTypes: true }).filter((e) => e.isDirectory()).map((e) => e.name).sort() : [];
+const m = { generatedAt: new Date().toISOString().slice(0, 10), note: 'Aggregated hashes only: sha256 over sorted (path, sha256(content)) pairs, truncated to 16 hex.' };
+m.datasets = Object.fromEntries(sub(join(root, 'src/data')).map((w) => [w, agg(walk(join(root, 'src/data', w)))]));
+m.datasetRootFiles = agg(readdirSync(join(root, 'src/data')).map((f) => join(root, 'src/data', f)).filter((f) => statSync(f).isFile()));
+m.worldAssets = Object.fromEntries(sub(join(root, 'src/assets/worlds')).map((w) => [w, agg(walk(join(root, 'src/assets/worlds', w)))]));
+m.assetsAll = agg(walk(join(root, 'src/assets')));
+m.publicAll = agg(walk(join(root, 'public')));
+m.mapgen = agg(walk(join(root, 'scripts/mapgen')));
+m.explorer3d = agg(walk(join(root, 'src/features/explorer3d')));
+const se = join(root, 'tools/social-engine');
+m.socialEngine = Object.fromEntries(sub(se).filter((d) => d !== 'node_modules').map((d) => [d, agg(walk(join(se, d)))]));
+m.i18nResources = agg(walk(join(root, 'src/i18n')));
+m.seoLayer = agg(walk(join(root, 'src/seo')));
+m.seoBaselineFile = agg([join(root, 'scripts/seo-baseline.json')]);
+m.perfBudgetScript = agg([join(root, 'scripts/perf-budget.mjs')]);
+writeFileSync(out, JSON.stringify(m, null, 1) + '\n');
+console.log('datasets', Object.keys(m.datasets).length, 'worldAssets', Object.keys(m.worldAssets).length, 'social dirs', Object.keys(m.socialEngine).length);

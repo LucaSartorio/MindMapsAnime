@@ -53,16 +53,16 @@ export function FloatingPanel({
       className="flex min-w-0 flex-1 items-center gap-2 text-left"
     >
       {icon && (
-        <span aria-hidden className="text-chakra-300">
+        <span aria-hidden className="text-interactive">
           {icon}
         </span>
       )}
-      <span className="truncate font-display text-[11px] uppercase tracking-widest text-chakra-300">
+      <span className="truncate font-display text-[11px] uppercase tracking-widest text-interactive">
         {title}
       </span>
       <span
         aria-hidden
-        className={cn('text-ink-300 transition-transform', isOpen && 'rotate-90')}
+        className={cn('text-fg-muted transition-transform', isOpen && 'rotate-90')}
       >
         ›
       </span>
@@ -71,7 +71,7 @@ export function FloatingPanel({
 
   if (!isOpen) {
     return (
-      <div className="panel pointer-events-auto inline-flex items-center bg-ink-900/90 px-3 py-1.5 transition hover:border-chakra-500/50">
+      <div className="panel pointer-events-auto inline-flex items-center bg-overlay px-3 py-1.5 transition hover:border-interactive/60">
         {toggle}
       </div>
     );
@@ -83,11 +83,11 @@ export function FloatingPanel({
       className={cn(
         // Sopra la mappa: sfondo al 90 % (il `.panel` è al 70 %), così titoli e testo
         // restano ≥ 4,5:1 anche sulle zone più chiare dell'immagine (UX-01).
-        'panel pointer-events-auto flex flex-col overflow-hidden bg-ink-900/90',
+        'panel pointer-events-auto flex flex-col overflow-hidden bg-overlay',
         className,
       )}
     >
-      <header className="flex items-center justify-between gap-2 border-b border-ink-700/60 px-3 py-2">
+      <header className="flex items-center justify-between gap-2 border-b border-line px-3 py-2">
         {toggle}
         {headerAction && <div className="shrink-0">{headerAction}</div>}
       </header>

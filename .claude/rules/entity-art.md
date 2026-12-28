@@ -1,9 +1,10 @@
 ---
 paths:
-  - "src/components/common/{EntityImage,entityArt,abilityFormArt,fruitArt,portraitArt,portraitDetailed}.tsx"
-  - "src/lib/{worldPlaceholders,abilityArt,portrait}.ts"
+  - "scripts/art/**"
+  - "scripts/{entity-art,vite/entityArtPlugin}.ts"
+  - "src/components/common/EntityImage.tsx"
   - "src/utils/{entityImage,worldCursor}.ts"
-  - "src/data/*/{appearance,fruitLooks}.ts"
+  - "src/data/*/{looks,art,fruitLooks}.ts"
   - "src/assets/**"
 ---
 
@@ -11,16 +12,16 @@ paths:
 
 How it works: `docs/ARCHITECTURE.md` › Entity images and portraits.
 
-- **Original geometry only**: placeholders, ability art, fruit art and portraits never reproduce official artwork; no
+- **Original geometry only**: portraits, techniques, fruits, emblems, places and arcs never reproduce official artwork; no
   image is downloaded or traced. Real images only as licensed drop-ins `src/assets/worlds/<slug>/{characters,jutsu,
   clans,locations,arcs}/<entityId>.<ext>` (auto-discovered).
-- Per-world symbols live in `WORLD_STYLES` (`src/lib/worldPlaceholders.ts`); tints derive from the world `theme`;
-  per-entity colour overrides are scoped by world (`WORLD_ENTITY_COLORS`). A new world needs no component edit.
-- Technique art: pass `ability={jutsu}`; `resolveAbilityArt` maps type → chakraNature → classification
-  (`COMMON_FORMS`/`WORLD_FORMS`) and element keywords (exact match). Extend the maps, not the components.
-- Fruit looks (`fruitLooks.ts`, `withFruitLooks` throws on unknown ids): only for fruits the series actually shows,
-  translated from textual descriptions; never invent a canonical-looking design.
-- Portraits: `appearance.ts` per world (`appearanceKit` → `withAppearance`, applied last, unknown ids throw); every
-  main/major character has a detailed portrait (`face` set) built from the textual appearance description; colours
-  from `PORTRAIT_COLORS` or hex; animals via `species: 'beast'` + `face.shape`.
-- `EntityImage` resolves the world from `useWorldStore` (`worldSlug` prop for cross-world cards).
+- **Style**: anime line (black outline, flat colours, one hard shadow), close to the known design; never photorealistic.
+- **Build time only**: drawings are SVG files made by `scripts/art/` + `scripts/vite/entityArtPlugin.ts`; `src/` code
+  never imports the engine, `looks.ts`, `art.ts` or `fruitLooks.ts` (`EntityImage` is a plain lazy `<img>`).
+- **Data**: one line per entity in `src/data/<world>/looks.ts` (characters) and `art.ts` (abilities, emblems, places,
+  arcs); unknown ids, marks or symbols stop the build. A trailing `?` on the id = look not documented with certainty.
+  No line → automatic neutral drawing: a new world needs no component edit.
+- Fruit looks (`fruitLooks.ts`): only for fruits the series actually shows, translated from textual descriptions;
+  never invent a canonical-looking design.
+- Every main/major character has its own line. Counts: `npm run data:coverage` and `scripts/entity-art.ts --report`.
+- After editing drawings, look at them (rendered sheet or page); a green build does not prove they look right.

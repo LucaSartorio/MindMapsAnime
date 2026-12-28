@@ -85,16 +85,17 @@ export function ToolRail() {
   return (
     <>
       {/* Desktop: rail verticale a sinistra, ancorata IN ALTO (sotto i Controls
-          zoom) così non si sovrappone alla legenda in basso a sinistra. */}
+          zoom) così non si sovrappone alla legenda in basso a sinistra. Su schermi larghi ma bassi
+          (telefono in orizzontale) il pannello della rail scorre (altezza massima sul viewport: header + top-44 + footer) invece di uscire dal riquadro: ogni strumento resta raggiungibile. */}
       <nav
         aria-label={t('map.tools.rail')}
-        className="pointer-events-auto absolute left-3 top-36 z-10 hidden md:block"
+        className="pointer-events-auto absolute left-3 top-44 z-10 hidden md:block"
       >
-        <div className="panel flex flex-col gap-1 p-1 shadow-panel">
+        <div className="panel flex max-h-[calc(100dvh-16.5rem)] flex-col gap-1 overflow-y-auto bg-overlay p-1 shadow-panel scrollbar-none">
           {panelTools.map((tool) => (
             <RailButton key={tool.key} tool={tool} />
           ))}
-          <hr className="my-1 border-ink-700/60" />
+          <hr className="my-1 border-line" />
           {actionTools.map((tool) => (
             <RailButton key={tool.key} tool={tool} />
           ))}
@@ -106,9 +107,9 @@ export function ToolRail() {
           galleggiano sulla mappa: si aprono da qui, uno alla volta. */}
       <nav
         aria-label={t('map.tools.rail')}
-        className="pointer-events-auto fixed inset-x-2 bottom-2 z-30 md:hidden"
+        className="pointer-events-auto fixed bottom-[calc(0.5rem+env(safe-area-inset-bottom))] left-[max(0.5rem,env(safe-area-inset-left))] right-[max(0.5rem,env(safe-area-inset-right))] z-30 md:hidden"
       >
-        <div className="panel flex items-stretch gap-0.5 rounded-2xl p-1 shadow-panel">
+        <div className="panel flex items-stretch gap-0.5 rounded-2xl bg-overlay p-1 shadow-panel">
           {[...panelTools, actionTools[actionTools.length - 1]].map((tool) => (
             <button
               key={tool.key}
@@ -119,8 +120,8 @@ export function ToolRail() {
               className={cn(
                 'flex h-14 min-w-0 flex-1 flex-col items-center justify-center gap-0.5 rounded-xl px-0.5 transition',
                 tool.active
-                  ? 'bg-chakra-500/25 text-chakra-100'
-                  : 'text-ink-200 hover:bg-ink-800/70 hover:text-white',
+                  ? 'bg-surface-raised text-interactive'
+                  : 'text-fg hover:bg-surface-raised hover:text-fg-strong',
               )}
             >
               <span className="grid h-5 place-items-center">{tool.icon}</span>
@@ -144,8 +145,8 @@ function RailButton({ tool }: { tool: Tool }) {
       className={cn(
         'grid h-11 w-11 place-items-center rounded-lg transition',
         tool.active
-          ? 'bg-chakra-500/25 text-chakra-100 ring-1 ring-chakra-400/50'
-          : 'text-ink-200 hover:bg-ink-800/70 hover:text-white',
+          ? 'bg-surface-raised text-interactive ring-1 ring-interactive/60'
+          : 'text-fg hover:bg-surface-raised hover:text-fg-strong',
       )}
     >
       {tool.icon}

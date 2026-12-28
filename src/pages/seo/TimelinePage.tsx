@@ -9,6 +9,7 @@ import { seoLocations } from '@/seo/categories';
 import { entityPath, mapDeepLink, mapPath } from '@/seo/paths';
 import { sortedEvents } from '@/seo/links';
 import { eventAnchor } from '@/seo/slug';
+import { EntityImage } from '@/components/common/EntityImage';
 import { MapCta, PageShell, Pagination, SourceNote } from './parts';
 
 /**
@@ -43,6 +44,9 @@ export function TimelinePage({ resolved, dataset }: { resolved: ResolvedPage; da
           return (
             <li key={e.id} id={eventAnchor(e.id)} className="panel-soft p-4 scroll-mt-24 cv-auto">
               <article className="space-y-1.5">
+                <div className="float-right ml-3 w-32 overflow-hidden rounded-lg" style={{ aspectRatio: '4 / 3' }}>
+                  <EntityImage kind="event" id={e.id} name={getLocalizedText(e.title, locale)} />
+                </div>
                 <p className="text-[11px] font-mono uppercase tracking-wide text-ink-300">
                   {getLocalizedText(e.period, locale)}
                   {arc && (

@@ -5,6 +5,7 @@ import { cn } from '@/lib/cn';
 import type { WorldDataset } from '@/types';
 import { Modal } from '@/components/common/Modal';
 import { Badge } from '@/components/common/Badge';
+import { EntityImage } from '@/components/common/EntityImage';
 import { Button } from '@/components/common/Button';
 import { RouteStepper } from '@/components/map/RouteStepper';
 import { ReferencePill } from '@/components/common/StatusPill';
@@ -61,6 +62,7 @@ export function RouteDetailsModal({
     <Modal
       open
       onClose={close}
+      media={<EntityImage kind="route" id={route.id} name={getLocalizedText(route.localizedName, locale) || route.name} />}
       eyebrow={t("modals.route")}
       title={getLocalizedText(route.localizedName, locale) || route.name}
       badges={
@@ -134,7 +136,7 @@ export function RouteDetailsModal({
                 key={c.id}
                 type="button"
                 onClick={() => openCharacter(c.id)}
-                className="chip hover:border-chakra-500/70 hover:text-white"
+                className="chip hover:border-chakra-500/70 hover:text-fg-strong"
               >
                 {getEntityDisplayName(c, locale)}
               </button>
@@ -213,7 +215,7 @@ export function RouteDetailsModal({
                   <button
                     type="button"
                     onClick={() => openEvent(ev.id)}
-                    className="chip text-[10px] hover:border-chakra-500/70 hover:text-white"
+                    className="chip text-[10px] hover:border-chakra-500/70 hover:text-fg-strong"
                   >
                     {t('modals.eventLink')}
                   </button>

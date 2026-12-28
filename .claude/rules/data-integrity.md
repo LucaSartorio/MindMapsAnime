@@ -30,7 +30,7 @@ progress of a world live in `docs/world-pipeline/<slug>.md` (README there). Dete
 - **Per-world kits — follow how the world already does it**: `battles.ts` (`battleKit` → `withBattles`; sides ⊂
   `characterIds`), `family.ts` (`familyKit` → `withFamily`; one side of parents/spouses is enough), `structure.ts`
   (`factionKit` `m()`/`x()` → `withFactionExtras`), `markerTags.ts` (`withEventTags`), `names.ts` (`withSourceNames`:
-  official it/en names that differ), `appearance.ts` (applied last). Large kinds are split in several files merged in
+  official it/en names that differ), `looks.ts` + `art.ts` (drawings, build only: `entity-art.md`). Large kinds are split in several files merged in
   `index.ts`. Derived journeys (`autoJourneys.ts`) exist for main/major characters without a hand-written route.
 
 ## Data & content conventions

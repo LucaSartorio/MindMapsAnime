@@ -1,6 +1,7 @@
 import { useEffect, type CSSProperties, type ReactNode } from 'react';
 import type { WorldDataset } from '@/types';
 import { cn } from '@/lib/cn';
+import { PageWorldContext } from '@/components/common/EntityImage';
 import { useMapStore, useUiStore, useWorldStore } from '@/store';
 import { FiltersDrawer } from '@/components/drawers/FiltersDrawer';
 import { LayersDrawer } from '@/components/drawers/LayersDrawer';
@@ -16,6 +17,7 @@ import { ActiveFilterBar } from '@/components/filters/ActiveFilterBar';
 import { TimelineBottomSheet } from '@/components/timeline/TimelineBottomSheet';
 import { OnboardingOverlay } from '@/components/onboarding/OnboardingOverlay';
 import { resolveWorldCursor } from '@/utils/worldCursor';
+import { worldAccentVars } from '@/lib/worldAccents';
 
 interface WorldLayoutProps {
   dataset: WorldDataset;
@@ -36,7 +38,15 @@ interface WorldLayoutProps {
  * - Tutti i controlli sono FLOATING, posizionati sopra il canvas.
  * - Modali e drawer sono renderizzati come fixed sopra tutto.
  */
-export function WorldLayout({
+export function WorldLayout(props: WorldLayoutProps) {
+  return (
+    <PageWorldContext.Provider value={props.dataset.world.slug}>
+      <WorldLayoutInner {...props} />
+    </PageWorldContext.Provider>
+  );
+}
+
+function WorldLayoutInner({
   dataset,
   children,
   mapOverlays = true,
@@ -59,9 +69,11 @@ export function WorldLayout({
   // mantengono i cursori funzionali via le regole `.world-cursor` in CSS.
   const worldCursor = resolveWorldCursor(worldSlug);
   const cursorClass = worldCursor ? ' world-cursor' : '';
-  const cursorStyle = worldCursor
-    ? ({ '--world-cursor': worldCursor } as CSSProperties)
-    : undefined;
+  // Accento del mondo accessibile in entrambi i temi (token generati al build, `--wa-*`): deterministico, SSR-safe.
+  const rootStyle = {
+    ...worldAccentVars(worldSlug),
+    ...(worldCursor ? { '--world-cursor': worldCursor } : null),
+  } as CSSProperties;
 
   // Quando cambia il dataset/route, sincronizziamo store e map level di default.
   useEffect(() => {
@@ -73,6 +85,15 @@ export function WorldLayout({
     }
     return () => setActiveWorld(null, null);
   }, [worldSlug, dataset, setActiveWorld, setActiveMapLevel]);
+
+  // Entrando nella mappa con un link a un luogo (`?location=`, vedi `mapDeepLink`) si parte dal suo livello: se sta in una
+  // sotto-mappa, in quella principale il pin non ci sarebbe. Dopo l'effetto sopra, che imposta il livello di default.
+  useEffect(() => {
+    if (!mapOverlays) return;
+    const card = useUiStore.getState().activeModal; // aperta poco prima da ModalDeepLink (montato prima di questo layout)
+    const level = card?.kind === 'location' && dataset.locations.find((l) => l.id === card.id)?.mapLevelId;
+    if (level && useMapStore.getState().activeMapLevelId !== level) setActiveMapLevel(level);
+  }, [mapOverlays, dataset, setActiveMapLevel]);
 
   // Chiudiamo modali e drawer al cambio mondo per ripartire puliti.
   useEffect(() => {
@@ -90,7 +111,8 @@ export function WorldLayout({
     return (
       <div
         className={`relative flex-1 flex flex-col min-h-0${cursorClass}`}
-        style={cursorStyle}
+        style={rootStyle}
+        data-world-accent
       >
         <div className="flex-1 min-h-0 overflow-auto">{children}</div>
         <FiltersDrawer dataset={dataset} />
@@ -103,11 +125,14 @@ export function WorldLayout({
     <div
       // overflow-x-clip: il pannello storia (absolute) entra scorrendo da destra e
       // non deve creare uno scroll orizzontale temporaneo in <main>.
-      className={`relative flex-1 flex flex-col min-h-0 overflow-x-clip${cursorClass}`}
-      style={cursorStyle}
+      // theme-dark: la mappa è immersiva e resta scura in entrambi i temi, con i pannelli che la sovrastano
+      // (drawer, legenda, schede): contrasto verificato sullo sfondo reale della mappa (interni mappa: M6).
+      className={`theme-dark relative flex-1 flex flex-col min-h-0 overflow-x-clip${cursorClass}`}
+      style={rootStyle}
+      data-world-accent
     >
       {/* Canvas mappa: occupa tutto */}
-      <div className="relative flex-1 min-h-0">
+      <div className="theme-dark theme-dark-bg relative flex-1 min-h-0">
         {children}
 
         {/* Tool rail (desktop, sinistra) + bottom nav (mobile): home unica e
@@ -130,7 +155,8 @@ export function WorldLayout({
                 onChange={setActiveMapLevel}
               />
             </div>
-            <div className="pointer-events-auto flex flex-wrap items-center justify-center gap-2">
+            {/* Su telefono sotto al pulsante «Guida alla mappa» (MapGuide), che sta alla stessa altezza. */}
+            <div className="pointer-events-auto flex flex-wrap items-center justify-center gap-2 max-md:ml-12 max-md:mt-10">
               <MapModeIndicator />
               <MapFocusBreadcrumb dataset={dataset} />
             </div>

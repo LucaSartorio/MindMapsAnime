@@ -30,8 +30,8 @@ own metadata; the SEO layer (`src/seo/`) is data-driven: never hand-write SEO fo
 - **Existence = `resolveSeoPath`** (router, pre-renderer, sitemap): unknown paths render `NotFoundPage` (real 404),
   never a `<Navigate>` (soft-404).
 - **Metadata only from `buildPageMeta`** (`src/seo/strings.ts`), applied by `<Seo>` and `renderHeadHtml`; never add
-  `<title>`/meta/canonical elsewhere. The post-hydration tab title (`buildTabTitle`) is short per section and `null`
-  on entity pages and 404.
+  `<title>`/meta/canonical elsewhere. The first load keeps the SEO title of the HTML; the short per-section tab title
+  (`buildTabTitle`) applies only after an in-app navigation (or when UI language ≠ URL language), never on entity pages and 404.
 - **Index/noindex** (`isIndexable`, `src/seo/quality.ts`): content threshold AND text truly in that language. Never lower
   thresholds to index thin pages. hreflang only between indexable versions (reciprocal); noindex pages are not in
   the sitemap. Legal pages, coming-soon worlds, 404 and query URLs are noindex.
@@ -44,6 +44,9 @@ own metadata; the SEO layer (`src/seo/`) is data-driven: never hand-write SEO fo
   ratings, dates, authors or ownership. Sitemaps carry no `lastmod` without a per-URL source.
 - **SSR-safety**: identical server/first-client render; route chunks via `lazyWithPreload` in `src/routes/lazyPages.tsx`;
   one `<h1>` per page. Technical routes (`/og/*`, `/share/*`, `/social/*`, `/render/*`) are never indexable.
+- **Page content lives in `<main>`**: `seo:check` measures text and contextual links only inside `<main>` (minus
+  nav/footer), so shell links (header, grouped footer, mobile bottom bar) never count toward thin-content or
+  internal-link thresholds; never move page content out of `<main>` or shell links into it to pass a check.
 - **Baseline** (`scripts/seo-baseline.json`, compared by `seo:check`): mass drops in indexable pages, noindex or
   canonical surges, and template text/link losses per lang|world|type are blocking; sudden growth is a warning that
   needs a quality check. Intended change → `npm run seo:baseline` after the build, commit it, explain it in the PR

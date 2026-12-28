@@ -6,6 +6,10 @@ import { CookieConsent } from '@/components/cookie/CookieConsent';
 import { useReportStore } from '@/store/useReportStore';
 import { useHydrated } from '@/lib/useHydrated';
 import { NavigationProgress } from './NavigationProgress';
+import { MobileBottomBar } from './MobileBottomBar';
+import { useLocation } from 'react-router-dom';
+import { parseSeoPath } from '@/seo/paths';
+import { useRouteScroll } from './useRouteScroll';
 
 /** Chunk a parte: il form di segnalazione serve solo dopo un'apertura esplicita (mai al primo paint). */
 const loadReportModal = () => lazy(() => import('@/components/report/ReportModal').then((m) => ({ default: m.ReportModal })));
@@ -48,6 +52,10 @@ export function AppShell({ children }: AppShellProps) {
   // gestisce da sé il consenso sconosciuto lato server (vedi CookieConsent).
   const hydrated = useHydrated();
   const reportOpen = useReportStore((s) => s.isOpen);
+  // Sulla mappa `main` resta il contenitore di scroll e il footer sottile sta sotto (come prima); altrove l'unico
+  // contenitore di scroll è il wrapper che include anche il footer a gruppi. Dal solo percorso: SSR = client.
+  const onMap = parseSeoPath(useLocation().pathname).kind === 'map';
+  useRouteScroll();
   return (
     <div className="h-dvh flex flex-col">
       {/* Skip link: visibile al focus da tastiera, IN FLUSSO sopra l'header (UX-02).
@@ -61,13 +69,21 @@ export function AppShell({ children }: AppShellProps) {
       </a>
       <NavigationProgress />
       <TopNav />
-      <main
-        id="main-content"
-        className="flex-1 flex flex-col min-h-0 overflow-auto"
+      <div
+        id="app-scroll"
+        className={onMap ? 'contents' : 'relative flex min-h-0 flex-1 flex-col overflow-auto pl-[env(safe-area-inset-left)] pr-[env(safe-area-inset-right)]'}
       >
-        {children}
-      </main>
-      <Footer />
+        {/* `relative`: gli elementi `absolute` (sr-only, sfondi) restano clippati dal contenitore di scroll e non
+            allungano il documento (doppio scroll in landscape). */}
+        <main
+          id="main-content"
+          className={onMap ? 'relative flex-1 flex flex-col min-h-0 overflow-auto' : 'flex flex-1 flex-col'}
+        >
+          {children}
+        </main>
+        <Footer />
+      </div>
+      <MobileBottomBar />
       <CookieConsent />
       {hydrated && reportOpen && (
         <ReportModalBoundary>

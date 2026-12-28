@@ -1,12 +1,12 @@
 /**
  * Dimensioni intrinseche di un'immagine lette dall'intestazione del file, senza
- * dipendenze (PNG, JPEG, WebP lossy/lossless/esteso, SVG con `viewBox` o
+ * dipendenze (PNG, JPEG, WebP lossy/lossless/esteso, AVIF, SVG con `viewBox` o
  * `width`/`height`). Usato dai test per verificare che le mappe servite abbiano le
  * proporzioni del loro piano viewBox (PERF-02): un'immagine con un altro rapporto
  * d'aspetto sposterebbe tutti i pin.
  */
 export interface ImageSize {
-  format: 'png' | 'jpeg' | 'webp' | 'svg';
+  format: 'png' | 'jpeg' | 'webp' | 'avif' | 'svg';
   width: number;
   height: number;
 }
@@ -48,6 +48,30 @@ export function imageSize(buf: Buffer): ImageSize | undefined {
       return { format: 'webp', width: buf.readUIntLE(24, 3) + 1, height: buf.readUIntLE(27, 3) + 1 };
     }
     return undefined;
+  }
+  // AVIF (ISOBMFF): box `ftyp` con brand avif/avis; misure nella proprietà `ispe` (versione/flag, larghezza, altezza a
+  // 32 bit) di `meta` → `iprp` → `ipco`, letta percorrendo i box e non cercando i byte, così un `mdat` prima di
+  // `meta` non può ingannare il parser. Si prende la prima `ispe`: nei file a immagine singola (scripts/world-art.py)
+  // è l'unica; file a griglia, con miniature o con alfa avrebbero più proprietà e qui non sono previsti.
+  if (buf.length >= 16 && buf.toString('ascii', 4, 8) === 'ftyp') {
+    const ftypEnd = Math.min(buf.readUInt32BE(0), buf.length);
+    const brands = buf.toString('ascii', 8, ftypEnd);
+    if (!/avi[fs]/.test(brands)) return undefined;
+    const child = (start: number, end: number, type: string): [number, number] | undefined => {
+      for (let o = start; o + 8 <= end; ) {
+        const size = buf.readUInt32BE(o);
+        if (size < 8 || o + size > end) return undefined; // box troncato o a dimensione estesa: non supportato
+        if (buf.toString('ascii', o + 4, o + 8) === type) return [o + 8, o + size];
+        o += size;
+      }
+      return undefined;
+    };
+    const meta = child(ftypEnd, buf.length, 'meta');
+    const iprp = meta && child(meta[0] + 4, meta[1], 'iprp'); // `meta` è un full box: 4 byte di versione/flag
+    const ipco = iprp && child(iprp[0], iprp[1], 'ipco');
+    const ispe = ipco && child(ipco[0], ipco[1], 'ispe');
+    if (!ispe || ispe[1] - ispe[0] < 12) return undefined;
+    return { format: 'avif', width: buf.readUInt32BE(ispe[0] + 4), height: buf.readUInt32BE(ispe[0] + 8) };
   }
   // SVG: viewBox del tag radice, altrimenti width/height numerici.
   const head = buf.toString('utf8', 0, Math.min(buf.length, 4096));

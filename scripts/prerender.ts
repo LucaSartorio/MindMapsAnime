@@ -103,9 +103,22 @@ async function main() {
     abilities: 'src/components/archive/JutsuPage.tsx',
   };
 
-  function hintsFor(r: ResolvedPage | null): string[] {
+  function hintsFor(r: ResolvedPage | null, lang: string): string[] {
     const tags = fonts.map((f) => `<link rel="preload" href="${f}" as="font" type="font/woff2" crossorigin />`);
+    // UI strings of the page language: a chunk of its own (`src/i18n/index.ts`), awaited before hydration, so it is
+    // preloaded at normal priority on every page (counted as critical JS by `perf:budget`).
+    const localeKey = `src/i18n/resources/${lang}.ts`;
+    if (!manifest[localeKey]) fail(`chunk delle risorse UI non trovato nel manifest: ${localeKey}`);
+    for (const f of chunkFiles(manifest, localeKey, entryFiles)) {
+      tags.push(`<link rel="modulepreload" crossorigin href="/${f}" />`);
+    }
     const p = r?.page;
+    if (p?.kind === 'static' && (p.page === 'whats-new' || p.page === 'roadmap')) {
+      for (const f of chunkFiles(manifest, 'src/pages/InfoHubPage.tsx', entryFiles)) {
+        tags.push(`<link rel="modulepreload" crossorigin href="/${f}" />`);
+      }
+      return tags;
+    }
     if (!p || p.kind === 'home' || p.kind === 'static') return tags;
     const keys = ['src/routes/WorldRoute.tsx'];
     const dataset = p.dataset;
@@ -170,7 +183,7 @@ async function main() {
   for (const r of pages) {
     const meta = entry.buildPageMeta(r);
     const body = entry.renderApp(r.path, r.lang, r);
-    const head = [entry.renderHeadHtml(meta), ...hintsFor(r)].join('\n    ');
+    const head = [entry.renderHeadHtml(meta), ...hintsFor(r, r.lang)].join('\n    ');
     const file = outFile(r.path);
     mkdirSync(dirname(file), { recursive: true });
     writeFileSync(file, page(head, r.lang, body), 'utf8');
@@ -181,7 +194,7 @@ async function main() {
   {
     const meta = entry.notFoundMeta('en');
     const body = entry.renderApp('/en/404', 'en', null);
-    writeFileSync(join(DIST, '404.html'), page([entry.renderHeadHtml(meta), ...hintsFor(null)].join('\n    '), 'en', body), 'utf8');
+    writeFileSync(join(DIST, '404.html'), page([entry.renderHeadHtml(meta), ...hintsFor(null, 'en')].join('\n    '), 'en', body), 'utf8');
   }
 
   // `/`: in produzione vercel.json redirige per lingua PRIMA di servire questo
@@ -190,7 +203,7 @@ async function main() {
     const home = pages.find((p) => p.lang === 'en' && p.page.kind === 'home')!;
     const meta = { ...entry.buildPageMeta(home), robots: 'noindex, follow', alternates: [] };
     const body = entry.renderApp('/en', 'en', home);
-    writeFileSync(templatePath, page([entry.renderHeadHtml(meta), ...hintsFor(home)].join('\n    '), 'en', body), 'utf8');
+    writeFileSync(templatePath, page([entry.renderHeadHtml(meta), ...hintsFor(home, 'en')].join('\n    '), 'en', body), 'utf8');
   }
 
   // Slug rinominati (`previousSlugs`): redirect permanente lato client

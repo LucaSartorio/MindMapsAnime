@@ -101,3 +101,8 @@ export function categoryForEntityType(type: EntityType): SeoCategory | undefined
  * riusano gli archivi interattivi esistenti, con filtri e schede).
  */
 export const PAGINATED_CATEGORIES: readonly SeoCategory[] = ['locations'];
+
+/** Una categoria esiste (indice + pagine) solo se il mondo ha almeno un'entità. */
+export function worldHasCategory(dataset: WorldDataset, category: SeoCategory): boolean {
+  return categoryEntities(dataset, category).length > 0;
+}

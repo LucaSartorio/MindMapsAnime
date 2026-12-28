@@ -8,6 +8,7 @@ import { CharacterCard } from './CharacterCard';
 import { FeaturedStrip, type FeaturedTile } from './FeaturedStrip';
 import { EntityImage } from '@/components/common/EntityImage';
 import { EmptyState } from '@/components/common/EmptyState';
+import { ArchiveHead, ArchiveToolbar, ARCHIVE_SELECT, archiveGridClass, type ArchiveView } from './ArchiveParts';
 import { SourceNotice } from '@/components/common/SourceNotice';
 import { useMapStore, useUiStore } from '@/store';
 import { useLocaleStore } from '@/store/useLocaleStore';
@@ -33,6 +34,7 @@ export function CharactersPage({ dataset, resolved }: CharactersPageProps) {
   const [filterVillage, setFilterVillage] = useState<string>('');
   const [filterRank, setFilterRank] = useState<string>('');
   const [filterRace, setFilterRace] = useState<string>('');
+  const [view, setView] = useState<ArchiveView>('grid');
   const openCharacterModal = useUiStore((s) => s.openCharacterModal);
   const filters = useMapStore((s) => s.filters);
 
@@ -130,9 +132,6 @@ export function CharactersPage({ dataset, resolved }: CharactersPageProps) {
             kind="character"
             id={c.id}
             name={getEntityDisplayName(c, locale)}
-            villageId={c.villageLocationId}
-            appearance={c.appearance}
-            fit="cover"
           />
         ),
         onClick: () => openCharacterModal(c.id),
@@ -143,30 +142,25 @@ export function CharactersPage({ dataset, resolved }: CharactersPageProps) {
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 py-8 space-y-6">
       {resolved && <Breadcrumbs resolved={resolved} />}
-      <header className="space-y-2">
-        <p className="font-mono text-xs uppercase tracking-widest text-chakra-300">
-          {getLocalizedText(dataset.world.title, locale)}
-        </p>
-        <h1 className="font-display text-3xl text-ink-100">
-          {t('seoPages.charactersH1', { world: getLocalizedText(dataset.world.title, locale) })}
-        </h1>
-        <p className="text-sm text-ink-300 max-w-2xl">
-          {t('characters.archiveLead')}
-        </p>
-      </header>
+      <ArchiveHead
+        eyebrow={getLocalizedText(dataset.world.title, locale)}
+        title={t('seoPages.charactersH1', { world: getLocalizedText(dataset.world.title, locale) })}
+        lead={t('characters.archiveLead')}
+      />
 
-      <div className="flex flex-wrap items-center gap-3">
-        <input
-          type="search"
-          placeholder={t('characters.searchPlaceholder')}
-          value={query}
-          onChange={(e) => setQuery(e.target.value)}
-          className="panel-soft px-3 py-2 text-sm flex-1 min-w-[200px]"
-        />
+      <ArchiveToolbar
+        query={query}
+        onQuery={setQuery}
+        placeholder={t('characters.searchPlaceholder')}
+        shown={filtered.length}
+        total={dataset.characters.length}
+        view={view}
+        onView={setView}
+      >
         <select
           value={filterVillage}
           onChange={(e) => setFilterVillage(e.target.value)}
-          className="panel-soft px-3 py-2 text-sm"
+          className={ARCHIVE_SELECT}
           aria-label={t('characters.villageFilterAria')}
         >
           <option value="">{t('characters.villageFilter')}</option>
@@ -180,7 +174,7 @@ export function CharactersPage({ dataset, resolved }: CharactersPageProps) {
           <select
             value={filterRank}
             onChange={(e) => setFilterRank(e.target.value)}
-            className="panel-soft px-3 py-2 text-sm"
+            className={ARCHIVE_SELECT}
             aria-label={rankSystem.term}
           >
             <option value="">{t('characters.rankFilter')}</option>
@@ -195,7 +189,7 @@ export function CharactersPage({ dataset, resolved }: CharactersPageProps) {
           <select
             value={filterRace}
             onChange={(e) => setFilterRace(e.target.value)}
-            className="panel-soft px-3 py-2 text-sm"
+            className={ARCHIVE_SELECT}
             aria-label={t('characters.raceFilterAria')}
           >
             <option value="">{t('characters.raceFilter')}</option>
@@ -206,9 +200,7 @@ export function CharactersPage({ dataset, resolved }: CharactersPageProps) {
             ))}
           </select>
         )}
-      </div>
-
-      <SourceNotice compact />
+      </ArchiveToolbar>
 
       <FeaturedStrip
         title={t('characters.featuredTitle')}
@@ -222,18 +214,21 @@ export function CharactersPage({ dataset, resolved }: CharactersPageProps) {
           description={t('characters.emptyDescription')}
         />
       ) : (
-        <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+        <ul className={archiveGridClass(view, 'sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4')}>
           {filtered.map((c) => (
             <li key={c.id} className="cv-auto">
               <CharacterCard
                 character={c}
                 dataset={dataset}
                 onSelect={openCharacterModal}
+                list={view === 'list'}
               />
             </li>
           ))}
         </ul>
       )}
+
+      <SourceNotice />
     </div>
   );
 }

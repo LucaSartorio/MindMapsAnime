@@ -14,6 +14,8 @@ export interface SeoStrings {
   home: { title: string; description: string };
   about: { title: string; description: string };
   support: { title: string; description: string };
+  whatsNew: { title: string; description: string };
+  roadmap: { title: string; description: string };
   privacy: { title: string; description: string };
   cookies: { title: string; description: string };
   notFound: { title: string; description: string };
@@ -128,6 +130,16 @@ export const SEO_STRINGS: Record<SeoLocale, SeoStrings> = {
       description:
         'AniMapVerse è gratuito e senza pubblicità. Scopri come sostenere il progetto e aiutare ad aggiungere nuovi mondi, mappe e funzionalità.',
     },
+    whatsNew: {
+      title: 'Novità di AniMapVerse',
+      description:
+        'Gli ultimi aggiornamenti di AniMapVerse: nuovi mondi, esplorazioni 3D e nuove lingue, in ordine cronologico.',
+    },
+    roadmap: {
+      title: 'Roadmap di AniMapVerse',
+      description:
+        'I mondi anime e manga già disponibili su AniMapVerse e quelli in preparazione.',
+    },
     privacy: {
       title: 'Informativa sulla privacy',
       description: 'Informativa sulla privacy di AniMapVerse ai sensi del GDPR (Reg. UE 2016/679).',
@@ -223,6 +235,16 @@ export const SEO_STRINGS: Record<SeoLocale, SeoStrings> = {
       description:
         'AniMapVerse is free and ad-free. Find out how to support the project and help add new worlds, maps and features.',
     },
+    whatsNew: {
+      title: 'What’s New on AniMapVerse',
+      description:
+        'The latest AniMapVerse updates: new worlds, 3D explorations and new languages, in chronological order.',
+    },
+    roadmap: {
+      title: 'AniMapVerse Roadmap',
+      description:
+        'The anime and manga worlds already available on AniMapVerse and the ones in preparation.',
+    },
     privacy: {
       title: 'Privacy Policy',
       description: 'AniMapVerse privacy policy under the GDPR (EU Regulation 2016/679).',
@@ -317,6 +339,16 @@ export const SEO_STRINGS: Record<SeoLocale, SeoStrings> = {
       description:
         'AniMapVerse es gratuito y sin publicidad. Descubre cómo apoyar el proyecto y ayudar a añadir nuevos mundos, mapas y funciones.',
     },
+    whatsNew: {
+      title: 'Novedades de AniMapVerse',
+      description:
+        'Las últimas novedades de AniMapVerse: nuevos mundos, exploraciones 3D y nuevos idiomas, en orden cronológico.',
+    },
+    roadmap: {
+      title: 'Hoja de ruta de AniMapVerse',
+      description:
+        'Los mundos de anime y manga ya disponibles en AniMapVerse y los que están en preparación.',
+    },
     privacy: {
       title: 'Política de privacidad',
       description: 'Política de privacidad de AniMapVerse conforme al RGPD (Reglamento UE 2016/679).',
@@ -410,6 +442,16 @@ export const SEO_STRINGS: Record<SeoLocale, SeoStrings> = {
       title: 'Soutenir AniMapVerse',
       description:
         'AniMapVerse est gratuit et sans publicité. Découvrez comment soutenir le projet et aider à ajouter de nouveaux mondes, cartes et fonctionnalités.',
+    },
+    whatsNew: {
+      title: 'Nouveautés d’AniMapVerse',
+      description:
+        'Les dernières nouveautés d’AniMapVerse : nouveaux mondes, explorations 3D et nouvelles langues, par ordre chronologique.',
+    },
+    roadmap: {
+      title: 'Feuille de route d’AniMapVerse',
+      description:
+        'Les mondes d’anime et de manga déjà disponibles sur AniMapVerse et ceux en préparation.',
     },
     privacy: {
       title: 'Politique de confidentialité',

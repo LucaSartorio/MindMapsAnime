@@ -10,13 +10,14 @@
  * and lists what is MISSING or WEAK, so enrichment work is chosen from facts, not guesses:
  *   - SEO pages below the content threshold (noindex in both it and en) per category;
  *   - entities with no graph relation (orphans);
- *   - characters without places/events, main/major characters without a detailed portrait;
+ *   - characters without places/events, main/major characters without a drawn portrait;
  *   - places without events/characters/arcs; events without place/arc/chapters; arcs without events;
  *   - factions without members; data marked `needs_verification`.
  * It never fails the build (exit 0) unless a requested world does not exist (exit 1).
  * Chapter gaps per series: `npm run coverage:chapters -- <world>`.
  */
 import type { WorldDataset } from '@/types';
+import { loadWorldArt, type WorldArt } from './art/render';
 import { animeWorlds, getWorldUrlSlug } from '@/data/worlds';
 import { hasWorldDataset, loadWorldDataset } from '@/data/registry';
 import { getLocalizedText } from '@/utils/localization';
@@ -60,7 +61,7 @@ function gap(code: string, label: string, ids: string[], total: number): Gap {
 const nonEmpty = (a?: unknown[]) => !!a && a.length > 0;
 const isMain = (imp?: string) => imp === 'main' || imp === 'major';
 
-function analyze(d: WorldDataset): WorldCoverage {
+function analyze(d: WorldDataset, art: WorldArt): WorldCoverage {
   const graph = buildWorldGraph(d);
   const degree = (type: Parameters<typeof getConnectedEntities>[1]['type'], id: string) =>
     getConnectedEntities(graph, { type, id }).filter((r) => r.type !== 'race' && r.type !== 'saga').length;
@@ -102,7 +103,7 @@ function analyze(d: WorldDataset): WorldCoverage {
     gap('char_no_place', 'characters tied to no place (no locationIds/villageLocationId, no placed event)', chars.filter((c) => !nonEmpty(c.locationIds) && !c.villageLocationId && !placedChars.has(c.id)).map((c) => c.id), chars.length),
     gap('char_no_event', 'characters in no timeline event', chars.filter((c) => !eventsByChar.has(c.id) && !nonEmpty(c.eventIds)).map((c) => c.id), chars.length),
     gap('main_char_no_long', 'main/major characters without longDescription', chars.filter((c) => isMain(c.importance) && !c.longDescription).map((c) => c.id), chars.filter((c) => isMain(c.importance)).length),
-    gap('main_char_no_portrait', 'main/major characters without a detailed portrait (appearance.face)', chars.filter((c) => isMain(c.importance) && !c.appearance?.face).map((c) => c.id), chars.filter((c) => isMain(c.importance)).length),
+    gap('main_char_no_portrait', 'main/major characters without a drawn portrait (looks.ts)', chars.filter((c) => isMain(c.importance) && !art.drawn('character', c.id)).map((c) => c.id), chars.filter((c) => isMain(c.importance)).length),
   );
   const locs = seoLocations(d); // real places only (navigation/gateway pins excluded)
   gaps.push(
@@ -173,7 +174,7 @@ for (const w of targets) {
     continue;
   }
   const d = await loadWorldDataset(w.slug);
-  if (d) reports.push(analyze(d));
+  if (d) reports.push(analyze(d, await loadWorldArt(w.slug, d)));
 }
 
 if (json) {

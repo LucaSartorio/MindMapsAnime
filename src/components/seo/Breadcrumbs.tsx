@@ -1,7 +1,7 @@
 import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { useLocaleStore } from '@/store/useLocaleStore';
-import { breadcrumbTrail, categoryLabel, type ResolvedPage } from '@/seo/metadata';
+import { breadcrumbTrail, categoryLabel, type ResolvedPage } from '@/seo/pages';
 
 interface BreadcrumbsProps {
   resolved: ResolvedPage;

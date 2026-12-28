@@ -1,4 +1,4 @@
-import type { MouseEvent, ReactNode } from 'react';
+import type { CSSProperties, MouseEvent, ReactNode } from 'react';
 import { Link } from 'react-router-dom';
 
 interface CardLinkProps {
@@ -7,6 +7,7 @@ interface CardLinkProps {
   /** Azione "in-app" al click semplice (di norma: apre la scheda modale). */
   onOpen: () => void;
   className?: string;
+  style?: CSSProperties;
   children: ReactNode;
   'aria-label'?: string;
 }

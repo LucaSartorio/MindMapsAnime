@@ -43,7 +43,7 @@ delega → frontmatter → `CLAUDE_CODE_SUBAGENT_MODEL` → modello della sessio
 `CLAUDE_CODE_EFFORT_LEVEL` vince su tutto (non impostarla). Verifica: i transcript dei sub-agent
 (`~/.claude/projects/<repo>/<sessione>/subagents/*.jsonl`) registrano `model` ed `effort` di ogni messaggio.
 
-## 3. Skill (10)
+## 3. Skill (11)
 
 | Comando | Cosa automatizza | Invocazione |
 |---|---|---|
@@ -57,9 +57,12 @@ delega → frontmatter → `CLAUDE_CODE_SUBAGENT_MODEL` → modello della sessio
 | `/create-3d-location <mondo> <luogo> [exterior\|explorable\|fidelity\|optimize\|resume]` | scena 3D procedurale di un luogo esistente in milestone riprendibili (ledger `docs/explorer3d/<id>.md`), guidata da riferimenti visivi, iterazioni con screenshot (`capture:3d`), budget, gate | auto + manuale |
 | `/audit-animapverse [area\|release]` | audit con risultati verificati; `release` = gate completo GO/NO-GO | auto + manuale |
 | `/auto-config [audit\|status\|validate\|update\|benchmark\|optimize\|create <richiesta>\|full]` | manutenzione dell'ecosistema Claude Code con RAG della documentazione Anthropic, modifiche confinate e review indipendente (§14) | auto + manuale |
+| `/redesign-animapverse <M1..M10\|status>` | router del restyling 2.0/V15 per milestone (un'esecuzione = una milestone, solo dopo approvazione dell'owner); documenti in `docs/redesign-v15/`, QA visiva in `references/visual-qa.md` | solo manuale |
 
 Le skill sono scoperte automaticamente da `.claude/skills/` (nessun index, nessuna `.claude/commands/`: i comandi sono
-confluiti nelle skill). Nel contesto entra solo la descrizione; il corpo all'invocazione.
+confluiti nelle skill). Nel contesto entra solo la descrizione; il corpo all'invocazione. La QA visiva del restyling
+resta a `qa-performance-engineer` (nessun agente dedicato, audit M0 2026-12-13); `disable-model-invocation: true`
+tiene la descrizione di `/redesign-animapverse` fuori dall'elenco delle skill.
 
 ## 4. Permessi e protezioni
 

@@ -10,6 +10,7 @@ interface FilterChipProps {
   variant?: ChipVariant;
   /** Conteggio opzionale (es. quanti luoghi corrispondono a questo valore). */
   count?: number;
+  className?: string;
 }
 
 const ACTIVE: Record<ChipVariant, string> = {
@@ -21,11 +22,11 @@ const ACTIVE: Record<ChipVariant, string> = {
 
 const IDLE: Record<ChipVariant, string> = {
   accent:
-    'bg-ink-800/60 text-ink-200 border-ink-600/60 hover:border-chakra-500/60 hover:text-white',
+    'bg-ink-800/60 text-ink-200 border-ink-600/60 hover:border-chakra-500/60 hover:text-fg-strong',
   ember:
-    'bg-ink-800/60 text-ink-200 border-ink-600/60 hover:border-ember-500/60 hover:text-white',
+    'bg-ink-800/60 text-ink-200 border-ink-600/60 hover:border-ember-500/60 hover:text-fg-strong',
   neutral:
-    'bg-ink-800/60 text-ink-200 border-ink-600/60 hover:border-ink-400/60 hover:text-white',
+    'bg-ink-800/60 text-ink-200 border-ink-600/60 hover:border-ink-400/60 hover:text-fg-strong',
 };
 
 /**
@@ -42,6 +43,7 @@ export function FilterChip({
   children,
   variant = 'accent',
   count,
+  className,
 }: FilterChipProps) {
   return (
     <button
@@ -51,6 +53,7 @@ export function FilterChip({
       className={cn(
         'inline-flex items-center gap-1.5 rounded-full border px-3 py-1 text-xs font-medium transition',
         active ? ACTIVE[variant] : IDLE[variant],
+        className,
       )}
     >
       {children}

@@ -77,8 +77,8 @@ supplied.
 ## Open issues / next step
 - Owner: resolve the open rights questions above (or keep `owner-approved`), and measure FPS on real phones/GPUs
   (`/create-3d-location onepiece baratie optimize`).
-- Location image: `src/assets/worlds/onepiece/locations/loc-op-baratie.webp` is a render of this scene (own code,
-  markers hidden; provenance in `src/assets/worlds/onepiece/README.md`); re-render it after visible changes.
+- Location image: the build-time drawing (`baratie` symbol in `scripts/art/landmarks.ts`), like every other place; the
+  former render of this scene was removed for a consistent style.
 - Further fidelity: the top-house interior (Zeff's room: yellow plank walls, bed, desk) is still the bunk-room
   reconstruction; the bathroom (W+C) and the head cockpit are not explorable; frames of those rooms would drive the next
   `/create-3d-location onepiece baratie fidelity` round.

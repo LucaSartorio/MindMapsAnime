@@ -1,5 +1,5 @@
 import { lazyWithPreload } from '@/lib/lazyWithPreload';
-import { parseSeoPath } from '@/seo/paths';
+import { isInfoHubPage, parseSeoPath } from '@/seo/paths';
 import { ensureWorldTranslation, loadWorldDataset } from '@/data/registry';
 import type { SupportedLocale } from '@/types/i18n';
 import { useWorldStore } from '@/store/useWorldStore';
@@ -36,6 +36,9 @@ export const SeoPages = lazyWithPreload(() =>
   import('@/pages/seo/SeoPageSwitch').then((m) => m.SeoPageSwitch),
 );
 
+/** Hub Novità + Roadmap (due URL, un layout): chunk lazy, mai nel JS critico della home. */
+export const InfoHub = lazyWithPreload(() => import('@/pages/InfoHubPage').then((m) => m.InfoHubPage));
+
 const WORLD_PAGE_CHUNKS = [CharactersPage, ClansAndFactionsPage, StoryArcsPage, JutsuPage, SeoPages];
 
 /**
@@ -48,9 +51,10 @@ const WORLD_PAGE_CHUNKS = [CharactersPage, ClansAndFactionsPage, StoryArcsPage, 
  * `modulepreload`: misurato, scaricarlo così presto rubava banda al JS
  * dell'idratazione e all'immagine della mappa senza montare la mappa prima.
  */
-export async function preloadRoute(pathname: string, locale?: SupportedLocale): Promise<void> {
+export async function preloadRoute(pathname: string, locale?: SupportedLocale): Promise<boolean> {
   const parsed = parseSeoPath(pathname);
-  if (parsed.kind === 'unknown' || parsed.kind === 'home' || parsed.kind === 'static') return;
+  if (parsed.kind === 'static' && isInfoHubPage(parsed.page)) return InfoHub.preload().then(() => true, () => false);
+  if (parsed.kind === 'unknown' || parsed.kind === 'home' || parsed.kind === 'static') return true;
   const tasks: Promise<unknown>[] = [WorldRoute.preload()];
   const world = parsed.world;
   if (world.status === 'available') {
@@ -80,10 +84,13 @@ export async function preloadRoute(pathname: string, locale?: SupportedLocale): 
       tasks.push(SeoPages.preload());
     }
   }
-  await Promise.all(tasks.map((t) => t.catch(() => undefined)));
+  // Non rifiuta mai: `false` se un chunk o il dataset non sono arrivati (il boot tiene allora l'HTML pre-renderizzato
+  // invece di idratare con un fallback o con l'ErrorBoundary, e riprova: `src/main.tsx`).
+  const results = await Promise.allSettled(tasks);
+  return results.every((r) => r.status === 'fulfilled');
 }
 
 /** Pre-rendering: tutto caricato una volta sola. */
 export async function preloadAll(): Promise<void> {
-  await Promise.all([WorldRoute.preload(), ...WORLD_PAGE_CHUNKS.map((c) => c.preload())]);
+  await Promise.all([WorldRoute.preload(), InfoHub.preload(), ...WORLD_PAGE_CHUNKS.map((c) => c.preload())]);
 }

@@ -39,7 +39,7 @@ export function FilterSection({
           aria-expanded={open}
           aria-controls={regionId}
           onClick={() => setOpen((v) => !v)}
-          className="flex w-full items-center gap-2 rounded-md py-1.5 text-left text-ink-100 transition hover:text-white"
+          className="flex w-full items-center gap-2 rounded-md py-1.5 text-left text-ink-100 transition hover:text-fg-strong"
         >
           <span
             aria-hidden

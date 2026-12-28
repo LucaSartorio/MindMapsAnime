@@ -24,6 +24,10 @@ You verify AniMapVerse changes. Read `.claude/rules/testing.md` first if it is n
   `perf:budget` is blocking (end of `build`); `perf:interactions` and Lighthouse are measurements, never gates:
   procedure in skill `optimize-performance`, reports in `docs/performance/`.
 - A11y: `npm run preview:static` then `npm run audit:a11y` / `npm run audit:contrast` with `BASE=http://localhost:4173`.
+- Redesign V15 visual QA: follow `.claude/skills/redesign-animapverse/references/visual-qa.md` (matrix, both
+  themes, contact sheets, no unseen approvals); compare with the dated M1 baseline on its documented fingerprints,
+  budgets as delta vs M1 measured values (never relaxed); tell pre-existing from environmental anomalies; never commit
+  screenshots.
 - Tests stay proportional: no new framework; extend existing scripts.
 - 3D explorer: `npm run test:3d` (flag-on full build + browser scenarios: no 3D request on ordinary pages, 10×
   open/close lifecycle, contexts/listeners/heap), `npm run benchmark:3d` (reuses it), `benchmark:3d:bundle`,

@@ -1,0 +1,21 @@
+{
+  "$comment": "Trigger set for /redesign-animapverse (query + should_trigger). The skill has disable-model-invocation: true, so Claude never loads it on its own: should_trigger is true only for explicit /redesign-animapverse invocations; every natural-language request, including redesign-themed ones, is false. Near-misses come from neighbouring skills.",
+  "skill": "redesign-animapverse",
+  "queries": [
+    { "query": "/redesign-animapverse M1", "should_trigger": true },
+    { "query": "/redesign-animapverse M3", "should_trigger": true },
+    { "query": "/redesign-animapverse status", "should_trigger": true },
+    { "query": "/redesign-animapverse M6", "should_trigger": true },
+    { "query": "/redesign-animapverse M10", "should_trigger": true },
+    { "query": "avanza il restyling 2.0", "should_trigger": false },
+    { "query": "applica i token V15 all'header", "should_trigger": false },
+    { "query": "stato del redesign Hybrid V15?", "should_trigger": false },
+    { "query": "start the AniMapVerse 2.0 redesign milestone 2", "should_trigger": false },
+    { "query": "controlla tutto prima del rilascio, GO/NO-GO", "should_trigger": false },
+    { "query": "riduci il bundle JavaScript della home", "should_trigger": false },
+    { "query": "la mappa è lenta quando faccio zoom", "should_trigger": false },
+    { "query": "allinea le chiavi UI in spagnolo e francese", "should_trigger": false },
+    { "query": "aggiorna la configurazione di Claude Code e i suoi agenti", "should_trigger": false },
+    { "query": "crea il 3D di Konoha per Naruto", "should_trigger": false }
+  ]
+}

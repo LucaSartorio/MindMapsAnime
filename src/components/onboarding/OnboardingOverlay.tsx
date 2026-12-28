@@ -55,18 +55,22 @@ export function OnboardingOverlay() {
   // Il banner cookie (o il dialog preferenze) ha la precedenza: finché l'utente
   // non ha scelto, l'onboarding non si apre sopra di lui.
   const cookieDecisionPending = useCookieConsent((s) => s.isBannerOpen || s.isPreferencesOpen);
+  // Un link diretto a un luogo o a un evento mostra prima la sua scheda: la guida arriva quando la si chiude.
+  const cardOpen = useUiStore((s) => s.activeModal !== null);
   const coarsePointer = useSyncExternalStore(subscribeCoarse, getCoarse, getCoarseServer);
 
   // Apertura automatica al primo accesso assoluto, dopo la scelta sui cookie.
   useEffect(() => {
-    if (cookieDecisionPending || autoOpenedThisSession) return;
+    if (cookieDecisionPending || cardOpen || autoOpenedThisSession) return;
     let seen = false;
     try {
       seen = localStorage.getItem(SEEN_KEY) === '1';
     } catch {
       seen = true; // storage non disponibile: non insistere
     }
-    if (!seen) {
+    if (seen) return;
+    // Al giro dopo: ModalDeepLink apre la scheda del link in un effetto dello stesso commit.
+    const timer = window.setTimeout(() => {
       autoOpenedThisSession = true;
       openHelp();
       try {
@@ -74,8 +78,9 @@ export function OnboardingOverlay() {
       } catch {
         /* storage non disponibile: l'overlay si riaprirà alla prossima visita */
       }
-    }
-  }, [openHelp, cookieDecisionPending]);
+    }, 0);
+    return () => window.clearTimeout(timer);
+  }, [openHelp, cookieDecisionPending, cardOpen]);
 
   return (
     <Modal

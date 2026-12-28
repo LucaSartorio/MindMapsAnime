@@ -2,6 +2,7 @@ import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import type { AnimeWorld } from '@/types';
 import { Card } from '@/components/common/Card';
+import { EntityImage } from '@/components/common/EntityImage';
 import { Seo } from '@/components/seo/Seo';
 import { WorldStatusPill } from '@/components/common/StatusPill';
 import { useLocaleStore } from '@/store/useLocaleStore';
@@ -25,6 +26,9 @@ export function ComingSoonWorldPage({ world }: ComingSoonWorldPageProps) {
     <div className="flex-1 grid place-items-center px-6 py-16">
       <Seo />
       <Card className="max-w-lg w-full p-8 text-center space-y-5">
+        <div className="overflow-hidden rounded-xl" style={{ aspectRatio: '4 / 3' }}>
+          <EntityImage kind="world" worldSlug="worlds" id={world.slug} name={getLocalizedText(world.title, locale)} eager />
+        </div>
         <p className="font-mono text-xs uppercase tracking-widest text-chakra-300">
           /{getWorldUrlSlug(world)}
         </p>

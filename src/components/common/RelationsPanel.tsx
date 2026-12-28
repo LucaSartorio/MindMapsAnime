@@ -34,7 +34,7 @@ export function RelationsPanel({ dataset, groups, onOpen, className }: Relations
                 key={`${ref.type}:${ref.id}`}
                 type="button"
                 onClick={() => onOpen(ref)}
-                className="chip hover:border-chakra-500/70 hover:text-white"
+                className="chip hover:border-chakra-500/70 hover:text-fg-strong"
               >
                 {entityRefLabel(dataset, ref, locale)}
               </button>

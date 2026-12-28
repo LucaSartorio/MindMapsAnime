@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import type { WorldDataset } from '@/types';
 import { useLocaleStore } from '@/store/useLocaleStore';
@@ -7,6 +8,7 @@ import { DIRECTORY_PAGE_SIZE } from '@/seo/config';
 import type { ResolvedPage } from '@/seo/metadata';
 import { seoLocations, type SeoCategory } from '@/seo/categories';
 import { entityPath, mapPath } from '@/seo/paths';
+import { ViewToggle, type ArchiveView } from '@/components/archive/ArchiveParts';
 import { LinkCards, MapCta, PageShell, Pagination, Section, SourceNote } from './parts';
 
 /**
@@ -25,6 +27,7 @@ export function DirectoryPage({
   category: Extract<SeoCategory, 'locations' | 'journeys' | 'regions'>;
 }) {
   const { t } = useTranslation();
+  const [view, setView] = useState<ArchiveView>('grid');
   const locale = useLocaleStore((s) => s.locale);
   const lang = resolved.lang;
   const world = getLocalizedText(dataset.world.title, locale);
@@ -56,6 +59,7 @@ export function DirectoryPage({
     }
     body = (
       <>
+        <ViewToggle view={view} onChange={setView} />
         {[...groups].map(([nationId, list]) => {
           const nation = dataset.nations.find((n) => n.id === nationId);
           return (
@@ -66,8 +70,10 @@ export function DirectoryPage({
               count={list.length}
             >
               <LinkCards
+                list={view === 'list'}
                 items={list.map((l) => ({
                   key: l.id,
+                  image: 'location',
                   href: entityPath(lang, dataset, 'locations', l.id)!,
                   title: getEntityDisplayName(l, locale),
                   meta: getLocationTypeLabel(l.type, locale) || humanizeId(l.type),
@@ -93,6 +99,7 @@ export function DirectoryPage({
             <LinkCards
               items={list.map((r) => ({
                 key: r.id,
+                image: 'route',
                 href: entityPath(lang, dataset, 'journeys', r.id)!,
                 title: getEntityDisplayName(r, locale),
                 meta: t('modals.stepCount', { count: r.steps.length }),
@@ -109,6 +116,7 @@ export function DirectoryPage({
       <LinkCards
         items={dataset.nations.map((n) => ({
           key: n.id,
+          image: 'nation',
           href: entityPath(lang, dataset, 'regions', n.id)!,
           title: getEntityDisplayName(n, locale),
           meta: t('modals.locationCount', { count: places.filter((l) => l.nationId === n.id).length }),

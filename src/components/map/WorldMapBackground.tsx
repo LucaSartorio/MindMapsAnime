@@ -2,6 +2,33 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import { useStore } from '@xyflow/react';
 import type { MapLevel, WorldDataset } from '@/types';
 import { worldMapProgressive } from '@/seo/images';
+import { isPhonePortrait } from '@/lib/mapViewport';
+
+/**
+ * Quanto si può ingrandire l'anteprima (rispetto al DPR considerato) prima di scaricare il raster completo.
+ * Telefono in verticale: fino a 1.75× la mappa illustrata resta leggibile (verificato a schermo su DPR 3; pin ed
+ * etichette sono vettoriali sopra) e la vista iniziale non paga 0.7-1 MB, che diventava il candidato LCP finale.
+ * Altrove (desktop, tablet, orizzontale) si guarda più da vicino: al massimo 1.5× (copre il retina 1440×900 con la
+ * 2048w e i monitor 2560×1440 a DPR 1 con la 1280w, che prima restavano sull'anteprima per via di `naturalWidth`),
+ * oltre il raster completo parte subito. Al primo gesto il completo arriva comunque (priorità bassa).
+ */
+const PHONE_MAX_UPSCALE = 1.75;
+const OTHER_MAX_UPSCALE = 1.5;
+/** DPR massimo considerato per questa decisione: a 3× i pixel in più non si vedono su un'illustrazione. */
+const DECISION_MAX_DPR = 2;
+
+/**
+ * Larghezza in pixel REALI del file che il browser ha scelto dal `srcset`. `naturalWidth` non va bene: con i
+ * descrittori `w` + `sizes` vale larghezza-file / densità (in pixel CSS, es. 1481 per un file da 2048), e
+ * sottostimerebbe l'anteprima facendo scaricare subito il raster completo.
+ */
+function chosenPreviewWidth(img: HTMLImageElement, srcSet: string | undefined, fallback: number): number {
+  for (const entry of (srcSet ?? '').split(',')) {
+    const [href, desc] = entry.trim().split(/\s+/);
+    if (href && desc?.endsWith('w') && new URL(href, document.baseURI).href === img.currentSrc) return parseInt(desc, 10) || fallback;
+  }
+  return img.naturalWidth || fallback;
+}
 
 interface WorldMapBackgroundProps {
   level: MapLevel;
@@ -42,8 +69,9 @@ export function WorldMapBackground({ level, dataset }: WorldMapBackgroundProps) 
  * (`worldMapProgressive`) il primo fotogramma usa quella adatta al viewport — la stessa dell'anteprima
  * statica pre-renderizzata (stesse stringhe `srcset`/`sizes`: il browser sceglie lo stesso file, una sola
  * richiesta) — e il raster completo sostituisce l'anteprima quando serve:
- *  - lo zoom richiede più pixel di quelli dell'anteprima (`zoom · larghezza piano · DPR > larghezza anteprima`;
- *    include una vista iniziale su schermi ad alta densità);
+ *  - lo zoom richiede molti più pixel di quelli dell'anteprima (`zoom · larghezza piano · min(DPR, 2) >
+ *    k · larghezza anteprima`, k = 1.75 su telefono in verticale, 1.5 altrove: la vista iniziale su telefono e sul
+ *    retina comune resta sull'anteprima);
  *  - oppure al primo gesto sulla mappa (puntatore, rotella, tastiera), l'indizio più forte di uno zoom
  *    imminente: il raster è già pronto quando serve, ma chi guarda soltanto non lo scarica.
  * Lo scambio avviene a immagine scaricata e decodificata (nessun lampeggio) sullo stesso elemento <img>: stessa
@@ -67,9 +95,14 @@ function RasterBackground({ level, url }: { level: MapLevel; url: string }) {
   // Booleano: il componente si ri-renderizza solo quando lo zoom attraversa la soglia. Solo a `panZoom`
   // pronto: prima lo store ha il trasform di partenza (zoom 1), non la vista inquadrata, e farebbe
   // scaricare subito il raster completo. Copre anche gli zoom programmatici (ricerca, pannelli, fitBounds).
+  // Componente solo-client (canvas lazy): matchMedia all'avvio è sicuro; una rotazione successiva non lo ricalcola.
+  const maxUpscale = useMemo(() => (isPhonePortrait() ? PHONE_MAX_UPSCALE : OTHER_MAX_UPSCALE), []);
   const needsFull = useStore((s) =>
     progressive && s.panZoom
-      ? s.transform[2] * level.width * (typeof window === 'undefined' ? 1 : window.devicePixelRatio || 1) > previewWidth
+      ? s.transform[2] *
+          level.width *
+          Math.min(typeof window === 'undefined' ? 1 : window.devicePixelRatio || 1, DECISION_MAX_DPR) >
+        previewWidth * maxUpscale
       : false,
   );
   const wantFull = needsFull || intent;
@@ -126,7 +159,7 @@ function RasterBackground({ level, url }: { level: MapLevel; url: string }) {
       className="absolute inset-0 h-full w-full object-contain select-none pointer-events-none"
       draggable={false}
       onLoad={(e) => {
-        if (!full) setPreviewWidth(e.currentTarget.naturalWidth || progressive?.maxWidth || 0);
+        if (!full) setPreviewWidth(chosenPreviewWidth(e.currentTarget, progressive?.srcSet, progressive?.maxWidth ?? 0));
       }}
       // Anteprima rotta → si prova il raster completo; raster completo rotto → segnaposto.
       onError={() => (full || fullFailed ? setImgFailed(true) : setFull(true))}

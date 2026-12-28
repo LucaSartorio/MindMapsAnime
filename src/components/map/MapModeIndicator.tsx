@@ -23,14 +23,14 @@ export function MapModeIndicator() {
   return (
     <>
       {mode !== 'explore' && (
-        <div className="panel pointer-events-none inline-flex items-center gap-1.5 py-1 px-3 text-xs shadow-panel animate-fadeIn">
-          <span aria-hidden className="text-chakra-300">
+        <div className="panel pointer-events-none inline-flex items-center gap-1.5 bg-overlay py-1 px-3 text-xs shadow-panel animate-fadeIn">
+          <span aria-hidden className="text-interactive">
             {MODE_ICON[mode]}
           </span>
-          <span className="font-mono text-[10px] uppercase tracking-widest text-ink-200">
+          <span className="font-mono text-[10px] uppercase tracking-widest text-fg">
             {t('map.mode.label')}
           </span>
-          <span className="text-ink-100">{label}</span>
+          <span className="text-fg">{label}</span>
         </div>
       )}
       {/* Annuncio SR persistente: reagisce ai cambi di `label`, anche → Esplora. */}

@@ -181,13 +181,14 @@ export function Modal({
         )}
       >
         {(title || eyebrow || badges || media) && (
-          <header className="px-5 py-4 border-b border-ink-700/60 flex items-start gap-4 shrink-0 rounded-t-2xl">
+          // Griglia: su telefono i badge hanno una riga intera, da sm in su stanno accanto all'immagine.
+          <header className="px-5 py-4 border-b border-ink-700/60 grid grid-cols-[auto_minmax(0,1fr)_auto] items-start gap-x-4 shrink-0 rounded-t-2xl sm:grid-rows-[auto_1fr]">
             {media && (
-              <div className="relative h-20 w-20 sm:h-24 sm:w-24 shrink-0 overflow-hidden rounded-xl border border-ink-700/60 bg-ink-900 shadow-lg">
+              <div className="sm:row-span-2 relative h-20 w-20 sm:h-24 sm:w-24 shrink-0 overflow-hidden rounded-xl border border-ink-700/60 bg-ink-900 shadow-lg">
                 {media}
               </div>
             )}
-            <div className="flex-1 min-w-0">
+            <div className={cn('min-w-0', !media && 'col-span-2')}>
               {eyebrow && (
                 <p className="font-mono text-[10px] uppercase tracking-[0.25em] text-chakra-300 mb-1">
                   {eyebrow}
@@ -198,9 +199,6 @@ export function Modal({
                   {title}
                 </h2>
               )}
-              {badges && (
-                <div className="mt-2 flex flex-wrap gap-1.5">{badges}</div>
-              )}
             </div>
             <div className="flex items-center gap-1 shrink-0">
               {pagePath && (
@@ -208,7 +206,7 @@ export function Modal({
                   to={pagePath}
                   aria-label={t('seoPages.openPage')}
                   title={t('seoPages.openPage')}
-                  className="h-8 w-8 grid place-items-center rounded-md text-ink-300 hover:text-white hover:bg-ink-800/70"
+                  className="h-8 w-8 grid place-items-center rounded-md text-ink-300 hover:text-fg-strong hover:bg-ink-800/70"
                 >
                   <span aria-hidden>↗</span>
                 </Link>
@@ -223,7 +221,7 @@ export function Modal({
                     'h-8 w-8 grid place-items-center rounded-md hover:bg-ink-800/70',
                     copied
                       ? 'text-chakra-300'
-                      : 'text-ink-300 hover:text-white',
+                      : 'text-ink-300 hover:text-fg-strong',
                   )}
                 >
                   {copied ? '✓' : '🔗'}
@@ -234,11 +232,14 @@ export function Modal({
                 type="button"
                 aria-label={t('common.close')}
                 onClick={onClose}
-                className="h-8 w-8 grid place-items-center rounded-md text-ink-300 hover:text-white hover:bg-ink-800/70"
+                className="h-8 w-8 grid place-items-center rounded-md text-ink-300 hover:text-fg-strong hover:bg-ink-800/70"
               >
                 ×
               </button>
             </div>
+            {badges && (
+              <div className={cn('col-span-full mt-2 flex flex-wrap gap-1.5', media && 'sm:col-start-2')}>{badges}</div>
+            )}
           </header>
         )}
         <div className="flex-1 overflow-auto px-5 py-4 text-sm text-ink-200 space-y-5">

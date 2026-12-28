@@ -27,7 +27,11 @@ for (const [font, weights] of FONTS) {
       const subset = m[1].slice(font.length + 1);
       if (!SUBSETS.has(subset)) continue;
       if (!/unicode-range/.test(m[3])) throw new Error(`${font} ${w} ${subset}: no unicode-range`);
-      css += `/* ${m[1]}-${m[2]}-normal */\n` + m[3].replace(/url\(\.\/files\//g, `url(../../node_modules/@fontsource/${font}/files/`) + '\n';
+      // woff2 only: every browser the build targets (Vite default: Chrome 87, Firefox 78, Safari 14, Edge 88) reads
+      // woff2, so the `.woff` fallback is never downloaded but cost ~0.3 KB of render-blocking CSS (2026-12-13).
+      const face = m[3].replace(/,\s*url\(\.\/files\/[^)]+\.woff\) format\('woff'\)/g, '');
+      if (/\.woff\)/.test(face)) throw new Error(`${font} ${w} ${subset}: unexpected woff source`);
+      css += `/* ${m[1]}-${m[2]}-normal */\n` + face.replace(/url\(\.\/files\//g, `url(../../node_modules/@fontsource/${font}/files/`) + '\n';
     }
   }
 }

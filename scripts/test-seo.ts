@@ -38,6 +38,7 @@
  *    versione, scadenza), eseguito in una sandbox.
  */
 import assert from 'node:assert/strict';
+import { createHash } from 'node:crypto';
 import { existsSync, readFileSync, statSync } from 'node:fs';
 import { join } from 'node:path';
 import { imageSize } from './image-size';
@@ -56,8 +57,12 @@ import {
 } from '../src/data/registry';
 import { SEO_CATEGORIES, categoryEntities } from '../src/seo/categories';
 import { getSlugIndex, slugify, RESERVED_SLUGS } from '../src/seo/slug';
-import { absoluteUrl, langFromPath, mapPath, parseSeoPath, swapLangInPath, worldPath } from '../src/seo/paths';
+import { INFO_HUB_PAGES, STATIC_PAGES, absoluteUrl, langFromPath, mapPath, parseSeoPath, staticPagePath, swapLangInPath, worldPath } from '../src/seo/paths';
+import { UPDATES } from '../src/data/updates';
+import { UPDATE_TEXTS } from '../src/pages/updatesTexts';
+import { SUPPORTED_LOCALES } from '../src/types/i18n';
 import { otherWorldMaps, worldsWithMap } from '../src/seo/worldLinks';
+import { organizationLd } from '../src/seo/schema';
 import { buildPageMeta, canonicalTargetPath, getSeoEntity, resolveSeoPath, isIndexable } from '../src/seo/metadata';
 import {
   DESCRIPTION_SOFT_MAX,
@@ -540,6 +545,63 @@ async function main() {
     assert.ok(lastResort / checked < 0.06, `troppe description di ultima risorsa: ${lastResort}/${checked}`);
   });
 
+  test('hub Novità + Roadmap: URL riservati, risolvibili e indicizzabili in tutte le lingue SEO', () => {
+    // Nomi riservati: nessun mondo può usare lo stesso segmento (slug o urlSlug) di una pagina statica, hub inclusi
+    // (parseSeoPath risolve le pagine statiche prima dei mondi: la landing del mondo sparirebbe).
+    for (const page of INFO_HUB_PAGES) assert.ok((STATIC_PAGES as readonly string[]).includes(page), `${page} non è una pagina statica`);
+    for (const page of STATIC_PAGES) {
+      for (const w of animeWorlds) {
+        assert.notEqual(w.slug, page, `il mondo ${w.slug} collide con /${page}`);
+        assert.notEqual(w.urlSlug ?? w.slug, page, `il mondo ${w.slug} ha urlSlug riservato /${page}`);
+      }
+    }
+    const sitemap = new Set(buildSitemaps(pages).flatMap((f) => f.urls));
+    for (const lang of SEO_LOCALES) {
+      for (const page of INFO_HUB_PAGES) {
+        const path = staticPagePath(lang, page);
+        assert.equal(path, `/${lang}/${page}`);
+        const parsed = parseSeoPath(path);
+        assert.ok(parsed.kind === 'static' && parsed.page === page && parsed.lang === lang, `parse ${path}`);
+        const resolved = resolveSeoPath(path, (s) => datasets.get(s));
+        assert.ok(resolved && resolved.path === path, `resolve ${path}`);
+        assert.ok(isIndexable(resolved!), `${path} non indicizzabile`);
+        const meta = buildPageMeta(resolved!);
+        assert.equal(meta.canonical, absoluteUrl(path));
+        assert.deepEqual(
+          meta.alternates.map((a) => a.hreflang).sort(),
+          [...SEO_LOCALES, 'x-default'].sort(),
+          `hreflang di ${path}`,
+        );
+        assert.ok(sitemap.has(absoluteUrl(path)), `${path} manca dalla sitemap`);
+      }
+    }
+    assert.equal(resolveSeoPath('/en/whats-new/extra', (s) => datasets.get(s)), null, 'sotto-percorso: 404 reale');
+    assert.equal(resolveSeoPath('/de/roadmap', (s) => datasets.get(s)), null, 'de non ha URL');
+  });
+
+  test('Novità: id unici, date valide dalla più recente, mondi esistenti e disponibili, testi (updatesTexts) nelle 6 lingue', () => {
+    assert.ok(UPDATES.length > 0);
+    assert.equal(new Set(UPDATES.map((u) => u.id)).size, UPDATES.length, 'id duplicati');
+    for (let i = 0; i < UPDATES.length; i++) {
+      const u = UPDATES[i];
+      assert.match(u.date, /^\d{4}-\d{2}-\d{2}$/, `${u.id}: data`);
+      assert.ok(!Number.isNaN(Date.parse(`${u.date}T00:00:00Z`)), `${u.id}: data non valida`);
+      if (i > 0) assert.ok(UPDATES[i - 1].date >= u.date, `${u.id}: non in ordine dalla più recente`);
+      for (const id of u.worldIds ?? []) {
+        const w = animeWorlds.find((x) => x.id === id);
+        assert.ok(w, `${u.id}: mondo inesistente ${id}`);
+        assert.equal(w!.status, 'available', `${u.id}: ${id} non è disponibile`);
+      }
+      for (const lang of SUPPORTED_LOCALES) {
+        const item = UPDATE_TEXTS[lang][u.id];
+        assert.ok(item?.title && item?.body, `${u.id}: testo mancante in ${lang}`);
+      }
+    }
+    for (const lang of SUPPORTED_LOCALES) {
+      assert.deepEqual(Object.keys(UPDATE_TEXTS[lang]).sort(), UPDATES.map((u) => u.id).sort(), `testi ${lang} senza dati`);
+    }
+  });
+
   test('sitemap: niente duplicati/noindex/route tecniche, copertura completa', () => {
     const files = buildSitemaps(pages);
     assert.equal(files[0].file, 'sitemap.xml');
@@ -634,6 +696,10 @@ async function main() {
   test('baseline SEO: gruppi derivati dall\'URL', () => {
     assert.equal(groupOf('/en'), 'en|-|static');
     assert.equal(groupOf('/it/about'), 'it|-|static');
+    // Regressione M8: gli hub Novità/Roadmap (e ogni pagina statica) sono `static`, mai una landing di mondo.
+    assert.equal(groupOf('/en/roadmap'), 'en|-|static');
+    assert.equal(groupOf('/it/whats-new'), 'it|-|static');
+    for (const page of STATIC_PAGES) for (const lang of SEO_LOCALES) assert.equal(groupOf(`/${lang}/${page}`), `${lang}|-|static`, page);
     assert.equal(groupOf('/en/naruto'), 'en|naruto|landing');
     assert.equal(groupOf('/en/naruto/map'), 'en|naruto|map');
     assert.equal(groupOf('/en/naruto/timeline/page/2'), 'en|naruto|timeline');
@@ -738,6 +804,101 @@ async function main() {
     assert.equal(run({ necessary: true, analytics: true, timestamp: at(COOKIE_CONSENT_MAX_AGE_DAYS + 1), version: COOKIE_CONSENT_VERSION }), false, 'scaduto → banner');
     assert.equal(run({ necessary: true, analytics: true, timestamp: at(1), version: COOKIE_CONSENT_VERSION - 1 }), false, 'versione precedente → banner');
     assert.equal(run({ necessary: true, analytics: true, version: COOKIE_CONSENT_VERSION }), false, 'senza data → banner');
+  });
+
+  test('tema: lo script di <head> imposta data-theme prima del paint, coerente con la CSP', () => {
+    const html = readFileSync(join(process.cwd(), 'index.html'), 'utf8');
+    const inline = [...html.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/g)].filter(
+      (m) => !/\bsrc=/.test(m[1]) && !/type="application\/ld\+json"/.test(m[1]),
+    );
+    assert.equal(inline.length, 1, 'un solo script inline eseguibile in index.html (un solo hash CSP)');
+    const script = inline[0][2];
+    assert.ok(script.includes('data-cookie-consent') && script.includes('data-theme'), 'consenso e tema nello stesso script');
+    // Hash dello script = quello autorizzato in vercel.json (seo:check lo ricontrolla sull'HTML costruito).
+    const vercel = JSON.parse(readFileSync(join(process.cwd(), 'vercel.json'), 'utf8')) as {
+      headers: { source: string; headers: { key: string; value: string }[] }[];
+    };
+    const csp = vercel.headers.find((h) => h.source === '/(.*)')?.headers.find((h) => h.key.toLowerCase() === 'content-security-policy')?.value ?? '';
+    const scriptSrc = csp.split(';').map((d) => d.trim()).find((d) => d.split(/\s+/)[0] === 'script-src') ?? '';
+    assert.ok(scriptSrc.includes(`'sha256-${createHash('sha256').update(script).digest('base64')}'`), 'hash dello script in script-src');
+    assert.ok(!scriptSrc.includes('unsafe-inline'), 'nessun unsafe-inline in script-src');
+
+    const THEME_KEY = 'animeInteractiveMaps.theme';
+    type Env = { stored?: string | null; throwOnGet?: string; systemLight?: boolean; noMatchMedia?: boolean; consent?: unknown };
+    const run = (env: Env) => {
+      const attrs: Record<string, string> = {};
+      const store = new Map<string, string>();
+      if (env.stored != null) store.set(THEME_KEY, env.stored);
+      if (env.consent !== undefined) store.set(COOKIE_CONSENT_STORAGE_KEY, JSON.stringify(env.consent));
+      const matchMedia = (q: string) => ({ matches: q === '(prefers-color-scheme: light)' && !!env.systemLight });
+      runInNewContext(script, {
+        localStorage: {
+          getItem: (k: string) => {
+            if (env.throwOnGet === k || env.throwOnGet === '*') throw new Error('storage blocked');
+            return store.get(k) ?? null;
+          },
+        },
+        document: { documentElement: { setAttribute: (k: string, v: string) => (attrs[k] = v) } },
+        window: env.noMatchMedia ? {} : { matchMedia },
+        ...(env.noMatchMedia ? {} : { matchMedia }),
+        JSON, Date,
+      });
+      return attrs;
+    };
+    assert.equal(run({})['data-theme'], 'dark', 'nessuna preferenza, sistema scuro → dark');
+    assert.equal(run({ systemLight: true })['data-theme'], 'light', 'nessuna preferenza, sistema chiaro → light');
+    assert.equal(run({ stored: 'light' })['data-theme'], 'light', 'preferenza light');
+    assert.equal(run({ stored: 'dark', systemLight: true })['data-theme'], 'dark', 'preferenza dark vince sul sistema');
+    assert.equal(run({ stored: 'system', systemLight: true })['data-theme'], 'light', '"system" → segue il sistema');
+    assert.equal(run({ stored: 'bogus' })['data-theme'], 'dark', 'valore non valido → sistema');
+    assert.equal(run({ stored: '<img onerror=x>', systemLight: true })['data-theme'], 'light', 'valore ostile mai copiato nel DOM');
+    assert.equal(run({ throwOnGet: THEME_KEY, systemLight: true })['data-theme'], 'light', 'getItem del tema che lancia → sistema');
+    assert.equal(run({ noMatchMedia: true })['data-theme'], 'dark', 'senza matchMedia → dark');
+    // Il consenso resta indipendente dal tema: un errore sullo storage del tema non lo impedisce, e viceversa.
+    const consent = { necessary: true, analytics: false, timestamp: new Date().toISOString(), version: COOKIE_CONSENT_VERSION };
+    const both = run({ consent, stored: 'light', throwOnGet: THEME_KEY });
+    assert.ok('data-cookie-consent' in both, 'consenso valido letto anche se il tema lancia');
+    const blocked = run({ throwOnGet: '*', systemLight: true });
+    assert.ok(!('data-cookie-consent' in blocked) && blocked['data-theme'] === 'light', 'storage bloccato: niente consenso, tema dal sistema');
+  });
+
+  test('brand: logo JSON-LD, icone del manifest e favicon esistono, PNG alle dimensioni dichiarate', () => {
+    const png = (url: string) => {
+      const file = join(PUBLIC_DIR, url);
+      assert.ok(url.startsWith('/') && existsSync(file), `icona mancante ${url}`);
+      const size = imageSize(readFileSync(file));
+      assert.equal(size?.format, 'png', `${url}: non è un PNG`);
+      return size!;
+    };
+    // Organization.logo: Google chiede ≥ 112×112 e un URL scansionabile; width/height dichiarati = file reale.
+    const logo = organizationLd().logo as { url: string; width: number; height: number };
+    assert.equal(logo.url, absoluteUrl(SITE.logo));
+    const l = png(SITE.logo);
+    assert.ok(l.width === logo.width && l.height === logo.height && l.width >= 112, `logo ${l.width}×${l.height}`);
+    // Il social engine usa ancora `icon-512.png` come marchio dei video: deve restare (non va sovrascritto).
+    assert.ok(existsSync(join(PUBLIC_DIR, 'icon-512.png')), 'icon-512.png del social engine rimosso');
+    assert.notEqual(SITE.logo, '/icon-512.png', 'il logo JSON-LD deve usare il marchio attuale, non l\'asset del social engine');
+    const manifest = JSON.parse(readFileSync(join(PUBLIC_DIR, 'manifest.webmanifest'), 'utf8')) as {
+      icons: { src: string; sizes: string; purpose?: string }[];
+    };
+    for (const icon of manifest.icons) {
+      const s = png(icon.src);
+      assert.equal(`${s.width}x${s.height}`, icon.sizes, `${icon.src}: dimensioni diverse dal manifest`);
+    }
+    assert.ok(manifest.icons.some((i) => i.purpose === 'maskable' && i.sizes === '512x512'), 'manca l\'icona maskable 512');
+    const html = readFileSync(join(process.cwd(), 'index.html'), 'utf8');
+    const links = [...html.matchAll(/<link\b[^>]*\brel="(?:icon|apple-touch-icon)"[^>]*>/g)].map((m) => m[0]);
+    assert.ok(links.length >= 4, `favicon dichiarate in index.html: ${links.length}`);
+    for (const tag of links) {
+      const href = /\bhref="([^"]+)"/.exec(tag)?.[1] ?? '';
+      const sizes = /\bsizes="(\d+)x(\d+)"/.exec(tag);
+      assert.ok(href && existsSync(join(PUBLIC_DIR, href)), `favicon mancante ${href}`);
+      if (href.endsWith('.png')) {
+        const s = png(href);
+        assert.equal(s.width, s.height, `${href}: non quadrata`);
+        if (sizes) assert.equal(String(s.width), sizes[1], `${href}: dimensioni diverse da sizes`);
+      }
+    }
   });
 
   console.log(`\n${passed} test superati${process.exitCode ? ' — CI SONO FALLIMENTI' : ''}`);
