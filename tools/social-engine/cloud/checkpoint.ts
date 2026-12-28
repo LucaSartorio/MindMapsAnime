@@ -109,16 +109,19 @@ export class Checkpoint {
         .map((f) => f.split(path.sep).join('/'))
         .filter((f) => owns(f) && !/(^|\/)work\/|\.tmp$|\.part-\d+/.test(f) && statSync(path.join(dir, f)).isFile());
       const now = new Set(files.map((f) => `${tree}/${f}`));
+      // Listed only when all of them have arrived: half a render in the state would look like a finished one.
+      const saved: Record<string, FileEntry> = {};
       await each([...now], async (rel) => {
         const file = this.local(rel);
         const sha256 = fileSha256(file);
         if (this.state.files[rel]?.sha256 === sha256) return void this.transfer.unchangedFiles++;
         const { size } = statSync(file);
         await this.store.upload(this.name(rel), file, sha256);
-        this.state.files[rel] = { sha256, bytes: size };
+        saved[rel] = { sha256, bytes: size };
         this.transfer.uploadedFiles++;
         this.transfer.uploadedBytes += size;
       });
+      Object.assign(this.state.files, saved);
       // An outdated derivative must not stay next to the new ones. Originals are never deleted.
       const gone = tree === 'media' ? Object.keys(this.state.files).filter((rel) => rel.startsWith('media/') && !now.has(rel)) : [];
       gone.forEach((rel) => delete this.state.files[rel]);

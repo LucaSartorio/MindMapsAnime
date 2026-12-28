@@ -13,7 +13,7 @@ import { Lease } from './lease';
 import { createLog, severityOf, type Fields, type Log } from './log';
 import { memoryLimitMiB, Meter, type Usage } from './metrics';
 import { renderVideo, type RenderVideo } from './render';
-import { RequestError, runKey, stemOf, verifyPlan, type JobRequest } from './request';
+import { REQUIRED, RequestError, runKey, stemOf, verifyPlan, type JobRequest } from './request';
 import type { ObjectStore } from './store';
 
 /**
@@ -189,7 +189,8 @@ export async function runJob(request: JobRequest, options: JobOptions): Promise<
     process.removeListener('SIGTERM', onSignal);
     process.removeListener('SIGINT', onSignal);
     meter.stop();
-    if (!request.dryRun) rmSync(root, { recursive: true, force: true });
+    // Without the lock the folder may belong to another run on this machine.
+    if (lease) rmSync(root, { recursive: true, force: true });
   }
 
   async function work(): Promise<{ code: ExitCode; error: string | null }> {
@@ -253,10 +254,13 @@ export async function runJob(request: JobRequest, options: JobOptions): Promise<
       const lost = await phase('download', () => current.restore('source'));
       if (lost.length) throw new RequestError('artifact', [`missing or different in the store: ${lost.join(', ')}`]);
     } else {
-      const lost = current.has('source') ? await phase('download', () => current.restore('source')) : [];
+      const complete = REQUIRED.every((ext) => current.state.files[`source/${stem}${ext}`]);
+      const lost = complete ? await phase('download', () => current.restore('source')) : [];
       if (lost.length) log('WARNING', `lost or damaged in the store: ${lost.join(', ')}`);
-      if (current.has('source') && !lost.length) done('render', none, true);
+      if (complete && !lost.length) done('render', none, true);
       else {
+        // All or nothing: what is left of a damaged render must not be taken for a finished one later.
+        for (const rel of Object.keys(current.state.files)) if (rel.startsWith('source/')) delete current.state.files[rel];
         if (request.mode === 'media' || request.mode === 'validate') throw new RequestError('no-render', ['this video has not been rendered yet: send a "full" or "render" request first']);
         await unpublish();
         await phase('render', () => (options.render ?? renderVideo)(request, dirs, { tabs: profile.cpus, log }));

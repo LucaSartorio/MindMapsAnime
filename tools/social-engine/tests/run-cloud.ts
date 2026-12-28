@@ -127,6 +127,20 @@ await test('storage that fails: short problems are absorbed, long ones end in an
   bucket.control.fail = () => undefined;
   assert.equal((await job(down, bucket.store)).report.status, 'SUCCESS');
 });
+await test('a render saved only in part is made again, not taken for a finished one', async () => {
+  const half = await fresh('half');
+  // Every file arrives but the video.
+  const only: ObjectStore = Object.create(bucket.store, { upload: { value: async (name: string, file: string, digest: string) => {
+    if (name.endsWith('.mp4')) return new Promise((_, no) => setTimeout(() => no(new Error('upload lost')), 300));
+    return bucket.store.upload(name, file, digest);
+  } } }) as ObjectStore;
+  const before = renders;
+  const { report } = await job(half, only);
+  assert.deepEqual([report.status, report.error], ['ERROR', 'upload lost']);
+  assert.ok([...bucket.objects.keys()].some((k) => k.includes(runKey(half)) && k.endsWith('.manifest.json')));
+  const again = await job(half, bucket.store);
+  assert.deepEqual([again.report.status, renders - before], ['SUCCESS', 2], again.report.error ?? '');
+});
 await test('a content that can not be told is blocked: no silent video, no second try', async () => {
   const slowVoice = fakeVoice({ speed: 1.9 });
   const slow = await fresh('slow');
@@ -174,6 +188,10 @@ await test('comparison: the same video is identical, a moved word is reported', 
   const same = await compareRenders({ files, mediaDir: path.join(work, 'a') }, { files, mediaDir: path.join(work, 'b') }, settings);
   assert.deepEqual(same.filter((c) => c.verdict !== 'identical'), []);
   assert.ok(same.length >= 12);
+  const none = path.join(work, 'none');
+  const incomplete = await compareRenders({ files, mediaDir: path.join(work, 'a') }, { files, mediaDir: none }, settings);
+  assert.deepEqual(incomplete.filter((c) => c.verdict === 'different').map((c) => c.id), ['voice and subtitles']);
+  assert.ok((await compareRenders({ files, mediaDir: none }, { files, mediaDir: none }, settings)).every((c) => c.verdict === 'identical'));
   const words = path.join(work, 'b', MEDIA_FILES.words);
   const doc = JSON.parse(readFileSync(words, 'utf8')) as { words: { start: number }[] };
   doc.words[3].start += 0.2;

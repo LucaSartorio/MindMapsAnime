@@ -302,7 +302,8 @@ By a person with access to the project. **1 changes nothing; 2 creates resources
    Look for: a worker or image that already exists, a bucket to reuse, who has Owner or Editor, keys created by hand, other projects
    on the same billing account (they share the free quota).
 
-2. Commands that would run, then the real run. What exists is not touched, nothing is deleted.
+2. Commands that would run, then the real run. What exists is not touched: a registry or a bucket that was already
+   there keeps its own deletion rules, and the script says so.
 
    ```bash
    PROJECT=<project> tools/social-engine/cloud/infra/setup.sh
@@ -346,6 +347,7 @@ npm run social:cloud -- fetch --request <job-…> --out tools/social-engine/outp
 ```
 
 Then `compare` with the video of the GitHub artifact (`--reference` = the unpacked artifact), and a person watches both.
+The artifact has no voice: to compare that too, give it one with `social:media`, otherwise `compare` reports it as missing.
 Submit from the commit the image was built from: `submit` uses the data of your checkout.
 
 ## Activation and rollback

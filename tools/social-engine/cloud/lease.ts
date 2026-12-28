@@ -22,7 +22,7 @@ export class Lease {
   private lost: Error | null = null;
   private stopTimer = () => {};
   private pending: Promise<void> = Promise.resolve();
-  private constructor(private readonly store: ObjectStore, private readonly name: string, private readonly me: Pick<Owner, 'owner' | 'attempt'>, private generation: string, private readonly clock: Clock) {}
+  private constructor(private readonly store: ObjectStore, private readonly name: string, private readonly me: Pick<Owner, 'owner' | 'attempt'>, private generation: string, private expiresAt: number, private readonly clock: Clock) {}
 
   static async acquire(store: ObjectStore, name: string, me: Pick<Owner, 'owner' | 'attempt'>, clock: Clock = CLOCK): Promise<Lease> {
     const current = await store.read(name);
@@ -39,7 +39,8 @@ export class Lease {
       expected = current.generation;
     }
     try {
-      const lease = new Lease(store, name, me, await store.write(name, Lease.text(me, clock), expected), clock);
+      const until = clock.now() + LIMITS.leaseMs;
+      const lease = new Lease(store, name, me, await store.write(name, Lease.text(me, until), expected), until, clock);
       lease.stopTimer = clock.every(LIMITS.leaseRenewMs, () => void (lease.pending = lease.renew()));
       return lease;
     } catch (err) {
@@ -47,14 +48,16 @@ export class Lease {
       throw err;
     }
   }
-  private static text(me: Pick<Owner, 'owner' | 'attempt'>, clock: Clock): string {
-    return JSON.stringify({ ...me, expiresAt: new Date(clock.now() + LIMITS.leaseMs).toISOString() });
+  private static text(me: Pick<Owner, 'owner' | 'attempt'>, until: number): string {
+    return JSON.stringify({ ...me, expiresAt: new Date(until).toISOString() });
   }
 
   private async renew(): Promise<void> {
     if (this.lost) return;
+    const until = this.clock.now() + LIMITS.leaseMs;
     try {
-      this.generation = await this.store.write(this.name, Lease.text(this.me, this.clock), this.generation);
+      this.generation = await this.store.write(this.name, Lease.text(this.me, until), this.generation);
+      this.expiresAt = until;
     } catch (err) {
       // Taken by another worker: this one must not write any more. A temporary failure is tried again at the next turn.
       if (err instanceof PreconditionError) this.lost = new LeaseError('the lock was taken by another worker');
@@ -64,6 +67,8 @@ export class Lease {
   /** Call before writing anything shared. */
   assertHeld(): void {
     if (this.lost) throw this.lost;
+    // Renewals that never arrive: after this time another worker may have taken the render.
+    if (this.clock.now() >= this.expiresAt) throw new LeaseError('the lock expired: it could not be renewed in time');
   }
 
   async release(): Promise<void> {

@@ -4,9 +4,10 @@
 # Only `list` and `describe` commands: it changes nothing, enables no API and never reads the value of a secret.
 # The output names accounts and resources: keep it private, do not commit it.
 set -uo pipefail
+OUT="${1:-/dev/stdout}"
+[[ "$OUT" = /* ]] || OUT="$PWD/$OUT" # where the command was given, not next to this script
 cd "$(dirname "$0")"
 source ./settings.sh
-OUT="${1:-/dev/stdout}"
 
 show() {
   local title="$1"

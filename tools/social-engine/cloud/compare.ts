@@ -64,7 +64,14 @@ export async function compareRenders(reference: Side, candidate: Side, settings:
     ...(await picture('original', reference.files.video, candidate.files.video, settings)),
   ];
   const at = (side: Side, name: string) => path.join(side.mediaDir, name);
-  if (!existsSync(at(reference, MEDIA_FILES.words)) || !existsSync(at(candidate, MEDIA_FILES.words))) return out;
+  // A side without voice, or whose subtitles were blocked, must not pass for a complete one.
+  const NEEDED = [MEDIA_FILES.narrated, MEDIA_FILES.words, MEDIA_FILES.srt, MEDIA_FILES.ass, MEDIA_FILES.final];
+  const missing = [reference, candidate].map((side) => NEEDED.filter((f) => !existsSync(at(side, f))));
+  if (missing.every((m) => m.length === NEEDED.length)) return out;
+  if (missing.some((m) => m.length)) {
+    const say = (m: string[]) => (m.length ? `lacks ${m.join(', ')}` : 'complete');
+    return [...out, item('voice and subtitles', false, false, `reference ${say(missing[0])}; candidate ${say(missing[1])}`)];
+  }
 
   // The voice as it came out of the model, line by line, then the track heard in the video.
   const lines = (side: Side) => readdirSync(at(side, 'audio/segments')).filter((f) => f.endsWith('.wav')).sort();

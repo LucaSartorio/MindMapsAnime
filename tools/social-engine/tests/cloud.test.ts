@@ -188,6 +188,8 @@ await test('one worker at a time; a dead one is replaced, and stops writing if i
   await first.release();
   assert.ok(await store.read('l.json'), 'the lock of the other worker stays');
   second.assertHeld();
+  time += LIMITS.leaseMs;
+  assert.throws(() => second.assertHeld(), /expired/, 'no renewal has arrived: somebody else may have it');
   const retry = await Lease.acquire(store, 'l.json', { owner: 'run-2', attempt: 1 }, clock);
   await retry.release();
   assert.equal(await store.read('l.json'), null);
@@ -284,7 +286,11 @@ await test('the daily limit stops with a clear error and says which video is mis
 await test('a busy render, a missing artifact and a missing video are refused before any work', async () => {
   const store = new FolderStore(path.join(temp, 'busy'));
   const other = await Lease.acquire(store, `shadow/renders/${files.stem}/${runKey(request)}/lock.json`, { owner: 'exec-9', attempt: 0 });
+  const inUse = path.join(temp, 'work', runKey(request), 'in-use');
+  mkdirSync(path.dirname(inUse), { recursive: true });
+  writeFileSync(inUse, 'x');
   assert.match((await job(request, store)).report.error!, /exec-9 is working on this render/);
+  assert.ok(existsSync(inUse), 'the files of the run that holds the lock stay');
   await other.release();
   const lost = await job(artifact.request, store);
   assert.match((await job(requestForArtifact(files, { ...options, mode: 'media', dryRun: true }).request, store)).report.error!, /missing in the store/);

@@ -53,7 +53,8 @@ const COMMIT = /^[0-9a-f]{40}$/;
 export const REQUEST_ID = /^job-[0-9a-f]{32}$/;
 /** Files of a render, flat (`output/`) or in the folders of a CI artifact. Every name starts with the file stem. */
 const FOLDERS: Record<string, string> = { '.mp4': 'videos', '.manifest.json': 'manifests', '.script.json': 'scripts', '.script.txt': 'scripts', '.timeline.json': 'timelines', '.cover.png': 'covers', '.cover-prompt.txt': 'creative' };
-const REQUIRED = ['.mp4', '.manifest.json', '.script.json', '.timeline.json'];
+/** Without these a render is not finished. */
+export const REQUIRED = ['.mp4', '.manifest.json', '.script.json', '.timeline.json'];
 const MAX_FILE = 200 * 1024 * 1024;
 
 /** JSON with sorted keys: the same request always has the same id. */
