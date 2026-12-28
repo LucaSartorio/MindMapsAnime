@@ -28,7 +28,7 @@ Voice, synchronized audio and karaoke subtitles for a rendered video.
 
   --render-id <id>    the render to work on (required by run/benchmark, unless --all)
   --all               every render of the source folder with a valid narration
-  --source <folder>   output/ (default) or an unpacked CI artifact (videos/ manifests/ scripts/ timelines/)
+  --source <folder>   output/ (default), output/preview/ or an unpacked CI artifact (videos/ manifests/ scripts/ timelines/)
   --out <folder>      where the results go (default: output/media)
   --dry-run           check the inputs and say what would run, write nothing
   --fresh             ignore finished stages and cached lines
@@ -59,7 +59,7 @@ async function main(): Promise<number> {
     const tools = missingTools(settings);
     if (tools.length) fail(`${tools.join(' and ')} not found: install FFmpeg with libass and libx264`);
     if (flags.check) {
-      const problems = [...checkModels(settings), ...(existsSync(settings.python) ? [] : [`no Python environment at ${settings.python}`])];
+      const problems = [...checkModels(settings), ...(settings.customPython || existsSync(settings.python) ? [] : [`no Python environment at ${settings.python}`])];
       if (problems.length) fail(problems.join('\n  '));
       console.log(`✔ ${MODEL.id} ready in ${settings.modelDir}`);
       return EXIT.ok;

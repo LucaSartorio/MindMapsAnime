@@ -1,4 +1,4 @@
-import { copyFileSync, existsSync, mkdirSync } from 'node:fs';
+import { copyFileSync, mkdirSync } from 'node:fs';
 import path from 'node:path';
 import type { NarrationSegment } from '../../narration/types';
 import { isRegularFile, readJsonFile, safeJoin, writeJsonAtomic } from '../../pipeline/fs';
@@ -39,15 +39,17 @@ export const segmentKey = (tts: string): string =>
 const MIN_RMS = 0.005;
 const SPEED = { min: 0.45, max: 1.9 };
 
-function cached(dir: string, key: string): { entry: CacheEntry; wav: string } | null {
-  const file = path.join(dir, `${key}.json`);
-  const wav = path.join(dir, `${key}.wav`);
-  if (!isRegularFile(file) || !isRegularFile(wav)) return null;
+/** Copies a cached line to `file`; null = not cached, damaged, or removed meanwhile. */
+async function takeCached(dir: string, key: string, file: string): Promise<CacheEntry | null> {
+  const [json, wav] = [path.join(dir, `${key}.json`), path.join(dir, `${key}.wav`)];
+  if (!isRegularFile(json) || !isRegularFile(wav)) return null;
   try {
-    const entry = readJsonFile(file, 1024 * 1024) as CacheEntry;
-    return entry.key === key && fileSha256(wav) === entry.sha256 ? { entry, wav } : null;
+    const entry = readJsonFile(json, 1024 * 1024) as CacheEntry;
+    if (entry.key !== key) return null;
+    await produceFile(file, async (tmp) => copyFileSync(wav, tmp));
+    return fileSha256(file) === entry.sha256 ? entry : null;
   } catch {
-    return null; // unreadable entry = not cached
+    return null;
   }
 }
 
@@ -62,7 +64,17 @@ export async function speak(segments: NarrationSegment[], options: SpeakOptions)
   mkdirSync(cacheDir, { recursive: true });
   mkdirSync(outDir, { recursive: true });
   const keys = new Map(segments.map((s) => [s.id, segmentKey(s.tts)]));
-  const missing = segments.filter((s, i) => !cached(cacheDir, keys.get(s.id)!) && segments.findIndex((o) => o.tts === s.tts) === i);
+  const target = (s: NarrationSegment) => safeJoin(outDir, `${String(s.order).padStart(2, '0')}-${s.id}.wav`);
+  /** Lines already in this run's folder: the cache is shared, another run may empty it at any moment. */
+  const held = new Map<string, { entry: CacheEntry; file: string }>();
+  const missing: NarrationSegment[] = [];
+  for (const s of segments) {
+    const key = keys.get(s.id)!;
+    if (held.has(key) || missing.some((m) => m.tts === s.tts)) continue;
+    const entry = await takeCached(cacheDir, key, target(s));
+    if (entry) held.set(key, { entry, file: target(s) });
+    else missing.push(s);
+  }
   const spent = new Map<string, number>();
   let loadSeconds = 0;
   if (missing.length) {
@@ -80,7 +92,7 @@ export async function speak(segments: NarrationSegment[], options: SpeakOptions)
           if (!(err instanceof AlignmentError)) throw err;
           alignmentIssue = err.message;
         }
-        const wav = path.join(cacheDir, `${key}.wav`);
+        const wav = target(segment);
         let result: Awaited<ReturnType<Synthesizer['synthesize']>> | undefined;
         await produceFile(wav, async (out) => {
           result = await voice.synthesize({ id: segment.id, phonemes: line.phonemes, out });
@@ -89,6 +101,8 @@ export async function speak(segments: NarrationSegment[], options: SpeakOptions)
         if (edges.length !== [...line.phonemes].length + 1) throw new VoiceError(`${segment.id}: ${edges.length} phoneme times for ${[...line.phonemes].length} phonemes`);
         spent.set(key, seconds);
         const entry: CacheEntry = { key, tts: segment.tts, phonemes: line.phonemes, spans: line.words, alignmentIssue, edges, samples, sampleRate, sha256: fileSha256(wav), seconds };
+        held.set(key, { entry, file: wav });
+        await produceFile(path.join(cacheDir, `${key}.wav`), async (tmp) => copyFileSync(wav, tmp));
         writeJsonAtomic(path.join(cacheDir, `${key}.json`), entry);
         options.onLine?.(segment.id, samples / sampleRate, false);
       }
@@ -100,11 +114,9 @@ export async function speak(segments: NarrationSegment[], options: SpeakOptions)
   const spoken: SpokenSegment[] = [];
   for (const segment of segments) {
     const key = keys.get(segment.id)!;
-    const hit = cached(cacheDir, key);
-    if (!hit) throw new VoiceError(`${segment.id}: no audio was produced`);
-    const { entry, wav } = hit;
-    const file = safeJoin(outDir, `${String(segment.order).padStart(2, '0')}-${segment.id}.wav`);
-    if (!existsSync(file) || fileSha256(file) !== entry.sha256) await produceFile(file, async (tmp) => copyFileSync(wav, tmp));
+    const { entry, file: said } = held.get(key)!;
+    const file = target(segment);
+    if (file !== said) await produceFile(file, async (tmp) => copyFileSync(said, tmp));
     const { samples } = readWav(file);
     const seconds = samples.length / entry.sampleRate;
     const measured = levels(samples);

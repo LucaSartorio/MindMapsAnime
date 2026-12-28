@@ -45,6 +45,15 @@ export const MEDIA_FILES = {
   report: 'reports/validation-report.json',
 } as const;
 const STATE_FILE = 'reports/stages.json';
+/** Files each stage leaves for the ones after it. */
+const STAGE_FILES: Record<Stage, string[]> = {
+  voice: [],
+  audio: [MEDIA_FILES.voice, MEDIA_FILES.soundtrack, MEDIA_FILES.cues],
+  narrated: [MEDIA_FILES.narrated],
+  subtitles: [MEDIA_FILES.srt, MEDIA_FILES.ass, MEDIA_FILES.words, MEDIA_FILES.timeline],
+  final: [MEDIA_FILES.final],
+  validate: [MEDIA_FILES.manifest, MEDIA_FILES.report],
+};
 
 /** The content can't be told as it is: not a malfunction, and trying again changes nothing. */
 export class BlockedError extends Error {
@@ -137,12 +146,15 @@ export async function runMedia(files: SourceFiles, options: MediaOptions): Promi
   const file = (name: string) => safeJoin(dir, name);
   mkdirSync(dir, { recursive: true });
   const release = acquireLock(path.join(cacheDir, 'locks', `${files.stem}.lock`));
+  // A signal ends the process without passing from `finally`.
+  process.once('exit', release);
   try {
     const leftovers = removeUnfinished(dir);
     if (leftovers.length) log(`  removed ${leftovers.length} unfinished file(s) of an interrupted run`);
     return await runStages(files, dir, file, options, log);
   } finally {
     rmSync(path.join(dir, 'work'), { recursive: true, force: true });
+    process.removeListener('exit', release);
     release();
   }
 }
@@ -166,6 +178,7 @@ async function runStages(files: SourceFiles, dir: string, file: (name: string) =
     }
   }
   const results: StageResult[] = [];
+  const remove = (names: string[]) => names.forEach((o) => rmSync(file(o), { force: true }));
   /** Runs a stage unless the same inputs already produced the files that are on disk. */
   async function stage<T>(name: Stage, inputs: unknown, outputs: string[], work: () => Promise<T>): Promise<T> {
     const key = sha256(JSON.stringify([name, inputs]));
@@ -178,8 +191,16 @@ async function runStages(files: SourceFiles, dir: string, file: (name: string) =
     options.onStage?.(name, 'start');
     const started = performance.now();
     delete state[name];
-    for (const o of outputs) rmSync(file(o), { force: true });
-    const data = await work();
+    // The reports describe files that are about to change.
+    remove([...outputs, ...STAGE_FILES.validate]);
+    let data: T;
+    try {
+      data = await work();
+    } catch (err) {
+      // What comes after was made from an older version of this stage: it must not be taken for the result.
+      remove(STAGES.slice(STAGES.indexOf(name)).flatMap((s) => STAGE_FILES[s]));
+      throw err;
+    }
     const took = r3((performance.now() - started) / 1000);
     state[name] = { key, outputs: Object.fromEntries(outputs.map((o) => [o, fileSha256(file(o))])), seconds: took, data };
     writeJsonAtomic(file(STATE_FILE), state);
@@ -188,10 +209,9 @@ async function runStages(files: SourceFiles, dir: string, file: (name: string) =
     log(`  ${name}: ${took.toFixed(1)}s`);
     return data;
   }
-  const partial = (): MediaResult => ({ dir, status: 'PARTIAL', stages: results, checks: { narrated: [], subtitled: [] }, warnings: [] });
-
-  // The report of an older run must not outlive a change that is about to fail.
-  for (const o of [MEDIA_FILES.manifest, MEDIA_FILES.report]) rmSync(file(o), { force: true });
+  let blocked: BlockedError | null = null;
+  const unavailable = (): Check[] => (blocked ? [{ id: 'subtitles-available', ok: false, detail: blocked.message }] : []);
+  const partial = (): MediaResult => ({ dir, status: blocked ? 'FAILED' : 'PARTIAL', stages: results, checks: { narrated: [], subtitled: unavailable() }, warnings: [] });
 
   // --- voice --------------------------------------------------------------------
   const segmentDir = safeJoin(dir, 'audio', 'segments');
@@ -244,7 +264,6 @@ async function runStages(files: SourceFiles, dir: string, file: (name: string) =
   // --- alignment and subtitles ---------------------------------------------------
   // Words that can't be placed with certainty stop the subtitles, not the voice: the reason goes in the report.
   let segments: TimedSegment[] = [];
-  let blocked: BlockedError | null = null;
   const typeOf = (id: string) => script.segments.find((s) => s.id === id)!.type;
   const cuesOf = () => placeCues(buildCues(segments, subtitleFont(), seconds), typeOf, timeline.areas, script.fps);
   let subtitles: SubtitleData = { covered: [], checks: [], panels: 0 };
@@ -282,7 +301,7 @@ async function runStages(files: SourceFiles, dir: string, file: (name: string) =
   } catch (err) {
     if (!(err instanceof BlockedError)) throw err;
     blocked = err;
-    for (const o of [MEDIA_FILES.srt, MEDIA_FILES.ass, MEDIA_FILES.words, MEDIA_FILES.timeline, MEDIA_FILES.final]) rmSync(file(o), { force: true });
+    remove([...STAGE_FILES.subtitles, ...STAGE_FILES.final, ...STAGE_FILES.validate]);
     log(`⚠ no subtitles: ${err.message}`);
   }
   if (last < 5) return partial();
@@ -297,7 +316,7 @@ async function runStages(files: SourceFiles, dir: string, file: (name: string) =
     const narrated = await checkNarrated(file(MEDIA_FILES.narrated), expected);
     return { narrated, subtitled: blocked ? [] : await checkSubtitled(file(MEDIA_FILES.final), file(MEDIA_FILES.narrated), cuesOf().placed, expected) };
   });
-  const checks = { narrated: verdict.narrated, subtitled: blocked ? [{ id: 'subtitles-available', ok: false, detail: blocked.message }] : [...subtitles.checks, ...verdict.subtitled] };
+  const checks = { narrated: verdict.narrated, subtitled: blocked ? unavailable() : [...subtitles.checks, ...verdict.subtitled] };
   const warnings = [
     ...audio.issues.map((i) => `${i.id}: ${i.message}`),
     ...subtitles.covered.map((c) => `${c.segmentId}: subtitles over "${c.what}" for ${c.frames} frames (${Math.round(c.share * 100)}% of the panel)`),

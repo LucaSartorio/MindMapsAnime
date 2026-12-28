@@ -80,6 +80,8 @@ export type MediaSettings = {
   /** Folder with the model files (never in git). */
   modelDir: string;
   python: string;
+  /** The interpreter was chosen by SOCIAL_MEDIA_PYTHON: `setup` does not create or change it. */
+  customPython: boolean;
   ffmpeg: string;
   ffprobe: string;
   /** Threads of the synthesis and of the encoder. */
@@ -98,11 +100,14 @@ const positive = (env: NodeJS.ProcessEnv, name: string, fallback: number): numbe
 
 export function mediaSettings(cacheDir: string, env: NodeJS.ProcessEnv = process.env): MediaSettings {
   const base = path.join(cacheDir, 'media');
+  // FFmpeg also runs from the work folder: a relative path must keep its meaning; a plain name comes from PATH.
+  const program = (value: string) => (value.includes('/') ? path.resolve(value) : value);
   return {
     modelDir: path.resolve(env.SOCIAL_MEDIA_MODEL_DIR || path.join(base, 'models')),
-    python: env.SOCIAL_MEDIA_PYTHON || path.join(base, 'venv', 'bin', 'python'),
-    ffmpeg: env.SOCIAL_MEDIA_FFMPEG || 'ffmpeg',
-    ffprobe: env.SOCIAL_MEDIA_FFPROBE || 'ffprobe',
+    python: program(env.SOCIAL_MEDIA_PYTHON || path.join(base, 'venv', 'bin', 'python')),
+    customPython: Boolean(env.SOCIAL_MEDIA_PYTHON),
+    ffmpeg: program(env.SOCIAL_MEDIA_FFMPEG || 'ffmpeg'),
+    ffprobe: program(env.SOCIAL_MEDIA_FFPROBE || 'ffprobe'),
     threads: positive(env, 'SOCIAL_MEDIA_THREADS', 2),
     timeoutMs: positive(env, 'SOCIAL_MEDIA_TIMEOUT_SECONDS', 900) * 1000,
   };

@@ -44,15 +44,13 @@ function treeRss(): number {
 /** CPU seconds of this process and of its finished children. */
 const cpuSeconds = (): number => statOf('self').slice(11, 15).reduce((t, v) => t + Number(v), 0) / TICKS;
 
+/** Peak counted by the kernel for the whole container (cgroup v2); null outside one. */
 function containerPeak(): number | null {
-  for (const file of ['/sys/fs/cgroup/memory.peak', '/sys/fs/cgroup/memory/memory.max_usage_in_bytes']) {
-    try {
-      return Math.round(Number(readFileSync(file, 'utf8')) / 1024 / 1024);
-    } catch {
-      /* not this cgroup version */
-    }
+  try {
+    return Math.round(Number(readFileSync('/sys/fs/cgroup/memory.peak', 'utf8')) / 1024 / 1024);
+  } catch {
+    return null;
   }
-  return null;
 }
 
 async function measured(files: SourceFiles, options: BenchmarkOptions): Promise<{ total: Sample; stages: Record<string, Sample>; status: string }> {

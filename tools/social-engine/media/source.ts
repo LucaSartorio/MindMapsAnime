@@ -73,15 +73,23 @@ function filesOf(root: string, dir: string, stem: string): SourceFiles {
   };
 }
 
-/** Every render found under `root`, identified by the render id written in its manifest (never by file name). */
+/**
+ * Every render found in `root`, identified by the render id written in its manifest (never by file name).
+ * Previews (`output/preview/`) can have the id of an official render: they are read only when they are the root.
+ */
 export function listSources(root: string): { renderId: string; files: SourceFiles }[] {
   const found: { renderId: string; files: SourceFiles }[] = [];
-  for (const dir of [path.join(root, 'manifests'), root, path.join(root, 'preview')]) {
+  for (const dir of [path.join(root, 'manifests'), root]) {
     if (!existsSync(dir) || !statSync(dir).isDirectory()) continue;
     for (const name of readdirSync(dir).sort()) {
       const stem = /^(.+)\.manifest\.json$/.exec(name)?.[1];
       if (!stem || !STEM_RE.test(stem) || !isRegularFile(path.join(dir, name))) continue;
-      const { renderId } = readJsonFile(path.join(dir, name), MAX_JSON_BYTES) as Partial<RenderManifest>;
+      let renderId: unknown;
+      try {
+        renderId = (readJsonFile(path.join(dir, name), MAX_JSON_BYTES) as Partial<RenderManifest> | null)?.renderId;
+      } catch (err) {
+        console.warn(`⚠ ${name} skipped: ${err instanceof Error ? err.message : String(err)}`);
+      }
       if (typeof renderId === 'string') found.push({ renderId, files: filesOf(root, dir, stem) });
     }
   }

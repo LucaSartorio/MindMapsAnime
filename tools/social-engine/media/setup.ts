@@ -42,16 +42,22 @@ export async function installMedia(settings: MediaSettings, log: (line: string) 
     });
     log(`✔ ${name}`);
   }
-  const venv = path.dirname(path.dirname(settings.python));
-  if (!existsSync(settings.python)) {
-    log(`… creating the Python environment in ${venv}`);
-    await run(process.env.SOCIAL_MEDIA_BASE_PYTHON || 'python3', ['-m', 'venv', venv], { timeoutMs: settings.timeoutMs });
-  }
-  log('… installing the pinned Python packages');
-  await run(settings.python, ['-m', 'pip', 'install', '--quiet', '--disable-pip-version-check', '--no-deps', '--require-hashes', '--only-binary', ':all:', '-r', REQUIREMENTS], { timeoutMs: settings.timeoutMs });
+  if (settings.customPython) log(`… using ${settings.python} as it is (packages needed: ${REQUIREMENTS})`);
+  else await installPython(settings, log);
   const voice = await startKokoro(settings);
   await voice.close();
   log('✔ voice worker ready');
+}
+
+/** The engine's own environment, `<cache>/venv`. */
+async function installPython(settings: MediaSettings, log: (line: string) => void): Promise<void> {
+  if (!existsSync(settings.python)) {
+    const venv = path.dirname(path.dirname(settings.python));
+    log(`… creating the Python environment in ${venv}`);
+    await run('python3', ['-m', 'venv', venv], { timeoutMs: settings.timeoutMs });
+  }
+  log('… installing the pinned Python packages');
+  await run(settings.python, ['-m', 'pip', 'install', '--quiet', '--disable-pip-version-check', '--no-deps', '--require-hashes', '--only-binary', ':all:', '-r', REQUIREMENTS], { timeoutMs: settings.timeoutMs });
 }
 
 /** Tools the engine needs, for `social:media -- setup --check`. */

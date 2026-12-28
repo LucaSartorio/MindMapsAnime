@@ -4,7 +4,7 @@
  * the installed Kokoro model (`npm run social:media -- setup`).
  */
 import assert from 'node:assert/strict';
-import { spawnSync } from 'node:child_process';
+import { spawn, spawnSync } from 'node:child_process';
 import { copyFileSync, existsSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
 import { mediaSettings } from '../media/config';
@@ -68,6 +68,8 @@ await test('voice, both videos, subtitles, reports: valid, and the source is unt
 await test('the same command again does nothing; a lost or damaged file is made again, identical', async () => {
   assert.deepEqual(ran(await runMedia(files, base)), []);
   assert.equal(voice.starts(), 1);
+  assert.equal((await runMedia(files, { ...base, until: 'voice' })).status, 'PARTIAL');
+  assert.ok(existsSync(at(MEDIA_FILES.report)) && existsSync(at(MEDIA_FILES.manifest)), 'a stage with nothing to do keeps the reports');
   writeFileSync(at(MEDIA_FILES.narrated), 'damaged');
   rmSync(at(MEDIA_FILES.srt));
   const r = await runMedia(files, base);
@@ -115,12 +117,24 @@ await test('a voice that does not fit: no video, the reason, exit code 4 territo
   const outRoot = path.join(dirs.output, 'slow');
   await assert.rejects(() => runMedia(files, { ...base, outRoot, cacheDir: path.join(dirs.cache, 'slow'), startVoice: fakeVoice({ speed: 1.9 }).start }), (e: unknown) => e instanceof BlockedError || (e as Error).message.includes('estimated'));
   assert.ok(!existsSync(path.join(outRoot, files.stem, 'derivatives')));
+  // The same on top of a finished video: nothing of the old version is left to be taken for the new one.
+  const cacheDir = path.join(dirs.cache, 'steps'); // no cached line: everything is said again
+  const steps = path.join(dirs.output, 'steps');
+  assert.equal((await runMedia(files, { ...base, outRoot: steps, cacheDir })).status, 'SUCCESS');
+  const state = path.join(steps, files.stem, 'reports/stages.json');
+  const doc = JSON.parse(readFileSync(state, 'utf8'));
+  doc.voice.key = 'older';
+  writeFileSync(state, JSON.stringify(doc));
+  await assert.rejects(() => runMedia(files, { ...base, outRoot: steps, cacheDir, startVoice: fakeVoice({ speed: 1.9 }).start }));
+  for (const f of [MEDIA_FILES.narrated, MEDIA_FILES.final, MEDIA_FILES.report, MEDIA_FILES.manifest]) assert.ok(!existsSync(path.join(steps, files.stem, f)), f);
 });
 await test('words that cannot be aligned block the subtitles only', async () => {
   const r = await runMedia(files, { ...base, outRoot: path.join(dirs.output, 'scrambled'), cacheDir: path.join(dirs.cache, 'scrambled'), startVoice: fakeVoice({ scramble: true }).start });
   assert.equal(r.status, 'FAILED');
   assert.ok(r.checks.narrated.every((c) => c.ok));
   assert.match(r.checks.subtitled[0].detail, /hook: .*phonemes do not match/);
+  const partial = await runMedia(files, { ...base, outRoot: path.join(dirs.output, 'scrambled'), cacheDir: path.join(dirs.cache, 'scrambled'), until: 'final', startVoice: fakeVoice({ scramble: true }).start });
+  assert.equal(partial.status, 'FAILED', 'also when only the subtitled video was asked for');
   assert.ok(existsSync(path.join(r.dir, MEDIA_FILES.narrated)) && !existsSync(path.join(r.dir, MEDIA_FILES.final)));
 });
 await test('external programs: time limit, missing program, error text', async () => {
@@ -146,6 +160,16 @@ await test('CLI: exit codes, dry run that writes nothing, resume from finished s
   const resumed = cli('run', '--render-id', id);
   assert.equal(resumed.status, 0, resumed.stderr);
   assert.match(resumed.stdout, /SUCCESS/);
+  // Interrupted: the finished stages stay, the lock does not.
+  const slow = path.join(dirs.root, 'slow-ffprobe');
+  writeFileSync(slow, '#!/bin/sh\nexec sleep 20\n', { mode: 0o755 });
+  const child = spawn(process.execPath, ['--import', 'tsx', path.join(ENGINE_DIR, 'cli', 'media.ts'), 'run', '--render-id', id], { cwd: REPO_ROOT, stdio: 'ignore', env: { ...process.env, SOCIAL_PIPELINE_ROOT: dirs.root, TSX_TSCONFIG_PATH: path.join(ENGINE_DIR, 'tsconfig.json'), SOCIAL_MEDIA_FFPROBE: slow } });
+  const lock = path.join(dirs.cache, 'media', 'locks', `${files.stem}.lock`);
+  for (let i = 0; i < 200 && !existsSync(lock); i++) await new Promise((r) => setTimeout(r, 50));
+  assert.ok(existsSync(lock));
+  child.kill('SIGTERM');
+  assert.equal(await new Promise((r) => child.once('close', r)), 143);
+  assert.ok(!existsSync(lock), 'the lock is released');
   const missing = cli('voice', '--render-id', id, '--fresh');
   assert.equal(missing.status, 1);
   assert.match(missing.stderr, /setup/);

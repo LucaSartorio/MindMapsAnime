@@ -29,7 +29,7 @@ const STEP = 10;
 /** Air kept around what must stay visible. */
 const AIR = 18;
 /** Shorter overlaps in time are the crossfade between two scenes. */
-const MIN_FRAMES = 5;
+const MIN_FRAMES = 8;
 
 type Box = { x0: number; x1: number; y0: number; y1: number; from: number; to: number };
 

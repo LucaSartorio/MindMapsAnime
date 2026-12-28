@@ -63,6 +63,27 @@ await test('a render is found by the id in its manifest, in output/ and in an un
   assert.equal(listSources(artifact).length, 1);
   assert.equal(loadSource(findSource(artifact, source.manifest.renderId)).videoSha256, source.videoSha256);
 });
+await test('an unreadable manifest is skipped, a preview does not compete with the official render', () => {
+  const { output } = sandbox();
+  const put = (folder: string) => {
+    mkdirSync(folder, { recursive: true });
+    for (const kind of ['manifest', 'video', 'script', 'timeline'] as const) writeFileSync(path.join(folder, path.basename(files[kind])), good[kind]);
+  };
+  put(output);
+  put(path.join(output, 'preview'));
+  const warn = console.warn;
+  const warnings: string[] = [];
+  console.warn = (m: string) => void warnings.push(m);
+  try {
+    writeFileSync(path.join(output, 'broken.manifest.json'), '{"renderId": ');
+    assert.equal(listSources(output).length, 1);
+    assert.equal(path.dirname(findSource(output, source.manifest.renderId).video), output);
+    assert.equal(listSources(path.join(output, 'preview')).length, 1);
+  } finally {
+    console.warn = warn;
+  }
+  assert.match(warnings[0], /broken\.manifest\.json skipped/);
+});
 await test('files that do not belong together are refused, with the reason', () => {
   const cases: [string, () => void][] = [
     ['video-sha256', () => writeFileSync(files.video, 'another video')],
@@ -163,6 +184,21 @@ await test('an interrupted synthesis goes on from the missing line and leaves no
   const second = fakeVoice();
   await speak(source.script.segments, { ...options, start: second.start });
   assert.equal(second.said.length, source.script.segments.length - 3);
+});
+await test('a cache emptied by another run does not matter to a run that has started', async () => {
+  const { root } = sandbox();
+  const cacheDir = path.join(root, 'cache');
+  const said = fakeVoice();
+  await speak(source.script.segments.slice(0, 4), { cacheDir, outDir: path.join(root, 'a'), start: said.start });
+  const voice = fakeVoice();
+  const { segments } = await speak(source.script.segments, {
+    cacheDir,
+    outDir: path.join(root, 'b'),
+    start: voice.start,
+    onLine: () => readdirSync(cacheDir).forEach((f) => rmSync(path.join(cacheDir, f), { force: true })),
+  });
+  assert.equal(segments.length, source.script.segments.length);
+  assert.equal(voice.said.length, source.script.segments.length - 4);
 });
 await test('silence and absurd lengths are not a voice; words that cannot be told apart are declared', async () => {
   const { root } = sandbox();
@@ -301,6 +337,9 @@ await test('a file appears only when complete; leftovers of a killed run are rem
 await test('settings come from the environment and are checked', () => {
   const settings = mediaSettings('/c', { SOCIAL_MEDIA_THREADS: '3', SOCIAL_MEDIA_MODEL_DIR: '/m', SOCIAL_MEDIA_TIMEOUT_SECONDS: '5' });
   assert.deepEqual([settings.threads, settings.modelDir, settings.timeoutMs], [3, '/m', 5000]);
+  const programs = mediaSettings('/c', { SOCIAL_MEDIA_FFMPEG: './bin/ffmpeg', SOCIAL_MEDIA_PYTHON: 'python3' });
+  assert.deepEqual([programs.ffmpeg, programs.ffprobe, programs.python, programs.customPython], [path.resolve('bin/ffmpeg'), 'ffprobe', 'python3', true]);
+  assert.equal(settings.customPython, false);
   assert.throws(() => mediaSettings('/c', { SOCIAL_MEDIA_THREADS: '-1' }), /SOCIAL_MEDIA_THREADS/);
 });
 await test('the subtitled video is not distributable until the owner activates its contract', () => assert.equal(SUBTITLED_DISTRIBUTION_ENABLED, false));
