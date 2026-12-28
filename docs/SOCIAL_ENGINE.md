@@ -56,6 +56,7 @@ npm run social:render -- --config tools/social-engine/examples/itachi-character-
 npm run social:render -- --template character-journey --anime naruto --character itachi --still 40,200,520
 npm run social:render -- --template guess-character --anime naruto --character itachi-uchiha --story-only   # script, timeline, cover prompt, no video
 npm run social:media -- run --render-id <id>      # voice, subtitles and derivatives of a finished render (docs/SOCIAL_MEDIA_ENGINE.md)
+npm run social:cloud -- --help                    # the same, whole video in one container (docs/SOCIAL_CLOUD.md)
 npm run social:studio                            # Remotion Studio
 npm run social:schema                            # regenerate the content + publication-receipt JSON Schemas
 npm run social:validate                          # typecheck + engine/pipeline/publication tests
@@ -125,6 +126,7 @@ tools/social-engine/
   narration/     story types · line bank · scheduler · speech estimates · validation · audio sync · subtitle model
   creative/      cover prompt
   media/         voice (Kokoro) · word times · subtitles · derivatives · validation (docs/SOCIAL_MEDIA_ENGINE.md)
+  cloud/         container and job for Google Cloud Run, not active (docs/SOCIAL_CLOUD.md)
   pipeline/      ids · content (request parsing/planning) · queue · enqueue · duplicates ·
                  history · batch (+ retry) · catalog · manifest · storyOutputs · artifact · lock · fs (path guards) ·
                  schema (JSON Schema generator) · dirs
@@ -580,6 +582,9 @@ only touches the files it validated at start; new files wait for the next run.
 | `catalog/*.json`, `history/history.json`, `content/**/*.json`, `schemas/`, `examples/`, docs | `output/` (MP4, manifests, previews), `.cache/` (bundle, staged assets, lock), `audio/*` (except README), `*.tmp`, every `*.mp4/*.mov/*.webm` |
 
 ## Cloud rendering
+
+> A worker for Google Cloud Run that makes the whole video, voice included, is ready for tests and **not active**:
+> [SOCIAL_CLOUD.md](SOCIAL_CLOUD.md). What follows is production.
 
 GitHub Actions is the cloud renderer — it runs **exactly the npm scripts above**
 on an `ubuntu-latest` runner. Two workflows:

@@ -8,6 +8,7 @@ await import('./branding.test');
 await import('./narration.test');
 await import('./storyOutputs.test');
 await import('./media.test');
+await import('./cloud.test');
 await import('./publication.test');
 await import('./growth.test');
 report();

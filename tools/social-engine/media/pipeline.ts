@@ -76,8 +76,8 @@ export type MediaOptions = {
   /** Ignores finished stages and synthesized lines. */
   fresh?: boolean;
   startVoice?: () => Promise<Synthesizer>;
-  /** Called around every stage (benchmark). */
-  onStage?: (stage: Stage, phase: 'start' | 'end') => void;
+  /** Called around every stage and awaited: measurements, or saving a finished stage elsewhere. */
+  onStage?: (stage: Stage, phase: 'start' | 'end') => void | Promise<void>;
 };
 export type MediaResult = { dir: string; status: 'SUCCESS' | 'FAILED' | 'PARTIAL'; stages: StageResult[]; checks: { narrated: Check[]; subtitled: Check[] }; warnings: string[] };
 
@@ -188,7 +188,7 @@ async function runStages(files: SourceFiles, dir: string, file: (name: string) =
       log(`  ${name}: unchanged`);
       return done.data as T;
     }
-    options.onStage?.(name, 'start');
+    await options.onStage?.(name, 'start');
     const started = performance.now();
     delete state[name];
     // The reports describe files that are about to change.
@@ -204,7 +204,7 @@ async function runStages(files: SourceFiles, dir: string, file: (name: string) =
     const took = r3((performance.now() - started) / 1000);
     state[name] = { key, outputs: Object.fromEntries(outputs.map((o) => [o, fileSha256(file(o))])), seconds: took, data };
     writeJsonAtomic(file(STATE_FILE), state);
-    options.onStage?.(name, 'end');
+    await options.onStage?.(name, 'end');
     results.push({ stage: name, cached: false, seconds: took });
     log(`  ${name}: ${took.toFixed(1)}s`);
     return data;
@@ -328,6 +328,15 @@ async function runStages(files: SourceFiles, dir: string, file: (name: string) =
   return result;
 }
 
+/** Date of a manifest already written; null if there is none or it can't be read. */
+function dateOf(manifest: string): string | null {
+  try {
+    return (readJsonFile(manifest, 4 * 1024 * 1024) as { generatedAt?: string }).generatedAt ?? null;
+  } catch {
+    return null;
+  }
+}
+
 async function writeReports(result: MediaResult, source: MediaSource, original: MediaProbe, loudness: Master, loadSeconds: number, state: Partial<Record<Stage, StageState>>, file: (name: string) => string, ffmpeg: string, settings: MediaSettings): Promise<void> {
   const { manifest, script, videoSha256, files } = source;
   const passed = (list: Check[]) => list.every((c) => c.ok);
@@ -355,11 +364,13 @@ async function writeReports(result: MediaResult, source: MediaSource, original: 
     // What the audio-only contract asks for, in one place.
     derivatives: Object.fromEntries(Object.entries(derivatives).map(([k, d]) => [k, d && { contract: d.contract, file: d.file, sha256: d.sha256, status: d.validation, distributionEnabled: d.distributionEnabled }])),
   });
+  // Nothing was made again: same files, same date, same manifest.
+  const kept = result.stages.every((s) => s.cached) ? dateOf(file(MEDIA_FILES.manifest)) : null;
   writeJsonAtomic(file(MEDIA_FILES.manifest), {
     schemaVersion: VERSIONS.manifest,
     ...identity,
     status: result.status,
-    generatedAt: new Date().toISOString(),
+    generatedAt: kept ?? new Date().toISOString(),
     source: { video: path.basename(files.video), sha256: videoSha256, bytes: original.bytes, resolution: manifest.resolution, fps: manifest.fps, frames: manifest.frames, durationSeconds: manifest.durationSeconds, codec: original.video!.codec },
     script: { checksum: script.checksum, version: script.scriptVersion, segments: script.segments.length },
     engine: {

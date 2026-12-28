@@ -1,0 +1,45 @@
+/**
+ * Choices of the cloud worker in one place (docs/SOCIAL_CLOUD.md). Nothing here touches the quality of a video:
+ * resolution, encoding, voice and checks belong to the renderer and to `media/config.ts`.
+ */
+export const JOB_CONTRACT = 'cloud-job/1';
+export const REPORT_CONTRACT = 'cloud-job-report/1';
+export const RESULT_CONTRACT = 'cloud-result/1';
+
+/** full = render + voice + subtitles + checks · render / media = the two halves · validate = checks again. */
+export const MODES = ['full', 'render', 'media', 'validate'] as const;
+export type JobMode = (typeof MODES)[number];
+
+/**
+ * Where results go. Both lanes are for tests: nothing written there is a published or publishable content.
+ * There is no production lane: adding it is the activation step, and needs the owner's approval.
+ */
+export const LANES = ['shadow', 'benchmark'] as const;
+export type Lane = (typeof LANES)[number];
+
+/** Allowed machine sizes. The request names one; the machine itself is set in the Cloud Run job. */
+export const PROFILES = {
+  'cpu2-mem2': { cpus: 2, memoryMiB: 2048, renders: false },
+  'cpu2-mem4': { cpus: 2, memoryMiB: 4096, renders: true },
+  'cpu4-mem8': { cpus: 4, memoryMiB: 8192, renders: true },
+} as const;
+export type Profile = keyof typeof PROFILES;
+export const DEFAULT_PROFILE: Profile = 'cpu2-mem4';
+
+export const LIMITS = {
+  /** Largest request file. */
+  requestBytes: 64 * 1024,
+  /** Runs of the same request before asking for a person. */
+  attempts: 3,
+  /** Runs started per lane and day (SOCIAL_CLOUD_MAX_RUNS_PER_DAY). Reaching it is an explicit error. */
+  runsPerDay: 20,
+  renderTimeoutMs: 25 * 60_000,
+  /** Lock: how long it lasts without news from its owner, and how often the owner renews it. */
+  leaseMs: 5 * 60_000,
+  leaseRenewMs: 60_000,
+} as const;
+
+/** Same codes as the media engine. Only 1 and 143 are worth another attempt. */
+export const EXIT = { ok: 0, error: 1, usage: 2, input: 3, blocked: 4, invalid: 5, interrupted: 143 } as const;
+export type ExitCode = (typeof EXIT)[keyof typeof EXIT];
+export const isPermanent = (code: number): boolean => code === EXIT.usage || code === EXIT.input || code === EXIT.blocked || code === EXIT.invalid;

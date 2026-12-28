@@ -82,6 +82,8 @@
     "social:agent:dry": "tsx --tsconfig tools/social-engine/tsconfig.json tools/social-engine/cli/agent.ts --dry-run",
     "social:media": "tsx --tsconfig tools/social-engine/tsconfig.json tools/social-engine/cli/media.ts",
     "social:media:test": "tsx --tsconfig tools/social-engine/tsconfig.json tools/social-engine/tests/run-media.ts",
+    "social:cloud": "tsx --tsconfig tools/social-engine/tsconfig.json tools/social-engine/cli/cloud.ts",
+    "social:cloud:test": "tsx --tsconfig tools/social-engine/tsconfig.json tools/social-engine/tests/run-cloud.ts",
     "social:growth:test": "tsx --tsconfig tools/social-engine/tsconfig.json tools/social-engine/tests/run-growth.ts"
   },
   "dependencies": {
@@ -112,6 +114,7 @@
     "@vitejs/plugin-react": "^4.7.0",
     "autoprefixer": "^10.4.20",
     "axe-core": "^4.12.1",
+    "google-auth-library": "11.4.1",
     "playwright": "^1.56.0",
     "pngjs": "^7.0.0",
     "postcss": "^8.5.35",

@@ -204,7 +204,7 @@ One command, no prompt, state on disk, exit codes above. Image, on top of the on
   without one, a retry starts from the original video.
 - SIGTERM stops FFmpeg and the voice at once, releases the lock and keeps the finished stages (exit 143).
 - The engine writes only its results folder and its cache: no queue, history or receipts. **It is not a second writer of the
-  social state**, and uploading the results belongs to a wrapper.
+  social state**, and uploading the results belongs to a wrapper: [the cloud worker](SOCIAL_CLOUD.md).
 
 ## Cost
 
@@ -245,8 +245,8 @@ measured time + 20 s to start (an assumption). A cloud vCPU can be slower than t
 | 62 + 10% repeated | $0.79 | 36,010 | 72,019 | $0.18 |
 | 62 + 25% repeated | $0.90 | 40,920 | 81,840 | $0.21 |
 
-Google lists a monthly free allowance of 240,000 vCPU-s and 450,000 GiB-s for instance-based billing; whether it covers
-Jobs is not stated clearly, so it is **not** deducted. Billed apart:
+The monthly free quota (240,000 vCPU-s and 450,000 GiB-s per billing account) covers Jobs too; it is **not** deducted here. Newer
+measurements, made in the real container, and the whole bill: [SOCIAL_CLOUD.md](SOCIAL_CLOUD.md#costs). Billed apart:
 
 | | Estimate |
 | --- | --- |

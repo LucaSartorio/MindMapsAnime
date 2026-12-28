@@ -785,6 +785,10 @@ voice, word times returned by the model, SRT/ASS and two derivatives (narrated; 
 validation report. A separate, manual step: no workflow or automation calls it, the original MP4 is only read, and the
 subtitled derivative is not approved for distribution.
 
+**CLOUD WORKER** (docs/SOCIAL_CLOUD.md) — `cloud/` + `social:cloud`: one container, one immutable request, one video (render + voice +
+subtitles + checks), with checkpoints and a lock in Cloud Storage. Prepared for Google Cloud Run, tested locally, **not deployed**: production
+still renders on GitHub Actions. It only wraps the engine and never writes queue, history, catalog or receipts.
+
 **SOCIAL ENGINE ARCHITECTURE** — `data` (site datasets, read-only) → `social:catalog` (`catalog/catalog.json`:
 what's really renderable + history status) → [future agent, not connected] → JSON requests in
 `content/queue/` (contract: `schemas/social-content.schema.json`) → `social:render:queue` (validate → one
