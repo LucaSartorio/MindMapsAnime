@@ -1,0 +1,74 @@
+import { LIMITS } from './config';
+import { ABSENT, PreconditionError, type ObjectStore } from './store';
+
+/**
+ * One worker at a time per render, across machines: an object written only if nobody else has (conditional write of the
+ * store), renewed while the work goes on. A dead owner is replaced when its time is over; another attempt of the same
+ * execution replaces it at once, because Cloud Run starts it only after the previous one has ended.
+ */
+export class LeaseError extends Error {}
+type Owner = { owner: string; attempt: number; expiresAt: string };
+type Clock = { now: () => number; every: (ms: number, run: () => void) => () => void };
+const CLOCK: Clock = {
+  now: Date.now,
+  every: (ms, run) => {
+    const timer = setInterval(run, ms);
+    timer.unref();
+    return () => clearInterval(timer);
+  },
+};
+
+export class Lease {
+  private lost: Error | null = null;
+  private stopTimer = () => {};
+  private pending: Promise<void> = Promise.resolve();
+  private constructor(private readonly store: ObjectStore, private readonly name: string, private readonly me: Pick<Owner, 'owner' | 'attempt'>, private generation: string, private readonly clock: Clock) {}
+
+  static async acquire(store: ObjectStore, name: string, me: Pick<Owner, 'owner' | 'attempt'>, clock: Clock = CLOCK): Promise<Lease> {
+    const current = await store.read(name);
+    let expected = ABSENT;
+    if (current) {
+      let held: Partial<Owner> = {};
+      try {
+        held = JSON.parse(current.text) as Owner;
+      } catch {
+        /* unreadable: nobody's */
+      }
+      const previousAttempt = held.owner === me.owner && (held.attempt ?? 0) < me.attempt;
+      if (!previousAttempt && Date.parse(held.expiresAt ?? '') > clock.now()) throw new LeaseError(`${held.owner} is working on this render (until ${held.expiresAt} unless renewed)`);
+      expected = current.generation;
+    }
+    try {
+      const lease = new Lease(store, name, me, await store.write(name, Lease.text(me, clock), expected), clock);
+      lease.stopTimer = clock.every(LIMITS.leaseRenewMs, () => void (lease.pending = lease.renew()));
+      return lease;
+    } catch (err) {
+      if (err instanceof PreconditionError) throw new LeaseError('another worker has just started on this render');
+      throw err;
+    }
+  }
+  private static text(me: Pick<Owner, 'owner' | 'attempt'>, clock: Clock): string {
+    return JSON.stringify({ ...me, expiresAt: new Date(clock.now() + LIMITS.leaseMs).toISOString() });
+  }
+
+  private async renew(): Promise<void> {
+    if (this.lost) return;
+    try {
+      this.generation = await this.store.write(this.name, Lease.text(this.me, this.clock), this.generation);
+    } catch (err) {
+      // Taken by another worker: this one must not write any more. A temporary failure is tried again at the next turn.
+      if (err instanceof PreconditionError) this.lost = new LeaseError('the lock was taken by another worker');
+    }
+  }
+
+  /** Call before writing anything shared. */
+  assertHeld(): void {
+    if (this.lost) throw this.lost;
+  }
+
+  async release(): Promise<void> {
+    this.stopTimer();
+    await this.pending;
+    if (!this.lost) await this.store.remove(this.name, this.generation).catch(() => undefined);
+  }
+}
