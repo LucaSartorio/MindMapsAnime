@@ -4,7 +4,7 @@ import { existsSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
 import { ARCHIVE_LIMITS, archiveItem, enqueue, enqueueFile, runArchive, waiting, type ArchiveItem, type NewItem } from '../cloud/archive';
-import { DriveError, driveIdentity } from '../cloud/drive';
+import { Drive, DriveError, driveIdentity } from '../cloud/drive';
 import { TemporaryError } from '../cloud/errors';
 import { FolderStore } from '../cloud/store';
 import { sha256 } from '../pipeline/storyOutputs';
@@ -176,6 +176,15 @@ await test('credentials: missing or damaged is said clearly, and no part of them
     }, /connect Drive again/, DriveError);
   }
   assert.ok(seen.every((s) => !/token|secret/i.test(s)));
+});
+await test('no permission: a person is told at the first request, and no attempt is used up', async () => {
+  const w = await world();
+  const item = await w.add('video');
+  const warnings: string[] = [];
+  const client = new Drive({ authorize: driveIdentity({}), log: (l) => warnings.push(l), pause: async () => undefined });
+  const report = await runArchive({ store: w.store, drive: client, owner: 'x', log: () => undefined, pause: async () => undefined });
+  assert.match(report.needsPerson!, /not connected/);
+  assert.deepEqual([warnings, (await w.state(item.id)).attempts], [[], 0]);
 });
 drive.close();
 rmSync(temp, { recursive: true, force: true });

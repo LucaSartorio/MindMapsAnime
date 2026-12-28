@@ -119,6 +119,8 @@ await test('off by default, only from main, no secret, no key, read-only in the 
     assert.match(text, /cancel-in-progress: false/);
     for (const [, ref] of text.matchAll(/uses: (\S+)/g)) assert.match(ref, /^actions\/[a-z-]+@[0-9a-f]{40}$/);
     assert.equal(text.match(/uses: actions\/checkout/g)!.length, text.match(/persist-credentials: false/g)!.length);
+    // No install script of a package runs in a job that can ask for an identity.
+    for (const job of text.split(/\n(?= {2}[a-z]+:\n)/)) if (job.includes('id-token: write')) assert.doesNotMatch(job, /npm ci(?!.*--ignore-scripts)/);
     // Values typed by a person reach a script only as variables.
     for (const [, line] of text.matchAll(/run: (.*(?:\n {10,}.*)*)/g)) assert.doesNotMatch(line, /\$\{\{/);
   }

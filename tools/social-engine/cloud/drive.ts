@@ -16,8 +16,8 @@ const KEY = 'animapverse';
 const FIELDS = 'id,name,size,sha256Checksum,md5Checksum,webViewLink,trashed';
 export type DriveFile = { id: string; name: string; size?: string; sha256Checksum?: string; md5Checksum?: string; webViewLink?: string; trashed?: boolean };
 export type DriveUpload = { itemId: string; name: string; mimeType: string; file: string; sha256: string; folder: string[]; description?: string };
-/** Needs a person: permission withdrawn, or no space left. */
-export class DriveError extends Error {}
+/** Needs a person: permission withdrawn, or no space left. A `StoreError` that asking again does not change. */
+export class DriveError extends StoreError {}
 
 /** Credentials written once by `social:cloud:drive-login`, given to the archive job by Secret Manager as a file. */
 export function driveIdentity(env: NodeJS.ProcessEnv = process.env): () => Promise<Authorize> {

@@ -80,7 +80,7 @@ jobs:
           cache: npm
 
       - name: Install dependencies
-        run: npm ci --no-audit --no-fund
+        run: npm ci --no-audit --no-fund --ignore-scripts
 
       - name: Google identity (no key)
         run: tools/social-engine/cloud/infra/github-auth.sh
@@ -149,7 +149,7 @@ jobs:
           cache: npm
 
       - name: Install dependencies
-        run: npm ci --no-audit --no-fund
+        run: npm ci --no-audit --no-fund --ignore-scripts
 
       - name: Google identity (no key)
         run: tools/social-engine/cloud/infra/github-auth.sh

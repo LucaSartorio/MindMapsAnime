@@ -14,7 +14,7 @@ main() {
   lock="$(git rev-parse HEAD:package-lock.json)"
   git checkout --quiet --detach "$commit"
   git restore --source="$tip" --worktree -- tools/social-engine/{history,catalog,content,publication,analytics}
-  [ "$lock" = "$(git rev-parse HEAD:package-lock.json)" ] || npm ci --no-audit --no-fund
+  [ "$lock" = "$(git rev-parse HEAD:package-lock.json)" ] || npm ci --no-audit --no-fund --ignore-scripts
   echo "✔ code and data of $commit, social state of $tip"
 }
 main "$@"
