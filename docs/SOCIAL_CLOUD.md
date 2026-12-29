@@ -497,7 +497,7 @@ it is archived make the script end with an error; cleanup rules of others in the
 
 Once, in this order, in Cloud Shell. Afterwards nothing is done by hand. **It changes real permissions: the owner decides.**
 
-Before it: a ruleset on `main` ([SECURITY_SEC-01.md](SECURITY_SEC-01.md)). With `SOCIAL_CLOUD_DEPLOY` on, what lands on `main` runs in the project.
+Before it: the rulesets on `main` must be active (pull request and Site CI, no force push). With `SOCIAL_CLOUD_DEPLOY` on, what lands on `main` runs in the project.
 
 1. The code, on the branch that will deploy (after the merge).
 
@@ -655,7 +655,7 @@ All but the last use a Cloud Storage made for the tests: no cloud resource, no c
 - Not verified on the real cloud: automatic retry, deployment, orchestration, permissions, Drive. The tests use stand-ins for Google's services.
 - An archive that stays broken loses nothing, but the bucket grows: it warns every morning from the day it gives up.
 - Who can deploy can reach what the worker and the archiver reach, because it chooses their code. Only `main` can,
-  and today `main` has no ruleset: whoever can write to the repository can push there ([SECURITY_SEC-01.md](SECURITY_SEC-01.md)).
+  and its rulesets are what protects the project: who can merge there, or bypass them, can deploy.
 - Scheduled runs of GitHub can be late, and stop after 60 days without activity in the repository.
 - The daily limit counts runs that have already written their report: runs started in the same second can pass it together.
 - In shadow mode the statuses `scheduled` and `published` are of the same content published by today's production.
