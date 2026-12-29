@@ -1,0 +1,19 @@
+{
+  "template": "characterJourney",
+  "anime": "bleach",
+  "subject": "uryu-ishida",
+  "segment": "part-01",
+  "locale": "en",
+  "hook": "Only real Bleach fans know all these places.",
+  "hookType": "challenge",
+  "hookId": "cj-challenge-1",
+  "cta": "Follow for Part 2.",
+  "ctaType": "follow-next-part",
+  "selection": {
+    "mode": "coldstart",
+    "score": 92,
+    "seed": "feed107:h37cfaf6a:samples0"
+  },
+  "notes": "growth selector (coldstart): coldstart: novelty +22.0, jitter +6.0; +12 main character; +2 format below its target share (45% < 50%)",
+  "$schema": "../../schemas/social-content.schema.json"
+}
