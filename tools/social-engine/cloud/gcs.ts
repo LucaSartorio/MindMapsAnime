@@ -83,6 +83,17 @@ export class GcsStore implements ObjectStore {
     return ((await res.json()) as Resource).generation;
   }
 
+  /** Why nothing can be written in a folder, or null. An upload is opened and cancelled: no object is ever made. */
+  async canWrite(folder: string): Promise<string | null> {
+    const name = this.full(`${folder}/access-check`);
+    const { res } = await this.http.call(`open an upload in ${folder}/`, `${this.origin}/upload/storage/v1/b/${this.options.bucket}/o?uploadType=resumable&name=${encodeURIComponent(name)}`, { method: 'POST' }, { accept: [401, 403, 404] });
+    if (!res.ok) return `${res.status} ${(await res.text()).replace(/\s+/g, ' ').slice(0, 200)}`;
+    const session = res.headers.get('location');
+    // Not cancelled = it ends by itself after a week, empty.
+    if (session && new URL(session).origin === new URL(this.origin).origin) await this.http.once(session, { method: 'DELETE', signal: AbortSignal.timeout(TIMEOUT.small) }, { anonymous: true }).catch(() => undefined);
+    return null;
+  }
+
   /** Resumable upload; the MD5 sent first makes Cloud Storage refuse a file that arrived different. */
   async upload(name: string, file: string, digest: string): Promise<void> {
     const total = statSync(file).size;

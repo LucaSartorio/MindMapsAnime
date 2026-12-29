@@ -50,6 +50,7 @@ submit (a person or the orchestrator)                       Google Cloud
 | `orchestrate.ts`, `schedule.ts` | the two daily videos, hours of Rome |
 | `archive.ts`, `drive.ts` | copies on Google Drive |
 | `cleanup.ts` | the only one that deletes videos from the bucket |
+| `access.ts` | before anything else: is the identity accepted, and has it what it needs? |
 | `compare.ts`, `summary.ts`, `costs.ts`, `metrics.ts`, `log.ts` | two videos side by side, monthly totals and cost, CPU and memory, events |
 | `Dockerfile`, `smoke.sh`, `infra/` | container, its check, Google Cloud commands |
 
@@ -321,6 +322,10 @@ None has a key or a role in the whole project (`infra/setup-automation.sh`).
 | `social-orchestrator` | the orchestrate workflow, from `main` only | start the worker with a request (`run.jobsExecutorWithOverrides`) and the archive as it is (`run.jobsExecutor`: who could change its variables could make it reveal the secret) · read both jobs · read the bucket · write `requests/`, `orchestration/`, `handoff/`, `archive/` · delete in `*/renders/` |
 | `social-archiver` | the archive job | read the bucket · write `archive/` · read the secret `social-drive-oauth` |
 
+The workflows sign in with Google's own action (`google-github-actions/auth`, pinned by commit), then `social:cloud:deploy -- access` checks, before any work and
+without changing anything, that the identity is accepted and has each permission it needs. An error names the step: token of GitHub, STS, impersonation,
+or the permission missing. The name of the project is always given to Google's library: if it had to ask for it, it would need a role in the whole project.
+
 GitHub is recognised by Workload Identity Federation: tokens of this repository (by number, not only by name), branch `main`, and of the
 one workflow that belongs to each account. The registry is shared with the previous infrastructure: `artifactregistry.writer` covers all its
 images, because Google gives this role by registry.
@@ -492,7 +497,7 @@ it is archived make the script end with an error; cleanup rules of others in the
 
 Once, in this order, in Cloud Shell. Afterwards nothing is done by hand. **It changes real permissions: the owner decides.**
 
-Before it: a ruleset on `main` ([SECURITY_SEC-01.md](SECURITY_SEC-01.md)). With `SOCIAL_CLOUD_DEPLOY` on, what lands on `main` runs in the project.
+Before it: the rulesets on `main` must be active (pull request and Site CI, no force push). With `SOCIAL_CLOUD_DEPLOY` on, what lands on `main` runs in the project.
 
 1. The code, on the branch that will deploy (after the merge).
 
@@ -617,7 +622,7 @@ side that reads `handoff/`. `SUBTITLED_DISTRIBUTION_ENABLED` stays `false` until
 | `tests/cloud.test.ts` in `npm run social:validate` | contract, identity, storage, lock, checkpoints, retries, limits, logs, image against configuration | nothing |
 | `npm run social:cloud:test` | whole jobs, damaged and interrupted, SIGTERM, comparison | FFmpeg |
 | `tools/social-engine/cloud/smoke.sh` | the real container with Cloud Run's limits, stop and resume | Docker |
-| `tests/cloud{Transfer,Retry,Deploy,Orchestrate,Archive,Cleanup,Setup}.test.ts`, also in `social:validate` | broken downloads, retries, faults, order of deployments, rollback, hours of Rome, slots, Drive, scripts and workflows | nothing |
+| `tests/cloud{Transfer,Retry,Deploy,Orchestrate,Archive,Cleanup,Setup,Access}.test.ts`, also in `social:validate` | broken downloads, retries, faults, order of deployments, rollback, hours of Rome, slots, Drive, scripts and workflows | nothing |
 | [Tests on the real cloud](#tests-on-the-real-cloud) | the real thing | a project, a small cost, approval |
 
 All but the last use a Cloud Storage made for the tests: no cloud resource, no cost.
@@ -631,6 +636,11 @@ All but the last use a Cloud Storage made for the tests: no cloud resource, no c
 | `… is working on this render` | another run is on it; after a crash the next one waits by itself |
 | `… attempts already failed` | read the last error in `state.json`, fix, submit again |
 | `the installed job does not say its commit yet` | run the workflow "Social cloud deploy" once |
+| `step "GitHub token (OIDC)"` | the job lost `id-token: write` |
+| `step "STS (Workload Identity Federation)"`, or the auth action says `Failed to generate Google Cloud federated token` | the provider refuses the token: state, audience, condition on repository and `main` |
+| `step "impersonation of the service account"` | `roles/iam.workloadIdentityUser` is missing on that account for `attribute.task/deploy` or `/orchestrate` |
+| `step "name of the project (Cloud Resource Manager)"` | the identity is fine: set `PROJECT`. No role is needed |
+| `the identity is accepted, but a permission is missing` | run `infra/setup-automation.sh --apply` again: it adds only what is missing |
 | `job … was changed by somebody else` | somebody changed the job during a deployment: run it again |
 | `vCPU seconds used this month` | look why (`report`), then raise `SOCIAL_CLOUD_MONTHLY_VCPU_SECONDS` |
 | `Google no longer accepts the permission given to Drive` | `drive-login` again; every 7 days = the app is still in "Testing" |
@@ -645,7 +655,7 @@ All but the last use a Cloud Storage made for the tests: no cloud resource, no c
 - Not verified on the real cloud: automatic retry, deployment, orchestration, permissions, Drive. The tests use stand-ins for Google's services.
 - An archive that stays broken loses nothing, but the bucket grows: it warns every morning from the day it gives up.
 - Who can deploy can reach what the worker and the archiver reach, because it chooses their code. Only `main` can,
-  and today `main` has no ruleset: whoever can write to the repository can push there ([SECURITY_SEC-01.md](SECURITY_SEC-01.md)).
+  and its rulesets are what protects the project: who can merge there, or bypass them, can deploy.
 - Scheduled runs of GitHub can be late, and stop after 60 days without activity in the repository.
 - The daily limit counts runs that have already written their report: runs started in the same second can pass it together.
 - In shadow mode the statuses `scheduled` and `published` are of the same content published by today's production.

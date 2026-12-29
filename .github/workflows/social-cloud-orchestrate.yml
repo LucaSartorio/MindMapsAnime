@@ -42,7 +42,6 @@ jobs:
       id-token: write
     env:
       PROJECT: ${{ vars.GCP_PROJECT }}
-      PROVIDER: ${{ vars.GCP_WORKLOAD_PROVIDER }}
       SERVICE_ACCOUNT: social-orchestrator@${{ vars.GCP_PROJECT }}.iam.gserviceaccount.com
       # The variable is the limit: by hand a run can only do less.
       MODE: ${{ vars.SOCIAL_CLOUD_ORCHESTRATE == 'shadow' && (inputs.mode || 'shadow') || 'dry-run' }}
@@ -66,7 +65,14 @@ jobs:
         run: npm ci --no-audit --no-fund --ignore-scripts
 
       - name: Google identity (no key)
-        run: tools/social-engine/cloud/infra/github-auth.sh
+        uses: google-github-actions/auth@9f7340860df7cdfaba9f643d21e26ff0024a5e77 # v3.1.0
+        with:
+          project_id: ${{ vars.GCP_PROJECT }}
+          workload_identity_provider: ${{ vars.GCP_WORKLOAD_PROVIDER }}
+          service_account: ${{ env.SERVICE_ACCOUNT }}
+
+      - name: Is the identity accepted, and may it do what follows
+        run: npm run --silent social:cloud:deploy -- access --task orchestrate
 
       # Requests are written with the code and data of the installed image, never with a newer commit.
       - name: Commit of the installed image

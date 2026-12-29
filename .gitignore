@@ -27,6 +27,9 @@ dist-ssr
 *.sln
 *.sw?
 
+# Identity file of google-github-actions/auth (only on GitHub runners, removed at the end of the job)
+gha-creds-*.json
+
 # Build artifacts
 .cache
 .parcel-cache
