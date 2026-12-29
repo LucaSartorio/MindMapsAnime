@@ -243,13 +243,14 @@ export class Publisher {
     const { handoff: h, state, slot, lease } = run;
     const { provider } = this.o;
     this.fromHistory(run, false);
+    const allowed = this.inOrder(h, NETWORKS, run);
     if (!provider) return this.save(run, state.status, `begun by ${state.publisher}, which is not available now: look at the planner`, true);
     const span = minutes(12 * 60);
     const look = () => provider.planner(new Date(slot.publish.getTime() - span), new Date(slot.publish.getTime() + span));
     // Without an answer of the planner nothing is created: an error here ends the slot for this tick.
     const planner = await look();
     const manifest = this.checked(buildReelManifest({
-      handoff: h, revision: Math.max(1, state.revision), area: areaOf(this.o.mode), blockedBy: this.conflicts(h, slot), networks: this.inOrder(h, NETWORKS, run), videoInDrive: null,
+      handoff: h, revision: Math.max(1, state.revision), area: areaOf(this.o.mode), blockedBy: this.conflicts(h, slot), networks: allowed, videoInDrive: null,
       cover: await this.cover(slot.id, true), coverExpected: false, fallbackInDrive: null, confirm: [],
     }));
     for (const post of manifest.posts) for (const n of post.networks) state.targets[n] ??= { status: 'waiting', idempotencyKey: post.idempotencyKeys[n]!, attempts: 0, askedAt: null, at: null, id: null, uuid: null, plannerUrl: null, publicUrl: null, error: null, source: null };
@@ -258,7 +259,14 @@ export class Publisher {
     const occupied = this.occupied(run, manifest, planner);
     const waiting = (post: PostPlan) => post.networks.filter((n) => state.targets[n]!.status === 'waiting' || (state.targets[n]!.status === 'asking' && now.getTime() - Date.parse(state.targets[n]!.askedAt!) >= PUBLISHER_LIMITS.settleMs));
     const open = manifest.posts.filter((p) => waiting(p).length);
-    if (!open.length) return this.finish(run);
+    // Networks where the part before is not out are not in the manifest: without this they would look done.
+    const held = NETWORKS.filter((n) => !allowed.includes(n) && !DONE.includes(state.targets[n]?.status ?? 'waiting'));
+    const end = () => {
+      if (!held.length) return this.finish(run);
+      const late = this.now().getTime() > slot.publish.getTime() - minutes(PUBLICATION_LIMITS.lastMinutes);
+      return this.save(run, late ? 'missed' : 'blocked', `${held.join(', ')}: the part before is not out${late ? '. Nothing is published late without a person' : ''}`, late);
+    };
+    if (!open.length) return end();
     if (this.off) return this.save(run, 'withdrawn', `publishing is switched off: not scheduled on ${open.flatMap(waiting).join(', ')}`);
     if (now.getTime() > slot.publish.getTime() - minutes(PUBLICATION_LIMITS.lastMinutes)) {
       for (const p of open) for (const n of waiting(p)) Object.assign(state.targets[n]!, { status: 'missed', error: 'not scheduled in time' });
@@ -314,7 +322,7 @@ export class Publisher {
       await this.save(run, 'open', `${networks.map((n) => `${n} ${state.targets[n]!.status}`).join(', ')}`);
     }
     await this.receipts(run);
-    return this.finish(run);
+    return end();
   }
 
   /** Our posts in the planner: known by their uuid, or by network, hour and words. */
@@ -402,6 +410,8 @@ export class Publisher {
         if (t.uuid && p.providerPostUuid && t.uuid !== p.providerPostUuid) this.alertOnce(run, `two-${p.platform}`, `${p.platform}: the receipts name another post (${p.providerPostUuid}, ours is ${t.uuid}): there may be two`);
         continue;
       }
+      // The planner is read at every run, history learns later: it never takes back what was seen of the same post.
+      if (t?.source === 'planner' && p.status !== 'published' && ['failed', 'review'].includes(t.status) && t.uuid === p.providerPostUuid) continue;
       targets[p.platform] = { status: p.status, idempotencyKey: t?.idempotencyKey ?? '', attempts: t?.attempts ?? p.attempts, askedAt: t?.askedAt ?? null, at: p.publishedAt ?? p.scheduledAt, id: p.providerPostId, uuid: p.providerPostUuid, plannerUrl: p.plannerUrl, publicUrl: p.publicUrl, error: p.lastError, source: t?.source === 'planner' ? 'planner' : 'receipts' };
     }
     // No receipt can speak of Threads. With the same words it is in the post of Instagram, and the receipt is about both.
