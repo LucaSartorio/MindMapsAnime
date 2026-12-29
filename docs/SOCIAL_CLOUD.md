@@ -4,18 +4,28 @@ One container that makes one finished video from one request: original render, v
 runs the engine that already exists ([render](SOCIAL_ENGINE.md), [script](SOCIAL_NARRATION_CONTRACT.md), [voice and
 subtitles](SOCIAL_MEDIA_ENGINE.md)); this layer only adds what a machine that can disappear needs.
 
-> **State: prepared and tested on a local machine, not deployed.** Nobody has run it on Google Cloud yet, no resource has been
-> created, and production still renders on GitHub Actions. The two lanes that exist (`shadow`, `benchmark`) are for tests.
+> **State (2026-12-28).** The worker is installed on Google Cloud (`europe-west1`) and has made real videos that the owner approved
+> ([Measurements](#measurements)). Deployment, orchestration and archive are written and tested with stand-ins, **not yet switched on**:
+> [Switch on](#switch-on). Production still renders on GitHub Actions; the two lanes that exist (`shadow`, `benchmark`) are for tests.
 
 - [How it works](#how-it-works) · [Request](#request) · [Storage](#storage) · [Failures](#failures) · [Container](#container)
+- [Deployment](#deployment) · [Orchestration](#orchestration) · [Archive on Google Drive](#archive-on-google-drive) · [Identities](#identities)
 - [Configuration](#configuration) · [Quality](#quality) · [Measurements](#measurements) · [Costs](#costs)
-- [Set up Google Cloud](#set-up-google-cloud) · [Shadow test](#shadow-test) · [Activation and rollback](#activation-and-rollback)
+- [Set up Google Cloud](#set-up-google-cloud) · [Switch on](#switch-on) · [Tests on the real cloud](#tests-on-the-real-cloud) · [Rollback](#rollback)
 - [Security](#security) · [Tests](#tests) · [Troubleshooting](#troubleshooting) · [Limits](#limits)
 
 ## How it works
 
 ```
-submit (person or, later, a workflow)                       Google Cloud
+main ──(something a video depends on changed)──► Social cloud deploy ──► image by digest ──► Cloud Run job
+catalog/next.json ──► Social cloud orchestrate (Rome time) ──► request ──► Cloud Run job ──► result ──► hand-off document
+                                                                                              └──► social-archive ──► Google Drive
+```
+
+One run of the worker:
+
+```
+submit (a person or the orchestrator)                       Google Cloud
   content JSON ─► request with hashes ─► bucket ─► Cloud Run job, one request each
                                                    1 check request, data, machine, daily limit
                                                    2 lock the render, bring back finished stages
@@ -33,8 +43,14 @@ submit (person or, later, a workflow)                       Google Cloud
 | `job.ts` | the whole run and its report |
 | `render.ts` | starts `social:render:queue` for one content in a private folder |
 | `checkpoint.ts`, `lease.ts` | finished stages, lock |
-| `store.ts`, `gcs.ts` | folder or Cloud Storage bucket, same interface |
-| `compare.ts`, `summary.ts`, `metrics.ts`, `log.ts` | two videos side by side, monthly totals, CPU and memory, events |
+| `errors.ts`, `fault.ts` | which failures are worth another attempt, test faults |
+| `store.ts`, `gcs.ts`, `http.ts`, `resumable.ts` | folder or Cloud Storage bucket, same interface; calls to Google with limits and pauses |
+| `fetch.ts` | results to a computer, and where the time goes |
+| `fingerprint.ts`, `deploy.ts`, `google.ts` | does a commit need a new image, install, roll back |
+| `orchestrate.ts`, `schedule.ts` | the two daily videos, hours of Rome |
+| `archive.ts`, `drive.ts` | copies on Google Drive |
+| `cleanup.ts` | the only one that deletes videos from the bucket |
+| `compare.ts`, `summary.ts`, `costs.ts`, `metrics.ts`, `log.ts` | two videos side by side, monthly totals and cost, CPU and memory, events |
 | `Dockerfile`, `smoke.sh`, `infra/` | container, its check, Google Cloud commands |
 
 **The repository stays the only source of truth.** The worker reads a request and writes a results folder. It does not
@@ -77,20 +93,22 @@ There is no field for a command, a path, a destination or a secret.
 | Lock and "write only if unchanged" | yes, atomic | no |
 | Checksum on arrival | MD5 checked by the service, SHA-256 kept with the file | MD5 readable after |
 | Interrupted upload goes on | yes | yes |
-| Automatic deletion after N days | yes | no |
 | Same region as the job | yes, transfer free | no |
 
-Drive can still receive a copy of the approved videos for people, as a later step that reads from the bucket.
+Drive receives the finished files, to be kept: [Archive on Google Drive](#archive-on-google-drive).
 
 ```
 requests/<id>.json
 <lane>/renders/<video name>/<key>/
-  source/…              original video, manifest, script, timeline, cover: never deleted or replaced
+  source/…              original video, manifest, script, timeline, cover: never replaced
   media/…               audio, subtitles, derivatives, reports (names in SOCIAL_MEDIA_ENGINE.md)
   state.json            finished files with their SHA-256, attempts, last outcome
   lock.json             only while a worker is on it
   result.json           only when everything is finished and valid: every file with its SHA-256
 <lane>/executions/<day>/<request>.<execution>.<attempt>.json     report of each run
+deployments/…             one record per installed image
+orchestration/<mode>/…    one record per slot        handoff/<mode>/…    what may be published, when, with which words
+archive/…                 pending/ and done/ items, files made elsewhere, reports
 ```
 
 `<key>` comes from the render id and the input hashes: another version of the data gets another folder and never overwrites this
@@ -98,14 +116,33 @@ one. Two requests for the same input share the folder, and the second finds the 
 
 **`result.json` is the only sign that a video may be used.** It is removed before a stage is made again, and written last.
 
+### What is deleted, and when
+
+A rule by age can't know whether a video is in Drive. So **no lifecycle rule covers videos**: `infra/lifecycle.json` deletes only small records (requests,
+slots, hand-offs, reports), after a year. Videos are deleted by `cleanup.ts`, run by the orchestrator between the two daily videos, and only
+if the archive is on. A folder goes when all of this is true:
+
+- nothing in it has changed for 30 days;
+- every validated version is in Drive, same SHA-256, for at least 7 days, and nothing of it still waits for the archive;
+- no slot is working on it, and its lock could be taken;
+- if it was meant for the public, the receipts say it is published on every platform. In shadow mode nothing is meant for the public.
+
+Attempts that never finished go after 30 quiet days. **Any doubt keeps the folder** and the run says why. If the archive is off, broken or full, or GitHub
+is silent, nothing is deleted: the bucket grows by about 2 GB a month ($0.05) and no video is lost. Files are deleted only if they are still the ones that
+were looked at, and Cloud Storage keeps them 7 more days (soft delete). Videos made by hand are not in the archive, so they stay until a person deletes them.
+
+```bash
+npm run social:cloud -- cleanup --dry-run --store gs://<bucket>
+```
+
 ## Failures
 
 | Code | Meaning | Again? |
 | --- | --- | --- |
 | 0 | done, every check passed | nothing to do |
-| 1 | malfunction, storage unreachable, render busy, daily limit reached | yes |
+| 1 | malfunction, storage unreachable, render busy, daily limit reached | yes, up to the limits below |
 | 2 | wrong command | no |
-| 3 | request refused: changed, other data, missing file, machine too small, 3 failed attempts | no |
+| 3 | request refused: changed, other data, missing file, machine too small, too many failed attempts | no |
 | 4 | content blocked: the voice does not fit, subtitles not reliable | no |
 | 5 | checks failed | no |
 | 143 | stopped | yes |
@@ -114,16 +151,29 @@ one. Two requests for the same input share the folder, and the second finds the 
   The next attempt downloads them, checks each SHA-256 and goes on. A missing or damaged file makes only its stage run again.
 - **Cloud Run repeats every failed task**, also when it is useless: for codes 2-5 the second attempt with the same image finds
   the outcome in `state.json` and answers it again in a second.
-- **At most 3 attempts per request** (`SOCIAL_CLOUD_MAX_ATTEMPTS`), then a person must look. Kills without a word (out of memory)
-  count too.
+- **Each failure has a class** (`errorClass` in the report). `temporary`: storage, network, busy render, full disk. `permanent`: codes 2-5.
+  `unknown`: anything else, tried again because a browser can stumble.
+- **At most 5 attempts per video in all, not per execution** (`SOCIAL_CLOUD_MAX_ATTEMPTS`), counted in `state.json`: the 3 of Cloud Run and 2 of a second
+  execution; the sixth start is refused before any work. A request written again for a new image keeps the count (`--attempts-before`). The same unknown error 3 times in a row, or 3 kills without a word (out of memory), end it earlier. Then a person must look.
+- **Pauses**: Cloud Run starts again at once, so the worker itself waits about 10, then 20 seconds before a second and third attempt.
 - **At most 20 runs per lane and day** (`SOCIAL_CLOUD_MAX_RUNS_PER_DAY`). At the limit the job fails and names the video that was
   not made: a limit never becomes a missing video nobody notices.
-- **One worker per render.** The lock is a conditional write: only one wins. It lasts 5 minutes and is renewed every minute; a dead
-  worker is replaced when it expires, or at once by the next attempt of the same execution. A worker that lost it stops writing.
+- **One worker per render.** The lock is a conditional write: only one wins. It lasts 5 minutes and is renewed every minute. The
+  next attempt of the same execution takes it at once; another execution waits: a lock that is renewed has a living owner and the
+  second worker leaves, one that is not is taken when it expires. A worker that lost it stops writing.
 - **Storage errors** 408, 429, 5xx and broken connections: 6 attempts with growing pauses; an upload goes on from the last byte
   received. 401, 403, 404 fail at once.
 - **SIGTERM** (Cloud Run gives 10 seconds): programs stopped, outcome and report written, lock freed, exit 143.
+- **Downloads have no total time limit, only a limit on silence** (60 seconds). What has arrived stays in a `.partial` file: a
+  broken connection, or the same command after a stop, goes on from the last byte.
 - **Never a silent or partial video instead.** Without a valid voice there is no `result.json`.
+
+### Faults on purpose
+
+To see that Cloud Run really starts again. `SOCIAL_CLOUD_FAULT=<error|crash|permanent>@<render|voice|audio|narrated|subtitles|final|validate>[#attempts]`,
+given to **one execution**: it fails after that stage is saved, on the first attempt (or the first `#n`). It changes no file, setting or
+check. It exists only in the test lanes and only for requests sent by hand: in any other lane, and for a video of the day, the variable is ignored with a warning,
+even if somebody left it in the job. The report says which fault was armed.
 
 ### Logs and reports
 
@@ -134,8 +184,9 @@ One JSON object per line: `severity`, `message`, `job`, `execution`, `attempt`, 
 resource.type="cloud_run_job" jsonPayload.renderId="character-journey:naruto:itachi-uchiha@en"
 ```
 
-Each attempt also leaves `cloud-job-report/1` (phases, transfers, peak memory, seconds × machine). Totals of a month, with
-failures, retries and runs that never ended:
+Each attempt also leaves `cloud-job-report/1` (phases, transfers, peak memory, seconds × machine, attempts so far, pause, class of the
+error). Totals of a month, with failures, retries, runs that never ended, consumption next to the free quota, bytes in the bucket and
+cost at list price:
 
 ```bash
 npm run social:cloud -- report --store gs://<bucket> --month 2026-12
@@ -165,6 +216,115 @@ companies). The image is for private use: before giving it to others, GPL source
 Not done, on purpose: the browser bundle is built again in each run. Keeping Webpack's cache in the image would save about
 15 seconds a run but add 557 MB of files.
 
+## Deployment
+
+`.github/workflows/social-cloud-deploy.yml`. Nobody updates the job by hand: a world, a character, an asset, a package or a change of
+the engine that lands on `main` becomes an image.
+
+1. **Plan.** `fingerprint.ts` makes one hash of everything a video depends on: the files `Dockerfile.dockerignore` lets in, and of `src/`
+   only what the engine reaches by following the imports (456 files of 879 today). Same hash as the installed image: nothing to do. So a page of
+   the site, a document or the daily state commits build nothing. An import that can't be followed is an error, never a guess.
+2. **Check**, without any access to Google Cloud: `social:validate`.
+3. **Build, try, push** (`infra/build.sh`): image of that commit, then `smoke.sh` makes a real video in it with the limits of Cloud Run,
+   then the same layers are pushed. Unchanged layers come from the cache of GitHub, never from the registry: downloading from Google costs. In a local test a change
+   of data took 52 seconds, 0 MB downloaded and 9 MB more in the registry; a change of packages 270 MB more; from nothing 7 minutes and 1 GB.
+4. **Install** by digest, never by tag, only if the job still is the one that was read (`etag`). Commit, fingerprint and the image before are
+   labels and annotations of the job itself. The archive job follows.
+5. **One dry run** on Cloud Run. If it fails, the image before comes back and the workflow is red.
+
+| | |
+| --- | --- |
+| Two at once | one workflow at a time; the last one waiting contains the others |
+| Late or out of order | refused: the installed commit must be an ancestor of the new one |
+| A run that failed or never started | repaired by the run of every night |
+| Which image is installed | labels `source-commit`, `image-fingerprint` of the job · `deployments/` in the bucket · `npm run social:cloud:deploy -- status` |
+
+**Commit of the request = commit of the image, always.** When `main` moves and the image stays, requests are written from the *installed*
+commit: the orchestrator reads it from the job and puts its checkout there (`infra/at-installed.sh`), with the social state of `main` on
+top. The fingerprint only decides when to build; the four hashes of each request are still checked by the worker.
+
+## Orchestration
+
+`.github/workflows/social-cloud-orchestrate.yml` runs `orchestrate.ts` a few times before each video. Each run does the next step and ends;
+a late or lost run is made up by the next, so nothing waits and nothing is always on.
+
+| Slot | Chosen and started from | Last start | Publication |
+| --- | --- | --- | --- |
+| morning | 05:30 | 08:30 | 09:00 |
+| evening | 16:00 | 19:30 | 20:00 |
+
+Hours of `Europe/Rome`; summer time comes from the time zone database. The image post of 14:00 keeps its own flow.
+
+- **What**: `catalog/next.json`, the decision of the growth engine, checked like a pull request of the daily agent; in backlog, the video already chosen.
+  No second selection, no AI service.
+- **Once**: one record per slot (`orchestration/<mode>/<date>-<slot>.json`), written only if nobody has. The same video is never in two slots.
+- **Status**: `planned → running → rendered → ready → scheduled → published`, or `failed`, `missed`. `rendered`: the worker finished. `ready`: every
+  file found again with its size and hash, hand-off document written. `scheduled` and `published` are only read from the receipts in the repository.
+- **Recovery**: an execution that ends without a result is started once more and goes on from the last finished stage. If the answer of Cloud
+  Run is lost, the execution is found by the report it writes when it starts; only after 10 minutes without a sign another one is started. A permanent error
+  ends the slot at once.
+- **Missed**: a slot nobody looked at, even days ago because GitHub was silent, is recorded as `missed` with an alert (up to 3 days back). It is not made late: its
+  content is still the next choice and goes to the next slot. Slots from before the first run are not counted.
+- **Limits**: 2 executions per slot, 60,000 vCPU-seconds a month over all lanes (`SOCIAL_CLOUD_MONTHLY_VCPU_SECONDS`), then nothing starts.
+- **Alerts**: a slot that failed, was missed or has nothing valid makes the workflow red, and GitHub writes to the owner.
+
+| Mode | |
+| --- | --- |
+| `dry-run` | says what it would do; writes nothing, starts nothing |
+| `shadow` | makes the videos next to today's production. The hand-off always says `publishable: false` |
+
+There is no production mode. The next phase needs one, with its lane, its retention rule and the publishing side that reads
+`handoff/` (`cloud-handoff/1`: video, cover, words for each platform, instant of publication).
+
+**Why GitHub Actions and not Cloud Scheduler**: the decision is in the repository, the state it needs is there, and it needs no
+service that stays on. Its runs can be late: that is why there are eleven for the morning and twelve for the evening. A Cloud Scheduler
+would still have to call something that reads the repository.
+
+## Archive on Google Drive
+
+Cloud Storage is where the work happens; Drive is where finished files are kept. The job `social-archive` (same image, 1 vCPU, 1 GiB) copies them.
+
+```
+AniMapVerse Social/2026-12/Reels/                                   the version with voice, the one meant to be distributed
+                           Reels with subtitles (not distributed)/   validated, kept apart: being here allows nothing
+                           Covers/  Image posts/  Receipts/
+AniMapVerse Social/Test/…                                            everything made in shadow mode
+```
+
+- **Once**: an item is named after its content (`archive/pending/` → `archive/done/`, with file id, address, MD5). The id of the Drive file is
+  taken before the upload, so a lost answer, a stop, or an upload whose result could not be written down never makes a second copy: the next run finds it. A copy the
+  owner deleted before it was written down is made again with a new id; one deleted later is not.
+- **Checked**: SHA-256 before the upload, and again on what Drive says it holds.
+- **Errors stay here**: 10 attempts, from 15 minutes to a day apart. A video is never made again, and nothing about its publication changes. No
+  permission or no space: it stops and says so, using up no attempt.
+- **Covers and image posts** are made outside the engine: whoever makes them hands them over with
+
+  ```bash
+  npm run social:cloud -- archive-add --store gs://<bucket> --kind cover --render-id <id> --date 2026-12-28 --file cover.png --area production
+  ```
+
+  (`--kind post` for the image of 14:00). Today nobody calls it: it is a step of the next phase.
+
+**Why the permission of a person.** A service account has no storage space of its own in Drive, and a folder shared with it does not change that; the
+ways around are a Shared Drive or acting for a user, and both need Workspace. So the owner gives permission once
+(OAuth, `drive.file`: the program sees only the files it made). **No existing folder is in the repository or visible to this permission**, so the
+archive makes its own top folder; the owner can move or rename it, it is found again by a hidden mark.
+
+## Identities
+
+None has a key or a role in the whole project (`infra/setup-automation.sh`).
+
+| Service account | Used by | May |
+| --- | --- | --- |
+| `social-media-worker` | the worker | objects of the bucket |
+| `social-deployer` | the deploy workflow, from `main` only | push to the registry (`artifactregistry.writer`) · change our two jobs (`run.developer` on them) · act as worker and archiver (`iam.serviceAccountUser` on them) · write `deployments/`, `requests/` |
+| `social-orchestrator` | the orchestrate workflow, from `main` only | start the worker with a request (`run.jobsExecutorWithOverrides`) and the archive as it is (`run.jobsExecutor`: who could change its variables could make it reveal the secret) · read both jobs · read the bucket · write `requests/`, `orchestration/`, `handoff/`, `archive/` · delete in `*/renders/` |
+| `social-archiver` | the archive job | read the bucket · write `archive/` · read the secret `social-drive-oauth` |
+
+GitHub is recognised by Workload Identity Federation: tokens of this repository (by number, not only by name), branch `main`, and of the
+one workflow that belongs to each account. The registry is shared with the previous infrastructure: `artifactregistry.writer` covers all its
+images, because Google gives this role by registry.
+
 ## Configuration
 
 | | |
@@ -172,8 +332,20 @@ Not done, on purpose: the browser bundle is built again in each run. Keeping Web
 | `SOCIAL_CLOUD_STORE` | `gs://bucket[/folder]` or an absolute folder |
 | `SOCIAL_CLOUD_REQUEST` | request to run, set at each execution |
 | `SOCIAL_RENDER_CONCURRENCY`, `SOCIAL_MEDIA_THREADS` | browser tabs and threads: the number of vCPUs |
-| `SOCIAL_CLOUD_MAX_RUNS_PER_DAY`, `SOCIAL_CLOUD_MAX_ATTEMPTS` | limits, 20 and 3 |
+| `SOCIAL_CLOUD_MAX_RUNS_PER_DAY`, `SOCIAL_CLOUD_MAX_ATTEMPTS` | limits, 20 and 5 |
+| `SOCIAL_CLOUD_FAULT` | test fault, for one execution |
+| `SOCIAL_DRIVE_CREDENTIALS` | file with the permission on Drive, mounted from Secret Manager in the archive job |
 | `SOCIAL_LOG_FORMAT=json` | events for Cloud Logging (set in the image) |
+
+Variables of the GitHub repository (names, not secrets):
+
+| | |
+| --- | --- |
+| `GCP_PROJECT`, `GCP_WORKLOAD_PROVIDER` | printed by `setup-automation.sh` |
+| `SOCIAL_CLOUD_DEPLOY` | `on`: deployments are automatic |
+| `SOCIAL_CLOUD_ORCHESTRATE` | `dry-run` or `shadow`; anything else: off |
+| `SOCIAL_CLOUD_ARCHIVE` | `on`: ready videos go to Drive |
+| `SOCIAL_CLOUD_MONTHLY_VCPU_SECONDS` | optional, instead of 60,000 |
 
 **Recommended: 2 vCPU, 4 GiB, everything in one job.** Compared on the same machine:
 
@@ -220,7 +392,20 @@ picture differs because colours and logo changed in the meantime.
 
 ## Measurements
 
-2026-12-28, 4-core Xeon 2.1 GHz, the container limited to the CPU and memory shown, swap off, files in memory. **Not Google Cloud.**
+**On Google Cloud**, `europe-west1`, 2 vCPU · 4 GiB, commit 842c682, given by the owner on 2026-12-28:
+
+| Video | Whole job | Checks | Lowest frame |
+| --- | --- | --- | --- |
+| Itachi | 217.96 s | 28 of 28 | 46.9 dB |
+| Goku part 1 | 276.74 s | 28 of 28 | 45.8 dB |
+| Mikasa vs Noelle | 175.76 s | 28 of 28 | 44.9 dB |
+| Orihime, guess | 217.91 s | 28 of 28 | 51.7 dB |
+
+All four watched and approved by the owner. Also seen there: two renders at once; the same request again in 4.62 s without uploads; stopped
+before and after the first checkpoint, then finished by a second execution started by hand (Goku part 3: render 111 s, stopped with 143, then 68.57 s
+with the render from the checkpoint and the same SHA-256). **Not seen yet: Cloud Run starting again by itself** ([how to](#tests-on-the-real-cloud)).
+
+**On a local machine**, 2026-12-28, 4-core Xeon 2.1 GHz, the container limited to the CPU and memory shown, swap off, files in memory. **Not Google Cloud.**
 Time = life of the process; the start of the container is not in it.
 
 | Video, 2 vCPU · 4 GiB, from nothing | Render | Voice | Final | Checks | Whole job | CPU | Highest memory | Saved |
@@ -243,131 +428,183 @@ On 4 vCPU · 8 GiB: Itachi 91 s (2,537 MiB), Choso 88 s (2,509 MiB).
 
 ## Costs
 
-**List prices read on 2026-12-28** ([Cloud Run](https://cloud.google.com/run/pricing), [Cloud
-Storage](https://cloud.google.com/storage/pricing), [Artifact Registry](https://cloud.google.com/artifact-registry/pricing)), US dollars,
-region us-central1, no tax. Prices change: read them again before deciding.
+**List prices read on 2026-12-28**, US dollars, `europe-west1`, no tax. They change: read them again before deciding. In the code: `costs.ts`.
 
 | | Price | Free each month |
 | --- | --- | --- |
-| Cloud Run Jobs, CPU | $0.000018 per vCPU-second | 240,000 vCPU-seconds |
+| [Cloud Run](https://cloud.google.com/run/pricing) Jobs, CPU | $0.000018 per vCPU-second | 240,000 vCPU-seconds |
 | Cloud Run Jobs, memory | $0.000002 per GiB-second | 450,000 GiB-seconds |
-| Minimum per run | 1 minute | |
-| Storage, Standard | about $0.020 per GB and month | 5 GB, only us-central1, us-east1, us-west1 |
-| Storage, writes / reads | $0.005 / $0.0004 per 1,000 | 5,000 / 50,000, same regions |
-| Download from Google | $0.12 per GB | 100 GB from North America |
-| Artifact Registry | $0.10 per GB and month | 0.5 GB |
+| [Cloud Storage](https://cloud.google.com/storage/pricing), Standard | $0.020 to $0.025 per GB and month (the sources disagree on Belgium; the higher one is used) | **none in Europe**: the 5 GB are only for us-central1, us-east1, us-west1 |
+| Cloud Storage, writes / reads | $0.005 / $0.0004 per 1,000 | none in Europe |
+| [Artifact Registry](https://cloud.google.com/artifact-registry/pricing) | $0.10 per GB and month | 0.5 GB |
+| [Secret Manager](https://cloud.google.com/secret-manager/pricing) | $0.06 per version | 6 versions, 10,000 reads |
+| Cloud Scheduler | $0.10 per job | 3 jobs; **we use none** |
+| GitHub Actions | | free for public repositories, as this one is |
+| Cloud Build | | not used |
+| From Cloud Run to Drive | listed as free [between Google Cloud machines and Google products](https://cloud.google.com/vpc/network-pricing) | |
+| From Google to a computer (`fetch`), or to GitHub | about $0.12 per GB | the 100 GB are only from North America |
 
-**The free quota belongs to the billing account**, not to the project: what other projects use is no longer there.
+The free quota belongs to the **billing account**: what other projects use is no longer there. It is permanent; promotional credits
+are another thing, and end.
 
-**Projection** from the measured times + 20 s for the start of the container (assumed). Per video: 150 s on average, 186 s for the
-heaviest.
+**62 videos, 62 covers and 31 image posts a month**, from the real runs of the owner (28,009 vCPU-seconds, 56,048 GiB-seconds, 2.1 GB):
 
-| Videos per month | vCPU-s | GiB-s | Free quota used | At list price |
-| --- | --- | --- | --- | --- |
-| 60 | 18,000 | 36,000 | 8% | $0.40 |
-| 62 | 18,600 | 37,200 | 8% | $0.41 |
-| 62, 10% repeated from the start | 20,460 | 40,920 | 9% | $0.45 |
-| 62, 25% repeated from the start | 23,250 | 46,500 | 10% | $0.51 |
-| 62, all like the heaviest, 25% repeated, a CPU twice as slow | 57,660 | 115,320 | 26% | $1.27 |
-| 62 on 4 vCPU · 8 GiB (98 s) | 24,300 | 48,610 | 11% | $0.53 |
+| | At list price | If only this project uses the free quota |
+| --- | --- | --- |
+| Worker | $0.62 | $0.00 (12% of the quota) |
+| Archive, about 2 minutes a day on 1 vCPU · 1 GiB (assumed) | $0.07 | $0.00 |
+| Bucket, 30 days: 2.1 GB, and 7 more days of deleted files (0.5 GB) | $0.07 | $0.07 |
+| Writes, lists and reads, about 20,000 and 100,000, orchestrator and cleanup included (assumed) | $0.14 | $0.14 |
+| Artifact Registry, 2.6 GB: installed image 1.0, data versions of 14 days 0.1, two changes of packages 0.5, one image made from nothing 1.0 | $0.26 | $0.21 |
+| 30 deployments: one dry run each on Cloud Run, a minute at 2 vCPU · 4 GiB | $0.08 | $0.00 |
+| 30 builds and 750 runs of the orchestrator on GitHub Actions; the layers in its cache (1.7 GB of 10) | $0.00 | $0.00 |
+| Secret | $0.06 | $0.00 |
+| **Total** | **about $1.30** | **about $0.42** |
 
-| Kept in the bucket, 33 MB a video | Size | List price a month | After the free 5 GB |
-| --- | --- | --- | --- |
-| 30 days | 2 GB | $0.04 | $0.00 |
-| 90 days | 6 GB | $0.12 | $0.02 |
-| 365 days | 25 GB | $0.49 | $0.39 |
+An estimate, not a bill, and not zero. One deployment a day is assumed; its sizes were measured on a local registry. Keeping a digest for the rollback costs only the
+layers no other image has: about $0.001 a month for a change of data, $0.10 for a whole image. If the repository became private, GitHub's minutes would no
+longer be free. A video that can't be archived adds its megabytes until it is. Covers and image posts cost only their space. Space in the owner's Drive: about 1 GB a month for the
+versions with and without subtitles (assumed: 7 to 8 MB each); a free Drive has 15 GB in all.
 
-Deleted objects stay 7 more days by default (soft delete), about 0.5 GB. Image: 1.0 GB, more versions share most of it: about $0.06
-a month after the free 0.5 GB. Downloading every result: 2 GB, $0.24 at list price, inside the free 100 GB. Writes: about 50 a
-video, 3,000 a month. Logs: a few MB, 50 GB free.
+What keeps it there without touching quality: finished work is never repeated · 5 attempts per request, 20 runs a day, 2 executions per slot,
+60,000 vCPU-seconds a month for the orchestrator (at most $1.32 at list price) · videos deleted after 30 days, once they are in Drive ([when](#what-is-deleted-and-when)), records after a year · images deleted after 14 days, never the installed one, the one of the rollback and the last five
+(`infra/cleanup-policy.json`; a running execution lasts at most 45 minutes, on an image that was just installed).
 
-**Expected bill for 62 videos kept 30 days: about $0.80 a month at list price; about $0.06, the image, if the free quotas are not
-used by anything else.** It is an estimate until a real run is measured, and it is not zero. Nothing has been spent so far.
-
-What keeps it there without touching quality: one attempt never repeats finished work, useless retries end in a second, at most 3
-attempts and 20 runs a day (at the worst, 20 heaviest videos every day use 230,640 vCPU-seconds and 461,280 GiB-seconds: about
-the whole free quota, $0.02 over it), same region for
-job and bucket, old images removed.
+**Budget alert**: Console › Billing › Budgets & alerts › Create budget, this project, for example $3 a month, alerts at 50, 90 and 100%. It only
+warns: it stops nothing.
 
 ## Set up Google Cloud
 
-By a person with access to the project. **1 changes nothing; 2 creates resources and needs the owner's approval.**
+By a person with access to the project. Every script prints its commands and does nothing without `--apply`; again = completes what is missing.
 
-1. Inventory. Read-only; the output names accounts and resources, so keep it private.
+| `cloud/infra/` | |
+| --- | --- |
+| `audit.sh` | inventory, read-only. The output names accounts and resources: keep it private |
+| `setup.sh` | registry, bucket, worker, image, job. **Already done** for the project in use |
+| `setup-automation.sh` | access for GitHub, three identities, secret, deletion and cleanup rules, archive job |
+| `settings.sh` | names; each can be replaced from the environment |
+
+Jobs, schedulers and images of the previous infrastructure are never touched. Deletion rules already on the bucket are never replaced without
+`REPLACE_LIFECYCLE=yes`, except the one an earlier `setup.sh` could write (`RETENTION_DAYS`), which deleted videos by age. Rules that could delete a video before
+it is archived make the script end with an error; cleanup rules of others in the registry stay next to ours.
+
+## Switch on
+
+Once, in this order, in Cloud Shell. Afterwards nothing is done by hand. **It changes real permissions: the owner decides.**
+
+Before it: a ruleset on `main` ([SECURITY_SEC-01.md](SECURITY_SEC-01.md)). With `SOCIAL_CLOUD_DEPLOY` on, what lands on `main` runs in the project.
+
+1. The code, on the branch that will deploy (after the merge).
 
    ```bash
-   PROJECT=<project> tools/social-engine/cloud/infra/audit.sh inventory.txt
-   ```
-
-   Look for: a worker or image that already exists, a bucket to reuse, who has Owner or Editor, keys created by hand, other projects
-   on the same billing account (they share the free quota).
-
-2. Commands that would run, then the real run. What exists is not touched: a registry or a bucket that was already
-   there keeps its own deletion rules, and the script says so.
-
-   ```bash
-   PROJECT=<project> tools/social-engine/cloud/infra/setup.sh
+   git clone https://github.com/LucaSartorio/MindMapsAnime.git && cd MindMapsAnime
    ```
 
    ```bash
-   PROJECT=<project> RETENTION_DAYS=30 tools/social-engine/cloud/infra/setup.sh --apply
+   export PROJECT=animapverse-media-engine-01
    ```
 
-   It makes: a private registry (old images removed, last three kept), a private bucket, an identity for the worker with
-   `roles/storage.objectUser` **on that bucket only**, the image, the job (2 vCPU, 4 GiB, 45 minutes, 2 retries). Without
-   `RETENTION_DAYS` nothing in the bucket is ever deleted. No scheduler and no trigger: nothing starts by itself.
+2. What would be done, then do it. The archive job is left for later: the script says so.
 
-3. A budget alert on the billing account (Console › Billing › Budgets), for example at $1. An alert warns, it does not stop.
+   ```bash
+   tools/social-engine/cloud/infra/setup-automation.sh
+   ```
 
-4. Who starts a run needs `roles/run.jobsExecutorWithOverrides` on the job and `roles/storage.objectUser` on the bucket. If one day
-   it is a GitHub workflow: Workload Identity Federation limited to this repository and to `main`, never a key file.
+   ```bash
+   tools/social-engine/cloud/infra/setup-automation.sh --apply
+   ```
 
-## Shadow test
+   A new account can need a minute before Google knows it everywhere: if a command says it does not exist, run the same line again.
 
-Same content as production, another place, nothing published. Each run costs at most what [Costs](#costs) says for one video.
+3. GitHub › Settings › Secrets and variables › Actions › **Variables**: the three lines printed at the end (`GCP_PROJECT`,
+   `GCP_WORKLOAD_PROVIDER`, `SOCIAL_CLOUD_DEPLOY` = `on`). Then Actions › **Social cloud deploy** › Run workflow. Wait for green: about 15 to 20 minutes the
+   first time (estimate).
+
+4. Google Drive. In the Console › Google Auth Platform: app name and email; audience **External**; **Publish app** ("In production": while it
+   is in "Testing" the permission ends after 7 days); scope `…/auth/drive.file` (not sensitive, no verification by Google); Clients › Create › **Desktop
+   app**. Then:
+
+   ```bash
+   npm ci
+   ```
+
+   ```bash
+   npm run social:cloud:drive-login -- --secret social-drive-oauth
+   ```
+
+   It asks for client id and secret, gives an address to open, and stores the permission in Secret Manager. Nothing stays on the machine.
+
+5. The archive job, and a first real contact with Drive.
+
+   ```bash
+   tools/social-engine/cloud/infra/setup-automation.sh --apply
+   ```
+
+   ```bash
+   gcloud run jobs execute social-archive --project=$PROJECT --region=europe-west1 --wait --args=archive,--check
+   ```
+
+6. Variable `SOCIAL_CLOUD_ORCHESTRATE` = `dry-run` for a day, then `shadow`; `SOCIAL_CLOUD_ARCHIVE` = `on`. A budget alert ([Costs](#costs)).
+
+## Tests on the real cloud
+
+**Automatic retry.** Still to be seen; it needs an image that knows the faults, so after step 3. From a checkout of the installed commit (`npm run social:cloud:deploy -- status` says which one):
 
 ```bash
-gcloud auth application-default login
+export SOCIAL_CLOUD_STORE=gs://animapverse-media-engine-01-social-media
 ```
 
 ```bash
-export SOCIAL_CLOUD_STORE=gs://<bucket>
+REQUEST=$(npm run -s social:cloud -- submit --lane benchmark --correlation retry-test --content tools/social-engine/content/rendered/<file>.json)
 ```
 
 ```bash
-npm run social:cloud -- submit --content tools/social-engine/content/rendered/<file>.json
+gcloud run jobs execute social-media --project=$PROJECT --region=europe-west1 --wait --args=run,--request,$REQUEST --update-env-vars=SOCIAL_CLOUD_FAULT=error@render
 ```
+
+`benchmark` starts from nothing, so there is a render to save. Expected: **one** execution with two attempts, ended well; the first report has exit 1,
+`errorClass: "temporary"`, `fault: "error@render"`; the second has `attempt: 1`, `attemptsOfRequest: 2`, `waitedSeconds` about 10, the phase `render` with `cached: true`.
 
 ```bash
-gcloud run jobs execute social-media --region us-central1 --wait --update-env-vars SOCIAL_CLOUD_REQUEST=<job-…>
+gcloud storage cat "gs://animapverse-media-engine-01-social-media/benchmark/executions/$(date -u +%F)/$REQUEST.*" | jq '{execution, attempt, exitCode, errorClass, fault, attemptsOfRequest, waitedSeconds, phases: [.phases[] | {name, cached, seconds}]}'
 ```
+
+The same with `crash@voice` (killed without a word), and with `permanent@render`: there the second and third attempts must end in seconds,
+without a render.
+
+**A video next to production**: `submit` without `--lane`, `execute` as above without the fault, then
 
 ```bash
-npm run social:cloud -- fetch --request <job-…> --out tools/social-engine/output/shadow
+npm run social:cloud -- fetch --request $REQUEST --out tools/social-engine/output/shadow
 ```
 
-Then `compare` with the video of the GitHub artifact (`--reference` = the unpacked artifact), and a person watches both.
-The artifact has no voice: to compare that too, give it one with `social:media`, otherwise `compare` reports it as missing.
-Submit from the commit the image was built from: `submit` uses the data of your checkout.
+and `compare` with the video of the GitHub artifact (it has no voice: give it one with `social:media` first). Slow download? `diagnose --request $REQUEST` tells
+identity, answers and stream apart; `fetch --parallel 8` uses more streams; stopped, the same command goes on.
 
-## Activation and rollback
+## Rollback
 
-Each step is the owner's decision. None has been taken.
+GitHub › Actions › **Social cloud deploy** › Run workflow › `rollback`: the image before, in a minute. With a digest (`deployments/` in the bucket lists
+them): any image still in the registry. The content that was rolled back is not installed again by itself; the next real change, or `force`, is.
+From a computer:
 
-1. Inventory and setup. 2. One shadow video, compared. 3. The heaviest and the lightest video, one interruption. 4. A week of shadow
-runs next to production: same number of videos, no difference unexplained, costs as expected. 5. A `production` lane and a
-workflow that submits what the queue already chose, while GitHub Actions still renders. 6. The production agent takes the video from the
-bucket, first narrated, later subtitled: `SUBTITLED_DISTRIBUTION_ENABLED` stays `false` until a separate approval.
+```bash
+PROJECT=animapverse-media-engine-01 npm run social:cloud:deploy -- rollback
+```
 
-**Rollback**: production does not depend on this worker, so until step 5 there is nothing to undo: stop executing the job. To
-remove a bad image, deploy the previous one (`gcloud run jobs update social-media --image <previous digest>`). To close
-everything: delete job, image, bucket and identity, after saving what is needed.
+**Stop everything**: remove the variables `SOCIAL_CLOUD_ORCHESTRATE`, `SOCIAL_CLOUD_ARCHIVE`, `SOCIAL_CLOUD_DEPLOY`. Production does not depend on this worker.
+**Take back access**: disable the provider (`gcloud iam workload-identity-pools providers update-oidc mindmapsanime --location=global --workload-identity-pool=github --disabled`);
+for Drive, myaccount.google.com › Security › third-party access.
+
+**What production still needs**, each step decided by the owner: a week of shadow runs, a `production` lane and mode with their retention, a publishing
+side that reads `handoff/`. `SUBTITLED_DISTRIBUTION_ENABLED` stays `false` until a separate approval.
 
 ## Security
 
 - No key file anywhere: Google's own library (`google-auth-library`) uses the identity of the job on Cloud Run, and the login of the person
   on a computer. No credential passes through the engine's code, its logs or the environment of the render process.
-- The identity can read and write one bucket. No project role, no Owner, no Editor. No public endpoint: a job has no address.
+- One identity per task, each on its own resources ([Identities](#identities)). No project role, no Owner, no Editor. No public endpoint: a job has no address.
+- GitHub gets access for minutes, without a stored key, only for the two workflows on `main`. Pull requests never get any.
+- The permission on Drive is only in Secret Manager; one identity can read it. It is limited to the files the archive made.
 - A request can't name a command, a path or a destination. Names of files and objects are checked (`safeJoin`, `objectName`), hashes
   are checked before use.
 - The queue content is untrusted and goes through the same validation as in production.
@@ -380,9 +617,10 @@ everything: delete job, image, bucket and identity, after saving what is needed.
 | `tests/cloud.test.ts` in `npm run social:validate` | contract, identity, storage, lock, checkpoints, retries, limits, logs, image against configuration | nothing |
 | `npm run social:cloud:test` | whole jobs, damaged and interrupted, SIGTERM, comparison | FFmpeg |
 | `tools/social-engine/cloud/smoke.sh` | the real container with Cloud Run's limits, stop and resume | Docker |
-| [Shadow test](#shadow-test) | the real cloud | a project, a small cost, approval |
+| `tests/cloud{Transfer,Retry,Deploy,Orchestrate,Archive,Cleanup,Setup}.test.ts`, also in `social:validate` | broken downloads, retries, faults, order of deployments, rollback, hours of Rome, slots, Drive, scripts and workflows | nothing |
+| [Tests on the real cloud](#tests-on-the-real-cloud) | the real thing | a project, a small cost, approval |
 
-The first three use a Cloud Storage made for the tests: no cloud resource, no cost.
+All but the last use a Cloud Storage made for the tests: no cloud resource, no cost.
 
 ## Troubleshooting
 
@@ -390,8 +628,13 @@ The first three use a Cloud Storage made for the tests: no cloud resource, no co
 | --- | --- |
 | `this image does not hold the data or code of commit …` | build the image again from that commit, or submit from the commit of the image |
 | `this container has … MiB, … needs …` | the job's memory and the request's `--profile` disagree |
-| `… is working on this render` | another run is on it; after a crash wait 5 minutes |
-| `3 attempts already failed` | read the last error in `state.json`, fix, submit again |
+| `… is working on this render` | another run is on it; after a crash the next one waits by itself |
+| `… attempts already failed` | read the last error in `state.json`, fix, submit again |
+| `the installed job does not say its commit yet` | run the workflow "Social cloud deploy" once |
+| `job … was changed by somebody else` | somebody changed the job during a deployment: run it again |
+| `vCPU seconds used this month` | look why (`report`), then raise `SOCIAL_CLOUD_MONTHLY_VCPU_SECONDS` |
+| `Google no longer accepts the permission given to Drive` | `drive-login` again; every 7 days = the app is still in "Testing" |
+| `no space left in Google Drive` | make space: the files wait in the bucket, for as long as it takes |
 | `daily limit reached` | look why so many runs; raise `SOCIAL_CLOUD_MAX_RUNS_PER_DAY` only if they are wanted |
 | `failed to map segment` from the voice | `/tmp` does not allow programs (`noexec`): the voice library is loaded from there |
 | `403` from storage | the worker lacks `roles/storage.objectUser` on the bucket |
@@ -399,8 +642,11 @@ The first three use a Cloud Storage made for the tests: no cloud resource, no co
 
 ## Limits
 
-- Never run on Google Cloud: start time, speed of a cloud vCPU and real bill are unknown until the shadow test.
-- An image holds the data of its commit: when the data of a video change, a new image comes first (about 1 GB to upload, only the
-  changed part after the first).
+- Not verified on the real cloud: automatic retry, deployment, orchestration, permissions, Drive. The tests use stand-ins for Google's services.
+- An archive that stays broken loses nothing, but the bucket grows: it warns every morning from the day it gives up.
+- Who can deploy can reach what the worker and the archiver reach, because it chooses their code. Only `main` can,
+  and today `main` has no ruleset: whoever can write to the repository can push there ([SECURITY_SEC-01.md](SECURITY_SEC-01.md)).
+- Scheduled runs of GitHub can be late, and stop after 60 days without activity in the repository.
 - The daily limit counts runs that have already written their report: runs started in the same second can pass it together.
+- In shadow mode the statuses `scheduled` and `published` are of the same content published by today's production.
 - Videos with their own soundtrack are refused, as in the voice engine.

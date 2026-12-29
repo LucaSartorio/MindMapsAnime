@@ -19,6 +19,8 @@ export type RunState = {
   files: Record<string, FileEntry>;
   attempts: Record<string, number>;
   last: { requestId: string; imageCommit: string; exitCode: ExitCode; error: string | null } | null;
+  /** The same unexplained failure again and again (`LIMITS.sameError`). */
+  trouble?: { requestId: string; imageCommit: string; error: string; times: number } | null;
 };
 export type Transfer = { uploadedFiles: number; uploadedBytes: number; downloadedFiles: number; downloadedBytes: number; unchangedFiles: number; seconds: number };
 /** Local folder of each part of the tree, and which of its files belong to this render. */
@@ -107,7 +109,7 @@ export class Checkpoint {
       const { dir, owns } = this.trees[tree];
       const files = (existsSync(dir) ? (readdirSync(dir, { recursive: true }) as string[]) : [])
         .map((f) => f.split(path.sep).join('/'))
-        .filter((f) => owns(f) && !/(^|\/)work\/|\.tmp$|\.part-\d+/.test(f) && statSync(path.join(dir, f)).isFile());
+        .filter((f) => owns(f) && !/(^|\/)work\/|\.tmp$|\.part-\d+|\.partial$/.test(f) && statSync(path.join(dir, f)).isFile());
       const now = new Set(files.map((f) => `${tree}/${f}`));
       // Listed only when all of them have arrived: half a render in the state would look like a finished one.
       const saved: Record<string, FileEntry> = {};

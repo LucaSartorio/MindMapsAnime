@@ -126,7 +126,7 @@ tools/social-engine/
   narration/     story types · line bank · scheduler · speech estimates · validation · audio sync · subtitle model
   creative/      cover prompt
   media/         voice (Kokoro) · word times · subtitles · derivatives · validation (docs/SOCIAL_MEDIA_ENGINE.md)
-  cloud/         container and job for Google Cloud Run, not active (docs/SOCIAL_CLOUD.md)
+  cloud/         worker, deployment, daily slots and archive on Google Cloud, not production (docs/SOCIAL_CLOUD.md)
   pipeline/      ids · content (request parsing/planning) · queue · enqueue · duplicates ·
                  history · batch (+ retry) · catalog · manifest · storyOutputs · artifact · lock · fs (path guards) ·
                  schema (JSON Schema generator) · dirs

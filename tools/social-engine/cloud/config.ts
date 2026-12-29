@@ -29,8 +29,13 @@ export const DEFAULT_PROFILE: Profile = 'cpu2-mem4';
 export const LIMITS = {
   /** Largest request file. */
   requestBytes: 64 * 1024,
-  /** Runs of the same request before asking for a person. */
-  attempts: 3,
+  /** Attempts of the same request in all, whatever the execution: the three of Cloud Run and two of a second one. */
+  attempts: 5,
+  /** The same unexplained error (or a death without a word) this many times in a row is not bad luck. */
+  sameError: 3,
+  /** Wait before attempt 2, 3, … after a failure that may pass: 10 s, 20 s, … at most a minute. Cloud Run itself does not wait. */
+  retryPauseMs: 10_000,
+  retryPauseMaxMs: 60_000,
   /** Runs started per lane and day (SOCIAL_CLOUD_MAX_RUNS_PER_DAY). Reaching it is an explicit error. */
   runsPerDay: 20,
   renderTimeoutMs: 25 * 60_000,

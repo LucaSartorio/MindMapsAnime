@@ -47,7 +47,7 @@ let execution = 0;
 const job = async (request: JobRequest, store: ObjectStore, extra: Partial<JobOptions> & { env?: NodeJS.ProcessEnv } = {}): Promise<{ report: JobReport; did: string[]; kept: string[]; lines: string[] }> => {
   const lines: string[] = [];
   const env = { SOCIAL_CLOUD_WORK: path.join(work, `machine-${++execution}`), SOCIAL_IMAGE_COMMIT: COMMIT, CLOUD_RUN_EXECUTION: `exec-${execution}`, ...extra.env };
-  const report = await runJob(request, { store, render, startVoice: voice.start, settings, write: (l) => lines.push(l), ...extra, env });
+  const report = await runJob(request, { store, render, startVoice: voice.start, settings, pause: async () => undefined, write: (l) => lines.push(l), ...extra, env });
   return { report, lines, did: report.phases.filter((p) => !p.cached).map((p) => p.name), kept: report.phases.filter((p) => p.cached).map((p) => p.name) };
 };
 const options = { mode: 'full', lane: 'shadow', correlationId: 'test', sourceCommit: COMMIT } as const;
@@ -113,6 +113,29 @@ await test('a machine lost half way: the next attempt goes on, even in another p
   assert.equal(report.status, 'SUCCESS', report.error ?? '');
   assert.deepEqual(did, ['download', 'download results', 'subtitles', 'final', 'validate', 'save results']);
   assert.equal(voice.said.length, said);
+});
+await test('a fault made on purpose after the render is saved: the next attempt finds the video and finishes', async () => {
+  const broken = await fresh('fault');
+  const env = { CLOUD_RUN_EXECUTION: 'exec-fault', SOCIAL_CLOUD_FAULT: 'error@render' };
+  const before = renders;
+  const first = await job(broken, bucket.store, { env });
+  assert.deepEqual([first.report.status, first.report.exitCode, first.report.retryable, first.report.errorClass, first.report.fault], ['ERROR', 1, true, 'temporary', 'error@render']);
+  // Cloud Run gives the same variables to the second attempt.
+  const second = await job(broken, bucket.store, { env: { ...env, CLOUD_RUN_TASK_ATTEMPT: '1' } });
+  assert.equal(second.report.status, 'SUCCESS', second.report.error ?? '');
+  assert.deepEqual([renders - before, second.report.fault, second.report.attemptsOfRequest], [1, null, 2]);
+  assert.deepEqual([second.kept, second.did[0]], [['render'], 'download']);
+});
+await test('a permanent error after the render: the attempts that follow do no work', async () => {
+  const blocked = await fresh('blocked');
+  const env = { CLOUD_RUN_EXECUTION: 'exec-blocked', SOCIAL_CLOUD_FAULT: 'permanent@render' };
+  const before = renders;
+  assert.equal((await job(blocked, bucket.store, { env })).report.exitCode, 4);
+  for (const n of ['1', '2']) {
+    const { report, did } = await job(blocked, bucket.store, { env: { ...env, CLOUD_RUN_TASK_ATTEMPT: n } });
+    assert.deepEqual([report.exitCode, report.waitedSeconds, did], [4, 0, []]);
+  }
+  assert.equal(renders - before, 1);
 });
 await test('storage that fails: short problems are absorbed, long ones end in an error that can be tried again', async () => {
   const cut = await fresh('cut');

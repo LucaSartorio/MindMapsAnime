@@ -1,0 +1,184 @@
+import { mkdtempSync, rmSync, statSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import path from 'node:path';
+import { fileSha256 } from '../media/files';
+import { fileStemFor, parseRenderId } from '../pipeline/ids';
+import { sha256 } from '../pipeline/storyOutputs';
+import type { Drive } from './drive';
+import { DriveError, LostIdError } from './drive';
+import { Lease } from './lease';
+import { ABSENT, objectName, PreconditionError, StoreError, type ObjectStore } from './store';
+
+/**
+ * Finished files copied to Google Drive, to be kept. Cloud Storage stays the place the work happens in; this only reads
+ * from it. Each file is one item, named after its content: `archive/pending/<id>.json` until it is in Drive and checked,
+ * then `archive/done/<id>.json` with the address. An error here leaves the item pending and touches nothing else.
+ */
+export const ARCHIVE_CONTRACT = 'cloud-archive/1';
+export const KINDS = {
+  /** The version meant to be distributed: original frames, voice added. */
+  video: { folder: 'Reels', suffix: '.mp4', mimeType: 'video/mp4' },
+  /** Validated, kept apart. Being here does not allow its publication. */
+  subtitled: { folder: 'Reels with subtitles (not distributed)', suffix: '.subtitled.mp4', mimeType: 'video/mp4' },
+  /** Artistic cover, made outside the engine. */
+  cover: { folder: 'Covers', suffix: '.cover', mimeType: 'image/png' },
+  /** Daily image post of 14:00, made outside the engine. */
+  post: { folder: 'Image posts', suffix: '', mimeType: 'image/png' },
+  /** What the platforms answered. */
+  receipts: { folder: 'Receipts', suffix: '.receipts.json', mimeType: 'application/json' },
+} as const;
+export type Kind = keyof typeof KINDS;
+/** Test results never mix with the real archive. */
+export type Area = 'production' | 'test';
+export type ArchiveItem = {
+  contract: typeof ARCHIVE_CONTRACT;
+  id: string;
+  kind: Kind;
+  area: Area;
+  /** Render id, or the date of an image post. */
+  subject: string;
+  date: string;
+  name: string;
+  /** Object in the store. */
+  source: string;
+  sha256: string;
+  bytes: number;
+  mimeType: string;
+  createdAt: string;
+  attempts: number;
+  lastError: string | null;
+  notBefore: string | null;
+  driveId: string | null;
+  drive: { fileId: string; folderId: string; url: string | null; md5: string | null; archivedAt: string; seconds: number; existing: boolean } | null;
+};
+export const ARCHIVE_LIMITS = { attempts: 10, perRun: 20, firstPauseMs: 15 * 60_000, longestPauseMs: 24 * 3_600_000 } as const;
+const pending = (id: string) => objectName(`archive/pending/${id}.json`);
+const done = (id: string) => objectName(`archive/done/${id}.json`);
+const text = (item: ArchiveItem) => `${JSON.stringify(item, null, 2)}\n`;
+
+export type NewItem = { kind: Kind; area: Area; subject: string; date: string; source: string; sha256: string; bytes: number; extension?: string; now?: Date };
+export function archiveItem({ kind, area, subject, date, source, sha256: digest, bytes, extension, now = new Date() }: NewItem): ArchiveItem {
+  if (!/^\d{4}-\d\d-\d\d$/.test(date)) throw new Error(`date "${date}" must be YYYY-MM-DD`);
+  if (!/^[0-9a-f]{64}$/.test(digest)) throw new Error('the SHA-256 of the file is needed');
+  const stem = kind === 'post' ? 'image-post' : fileStemFor(parseRenderId(subject));
+  const { suffix, mimeType } = KINDS[kind];
+  const image = extension === '.jpg' || extension === '.jpeg' ? { ext: '.jpg', type: 'image/jpeg' } : { ext: '.png', type: 'image/png' };
+  const isImage = mimeType.startsWith('image/');
+  return {
+    contract: ARCHIVE_CONTRACT,
+    id: `${kind}-${sha256(JSON.stringify([kind, area, subject, digest])).slice(0, 32)}`,
+    kind, area, subject, date,
+    name: `${date}_${stem}${suffix}${isImage ? image.ext : ''}`,
+    source: objectName(source),
+    sha256: digest, bytes,
+    mimeType: isImage ? image.type : mimeType,
+    createdAt: now.toISOString(),
+    attempts: 0, lastError: null, notBefore: null, driveId: null, drive: null,
+  };
+}
+
+/** Adds an item if it is new. True = there is something to do. */
+export async function enqueue(store: ObjectStore, item: ArchiveItem): Promise<boolean> {
+  if (await store.read(done(item.id))) return false;
+  try {
+    await store.write(pending(item.id), text(item), ABSENT);
+  } catch (err) {
+    if (!(err instanceof PreconditionError)) throw err; // already waiting
+  }
+  return true;
+}
+
+/** Copies a file made outside the engine (cover, image post, receipts) next to the others and adds it. */
+export async function enqueueFile(store: ObjectStore, file: string, item: Omit<NewItem, 'source' | 'sha256' | 'bytes'>): Promise<ArchiveItem> {
+  const digest = fileSha256(file);
+  const extension = path.extname(file).toLowerCase();
+  const name = `archive/files/${digest}${/^\.[a-z0-9]{1,5}$/.test(extension) ? extension : ''}`;
+  const made = archiveItem({ ...item, source: name, sha256: digest, bytes: statSync(file).size, extension });
+  if (!(await store.read(done(made.id)))) {
+    await store.upload(name, file, digest);
+    await enqueue(store, made);
+  }
+  return made;
+}
+
+export type Waiting = { total: number; due: number; stuck: ArchiveItem[]; oldest: string | null };
+const readItems = async (store: ObjectStore): Promise<{ item: ArchiveItem; generation: string }[]> => {
+  const found: { item: ArchiveItem; generation: string }[] = [];
+  for (const o of await store.list('archive/pending/')) {
+    const saved = await store.read(o.name);
+    if (saved) found.push({ item: JSON.parse(saved.text) as ArchiveItem, generation: saved.generation });
+  }
+  return found.sort((a, b) => a.item.createdAt.localeCompare(b.item.createdAt));
+};
+const isDue = (item: ArchiveItem, now: Date) => item.attempts < ARCHIVE_LIMITS.attempts && (!item.notBefore || Date.parse(item.notBefore) <= now.getTime());
+
+/** What waits for the archive. `stuck` = given up: the file is still in the store, a person must look. */
+export async function waiting(store: ObjectStore, now = new Date()): Promise<Waiting> {
+  const items = (await readItems(store)).map((x) => x.item);
+  return { total: items.length, due: items.filter((i) => isDue(i, now)).length, stuck: items.filter((i) => i.attempts >= ARCHIVE_LIMITS.attempts), oldest: items[0]?.createdAt ?? null };
+}
+
+export type ArchiveReport = { contract: 'cloud-archive-report/1'; startedAt: string; endedAt: string; archived: number; existing: number; failed: number; bytes: number; seconds: number; needsPerson: string | null; items: { id: string; name: string; outcome: 'archived' | 'existing' | 'failed'; bytes: number; seconds: number; error: string | null; url: string | null }[] };
+export type ArchiveOptions = { store: ObjectStore; drive: Pick<Drive, 'newId' | 'put'>; owner: string; log: (line: string) => void; now?: () => Date; pause?: (ms: number) => Promise<void> };
+
+/** One run: every item that is due, one after the other. */
+export async function runArchive({ store, drive, owner, log, now = () => new Date(), pause = (ms) => new Promise((r) => setTimeout(r, ms)) }: ArchiveOptions): Promise<ArchiveReport> {
+  // One run at a time, or the same folder could be created twice.
+  const lease = await Lease.acquireOrWait(store, 'archive/lock.json', { owner, attempt: 0 }, pause, log);
+  const report: ArchiveReport = { contract: 'cloud-archive-report/1', startedAt: now().toISOString(), endedAt: '', archived: 0, existing: 0, failed: 0, bytes: 0, seconds: 0, needsPerson: null, items: [] };
+  const dir = mkdtempSync(path.join(tmpdir(), 'social-archive-'));
+  try {
+    const due = (await readItems(store)).filter(({ item }) => isDue(item, now())).slice(0, ARCHIVE_LIMITS.perRun);
+    for (const { item, generation: read } of due) {
+      let generation = read;
+      const from = performance.now();
+      const seconds = () => Math.round((performance.now() - from) / 100) / 10;
+      const save = async () => void (generation = await store.write(pending(item.id), text(item), generation));
+      const file = path.join(dir, item.id);
+      try {
+        lease.assertHeld();
+        if (!item.driveId) {
+          item.driveId = await drive.newId();
+          await save(); // before the upload: after a crash the same id is used again
+        }
+        if (!(await store.download(item.source, file, item.sha256))) throw new Error(`${item.source} is no longer in the store`);
+        lease.assertHeld();
+        const root = item.area === 'test' ? ['Test'] : [];
+        const put = await drive.put({ itemId: item.id, name: item.name, mimeType: item.mimeType, file, sha256: item.sha256, folder: [...root, item.date.slice(0, 7), KINDS[item.kind].folder], description: `${item.subject} · SHA-256 ${item.sha256}` }, item.driveId);
+        item.drive = { fileId: put.file.id, folderId: put.folderId, url: put.file.webViewLink ?? null, md5: put.file.md5Checksum ?? null, archivedAt: now().toISOString(), seconds: seconds(), existing: put.existing };
+        item.lastError = null;
+        await store.write(done(item.id), text(item));
+        await store.remove(pending(item.id));
+        report[put.existing ? 'existing' : 'archived']++;
+        report.bytes += put.existing ? 0 : item.bytes;
+        report.items.push({ id: item.id, name: item.name, outcome: put.existing ? 'existing' : 'archived', bytes: item.bytes, seconds: seconds(), error: null, url: item.drive.url });
+        log(`✔ ${item.name}: ${put.existing ? 'already in Drive' : `in Drive, ${item.bytes} bytes in ${seconds()}s`}, SHA-256 checked`);
+      } catch (err) {
+        const why = (err as Error).message;
+        report.failed++;
+        report.items.push({ id: item.id, name: item.name, outcome: 'failed', bytes: item.bytes, seconds: seconds(), error: why, url: null });
+        log(`✖ ${item.name}: ${why}`);
+        if (err instanceof DriveError) {
+          // The same for every file, and not the fault of this one: no attempt is used up.
+          report.needsPerson = why;
+          break;
+        }
+        if (err instanceof LostIdError) item.driveId = null;
+        item.attempts++;
+        item.lastError = why;
+        item.notBefore = new Date(now().getTime() + Math.min(ARCHIVE_LIMITS.longestPauseMs, ARCHIVE_LIMITS.firstPauseMs * 2 ** (item.attempts - 1))).toISOString();
+        await save().catch((e: Error) => log(`⚠ ${item.id}: ${e.message}`));
+        if (err instanceof StoreError && err.temporary) break; // the service is down: the others would only wait too
+      } finally {
+        rmSync(file, { force: true });
+      }
+    }
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+    report.endedAt = now().toISOString();
+    report.seconds = Math.round((Date.parse(report.endedAt) - Date.parse(report.startedAt)) / 100) / 10;
+    if (report.items.length) await store.write(objectName(`archive/reports/${report.startedAt.replace(/[:.]/g, '-')}.json`), `${JSON.stringify(report, null, 2)}\n`).catch((e: Error) => log(`⚠ report: ${e.message}`));
+    await lease.release().catch((e: Error) => log(`⚠ ${e.message}`));
+  }
+  return report;
+}

@@ -1,4 +1,5 @@
 import { LIMITS } from './config';
+import { TemporaryError } from './errors';
 import { ABSENT, PreconditionError, type ObjectStore } from './store';
 
 /**
@@ -6,7 +7,11 @@ import { ABSENT, PreconditionError, type ObjectStore } from './store';
  * store), renewed while the work goes on. A dead owner is replaced when its time is over; another attempt of the same
  * execution replaces it at once, because Cloud Run starts it only after the previous one has ended.
  */
-export class LeaseError extends Error {}
+export class LeaseError extends TemporaryError {
+  constructor(message: string, readonly holder: { expiresAt: number; generation: string } | null = null) {
+    super(message);
+  }
+}
 type Owner = { owner: string; attempt: number; expiresAt: string };
 type Clock = { now: () => number; every: (ms: number, run: () => void) => () => void };
 const CLOCK: Clock = {
@@ -35,7 +40,7 @@ export class Lease {
         /* unreadable: nobody's */
       }
       const previousAttempt = held.owner === me.owner && (held.attempt ?? 0) < me.attempt;
-      if (!previousAttempt && Date.parse(held.expiresAt ?? '') > clock.now()) throw new LeaseError(`${held.owner} is working on this render (until ${held.expiresAt} unless renewed)`);
+      if (!previousAttempt && Date.parse(held.expiresAt ?? '') > clock.now()) throw new LeaseError(`${held.owner} is working on this render (until ${held.expiresAt} unless renewed)`, { expiresAt: Date.parse(held.expiresAt!), generation: current.generation });
       expected = current.generation;
     }
     try {
@@ -46,6 +51,26 @@ export class Lease {
     } catch (err) {
       if (err instanceof PreconditionError) throw new LeaseError('another worker has just started on this render');
       throw err;
+    }
+  }
+
+  /**
+   * Like `acquire`, but a lock without signs of life is waited for: a killed worker leaves one for up to 5 minutes, while
+   * the attempts of Cloud Run would all be over in seconds. An owner that renews is alive: then the error comes at once.
+   */
+  static async acquireOrWait(store: ObjectStore, name: string, me: Pick<Owner, 'owner' | 'attempt'>, pause: (ms: number) => Promise<void>, log: (line: string) => void, clock: Clock = CLOCK): Promise<Lease> {
+    const turns = Math.ceil(LIMITS.leaseMs / LIMITS.leaseRenewMs) + 1;
+    let seen: string | null = null;
+    for (let turn = 0; ; turn++) {
+      try {
+        return await Lease.acquire(store, name, me, clock);
+      } catch (err) {
+        if (!(err instanceof LeaseError) || !err.holder || turn >= turns || (seen && seen !== err.holder.generation)) throw err;
+        if (!seen) log(`${err.message}: waiting to see whether it is alive`);
+        seen = err.holder.generation;
+        // A little more than the time between two renewals, or just until the lock expires.
+        await pause(Math.min(LIMITS.leaseRenewMs + 10_000, Math.max(1000, err.holder.expiresAt - clock.now() + 1000)));
+      }
     }
   }
   private static text(me: Pick<Owner, 'owner' | 'attempt'>, until: number): string {

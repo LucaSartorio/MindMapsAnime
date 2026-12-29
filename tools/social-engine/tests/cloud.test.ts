@@ -151,7 +151,7 @@ await test('bucket: an interrupted upload goes on from the last byte; a damaged 
 await test('names and addresses are checked; the identity is sent only to Google and never shown', async () => {
   for (const bad of ['../x', '/x', 'a//b', 'a/../b', 'a b', '', 'a/.env', 'a\\b']) assert.throws(() => objectName(bad), /Unsafe object name/);
   for (const bad of ['s3://x', 'relative', 'gs://', 'gs://b/../x']) assert.throws(() => openStore(bad));
-  assert.equal(openStore('gs://my-bucket/social/', {}).location, 'gs://my-bucket/social/');
+  assert.equal(openStore('gs://my-bucket/social/').location, 'gs://my-bucket/social/');
   const calls: [string, string | undefined][] = [];
   const answer = (status: number) => (async (url: string, init: RequestInit) => (calls.push([url, (init.headers as Record<string, string>).authorization]), new Response('no', { status }))) as unknown as typeof fetch;
   const store = (status: number, env: NodeJS.ProcessEnv = {}) => new GcsStore({ bucket: 'b', prefix: '', env, fetch: answer(status), authorize: async () => ({ authorization: 'Bearer secret-token' }) });
@@ -235,7 +235,7 @@ await test('finished files come back checked; damaged ones are forgotten; origin
 section('cloud: running a request');
 const job = async (r: JobRequest, store: ObjectStore, env: NodeJS.ProcessEnv = {}, extra: Partial<Parameters<typeof runJob>[1]> = {}): Promise<{ report: JobReport; lines: string[] }> => {
   const lines: string[] = [];
-  const report = await runJob(r, { store, write: (l) => lines.push(l), now: () => new Date('2026-12-28T12:00:00Z'), env: { SOCIAL_CLOUD_WORK: path.join(temp, 'work'), SOCIAL_LOG_FORMAT: 'json', SOCIAL_IMAGE_COMMIT: COMMIT, CLOUD_RUN_EXECUTION: 'exec-1', ...env }, ...extra });
+  const report = await runJob(r, { store, pause: async () => undefined, write: (l) => lines.push(l), now: () => new Date('2026-12-28T12:00:00Z'), env: { SOCIAL_CLOUD_WORK: path.join(temp, 'work'), SOCIAL_LOG_FORMAT: 'json', SOCIAL_IMAGE_COMMIT: COMMIT, CLOUD_RUN_EXECUTION: 'exec-1', ...env }, ...extra });
   return { report, lines };
 };
 await test('dry run: everything is checked, nothing is written', async () => {

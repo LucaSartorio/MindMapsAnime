@@ -24,7 +24,9 @@ Permanent rules:
 - **Data-driven**: read the site's data/helpers through `@/` (registry, slugs, paths, `getEntityDisplayName`), never
   duplicate or hand-list content; shared logic is extracted into `src/` without changing site behaviour.
 - **The repository never publishes**: no Metricool/Instagram/Facebook/TikTok/YouTube API, SDK, OAuth, token, account
-  or timezone; no AI or paid APIs; default copy and hooks/CTAs/captions come from deterministic banks.
+  or timezone; no AI or paid APIs; default copy and hooks/CTAs/captions come from deterministic banks. Asked by the
+  owner for `cloud/` only (`docs/SOCIAL_CLOUD.md`): Google Cloud, the Drive archive (OAuth permission in Secret Manager)
+  and the hours of Rome; it runs only in test lanes and never writes the social state.
 - **Agent-ready JSON**: requests follow `docs/SOCIAL_AGENT_CONTRACT.md`; the JSON Schemas are generated from the TS
   constants (`npm run social:schema`, keep in sync); unknown fields are errors; queue JSON is untrusted input
   (schema, data, duplicates, path guards via `safeJoin`).
