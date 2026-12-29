@@ -232,6 +232,17 @@ await test('the network refuses at the hour of publication: a receipt says faile
   assert.match(r.alerts.join(), /tiktok: failed, the network refused it/);
   assert.ok((await w.names('handoff/production/receipts/')).some((n) => /tiktok\.failed/.test(n)));
 });
+await test('refused by a network after its receipt was applied: one receipt says failed, not one at every run', async () => {
+  const w = publishWorld();
+  await w.ready();
+  await w.tick(T);
+  const { uuid, id } = (await w.state()).targets.tiktok!;
+  w.history = historyOf(recordOf(RENDER, scheduledAll(`${DAY}T09:00:00+01:00`, uuid!).map((p) => ({ ...p, providerPostUuid: uuid!, providerPostId: id! })).filter((p) => p.platform === 'tiktok')));
+  w.planner.publish(['tiktok']);
+  for (const time of ['08:41', '16:11', '16:31']) await w.tick(`${DAY}T${time}:00Z`);
+  assert.equal((await w.names('handoff/production/receipts/')).filter((n) => /tiktok\.failed/.test(n)).length, 1);
+  assert.equal((await w.networks()).tiktok, 'failed');
+});
 await test('taken away from the planner by a person: not put back', async () => {
   const w = publishWorld();
   await w.ready();
@@ -283,6 +294,16 @@ await test('part 2 waits for part 1 on each platform', async () => {
   const r = await w.tick(T);
   assert.match(r.alerts.join(), /tiktok: waits for .*part-01/);
   assert.deepEqual(w.planner.calls.filter((c) => c.startsWith('create')), ['create instagram+threads', 'create facebook', 'create youtube']);
+});
+await test('part 1 is out nowhere: part 2 is blocked, then missed, never called published', async () => {
+  const [one, two] = ['part-01', 'part-02'].map((p) => `character-journey:naruto:sakura-haruno:${p}@en`);
+  const w = publishWorld({ renderId: two, history: historyOf(recordOf(two), recordOf(one)) });
+  await w.ready();
+  assert.deepEqual([(await w.tick(T)).slots[0].status, w.planner.created], ['blocked', 0]);
+  const late = await w.tick(`${DAY}T08:31:00Z`);
+  assert.deepEqual([late.slots[0].status, w.planner.created], ['missed', 0]);
+  assert.match(late.alerts.join(), /the part before is not out/);
+  assert.deepEqual(await w.names('handoff/production/receipts/'), []);
 });
 
 section('publishing: whose slot is it');
@@ -506,6 +527,18 @@ await test('the official upload: pieces with their hash, addresses without our i
   assert.deepEqual(asked.map((p) => [p.startByte, p.endByte]), [[0, 8 * 1024 * 1024], [8 * 1024 * 1024, 9 * 1024 * 1024]]);
   assert.equal(asked[1].hash, createHash('sha256').update(pieces[1].raw!).digest('base64'));
   assert.deepEqual((s.calls.at(-1)!.body as { multipart: { parts: unknown[] } }).multipart.parts, [{ partNumber: 1, etag: '"1"' }, { partNumber: 2, etag: '"2"' }]);
+});
+await test('a part refused by the storage: new addresses once, then later; never a fault of the account or of the post', async () => {
+  for (const [status, refusals, outcome] of [[403, 1, 'done'], [400, 1, 'done'], [403, 9, 'temporary'], [400, 9, 'temporary']] as const) {
+    let refused = 0;
+    const s = server((c) => {
+      if (c.url.hostname === 's3.example.com') return refused++ < refusals ? new Response('no', { status }) : new Response('');
+      return Response.json({ data: { key: 'k', bucket: 'b', uploadType: 'SIMPLE', expiresAt: `${DAY}T08:00:00Z`, presignedUrl: 'https://s3.example.com/k?X-Amz-Signature=abc', fileUrl: 'https://metricool.example.com/v.mp4' } });
+    });
+    await s.store.write('production/v.mp4', 'video');
+    const file = { name: 'v.mp4', sha256: sha256('video'), bytes: 5, mimeType: 'video/mp4', object: 'production/v.mp4', driveFileId: null, driveUrl: null };
+    assert.equal(await s.api.upload(file).then(() => 'done', (e: ProviderError) => e.kind), outcome, `${status} × ${refusals}`);
+  }
 });
 await test('token and signed addresses never reach a message; a wrong secret is not repeated', async () => {
   const s = server(() => new Response(`token ${TOKEN} at https://s3.example.com/k?X-Amz-Signature=abc`, { status: 400 }));
