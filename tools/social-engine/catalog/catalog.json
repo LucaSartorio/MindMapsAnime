@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-29T15:09:37.058Z",
+  "generatedAt": "2026-12-29T16:30:31.511Z",
   "locales": [
     "en",
     "it"
@@ -17721,7 +17721,9 @@
           "renderedLocales": [
             "en"
           ],
-          "scheduledLocales": [],
+          "scheduledLocales": [
+            "en"
+          ],
           "publishedLocales": [],
           "queuedLocales": [],
           "renderedBefore": true,
@@ -17731,12 +17733,12 @@
               "renderId": "guess-character:naruto:obito-uchiha@en",
               "locale": "en",
               "variant": null,
-              "status": "notPublished",
+              "status": "scheduled",
               "platforms": {
-                "instagram": "notScheduled",
-                "facebook": "notScheduled",
-                "tiktok": "notScheduled",
-                "youtube": "notScheduled"
+                "instagram": "scheduled",
+                "facebook": "scheduled",
+                "tiktok": "scheduled",
+                "youtube": "scheduled"
               }
             }
           ]
@@ -31599,66 +31601,13 @@
     "summary": {
       "rendered": 114,
       "unavailable": 5,
-      "notPublished": 6,
-      "scheduled": 102,
+      "notPublished": 5,
+      "scheduled": 103,
       "partiallyPublished": 3,
       "published": 3,
       "failed": 0
     },
-    "ready": [
-      {
-        "renderId": "guess-character:naruto:obito-uchiha@en",
-        "contentId": "guess-character:naruto:obito-uchiha",
-        "anime": "naruto",
-        "subject": "obito-uchiha",
-        "subjectName": "Obito Uchiha",
-        "locale": "en",
-        "variant": null,
-        "segment": null,
-        "partNumber": null,
-        "partCount": null,
-        "renderedAt": "2026-12-29T15:09:36.138Z",
-        "durationSeconds": 26,
-        "publicationStatus": "notPublished",
-        "platforms": {
-          "instagram": "notScheduled",
-          "facebook": "notScheduled",
-          "tiktok": "notScheduled",
-          "youtube": "notScheduled"
-        },
-        "artifact": {
-          "name": "animapverse-social-render-52548752768-1",
-          "runId": "52548752768",
-          "runAttempt": "1",
-          "runUrl": "https://github.com/LucaSartorio/MindMapsAnime/actions/runs/52548752768",
-          "video": "videos/naruto_obito-uchiha_guess-character_en.mp4",
-          "manifest": "manifests/naruto_obito-uchiha_guess-character_en.manifest.json",
-          "sha256": "2455d8bb54f450ce4785db9347ec7e150cc9835756a681a2ac0f957fd08c31b4",
-          "cover": "covers/naruto_obito-uchiha_guess-character_en.cover.png",
-          "expiresAt": "2027-01-28T15:09:36.138Z"
-        },
-        "contentType": "guess-character",
-        "platformMetadata": {
-          "instagramCaption": "These 6 places belong to one Naruto character.\n\n6 places, one Naruto character. Guess before the reveal!\n\nDid you get it right? Tell us how many places it took you 👇\n\nSave it for your next rewatch.\n\n#naruto #narutoshippuden #anime #animemap #AniMapVerse",
-          "tiktokCaption": "These 6 places belong to one Naruto character. Did you get it right? Tell us how many places it took you 👇 #naruto #narutoshippuden #anime #animemap #AniMapVerse",
-          "youtubeTitle": "Guess the Naruto Character From the Places They Visited 🍥",
-          "youtubeDescription": "These 6 places belong to one Naruto character.\n\n6 places, one Naruto character. Guess before the reveal!\n\nDid you get it right? Tell us how many places it took you 👇\n\nInteractive map: https://animapverse.com/en/naruto/map\n\n#naruto #narutoshippuden #anime",
-          "facebookCaption": "These 6 places belong to one Naruto character.\n\n6 places, one Naruto character. Guess before the reveal!\n\nDid you get it right? Tell us how many places it took you 👇\n\nInteractive map: https://animapverse.com/en/naruto/map",
-          "hashtags": [
-            "#naruto",
-            "#narutoshippuden",
-            "#anime",
-            "#animemap",
-            "#AniMapVerse"
-          ],
-          "youtube": {
-            "madeForKids": false
-          },
-          "madeForKids": false
-        },
-        "waitFor": {}
-      }
-    ],
+    "ready": [],
     "unavailable": [
       {
         "renderId": "character-journey:naruto:itachi-uchiha@it",

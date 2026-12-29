@@ -1,0 +1,31 @@
+{
+  "receiptId": "naruto_obito-uchiha_guess-character_en.facebook.scheduled.6c613c5708c5",
+  "outcome": "applied",
+  "transition": {
+    "from": "notScheduled",
+    "to": "scheduled"
+  },
+  "note": null,
+  "appliedAt": "2026-12-29T16:30:31.474Z",
+  "sourceFile": "20261229T161955Z-naruto_obito-uchiha_guess-character_en-facebook-scheduled.json",
+  "run": {
+    "runId": "52564201505",
+    "runAttempt": "1",
+    "runUrl": "https://github.com/LucaSartorio/MindMapsAnime/actions/runs/52564201505",
+    "workflow": "Social publication state"
+  },
+  "receipt": {
+    "receiptVersion": 1,
+    "renderId": "guess-character:naruto:obito-uchiha@en",
+    "platform": "facebook",
+    "provider": "metricool",
+    "status": "scheduled",
+    "scheduledFor": "2026-12-29T20:00:00+01:00",
+    "providerPostId": "492397509",
+    "providerPostUuid": "-9125814973664770408",
+    "plannerUrl": "https://app.metricool.com/planner/calendar?blogId=6468337&openWithPostUuid=-9125814973664770408",
+    "recordedAt": "2026-12-29T17:19:55+01:00",
+    "recordedBy": "chatgpt-work-publishing-agent",
+    "notes": "Planner provider PENDING verified. Same am_fenrir narrated derivative SUCCESS/PASS; original encoded video stream unchanged. Exact Growth Engine caption and metadata; no added music."
+  }
+}
