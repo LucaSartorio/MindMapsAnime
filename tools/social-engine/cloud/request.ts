@@ -10,6 +10,7 @@ import { fileStemFor, isSafeSegment, parseContentId, parseRenderId } from '../pi
 import { inputDigest } from '../pipeline/manifest';
 import { buildStoryOutputs, sha256 } from '../pipeline/storyOutputs';
 import { DEFAULT_PROFILE, JOB_CONTRACT, LANES, MODES, PROFILES, type JobMode, type Lane, type Profile } from './config';
+import { SLOT_REQUEST } from './fault';
 
 /**
  * A job request: an immutable description of ONE video, written by whoever asks for it and only read by the worker.
@@ -97,6 +98,7 @@ export function parseJobRequest(input: unknown): JobRequest {
   match('sourceCommit', COMMIT, 'must be a full commit SHA');
   match('createdAt', /^\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d(\.\d+)?Z$/, 'must be a UTC timestamp');
   if (typeof input.correlationId !== 'string' || !isSafeSegment(input.correlationId)) c.push('correlationId', 'must be a lowercase name (a-z, 0-9, "-")');
+  if (input.lane === 'production' && !String(input.correlationId).startsWith(SLOT_REQUEST)) c.push('lane', 'production is only for the videos of the day, written by the orchestrator');
   if (typeof input.dryRun !== 'boolean') c.push('dryRun', 'must be true or false');
   let stem = '';
   try {

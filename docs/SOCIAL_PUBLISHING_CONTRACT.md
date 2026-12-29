@@ -15,8 +15,9 @@
 | **Content Agent** | chooses what to produce → queue JSON PR → videos rendered (GitHub artifact) | [`SOCIAL_AGENT_CONTRACT.md`](SOCIAL_AGENT_CONTRACT.md) |
 | **Publishing Agent** | publishes **already-rendered** videos through Metricool → reports with **publication receipts** | this document |
 
-The repository contains **no** Metricool / Instagram / Facebook / TikTok / YouTube API call, SDK, token, brand id,
-account name or timezone. All of that belongs to the Publishing Agent's own configuration and never
+The repository contains **no** Instagram / Facebook / TikTok / YouTube API call, SDK, token, brand id or
+account name, and one adapter for Metricool's API that is off ([`SOCIAL_CLOUD_PUBLISHING.md`](SOCIAL_CLOUD_PUBLISHING.md), which also has the
+ready-made manifest that will replace steps 1–5 below once the owner switches it on). All of that belongs to the Publishing Agent's own configuration and never
 enters the repository (not in receipts, not in PRs, not in notes).
 
 ## 1. The agent's whole job

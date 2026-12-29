@@ -4,9 +4,10 @@ One container that makes one finished video from one request: original render, v
 runs the engine that already exists ([render](SOCIAL_ENGINE.md), [script](SOCIAL_NARRATION_CONTRACT.md), [voice and
 subtitles](SOCIAL_MEDIA_ENGINE.md)); this layer only adds what a machine that can disappear needs.
 
-> **State (2026-12-28).** The worker is installed on Google Cloud (`europe-west1`) and has made real videos that the owner approved
-> ([Measurements](#measurements)). Deployment, orchestration and archive are written and tested with stand-ins, **not yet switched on**:
-> [Switch on](#switch-on). Production still renders on GitHub Actions; the two lanes that exist (`shadow`, `benchmark`) are for tests.
+> **State (2026-12-29).** The worker is installed on Google Cloud (`europe-west1`) and has made real videos that the owner approved
+> ([Measurements](#measurements)). The owner has seen deployment, retries after a crash, the archive on Drive and the first orchestrated runs work there; the
+> orchestrator is in `dry-run`. Production still renders on GitHub Actions and is published by today's agents. The lane `production` and
+> [publishing](SOCIAL_CLOUD_PUBLISHING.md) exist and are off.
 
 - [How it works](#how-it-works) · [Request](#request) · [Storage](#storage) · [Failures](#failures) · [Container](#container)
 - [Deployment](#deployment) · [Orchestration](#orchestration) · [Archive on Google Drive](#archive-on-google-drive) · [Identities](#identities)
@@ -49,6 +50,7 @@ submit (a person or the orchestrator)                       Google Cloud
 | `fingerprint.ts`, `deploy.ts`, `google.ts` | does a commit need a new image, install, roll back |
 | `orchestrate.ts`, `schedule.ts` | the two daily videos, hours of Rome |
 | `archive.ts`, `drive.ts` | copies on Google Drive |
+| `publish/` | from a finished video to the planner ([its own page](SOCIAL_CLOUD_PUBLISHING.md)) |
 | `cleanup.ts` | the only one that deletes videos from the bucket |
 | `access.ts` | before anything else: is the identity accepted, and has it what it needs? |
 | `compare.ts`, `summary.ts`, `costs.ts`, `metrics.ts`, `log.ts` | two videos side by side, monthly totals and cost, CPU and memory, events |
@@ -273,9 +275,10 @@ Hours of `Europe/Rome`; summer time comes from the time zone database. The image
 | --- | --- |
 | `dry-run` | says what it would do; writes nothing, starts nothing |
 | `shadow` | makes the videos next to today's production. The hand-off always says `publishable: false` |
+| `production` | the same in a lane, records and archive folder of its own, and the hand-off may be published. Not switched on |
 
-There is no production mode. The next phase needs one, with its lane, its retention rule and the publishing side that reads
-`handoff/` (`cloud-handoff/1`: video, cover, words for each platform, instant of publication).
+What is ready is described in `handoff/` (`cloud-handoff/1`: video, cover, words for each platform, instant of publication). Publishing it is a second,
+separate switch: [Social cloud publishing](SOCIAL_CLOUD_PUBLISHING.md).
 
 **Why GitHub Actions and not Cloud Scheduler**: the decision is in the repository, the state it needs is there, and it needs no
 service that stays on. Its runs can be late: that is why there are eleven for the morning and twelve for the evening. A Cloud Scheduler
@@ -288,7 +291,8 @@ Cloud Storage is where the work happens; Drive is where finished files are kept.
 ```
 AniMapVerse Social/2026-12/Reels/                                   the version with voice, the one meant to be distributed
                            Reels with subtitles (not distributed)/   validated, kept apart: being here allows nothing
-                           Covers/  Image posts/  Receipts/
+                           Covers/                                   artistic ones, and the one the engine draws for each video
+                           Image posts/  Receipts/  Publishing/      Publishing: what an agent reads to publish a slot
 AniMapVerse Social/Test/…                                            everything made in shadow mode
 ```
 
@@ -304,7 +308,7 @@ AniMapVerse Social/Test/…                                            everythin
   npm run social:cloud -- archive-add --store gs://<bucket> --kind cover --render-id <id> --date 2026-12-28 --file cover.png --area production
   ```
 
-  (`--kind post` for the image of 14:00). Today nobody calls it: it is a step of the next phase.
+  (`--kind post` for the image of 14:00).
 
 **Why the permission of a person.** A service account has no storage space of its own in Drive, and a folder shared with it does not change that; the
 ways around are a Shared Drive or acting for a user, and both need Workspace. So the owner gives permission once
@@ -348,7 +352,8 @@ Variables of the GitHub repository (names, not secrets):
 | --- | --- |
 | `GCP_PROJECT`, `GCP_WORKLOAD_PROVIDER` | printed by `setup-automation.sh` |
 | `SOCIAL_CLOUD_DEPLOY` | `on`: deployments are automatic |
-| `SOCIAL_CLOUD_ORCHESTRATE` | `dry-run` or `shadow`; anything else: off |
+| `SOCIAL_CLOUD_ORCHESTRATE` | `dry-run`, `shadow` or `production`; anything else: off |
+| `SOCIAL_CLOUD_PUBLISH`, `SOCIAL_CLOUD_PUBLISH_FROM` | who publishes, and from which slot; empty: nobody ([publishing](SOCIAL_CLOUD_PUBLISHING.md)) |
 | `SOCIAL_CLOUD_ARCHIVE` | `on`: ready videos go to Drive |
 | `SOCIAL_CLOUD_MONTHLY_VCPU_SECONDS` | optional, instead of 60,000 |
 
@@ -600,8 +605,8 @@ PROJECT=animapverse-media-engine-01 npm run social:cloud:deploy -- rollback
 **Take back access**: disable the provider (`gcloud iam workload-identity-pools providers update-oidc mindmapsanime --location=global --workload-identity-pool=github --disabled`);
 for Drive, myaccount.google.com › Security › third-party access.
 
-**What production still needs**, each step decided by the owner: a week of shadow runs, a `production` lane and mode with their retention, a publishing
-side that reads `handoff/`. `SUBTITLED_DISTRIBUTION_ENABLED` stays `false` until a separate approval.
+**What production still needs**, each step decided by the owner: a week of shadow runs, then [Switch on](SOCIAL_CLOUD_PUBLISHING.md#switch-on) of the
+publishing. `SUBTITLED_DISTRIBUTION_ENABLED` stays `false` until a separate approval.
 
 ## Security
 
@@ -622,7 +627,7 @@ side that reads `handoff/`. `SUBTITLED_DISTRIBUTION_ENABLED` stays `false` until
 | `tests/cloud.test.ts` in `npm run social:validate` | contract, identity, storage, lock, checkpoints, retries, limits, logs, image against configuration | nothing |
 | `npm run social:cloud:test` | whole jobs, damaged and interrupted, SIGTERM, comparison | FFmpeg |
 | `tools/social-engine/cloud/smoke.sh` | the real container with Cloud Run's limits, stop and resume | Docker |
-| `tests/cloud{Transfer,Retry,Deploy,Orchestrate,Archive,Cleanup,Setup,Access}.test.ts`, also in `social:validate` | broken downloads, retries, faults, order of deployments, rollback, hours of Rome, slots, Drive, scripts and workflows | nothing |
+| `tests/cloud{Transfer,Retry,Deploy,Orchestrate,Archive,Cleanup,Setup,Access,Publish}.test.ts`, also in `social:validate` | broken downloads, retries, faults, order of deployments, rollback, hours of Rome, slots, Drive, scripts and workflows | nothing |
 | [Tests on the real cloud](#tests-on-the-real-cloud) | the real thing | a project, a small cost, approval |
 
 All but the last use a Cloud Storage made for the tests: no cloud resource, no cost.
@@ -652,7 +657,7 @@ All but the last use a Cloud Storage made for the tests: no cloud resource, no c
 
 ## Limits
 
-- Not verified on the real cloud: automatic retry, deployment, orchestration, permissions, Drive. The tests use stand-ins for Google's services.
+- The tests use stand-ins for Google's services. The shadow mode over several days, and everything about production, has not been seen on the real cloud.
 - An archive that stays broken loses nothing, but the bucket grows: it warns every morning from the day it gives up.
 - Who can deploy can reach what the worker and the archiver reach, because it chooses their code. Only `main` can,
   and its rulesets are what protects the project: who can merge there, or bypass them, can deploy.

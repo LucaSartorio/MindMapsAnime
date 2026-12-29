@@ -39,7 +39,8 @@ await test('any change after writing is noticed; unknown fields, commands and de
   refused({ ...request, sourceCommit: 'b'.repeat(40) }, /id does not match/);
   refused({ ...request, command: 'rm -rf /' }, /command: unknown field/);
   refused({ ...request, output: 'gs://elsewhere' }, /output: unknown field/);
-  refused({ ...request, lane: 'production' }, /lane: must be shadow \| benchmark/);
+  refused({ ...request, lane: 'live' }, /lane: must be shadow \| benchmark \| production/);
+  refused({ ...request, lane: 'production' }, /lane: production is only for the videos of the day/);
   refused({ ...request, profile: 'cpu8-mem32' }, /profile: must be/);
   refused({ ...request, contract: 'cloud-job/2' }, /contract/);
   refused({ ...request, correlationId: '../../x' }, /correlationId/);
@@ -326,8 +327,8 @@ await test('the image installs exactly the model, FFmpeg and Node the engine exp
   assert.match(docker, /^USER worker$/m);
   assert.doesNotMatch(docker, /:latest|TOKEN|SECRET|PASSWORD|\bcurl\b[^\n]*\| *(ba)?sh/);
 });
-await test('no production lane, and no machine too small to render', () => {
-  assert.deepEqual([...LANES], ['shadow', 'benchmark']);
+await test('lanes are known, and no machine too small to render', () => {
+  assert.deepEqual([...LANES], ['shadow', 'benchmark', 'production']);
   assert.equal(PROFILES['cpu2-mem2'].renders, false);
   assert.ok(Object.values(PROFILES).every((p) => !p.renders || p.memoryMiB >= 4096));
 });

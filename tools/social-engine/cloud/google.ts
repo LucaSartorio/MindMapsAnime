@@ -54,6 +54,12 @@ export class GoogleCloud {
     return res.status === 404 || res.status === 403 ? null : ((await res.json()) as RunJob);
   }
 
+  /** Content of a secret, newest version. It is returned and never logged. */
+  async secret(name: string): Promise<string> {
+    const { res } = await this.http.call(`read secret ${name}`, `https://secretmanager.googleapis.com/v1/projects/${this.cloud.project}/secrets/${name}/versions/latest:access`);
+    return Buffer.from(((await res.json()) as { payload: { data: string } }).payload.data, 'base64').toString('utf8');
+  }
+
   /** Which of these permissions this identity has on a resource. Everybody may ask. `granted` null = no clear answer. */
   async granted(resource: string, permissions: string[]): Promise<{ granted: string[] | null; why: string }> {
     try {
