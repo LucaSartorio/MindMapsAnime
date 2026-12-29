@@ -548,4 +548,3 @@ await test('token and signed addresses never reach a message; a wrong secret is 
   assert.throws(() => parseAccount(TOKEN), (e: Error) => !e.message.includes(TOKEN));
 });
 
-rmSync(cleanPublishing(), { recursive: true, force: true });

@@ -3,6 +3,7 @@ import { appendFileSync } from 'node:fs';
 import { status } from '../cloud/deploy';
 import { cloudFromEnv, GoogleCloud } from '../cloud/google';
 import { Orchestrator, RUN_MODES, type RunMode } from '../cloud/orchestrate';
+import { Briefs } from '../cloud/publish/briefs';
 import { MetricoolApi } from '../cloud/publish/metricool';
 import { exportReceipts, Publisher, PUBLISHERS, type PublisherName } from '../cloud/publish/publisher';
 import { openStore } from '../cloud/store';
@@ -26,6 +27,7 @@ The two daily videos on Cloud Run (used by the workflow "Social cloud orchestrat
 Environment: PROJECT (needed), REGION, JOB, BUCKET as in cloud/infra/settings.sh; SOCIAL_CLOUD_MONTHLY_VCPU_SECONDS;
   SOCIAL_CLOUD_PUBLISH       ${PUBLISHERS.join(' | ')} (default off; docs/SOCIAL_CLOUD_PUBLISHING.md)
   SOCIAL_CLOUD_PUBLISH_FROM  first slot of the new publisher, for example 2027-01-15-morning
+  SOCIAL_CLOUD_BRIEFS        on: asks for the covers and the image post of the day (docs/SOCIAL_CLOUD_AGENTS.md); needs --archive
 Exit 1 = something needs a person (a slot failed or was missed, nothing valid to make, a refusal).
 `;
 const SPEC: FlagSpec = { mode: 'string', archive: 'boolean', help: 'boolean' };
@@ -57,16 +59,18 @@ async function main(): Promise<void> {
   const publisher = (process.env.SOCIAL_CLOUD_PUBLISH || 'off') as PublisherName;
   if (!PUBLISHERS.includes(publisher)) fail(`SOCIAL_CLOUD_PUBLISH must be ${PUBLISHERS.join(' | ')}`, 2);
   const dirs = pipelineDirs();
+  const from = process.env.SOCIAL_CLOUD_PUBLISH_FROM || null;
   const report = await new Orchestrator({
     mode,
     dirs,
     commit: spawnSync('git', ['rev-parse', 'HEAD'], { cwd: REPO_ROOT, encoding: 'utf8' }).stdout.trim(),
     store,
     google,
+    briefs: process.env.SOCIAL_CLOUD_BRIEFS === 'on' ? new Briefs({ mode, dirs, store, log: say, publisher, from }) : undefined,
     publisher: new Publisher({
       mode,
       publisher: mode === 'production' || publisher === 'off' ? publisher : 'dry-run', // outside production nothing real, whatever the variable says
-      from: process.env.SOCIAL_CLOUD_PUBLISH_FROM || null,
+      from,
       dirs,
       store,
       // The account is read at the first call: only a slot of metricool-api makes one, also after it was switched off.
@@ -82,7 +86,7 @@ async function main(): Promise<void> {
   if (process.env.GITHUB_STEP_SUMMARY) {
     const published = report.publishing?.slots.map((s) => `| ${s.slot} | ${s.publisher} | ${s.status} | ${s.detail.replace(/[|\n]/g, ' ')} |`) ?? [];
     const rows = report.slots.map((s) => `| ${s.slot} | ${s.status} | ${s.renderId ?? ''} | ${s.detail.replace(/[|\n]/g, ' ')} |`);
-    appendFileSync(process.env.GITHUB_STEP_SUMMARY, [`**${mode}**, ${report.rome} (Rome)`, '', '| Slot | Status | Video | |', '| --- | --- | --- | --- |', ...rows, '', ...(published.length ? ['| Slot | Publisher | Status | |', '| --- | --- | --- | --- |', ...published, ''] : []), report.archive ? `Archive: ${report.archive}` : '', '', report.cleanup ? `Cleanup: ${report.cleanup}` : '', ...report.alerts.map((a) => `- ⚠ ${a}`), ''].join('\n'));
+    appendFileSync(process.env.GITHUB_STEP_SUMMARY, [`**${mode}**, ${report.rome} (Rome)`, '', '| Slot | Status | Video | |', '| --- | --- | --- | --- |', ...rows, '', ...(published.length ? ['| Slot | Publisher | Status | |', '| --- | --- | --- | --- |', ...published, ''] : []), report.briefs.length ? `Pictures asked for: ${report.briefs.join(', ')}` : '', '', report.archive ? `Archive: ${report.archive}` : '', '', report.cleanup ? `Cleanup: ${report.cleanup}` : '', ...report.alerts.map((a) => `- ⚠ ${a}`), ''].join('\n'));
   }
   if (report.alerts.length) fail(report.alerts.join('\n  '));
 }

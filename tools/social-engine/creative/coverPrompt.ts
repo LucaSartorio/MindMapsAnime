@@ -8,6 +8,7 @@ import type { StoryPlan } from '../narration/types';
  * here generates or fetches an image, and the video keeps its technical cover (`<stem>.cover.png`).
  * Same facts and same spoiler limits as the story: a guess never names or hints at the answer, a
  * versus never shows who leads, a part of a series only shows that part.
+ * With `post` the same prompt is for the still image of the daily image post.
  */
 export const COVER_PROMPT_VERSION = 1;
 
@@ -21,8 +22,19 @@ const ATMOSPHERE: Record<CoverProps['format'], string> = {
   versus: 'tense and balanced, two worlds facing each other, equal light on both sides',
 };
 
-export function buildCoverPrompt(args: { renderId: string; story: StoryPlan; cover: CoverProps }): string {
-  const { renderId, story, cover } = args;
+/** The image post of the day: 4:5, the tallest shape every feed shows whole. */
+export const POST_FORMAT = { width: 1080, height: 1350, margin: 90 } as const;
+/** One a day, in turn: the same map look, never the same picture. */
+export const POST_VIEWS = [
+  'high bird’s-eye view, the whole land laid out below',
+  'close to the ground, the map growing into real terrain towards the horizon',
+  'an old map unrolled on a table, small landscapes rising out of the paper',
+  'a night scene, the places glowing like lanterns over a dark map',
+  'wide panorama at sunrise, long shadows, layered mountains and water',
+] as const;
+
+export function buildCoverPrompt(args: { renderId: string; story: Pick<StoryPlan, 'brief'>; cover: CoverProps; post?: { view: string } }): string {
+  const { renderId, story, cover, post } = args;
   const { brief } = story;
   const { format } = cover;
   const list = (items: string[]) => items.join('; ');
@@ -49,7 +61,7 @@ export function buildCoverPrompt(args: { renderId: string; story: StoryPlan; cov
     versus: 'The result is secret: do not suggest who travelled more, and do not write any number.',
   };
   const lines: (string | false)[] = [
-    `Cover prompt v${COVER_PROMPT_VERSION} · branding ${BRANDING_VERSION} · render ${renderId}`,
+    `${post ? 'Image post' : 'Cover'} prompt v${COVER_PROMPT_VERSION} · branding ${BRANDING_VERSION} · render ${renderId}`,
     PROMPT_START,
     '',
     '[CONTENT]',
@@ -62,11 +74,12 @@ export function buildCoverPrompt(args: { renderId: string; story: StoryPlan; cov
     brief.events.length > 0 && `Events to evoke (mood only, no captions): ${list(brief.events)}`,
     `Setting: ${brief.settings.length ? `${list(brief.settings)}, over ` : ''}the world map (${list(brief.mapNames)})`,
     `Atmosphere: ${ATMOSPHERE[format]}`,
+    post !== undefined && `Point of view: ${post.view}`,
     '',
     '[COMPOSITION]',
-    `Vertical 9:16, ${VERTICAL_FORMAT.width}x${VERTICAL_FORMAT.height} px, readable as a small thumbnail.`,
+    post ? `Vertical 4:5, ${POST_FORMAT.width}x${POST_FORMAT.height} px, a picture that stands on its own in a feed.` : `Vertical 9:16, ${VERTICAL_FORMAT.width}x${VERTICAL_FORMAT.height} px, readable as a small thumbnail.`,
     ...composition[format],
-    `Keep faces, title and logo inside the safe area: ${SAFE.top}px from the top, ${SAFE.bottom}px from the bottom, ${SAFE.side}px from the sides.`,
+    post ? `Keep faces and title at least ${POST_FORMAT.margin}px from every edge.` : `Keep faces, title and logo inside the safe area: ${SAFE.top}px from the top, ${SAFE.bottom}px from the bottom, ${SAFE.side}px from the sides.`,
     '',
     '[TEXT AND BRAND]',
     `Title, the only large text: "${cover.title}"`,
@@ -75,7 +88,7 @@ export function buildCoverPrompt(args: { renderId: string; story: StoryPlan; cov
     `AniMapVerse V15 look: night navy ${COLORS.ink950} and ${COLORS.ink800} background, warm gold ${COLORS.brand} for route, pins and accents, a touch of cyan ${COLORS.interactive}, white text.`,
     `World accent${cover.accents.length > 1 ? 's' : ''}, used sparingly: ${cover.accents.join(', ')}.`,
     'Titles in an elegant Roman serif (Cinzel style), small text in a clean sans serif (Inter style).',
-    'Leave a calm area centred near the bottom, inside the safe area, for the official AniMapVerse mark, added afterwards: do not draw or invent a logo.',
+    post ? 'One small line centred near the bottom: "animapverse.com". Do not draw or invent a logo.' : 'Leave a calm area centred near the bottom, inside the safe area, for the official AniMapVerse mark, added afterwards: do not draw or invent a logo.',
     '',
     '[LIMITS]',
     spoilers[format],

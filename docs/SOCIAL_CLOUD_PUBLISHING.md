@@ -48,7 +48,8 @@ result ─► hand-off ─► publisher ─┬─ connector ─► manifest ─�
                                  └─ metricool-api ─► look ─► create ─► look again ─► receipts in the bucket
 ```
 
-The slots are those of [Orchestration](SOCIAL_CLOUD.md#orchestration): 09:00 and 20:00, Rome. The image post of 14:00 is made by its own agent.
+The slots are those of [Orchestration](SOCIAL_CLOUD.md#orchestration): 09:00 and 20:00, Rome. The image post of 14:00 has the same
+kind of manifest inside its brief, and one agent makes and publishes it: [Social cloud agents](SOCIAL_CLOUD_AGENTS.md).
 
 ## Manifest
 
@@ -137,7 +138,7 @@ Decided by the owner, after the shadow week of [Switch on](SOCIAL_CLOUD.md#switc
 2. In shadow, `SOCIAL_CLOUD_PUBLISH` = `dry-run`: read some manifests in `AniMapVerse Social/Test/<month>/Publishing/`.
 3. Choose the first slot, at least a day ahead: `SOCIAL_CLOUD_PUBLISH_FROM` = `2027-01-15-morning`.
 4. `SOCIAL_CLOUD_ORCHESTRATE` = `production`, still with publishing off: videos are made in the production lane, today's agents go on.
-5. After the last slot of the old publisher: **pause its automation in ChatGPT**, switch on the new one, then `SOCIAL_CLOUD_PUBLISH` = `connector`.
+5. After the last slot of the old publisher: **pause its automation in ChatGPT**, switch on the new ones ([agents](SOCIAL_CLOUD_AGENTS.md#switch-on)), then `SOCIAL_CLOUD_PUBLISH` = `connector`.
 6. Watch the first slot in Metricool: cover on each network, original sound, no added music, vertical, hour.
 
 For `metricool-api`, only if the plan already includes the API: secret `social-metricool` = `{"token": "…", "userId": "…", "blogId": "…"}` in Secret Manager, readable by `social-orchestrator` only:

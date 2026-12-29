@@ -12,6 +12,7 @@ import { diagnose, fetchFiles, fetchPlan, mib, PARALLEL, speed } from '../cloud/
 import { runJob } from '../cloud/job';
 import { parseJobRequest, REQUEST_ID, requestForArtifact, requestForContent, runKey, stemOf, type JobRequest } from '../cloud/request';
 import { objectName, openStore, PreconditionError, type ObjectStore } from '../cloud/store';
+import { deliver } from '../cloud/publish/briefs';
 import { monthlyReport } from '../cloud/costs';
 import { mediaSettings } from '../media/config';
 import { fileSha256 } from '../media/files';
@@ -42,6 +43,8 @@ Cloud worker of the social engine: one request, one video.
   archive   copy to Google Drive what waits (the job "social-archive"); --check only tries the connection
   archive-add   keep a file made outside the engine: --kind cover|post|receipts --file <file> --date YYYY-MM-DD
               --render-id <id> (not for post)  --area production|test (default test)
+  deliver       hand in a picture that a brief asked for: --mode production|shadow --slot 2027-01-15-morning|evening|image
+              --file <png or jpg>   checked, archived, and (cover) used by the publisher from then on
   cleanup --dry-run   videos older than 30 days: which could go, which stay and why. The orchestrator is the one that deletes
   compare   the same video from two folders: --render-id <id> --reference <folder> --candidate <folder>
               (each with the video files and media/<name>/, as made by the engine or by fetch) [--out <file.json>]
@@ -50,7 +53,7 @@ SOCIAL_CLOUD_STORE can replace --store. Exit codes: 0 done · 1 malfunction (try
 4 content blocked · 5 checks failed · 143 stopped
 Docs: docs/SOCIAL_CLOUD.md
 `;
-const SPEC: FlagSpec = { store: 'string', content: 'string', 'render-id': 'string', source: 'string', mode: 'string', lane: 'string', profile: 'string', correlation: 'string', 'dry-run': 'boolean', request: 'string', out: 'string', month: 'string', reference: 'string', candidate: 'string', parallel: 'string', check: 'boolean', 'attempts-before': 'string', owner: 'string', kind: 'string', file: 'string', date: 'string', area: 'string', help: 'boolean' };
+const SPEC: FlagSpec = { store: 'string', content: 'string', 'render-id': 'string', source: 'string', mode: 'string', lane: 'string', profile: 'string', correlation: 'string', 'dry-run': 'boolean', request: 'string', out: 'string', month: 'string', reference: 'string', candidate: 'string', parallel: 'string', check: 'boolean', 'attempts-before': 'string', owner: 'string', kind: 'string', file: 'string', slot: 'string', date: 'string', area: 'string', help: 'boolean' };
 const requestName = (id: string) => objectName(`requests/${id}.json`);
 
 function choice<T extends string>(flags: Record<string, string | boolean>, key: string, allowed: readonly T[], fallback: T): T {
@@ -218,6 +221,12 @@ async function main(): Promise<number> {
     const subject = kind === 'post' ? date : stringFlag(flags, 'render-id') ?? fail('--render-id is needed', EXIT.usage);
     const item = await enqueueFile(store, path.resolve(stringFlag(flags, 'file') ?? fail('--file is needed', EXIT.usage)), { kind, subject, date, area: choice<Area>(flags, 'area', ['production', 'test'], 'test') });
     console.log(item.id);
+    return EXIT.ok;
+  }
+  if (command === 'deliver') {
+    const need = (key: string) => stringFlag(flags, key) ?? fail(`--${key} is needed`, EXIT.usage);
+    const { name, sha256 } = await deliver({ store, mode: choice(flags, 'mode', ['production', 'shadow'] as const, 'shadow'), slot: need('slot'), file: path.resolve(need('file')) });
+    console.log(`${name} · SHA-256 ${sha256}`);
     return EXIT.ok;
   }
   if (command === 'cleanup') {
