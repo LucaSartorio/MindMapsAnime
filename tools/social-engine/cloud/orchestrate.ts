@@ -392,8 +392,8 @@ export class Orchestrator {
     const { time } = romeTime(now);
     if (left.stuck.length && time >= '09:00' && time < '16:00') this.alerts.push(`archive: ${left.stuck.length} files given up after many attempts, the first: ${left.stuck[0].name} (${left.stuck[0].lastError})`);
     if (!left.due) return left.total ? `${left.total} waiting, none due now` : 'nothing to do';
-    const job = await google.job(google.cloud.archiveJob);
-    if (!job) return `${left.due} to do, but there is no job ${google.cloud.archiveJob} (infra/setup-automation.sh)`;
+    const job = await google.job(google.cloud.archiveJob, { mayBeHidden: true });
+    if (!job) return `${left.due} to do, but there is no job ${google.cloud.archiveJob}, or no role on it (infra/setup-automation.sh)`;
     const last = job.latestCreatedExecution as { createTime?: string; completionTime?: string } | undefined;
     if (last?.createTime && (!last.completionTime || now.getTime() - Date.parse(last.createTime) < 30 * 60_000)) return `${left.due} to do, an archive run is recent`;
     return `${left.due} to do: ${await google.start(job)}`;

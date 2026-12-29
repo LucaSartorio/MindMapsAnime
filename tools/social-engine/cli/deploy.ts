@@ -1,8 +1,10 @@
 import { spawnSync } from 'node:child_process';
 import { appendFileSync } from 'node:fs';
+import { checkAccess, type Task } from '../cloud/access';
 import { decide, probe, release, rollback, status, type DeployContext, type Release } from '../cloud/deploy';
 import { cloudFromEnv, GoogleCloud, imagePath } from '../cloud/google';
 import { fingerprintOf, isAncestor } from '../cloud/fingerprint';
+import { GcsStore } from '../cloud/gcs';
 import { googleIdentity } from '../cloud/http';
 import { requestForContent } from '../cloud/request';
 import { openStore } from '../cloud/store';
@@ -16,6 +18,7 @@ Which image the Cloud Run worker uses (used by the workflow "Social cloud deploy
 
   npm run social:cloud:deploy -- <command>
 
+  access        is the identity accepted, and has it what the workflow needs? [--task deploy|orchestrate]  Changes nothing
   fingerprint   hash of what a video depends on in this commit  [--files lists them]
   plan          is a new image needed for this commit?  [--force]
   release       install the image already pushed: --digest sha256:…  [--force]
@@ -26,7 +29,7 @@ Which image the Cloud Run worker uses (used by the workflow "Social cloud deploy
 
 Environment: PROJECT (needed), REGION, REPOSITORY, IMAGE_NAME, JOB, BUCKET as in cloud/infra/settings.sh.
 `;
-const SPEC: FlagSpec = { digest: 'string', to: 'string', force: 'boolean', files: 'boolean', help: 'boolean' };
+const SPEC: FlagSpec = { digest: 'string', to: 'string', task: 'string', force: 'boolean', files: 'boolean', help: 'boolean' };
 /** A small content every image holds. Only checked, never rendered. */
 const PROBE = { template: 'guessCharacter', anime: 'attackontitan', subject: 'mikasa-ackerman', variant: 'probe' };
 
@@ -50,6 +53,14 @@ async function main(): Promise<void> {
     return console.log(flags.files ? files.join('\n') : fingerprint);
   }
   const cloud = cloudFromEnv();
+  if (command === 'access') {
+    const task = (stringFlag(flags, 'task') ?? 'deploy') as Task;
+    if (task !== 'deploy' && task !== 'orchestrate') fail('--task must be deploy or orchestrate', 2);
+    const missing = await checkAccess(new GoogleCloud(cloud, { log: console.log }), new GcsStore({ bucket: process.env.BUCKET || `${cloud.project}-social-media`, prefix: '', log: console.log }), task, console.log);
+    if (!missing.length) return console.log(`✔ everything "${task}" needs`);
+    summary(['**The identity is accepted, but a permission is missing** (nothing was changed):', ...missing.map((m) => `- ${m}`)].join('\n'));
+    fail(`the identity is accepted, but a permission is missing (roles: infra/setup-automation.sh):\n  ${missing.join('\n  ')}`);
+  }
   const { GITHUB_SERVER_URL: server, GITHUB_REPOSITORY: repository, GITHUB_RUN_ID: id } = process.env;
   const context: DeployContext = {
     google: new GoogleCloud(cloud, { log: console.log }),

@@ -42,6 +42,7 @@ export async function fakeBucket(prefix = '') {
     const want = url.searchParams.get('ifGenerationMatch');
     const conflict = (name: string) => want !== null && want !== String(objects.get(name)?.generation ?? 0);
     if (url.pathname.startsWith('/session/')) {
+      if (req.method === 'DELETE') return sessions.delete(url.pathname) ? send(499) : send(404);
       const session = sessions.get(url.pathname)!;
       const range = /^bytes (?:(\d+)-(\d+)|\*)\/(\d+)$/.exec(String(req.headers['content-range']))!;
       if (range[1] !== undefined) session.got = Buffer.concat([session.got.subarray(0, Number(range[1])), data]);
@@ -55,7 +56,7 @@ export async function fakeBucket(prefix = '') {
       if (url.searchParams.get('uploadType') === 'resumable') {
         const name = url.searchParams.get('name')!;
         const id = `/session/${sessions.size + 1}`;
-        sessions.set(id, { name, info: JSON.parse(data.toString()) as { md5Hash?: string }, got: Buffer.alloc(0), total: 0 });
+        sessions.set(id, { name, info: JSON.parse(data.toString() || '{}') as { md5Hash?: string }, got: Buffer.alloc(0), total: 0 });
         return send(200, {}, { location: `http://${req.headers.host}${id}` });
       }
       // multipart: a JSON part with the name, then the content.
@@ -90,6 +91,7 @@ export async function fakeBucket(prefix = '') {
   const origin = `http://127.0.0.1:${(server.address() as AddressInfo).port}`;
   return {
     objects,
+    sessions,
     control,
     seen,
     origin,
@@ -110,7 +112,7 @@ export function fakeGoogle() {
   const tags = new Map<string, string>();
   const calls: string[] = [];
   /** `lost`: the work is done and the answer never arrives. */
-  const control: { before: (call: string) => number | 'lost' | undefined; steps: number } = { before: () => undefined, steps: 0 };
+  const control: { before: (call: string) => number | 'lost' | undefined; steps: number; denied: string[] } = { before: () => undefined, steps: 0, denied: [] };
   const addJob = (name: string, n: number, extra: Partial<RunJob> = {}) => {
     jobs.set(name, { name: `projects/proj/locations/europe-west1/jobs/${name}`, version: 1, etag: '"1"', template: { parallelism: 1, template: { maxRetries: 2, timeout: '2700s', serviceAccount: 'worker@proj', containers: [{ image: image(n), args: ['run'], resources: { limits: { cpu: '2', memory: '4Gi' } }, env: [{ name: 'A', value: 'b' }] } as { image: string }] } }, ...extra });
     return jobs.get(name)!;
@@ -128,6 +130,7 @@ export function fakeGoogle() {
       return answer(status, body);
     };
     const body = init.body ? (JSON.parse(String(init.body)) as Record<string, never>) : {};
+    if (url.pathname.endsWith(':testIamPermissions')) return done(200, { permissions: (body as unknown as { permissions: string[] }).permissions.filter((p) => !control.denied.includes(p)) });
     const run = /\/jobs\/([a-z-]+)(?:(:run)|\/executions\/([\w-]+))?$/.exec(url.pathname);
     if (url.hostname === 'run.googleapis.com' && run) {
       const job = jobs.get(run[1]);

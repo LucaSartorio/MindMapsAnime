@@ -90,7 +90,7 @@ async function install(context: DeployContext, job: RunJob, release: Release, ex
   log(`✔ job ${google.cloud.job}: ${release.image} (commit ${release.commit})`);
   // The archive follows. It never touches a video: a problem here is reported, not a reason to undo the worker.
   const problems: string[] = [];
-  const archive = await google.job(google.cloud.archiveJob);
+  const archive = await google.job(google.cloud.archiveJob, { mayBeHidden: true });
   if (archive?.labels?.[LABEL.manager] === 'social-engine-cloud')
     await google.updateJob(withImage(archive, release, { previous: null, held: null })).then(() => log(`✔ job ${google.cloud.archiveJob}: same image`), (err: Error) => problems.push(`${google.cloud.archiveJob}: ${err.message}`));
   await google.setTag(KEPT_TAGS.current, digestOf(release.image)!);

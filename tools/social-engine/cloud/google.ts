@@ -48,9 +48,20 @@ export class GoogleCloud {
     return `https://run.googleapis.com/v2/projects/${this.cloud.project}/locations/${this.cloud.region}/jobs/${job}`;
   }
 
-  async job(name: string): Promise<RunJob | null> {
-    const { res } = await this.http.call(`read job ${name}`, this.jobUrl(name), {}, { accept: [404] });
-    return res.status === 404 ? null : ((await res.json()) as RunJob);
+  /** `mayBeHidden`: a job that does not exist yet answers 403, not 404, to an identity with roles on single jobs only. */
+  async job(name: string, { mayBeHidden = false } = {}): Promise<RunJob | null> {
+    const { res } = await this.http.call(`read job ${name}`, this.jobUrl(name), {}, { accept: mayBeHidden ? [403, 404] : [404] });
+    return res.status === 404 || res.status === 403 ? null : ((await res.json()) as RunJob);
+  }
+
+  /** Which of these permissions this identity has on a resource. Everybody may ask. `granted` null = no clear answer. */
+  async granted(resource: string, permissions: string[]): Promise<{ granted: string[] | null; why: string }> {
+    try {
+      const { res } = await this.http.call('ask for permissions', `${resource}:testIamPermissions`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ permissions }) });
+      return { granted: ((await res.json()) as { permissions?: string[] }).permissions ?? [], why: '' };
+    } catch (err) {
+      return { granted: null, why: (err as Error).message };
+    }
   }
 
   /** Replaces the job if it still is the one that was read (`etag`), then waits until Cloud Run has taken it. */

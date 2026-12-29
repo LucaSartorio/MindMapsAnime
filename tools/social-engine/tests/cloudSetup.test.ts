@@ -5,6 +5,7 @@ import { chmodSync, existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSyn
 import { tmpdir } from 'node:os';
 import path from 'node:path';
 import { KEPT_TAGS } from '../cloud/deploy';
+import { contextFilter, IGNORE_FILE } from '../cloud/fingerprint';
 import { cloudFromEnv } from '../cloud/google';
 import { SLOTS } from '../cloud/schedule';
 import { REPO_ROOT } from '../render/paths';
@@ -128,7 +129,7 @@ await test('off by default, only from main, no secret, no key, read-only in the 
     assert.doesNotMatch(text, /pull_request|secrets\.|secrets: inherit|credentials_json|contents: write|continue-on-error|\|\| true|git push/);
     assert.match(text, /^permissions:\n {2}contents: read\n/m);
     assert.match(text, /cancel-in-progress: false/);
-    for (const [, ref] of text.matchAll(/uses: (\S+)/g)) assert.match(ref, /^actions\/[a-z/-]+@[0-9a-f]{40}$/);
+    for (const [, ref] of text.matchAll(/uses: (\S+)/g)) assert.match(ref, /^(actions\/[a-z/-]+|google-github-actions\/auth)@[0-9a-f]{40}$/);
     assert.equal(text.match(/uses: actions\/checkout/g)!.length, text.match(/persist-credentials: false/g)!.length);
     // No install script of a package runs in a job that can ask for an identity.
     for (const job of text.split(/\n(?= {2}[a-z]+:\n)/)) if (job.includes('id-token: write')) assert.doesNotMatch(job, /npm ci(?!.*--ignore-scripts)/);
@@ -138,7 +139,24 @@ await test('off by default, only from main, no secret, no key, read-only in the 
 });
 await test('the checks of a deployment run without access to Google Cloud', () => {
   const [, check] = /\n {2}check:\n([\s\S]*?)\n {2}deploy:/.exec(workflow(files[0]))!;
-  assert.doesNotMatch(check, /id-token|github-auth/);
+  assert.doesNotMatch(check, /id-token|google-github-actions/);
+});
+await test('the identity comes from the official action, is checked before it is used, and its file stays out of image and repository', () => {
+  for (const f of files) {
+    const jobs = workflow(f).split(/\n(?= {2}[a-z]+:\n)/).filter((j) => j.includes('id-token: write'));
+    assert.ok(jobs.length);
+    for (const job of jobs) {
+      const steps = job.split(/\n(?= {6}- name: )/).slice(1);
+      const at = steps.findIndex((s) => s.includes('google-github-actions/auth@'));
+      assert.ok(at > 0 && steps.findIndex((s) => s.includes('actions/checkout@')) < at, 'a checkout after it would delete the file');
+      for (const input of ['project_id: ${{ vars.GCP_PROJECT }}', 'workload_identity_provider: ${{ vars.GCP_WORKLOAD_PROVIDER }}', 'service_account: ${{ env.SERVICE_ACCOUNT }}']) assert.ok(steps[at].includes(input), input);
+      assert.doesNotMatch(steps[at], /token_format|audience|cleanup_credentials/);
+      assert.match(steps[at + 1], f.includes('orchestrate') ? /-- access --task orchestrate/ : /-- access --task deploy/);
+      assert.ok(!steps.slice(0, at).some((s) => s.includes('social:cloud')));
+    }
+  }
+  assert.equal(contextFilter(readFileSync(path.join(REPO_ROOT, IGNORE_FILE), 'utf8'))('gha-creds-0123456789abcdef.json'), false);
+  assert.equal(spawnSync('git', ['check-ignore', '-q', 'gha-creds-0123456789abcdef.json'], { cwd: REPO_ROOT }).status, 0);
 });
 await test('there is a run between the first moment and the last start of each video, in the time of Rome', () => {
   const lines = [...workflow(files[1]).matchAll(/cron: '([\d,]+) ([\d,-]+) \* \* \*'\n\s+timezone: 'Europe\/Rome'/g)];
@@ -149,20 +167,6 @@ await test('there is a run between the first moment and the last start of each v
   for (const { from, lastStart, publish } of Object.values(SLOTS)) assert.ok(times.filter((t) => t >= from && t <= lastStart).length >= 6 && times.some((t) => t > lastStart && t < publish));
   assert.ok(times.every((t) => !t.endsWith(':00')));
 });
-await test('identity of GitHub: a file Google\'s library accepts, no credential of Google in it', async () => {
-  const env = { PATH: process.env.PATH, RUNNER_TEMP: temp, GITHUB_ENV: path.join(temp, 'env'), PROVIDER: 'projects/1234/locations/global/workloadIdentityPools/github/providers/mindmapsanime', SERVICE_ACCOUNT: 'social-deployer@proj-test.iam.gserviceaccount.com', ACTIONS_ID_TOKEN_REQUEST_URL: 'https://example.invalid/token?api-version=2', ACTIONS_ID_TOKEN_REQUEST_TOKEN: 'REQUEST-TOKEN' };
-  const auth = (extra: Record<string, string> = {}) => spawnSync(path.join(infra, 'github-auth.sh'), { encoding: 'utf8', env: { ...env, ...extra } });
-  const done = auth();
-  assert.equal(done.status, 0, done.stderr);
-  assert.doesNotMatch(done.stdout + done.stderr, /REQUEST-TOKEN/);
-  const json = JSON.parse(readFileSync(path.join(temp, 'google-identity.json'), 'utf8')) as { audience: string; credential_source: { url: string } };
-  assert.equal(new URL(json.credential_source.url).searchParams.get('audience'), `https:${json.audience}`);
-  const { GoogleAuth, IdentityPoolClient } = await import('google-auth-library');
-  assert.ok(new GoogleAuth().fromJSON(json as never) instanceof IdentityPoolClient);
-  assert.notEqual(auth({ PROVIDER: 'projects/1/x; echo' }).status, 0);
-  assert.notEqual(auth({ SERVICE_ACCOUNT: 'someone@gmail.com' }).status, 0);
-});
-
 section('cloud: the checkout of the installed commit');
 await test('code and data of the installed commit, social state of today', () => {
   const repo = path.join(temp, 'repo');
