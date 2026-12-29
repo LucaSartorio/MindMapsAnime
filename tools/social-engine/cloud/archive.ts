@@ -144,8 +144,8 @@ export async function waiting(store: ObjectStore, now = new Date()): Promise<Wai
   return { total: items.length, due: items.filter((i) => isDue(i, now)).length, urgent: items.some((i) => URGENT.includes(i.kind) && isDue(i, now)), stuck: items.filter((i) => i.attempts >= ARCHIVE_LIMITS.attempts), oldest: items[0]?.createdAt ?? null };
 }
 
-export type ArchiveReport = { contract: 'cloud-archive-report/1'; startedAt: string; endedAt: string; archived: number; existing: number; failed: number; bytes: number; seconds: number; needsPerson: string | null; items: { id: string; name: string; outcome: 'archived' | 'existing' | 'failed'; bytes: number; seconds: number; error: string | null; url: string | null }[] };
-export type ArchiveOptions = { store: ObjectStore; drive: Pick<Drive, 'newId' | 'put'>; owner: string; log: (line: string) => void; now?: () => Date; pause?: (ms: number) => Promise<void> };
+export type ArchiveReport = { contract: 'cloud-archive-report/1'; startedAt: string; endedAt: string; archived: number; existing: number; failed: number; bytes: number; seconds: number; needsPerson: string | null; /** Of the whole Drive; null = not known. */ space?: { usedBytes: number; limitBytes: number | null } | null; items: { id: string; name: string; outcome: 'archived' | 'existing' | 'failed'; bytes: number; seconds: number; error: string | null; url: string | null }[] };
+export type ArchiveOptions = { store: ObjectStore; drive: Pick<Drive, 'newId' | 'put'> & Partial<Pick<Drive, 'space'>>; owner: string; log: (line: string) => void; now?: () => Date; pause?: (ms: number) => Promise<void> };
 
 /** One run: every item that is due, one after the other. */
 export async function runArchive({ store, drive, owner, log, now = () => new Date(), pause = (ms) => new Promise((r) => setTimeout(r, ms)) }: ArchiveOptions): Promise<ArchiveReport> {
@@ -202,6 +202,7 @@ export async function runArchive({ store, drive, owner, log, now = () => new Dat
     rmSync(dir, { recursive: true, force: true });
     report.endedAt = now().toISOString();
     report.seconds = Math.round((Date.parse(report.endedAt) - Date.parse(report.startedAt)) / 100) / 10;
+    if (report.items.length && drive.space && !report.needsPerson) report.space = await drive.space().catch(() => null);
     if (report.items.length) await store.write(objectName(`archive/reports/${report.startedAt.replace(/[:.]/g, '-')}.json`), `${JSON.stringify(report, null, 2)}\n`).catch((e: Error) => log(`⚠ report: ${e.message}`));
     await lease.release().catch((e: Error) => log(`⚠ ${e.message}`));
   }

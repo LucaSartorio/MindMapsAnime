@@ -10,7 +10,8 @@ render, download the repository or look for reasons: you carry out the manifest 
 1. Take the date and hour in Europe/Rome. Before 12:00 the slot is `<date>-morning`, otherwise `<date>-evening`.
 2. In Google Drive, folder `AniMapVerse Social/<YYYY-MM>/Publishing`, find `<slot>.r<N>.publication.json`. Open only the one with the
    highest N. None: stop, report "no manifest".
-3. `publishable` is `false`, or it is later than `notAfter`: do nothing, report `blockedBy`. Never publish late or by another way.
+3. `publishable` is `false`, or it is later than `notAfter`: create nothing, report `blockedBy`. Never publish late or by another way.
+   Only if `publishable` is `true` and it is late, look at the planner: posts that are already there still need their receipts (steps 8 and 10).
 4. Cover. `cover.status`:
    - `artistic` or `engine`: use `cover.file`.
    - A file without `driveUrl` is found in Drive by its `name`.

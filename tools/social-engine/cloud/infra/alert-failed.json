@@ -1,0 +1,21 @@
+{
+  "displayName": "Social engine: several executions failed",
+  "combiner": "OR",
+  "documentation": {
+    "mimeType": "text/markdown",
+    "content": "Two or more executions of the jobs of the social engine failed within an hour. One alone is repaired by the next run. Read their log in Cloud Run. docs/SOCIAL_CLOUD_READINESS.md"
+  },
+  "alertStrategy": { "autoClose": "86400s" },
+  "conditions": [
+    {
+      "displayName": "More than one failed execution in an hour",
+      "conditionThreshold": {
+        "filter": "resource.type=\"cloud_run_job\" AND resource.label.job_name=one_of(\"@JOB@\", \"@ARCHIVE_JOB@\") AND metric.type=\"run.googleapis.com/job/completed_execution_count\" AND metric.label.result=\"failed\"",
+        "comparison": "COMPARISON_GT",
+        "thresholdValue": 1,
+        "duration": "0s",
+        "aggregations": [{ "alignmentPeriod": "3600s", "perSeriesAligner": "ALIGN_SUM", "crossSeriesReducer": "REDUCE_SUM" }]
+      }
+    }
+  ]
+}

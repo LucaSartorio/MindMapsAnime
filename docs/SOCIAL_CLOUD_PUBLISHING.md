@@ -127,6 +127,8 @@ Today "published" is almost never written down (about 20 confirmations against s
 
 ## Switch on
 
+The whole order, with what must be true before: [activation](SOCIAL_CLOUD_READINESS.md#activation).
+
 Decided by the owner, after the shadow week of [Switch on](SOCIAL_CLOUD.md#switch-on). Nothing here was done.
 
 1. New roles and lane: run the setup again; it only adds what is missing. The new age rule for small records needs `REPLACE_LIFECYCLE=yes`.
