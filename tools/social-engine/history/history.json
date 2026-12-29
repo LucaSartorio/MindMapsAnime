@@ -16502,6 +16502,84 @@
         }
       ]
     },
+    "guess-character:naruto:obito-uchiha@en": {
+      "renderId": "guess-character:naruto:obito-uchiha@en",
+      "contentId": "guess-character:naruto:obito-uchiha",
+      "template": "guessCharacter",
+      "anime": "naruto",
+      "subject": "obito-uchiha",
+      "locale": "en",
+      "variant": null,
+      "segment": null,
+      "segmentFingerprint": null,
+      "createdAt": "2026-12-29T15:08:38.905Z",
+      "updatedAt": "2026-12-29T15:09:36.138Z",
+      "renderStatus": "rendered",
+      "renderedAt": "2026-12-29T15:09:36.138Z",
+      "outputFile": "tools/social-engine/output/naruto_obito-uchiha_guess-character_en.mp4",
+      "manifestFile": "tools/social-engine/output/naruto_obito-uchiha_guess-character_en.manifest.json",
+      "sourceFile": "0114-naruto_obito-uchiha_guess-character_en.json",
+      "durationSeconds": 26,
+      "attempts": 1,
+      "lastError": null,
+      "artifact": {
+        "name": "animapverse-social-render-52548752768-1",
+        "runId": "52548752768",
+        "runAttempt": "1",
+        "runUrl": "https://github.com/LucaSartorio/MindMapsAnime/actions/runs/52548752768",
+        "video": "videos/naruto_obito-uchiha_guess-character_en.mp4",
+        "manifest": "manifests/naruto_obito-uchiha_guess-character_en.manifest.json",
+        "sha256": "2455d8bb54f450ce4785db9347ec7e150cc9835756a681a2ac0f957fd08c31b4",
+        "cover": "covers/naruto_obito-uchiha_guess-character_en.cover.png",
+        "expiresAt": "2027-01-28T15:09:36.138Z"
+      },
+      "social": {
+        "contentType": "guess-character",
+        "animes": [
+          "naruto"
+        ],
+        "characters": [
+          "naruto:obito-uchiha"
+        ],
+        "characterNames": [
+          "Obito Uchiha"
+        ],
+        "part": null,
+        "partCount": null,
+        "hookType": "fact",
+        "hookId": "gc-fact-1",
+        "hook": "These 6 places belong to one Naruto character.",
+        "ctaType": "comment-guess",
+        "cta": "Did you get it right?",
+        "durationSeconds": 26,
+        "selection": {
+          "mode": "coldstart",
+          "score": 91.94,
+          "seed": "feed108:character-journey:bleach:uryu-ishida:part-01@en:samples0"
+        },
+        "platformMetadata": {
+          "instagramCaption": "These 6 places belong to one Naruto character.\n\n6 places, one Naruto character. Guess before the reveal!\n\nDid you get it right? Tell us how many places it took you 👇\n\nSave it for your next rewatch.\n\n#naruto #narutoshippuden #anime #animemap #AniMapVerse",
+          "tiktokCaption": "These 6 places belong to one Naruto character. Did you get it right? Tell us how many places it took you 👇 #naruto #narutoshippuden #anime #animemap #AniMapVerse",
+          "youtubeTitle": "Guess the Naruto Character From the Places They Visited 🍥",
+          "youtubeDescription": "These 6 places belong to one Naruto character.\n\n6 places, one Naruto character. Guess before the reveal!\n\nDid you get it right? Tell us how many places it took you 👇\n\nInteractive map: https://animapverse.com/en/naruto/map\n\n#naruto #narutoshippuden #anime",
+          "facebookCaption": "These 6 places belong to one Naruto character.\n\n6 places, one Naruto character. Guess before the reveal!\n\nDid you get it right? Tell us how many places it took you 👇\n\nInteractive map: https://animapverse.com/en/naruto/map",
+          "hashtags": [
+            "#naruto",
+            "#narutoshippuden",
+            "#anime",
+            "#animemap",
+            "#AniMapVerse"
+          ],
+          "youtube": {
+            "madeForKids": false
+          },
+          "madeForKids": false
+        }
+      },
+      "publicationStatus": "notPublished",
+      "publishedAt": null,
+      "platforms": []
+    },
     "guess-character:onepiece:nico-robin@en": {
       "renderId": "guess-character:onepiece:nico-robin@en",
       "contentId": "guess-character:onepiece:nico-robin",
