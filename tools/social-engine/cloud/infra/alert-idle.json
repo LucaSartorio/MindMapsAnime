@@ -1,0 +1,18 @@
+{
+  "displayName": "Social engine: no video finished for a day",
+  "combiner": "OR",
+  "documentation": {
+    "mimeType": "text/markdown",
+    "content": "No execution of the job that makes the videos has ended for almost a day: at least one slot was lost. Look at the workflow \"Social cloud orchestrate\" on GitHub (disabled? waiting? refused by Google?). docs/SOCIAL_CLOUD_READINESS.md"
+  },
+  "conditions": [
+    {
+      "displayName": "No execution ended for 23 hours and a half",
+      "conditionAbsent": {
+        "filter": "resource.type=\"cloud_run_job\" AND resource.label.job_name=\"@JOB@\" AND metric.type=\"run.googleapis.com/job/completed_execution_count\"",
+        "duration": "84600s",
+        "aggregations": [{ "alignmentPeriod": "300s", "perSeriesAligner": "ALIGN_SUM", "crossSeriesReducer": "REDUCE_SUM" }]
+      }
+    }
+  ]
+}

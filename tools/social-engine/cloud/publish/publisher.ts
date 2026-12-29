@@ -264,7 +264,7 @@ export class Publisher {
       return this.save(run, 'missed', `not scheduled in time: ${open.flatMap((p) => p.networks).join(', ')}. Nothing is published late without a person`, true);
     }
     if (occupied) return this.save(run, 'blocked', occupied, true);
-    if (!manifest.publishable) return this.save(run, 'blocked', manifest.blockedBy.join('; '), true);
+    if (!manifest.publishable) return this.save(run, 'blocked', manifest.blockedBy.join('; '), now.getTime() > slot.publish.getTime() - minutes(PUBLISHER_LIMITS.coverMinutes)); // earlier the queue pull request may still be on its way
     if (manifest.cover.status !== 'artistic' && now.getTime() < slot.publish.getTime() - minutes(PUBLISHER_LIMITS.coverMinutes)) return this.save(run, 'open', 'waiting for the artistic cover');
     if (!state.manifest) {
       Object.assign(state, { revision: manifest.revision, manifest: manifest.id, decision: decisionOf(manifest) });

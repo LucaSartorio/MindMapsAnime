@@ -108,6 +108,12 @@ export class Drive {
     return status === 404 ? null : body;
   }
 
+  /** Space of the whole account, as Drive counts it. `limitBytes` null = no limit. */
+  async space(): Promise<{ usedBytes: number; limitBytes: number | null }> {
+    const { body } = await this.ask<{ storageQuota: { usage: string; limit?: string } }>('ask Drive for its space', `${this.origin}/drive/v3/about?fields=storageQuota(limit,usage)`);
+    return { usedBytes: Number(body.storageQuota.usage), limitBytes: body.storageQuota.limit ? Number(body.storageQuota.limit) : null };
+  }
+
   /** Permission, space and hash with a file of a few bytes; it stays, one for all the checks. */
   async check(file: string, digest: string): Promise<DriveFile> {
     return (await this.put({ itemId: `check:${digest.slice(0, 32)}`, name: 'connection check.txt', mimeType: 'text/plain', file, sha256: digest, folder: ['Test'] }, await this.newId())).file;

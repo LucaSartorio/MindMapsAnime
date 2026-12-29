@@ -41,6 +41,8 @@ jobs:
     permissions:
       contents: read
       id-token: write
+      # Only to see whether the other workflows of this engine failed.
+      actions: read
     env:
       PROJECT: ${{ vars.GCP_PROJECT }}
       SERVICE_ACCOUNT: social-orchestrator@${{ vars.GCP_PROJECT }}.iam.gserviceaccount.com
@@ -51,6 +53,9 @@ jobs:
       SOCIAL_CLOUD_PUBLISH: ${{ vars.SOCIAL_CLOUD_PUBLISH }}
       SOCIAL_CLOUD_PUBLISH_FROM: ${{ vars.SOCIAL_CLOUD_PUBLISH_FROM }}
       SOCIAL_CLOUD_MONTHLY_VCPU_SECONDS: ${{ vars.SOCIAL_CLOUD_MONTHLY_VCPU_SECONDS }}
+      SOCIAL_CLOUD_MONITOR: ${{ vars.SOCIAL_CLOUD_MONITOR }}
+      SOCIAL_CLOUD_MONTHLY_BUDGET_USD: ${{ vars.SOCIAL_CLOUD_MONTHLY_BUDGET_USD }}
+      SOCIAL_CLOUD_MAX_BUCKET_GIB: ${{ vars.SOCIAL_CLOUD_MAX_BUCKET_GIB }}
     steps:
       - name: Checkout repository
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
@@ -85,4 +90,6 @@ jobs:
           tools/social-engine/cloud/infra/at-installed.sh "$COMMIT"
 
       - name: Next step of each video
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
         run: npm run --silent social:cloud:orchestrate -- tick --mode "$MODE" $ARCHIVE

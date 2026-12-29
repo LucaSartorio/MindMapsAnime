@@ -813,7 +813,8 @@ Permanent rules:
 - **No external/paid APIs**: no OpenAI/Anthropic/other AI calls, no paid video/voice services. **The repository
   never publishes**: no Metricool/Instagram/Facebook/TikTok/YouTube API, SDK, OAuth, token, brand id, account or timezone in
   the repo — publishing is done outside by the Publishing Agent. One exception asked for by the owner, off by default: the
-  adapter `cloud/publish/metricool.ts` (docs/SOCIAL_CLOUD_PUBLISHING.md). Default copy = deterministic templates.
+  adapter `cloud/publish/metricool.ts` (docs/SOCIAL_CLOUD_PUBLISHING.md). Prompts of its agents: docs/SOCIAL_CLOUD_AGENTS.md; monitoring, costs and activation:
+  docs/SOCIAL_CLOUD_READINESS.md. Default copy = deterministic templates.
 - **Publication state** (`pipeline/publication.ts`, docs/SOCIAL_ENGINE.md › Publication State): changed ONLY by
   publication receipts (one event × one platform — `instagram | facebook | tiktok | youtube`, all via Metricool;
   `scheduled | published | failed`; provider enum `metricool`; `providerPostUuid` allows one leading `-`;

@@ -7,7 +7,7 @@ subtitles](SOCIAL_MEDIA_ENGINE.md)); this layer only adds what a machine that ca
 > **State (2026-12-29).** The worker is installed on Google Cloud (`europe-west1`) and has made real videos that the owner approved
 > ([Measurements](#measurements)). The owner has seen deployment, retries after a crash, the archive on Drive and the first orchestrated runs work there; the
 > orchestrator is in `dry-run`. Production still renders on GitHub Actions and is published by today's agents. The lane `production` and
-> [publishing](SOCIAL_CLOUD_PUBLISHING.md) exist and are off.
+> [publishing](SOCIAL_CLOUD_PUBLISHING.md) exist and are off. What is left before it can replace today's production: [readiness](SOCIAL_CLOUD_READINESS.md).
 
 - [How it works](#how-it-works) · [Request](#request) · [Storage](#storage) · [Failures](#failures) · [Container](#container)
 - [Deployment](#deployment) · [Orchestration](#orchestration) · [Archive on Google Drive](#archive-on-google-drive) · [Identities](#identities)
@@ -269,7 +269,7 @@ Hours of `Europe/Rome`; summer time comes from the time zone database. The image
 - **Missed**: a slot nobody looked at, even days ago because GitHub was silent, is recorded as `missed` with an alert (up to 3 days back). It is not made late: its
   content is still the next choice and goes to the next slot. Slots from before the first run are not counted.
 - **Limits**: 2 executions per slot, 60,000 vCPU-seconds a month over all lanes (`SOCIAL_CLOUD_MONTHLY_VCPU_SECONDS`), then nothing starts.
-- **Alerts**: a slot that failed, was missed or has nothing valid makes the workflow red, and GitHub writes to the owner.
+- **Alerts**: a slot that failed, was missed or has nothing valid makes the workflow red, and GitHub writes to the owner. With [monitoring](SOCIAL_CLOUD_READINESS.md#monitoring) on, once and not at every run.
 
 | Mode | |
 | --- | --- |
@@ -358,6 +358,8 @@ Variables of the GitHub repository (names, not secrets):
 | `SOCIAL_CLOUD_PUBLISH`, `SOCIAL_CLOUD_PUBLISH_FROM` | who publishes, and from which slot; empty: nobody ([publishing](SOCIAL_CLOUD_PUBLISHING.md)) |
 | `SOCIAL_CLOUD_ARCHIVE` | `on`: ready videos go to Drive |
 | `SOCIAL_CLOUD_MONTHLY_VCPU_SECONDS` | optional, instead of 60,000 |
+| `SOCIAL_CLOUD_MONITOR` | `on`: [monitoring](SOCIAL_CLOUD_READINESS.md#monitoring), notices without repetitions |
+| `SOCIAL_CLOUD_MONTHLY_BUDGET_USD`, `SOCIAL_CLOUD_MAX_BUCKET_GIB` | optional, instead of 3 and 10: only [warnings](SOCIAL_CLOUD_READINESS.md#limits-that-can-be-set) |
 
 **Recommended: 2 vCPU, 4 GiB, everything in one job.** Compared on the same machine:
 
@@ -481,6 +483,8 @@ versions with and without subtitles (assumed: 7 to 8 MB each); a free Drive has 
 What keeps it there without touching quality: finished work is never repeated · 5 attempts per request, 20 runs a day, 2 executions per slot,
 60,000 vCPU-seconds a month for the orchestrator (at most $1.32 at list price) · videos deleted after 30 days, once they are in Drive ([when](#what-is-deleted-and-when)), records after a year · images deleted after 14 days, never the installed one, the one of the rollback and the last five
 (`infra/cleanup-policy.json`; a running execution lasts at most 45 minutes, on an image that was just installed).
+
+`npm run social:cloud -- report` gives the same lines for a real month, each marked as measured or assumed ([kinds of numbers](SOCIAL_CLOUD_READINESS.md#costs)).
 
 **Budget alert**: Console › Billing › Budgets & alerts › Create budget, this project, for example $3 a month, alerts at 50, 90 and 100%. It only
 warns: it stops nothing.
@@ -629,7 +633,7 @@ publishing. `SUBTITLED_DISTRIBUTION_ENABLED` stays `false` until a separate appr
 | `tests/cloud.test.ts` in `npm run social:validate` | contract, identity, storage, lock, checkpoints, retries, limits, logs, image against configuration | nothing |
 | `npm run social:cloud:test` | whole jobs, damaged and interrupted, SIGTERM, comparison | FFmpeg |
 | `tools/social-engine/cloud/smoke.sh` | the real container with Cloud Run's limits, stop and resume | Docker |
-| `tests/cloud{Transfer,Retry,Deploy,Orchestrate,Archive,Cleanup,Setup,Access,Publish,Briefs}.test.ts`, also in `social:validate` | broken downloads, retries, faults, order of deployments, rollback, hours of Rome, slots, Drive, scripts and workflows | nothing |
+| `tests/cloud{Transfer,Retry,Deploy,Orchestrate,Archive,Cleanup,Setup,Access,Publish,Briefs,Monitor,E2e}.test.ts`, also in `social:validate` | broken downloads, retries, faults, order of deployments, rollback, hours of Rome, slots, Drive, scripts and workflows, whole [simulated days](SOCIAL_CLOUD_READINESS.md#tests) | nothing |
 | [Tests on the real cloud](#tests-on-the-real-cloud) | the real thing | a project, a small cost, approval |
 
 All but the last use a Cloud Storage made for the tests: no cloud resource, no cost.

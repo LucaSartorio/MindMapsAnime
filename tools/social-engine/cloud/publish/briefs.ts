@@ -90,9 +90,11 @@ export type BriefReport = { made: string[]; alerts: string[] };
 export type BriefsOptions = { mode: RunMode; dirs: PipelineDirs; store: ObjectStore; log: (line: string) => void; publisher: PublisherName; from: string | null };
 
 export class Briefs {
+  private at = new Date();
   constructor(private readonly o: BriefsOptions) {}
 
   async tick(chosen: readonly Chosen[], history: History, now: Date): Promise<BriefReport> {
+    this.at = now;
     const report: BriefReport = { made: [], alerts: [] };
     const attempt = async (slot: string, work: () => Promise<string | null>) => {
       try {
@@ -190,7 +192,7 @@ export class Briefs {
     const wrong = briefErrors(brief);
     if (wrong.length) throw new Error(`not valid: ${wrong.join('; ')}`);
     // First for the archive: a stop in between only writes the same document again.
-    await enqueueDocument(store, json(brief), { kind: 'brief', area: areaOf(mode), subject: brief.id, date });
+    await enqueueDocument(store, json(brief), { kind: 'brief', area: areaOf(mode), subject: brief.id, date, now: this.at });
     const state: BriefState = { ...x, revision: brief.revision, decision: decision ?? '' };
     await store.write(briefName(mode, x.slot), json(state), generation);
     this.o.log(`${x.slot}: brief ${brief.id}, ${brief.kind}`);

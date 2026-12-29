@@ -2,7 +2,10 @@ import { spawnSync } from 'node:child_process';
 import { appendFileSync } from 'node:fs';
 import { status } from '../cloud/deploy';
 import { cloudFromEnv, GoogleCloud } from '../cloud/google';
-import { Orchestrator, RUN_MODES, type RunMode } from '../cloud/orchestrate';
+import { lastRuns } from '../cloud/monitor/github';
+import { Monitor, watchMarkdown } from '../cloud/monitor/monitor';
+import { annotation, noticeText } from '../cloud/monitor/notices';
+import { Orchestrator, RUN_MODES, type RunMode, type TickReport } from '../cloud/orchestrate';
 import { Briefs } from '../cloud/publish/briefs';
 import { MetricoolApi } from '../cloud/publish/metricool';
 import { exportReceipts, Publisher, PUBLISHERS, type PublisherName } from '../cloud/publish/publisher';
@@ -28,6 +31,8 @@ Environment: PROJECT (needed), REGION, JOB, BUCKET as in cloud/infra/settings.sh
   SOCIAL_CLOUD_PUBLISH       ${PUBLISHERS.join(' | ')} (default off; docs/SOCIAL_CLOUD_PUBLISHING.md)
   SOCIAL_CLOUD_PUBLISH_FROM  first slot of the new publisher, for example 2027-01-15-morning
   SOCIAL_CLOUD_BRIEFS        on: asks for the covers and the image post of the day (docs/SOCIAL_CLOUD_AGENTS.md); needs --archive
+  SOCIAL_CLOUD_MONITOR       on: exit 1 only for what is new, worse or still open after a day (docs/SOCIAL_CLOUD_READINESS.md)
+  SOCIAL_CLOUD_MONTHLY_BUDGET_USD, SOCIAL_CLOUD_MAX_BUCKET_GIB  limits of its warnings; they stop nothing
 Exit 1 = something needs a person (a slot failed or was missed, nothing valid to make, a refusal).
 `;
 const SPEC: FlagSpec = { mode: 'string', archive: 'boolean', help: 'boolean' };
@@ -60,7 +65,15 @@ async function main(): Promise<void> {
   if (!PUBLISHERS.includes(publisher)) fail(`SOCIAL_CLOUD_PUBLISH must be ${PUBLISHERS.join(' | ')}`, 2);
   const dirs = pipelineDirs();
   const from = process.env.SOCIAL_CLOUD_PUBLISH_FROM || null;
-  const report = await new Orchestrator({
+  const amount = (key: string): number | undefined => {
+    const value = process.env[key];
+    if (value && !/^(?=.*[1-9])\d{1,5}(\.\d{1,2})?$/.test(value)) fail(`${key} must be a number greater than 0`, 2);
+    return value ? Number(value) : undefined;
+  };
+  const watched = process.env.SOCIAL_CLOUD_MONITOR === 'on';
+  const budgetUsd = amount('SOCIAL_CLOUD_MONTHLY_BUDGET_USD');
+  const bucketGib = amount('SOCIAL_CLOUD_MAX_BUCKET_GIB');
+  const orchestrator = new Orchestrator({
     mode,
     dirs,
     commit: spawnSync('git', ['rev-parse', 'HEAD'], { cwd: REPO_ROOT, encoding: 'utf8' }).stdout.trim(),
@@ -81,14 +94,40 @@ async function main(): Promise<void> {
     log: say,
     archive: Boolean(flags.archive),
     monthlyVcpuSeconds: limit ? Number(limit) : undefined,
-  }).tick();
-  console.log(JSON.stringify(report, null, 2));
+  });
+  let broken: string | null = null;
+  const report: TickReport | null = await orchestrator.tick().catch((err: unknown) => {
+    if (!watched) throw err;
+    broken = err instanceof Error ? err.message : String(err);
+    return null;
+  });
+  if (report) {
+    console.log(JSON.stringify(report, null, 2));
+    summary(report);
+  }
+  const alerts = [...(broken ? [broken] : []), ...(report?.alerts ?? [])];
+  if (!watched) return alerts.length ? fail(alerts.join('\n  ')) : undefined;
+  for (const text of alerts) say(`⚠ ${text}`);
+  const { GITHUB_REPOSITORY: repository, GITHUB_TOKEN: token } = process.env;
+  const watch = await new Monitor({
+    mode, publisher, dirs, store, google, log: say,
+    archive: Boolean(flags.archive),
+    workflows: repository && token ? () => lastRuns({ repository, token }) : null,
+    limits: { monthlyVcpuSeconds: limit ? Number(limit) : undefined, budgetUsd, bucketGib },
+  }).run(report, broken).catch((err: unknown) => fail([`the monitor broke: ${err instanceof Error ? err.message : String(err)}`, ...alerts].join('\n  ')));
+  if (process.env.GITHUB_STEP_SUMMARY) appendFileSync(process.env.GITHUB_STEP_SUMMARY, `${watchMarkdown(watch).join('\n')}\n`);
+  if (!watch.due.length) return;
+  // A failed run is the notice: GitHub writes to the owner by itself.
+  if (process.env.GITHUB_ACTIONS) for (const n of watch.due) console.log(annotation(n));
+  fail(watch.due.map(noticeText).join('\n  '));
+}
+
+function summary(report: TickReport): void {
   if (process.env.GITHUB_STEP_SUMMARY) {
     const published = report.publishing?.slots.map((s) => `| ${s.slot} | ${s.publisher} | ${s.status} | ${s.detail.replace(/[|\n]/g, ' ')} |`) ?? [];
     const rows = report.slots.map((s) => `| ${s.slot} | ${s.status} | ${s.renderId ?? ''} | ${s.detail.replace(/[|\n]/g, ' ')} |`);
-    appendFileSync(process.env.GITHUB_STEP_SUMMARY, [`**${mode}**, ${report.rome} (Rome)`, '', '| Slot | Status | Video | |', '| --- | --- | --- | --- |', ...rows, '', ...(published.length ? ['| Slot | Publisher | Status | |', '| --- | --- | --- | --- |', ...published, ''] : []), report.briefs.length ? `Pictures asked for: ${report.briefs.join(', ')}` : '', '', report.archive ? `Archive: ${report.archive}` : '', '', report.cleanup ? `Cleanup: ${report.cleanup}` : '', ...report.alerts.map((a) => `- ⚠ ${a}`), ''].join('\n'));
+    appendFileSync(process.env.GITHUB_STEP_SUMMARY, [`**${report.mode}**, ${report.rome} (Rome)`, '', '| Slot | Status | Video | |', '| --- | --- | --- | --- |', ...rows, '', ...(published.length ? ['| Slot | Publisher | Status | |', '| --- | --- | --- | --- |', ...published, ''] : []), report.briefs.length ? `Pictures asked for: ${report.briefs.join(', ')}` : '', '', report.archive ? `Archive: ${report.archive}` : '', '', report.cleanup ? `Cleanup: ${report.cleanup}` : '', ...report.alerts.map((a) => `- ⚠ ${a}`), ''].join('\n'));
   }
-  if (report.alerts.length) fail(report.alerts.join('\n  '));
 }
 
 main().catch((err: unknown) => fail(err instanceof Error ? err.message : String(err)));
