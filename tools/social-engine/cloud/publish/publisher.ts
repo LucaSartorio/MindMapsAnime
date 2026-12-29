@@ -4,9 +4,8 @@ import { safeJoin, writeJsonAtomic } from '../../pipeline/fs';
 import { platformState, type History } from '../../pipeline/history';
 import { MAX_ERROR_CHARS, parseReceipt, readReceiptFile, receiptIdOf, RECEIPT_VERSION, type PublicationReceipt } from '../../pipeline/publication';
 import { listContentFiles } from '../../pipeline/queue';
-import { archiveItem, enqueue, type ArchiveItem } from '../archive';
+import { archiveItem, enqueueDocument, type ArchiveItem } from '../archive';
 import { Lease, LeaseError } from '../lease';
-import { sha256 } from '../../pipeline/storyOutputs';
 import { areaOf, HANDOFF_CONTRACT, type Handoff, type RunMode } from '../orchestrate';
 import { slotOf, type Slot, type SlotName } from '../schedule';
 import { ABSENT, objectName, PreconditionError, type ObjectStore } from '../store';
@@ -81,6 +80,8 @@ export type PublishingState = {
   media: { video: RemoteMedia | null; cover: RemoteMedia | null; coverOf: string | null };
   receipts: string[];
   alerted: string[];
+  /** Last status written in a report for the archive. */
+  reported?: string;
   history: { status: string; at: string; detail: string }[];
 };
 export type PublishLine = { slot: string; publisher: PublisherName; status: string; detail: string; networks: Partial<Record<Network, string>> };
@@ -108,6 +109,8 @@ export const creativeName = (mode: RunMode, slot: string) => objectName(`${folde
 const json = (v: unknown) => `${JSON.stringify(v, null, 2)}\n`;
 const message = (err: unknown) => (err instanceof Error ? err.message : String(err));
 const minutes = (n: number) => n * 60_000;
+const REPORT_CONTRACT = 'social-publication-report/1';
+const REPORTED: readonly PublishingState['status'][] = ['scheduled', 'published', 'attention', 'missed', 'withdrawn'];
 const DONE: readonly TargetStatus[] = ['scheduled', 'published'];
 
 export function parseSlot(id: string): Slot {
@@ -226,11 +229,7 @@ export class Publisher {
     if (!manifest.publishable && !state.manifest) return this.save(run, 'blocked', manifest.blockedBy.join('; '), now.getTime() > slot.publish.getTime() - minutes(PUBLISHER_LIMITS.coverMinutes));
     if (decision !== state.decision) {
       await this.o.store.write(manifestName(this.o.mode, manifest.id), json(manifest));
-      const body = json(manifest);
-      const digest = sha256(body);
-      const file = `archive/files/${digest}.json`;
-      await this.o.store.write(file, body);
-      await enqueue(this.o.store, archiveItem({ kind: 'manifest', area: areaOf(this.o.mode), subject: manifest.id, date: slot.date, source: file, sha256: digest, bytes: Buffer.byteLength(body), now }));
+      await enqueueDocument(this.o.store, json(manifest), { kind: 'manifest', area: areaOf(this.o.mode), subject: manifest.id, date: slot.date, now });
       Object.assign(state, { revision: manifest.revision, decision, manifest: manifest.id });
     }
     if (stop.length) return this.save(run, 'withdrawn', stop[0]);
@@ -479,6 +478,11 @@ export class Publisher {
     if (state.history.at(-1)?.status !== status || state.detail !== detail) state.history.push({ status, at: this.now().toISOString(), detail });
     Object.assign(state, { status, detail });
     run.lease.assertHeld();
+    if (REPORTED.includes(status) && state.reported !== status) {
+      const { targets, history, renderId, publisher, publishAt, manifest } = state;
+      await enqueueDocument(this.o.store, json({ contract: REPORT_CONTRACT, slot: run.slot.id, renderId, status, detail, publisher, manifest, publishAt, networks: targets, history }), { kind: 'report', area: areaOf(this.o.mode), subject: `${run.slot.id}.${status}`, date: run.slot.date, now: this.now() });
+      state.reported = status;
+    }
     const text = json(state);
     if (text === run.written) return;
     run.generation = await this.o.store.write(stateName(this.o.mode, run.slot.id), text, run.generation);

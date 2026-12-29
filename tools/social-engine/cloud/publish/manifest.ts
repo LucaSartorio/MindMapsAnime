@@ -1,10 +1,12 @@
 import { VERTICAL_FORMAT } from '../../config/defaults';
+import { POST_FORMAT } from '../../creative/coverPrompt';
+import type { PlatformMetadata } from '../../growth/metadata';
 import { fileStemFor, parseRenderId } from '../../pipeline/ids';
 import { RECEIPT_VERSION, RENDER_ID_PATTERN } from '../../pipeline/publication';
 import type { PlatformPublication } from '../../pipeline/history';
 import { sha256 } from '../../pipeline/storyOutputs';
 import { archiveFolder, archiveItem, type Area } from '../archive';
-import type { Handoff } from '../orchestrate';
+import type { Handoff, RunMode } from '../orchestrate';
 import { romeTime, TIME_ZONE } from '../schedule';
 import { idempotencyKey, inReceipts, NETWORKS, planPosts, reelTexts, RULES, YOUTUBE_TITLE_MAX, type Network, type PostKind, type PostPlan, type Skipped } from './networks';
 import { check, fields, type Shape } from './shape';
@@ -88,7 +90,7 @@ export const MANIFEST_SHAPE = fields({
   renderId: maybe({ pattern: RENDER_ID_PATTERN }),
   contentType: text(undefined, 100),
   title: text(undefined, 300),
-  media: fields({ ...FILE, durationSeconds: { type: ['number', 'null'], minimum: 1 }, width: { type: 'integer', minimum: 1 }, height: { type: 'integer', minimum: 1 }, originalAudio: { type: 'boolean' }, validation: { const: 'PASS' } }),
+  media: fields({ ...FILE, durationSeconds: { type: ['number', 'null'], minimum: 1 }, width: { type: 'integer', minimum: 1 }, height: { type: 'integer', minimum: 1 }, originalAudio: { type: 'boolean' }, validation: { enum: ['PASS', 'ON DELIVERY'], description: 'ON DELIVERY = the picture does not exist yet: who makes it checks shape and words before using it.' } }),
   cover: fields({ status: { enum: ['artistic', 'expected', 'engine', 'none'] }, file: fields(FILE, { nullable: true }), folder: maybe(), fallback: fields(FILE, { nullable: true }) }),
   posts: {
     type: 'array',
@@ -131,7 +133,8 @@ export function manifestErrors(raw: unknown): string[] {
     ...say(new Set(networks).size !== networks.length, 'a network is in two posts'),
     ...say(m.kind === 'reel' && (!m.renderId || m.media.mimeType !== 'video/mp4' || !m.media.durationSeconds || !m.media.originalAudio), 'a reel needs a render id and a video with its sound'),
     ...say(m.kind === 'reel' && (m.media.height / m.media.width).toFixed(3) !== (VERTICAL_FORMAT.height / VERTICAL_FORMAT.width).toFixed(3), 'a reel must be 9:16'),
-    ...say(m.publishable && !m.media.sha256, 'the media has no SHA-256'),
+    ...say(m.kind === 'reel' && (!m.media.sha256 || m.media.validation !== 'PASS'), 'the video has no SHA-256 or was not checked'),
+    ...say(m.kind === 'image' && (m.renderId !== null || m.receipts.length > 0), 'an image post has no render and no receipts'),
     ...m.posts.flatMap((p) => p.networks.flatMap((n) => [
       ...say(!RULES[n][m.kind], `${n} has no ${m.kind} post`),
       ...say(p.text.length > RULES[n].textMax, `${n}: text too long`),
@@ -142,8 +145,8 @@ export function manifestErrors(raw: unknown): string[] {
     ...m.receipts.flatMap((r) => say(!inReceipts(r.network) || r.body.renderId !== m.renderId, `receipt of ${r.network}: not for this contract`)),
   ];
 }
-/** What makes two contents the same: the render, or the file for what is not a render. */
-export const contentOf = (m: { renderId: string | null; media: { sha256: string | null } }): string => m.renderId ?? m.media.sha256 ?? 'unknown';
+/** What makes two contents the same: the render, or the slot for the image post, of which there is one a day. */
+export const contentOf = (m: { renderId: string | null; slot: string }): string => m.renderId ?? m.slot;
 
 /** `2026-12-29T09:00:00+01:00`: the hour people read in Rome, with its offset. */
 export function romeIso(at: Date): string {
@@ -226,6 +229,23 @@ export function buildReelManifest(x: ReelInput): Manifest {
     links: linksIn(posts.map((p) => p.text)),
     receipts: posts.flatMap((p) => p.networks).filter(inReceipts).map((n) => receiptTemplate(h.renderId, n, 'scheduled', romeIso(at))),
     confirm: x.confirm,
+  };
+}
+
+export type ImageInput = { mode: RunMode; slot: string; publishAt: Date; revision: number; name: string; blockedBy: string[]; contentType: string; title: string; metadata: PlatformMetadata };
+/** The image post of the day, before its picture exists: who makes the picture publishes it with this. */
+export function buildImageManifest(x: ImageInput): Manifest {
+  // What the image post goes on today; YouTube only to say why not.
+  const { posts, skipped } = planPosts({ slot: x.slot, content: x.slot, kind: 'image', texts: reelTexts(x.metadata), networks: ['instagram', 'facebook', 'threads', 'youtube'] });
+  const blockedBy = [...x.blockedBy, ...(posts.length ? [] : ['no network left to publish on'])];
+  return {
+    contract: PUBLICATION_CONTRACT, id: `${x.slot}.r${x.revision}`, revision: x.revision, mode: x.mode, slot: x.slot, kind: 'image',
+    publishable: !blockedBy.length, blockedBy,
+    publishAt: x.publishAt.toISOString(), publishAtRome: romeIso(x.publishAt), timeZone: TIME_ZONE, notAfter: new Date(x.publishAt.getTime() - PUBLICATION_LIMITS.lastMinutes * 60_000).toISOString(),
+    language: 'en', renderId: null, contentType: x.contentType, title: x.title,
+    media: { name: x.name, sha256: null, bytes: null, mimeType: 'image/png', object: null, driveFileId: null, driveUrl: null, durationSeconds: null, width: POST_FORMAT.width, height: POST_FORMAT.height, originalAudio: false, validation: 'ON DELIVERY' },
+    cover: { status: 'none', file: null, folder: null, fallback: null },
+    posts, skipped, hashtags: x.metadata.hashtags, links: linksIn(posts.map((p) => p.text)), receipts: [], confirm: [],
   };
 }
 

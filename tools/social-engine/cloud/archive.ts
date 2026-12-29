@@ -30,10 +30,16 @@ export const KINDS = {
   receipts: { folder: 'Receipts', suffix: '.receipts.json', mimeType: 'application/json' },
   /** What an agent reads to publish a slot (publish/manifest.ts). */
   manifest: { folder: 'Publishing', suffix: '.publication.json', mimeType: 'application/json' },
+  /** What an agent reads to make a cover or the image post (publish/briefs.ts). */
+  brief: { folder: 'Publishing', suffix: '.brief.json', mimeType: 'application/json' },
+  /** How the publication of a slot went. */
+  report: { folder: 'Publishing', suffix: '.report.json', mimeType: 'application/json' },
 } as const;
 export type Kind = keyof typeof KINDS;
 /** Somebody waits for these: they do not wait for the next round of the archive. */
-const URGENT: readonly Kind[] = ['manifest'];
+const URGENT: readonly Kind[] = ['manifest', 'brief'];
+/** Named after a slot, not after a content: `2027-01-15-morning.r1`, `….scheduled`. */
+const OF_A_SLOT: readonly Kind[] = ['manifest', 'brief', 'report'];
 /** Test results never mix with the real archive. */
 export type Area = 'production' | 'test';
 export type ArchiveItem = {
@@ -41,7 +47,7 @@ export type ArchiveItem = {
   id: string;
   kind: Kind;
   area: Area;
-  /** Render id, the date of an image post, or the id of a manifest. */
+  /** Render id, the date of an image post, or a slot and its revision. */
   subject: string;
   date: string;
   name: string;
@@ -69,8 +75,8 @@ export function archiveItem({ kind, area, subject, date, source, sha256: digest,
   const { suffix, mimeType } = KINDS[kind];
   const image = extension === '.jpg' || extension === '.jpeg' ? { ext: '.jpg', type: 'image/jpeg' } : { ext: '.png', type: 'image/png' };
   const isImage = mimeType.startsWith('image/');
-  const own = kind === 'manifest';
-  if (own && !/^\d{4}-\d\d-\d\d-[a-z]+\.r\d+$/.test(subject)) throw new Error(`"${subject}" is not the id of a manifest`);
+  const own = OF_A_SLOT.includes(kind);
+  if (own && !/^\d{4}-\d\d-\d\d-[a-z]+\.[a-z0-9]+$/.test(subject)) throw new Error(`"${subject}" is not the name of a ${kind}`);
   const stem = own ? subject : `${date}_${kind === 'post' ? 'image-post' : fileStemFor(parseRenderId(subject))}`;
   return {
     contract: ARCHIVE_CONTRACT,
@@ -96,6 +102,16 @@ export async function enqueue(store: ObjectStore, item: ArchiveItem): Promise<bo
     if (!(err instanceof PreconditionError)) throw err; // already waiting
   }
   return true;
+}
+
+/** Keeps a small document: in the store under its hash, then in the archive. */
+export async function enqueueDocument(store: ObjectStore, body: string, item: Omit<NewItem, 'source' | 'sha256' | 'bytes'>): Promise<ArchiveItem> {
+  const digest = sha256(body);
+  const source = `archive/files/${digest}.json`;
+  const made = archiveItem({ ...item, source, sha256: digest, bytes: Buffer.byteLength(body) });
+  await store.write(source, body);
+  await enqueue(store, made);
+  return made;
 }
 
 /** Copies a file made outside the engine (cover, image post, receipts) next to the others and adds it. */

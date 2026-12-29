@@ -47,6 +47,7 @@ jobs:
       # The variable is the limit: by hand a run can only do less.
       MODE: ${{ (!inputs.mode || inputs.mode == vars.SOCIAL_CLOUD_ORCHESTRATE) && vars.SOCIAL_CLOUD_ORCHESTRATE || 'dry-run' }}
       ARCHIVE: ${{ vars.SOCIAL_CLOUD_ARCHIVE == 'on' && '--archive' || '' }}
+      SOCIAL_CLOUD_BRIEFS: ${{ vars.SOCIAL_CLOUD_BRIEFS }}
       SOCIAL_CLOUD_PUBLISH: ${{ vars.SOCIAL_CLOUD_PUBLISH }}
       SOCIAL_CLOUD_PUBLISH_FROM: ${{ vars.SOCIAL_CLOUD_PUBLISH_FROM }}
       SOCIAL_CLOUD_MONTHLY_VCPU_SECONDS: ${{ vars.SOCIAL_CLOUD_MONTHLY_VCPU_SECONDS }}

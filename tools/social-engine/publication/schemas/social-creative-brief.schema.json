@@ -1,0 +1,666 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://animapverse.com/schemas/social-creative-brief.v1.schema.json",
+  "title": "AniMapVerse creative brief",
+  "description": "One picture to make. Generated from cloud/publish/briefs.ts (npm run social:schema). Contract: docs/SOCIAL_CLOUD_AGENTS.md.",
+  "type": "object",
+  "properties": {
+    "contract": {
+      "const": "social-creative-brief/1"
+    },
+    "id": {
+      "type": "string",
+      "pattern": "^\\d{4}-\\d\\d-\\d\\d-(morning|evening|image)\\.r\\d+$"
+    },
+    "revision": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "mode": {
+      "enum": [
+        "shadow",
+        "production"
+      ],
+      "description": "shadow = a trial: the picture may be made, never published."
+    },
+    "slot": {
+      "type": "string",
+      "pattern": "^\\d{4}-\\d\\d-\\d\\d-(morning|evening|image)$"
+    },
+    "kind": {
+      "enum": [
+        "cover",
+        "image-post"
+      ]
+    },
+    "language": {
+      "const": "en"
+    },
+    "makeBy": {
+      "type": "string",
+      "pattern": "^\\d{4}-\\d\\d-\\d\\dT\\d\\d:\\d\\d:\\d\\d[+-]\\d\\d:\\d\\d$",
+      "description": "Rome. Later the publisher no longer waits for it."
+    },
+    "timeZone": {
+      "const": "Europe/Rome"
+    },
+    "prompt": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 20000,
+      "description": "Everything the picture must show and must not show."
+    },
+    "deliver": {
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 20000,
+          "description": "Name of the file. Never write or hint at it in the picture."
+        },
+        "folder": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 20000,
+          "description": "Folder in Google Drive, from the top folder of the archive."
+        },
+        "mimeType": {
+          "const": "image/png"
+        },
+        "width": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "height": {
+          "type": "integer",
+          "minimum": 1
+        }
+      },
+      "required": [
+        "name",
+        "folder",
+        "mimeType",
+        "width",
+        "height"
+      ],
+      "additionalProperties": false
+    },
+    "publication": {
+      "type": [
+        "object",
+        "null"
+      ],
+      "properties": {
+        "contract": {
+          "const": "social-publication/1"
+        },
+        "id": {
+          "type": "string",
+          "pattern": "^\\d{4}-\\d\\d-\\d\\d-(morning|evening|image)\\.r\\d+$"
+        },
+        "revision": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "mode": {
+          "enum": [
+            "dry-run",
+            "shadow",
+            "production"
+          ]
+        },
+        "slot": {
+          "type": "string",
+          "pattern": "^\\d{4}-\\d\\d-\\d\\d-(morning|evening|image)$"
+        },
+        "kind": {
+          "enum": [
+            "reel",
+            "image"
+          ]
+        },
+        "publishable": {
+          "type": "boolean",
+          "description": "False = do nothing with it, whatever else it says."
+        },
+        "blockedBy": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 20000
+          }
+        },
+        "publishAt": {
+          "type": "string",
+          "pattern": "^\\d{4}-\\d\\d-\\d\\dT\\d\\d:\\d\\d:\\d\\d(\\.\\d{1,9})?(Z|[+-]\\d\\d:\\d\\d)$"
+        },
+        "publishAtRome": {
+          "type": "string",
+          "pattern": "^\\d{4}-\\d\\d-\\d\\dT\\d\\d:\\d\\d:\\d\\d(\\.\\d{1,9})?(Z|[+-]\\d\\d:\\d\\d)$",
+          "description": "The same moment, on the clocks of Rome."
+        },
+        "timeZone": {
+          "const": "Europe/Rome"
+        },
+        "notAfter": {
+          "type": "string",
+          "pattern": "^\\d{4}-\\d\\d-\\d\\dT\\d\\d:\\d\\d:\\d\\d(\\.\\d{1,9})?(Z|[+-]\\d\\d:\\d\\d)$",
+          "description": "After this moment nothing is scheduled for this slot without a person."
+        },
+        "language": {
+          "const": "en"
+        },
+        "renderId": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*(?::[a-z0-9]+(?:-[a-z0-9]+)*){2,3}@(?:en|it)(?:\\+[a-z0-9]+(?:-[a-z0-9]+)*)?$"
+        },
+        "contentType": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 300
+        },
+        "media": {
+          "type": "object",
+          "properties": {
+            "name": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 300
+            },
+            "sha256": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "pattern": "^[0-9a-f]{64}$"
+            },
+            "bytes": {
+              "type": [
+                "number",
+                "null"
+              ],
+              "minimum": 1
+            },
+            "mimeType": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 100
+            },
+            "object": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "description": "Object in the bucket (private)."
+            },
+            "driveFileId": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "description": "File in the archive on Google Drive (private)."
+            },
+            "driveUrl": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "durationSeconds": {
+              "type": [
+                "number",
+                "null"
+              ],
+              "minimum": 1
+            },
+            "width": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "height": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "originalAudio": {
+              "type": "boolean"
+            },
+            "validation": {
+              "enum": [
+                "PASS",
+                "ON DELIVERY"
+              ],
+              "description": "ON DELIVERY = the picture does not exist yet: who makes it checks shape and words before using it."
+            }
+          },
+          "required": [
+            "name",
+            "sha256",
+            "bytes",
+            "mimeType",
+            "object",
+            "driveFileId",
+            "driveUrl",
+            "durationSeconds",
+            "width",
+            "height",
+            "originalAudio",
+            "validation"
+          ],
+          "additionalProperties": false
+        },
+        "cover": {
+          "type": "object",
+          "properties": {
+            "status": {
+              "enum": [
+                "artistic",
+                "expected",
+                "engine",
+                "none"
+              ]
+            },
+            "file": {
+              "type": [
+                "object",
+                "null"
+              ],
+              "properties": {
+                "name": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 300
+                },
+                "sha256": {
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "pattern": "^[0-9a-f]{64}$"
+                },
+                "bytes": {
+                  "type": [
+                    "number",
+                    "null"
+                  ],
+                  "minimum": 1
+                },
+                "mimeType": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 100
+                },
+                "object": {
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "description": "Object in the bucket (private)."
+                },
+                "driveFileId": {
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "description": "File in the archive on Google Drive (private)."
+                },
+                "driveUrl": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                }
+              },
+              "required": [
+                "name",
+                "sha256",
+                "bytes",
+                "mimeType",
+                "object",
+                "driveFileId",
+                "driveUrl"
+              ],
+              "additionalProperties": false
+            },
+            "folder": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "fallback": {
+              "type": [
+                "object",
+                "null"
+              ],
+              "properties": {
+                "name": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 300
+                },
+                "sha256": {
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "pattern": "^[0-9a-f]{64}$"
+                },
+                "bytes": {
+                  "type": [
+                    "number",
+                    "null"
+                  ],
+                  "minimum": 1
+                },
+                "mimeType": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 100
+                },
+                "object": {
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "description": "Object in the bucket (private)."
+                },
+                "driveFileId": {
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "description": "File in the archive on Google Drive (private)."
+                },
+                "driveUrl": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                }
+              },
+              "required": [
+                "name",
+                "sha256",
+                "bytes",
+                "mimeType",
+                "object",
+                "driveFileId",
+                "driveUrl"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "status",
+            "file",
+            "folder",
+            "fallback"
+          ],
+          "additionalProperties": false
+        },
+        "posts": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "key": {
+                "enum": [
+                  "instagram",
+                  "facebook",
+                  "youtube",
+                  "tiktok",
+                  "threads"
+                ]
+              },
+              "networks": {
+                "type": "array",
+                "items": {
+                  "enum": [
+                    "instagram",
+                    "facebook",
+                    "youtube",
+                    "tiktok",
+                    "threads"
+                  ]
+                },
+                "minItems": 1
+              },
+              "text": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 20000
+              },
+              "settings": {
+                "type": "object",
+                "additionalProperties": {
+                  "type": "object",
+                  "additionalProperties": true
+                }
+              },
+              "cover": {
+                "type": "boolean"
+              },
+              "idempotencyKeys": {
+                "type": "object",
+                "additionalProperties": {
+                  "type": "string",
+                  "pattern": "^[0-9a-f]{32}$"
+                }
+              }
+            },
+            "required": [
+              "key",
+              "networks",
+              "text",
+              "settings",
+              "cover",
+              "idempotencyKeys"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "skipped": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "network": {
+                "enum": [
+                  "instagram",
+                  "facebook",
+                  "youtube",
+                  "tiktok",
+                  "threads"
+                ]
+              },
+              "reason": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 20000
+              }
+            },
+            "required": [
+              "network",
+              "reason"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "hashtags": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^#\\S+$"
+          }
+        },
+        "links": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^https://"
+          }
+        },
+        "receipts": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "network": {
+                "enum": [
+                  "instagram",
+                  "facebook",
+                  "youtube",
+                  "tiktok",
+                  "threads"
+                ]
+              },
+              "file": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 300
+              },
+              "body": {
+                "type": "object",
+                "additionalProperties": true
+              }
+            },
+            "required": [
+              "network",
+              "file",
+              "body"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "confirm": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "renderId": {
+                "type": "string",
+                "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*(?::[a-z0-9]+(?:-[a-z0-9]+)*){2,3}@(?:en|it)(?:\\+[a-z0-9]+(?:-[a-z0-9]+)*)?$"
+              },
+              "network": {
+                "enum": [
+                  "instagram",
+                  "facebook",
+                  "youtube",
+                  "tiktok",
+                  "threads"
+                ]
+              },
+              "providerPostUuid": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "providerPostId": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "scheduledFor": {
+                "type": "string",
+                "pattern": "^\\d{4}-\\d\\d-\\d\\dT\\d\\d:\\d\\d:\\d\\d(\\.\\d{1,9})?(Z|[+-]\\d\\d:\\d\\d)$"
+              },
+              "receipt": {
+                "type": "object",
+                "properties": {
+                  "network": {
+                    "enum": [
+                      "instagram",
+                      "facebook",
+                      "youtube",
+                      "tiktok",
+                      "threads"
+                    ]
+                  },
+                  "file": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 300
+                  },
+                  "body": {
+                    "type": "object",
+                    "additionalProperties": true
+                  }
+                },
+                "required": [
+                  "network",
+                  "file",
+                  "body"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "required": [
+              "renderId",
+              "network",
+              "providerPostUuid",
+              "providerPostId",
+              "scheduledFor",
+              "receipt"
+            ],
+            "additionalProperties": false
+          }
+        }
+      },
+      "required": [
+        "contract",
+        "id",
+        "revision",
+        "mode",
+        "slot",
+        "kind",
+        "publishable",
+        "blockedBy",
+        "publishAt",
+        "publishAtRome",
+        "timeZone",
+        "notAfter",
+        "language",
+        "renderId",
+        "contentType",
+        "title",
+        "media",
+        "cover",
+        "posts",
+        "skipped",
+        "hashtags",
+        "links",
+        "receipts",
+        "confirm"
+      ],
+      "additionalProperties": false,
+      "description": "Image post only: same contract as a publication manifest."
+    }
+  },
+  "required": [
+    "contract",
+    "id",
+    "revision",
+    "mode",
+    "slot",
+    "kind",
+    "language",
+    "makeBy",
+    "timeZone",
+    "prompt",
+    "deliver",
+    "publication"
+  ],
+  "additionalProperties": false
+}

@@ -15,6 +15,7 @@ import { LANES, RESULT_CONTRACT, isPermanent, type Lane } from './config';
 import { CLEANUP, cleanup } from './cleanup';
 import { installedIn } from './deploy';
 import { SLOT_REQUEST } from './fault';
+import type { BriefReport, Chosen } from './publish/briefs';
 import type { PublishReport } from './publish/publisher';
 import { ChangedError, type GoogleCloud, type RunJob } from './google';
 import { requestForContent, runKey, stemOf, type JobRequest } from './request';
@@ -107,11 +108,13 @@ export type OrchestratorOptions = {
   log: (line: string) => void;
   now?: () => Date;
   archive?: boolean;
+  /** Asks for the pictures that are made outside the engine. They travel through the archive: without it nothing is asked. */
+  briefs?: { tick(chosen: readonly Chosen[], history: History, now: Date): Promise<BriefReport> };
   /** Goes on with what is ready. Without it nothing is published. */
   publisher?: { tick(slots: readonly Slot[], history: History, now: Date): Promise<PublishReport> };
   monthlyVcpuSeconds?: number;
 };
-export type TickReport = { mode: RunMode; at: string; rome: string; slots: { slot: string; status: SlotStatus | 'waiting' | 'would-start'; renderId: string | null; detail: string }[]; alerts: string[]; publishing: PublishReport | null; archive: string | null; cleanup: string | null };
+export type TickReport = { mode: RunMode; at: string; rome: string; slots: { slot: string; status: SlotStatus | 'waiting' | 'would-start'; renderId: string | null; detail: string }[]; alerts: string[]; briefs: string[]; publishing: PublishReport | null; archive: string | null; cleanup: string | null };
 
 type Choice = { kind: 'content'; from: 'selection' | 'backlog'; content: Record<string, unknown>; renderId: string } | { kind: 'wait' | 'blocked'; reason: string };
 /** Everything that is not production stays in the test lane and in the test folder of the archive. */
@@ -163,7 +166,7 @@ export class Orchestrator {
     const now = this.now();
     const { mode, google, store, log } = this.o;
     const rome = romeTime(now);
-    const report: TickReport = { mode, at: now.toISOString(), rome: `${rome.date} ${rome.time}`, slots: [], alerts: this.alerts, publishing: null, archive: null, cleanup: null };
+    const report: TickReport = { mode, at: now.toISOString(), rome: `${rome.date} ${rome.time}`, slots: [], alerts: this.alerts, briefs: [], publishing: null, archive: null, cleanup: null };
     this.job = await google.job(google.cloud.job);
     if (!this.job) throw new Error(`there is no Cloud Run job ${google.cloud.job}`);
     const { commit } = installedIn(this.job);
@@ -195,6 +198,15 @@ export class Orchestrator {
           report.slots.push({ slot: slot.id, status: records.get(slot.id)?.record.status ?? 'waiting', renderId: null, detail: message(err) });
         }
       }
+    }
+    if (this.o.briefs && this.o.archive && mode !== 'dry-run') {
+      const chosen = slots.flatMap((slot): Chosen[] => {
+        const r = records.get(slot.id)?.record;
+        return r?.content && r.renderId && !['failed', 'missed'].includes(r.status) ? [{ slot, content: r.content, renderId: r.renderId }] : [];
+      });
+      const made = await this.o.briefs.tick(chosen, this.history, now).catch((err): BriefReport => ({ made: [], alerts: [`briefs: ${message(err)}`] }));
+      report.briefs = made.made;
+      this.alerts.push(...made.alerts);
     }
     if (this.o.publisher && mode !== 'dry-run')
       report.publishing = await this.o.publisher.tick(slots, this.history, now).then(

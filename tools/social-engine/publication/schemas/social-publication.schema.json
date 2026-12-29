@@ -148,7 +148,11 @@
           "type": "boolean"
         },
         "validation": {
-          "const": "PASS"
+          "enum": [
+            "PASS",
+            "ON DELIVERY"
+          ],
+          "description": "ON DELIVERY = the picture does not exist yet: who makes it checks shape and words before using it."
         }
       },
       "required": [

@@ -50,7 +50,7 @@ submit (a person or the orchestrator)                       Google Cloud
 | `fingerprint.ts`, `deploy.ts`, `google.ts` | does a commit need a new image, install, roll back |
 | `orchestrate.ts`, `schedule.ts` | the two daily videos, hours of Rome |
 | `archive.ts`, `drive.ts` | copies on Google Drive |
-| `publish/` | from a finished video to the planner ([its own page](SOCIAL_CLOUD_PUBLISHING.md)) |
+| `publish/` | from a finished video to the planner ([its own page](SOCIAL_CLOUD_PUBLISHING.md)), and the pictures asked to the [agents](SOCIAL_CLOUD_AGENTS.md) |
 | `cleanup.ts` | the only one that deletes videos from the bucket |
 | `access.ts` | before anything else: is the identity accepted, and has it what it needs? |
 | `compare.ts`, `summary.ts`, `costs.ts`, `metrics.ts`, `log.ts` | two videos side by side, monthly totals and cost, CPU and memory, events |
@@ -256,7 +256,7 @@ a late or lost run is made up by the next, so nothing waits and nothing is alway
 | morning | 05:30 | 08:30 | 09:00 |
 | evening | 16:00 | 19:30 | 20:00 |
 
-Hours of `Europe/Rome`; summer time comes from the time zone database. The image post of 14:00 keeps its own flow.
+Hours of `Europe/Rome`; summer time comes from the time zone database. The image post of 14:00 has its own [brief](SOCIAL_CLOUD_AGENTS.md#files-they-read), written in the first run of the day.
 
 - **What**: `catalog/next.json`, the decision of the growth engine, checked like a pull request of the daily agent; in backlog, the video already chosen.
   No second selection, no AI service.
@@ -292,7 +292,7 @@ Cloud Storage is where the work happens; Drive is where finished files are kept.
 AniMapVerse Social/2026-12/Reels/                                   the version with voice, the one meant to be distributed
                            Reels with subtitles (not distributed)/   validated, kept apart: being here allows nothing
                            Covers/                                   artistic ones, and the one the engine draws for each video
-                           Image posts/  Receipts/  Publishing/      Publishing: what an agent reads to publish a slot
+                           Image posts/  Receipts/  Publishing/      Publishing: what the agents read, and how each slot went
 AniMapVerse Social/Test/…                                            everything made in shadow mode
 ```
 
@@ -302,7 +302,8 @@ AniMapVerse Social/Test/…                                            everythin
 - **Checked**: SHA-256 before the upload, and again on what Drive says it holds.
 - **Errors stay here**: 10 attempts, from 15 minutes to a day apart. A video is never made again, and nothing about its publication changes. No
   permission or no space: it stops and says so, using up no attempt.
-- **Covers and image posts** are made outside the engine: whoever makes them hands them over with
+- **Covers and image posts** are made outside the engine, by the [agents](SOCIAL_CLOUD_AGENTS.md), and saved in the same folders. `deliver` hands one in from
+  a computer; a file without a brief is only kept, with
 
   ```bash
   npm run social:cloud -- archive-add --store gs://<bucket> --kind cover --render-id <id> --date 2026-12-28 --file cover.png --area production
@@ -353,6 +354,7 @@ Variables of the GitHub repository (names, not secrets):
 | `GCP_PROJECT`, `GCP_WORKLOAD_PROVIDER` | printed by `setup-automation.sh` |
 | `SOCIAL_CLOUD_DEPLOY` | `on`: deployments are automatic |
 | `SOCIAL_CLOUD_ORCHESTRATE` | `dry-run`, `shadow` or `production`; anything else: off |
+| `SOCIAL_CLOUD_BRIEFS` | `on`: covers and image post are asked to the [agents](SOCIAL_CLOUD_AGENTS.md) |
 | `SOCIAL_CLOUD_PUBLISH`, `SOCIAL_CLOUD_PUBLISH_FROM` | who publishes, and from which slot; empty: nobody ([publishing](SOCIAL_CLOUD_PUBLISHING.md)) |
 | `SOCIAL_CLOUD_ARCHIVE` | `on`: ready videos go to Drive |
 | `SOCIAL_CLOUD_MONTHLY_VCPU_SECONDS` | optional, instead of 60,000 |
@@ -627,7 +629,7 @@ publishing. `SUBTITLED_DISTRIBUTION_ENABLED` stays `false` until a separate appr
 | `tests/cloud.test.ts` in `npm run social:validate` | contract, identity, storage, lock, checkpoints, retries, limits, logs, image against configuration | nothing |
 | `npm run social:cloud:test` | whole jobs, damaged and interrupted, SIGTERM, comparison | FFmpeg |
 | `tools/social-engine/cloud/smoke.sh` | the real container with Cloud Run's limits, stop and resume | Docker |
-| `tests/cloud{Transfer,Retry,Deploy,Orchestrate,Archive,Cleanup,Setup,Access,Publish}.test.ts`, also in `social:validate` | broken downloads, retries, faults, order of deployments, rollback, hours of Rome, slots, Drive, scripts and workflows | nothing |
+| `tests/cloud{Transfer,Retry,Deploy,Orchestrate,Archive,Cleanup,Setup,Access,Publish,Briefs}.test.ts`, also in `social:validate` | broken downloads, retries, faults, order of deployments, rollback, hours of Rome, slots, Drive, scripts and workflows | nothing |
 | [Tests on the real cloud](#tests-on-the-real-cloud) | the real thing | a project, a small cost, approval |
 
 All but the last use a Cloud Storage made for the tests: no cloud resource, no cost.

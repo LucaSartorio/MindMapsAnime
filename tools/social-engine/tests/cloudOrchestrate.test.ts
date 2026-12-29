@@ -351,6 +351,17 @@ await test('production: a lane, a folder of the archive and records of its own; 
   await w.tick('2026-12-28T05:45:00Z', { mode: 'dry-run', publisher });
   assert.equal(seen.length, 2);
 });
+await test('briefs are asked for the videos chosen, only with an archive to carry them, and a failure stops nothing', async () => {
+  const w = world();
+  w.addJob('social-archive', 1);
+  const seen: string[][] = [];
+  const briefs = { tick: async (chosen: readonly { slot: { id: string }; renderId: string }[]) => (seen.push(chosen.map((c) => `${c.slot.id} ${c.renderId}`)), { made: ['x.r1'], alerts: [] }) };
+  await w.tick('2026-12-28T04:40:00Z', { briefs });
+  const report = await w.tick('2026-12-28T04:45:00Z', { briefs, archive: true });
+  assert.deepEqual([seen, report.briefs], [[[`${MORNING} ${RENDER}`]], ['x.r1']]);
+  const broken = await w.tick('2026-12-28T05:05:00Z', { briefs: { tick: async () => Promise.reject(new Error('no catalog')) }, archive: true });
+  assert.deepEqual([broken.alerts, broken.slots[0].status], [['briefs: no catalog'], 'running']);
+});
 await test('an archive that does not work is said, and changes nothing for the video', async () => {
   const w = world();
   await w.tick('2026-12-28T04:40:00Z', { archive: true });

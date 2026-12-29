@@ -90,7 +90,8 @@ export function planBacklog(history: History, now: string, queueFiles: readonly 
   return backlog;
 }
 
-function hookVars(c: Candidate): Record<string, string> {
+/** Values for the hook and CTA banks. */
+export function hookVars(c: Candidate): Record<string, string> {
   const f = c.item.facts;
   const vars: Record<string, string> = { character: c.characterNames[0] ?? '', anime: c.animeTitles[0] ?? c.anime };
   if (c.contentType === 'character-journey') {
