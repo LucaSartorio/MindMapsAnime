@@ -1,0 +1,31 @@
+{
+  "receiptId": "bleach_uryu-ishida_character-journey_part-01_en.instagram.scheduled.6d5e3eab11c8",
+  "outcome": "applied",
+  "transition": {
+    "from": "notScheduled",
+    "to": "scheduled"
+  },
+  "note": null,
+  "appliedAt": "2026-12-29T06:28:21.392Z",
+  "sourceFile": "20261229T061613Z-bleach_uryu-ishida_character-journey_part-01_en-instagram-scheduled.json",
+  "run": {
+    "runId": "52464505565",
+    "runAttempt": "1",
+    "runUrl": "https://github.com/LucaSartorio/MindMapsAnime/actions/runs/52464505565",
+    "workflow": "Social publication state"
+  },
+  "receipt": {
+    "receiptVersion": 1,
+    "renderId": "character-journey:bleach:uryu-ishida:part-01@en",
+    "platform": "instagram",
+    "provider": "metricool",
+    "status": "scheduled",
+    "scheduledFor": "2026-12-29T09:00:00+01:00",
+    "providerPostId": "491502842",
+    "providerPostUuid": "-5872553800765650699",
+    "plannerUrl": "https://app.metricool.com/planner/calendar?blogId=6468337&openWithPostUuid=-5872553800765650699",
+    "recordedAt": "2026-12-29T07:16:13+01:00",
+    "recordedBy": "chatgpt-work-publishing-agent",
+    "notes": "Verified narrated distribution derivative: am_fenrir SUCCESS/PASS; original CI H264 stream unchanged. Same derivative on all target platforms; provider PENDING confirmed."
+  }
+}

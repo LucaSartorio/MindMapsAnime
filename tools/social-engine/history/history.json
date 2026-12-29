@@ -1099,7 +1099,7 @@
       "segment": "part-01",
       "segmentFingerprint": "29d5003f",
       "createdAt": "2026-12-29T05:08:09.593Z",
-      "updatedAt": "2026-12-29T05:09:27.255Z",
+      "updatedAt": "2026-12-29T06:28:21.392Z",
       "renderStatus": "rendered",
       "renderedAt": "2026-12-29T05:09:27.255Z",
       "outputFile": "tools/social-engine/output/bleach_uryu-ishida_character-journey_part-01_en.mp4",
@@ -1162,9 +1162,86 @@
           "madeForKids": false
         }
       },
-      "publicationStatus": "notPublished",
+      "publicationStatus": "scheduled",
       "publishedAt": null,
-      "platforms": []
+      "platforms": [
+        {
+          "platform": "instagram",
+          "provider": "metricool",
+          "status": "scheduled",
+          "scheduledFor": "2026-12-29T09:00:00+01:00",
+          "scheduledAt": "2026-12-29T07:16:13+01:00",
+          "publishedAt": null,
+          "failedAt": null,
+          "providerPostId": "491502842",
+          "providerPostUuid": "-5872553800765650699",
+          "plannerUrl": "https://app.metricool.com/planner/calendar?blogId=6468337&openWithPostUuid=-5872553800765650699",
+          "publicUrl": null,
+          "lastError": null,
+          "attempts": 1,
+          "receipts": [
+            "bleach_uryu-ishida_character-journey_part-01_en.instagram.scheduled.6d5e3eab11c8"
+          ],
+          "updatedAt": "2026-12-29T06:28:21.392Z"
+        },
+        {
+          "platform": "facebook",
+          "provider": "metricool",
+          "status": "scheduled",
+          "scheduledFor": "2026-12-29T09:00:00+01:00",
+          "scheduledAt": "2026-12-29T07:16:13+01:00",
+          "publishedAt": null,
+          "failedAt": null,
+          "providerPostId": "491502874",
+          "providerPostUuid": "2006673623374187461",
+          "plannerUrl": "https://app.metricool.com/planner/calendar?blogId=6468337&openWithPostUuid=2006673623374187461",
+          "publicUrl": null,
+          "lastError": null,
+          "attempts": 1,
+          "receipts": [
+            "bleach_uryu-ishida_character-journey_part-01_en.facebook.scheduled.2968df207aef"
+          ],
+          "updatedAt": "2026-12-29T06:28:21.392Z"
+        },
+        {
+          "platform": "tiktok",
+          "provider": "metricool",
+          "status": "scheduled",
+          "scheduledFor": "2026-12-29T09:00:00+01:00",
+          "scheduledAt": "2026-12-29T07:16:13+01:00",
+          "publishedAt": null,
+          "failedAt": null,
+          "providerPostId": "491502947",
+          "providerPostUuid": "1854037917006185722",
+          "plannerUrl": "https://app.metricool.com/planner/calendar?blogId=6468337&openWithPostUuid=1854037917006185722",
+          "publicUrl": null,
+          "lastError": null,
+          "attempts": 1,
+          "receipts": [
+            "bleach_uryu-ishida_character-journey_part-01_en.tiktok.scheduled.efd5328e8277"
+          ],
+          "updatedAt": "2026-12-29T06:28:21.392Z"
+        },
+        {
+          "platform": "youtube",
+          "provider": "metricool",
+          "status": "scheduled",
+          "scheduledFor": "2026-12-29T09:00:00+01:00",
+          "scheduledAt": "2026-12-29T07:16:13+01:00",
+          "publishedAt": null,
+          "failedAt": null,
+          "providerPostId": "491502910",
+          "providerPostUuid": "879449694306059461",
+          "plannerUrl": "https://app.metricool.com/planner/calendar?blogId=6468337&openWithPostUuid=879449694306059461",
+          "publicUrl": null,
+          "lastError": null,
+          "attempts": 1,
+          "receipts": [
+            "bleach_uryu-ishida_character-journey_part-01_en.youtube.scheduled.f20a37fcb9ab"
+          ],
+          "updatedAt": "2026-12-29T06:28:21.392Z"
+        }
+      ]
     },
     "character-journey:dragonball:beerus@en": {
       "renderId": "character-journey:dragonball:beerus@en",
