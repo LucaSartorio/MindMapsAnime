@@ -60,7 +60,7 @@ on_job "$JOB" "$ORCHESTRATOR" roles/run.viewer
 run gcloud storage buckets add-iam-policy-binding "gs://$BUCKET" --member="serviceAccount:$ORCHESTRATOR" --role=roles/storage.objectViewer --condition=None
 on_folders "$ORCHESTRATOR" roles/storage.objectUser social-orchestrator-folders requests orchestration handoff archive
 # To delete the videos that are safe in Drive (cloud/cleanup.ts).
-on_folders "$ORCHESTRATOR" roles/storage.objectUser social-orchestrator-cleanup shadow/renders benchmark/renders
+on_folders "$ORCHESTRATOR" roles/storage.objectUser social-orchestrator-cleanup shadow/renders benchmark/renders production/renders
 
 echo '# 6. Archiver: reads results, writes only its own records, reads one secret'
 run gcloud storage buckets add-iam-policy-binding "gs://$BUCKET" --member="serviceAccount:$ARCHIVER" --role=roles/storage.objectViewer --condition=None
@@ -76,7 +76,7 @@ THERE="$(gcloud storage buckets describe "gs://$BUCKET" --format=json 2>/dev/nul
 FORMER='(.rule | length) == 1 and .rule[0].action.type == "Delete" and (.rule[0].condition | keys) == ["age", "matchesPrefix"] and (.rule[0].condition.matchesPrefix | sort) == ["benchmark/", "requests/", "shadow/"]'
 # Could a rule delete, by age, a video or a file that waits for the archive?
 DANGER='any(.rule[]?; .action.type == "Delete" and .condition.isLive != false and .condition.numNewerVersions == null and .condition.daysSinceNoncurrentTime == null
-  and ((.condition.matchesPrefix // [""]) | any(. as $p | ["shadow/renders/", "benchmark/renders/", "archive/files/", "archive/pending/", "archive/done/", "deployments/"] | any(startswith($p) or (. as $q | $p | startswith($q))))))'
+  and ((.condition.matchesPrefix // [""]) | any(. as $p | ["shadow/renders/", "benchmark/renders/", "production/renders/", "archive/files/", "archive/pending/", "archive/done/", "deployments/"] | any(startswith($p) or (. as $q | $p | startswith($q))))))'
 UNSAFE=false
 if [ "$THERE" = "$RULES" ]; then echo '  already so'
 elif [ -z "$THERE" ] || [ "${REPLACE_LIFECYCLE:-}" = yes ] || jq -e "$FORMER" >/dev/null <<<"$THERE"; then

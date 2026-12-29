@@ -285,6 +285,16 @@ function platformStates(r: HistoryRecord): Record<Platform, PlatformState> {
   return Object.fromEntries(PLATFORMS.map((p) => [p, platformState(r, p)])) as Record<Platform, PlatformState>;
 }
 
+/** The part that must be out before this one; null for the first part and for what is not a series. */
+export function previousPartOf(r: Pick<HistoryRecord, 'contentId' | 'locale' | 'variant'>): string | null {
+  const { segment } = parseContentId(r.contentId);
+  const part = segment ? /^part-(\d+)/.exec(segment) : null;
+  if (!part || Number(part[1]) <= 1) return null;
+  // part-03 → part-02 (a versioned key part-03-v2 → part-02-v2), same locale/variant.
+  const previous = segment!.replace(/^part-\d+/, `part-${String(Number(part[1]) - 1).padStart(2, '0')}`);
+  return renderIdFor({ contentId: `${seriesIdOf(r.contentId)}:${previous}`, locale: r.locale, variant: r.variant });
+}
+
 /** The Publishing Agent's view of history (records already sorted oldest render first). */
 export function buildPublishing(
   records: HistoryRecord[],
@@ -307,9 +317,7 @@ export function buildPublishing(
     const part = segment ? /^part-(\d+)/.exec(segment) : null;
     const waitFor: Partial<Record<Platform, string>> = {};
     if (part && Number(part[1]) > 1) {
-      // part-03 → part-02 (a versioned key part-03-v2 → part-02-v2), same locale/variant.
-      const prevSegment = segment!.replace(/^part-\d+/, `part-${String(Number(part[1]) - 1).padStart(2, '0')}`);
-      const prevId = renderIdFor({ contentId: `${seriesIdOf(r.contentId)}:${prevSegment}`, locale: r.locale, variant: r.variant });
+      const prevId = previousPartOf(r)!;
       const prev = byRenderId.get(prevId);
       for (const p of PLATFORMS) {
         if (platforms[p] !== 'notScheduled' && platforms[p] !== 'failed') continue;

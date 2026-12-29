@@ -30,6 +30,7 @@ The same engine runs locally (Windows/macOS/Linux) and in the cloud
 (**GitHub Actions**, see [Cloud rendering](#cloud-rendering)): no second renderer,
 no CI-specific logic. **No AI/API is called and the repository never publishes**: publishing is
 done outside by the Publishing Agent, which reports back with receipts ([Publication State](#publication-state)).
+A publishing side of the cloud layer exists and is off: [SOCIAL_CLOUD_PUBLISHING](SOCIAL_CLOUD_PUBLISHING.md).
 
 ## Commands
 

@@ -1,9 +1,10 @@
 # AniMapVerse — INTERNAL social engine: the two daily videos on Cloud Run, step by step (docs/SOCIAL_CLOUD.md ›
 # Orchestration). Each run does the next step and ends; one that is late or skipped is made up by the next.
 #
-# It writes nothing in the repository, publishes nothing and does not touch the daily production (Social render, agents):
-# mode "shadow" makes the same videos next to it, "dry-run" only says what it would do. All logic is in cloud/orchestrate.ts.
-# Off until the repository variable SOCIAL_CLOUD_ORCHESTRATE is "dry-run" or "shadow".
+# It writes nothing in the repository and does not touch the daily production (Social render, agents): mode "shadow" makes
+# the same videos next to it, "dry-run" only says what it would do. All logic is in cloud/orchestrate.ts.
+# Off until the repository variable SOCIAL_CLOUD_ORCHESTRATE is "dry-run", "shadow" or "production". Publishing is a second
+# switch, SOCIAL_CLOUD_PUBLISH, that works only in "production" (docs/SOCIAL_CLOUD_PUBLISHING.md).
 name: Social cloud orchestrate
 
 on:
@@ -19,9 +20,9 @@ on:
   workflow_dispatch:
     inputs:
       mode:
-        description: 'dry-run writes and starts nothing · shadow only if the variable says so'
+        description: 'dry-run writes and starts nothing · the others only if the variable allows them'
         type: choice
-        options: [dry-run, shadow]
+        options: [dry-run, shadow, production]
         default: dry-run
 
 concurrency:
@@ -34,7 +35,7 @@ permissions:
 jobs:
   tick:
     name: Next step
-    if: github.ref == 'refs/heads/main' && (vars.SOCIAL_CLOUD_ORCHESTRATE == 'dry-run' || vars.SOCIAL_CLOUD_ORCHESTRATE == 'shadow')
+    if: github.ref == 'refs/heads/main' && (vars.SOCIAL_CLOUD_ORCHESTRATE == 'dry-run' || vars.SOCIAL_CLOUD_ORCHESTRATE == 'shadow' || vars.SOCIAL_CLOUD_ORCHESTRATE == 'production')
     runs-on: ubuntu-latest
     timeout-minutes: 15
     permissions:
@@ -44,8 +45,10 @@ jobs:
       PROJECT: ${{ vars.GCP_PROJECT }}
       SERVICE_ACCOUNT: social-orchestrator@${{ vars.GCP_PROJECT }}.iam.gserviceaccount.com
       # The variable is the limit: by hand a run can only do less.
-      MODE: ${{ vars.SOCIAL_CLOUD_ORCHESTRATE == 'shadow' && (inputs.mode || 'shadow') || 'dry-run' }}
+      MODE: ${{ (!inputs.mode || inputs.mode == vars.SOCIAL_CLOUD_ORCHESTRATE) && vars.SOCIAL_CLOUD_ORCHESTRATE || 'dry-run' }}
       ARCHIVE: ${{ vars.SOCIAL_CLOUD_ARCHIVE == 'on' && '--archive' || '' }}
+      SOCIAL_CLOUD_PUBLISH: ${{ vars.SOCIAL_CLOUD_PUBLISH }}
+      SOCIAL_CLOUD_PUBLISH_FROM: ${{ vars.SOCIAL_CLOUD_PUBLISH_FROM }}
       SOCIAL_CLOUD_MONTHLY_VCPU_SECONDS: ${{ vars.SOCIAL_CLOUD_MONTHLY_VCPU_SECONDS }}
     steps:
       - name: Checkout repository

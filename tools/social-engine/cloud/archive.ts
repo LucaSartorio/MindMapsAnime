@@ -22,12 +22,18 @@ export const KINDS = {
   subtitled: { folder: 'Reels with subtitles (not distributed)', suffix: '.subtitled.mp4', mimeType: 'video/mp4' },
   /** Artistic cover, made outside the engine. */
   cover: { folder: 'Covers', suffix: '.cover', mimeType: 'image/png' },
+  /** Cover drawn by the engine: what a publisher uses when the artistic one is not there. */
+  engineCover: { folder: 'Covers', suffix: '.engine-cover', mimeType: 'image/png' },
   /** Daily image post of 14:00, made outside the engine. */
   post: { folder: 'Image posts', suffix: '', mimeType: 'image/png' },
   /** What the platforms answered. */
   receipts: { folder: 'Receipts', suffix: '.receipts.json', mimeType: 'application/json' },
+  /** What an agent reads to publish a slot (publish/manifest.ts). */
+  manifest: { folder: 'Publishing', suffix: '.publication.json', mimeType: 'application/json' },
 } as const;
 export type Kind = keyof typeof KINDS;
+/** Somebody waits for these: they do not wait for the next round of the archive. */
+const URGENT: readonly Kind[] = ['manifest'];
 /** Test results never mix with the real archive. */
 export type Area = 'production' | 'test';
 export type ArchiveItem = {
@@ -35,7 +41,7 @@ export type ArchiveItem = {
   id: string;
   kind: Kind;
   area: Area;
-  /** Render id, or the date of an image post. */
+  /** Render id, the date of an image post, or the id of a manifest. */
   subject: string;
   date: string;
   name: string;
@@ -60,15 +66,17 @@ export type NewItem = { kind: Kind; area: Area; subject: string; date: string; s
 export function archiveItem({ kind, area, subject, date, source, sha256: digest, bytes, extension, now = new Date() }: NewItem): ArchiveItem {
   if (!/^\d{4}-\d\d-\d\d$/.test(date)) throw new Error(`date "${date}" must be YYYY-MM-DD`);
   if (!/^[0-9a-f]{64}$/.test(digest)) throw new Error('the SHA-256 of the file is needed');
-  const stem = kind === 'post' ? 'image-post' : fileStemFor(parseRenderId(subject));
   const { suffix, mimeType } = KINDS[kind];
   const image = extension === '.jpg' || extension === '.jpeg' ? { ext: '.jpg', type: 'image/jpeg' } : { ext: '.png', type: 'image/png' };
   const isImage = mimeType.startsWith('image/');
+  const own = kind === 'manifest';
+  if (own && !/^\d{4}-\d\d-\d\d-[a-z]+\.r\d+$/.test(subject)) throw new Error(`"${subject}" is not the id of a manifest`);
+  const stem = own ? subject : `${date}_${kind === 'post' ? 'image-post' : fileStemFor(parseRenderId(subject))}`;
   return {
     contract: ARCHIVE_CONTRACT,
     id: `${kind}-${sha256(JSON.stringify([kind, area, subject, digest])).slice(0, 32)}`,
     kind, area, subject, date,
-    name: `${date}_${stem}${suffix}${isImage ? image.ext : ''}`,
+    name: `${stem}${suffix}${isImage ? image.ext : ''}`,
     source: objectName(source),
     sha256: digest, bytes,
     mimeType: isImage ? image.type : mimeType,
@@ -76,6 +84,8 @@ export function archiveItem({ kind, area, subject, date, source, sha256: digest,
     attempts: 0, lastError: null, notBefore: null, driveId: null, drive: null,
   };
 }
+
+export const archiveFolder = (kind: Kind, date: string, area: Area): string[] => [...(area === 'test' ? ['Test'] : []), date.slice(0, 7), KINDS[kind].folder];
 
 /** Adds an item if it is new. True = there is something to do. */
 export async function enqueue(store: ObjectStore, item: ArchiveItem): Promise<boolean> {
@@ -101,7 +111,7 @@ export async function enqueueFile(store: ObjectStore, file: string, item: Omit<N
   return made;
 }
 
-export type Waiting = { total: number; due: number; stuck: ArchiveItem[]; oldest: string | null };
+export type Waiting = { total: number; due: number; urgent: boolean; stuck: ArchiveItem[]; oldest: string | null };
 const readItems = async (store: ObjectStore): Promise<{ item: ArchiveItem; generation: string }[]> => {
   const found: { item: ArchiveItem; generation: string }[] = [];
   for (const o of await store.list('archive/pending/')) {
@@ -115,7 +125,7 @@ const isDue = (item: ArchiveItem, now: Date) => item.attempts < ARCHIVE_LIMITS.a
 /** What waits for the archive. `stuck` = given up: the file is still in the store, a person must look. */
 export async function waiting(store: ObjectStore, now = new Date()): Promise<Waiting> {
   const items = (await readItems(store)).map((x) => x.item);
-  return { total: items.length, due: items.filter((i) => isDue(i, now)).length, stuck: items.filter((i) => i.attempts >= ARCHIVE_LIMITS.attempts), oldest: items[0]?.createdAt ?? null };
+  return { total: items.length, due: items.filter((i) => isDue(i, now)).length, urgent: items.some((i) => URGENT.includes(i.kind) && isDue(i, now)), stuck: items.filter((i) => i.attempts >= ARCHIVE_LIMITS.attempts), oldest: items[0]?.createdAt ?? null };
 }
 
 export type ArchiveReport = { contract: 'cloud-archive-report/1'; startedAt: string; endedAt: string; archived: number; existing: number; failed: number; bytes: number; seconds: number; needsPerson: string | null; items: { id: string; name: string; outcome: 'archived' | 'existing' | 'failed'; bytes: number; seconds: number; error: string | null; url: string | null }[] };
@@ -143,8 +153,7 @@ export async function runArchive({ store, drive, owner, log, now = () => new Dat
         }
         if (!(await store.download(item.source, file, item.sha256))) throw new Error(`${item.source} is no longer in the store`);
         lease.assertHeld();
-        const root = item.area === 'test' ? ['Test'] : [];
-        const put = await drive.put({ itemId: item.id, name: item.name, mimeType: item.mimeType, file, sha256: item.sha256, folder: [...root, item.date.slice(0, 7), KINDS[item.kind].folder], description: `${item.subject} · SHA-256 ${item.sha256}` }, item.driveId);
+        const put = await drive.put({ itemId: item.id, name: item.name, mimeType: item.mimeType, file, sha256: item.sha256, folder: archiveFolder(item.kind, item.date, item.area), description: `${item.subject} · SHA-256 ${item.sha256}` }, item.driveId);
         item.drive = { fileId: put.file.id, folderId: put.folderId, url: put.file.webViewLink ?? null, md5: put.file.md5Checksum ?? null, archivedAt: now().toISOString(), seconds: seconds(), existing: put.existing };
         item.lastError = null;
         await store.write(done(item.id), text(item));

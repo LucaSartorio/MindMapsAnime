@@ -1,5 +1,6 @@
 import { GROWTH_CONFIG } from '../growth/config';
 import { buildFeed, feedItemFromSocial } from '../growth/feed';
+import type { PlatformMetadata } from '../growth/metadata';
 import type { NextPlan } from '../growth/plan';
 import { ruleViolations } from '../growth/rules';
 import { parseContentRequest, planContent, socialMetaFor } from '../pipeline/content';
@@ -14,6 +15,7 @@ import { LANES, RESULT_CONTRACT, isPermanent, type Lane } from './config';
 import { CLEANUP, cleanup } from './cleanup';
 import { installedIn } from './deploy';
 import { SLOT_REQUEST } from './fault';
+import type { PublishReport } from './publish/publisher';
 import { ChangedError, type GoogleCloud, type RunJob } from './google';
 import { requestForContent, runKey, stemOf, type JobRequest } from './request';
 import { recentSlots, romeTime, TIME_ZONE, type Slot } from './schedule';
@@ -27,9 +29,13 @@ import { readReports, summarize } from './summary';
  * It decides nothing editorial. WHAT comes next is `catalog/next.json`, written by the growth engine: the same answer the
  * daily agent gets. It never writes queue, history, catalog or receipts, and never publishes: a finished video is
  * described in a hand-off document, and `scheduled` / `published` are only read from the receipts of the repository.
+ * From there on it is the business of the publisher (publish/publisher.ts).
  */
-export const RUN_MODES = ['dry-run', 'shadow'] as const;
-/** dry-run: says what it would do · shadow: makes the videos, next to today's production and without touching it. */
+export const RUN_MODES = ['dry-run', 'shadow', 'production'] as const;
+/**
+ * dry-run: says what it would do · shadow: makes the videos, next to today's production and without touching it ·
+ * production: the same, and the videos may be published. What is published, and by whom, is decided in publish/.
+ */
 export type RunMode = (typeof RUN_MODES)[number];
 export const SLOT_CONTRACT = 'cloud-slot/1';
 export const HANDOFF_CONTRACT = 'cloud-handoff/1';
@@ -60,8 +66,25 @@ export type SlotRecord = {
   attemptsBefore?: number;
   history: { status: SlotStatus; at: string; detail: string }[];
 };
-/** What the publishing side of the next phase reads. */
-export type Handoff = { publishable: boolean; [key: string]: unknown };
+type StoredFile = FileEntry & { object: string };
+/** A finished video: what may be published, when, and with which words. */
+export type Handoff = {
+  contract: typeof HANDOFF_CONTRACT;
+  mode: RunMode;
+  /** True only in production: a test video is not for the public, whatever its checks say. */
+  publishable: boolean;
+  slot: string;
+  publishAt: string;
+  timeZone: typeof TIME_ZONE;
+  renderId: string;
+  requestId: string;
+  imageCommit: string;
+  video: StoredFile & { kind: 'narrated'; validation: string; distributionEnabled: boolean };
+  cover: StoredFile | null;
+  durationSeconds: number;
+  platformMetadata: PlatformMetadata;
+  contentType: string;
+};
 export const ORCHESTRATOR_LIMITS = {
   /** Executions of one slot: Cloud Run already repeats each one twice. */
   executions: 2,
@@ -84,14 +107,17 @@ export type OrchestratorOptions = {
   log: (line: string) => void;
   now?: () => Date;
   archive?: boolean;
+  /** Goes on with what is ready. Without it nothing is published. */
+  publisher?: { tick(slots: readonly Slot[], history: History, now: Date): Promise<PublishReport> };
   monthlyVcpuSeconds?: number;
 };
-export type TickReport = { mode: RunMode; at: string; rome: string; slots: { slot: string; status: SlotStatus | 'waiting' | 'would-start'; renderId: string | null; detail: string }[]; alerts: string[]; archive: string | null; cleanup: string | null };
+export type TickReport = { mode: RunMode; at: string; rome: string; slots: { slot: string; status: SlotStatus | 'waiting' | 'would-start'; renderId: string | null; detail: string }[]; alerts: string[]; publishing: PublishReport | null; archive: string | null; cleanup: string | null };
 
 type Choice = { kind: 'content'; from: 'selection' | 'backlog'; content: Record<string, unknown>; renderId: string } | { kind: 'wait' | 'blocked'; reason: string };
-/** Requests and results of both modes are in the test lane: there is no other until production is approved. */
-const LANE: Lane = 'shadow';
-const recordName = (mode: RunMode, id: string) => objectName(`orchestration/${mode}/${id}.json`);
+/** Everything that is not production stays in the test lane and in the test folder of the archive. */
+export const laneOf = (mode: RunMode): Lane => (mode === 'production' ? 'production' : 'shadow');
+export const areaOf = (mode: RunMode): Area => (mode === 'production' ? 'production' : 'test');
+export const recordName = (mode: RunMode, id: string) => objectName(`orchestration/${mode}/${id}.json`);
 /** Sorts slots by time: morning before evening. */
 const orderOf = (slot: string) => `${slot.slice(0, 10)}${slot.includes('morning') ? 0 : 1}`;
 const message = (err: unknown) => (err instanceof Error ? err.message : String(err));
@@ -137,7 +163,7 @@ export class Orchestrator {
     const now = this.now();
     const { mode, google, store, log } = this.o;
     const rome = romeTime(now);
-    const report: TickReport = { mode, at: now.toISOString(), rome: `${rome.date} ${rome.time}`, slots: [], alerts: this.alerts, archive: null, cleanup: null };
+    const report: TickReport = { mode, at: now.toISOString(), rome: `${rome.date} ${rome.time}`, slots: [], alerts: this.alerts, publishing: null, archive: null, cleanup: null };
     this.job = await google.job(google.cloud.job);
     if (!this.job) throw new Error(`there is no Cloud Run job ${google.cloud.job}`);
     const { commit } = installedIn(this.job);
@@ -170,6 +196,11 @@ export class Orchestrator {
         }
       }
     }
+    if (this.o.publisher && mode !== 'dry-run')
+      report.publishing = await this.o.publisher.tick(slots, this.history, now).then(
+        (r) => (this.alerts.push(...r.alerts), r),
+        (err) => (this.alerts.push(`publishing: ${message(err)}`), null),
+      );
     if (this.o.archive && mode !== 'dry-run') report.archive = await this.archive(now).catch((err) => (this.alerts.push(`archive: ${message(err)}`), message(err)));
     // Between the two videos, never next to one. Only when there is an archive: what is not in Drive is not deleted.
     if (this.o.archive && mode !== 'dry-run' && !(rome.time < '09:00' || (rome.time >= '16:00' && rome.time < '20:00')))
@@ -308,13 +339,13 @@ export class Orchestrator {
   /** Executions that have begun to work on this request and are not written in the record yet, oldest first. */
   private async startedFor({ requestId, executions }: SlotRecord): Promise<string[]> {
     const days = new Set([executions[0].askedAt.slice(0, 10), this.now().toISOString().slice(0, 10)]);
-    const found = (await Promise.all([...days].map((d) => this.o.store.list(`${LANE}/executions/${d}/${requestId}.`)))).flat().sort((a, b) => a.createdAt.localeCompare(b.createdAt));
+    const found = (await Promise.all([...days].map((d) => this.o.store.list(`${laneOf(this.o.mode)}/executions/${d}/${requestId}.`)))).flat().sort((a, b) => a.createdAt.localeCompare(b.createdAt));
     const names = found.map((o) => /\.([a-z0-9-]+)\.\d+\.json$/.exec(o.name)?.[1]).filter((n): n is string => Boolean(n));
     return [...new Set(names)].filter((n) => !executions.some((e) => e.name === n));
   }
 
   private request(slot: Slot, content: Record<string, unknown>): Promise<JobRequest> {
-    return requestForContent(this.o.dirs, content, { mode: 'full', lane: LANE, correlationId: `${SLOT_REQUEST}${slot.id}`, sourceCommit: this.o.commit, now: this.now().toISOString() });
+    return requestForContent(this.o.dirs, content, { mode: 'full', lane: laneOf(this.o.mode), correlationId: `${SLOT_REQUEST}${slot.id}`, sourceCommit: this.o.commit, now: this.now().toISOString() });
   }
   private async writeRequest(request: JobRequest): Promise<void> {
     await this.o.store.write(objectName(`requests/${request.requestId}.json`), `${JSON.stringify(request, null, 2)}\n`);
@@ -324,7 +355,7 @@ export class Orchestrator {
   private async verify(record: SlotRecord) {
     const { store, mode } = this.o;
     const result = JSON.parse((await store.read(objectName(`${record.results}/result.json`)))!.text) as { contract: string; status: string; renderId: string; lane: string; imageCommit: string; files: Record<string, FileEntry>; derivatives: Record<string, { file: string; sha256: string; status: string; distributionEnabled: boolean } | null> };
-    if (result.contract !== RESULT_CONTRACT || result.status !== 'SUCCESS' || result.renderId !== record.renderId || result.lane !== LANE) throw new Error(`${record.results}/result.json is not the result of ${record.renderId}`);
+    if (result.contract !== RESULT_CONTRACT || result.status !== 'SUCCESS' || result.renderId !== record.renderId || result.lane !== laneOf(mode)) throw new Error(`${record.results}/result.json is not the result of ${record.renderId}`);
     const there = new Map((await store.list(`${record.results}/`)).map((x) => [x.name, x]));
     const wrong = Object.entries(result.files).filter(([rel, f]) => {
       const x = there.get(`${record.results}/${rel}`);
@@ -336,21 +367,20 @@ export class Orchestrator {
     if (!narrated || result.files[at(narrated)]?.sha256 !== narrated.sha256) throw new Error('the video with voice is not among the results');
     const parsed = parseContentRequest(record.content);
     if (!parsed.ok) throw new Error(parsed.errors.join('; '));
-    const social = socialMetaFor(await planContent(this.o.dirs, parsed.request));
+    const plan = await planContent(this.o.dirs, parsed.request);
+    const { platformMetadata, contentType } = socialMetaFor(plan);
     const cover = Object.keys(result.files).find((f) => f.endsWith('.cover.png'));
     const ref = (rel: string) => ({ object: `${record.results}/${rel}`, ...result.files[rel] });
-    const area: Area = 'test';
+    const area = areaOf(mode);
     const date = record.slot.slice(0, 10);
-    const item = (kind: 'video' | 'subtitled', rel: string) => archiveItem({ kind, area, subject: record.renderId!, date, source: `${record.results}/${rel}`, sha256: result.files[rel].sha256, bytes: result.files[rel].bytes, now: this.now() });
+    const item = (kind: 'video' | 'subtitled' | 'engineCover', rel: string) => archiveItem({ kind, area, subject: record.renderId!, date, source: `${record.results}/${rel}`, sha256: result.files[rel].sha256, bytes: result.files[rel].bytes, now: this.now() });
     return {
       files: result.files,
-      archive: [item('video', at(narrated)), ...(subtitled?.status === 'PASS' ? [item('subtitled', at(subtitled))] : [])],
-      /** For the publishing side of the next phase: what may be scheduled, when, and with which words. */
+      archive: [item('video', at(narrated)), ...(subtitled?.status === 'PASS' ? [item('subtitled', at(subtitled))] : []), ...(cover ? [item('engineCover', cover)] : [])],
       document: <Handoff>{
         contract: HANDOFF_CONTRACT,
         mode,
-        /** Never true here: a test video is not for the public, whatever its checks say. */
-        publishable: false,
+        publishable: mode === 'production',
         slot: record.slot,
         publishAt: record.publishAt,
         timeZone: record.timeZone,
@@ -359,8 +389,9 @@ export class Orchestrator {
         imageCommit: result.imageCommit,
         video: { ...ref(at(narrated)), kind: 'narrated', validation: narrated.status, distributionEnabled: narrated.distributionEnabled },
         cover: cover ? ref(cover) : null,
-        platformMetadata: social.platformMetadata,
-        contentType: social.contentType,
+        durationSeconds: plan.resolved.durationSeconds,
+        platformMetadata,
+        contentType,
       },
     };
   }
@@ -378,7 +409,7 @@ export class Orchestrator {
     const body = `${JSON.stringify({ renderId, platforms }, null, 2)}\n`;
     const digest = sha256(body);
     const name = `archive/files/${digest}.json`;
-    const item = archiveItem({ kind: 'receipts', area: 'test', subject: renderId, date: slot.date, source: name, sha256: digest, bytes: Buffer.byteLength(body), now: this.now() });
+    const item = archiveItem({ kind: 'receipts', area: areaOf(this.o.mode), subject: renderId, date: slot.date, source: name, sha256: digest, bytes: Buffer.byteLength(body), now: this.now() });
     if (await this.o.store.read(objectName(`archive/done/${item.id}.json`))) return;
     await this.o.store.write(name, body);
     await enqueue(this.o.store, item);
@@ -395,7 +426,7 @@ export class Orchestrator {
     const job = await google.job(google.cloud.archiveJob, { mayBeHidden: true });
     if (!job) return `${left.due} to do, but there is no job ${google.cloud.archiveJob}, or no role on it (infra/setup-automation.sh)`;
     const last = job.latestCreatedExecution as { createTime?: string; completionTime?: string } | undefined;
-    if (last?.createTime && (!last.completionTime || now.getTime() - Date.parse(last.createTime) < 30 * 60_000)) return `${left.due} to do, an archive run is recent`;
+    if (last?.createTime && (!last.completionTime || (!left.urgent && now.getTime() - Date.parse(last.createTime) < 30 * 60_000))) return `${left.due} to do, an archive run is recent`;
     return `${left.due} to do: ${await google.start(job)}`;
   }
 }

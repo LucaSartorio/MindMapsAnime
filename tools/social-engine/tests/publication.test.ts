@@ -676,7 +676,9 @@ await test('social-publication-state.yml: main only, own concurrency group, read
   assert.match(readFileSync(path.join(ENGINE_DIR, 'ci', 'state-bundle.mjs'), 'utf8'), /'chore\(social\): record publication state \[skip social-publication\] \[skip ci\]'/);
   for (const step of ['social:publication:validate', 'social:publication:apply']) assert.ok(y.includes(`npm run ${step}`), step);
 });
-await test('no provider API, token or SDK anywhere in the engine (the repo never publishes)', () => {
+// Asked for by the owner, off by default: the ONE file that knows an API of a provider (docs/SOCIAL_CLOUD_PUBLISHING.md).
+const ADAPTER = path.join(ENGINE_DIR, 'cloud', 'publish', 'metricool.ts');
+await test('no provider API, token or SDK anywhere in the engine, except the one adapter that is off by default', () => {
   const offenders: string[] = [];
   const walk = (dir: string) => {
     for (const name of readdirSync(dir, { withFileTypes: true })) {
@@ -685,13 +687,18 @@ await test('no provider API, token or SDK anywhere in the engine (the repo never
         if (!['node_modules', 'output', '.cache', 'tests', 'catalog', 'publication', 'history', 'content'].includes(name.name)) walk(full);
       } else if (/\.(ts|tsx|json|ya?ml)$/.test(name.name)) {
         const text = readFileSync(full, 'utf8');
-        if (/api\.metricool|graph\.facebook|graph\.instagram|open\.tiktokapis|googleapis\.com\/upload|METRICOOL_|userToken|access_token/i.test(text)) offenders.push(full);
+        if (/api\.metricool|metricool\.com\/api|X-Mc-Auth|metricool\.com\/mcp|graph\.facebook|graph\.instagram|open\.tiktokapis|googleapis\.com\/upload|METRICOOL_|userToken|access_token/i.test(text)) offenders.push(full);
       }
     }
   };
   walk(ENGINE_DIR);
   walk(path.join(REPO_ROOT, '.github', 'workflows'));
-  assert.deepEqual(offenders, []);
+  assert.deepEqual(offenders, [ADAPTER]);
+  // It holds no account and no token, reads none from the environment, and only the orchestrator can build it.
+  const text = readFileSync(ADAPTER, 'utf8');
+  assert.doesNotMatch(text, /process\.env|blogId=\d|userId=\d/);
+  const users = (readdirSync(ENGINE_DIR, { recursive: true }) as string[]).filter((f) => /\.ts$/.test(f) && !/^(node_modules|output|\.cache|tests)\//.test(f) && /publish\/metricool'|'\.\/metricool'/.test(readFileSync(path.join(ENGINE_DIR, f), 'utf8')));
+  assert.deepEqual(users, ['cli/orchestrate.ts']);
 });
 
 for (const dir of sandboxes) rmSync(dir, { recursive: true, force: true });

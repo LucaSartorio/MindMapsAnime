@@ -26,7 +26,9 @@ Permanent rules:
 - **The repository never publishes**: no Metricool/Instagram/Facebook/TikTok/YouTube API, SDK, OAuth, token, account
   or timezone; no AI or paid APIs; default copy and hooks/CTAs/captions come from deterministic banks. Asked by the
   owner for `cloud/` only (`docs/SOCIAL_CLOUD.md`): Google Cloud, the Drive archive (OAuth permission in Secret Manager)
-  and the hours of Rome; it runs only in test lanes and never writes the social state.
+  and the hours of Rome; `cloud/publish/` prepares the publications (`docs/SOCIAL_CLOUD_PUBLISHING.md`) and holds the ONE
+  adapter of the Metricool API, `metricool.ts`: off by default, no account and no token in the repository. It never writes
+  the social state. `SOCIAL_CLOUD_ORCHESTRATE=production` and `SOCIAL_CLOUD_PUBLISH` are switched on by the owner only.
 - **Agent-ready JSON**: requests follow `docs/SOCIAL_AGENT_CONTRACT.md`; the JSON Schemas are generated from the TS
   constants (`npm run social:schema`, keep in sync); unknown fields are errors; queue JSON is untrusted input
   (schema, data, duplicates, path guards via `safeJoin`).

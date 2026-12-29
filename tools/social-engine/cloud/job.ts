@@ -366,7 +366,7 @@ export async function runJob(request: JobRequest, options: JobOptions): Promise<
 const resultOf = (request: JobRequest, report: JobReport, files: Record<string, FileEntry>, derivatives: unknown) => ({
   contract: RESULT_CONTRACT,
   status: 'SUCCESS',
-  /** Test lanes only: nothing here is approved for publication. */
+  /** Only `production` may be published; that this version is approved is said by `distributionEnabled`. */
   lane: request.lane,
   requestId: request.requestId,
   renderId: request.renderId,

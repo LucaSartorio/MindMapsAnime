@@ -143,7 +143,7 @@ await test('off by default; never outside the test lanes; a wrong one does nothi
     assert.match(warning!, /ignored/);
   }
   for (const lane of LANES) assert.equal(faultFor({ lane, correlationId: 'slot-2026-12-28-morning' }, 0, { SOCIAL_CLOUD_FAULT: 'error@render' }).fault, null, 'a video of the day, with the variable left in the job');
-  for (const lane of LANES) assert.ok(faultFor({ lane, correlationId: 'test' }, 0, { SOCIAL_CLOUD_FAULT: 'error@render' }).fault);
+  for (const lane of ['shadow', 'benchmark']) assert.ok(faultFor({ lane, correlationId: 'test' }, 0, { SOCIAL_CLOUD_FAULT: 'error@render' }).fault);
   for (const bad of ['error', 'error@upload', 'rm@render', 'error@render#0', 'error@render; x']) assert.deepEqual([faultFor({ lane: 'shadow', correlationId: 'test' }, 0, { SOCIAL_CLOUD_FAULT: bad }).fault, /ignored/.test(faultFor({ lane: 'shadow', correlationId: 'test' }, 0, { SOCIAL_CLOUD_FAULT: bad }).warning!)], [null, true], bad);
 });
 await test('each kind does its thing, at its point, for the attempts asked', () => {

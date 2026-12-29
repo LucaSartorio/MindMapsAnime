@@ -16,11 +16,11 @@ const JOB: Record<Task, string[]> = {
 const ARCHIVE: Record<Task, string[]> = { deploy: ['run.jobs.get', 'run.jobs.update'], orchestrate: ['run.jobs.get', 'run.jobs.run'] };
 const FOLDERS: Record<Task, string[]> = {
   deploy: ['deployments', 'requests'],
-  orchestrate: ['requests', 'orchestration', 'handoff', 'archive', 'shadow/renders', 'benchmark/renders'],
+  orchestrate: ['requests', 'orchestration', 'handoff', 'archive', 'shadow/renders', 'benchmark/renders', 'production/renders'],
 };
 
 /** Without these only the copies on Drive and the deletion of old videos stop: said, but no reason to lose a video. */
-const APART = ['archive', 'shadow/renders', 'benchmark/renders'];
+const APART = ['archive', 'shadow/renders', 'benchmark/renders', 'production/renders'];
 
 /** What is missing, one line each; empty = everything needed is there. An identity that is not accepted is an error at once. */
 export async function checkAccess(google: GoogleCloud, store: Pick<GcsStore, 'canWrite' | 'list'>, task: Task, log: (line: string) => void): Promise<string[]> {

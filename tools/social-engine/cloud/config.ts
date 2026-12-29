@@ -11,10 +11,10 @@ export const MODES = ['full', 'render', 'media', 'validate'] as const;
 export type JobMode = (typeof MODES)[number];
 
 /**
- * Where results go. Both lanes are for tests: nothing written there is a published or publishable content.
- * There is no production lane: adding it is the activation step, and needs the owner's approval.
+ * Where results go. `shadow` and `benchmark` are for tests: nothing written there is published or publishable. Only the
+ * orchestrator in mode "production", which the owner switches on (docs/SOCIAL_CLOUD_PUBLISHING.md), uses `production`.
  */
-export const LANES = ['shadow', 'benchmark'] as const;
+export const LANES = ['shadow', 'benchmark', 'production'] as const;
 export type Lane = (typeof LANES)[number];
 
 /** Allowed machine sizes. The request names one; the machine itself is set in the Cloud Run job. */
