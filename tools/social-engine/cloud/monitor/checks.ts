@@ -133,13 +133,17 @@ export function findings(f: Facts): Finding[] {
       if (f.publisher === 'off' || f.publisher === 'dry-run' || now < publish.getTime() - MONITOR.scheduledMinutes * 60_000) return;
       return add('not-scheduled', id, 'critical', 'person', 'the video is ready and no publisher took it', 'look at SOCIAL_CLOUD_PUBLISH_FROM; schedule it by hand only after reading the planner');
     }
+    const two = state.alerted.filter((a) => a.startsWith('two-')).map((a) => a.slice(4));
+    if (two.length) add('duplicate', id, 'critical', 'person', `the receipts and the planner name two different posts on ${two.join(', ')}`, 'look at the planner of Metricool and remove one of the two');
     // The hour is over and nobody wrote a receipt: from here the two cases look the same.
     if (state.status === 'missed' && state.publisher === 'connector' && state.manifest && !Object.keys(state.targets).length) return add('receipts-missing', id, 'critical', 'person', `${state.manifest} was handed over and no receipt came: not scheduled, or scheduled and not written down`, 'look at the planner. If the posts are there, run the publishing agent again: it only writes the receipts. If they are not, the slot is lost: nothing goes out late by itself');
     if (state.status === 'missed') return add('not-scheduled', id, 'critical', 'person', state.detail, 'decide in Metricool whether to publish it later: nothing does it by itself', true);
     if (state.status === 'attention') return add('publication-failed', id, 'critical', 'person', state.detail, 'look at the planner of Metricool for these networks; a post that is refused is not asked for again');
     if (state.status === 'withdrawn') return;
     const minutesLeft = (publish.getTime() - now) / 60_000;
-    if ((state.status === 'open' || state.status === 'blocked') && minutesLeft < MONITOR.scheduledMinutes) return add('not-scheduled', id, 'critical', state.status === 'open' ? 'automatic' : 'person', `${state.status}: ${state.detail}`, state.status === 'open' ? AUTOMATIC : 'remove what blocks it, or let the slot go');
+    // The publisher says once, and early, that a person must free the slot (another post at that hour): it must not wait for the last minutes.
+    const early = state.status === 'blocked' && state.alerted.includes(`blocked: ${state.detail}`.slice(0, 300));
+    if ((state.status === 'open' || state.status === 'blocked') && (early || minutesLeft < MONITOR.scheduledMinutes)) return add('not-scheduled', id, 'critical', state.status === 'open' ? 'automatic' : 'person', `${state.status}: ${state.detail}`, state.status === 'open' ? AUTOMATIC : 'remove what blocks it, or let the slot go');
     if (state.status === 'scheduled' && -minutesLeft > MONITOR.confirmHours * 60 && unconfirmed.length) add('receipts-missing', id, 'warning', 'person', `scheduled, never confirmed as published: ${unconfirmed.join(', ')}`, 'the publishing agent writes the confirmations of the last three days; look at the planner if it can not');
     else if (state.publisher === 'metricool-api' && state.receipts.some((r) => f.tick?.publishing?.receiptsWaiting.includes(r)) && -minutesLeft > 12 * 60) add('receipts-missing', id, 'warning', 'person', 'the receipts are in the bucket and not in the repository', '"social:cloud:orchestrate -- receipts", then a pull request');
   }
@@ -185,12 +189,19 @@ export function findings(f: Facts): Finding[] {
     const known = new Set(out.map((x) => x.subject));
     for (const text of f.tick?.alerts ?? []) {
       const [who] = text.split(': ');
-      if (known.has(who) || (who === 'archive' && known.has('drive')) || (f.tick?.publishing?.stopped && text.includes(f.tick.publishing.stopped))) continue;
+      // Said by the publisher one time only: another trouble of the same slot must not hide it.
+      const note = /: waits for |no artistic cover|does not show the cover/i.test(text);
+      if ((known.has(who) && !note) || (who === 'archive' && known.has('drive')) || (f.tick?.publishing?.stopped && text.includes(f.tick.publishing.stopped))) continue;
+      if (/does not show the cover/i.test(text)) {
+        add('cover-missing', who, 'warning', 'person', text, 'look at the post in Metricool and add the cover before the hour', true);
+        continue;
+      }
       if (/no artistic cover/i.test(text)) {
         add('cover-missing', who, 'warning', 'person', text, 'look at the image agent: did it run, and could it save in Drive? The video goes out with the cover of the engine', true);
         continue;
       }
-      const metricool = /metricool|planner|publishing: /i.test(text);
+      // Only an error on the way is tried again by itself; what the publisher worked out needs a person.
+      const metricool = /(^|: )publishing: /.test(text);
       // Without its numbers the same trouble is the same finding at every run.
       add(metricool ? 'metricool-error' : 'orchestrator-alert', sha256(text.replace(/\d+/g, '#')).slice(0, 10), 'warning', metricool ? 'automatic' : 'person', text, metricool ? 'look at the planner before doing anything by hand' : 'read the log of the run');
     }

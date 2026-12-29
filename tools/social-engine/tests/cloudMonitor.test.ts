@@ -30,7 +30,7 @@ const facts = (extra: Partial<Facts> = {}): Facts => ({
   jobs: [job('social-media'), job('social-archive')], archive: { total: 0, due: 0, urgent: false, stuck: [], oldest: null }, archiveReport: null, reportsToday: [], runsPerDay: 20, backlog: 0,
   usage: { vcpuSeconds: 28_000, vcpuLimit: 60_000, projectedUsd: 1.3, budgetUsd: 3, bucketGib: 2.6, bucketLimitGib: 10 }, bucketGibBefore: 2.5, drive: { usedBytes: 5, limitBytes: 15 }, workflows: [], workflowsError: null, ...extra,
 });
-const slot = (record: Partial<SlotRecord> | null, publishing: Partial<PublishingState> | null = null, handoff: object | null = { video: { validation: 'PASS' }, cover: {} }): SlotFacts => ({ slot: slotOf(DAY, 'morning'), record: record && ({ renderId: RENDER, detail: 'because', executions: [{}], ...record } as SlotRecord), handoff: handoff as SlotFacts['handoff'], publishing: publishing && ({ detail: 'because', publisher: 'metricool-api', receipts: [], targets: {}, manifest: null, ...publishing } as PublishingState) });
+const slot = (record: Partial<SlotRecord> | null, publishing: Partial<PublishingState> | null = null, handoff: object | null = { video: { validation: 'PASS' }, cover: {} }): SlotFacts => ({ slot: slotOf(DAY, 'morning'), record: record && ({ renderId: RENDER, detail: 'because', executions: [{}], ...record } as SlotRecord), handoff: handoff as SlotFacts['handoff'], publishing: publishing && ({ detail: 'because', publisher: 'metricool-api', receipts: [], targets: {}, manifest: null, alerted: [], ...publishing } as PublishingState) });
 const seen = (extra: Partial<Facts>) => findings(facts(extra)).map((f) => `${f.code} ${f.severity} ${f.recovery}`);
 const at = (time: string) => new Date(`${DAY}T${time}:00Z`);
 
@@ -53,6 +53,10 @@ await test('every trouble asked for has its finding, and says whether it repairs
     ['nobody took it', { now: at('07:45'), slots: [slot({ status: 'ready' })] }, 'not-scheduled critical person'],
     ['still not scheduled', { now: at('07:45'), slots: [slot({ status: 'ready' }, { status: 'open' })] }, 'not-scheduled critical automatic'],
     ['blocked', { now: at('07:45'), slots: [slot({ status: 'ready' }, { status: 'blocked' })] }, 'not-scheduled critical person'],
+    ['blocked early by another post', { now: at('05:31'), slots: [slot({ status: 'ready' }, { status: 'blocked', alerted: ['blocked: because'] })], tick: { alerts: [`${M}: blocked: because`], publishing: null } }, 'not-scheduled critical person'],
+    ['perhaps two posts', { slots: [slot({ status: 'ready' }, { status: 'scheduled', alerted: ['two-tiktok'] })] }, 'duplicate critical person'],
+    ['planner without cover', { tick: { alerts: [`${M}: instagram: the planner does not show the cover`], publishing: null } }, 'cover-missing warning person'],
+    ['the part before is not out', { tick: { alerts: [`${M}: tiktok: waits for x, which is not out there`], publishing: null } }, 'orchestrator-alert warning person'],
     ['missed', { now: at('08:45'), slots: [slot({ status: 'ready' }, { status: 'missed' })] }, 'not-scheduled critical person'],
     ['publication failed', { slots: [slot({ status: 'ready' }, { status: 'attention' })] }, 'publication-failed critical person'],
     ['no receipt of the agent', { now: at('08:45'), slots: [slot({ status: 'ready' }, { status: 'missed', publisher: 'connector', manifest: `${M}.r1` })] }, 'receipts-missing critical person'],
@@ -161,6 +165,10 @@ await test('dry run: shown and not written, and only a broken tick is told', asy
   const broken = await w.run(`${DAY}T05:00:00Z`, { mode: 'dry-run' }, [], 'the installed image is of commit x');
   assert.deepEqual(broken.due.map((d) => d.code), ['orchestrator-failed']);
   assert.match(watchMarkdown(broken).join('\n'), /orchestrator-failed:tick/);
+});
+await test('what the publisher says once is not hidden by another trouble of the same slot', () => {
+  const codes = findings(facts({ slots: [slot({ status: 'ready' }, { status: 'attention', alerted: ['two-tiktok'] })], tick: { alerts: [`${M}: instagram: the planner does not show the cover`, `${M}: attention: because`], publishing: null } })).map((f) => f.code);
+  assert.deepEqual(codes, ['duplicate', 'publication-failed', 'cover-missing']);
 });
 await test('a limit that was changed counts at once; a job that can not be read is not a job that is gone', async () => {
   const w = world();
