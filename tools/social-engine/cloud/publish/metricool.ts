@@ -118,19 +118,28 @@ export class MetricoolApi implements PublishingProvider {
         const { data: t } = await this.read<{ data: Upload }>('upload', 'PUT', '/v2/media/s3/upload-transactions', {}, { resourceType: 'planner', contentType: file.mimeType, fileExtension: file.mimeType === 'video/mp4' ? 'mp4' : file.mimeType === 'image/jpeg' ? 'jpg' : 'png', parts: pieces.map((p) => ({ size: p.body.length, startByte: p.start, endByte: p.end, hash: p.hash })) });
         const simple = t.uploadType === 'SIMPLE';
         const tags: { partNumber: number; etag: string }[] = [];
-        let expired = false;
+        let again = false;
         for (const [i, p] of pieces.entries()) {
           if (Date.parse(t.expiresAt) - this.now().getTime() < MARGIN_MS) {
-            expired = true;
+            again = true;
             break;
           }
           const part = t.parts?.[i];
           const address = simple ? t.presignedUrl : part?.presignedUrl;
           if (!address) throw new ProviderError('temporary', 'upload: the answer has no address for a part');
-          const res = await this.send('upload of a part', address, { method: 'PUT', body: new Uint8Array(p.body), headers: { 'content-type': file.mimeType, 'x-amz-checksum-sha256': p.hash } }, true);
+          // Here it is the storage that answers, not Metricool: a refusal is about this address, never about the account or the post.
+          const res = await this.send('upload of a part', address, { method: 'PUT', body: new Uint8Array(p.body), headers: { 'content-type': file.mimeType, 'x-amz-checksum-sha256': p.hash } }, true).catch((err: ProviderError) => {
+            if (err.kind === 'temporary') throw err;
+            if (turn > 1) throw new ProviderError('temporary', err.message);
+            return null;
+          });
+          if (!res) {
+            again = true;
+            break;
+          }
           tags.push({ partNumber: part?.partNumber ?? i + 1, etag: res.headers.get('etag') ?? '' });
         }
-        if (expired) {
+        if (again) {
           if (turn > 1) throw new ProviderError('temporary', 'upload: the addresses of Metricool end before the file is there');
           continue;
         }
