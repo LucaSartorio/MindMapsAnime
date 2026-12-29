@@ -1,0 +1,18 @@
+{
+  "$schema": "../../schemas/social-content.schema.json",
+  "template": "guessCharacter",
+  "anime": "naruto",
+  "subject": "obito-uchiha",
+  "locale": "en",
+  "hook": "These 6 places belong to one Naruto character.",
+  "hookType": "fact",
+  "hookId": "gc-fact-1",
+  "cta": "Did you get it right?",
+  "ctaType": "comment-guess",
+  "selection": {
+    "mode": "coldstart",
+    "score": 91.94,
+    "seed": "feed108:character-journey:bleach:uryu-ishida:part-01@en:samples0"
+  },
+  "notes": "growth selector (coldstart): coldstart: novelty +24.0, jitter +5.9; +12 main character"
+}
