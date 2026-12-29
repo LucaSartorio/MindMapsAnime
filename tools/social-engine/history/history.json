@@ -1088,6 +1088,84 @@
         }
       ]
     },
+    "character-journey:bleach:uryu-ishida:part-01@en": {
+      "renderId": "character-journey:bleach:uryu-ishida:part-01@en",
+      "contentId": "character-journey:bleach:uryu-ishida:part-01",
+      "template": "characterJourney",
+      "anime": "bleach",
+      "subject": "uryu-ishida",
+      "locale": "en",
+      "variant": null,
+      "segment": "part-01",
+      "segmentFingerprint": "29d5003f",
+      "createdAt": "2026-12-29T05:08:09.593Z",
+      "updatedAt": "2026-12-29T05:09:27.255Z",
+      "renderStatus": "rendered",
+      "renderedAt": "2026-12-29T05:09:27.255Z",
+      "outputFile": "tools/social-engine/output/bleach_uryu-ishida_character-journey_part-01_en.mp4",
+      "manifestFile": "tools/social-engine/output/bleach_uryu-ishida_character-journey_part-01_en.manifest.json",
+      "sourceFile": "0113-bleach_uryu-ishida_character-journey_part-01_en.json",
+      "durationSeconds": 27,
+      "attempts": 1,
+      "lastError": null,
+      "artifact": {
+        "name": "animapverse-social-render-52453937311-1",
+        "runId": "52453937311",
+        "runAttempt": "1",
+        "runUrl": "https://github.com/LucaSartorio/MindMapsAnime/actions/runs/52453937311",
+        "video": "videos/bleach_uryu-ishida_character-journey_part-01_en.mp4",
+        "manifest": "manifests/bleach_uryu-ishida_character-journey_part-01_en.manifest.json",
+        "sha256": "8a8883fabd2c61a196166b509cb2210acd662ce7f9862d28b91d251964d28e1e",
+        "cover": "covers/bleach_uryu-ishida_character-journey_part-01_en.cover.png",
+        "expiresAt": "2027-01-28T05:09:27.255Z"
+      },
+      "social": {
+        "contentType": "character-journey",
+        "animes": [
+          "bleach"
+        ],
+        "characters": [
+          "bleach:uryu-ishida"
+        ],
+        "characterNames": [
+          "Uryū Ishida"
+        ],
+        "part": 1,
+        "partCount": 2,
+        "hookType": "challenge",
+        "hookId": "cj-challenge-1",
+        "hook": "Only real Bleach fans know all these places.",
+        "ctaType": "follow-next-part",
+        "cta": "Follow for Part 2.",
+        "durationSeconds": 27,
+        "selection": {
+          "mode": "coldstart",
+          "score": 92,
+          "seed": "feed107:h37cfaf6a:samples0"
+        },
+        "platformMetadata": {
+          "instagramCaption": "Only real Bleach fans know all these places.\n\nUryū Ishida's journey across Bleach — Part 1/2: 11 places on the world map.\n\nFollow for Part 2.\n\nSave it for your next rewatch.\n\n#bleach #uryuishida #anime #animemap #AniMapVerse",
+          "tiktokCaption": "Only real Bleach fans know all these places. Follow for Part 2. #bleach #uryuishida #anime #animemap #AniMapVerse",
+          "youtubeTitle": "Every Place Uryū Ishida Visited ⚔️ | Bleach Journey Part 1 of 2",
+          "youtubeDescription": "Only real Bleach fans know all these places.\n\nUryū Ishida's journey across Bleach — Part 1/2: 11 places on the world map.\n\nSubscribe for Part 2.\n\nInteractive map: https://animapverse.com/en/bleach/characters/uryu-ishida\n\n#bleach #uryuishida #anime",
+          "facebookCaption": "Only real Bleach fans know all these places.\n\nUryū Ishida's journey across Bleach — Part 1/2: 11 places on the world map.\n\nFollow for Part 2.\n\nInteractive map: https://animapverse.com/en/bleach/characters/uryu-ishida",
+          "hashtags": [
+            "#bleach",
+            "#uryuishida",
+            "#anime",
+            "#animemap",
+            "#AniMapVerse"
+          ],
+          "youtube": {
+            "madeForKids": false
+          },
+          "madeForKids": false
+        }
+      },
+      "publicationStatus": "notPublished",
+      "publishedAt": null,
+      "platforms": []
+    },
     "character-journey:dragonball:beerus@en": {
       "renderId": "character-journey:dragonball:beerus@en",
       "contentId": "character-journey:dragonball:beerus",
