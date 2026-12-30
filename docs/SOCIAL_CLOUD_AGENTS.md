@@ -6,6 +6,8 @@ orchestrator; nothing here changes today's automations.
 > **State (2026-12-29).** Written, tested with simulated answers, **not in use**. The automations of today were not opened, read or changed. No run of these prompts was ever
 > made, so every number about ChatGPT below is an estimate.
 
+> **Daily batch.** All the work of a day in one go, with four other prompts (`agents/v3/`): [SOCIAL_CLOUD_BATCH](SOCIAL_CLOUD_BATCH.md#agents). The ones here stay for V2 and for going back.
+
 - [The three agents](#the-three-agents) · [Files they read](#files-they-read) · [How a picture gets back](#how-a-picture-gets-back) · [Today and after](#today-and-after)
 - [Switch on](#switch-on) · [Go back](#go-back) · [Limits](#limits)
 
@@ -107,7 +109,8 @@ The old ones read `history.json`, which knows everything the new ones did throug
 ## Limits
 
 - What an [end-to-end test](SOCIAL_CLOUD_E2E.md) makes is never for the agents: folder `Test/E2E`, names `E2E-TEST_…`, `publishable: false`. It checks the files the agents read, not the agents.
-- Whether a ChatGPT automation is on, ran, or failed can't be asked by a program. It is seen from what it leaves: receipts for the videos; **nothing at all for the image post**, whose result is only in Metricool.
+- Whether a ChatGPT automation is on, ran, or failed can't be asked by a program. It is seen from what it leaves: receipts for the videos; **nothing at all for the image post**, whose result is only in Metricool
+  (with the daily batch it leaves [a note](SOCIAL_CLOUD_BATCH.md#notes-in-the-repository)).
 - The receipts have no Threads and no image posts: the contract was not changed.
 - A cover with other proportions than 9:16 is cropped by the agent; the publishing agent does not measure it again.
 - An image post chosen today can become a video in the future: the plan of the videos does not know the image posts.

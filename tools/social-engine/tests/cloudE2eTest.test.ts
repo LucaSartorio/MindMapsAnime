@@ -404,7 +404,7 @@ await test('in "Social cloud orchestrate": either the daily videos or a test, ea
   assert.ok(head && tick && e2e);
   assert.match(tick, /if: .*&& !inputs\.e2e &&/);
   assert.match(e2e, /if: github\.ref == 'refs\/heads\/main' && github\.event_name == 'workflow_dispatch' && inputs\.e2e != ''/);
-  assert.match(head, /group: \$\{\{ inputs\.e2e && 'social-cloud-e2e' \|\| 'social-cloud-orchestrate' \}\}\n {2}cancel-in-progress: false/);
+  assert.match(head, /group: \$\{\{ inputs\.e2e && 'social-cloud-e2e' \|\| .+ \|\| 'social-cloud-orchestrate' \}\}\n {2}cancel-in-progress: false/);
   assert.match(head, /run-name: \$\{\{ inputs\.e2e && format\('E2E test \{0\}', inputs\.e2e\)/);
   assert.equal(titleOf('x'), 'E2E test x');
   assert.doesNotMatch(e2e, /SOCIAL_CLOUD_(PUBLISH|ORCHESTRATE|ARCHIVE|BRIEFS|MONITOR|PRODUCTION)|METRICOOL|GITHUB_TOKEN|actions: |contents: write/);

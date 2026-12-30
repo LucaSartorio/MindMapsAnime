@@ -21,6 +21,7 @@ await import('./cloudPublish.test');
 await import('./cloudBriefs.test');
 await import('./cloudMonitor.test');
 await import('./cloudE2e.test');
+await import('./cloudBatch.test');
 await import('./cloudE2eTest.test');
 await import('./publication.test');
 await import('./growth.test');

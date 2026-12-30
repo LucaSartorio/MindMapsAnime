@@ -32,6 +32,8 @@ It only reads, apart from its own notes in `handoff/<mode>/monitor/state.json`, 
 | The same video twice | `duplicate` | no |
 | Loops and limits | `retry-loop` · `runs-limit` · `compute-limit` · `budget` | [below](#limits-that-can-be-set) |
 
+With the [daily batch](SOCIAL_CLOUD_BATCH.md#monitoring) on, also `batch-late` (repairs itself), `batch-blocked` and `image-unverified`.
+
 **Notices.** The run becomes red and GitHub writes to the owner, as for any failed workflow; the page of the run has cause, what to do and whether it repairs itself. No other service, no
 address in the repository.
 
@@ -189,5 +191,6 @@ Receipts, history and files stay: nothing is deleted by going back.
 - **Two publishers on the same slot.** Three protections (first slot, history and receipts, planner), but through the connector the last look is the agent's. The old automation must be paused.
 - **Metricool has no idempotency key**: a post without an answer is looked for in the planner before anything else, and by two different words it would not be recognised. A person who changes the text by hand makes it look new for the API way.
 - **GitHub starts late or not at all.** Eleven chances for each morning and twelve for each evening; if all are lost, so is the slot, and nothing goes out late. It happened on 2026-12-30: no run between 05:37 and 08:51, `slot-missed`.
+  The [daily batch](SOCIAL_CLOUD_BATCH.md#why-v2-was-late) is the answer.
 - **Agents are not programs**: they can skip a step. Texts and hours are in the manifest, receipts are checked before they are accepted, but the posts of the connector are only seen through the receipts it writes.
 - **Prices and plans change.** Those here were read on 2026-12-28 and 29.

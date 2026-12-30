@@ -49,6 +49,7 @@ submit (a person or the orchestrator)                       Google Cloud
 | `fetch.ts` | results to a computer, and where the time goes |
 | `fingerprint.ts`, `deploy.ts`, `google.ts` | does a commit need a new image, install, roll back |
 | `orchestrate.ts`, `schedule.ts` | the two daily videos, hours of Rome |
+| `batch.ts`, `follow.ts` | the day in one file ([daily batch](SOCIAL_CLOUD_BATCH.md)), and a run that stays while something is at work |
 | `archive.ts`, `drive.ts` | copies on Google Drive |
 | `publish/` | from a finished video to the planner ([its own page](SOCIAL_CLOUD_PUBLISHING.md)), and the pictures asked to the [agents](SOCIAL_CLOUD_AGENTS.md) |
 | `cleanup.ts` | the only one that deletes videos from the bucket |
@@ -279,6 +280,8 @@ Hours of `Europe/Rome`; summer time comes from the time zone database. The image
 
 What is ready is described in `handoff/` (`cloud-handoff/1`: video, cover, words for each platform, instant of publication). Publishing it is a second,
 separate switch: [Social cloud publishing](SOCIAL_CLOUD_PUBLISHING.md).
+
+**Daily batch**: with the variable `SOCIAL_CLOUD_BATCH_FROM` both videos of a day are chosen together and made the day before, and runs start from merges, not only from the clock: [Social cloud batch](SOCIAL_CLOUD_BATCH.md). Empty = the slots of this page.
 
 **Why GitHub Actions and not Cloud Scheduler**: the decision is in the repository, the state it needs is there, and it needs no
 service that stays on. Its runs can be late: that is why there are eleven for the morning and twelve for the evening. A Cloud Scheduler

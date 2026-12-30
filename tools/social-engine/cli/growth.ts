@@ -16,7 +16,7 @@ import { loadHistory } from '../pipeline/history';
 import { inspectQueue } from '../pipeline/queue';
 import { GROWTH_CONFIG } from '../growth/config';
 import { buildFeed, feedItemFromSocial } from '../growth/feed';
-import { planMismatch, type NextPlan } from '../growth/plan';
+import { batchMismatch, planMismatch, type NextPlan } from '../growth/plan';
 import { selectionReport, titleResolver } from '../growth/report';
 import { hardRuleViolations } from '../growth/rules';
 import { parseArgs, type FlagSpec } from './args';
@@ -81,8 +81,9 @@ async function main() {
       if (flags['require-selection'] && !retry) {
         newFeedVideos++;
         const raw = (typeof item.raw === 'object' && item.raw !== null ? item.raw : {}) as Record<string, unknown>;
-        const mismatches = plans.map((p) => planMismatch(p, item.plan.renderId, raw));
-        if (newFeedVideos > GROWTH_CONFIG.videosPerRun) v.push(`one new video per run: ${item.name} is new feed video #${newFeedVideos} of this change (max ${GROWTH_CONFIG.videosPerRun})`);
+        // The video of the day, or the videos of a daily batch in their order.
+        const mismatches = plans.flatMap((p) => [...(newFeedVideos === 1 ? [planMismatch(p, item.plan.renderId, raw)] : []), batchMismatch(p, newFeedVideos - 1, item.plan.renderId, raw)]);
+        if (newFeedVideos > GROWTH_CONFIG.videosPerBatch) v.push(`one batch per run: ${item.name} is new feed video #${newFeedVideos} of this change (max ${GROWTH_CONFIG.videosPerBatch})`);
         else if (!mismatches.some((m) => m === null)) v.push(`not the growth engine selection — ${mismatches[0] ?? 'no plan available'} (the agent never chooses content: copy catalog/next.json)`);
       }
       if (v.length) {
@@ -91,7 +92,7 @@ async function main() {
       } else console.log(`✔ ${item.name} (${item.plan.renderId})${retry ? ' — retry of a failed render' : ''}`);
       feed.push(f);
     }
-    if (violations) fail(`${violations} queued video(s) break the editorial rules (see docs/SOCIAL_ENGINE.md › Editorial Rotation). Queue exactly catalog/next.json "request".`);
+    if (violations) fail(`${violations} queued video(s) break the editorial rules (see docs/SOCIAL_ENGINE.md › Editorial Rotation). Queue exactly catalog/next.json "request", or "batch.selections" in order.`);
     return console.log(`\n✔ ${items.length} queued item(s) respect the editorial rules${flags['require-selection'] ? ' and are the growth engine selection' : ''}`);
   }
   fail('usage: growth.ts <next|performance|editorial-check> [--require-selection]', 2);

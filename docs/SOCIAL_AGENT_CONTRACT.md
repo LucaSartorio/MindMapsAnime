@@ -55,13 +55,14 @@ executes what `next.json` returns.
    - `"ready"` → write **one** queue file whose content is exactly `request` (you may add
      `"$schema": "../../schemas/social-content.schema.json"`; nothing else changes — template,
      subject/opponent/segment, hook, CTA, `hookType`, `hookId`, `ctaType`, `selection` included);
-3. **one new video per run**, English feed (`locale: "en"`);
+3. **one new video per run**, English feed (`locale: "en"`); with the [daily batch](SOCIAL_CLOUD_BATCH.md) the one or two videos of
+   `batch.selections[]`, in that order, one file each with exactly its `request`, all in one pull request;
 4. PR → *Social validate* → merge → *Social render* (renders it with the composition of its content
    type, plus a cover) → publish (Publishing Agent) → receipts → the plan is regenerated.
 
 *Social validate* enforces this (**Editorial rules**, `social:editorial:check:selection`): a queued
 EN video that is not `next.json`'s `request` (different video, or a rewritten hook / CTA / seed), a
-second new video in the same PR, or any new video while the plan is `backlog` → **red PR**. If `main`
+second new video in the same PR that is not the next of `batch.selections`, or any other new video while the plan is `backlog` → **red PR**. If `main`
 moved meanwhile (a render, receipts or analytics regenerated `next.json`) and the check says "not the
 growth engine selection", re-read `next.json` and replace the queue file with the new `request`. Every
 hard rule comes from `growth/config.ts` (the single source): **MAX SAME ANIME STREAK = 2** (after two

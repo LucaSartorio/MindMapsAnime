@@ -8,11 +8,13 @@
  *   npm run social:publication:list        rendered videos and their state per platform
  *        -- --pending [--platform instagram]   only what still has to be scheduled there
  *   npm run social:publication:check-scope   (CI) a PR that adds receipts may ONLY add receipts
+ *                                          (and notes of a day in publication/batch/)
  *
  * Exit codes: 0 ok · 1 invalid receipt / scope · 2 usage.
  */
 import { execFileSync } from 'node:child_process';
 import { appendFileSync } from 'node:fs';
+import { wrongNotes } from '../cloud/batch';
 import { buildCatalog, writeCatalog } from '../pipeline/catalog';
 import { ciRunFromEnv } from '../pipeline/ciRun';
 import { pipelineDirs, relToRepo, type PipelineDirs } from '../pipeline/dirs';
@@ -73,6 +75,11 @@ function validate(dirs: PipelineDirs, label: string): void {
   if (!plan.items.length) console.log('  no pending receipts');
   for (const item of plan.items) console.log(`${describe(item).join('\n')}\n`);
   console.log(totals(plan));
+  // Notes of the agents about a day (docs/SOCIAL_CLOUD_BATCH.md): no state, but a wrong one would prove nothing.
+  for (const wrong of wrongNotes(dirs)) {
+    console.log(`\n✖ ${wrong}`);
+    process.exitCode = 1;
+  }
   if (!plan.valid) console.log('\n✖ the batch is NOT applicable: apply would apply none of these receipts.\n');
   stepSummary(markdownReport(`Publication receipts — ${label}`, plan, plan.valid ? 'All receipts are valid.' : '**Invalid receipts: nothing would be applied.**'));
   if (!plan.valid) process.exitCode = 1;
@@ -134,10 +141,10 @@ function checkScope(dirs: PipelineDirs): void {
   });
   // Agent input folders: publication receipts (Publishing Agent) and analytics snapshots (Analyst Agent).
   const inboxes = [dirs.publicationPending, dirs.analyticsPending].map((d) => `${relToRepo(dirs, d)}/`);
-  const { receipts, violations } = receiptScope(changes, inboxes);
+  const { receipts, violations } = receiptScope(changes, inboxes, `${relToRepo(dirs, dirs.publicationBatch)}/`);
   if (!receipts) return console.log('✔ no publication receipt / analytics snapshot in this change — scope check not needed');
   if (violations.length) {
-    console.error(`\n✖ a change that adds receipts/snapshots may ONLY add new ${inboxes.map((d) => `${d}*.json`).join(' or ')} files.\n  Not allowed here:\n${violations.map((c) => `    ${c.status} ${c.file}`).join('\n')}\n`);
+    console.error(`\n✖ a change that adds receipts/snapshots may ONLY add new ${inboxes.map((d) => `${d}*.json`).join(' or ')} files, and write notes in ${relToRepo(dirs, dirs.publicationBatch)}/.\n  Not allowed here:\n${violations.map((c) => `    ${c.status} ${c.file}`).join('\n')}\n`);
     process.exitCode = 1;
     return;
   }

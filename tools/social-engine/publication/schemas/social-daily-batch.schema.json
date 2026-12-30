@@ -1,0 +1,462 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://animapverse.com/schemas/social-daily-batch.v1.schema.json",
+  "title": "AniMapVerse daily batch",
+  "description": "The three contents of a day. Generated from cloud/batch.ts (npm run social:schema). Contract: docs/SOCIAL_CLOUD_BATCH.md.",
+  "type": "object",
+  "properties": {
+    "contract": {
+      "const": "social-daily-batch/1"
+    },
+    "id": {
+      "type": "string",
+      "pattern": "^\\d{4}-\\d\\d-\\d\\d-batch\\.r\\d+$"
+    },
+    "revision": {
+      "type": "integer",
+      "minimum": 1,
+      "description": "The highest one is valid."
+    },
+    "mode": {
+      "enum": [
+        "shadow",
+        "production"
+      ],
+      "description": "shadow = a rehearsal: nothing of it is ever published."
+    },
+    "date": {
+      "type": "string",
+      "pattern": "^\\d{4}-\\d\\d-\\d\\d$",
+      "description": "Day of publication, Rome."
+    },
+    "timeZone": {
+      "const": "Europe/Rome"
+    },
+    "publishable": {
+      "type": "boolean",
+      "description": "False = do nothing with it, whatever else it says."
+    },
+    "status": {
+      "enum": [
+        "preparing",
+        "ready",
+        "partial",
+        "complete"
+      ],
+      "description": "complete = every content is in the planner on all its networks, proved by receipts."
+    },
+    "outlook": {
+      "enum": [
+        "on-time",
+        "late",
+        "blocked"
+      ],
+      "description": "late = past the hour and still recoverable · blocked = something will not repair itself."
+    },
+    "publication": {
+      "enum": [
+        "none",
+        "scheduled",
+        "confirmed",
+        "unverified"
+      ],
+      "description": "unverified = an hour has passed and nobody has confirmed the post."
+    },
+    "hours": {
+      "type": "object",
+      "properties": {
+        "images": {
+          "type": "string",
+          "pattern": "^\\d{4}-\\d\\d-\\d\\dT\\d\\d:\\d\\d:\\d\\d[+-]\\d\\d:\\d\\d$"
+        },
+        "publishing": {
+          "type": "string",
+          "pattern": "^\\d{4}-\\d\\d-\\d\\dT\\d\\d:\\d\\d:\\d\\d[+-]\\d\\d:\\d\\d$"
+        },
+        "complete": {
+          "type": "string",
+          "pattern": "^\\d{4}-\\d\\d-\\d\\dT\\d\\d:\\d\\d:\\d\\d[+-]\\d\\d:\\d\\d$"
+        }
+      },
+      "required": [
+        "images",
+        "publishing",
+        "complete"
+      ],
+      "additionalProperties": false,
+      "description": "When each agent works. The hours of publication are in contents[]."
+    },
+    "contents": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "slot": {
+            "type": "string",
+            "pattern": "^\\d{4}-\\d\\d-\\d\\d-(morning|image|evening)$"
+          },
+          "kind": {
+            "enum": [
+              "reel",
+              "image"
+            ]
+          },
+          "status": {
+            "enum": [
+              "waiting",
+              "preparing",
+              "ready",
+              "partial",
+              "scheduled",
+              "published",
+              "blocked"
+            ]
+          },
+          "publishAtRome": {
+            "type": "string",
+            "pattern": "^\\d{4}-\\d\\d-\\d\\dT\\d\\d:\\d\\d:\\d\\d[+-]\\d\\d:\\d\\d$"
+          },
+          "notAfter": {
+            "type": "string",
+            "pattern": "^\\d{4}-\\d\\d-\\d\\dT\\d\\d:\\d\\d:\\d\\d[+-]\\d\\d:\\d\\d$"
+          },
+          "renderId": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "contentType": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "title": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "video": {
+            "type": [
+              "object",
+              "null"
+            ],
+            "properties": {
+              "name": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 4000
+              },
+              "sha256": {
+                "type": "string",
+                "pattern": "^[0-9a-f]{64}$"
+              },
+              "validation": {
+                "const": "PASS"
+              },
+              "driveUrl": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              }
+            },
+            "required": [
+              "name",
+              "sha256",
+              "validation",
+              "driveUrl"
+            ],
+            "additionalProperties": false
+          },
+          "brief": {
+            "type": [
+              "object",
+              "null"
+            ],
+            "properties": {
+              "id": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 4000
+              },
+              "file": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 4000,
+                "description": "Name of the file in Google Drive."
+              },
+              "folder": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 4000,
+                "description": "Folder in Google Drive, from the top folder of the archive."
+              },
+              "driveUrl": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "description": "Null = not in Google Drive yet."
+              }
+            },
+            "required": [
+              "id",
+              "file",
+              "folder",
+              "driveUrl"
+            ],
+            "additionalProperties": false
+          },
+          "picture": {
+            "type": [
+              "object",
+              "null"
+            ],
+            "properties": {
+              "name": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 4000,
+                "description": "Can hold the answer of a guess: never write it in the picture."
+              },
+              "folder": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 4000
+              },
+              "fallback": {
+                "type": "boolean",
+                "description": "True = without it the cover of the engine is used."
+              }
+            },
+            "required": [
+              "name",
+              "folder",
+              "fallback"
+            ],
+            "additionalProperties": false
+          },
+          "publication": {
+            "type": [
+              "object",
+              "null"
+            ],
+            "properties": {
+              "id": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 4000
+              },
+              "file": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 4000,
+                "description": "Name of the file in Google Drive."
+              },
+              "folder": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 4000,
+                "description": "Folder in Google Drive, from the top folder of the archive."
+              },
+              "driveUrl": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "description": "Null = not in Google Drive yet."
+              },
+              "publishable": {
+                "type": "boolean"
+              }
+            },
+            "required": [
+              "id",
+              "file",
+              "folder",
+              "driveUrl",
+              "publishable"
+            ],
+            "additionalProperties": false
+          },
+          "networks": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "network": {
+                  "enum": [
+                    "instagram",
+                    "facebook",
+                    "youtube",
+                    "tiktok",
+                    "threads"
+                  ]
+                },
+                "status": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 4000
+                }
+              },
+              "required": [
+                "network",
+                "status"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "receipt": {
+            "type": [
+              "object",
+              "null"
+            ],
+            "properties": {
+              "file": {
+                "type": "string",
+                "pattern": "^tools/social-engine/publication/batch/\\d{4}-\\d\\d-\\d\\d-image\\.json$"
+              },
+              "body": {
+                "type": "object",
+                "additionalProperties": true
+              }
+            },
+            "required": [
+              "file",
+              "body"
+            ],
+            "additionalProperties": false
+          },
+          "blocks": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 4000
+            },
+            "description": "What stops it for good, or until a person acts."
+          }
+        },
+        "required": [
+          "slot",
+          "kind",
+          "status",
+          "publishAtRome",
+          "notAfter",
+          "renderId",
+          "contentType",
+          "title",
+          "video",
+          "brief",
+          "picture",
+          "publication",
+          "networks",
+          "receipt",
+          "blocks"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 3
+    },
+    "missing": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "slot": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 4000
+          },
+          "step": {
+            "enum": [
+              "choice",
+              "queue",
+              "record",
+              "video",
+              "archive",
+              "brief",
+              "picture",
+              "publication",
+              "schedule",
+              "confirm"
+            ]
+          },
+          "who": {
+            "enum": [
+              "cloud",
+              "repository",
+              "content-agent",
+              "image-agent",
+              "publishing-agent"
+            ]
+          },
+          "known": {
+            "type": "boolean",
+            "description": "False = the cloud can not see it: look before doing it."
+          },
+          "detail": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 4000
+          }
+        },
+        "required": [
+          "slot",
+          "step",
+          "who",
+          "known",
+          "detail"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "confirm": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "slot": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 4000
+          },
+          "file": {
+            "type": "string",
+            "pattern": "^tools/social-engine/publication/batch/\\d{4}-\\d\\d-\\d\\d-image\\.json$"
+          },
+          "body": {
+            "type": "object",
+            "additionalProperties": true
+          }
+        },
+        "required": [
+          "slot",
+          "file",
+          "body"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  "required": [
+    "contract",
+    "id",
+    "revision",
+    "mode",
+    "date",
+    "timeZone",
+    "publishable",
+    "status",
+    "outlook",
+    "publication",
+    "hours",
+    "contents",
+    "missing",
+    "confirm"
+  ],
+  "additionalProperties": false
+}

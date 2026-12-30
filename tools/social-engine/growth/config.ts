@@ -31,6 +31,8 @@ export type GrowthConfig = {
   feedLocale: 'en';
   /** One new video per run (the daily agent asks for exactly one). */
   videosPerRun: 1;
+  /** Videos of a daily batch (`next.json` › `batch`): chosen one after the other, each with the ones before already in the feed. */
+  videosPerBatch: number;
   /** Share of runs that explore (other anime/characters/hooks/formats) instead of exploiting what performs. */
   explorationRate: number;
   /** Below this many scored posts the selector runs in cold-start mode (variety first, no optimisation). */
@@ -94,6 +96,7 @@ export type GrowthConfig = {
 export const GROWTH_CONFIG: GrowthConfig = {
   feedLocale: 'en',
   videosPerRun: 1,
+  videosPerBatch: 2,
   explorationRate: 0.3,
   minimumSamples: 8,
   maxSameAnimeStreak: 2,

@@ -11,6 +11,7 @@ on:
     paths:
       - 'tools/social-engine/publication/pending/**'
       - 'tools/social-engine/analytics/pending/**'
+      - 'tools/social-engine/publication/batch/**'
 
 concurrency:
   group: social-publication-validate-${{ github.event.pull_request.number }}
@@ -43,8 +44,8 @@ jobs:
       - name: Install dependencies
         run: npm ci --no-audit --no-fund
 
-      # A receipt PR may ONLY add publication/pending/*.json — never history,
-      # catalog, the audit trail, the engine or anything else.
+      # A receipt PR may ONLY add publication/pending/*.json, and write notes of a day in
+      # publication/batch/ — never history, catalog, the audit trail, the engine or anything else.
       - name: Receipt PR scope
         run: npm run social:publication:check-scope
 

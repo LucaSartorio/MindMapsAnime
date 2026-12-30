@@ -30,6 +30,8 @@ export const KINDS = {
   receipts: { folder: 'Receipts', suffix: '.receipts.json', mimeType: 'application/json' },
   /** What an agent reads to publish a slot (publish/manifest.ts). */
   manifest: { folder: 'Publishing', suffix: '.publication.json', mimeType: 'application/json' },
+  /** The whole day in one file, for the agents of V3 (batch.ts). */
+  batch: { folder: 'Publishing', suffix: '.json', mimeType: 'application/json' },
   /** What an agent reads to make a cover or the image post (publish/briefs.ts). */
   brief: { folder: 'Publishing', suffix: '.brief.json', mimeType: 'application/json' },
   /** How the publication of a slot went. */
@@ -41,9 +43,9 @@ export const KINDS = {
 } as const;
 export type Kind = keyof typeof KINDS;
 /** Somebody waits for these: they do not wait for the next round of the archive. */
-const URGENT: readonly Kind[] = ['manifest', 'brief'];
+const URGENT: readonly Kind[] = ['manifest', 'brief', 'batch'];
 /** Named after a slot, not after a content: `2027-01-15-morning.r1`, `….scheduled`. */
-const OF_A_SLOT: readonly Kind[] = ['manifest', 'brief', 'report'];
+const OF_A_SLOT: readonly Kind[] = ['manifest', 'brief', 'batch', 'report'];
 const OF_A_TEST: readonly Kind[] = ['script', 'validation', 'simulated'];
 /** Test results never mix with the real archive. */
 export type Area = 'production' | 'test';
@@ -145,7 +147,7 @@ export async function enqueueFile(store: ObjectStore, file: string, item: Omit<N
   return made;
 }
 
-export type Waiting = { total: number; due: number; urgent: boolean; stuck: ArchiveItem[]; oldest: string | null };
+export type Waiting = { total: number; due: number; urgent: boolean; /** Videos due: in a daily batch nothing goes on until they are in Drive. */ videos: boolean; stuck: ArchiveItem[]; oldest: string | null };
 const readItems = async (store: ObjectStore): Promise<{ item: ArchiveItem; generation: string }[]> => {
   const found: { item: ArchiveItem; generation: string }[] = [];
   for (const o of await store.list('archive/pending/')) {
@@ -159,7 +161,7 @@ const isDue = (item: ArchiveItem, now: Date) => item.attempts < ARCHIVE_LIMITS.a
 /** What waits for the archive. `stuck` = given up: the file is still in the store, a person must look. */
 export async function waiting(store: ObjectStore, now = new Date()): Promise<Waiting> {
   const items = (await readItems(store)).map((x) => x.item);
-  return { total: items.length, due: items.filter((i) => isDue(i, now)).length, urgent: items.some((i) => URGENT.includes(i.kind) && isDue(i, now)), stuck: items.filter((i) => i.attempts >= ARCHIVE_LIMITS.attempts), oldest: items[0]?.createdAt ?? null };
+  return { total: items.length, due: items.filter((i) => isDue(i, now)).length, urgent: items.some((i) => URGENT.includes(i.kind) && isDue(i, now)), videos: items.some((i) => i.kind === 'video' && isDue(i, now)), stuck: items.filter((i) => i.attempts >= ARCHIVE_LIMITS.attempts), oldest: items[0]?.createdAt ?? null };
 }
 
 export type ArchiveReport = { contract: 'cloud-archive-report/1'; startedAt: string; endedAt: string; archived: number; existing: number; failed: number; bytes: number; seconds: number; needsPerson: string | null; /** Of the whole Drive; null = not known. */ space?: { usedBytes: number; limitBytes: number | null } | null; items: { id: string; name: string; outcome: 'archived' | 'existing' | 'failed'; bytes: number; seconds: number; error: string | null; url: string | null }[] };
