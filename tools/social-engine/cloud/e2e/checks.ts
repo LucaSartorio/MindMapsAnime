@@ -13,7 +13,8 @@ import { mediaValidationPassed } from '../config';
 export type Check = { what: string; ok: boolean; detail: string };
 type MediaCheck = { id: string; ok: boolean; detail: string };
 type MediaReport = { renderId: string; status: string; sourceSha256: string; checks: { narrated: MediaCheck[]; subtitled: MediaCheck[] }; warnings: string[] };
-type Cues = { renderId: string; scriptChecksum: string; durationSeconds: number; loudness: unknown; cues: { id: string; startSeconds: number; endSeconds: number; phonemes?: string }[]; issues: unknown[] };
+type Issue = { id: string; level: 'error' | 'warning'; message: string };
+type Cues = { renderId: string; scriptChecksum: string; durationSeconds: number; loudness: unknown; cues: { id: string; startSeconds: number; endSeconds: number; phonemes?: string }[]; issues: Issue[] };
 export type Files = Record<string, { sha256: string; bytes: number }>;
 /** Text of a file of the results. */
 export type Reader = (rel: string) => Promise<string>;
@@ -70,7 +71,7 @@ export async function inspect({ files, read, plan, stem, commit, imageCommit }: 
     ...report.checks.narrated.filter((c) => c.id === 'loudness' || c.id === 'true-peak').map((c) => ({ what: c.id, ok: c.ok, detail: c.detail })),
     { what: 'esito della validazione', ok: mediaValidationPassed(report.status) && report.renderId === plan.renderId, detail: report.status },
     { what: 'battute', ok: !unsaid.length && cues.cues.length === script.segments.length && cues.scriptChecksum === script.checksum, detail: unsaid.length ? `non dette: ${words(unsaid.map((s) => s.id))}` : `${cues.cues.length} su ${script.segments.length}` },
-    { what: 'sincronizzazione con le scene', ok: !early.length && !mixed.length && !cues.issues.length, detail: early.length || mixed.length ? `fuori tempo: ${words([...early.map((s) => s.id), ...mixed.map((c) => c.id)])}` : 'nessuna battuta prima della sua scena, nessuna sovrapposizione' },
+    syncCheck([...early.map((s) => s.id), ...mixed.map((c) => c.id)], cues.issues),
     { what: 'pronuncia', ok: cues.cues.every((c) => c.phonemes === undefined || c.phonemes.trim().length > 0), detail: 'fonemi presenti per ogni battuta (non è un ascolto)' },
     { what: 'nessuna anticipazione', ok: !spoiled.length, detail: guard ? (spoiled.length ? `${words(spoiled.map((s) => s.id))} prima di ${reveal} s` : `${guard.reason === 'answer' ? 'risposta' : 'esito'} mai detta prima di ${Math.round(reveal! * 10) / 10} s`) : 'questo formato non ha una risposta da proteggere' },
     { what: 'video originale intatto', ok: report.sourceSha256 === files[`source/${stem}.mp4`].sha256, detail: 'SHA-256 uguale prima e dopo' },
@@ -84,6 +85,14 @@ export async function inspect({ files, read, plan, stem, commit, imageCommit }: 
     { what: 'video finale', ok: Boolean(files[`media/${MEDIA_FILES.final}`]?.bytes), detail: `${files[`media/${MEDIA_FILES.final}`]?.bytes ?? 0} byte` },
   ];
   return { render, voice, subtitles, script: scriptText, prompt, report };
+}
+
+/** Warnings of the voice are said and are no failure: a line may use the pause after its scene. */
+export function syncCheck(outOfTime: string[], issues: Issue[]): Check {
+  const errors = issues.filter((i) => i.level === 'error');
+  const said = (list: Issue[]) => list.map((i) => `${i.id}: ${i.message}`).join('; ');
+  const ok = !outOfTime.length && !errors.length;
+  return { what: 'sincronizzazione con le scene', ok, detail: ok ? `nessuna battuta prima della sua scena, nessuna sovrapposizione${issues.length ? `; avvisi: ${said(issues)}` : ''}` : [...(outOfTime.length ? [`fuori tempo: ${words(outOfTime)}`] : []), said(errors)].filter(Boolean).join('; ') };
 }
 
 const mediaChecks = (list: MediaCheck[], what: string): Check[] => {

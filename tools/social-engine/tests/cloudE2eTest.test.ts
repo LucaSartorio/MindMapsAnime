@@ -9,6 +9,7 @@ import path from 'node:path';
 import { archiveItem, enqueue, NewItem, runArchive, type ArchiveItem } from '../cloud/archive';
 import { cleanup } from '../cloud/cleanup';
 import { LANES, testExecutionName } from '../cloud/config';
+import { syncCheck } from '../cloud/e2e/checks';
 import { cleanTests } from '../cloud/e2e/clean';
 import { CONTENT_TYPES, E2E_LIMITS, noteName, parseE2eRequest, SCENARIO_NAMES, SCENARIOS, type ScenarioName } from '../cloud/e2e/config';
 import { launch, RUNNER, titleOf } from '../cloud/e2e/launch';
@@ -301,6 +302,11 @@ await test('the daily cleanup leaves the videos of a test to the test', async ()
 });
 
 section('cloud: end-to-end test, report and start');
+await test('a warning of the voice is told and is no failure, an error is one', () => {
+  const issue = (level: 'error' | 'warning') => ({ id: 'hook', level, message: 'longer than its scene' });
+  assert.deepEqual([syncCheck([], []).ok, syncCheck([], [issue('warning')]).ok, syncCheck([], [issue('warning'), issue('error')]).ok, syncCheck(['hook'], []).ok], [true, true, false, false]);
+  assert.match(syncCheck([], [issue('warning')]).detail, /longer than its scene/);
+});
 await test('a phase that was not carried out is never a pass, and every line asked for is there', async () => {
   const w = world();
   w.jobs.delete('social-media');

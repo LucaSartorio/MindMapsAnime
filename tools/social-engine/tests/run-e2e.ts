@@ -21,7 +21,7 @@ import { cleanSandboxes } from './mediaFixtures';
 const MIKASA = 'guess-character:attackontitan:mikasa-ackerman@en';
 const closers: (() => void)[] = [];
 
-async function cycle(scenario: ScenarioName, { archive = true } = {}) {
+async function cycle(scenario: ScenarioName, { archive = true, contentType = 'auto' } = {}) {
   const root = mkdtempSync(path.join(work, `${scenario}-`));
   const dirs = pipelineDirs(path.join(root, 'project'));
   cpSync(pipelineDirs().catalog, dirs.catalog, { recursive: true });
@@ -55,7 +55,7 @@ async function cycle(scenario: ScenarioName, { archive = true } = {}) {
       Object.assign(e, { completionTime: new Date().toISOString(), ...(ok ? {} : { failedCount: 1 }) });
     }
   };
-  const request = parseE2eRequest({ run: 'e2e-1-1', scenario, renderId: MIKASA, archive });
+  const request = parseE2eRequest({ run: 'e2e-1-1', scenario, archive, ...(contentType === 'auto' ? { renderId: MIKASA } : { contentType }) });
   const before = machine.renders;
   const report = await new E2eTest({ request, dirs, commit: COMMIT, store, google: g.google, log: (l) => log.push(l), work: path.join(root, 'work'), pause: cloudRun }).run();
   const phase = (id: PhaseId) => report.phases.find((p) => p.id === id);
@@ -97,7 +97,7 @@ const cases: Record<ScenarioName, () => Promise<void>> = {
     }),
   resume: () =>
     test('resume: killed after the render, the next attempt goes on', async () => {
-      const c = await cycle('resume', { archive: false });
+      const c = await cycle('resume', { archive: false, contentType: 'character-journey' });
       assert.equal(c.report.outcome, 'PASS', said(c.report));
       assert.deepEqual([attempts(c.report), c.renders, c.report.usage.interrupted], [['RUNNING', 'SUCCESS'], 1, 1]);
     }),
@@ -111,7 +111,7 @@ const cases: Record<ScenarioName, () => Promise<void>> = {
     }),
   cache: () =>
     test('cache: the second execution makes nothing', async () => {
-      const c = await cycle('cache', { archive: false });
+      const c = await cycle('cache', { archive: false, contentType: 'character-versus' });
       assert.equal(c.report.outcome, 'PASS', said(c.report));
       assert.deepEqual([attempts(c.report), c.renders, c.executions.size], [['SUCCESS', 'SUCCESS'], 1, 2]);
     }),
