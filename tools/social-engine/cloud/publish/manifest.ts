@@ -6,6 +6,7 @@ import { RECEIPT_VERSION, RENDER_ID_PATTERN } from '../../pipeline/publication';
 import type { PlatformPublication } from '../../pipeline/history';
 import { sha256 } from '../../pipeline/storyOutputs';
 import { archiveFolder, archiveItem, type Area } from '../archive';
+import { mediaValidationPassed } from '../config';
 import type { Handoff, RunMode } from '../orchestrate';
 import { romeTime, TIME_ZONE } from '../schedule';
 import { idempotencyKey, inReceipts, NETWORKS, planPosts, reelTexts, RULES, YOUTUBE_TITLE_MAX, type Network, type PostKind, type PostPlan, type Skipped } from './networks';
@@ -199,7 +200,7 @@ export function buildReelManifest(x: ReelInput): Manifest {
       : engine ? { status: 'engine', file: engine, folder: null, fallback: null } : { status: 'none', file: null, folder: null, fallback: null };
   const blockedBy = [
     ...(h.publishable ? [] : ['the video was not made for publication']),
-    ...(h.video.validation === 'PASS' ? [] : [`the video is ${h.video.validation}`]),
+    ...(mediaValidationPassed(h.video.validation) ? [] : [`the video is ${h.video.validation}`]),
     ...(h.video.distributionEnabled ? [] : ['this version of the video is not approved for distribution']),
     ...x.blockedBy,
     ...(posts.length ? [] : ['no network left to publish on']),
