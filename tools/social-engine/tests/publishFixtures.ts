@@ -85,7 +85,7 @@ export function publishWorld({ slot = MORNING, mode = 'production' as RunMode, p
   const area = mode === 'production' ? 'production' : 'test';
   const video = { sha256: sha256('video'), bytes: 9_000_000, object: 'production/renders/a/b/media/derivatives/video-narrated.mp4' };
   const cover = { sha256: sha256('cover'), bytes: 900_000, object: 'production/renders/a/b/source/a.cover.png' };
-  const handoff: Handoff = { contract: HANDOFF_CONTRACT, mode, publishable: mode === 'production', slot, publishAt: parseSlot(slot).publish.toISOString(), timeZone: TIME_ZONE, renderId, requestId: 'r', imageCommit: COMMIT, video: { ...video, kind: 'narrated', validation: 'PASS', distributionEnabled: true }, cover, durationSeconds: 21, platformMetadata: METADATA, contentType: 'guess-character' };
+  const handoff: Handoff = { contract: HANDOFF_CONTRACT, mode, publishable: mode === 'production', slot, publishAt: parseSlot(slot).publish.toISOString(), timeZone: TIME_ZONE, renderId, requestId: 'r', imageCommit: COMMIT, video: { ...video, kind: 'narrated', validation: 'SUCCESS', distributionEnabled: true }, cover, durationSeconds: 21, platformMetadata: METADATA, contentType: 'guess-character' };
   const w = {
     root, dirs, store, planner, log, handoff, history, video, cover,
     ready: () => store.write(`handoff/${mode}/${slot}.json`, JSON.stringify(handoff)),
