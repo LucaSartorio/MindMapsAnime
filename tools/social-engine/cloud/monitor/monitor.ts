@@ -3,7 +3,7 @@ import { isRegularFile, readJsonFile, safeJoin } from '../../pipeline/fs';
 import { loadHistory } from '../../pipeline/history';
 import type { NextPlan } from '../../growth/plan';
 import { enqueueDocument, waiting, type ArchiveReport } from '../archive';
-import { LIMITS } from '../config';
+import { LIMITS, testExecutionName } from '../config';
 import { monthlyReport } from '../costs';
 import type { GoogleCloud } from '../google';
 import { areaOf, laneOf, ORCHESTRATOR_LIMITS, recordName, type Handoff, type RunMode, type SlotRecord, type TickReport } from '../orchestrate';
@@ -112,7 +112,10 @@ export class Monitor {
       return { slot, record, handoff: made ? await read<Handoff>(objectName(`handoff/${mode}/${slot.id}.json`)) : null, publishing: made ? await read<PublishingState>(stateName(mode, slot.id)) : null };
     }));
     const { cloud } = google;
-    const jobs = (await Promise.all([cloud.job, cloud.archiveJob].map((name) => google.job(name, { mayBeHidden: true }).then((job) => [{ name, job }], () => [])))).flat();
+    const jobs = (await Promise.all([cloud.job, cloud.archiveJob].map((name) => google.job(name, { mayBeHidden: true }).then(async (job) => {
+      const execution = (job?.latestCreatedExecution as { name?: string } | undefined)?.name?.split('/').at(-1);
+      return [{ name, job, ofTest: execution ? (await store.read(objectName(testExecutionName(execution)))) !== null : false }];
+    }, () => [])))).flat();
     const last = archive ? (await store.list('archive/reports/')).map((o) => o.name).sort().at(-1) : undefined;
     const archiveReport = last ? await read<ArchiveReport>(last) : null;
     let workflowsError: string | null = null;

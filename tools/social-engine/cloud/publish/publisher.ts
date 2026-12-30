@@ -132,6 +132,8 @@ export class Publisher {
     const real = o.publisher === 'connector' || o.publisher === 'metricool-api';
     if (real && o.mode !== 'production') throw new Error(`publisher "${o.publisher}" exists only in mode production, this is ${o.mode}`);
     if (real && !o.from) throw new Error('the first slot of the new publisher is missing (SOCIAL_CLOUD_PUBLISH_FROM): without it two publishers could take the same slot');
+    // Its posts exist nowhere: a state or a receipt that speaks of them must never reach the bucket the agents read.
+    if (o.provider?.name === 'simulated' && o.store.location.startsWith('gs://')) throw new Error('a simulated planner works only on a folder of this machine');
     if (o.publisher === 'metricool-api' && !(o.provider && o.provider.name !== 'dry-run')) throw new Error('metricool-api needs its provider');
     this.fromAt = o.from ? parseSlot(o.from).publish.getTime() : null;
     this.report = this.empty();

@@ -13,7 +13,7 @@ subtitles](SOCIAL_MEDIA_ENGINE.md)); this layer only adds what a machine that ca
 - [Deployment](#deployment) · [Orchestration](#orchestration) · [Archive on Google Drive](#archive-on-google-drive) · [Identities](#identities)
 - [Configuration](#configuration) · [Quality](#quality) · [Measurements](#measurements) · [Costs](#costs)
 - [Set up Google Cloud](#set-up-google-cloud) · [Switch on](#switch-on) · [Tests on the real cloud](#tests-on-the-real-cloud) · [Rollback](#rollback)
-- [Security](#security) · [Tests](#tests) · [Troubleshooting](#troubleshooting) · [Limits](#limits)
+- [Security](#security) · [Tests](#tests) · [Troubleshooting](#troubleshooting) · [Limits](#limits) · [End-to-end test by hand](SOCIAL_CLOUD_E2E.md)
 
 ## How it works
 
@@ -132,7 +132,7 @@ if the archive is on. A folder goes when all of this is true:
 
 Attempts that never finished go after 30 quiet days. **Any doubt keeps the folder** and the run says why. If the archive is off, broken or full, or GitHub
 is silent, nothing is deleted: the bucket grows by about 2 GB a month ($0.05) and no video is lost. Files are deleted only if they are still the ones that
-were looked at, and Cloud Storage keeps them 7 more days (soft delete). Videos made by hand are not in the archive, so they stay until a person deletes them.
+were looked at, and Cloud Storage keeps them 7 more days (soft delete). Videos made by hand are not in the archive, so they stay until a person deletes them; those of an [end-to-end test](SOCIAL_CLOUD_E2E.md#what-stays-and-for-how-long) are deleted by a later test.
 
 ```bash
 npm run social:cloud -- cleanup --dry-run --store gs://<bucket>
@@ -294,6 +294,7 @@ AniMapVerse Social/2026-12/Reels/                                   the version 
                            Covers/                                   artistic ones, and the one the engine draws for each video
                            Image posts/  Receipts/  Publishing/      Publishing: what the agents read, and how each slot went
 AniMapVerse Social/Test/…                                            everything made in shadow mode
+AniMapVerse Social/Test/E2E/<run>/                                   one end-to-end test
 ```
 
 - **Once**: an item is named after its content (`archive/pending/` → `archive/done/`, with file id, address, MD5). The id of the Drive file is
@@ -564,6 +565,8 @@ Before it: the rulesets on `main` must be active (pull request and Site CI, no f
 
 ## Tests on the real cloud
 
+The short way is the workflow **Social cloud E2E test**: whole cycles and one fault at a time, with a report ([SOCIAL_CLOUD_E2E](SOCIAL_CLOUD_E2E.md)). By hand:
+
 **Automatic retry.** Still to be seen; it needs an image that knows the faults, so after step 3. From a checkout of the installed commit (`npm run social:cloud:deploy -- status` says which one):
 
 ```bash
@@ -634,6 +637,7 @@ publishing. `SUBTITLED_DISTRIBUTION_ENABLED` stays `false` until a separate appr
 | `npm run social:cloud:test` | whole jobs, damaged and interrupted, SIGTERM, comparison | FFmpeg |
 | `tools/social-engine/cloud/smoke.sh` | the real container with Cloud Run's limits, stop and resume | Docker |
 | `tests/cloud{Transfer,Retry,Deploy,Orchestrate,Archive,Cleanup,Setup,Access,Publish,Briefs,Monitor,E2e}.test.ts`, also in `social:validate` | broken downloads, retries, faults, order of deployments, rollback, hours of Rome, slots, Drive, scripts and workflows, whole [simulated days](SOCIAL_CLOUD_READINESS.md#tests) | nothing |
+| `npm run social:cloud:e2e:test` | the [end-to-end test](SOCIAL_CLOUD_E2E.md) itself, whole, with a simulated cloud | FFmpeg |
 | [Tests on the real cloud](#tests-on-the-real-cloud) | the real thing | a project, a small cost, approval |
 
 All but the last use a Cloud Storage made for the tests: no cloud resource, no cost.

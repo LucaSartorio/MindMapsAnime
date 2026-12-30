@@ -5,7 +5,11 @@
 # the same videos next to it, "dry-run" only says what it would do. All logic is in cloud/orchestrate.ts.
 # Off until the repository variable SOCIAL_CLOUD_ORCHESTRATE is "dry-run", "shadow" or "production". Publishing is a second
 # switch, SOCIAL_CLOUD_PUBLISH, that works only in "production" (docs/SOCIAL_CLOUD_PUBLISHING.md).
+#
+# With `e2e` it runs one end-to-end test instead (docs/SOCIAL_CLOUD_E2E.md): job "e2e", never together with "tick". It is
+# here because Google accepts this workflow and no other; people start it from "Social cloud E2E test".
 name: Social cloud orchestrate
+run-name: ${{ inputs.e2e && format('E2E test {0}', inputs.e2e) || 'Social cloud orchestrate' }}
 
 on:
   # Hours of Rome, away from the full hour, when GitHub is busiest. Morning video 09:00, evening video 20:00 (cloud/schedule.ts).
@@ -24,9 +28,30 @@ on:
         type: choice
         options: [dry-run, shadow, production]
         default: dry-run
+      e2e:
+        description: 'Leave empty. Name of an end-to-end test, written by "Social cloud E2E test"'
+        type: string
+        default: ''
+      e2e_scenario:
+        description: 'Only with e2e'
+        type: string
+        default: full
+      e2e_content_type:
+        description: 'Only with e2e'
+        type: string
+        default: auto
+      e2e_render_id:
+        description: 'Only with e2e'
+        type: string
+        default: ''
+      e2e_archive:
+        description: 'Only with e2e'
+        type: boolean
+        default: true
 
 concurrency:
-  group: social-cloud-orchestrate
+  # A test lasts longer than a tick: in the same group it would hold up the videos of the day.
+  group: ${{ inputs.e2e && 'social-cloud-e2e' || 'social-cloud-orchestrate' }}
   cancel-in-progress: false
 
 permissions:
@@ -35,7 +60,7 @@ permissions:
 jobs:
   tick:
     name: Next step
-    if: github.ref == 'refs/heads/main' && (vars.SOCIAL_CLOUD_ORCHESTRATE == 'dry-run' || vars.SOCIAL_CLOUD_ORCHESTRATE == 'shadow' || vars.SOCIAL_CLOUD_ORCHESTRATE == 'production')
+    if: github.ref == 'refs/heads/main' && !inputs.e2e && (vars.SOCIAL_CLOUD_ORCHESTRATE == 'dry-run' || vars.SOCIAL_CLOUD_ORCHESTRATE == 'shadow' || vars.SOCIAL_CLOUD_ORCHESTRATE == 'production')
     runs-on: ubuntu-latest
     timeout-minutes: 15
     permissions:
@@ -93,3 +118,76 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ github.token }}
         run: npm run --silent social:cloud:orchestrate -- tick --mode "$MODE" $ARCHIVE
+
+  e2e:
+    name: End-to-end test
+    if: github.ref == 'refs/heads/main' && github.event_name == 'workflow_dispatch' && inputs.e2e != ''
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    permissions:
+      contents: read
+      id-token: write
+    env:
+      PROJECT: ${{ vars.GCP_PROJECT }}
+      SERVICE_ACCOUNT: social-orchestrator@${{ vars.GCP_PROJECT }}.iam.gserviceaccount.com
+      SOCIAL_CLOUD_MONTHLY_VCPU_SECONDS: ${{ vars.SOCIAL_CLOUD_MONTHLY_VCPU_SECONDS }}
+      # None of the switches of publishing is given to this job: a test has no way to use them.
+      E2E: ${{ inputs.e2e }}
+      E2E_SCENARIO: ${{ inputs.e2e_scenario }}
+      E2E_CONTENT_TYPE: ${{ inputs.e2e_content_type }}
+      E2E_RENDER_ID: ${{ inputs.e2e_render_id }}
+      E2E_ARCHIVE: ${{ inputs.e2e_archive && '--archive' || '' }}
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+          filter: blob:none
+
+      - name: Setup Node.js
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: '22'
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci --no-audit --no-fund --ignore-scripts
+
+      - name: Google identity (no key)
+        uses: google-github-actions/auth@9f7340860df7cdfaba9f643d21e26ff0024a5e77 # v3.1.0
+        with:
+          project_id: ${{ vars.GCP_PROJECT }}
+          workload_identity_provider: ${{ vars.GCP_WORKLOAD_PROVIDER }}
+          service_account: ${{ env.SERVICE_ACCOUNT }}
+
+      - name: Is the identity accepted, and may it do what follows
+        run: npm run --silent social:cloud:deploy -- access --task orchestrate
+
+      - name: Is the test in the installed image
+        run: npm run --silent social:cloud:e2e -- ready
+
+      - name: Commit of the installed image
+        run: |
+          COMMIT="$(npm run --silent social:cloud:orchestrate -- installed)"
+          tools/social-engine/cloud/infra/at-installed.sh "$COMMIT"
+
+      - name: End-to-end test
+        env:
+          OUT: ${{ runner.temp }}/social-e2e
+        run: npm run --silent social:cloud:e2e -- run --run "$E2E" --scenario "$E2E_SCENARIO" --content-type "$E2E_CONTENT_TYPE" --render-id "$E2E_RENDER_ID" $E2E_ARCHIVE --out "$OUT"
+
+      # No video and no picture: the artifacts of a public repository can be downloaded by anybody.
+      - name: Keep the report
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: social-e2e-report
+          path: ${{ runner.temp }}/social-e2e/social-e2e-report.json
+          if-no-files-found: ignore
+          retention-days: 30
+
+      - name: Summary and result
+        env:
+          OUT: ${{ runner.temp }}/social-e2e
+        run: npm run --silent social:cloud:e2e -- show --out "$OUT"

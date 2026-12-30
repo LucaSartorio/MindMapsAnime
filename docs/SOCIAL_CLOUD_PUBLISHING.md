@@ -158,6 +158,7 @@ gcloud secrets add-iam-policy-binding social-metricool --project=animapverse-med
 
 ## Limits
 
+- Tried without Metricool by the [end-to-end test](SOCIAL_CLOUD_E2E.md): same code, a planner in memory (`simulated.ts`), refused on a real bucket.
 - Never tried against the real Metricool: names and values come from its documentation, `short`/`public` for YouTube also from its published MCP package.
 - That Threads and Instagram can share a post with a cover that Threads does not show is an inference: check it at the first slot.
 - With the connector, between receipts nothing is known: a post the agent created without a receipt is invisible here. The agent looks at the planner first for this reason.
