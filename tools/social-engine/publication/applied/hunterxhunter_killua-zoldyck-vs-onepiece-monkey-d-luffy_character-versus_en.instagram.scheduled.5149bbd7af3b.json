@@ -1,0 +1,31 @@
+{
+  "receiptId": "hunterxhunter_killua-zoldyck-vs-onepiece-monkey-d-luffy_character-versus_en.instagram.scheduled.5149bbd7af3b",
+  "outcome": "applied",
+  "transition": {
+    "from": "notScheduled",
+    "to": "scheduled"
+  },
+  "note": null,
+  "appliedAt": "2026-12-30T06:26:44.379Z",
+  "sourceFile": "20261230T061716Z-hunterxhunter_killua-zoldyck-vs-onepiece-monkey-d-luffy_character-versus_en-instagram-scheduled.json",
+  "run": {
+    "runId": "52694614555",
+    "runAttempt": "1",
+    "runUrl": "https://github.com/LucaSartorio/MindMapsAnime/actions/runs/52694614555",
+    "workflow": "Social publication state"
+  },
+  "receipt": {
+    "receiptVersion": 1,
+    "renderId": "character-versus:hunterxhunter:killua-zoldyck-vs-onepiece-monkey-d-luffy@en",
+    "platform": "instagram",
+    "provider": "metricool",
+    "status": "scheduled",
+    "scheduledFor": "2026-12-30T09:00:00+01:00",
+    "providerPostId": "493551351",
+    "providerPostUuid": "-2796106238516641054",
+    "plannerUrl": "https://app.metricool.com/planner/calendar?blogId=6468337&openWithPostUuid=-2796106238516641054",
+    "recordedAt": "2026-12-30T07:17:16+01:00",
+    "recordedBy": "chatgpt-work-publishing-agent",
+    "notes": "Planner provider PENDING verified. Same am_fenrir narrated derivative SUCCESS/PASS; original encoded video stream unchanged. Exact Growth Engine caption and metadata; no added music."
+  }
+}

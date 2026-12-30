@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-30T05:08:57.366Z",
+  "generatedAt": "2026-12-30T06:26:44.414Z",
   "locales": [
     "en",
     "it"
@@ -24010,7 +24010,9 @@
           "renderedLocales": [
             "en"
           ],
-          "scheduledLocales": [],
+          "scheduledLocales": [
+            "en"
+          ],
           "publishedLocales": [],
           "queuedLocales": [],
           "renderedBefore": true,
@@ -24020,12 +24022,12 @@
               "renderId": "character-versus:hunterxhunter:killua-zoldyck-vs-onepiece-monkey-d-luffy@en",
               "locale": "en",
               "variant": null,
-              "status": "notPublished",
+              "status": "scheduled",
               "platforms": {
-                "instagram": "notScheduled",
-                "facebook": "notScheduled",
-                "tiktok": "notScheduled",
-                "youtube": "notScheduled"
+                "instagram": "scheduled",
+                "facebook": "scheduled",
+                "tiktok": "scheduled",
+                "youtube": "scheduled"
               }
             }
           ],
@@ -31616,69 +31618,13 @@
     "summary": {
       "rendered": 115,
       "unavailable": 5,
-      "notPublished": 6,
-      "scheduled": 103,
+      "notPublished": 5,
+      "scheduled": 104,
       "partiallyPublished": 3,
       "published": 3,
       "failed": 0
     },
-    "ready": [
-      {
-        "renderId": "character-versus:hunterxhunter:killua-zoldyck-vs-onepiece-monkey-d-luffy@en",
-        "contentId": "character-versus:hunterxhunter:killua-zoldyck-vs-onepiece-monkey-d-luffy",
-        "anime": "hunterxhunter",
-        "subject": "killua-zoldyck-vs-onepiece-monkey-d-luffy",
-        "subjectName": "Killua Zoldyck vs Monkey D. Luffy",
-        "locale": "en",
-        "variant": null,
-        "segment": null,
-        "partNumber": null,
-        "partCount": null,
-        "renderedAt": "2026-12-30T05:08:56.472Z",
-        "durationSeconds": 22,
-        "publicationStatus": "notPublished",
-        "platforms": {
-          "instagram": "notScheduled",
-          "facebook": "notScheduled",
-          "tiktok": "notScheduled",
-          "youtube": "notScheduled"
-        },
-        "artifact": {
-          "name": "animapverse-social-render-52684173446-1",
-          "runId": "52684173446",
-          "runAttempt": "1",
-          "runUrl": "https://github.com/LucaSartorio/MindMapsAnime/actions/runs/52684173446",
-          "video": "videos/hunterxhunter_killua-zoldyck-vs-onepiece-monkey-d-luffy_character-versus_en.mp4",
-          "manifest": "manifests/hunterxhunter_killua-zoldyck-vs-onepiece-monkey-d-luffy_character-versus_en.manifest.json",
-          "sha256": "50aae612aac046eed572a895142f3cb7ce31a8f05354166dfe2496f9c1ffb075",
-          "cover": "covers/hunterxhunter_killua-zoldyck-vs-onepiece-monkey-d-luffy_character-versus_en.cover.png",
-          "expiresAt": "2027-01-29T05:08:56.472Z"
-        },
-        "contentType": "character-versus",
-        "platformMetadata": {
-          "instagramCaption": "Killua Zoldyck vs Monkey D. Luffy: whose journey is bigger?\n\nKillua Zoldyck (Hunter x Hunter) vs Monkey D. Luffy (One Piece): who visited more places on the map?\n\nKillua Zoldyck or Monkey D. Luffy? Pick a side 👇\n\nSave it for your next rewatch.\n\n#hunterxhunter #hxh #onepiece #killuazoldyck #monkeydluffy #anime #animemap #AniMapVerse",
-          "tiktokCaption": "Killua Zoldyck vs Monkey D. Luffy: whose journey is bigger? Killua Zoldyck or Monkey D. Luffy? Pick a side 👇 #hunterxhunter #hxh #onepiece #killuazoldyck #monkeydluffy",
-          "youtubeTitle": "Killua Zoldyck vs Monkey D. Luffy: Who Travelled More? 🎣",
-          "youtubeDescription": "Killua Zoldyck vs Monkey D. Luffy: whose journey is bigger?\n\nKillua Zoldyck (Hunter x Hunter) vs Monkey D. Luffy (One Piece): who visited more places on the map?\n\nKillua Zoldyck or Monkey D. Luffy? Pick a side 👇\n\nInteractive map: https://animapverse.com\n\n#hunterxhunter #hxh #onepiece",
-          "facebookCaption": "Killua Zoldyck vs Monkey D. Luffy: whose journey is bigger?\n\nKillua Zoldyck (Hunter x Hunter) vs Monkey D. Luffy (One Piece): who visited more places on the map?\n\nKillua Zoldyck or Monkey D. Luffy? Pick a side 👇\n\nInteractive map: https://animapverse.com",
-          "hashtags": [
-            "#hunterxhunter",
-            "#hxh",
-            "#onepiece",
-            "#killuazoldyck",
-            "#monkeydluffy",
-            "#anime",
-            "#animemap",
-            "#AniMapVerse"
-          ],
-          "youtube": {
-            "madeForKids": false
-          },
-          "madeForKids": false
-        },
-        "waitFor": {}
-      }
-    ],
+    "ready": [],
     "unavailable": [
       {
         "renderId": "character-journey:naruto:itachi-uchiha@it",
