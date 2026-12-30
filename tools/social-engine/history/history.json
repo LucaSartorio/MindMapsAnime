@@ -313,6 +313,85 @@
         }
       ]
     },
+    "character-journey:attackontitan:ymir-fritz@en": {
+      "renderId": "character-journey:attackontitan:ymir-fritz@en",
+      "contentId": "character-journey:attackontitan:ymir-fritz",
+      "template": "characterJourney",
+      "anime": "attackontitan",
+      "subject": "ymir-fritz",
+      "locale": "en",
+      "variant": null,
+      "segment": null,
+      "segmentFingerprint": null,
+      "createdAt": "2026-12-30T12:23:40.521Z",
+      "updatedAt": "2026-12-30T12:25:08.023Z",
+      "renderStatus": "rendered",
+      "renderedAt": "2026-12-30T12:25:08.023Z",
+      "outputFile": "tools/social-engine/output/attackontitan_ymir-fritz_character-journey_en.mp4",
+      "manifestFile": "tools/social-engine/output/attackontitan_ymir-fritz_character-journey_en.manifest.json",
+      "sourceFile": "0116-attackontitan_ymir-fritz_character-journey_en.json",
+      "durationSeconds": 27,
+      "attempts": 1,
+      "lastError": null,
+      "artifact": {
+        "name": "animapverse-social-render-52749158652-1",
+        "runId": "52749158652",
+        "runAttempt": "1",
+        "runUrl": "https://github.com/LucaSartorio/MindMapsAnime/actions/runs/52749158652",
+        "video": "videos/attackontitan_ymir-fritz_character-journey_en.mp4",
+        "manifest": "manifests/attackontitan_ymir-fritz_character-journey_en.manifest.json",
+        "sha256": "d0fdd00ab92332b6e633b17c5073abedf1e6fc8cb92586dfbd0a9bcd8d4e6cd4",
+        "cover": "covers/attackontitan_ymir-fritz_character-journey_en.cover.png",
+        "expiresAt": "2027-01-29T12:25:08.023Z"
+      },
+      "social": {
+        "contentType": "character-journey",
+        "animes": [
+          "attackontitan"
+        ],
+        "characters": [
+          "attackontitan:ymir-fritz"
+        ],
+        "characterNames": [
+          "Ymir Fritz"
+        ],
+        "part": null,
+        "partCount": null,
+        "hookType": "curiosity",
+        "hookId": "cj-curiosity-1",
+        "hook": "Ymir Fritz's journey is bigger than you remember.",
+        "ctaType": "comment-missed-location",
+        "cta": "Which location did we miss?",
+        "durationSeconds": 27,
+        "selection": {
+          "mode": "coldstart",
+          "score": 93.32,
+          "seed": "feed110:h761654d9:samples0"
+        },
+        "platformMetadata": {
+          "instagramCaption": "Ymir Fritz's journey is bigger than you remember.\n\nYmir Fritz's journey across Attack on Titan: 5 places on the world map.\n\nWhich location did we miss? 👇\n\nSave it for your next rewatch.\n\n#attackontitan #aot #ymirfritz #anime #animemap #AniMapVerse",
+          "tiktokCaption": "Ymir Fritz's journey is bigger than you remember. Which location did we miss? 👇 #attackontitan #aot #ymirfritz #anime #animemap",
+          "youtubeTitle": "Every Place Ymir Fritz Visited 🧱 | Attack on Titan Journey",
+          "youtubeDescription": "Ymir Fritz's journey is bigger than you remember.\n\nYmir Fritz's journey across Attack on Titan: 5 places on the world map.\n\nWhich location did we miss? 👇\n\nInteractive map: https://animapverse.com/en/attack-on-titan/characters/ymir-fritz\n\n#attackontitan #aot #ymirfritz",
+          "facebookCaption": "Ymir Fritz's journey is bigger than you remember.\n\nYmir Fritz's journey across Attack on Titan: 5 places on the world map.\n\nWhich location did we miss? 👇\n\nInteractive map: https://animapverse.com/en/attack-on-titan/characters/ymir-fritz",
+          "hashtags": [
+            "#attackontitan",
+            "#aot",
+            "#ymirfritz",
+            "#anime",
+            "#animemap",
+            "#AniMapVerse"
+          ],
+          "youtube": {
+            "madeForKids": false
+          },
+          "madeForKids": false
+        }
+      },
+      "publicationStatus": "notPublished",
+      "publishedAt": null,
+      "platforms": []
+    },
     "character-journey:blackclover:asta:part-01@en": {
       "renderId": "character-journey:blackclover:asta:part-01@en",
       "contentId": "character-journey:blackclover:asta:part-01",
