@@ -7,8 +7,8 @@
 # switch, SOCIAL_CLOUD_PUBLISH, that works only in "production" (docs/SOCIAL_CLOUD_PUBLISHING.md).
 #
 # Daily batch (docs/SOCIAL_CLOUD_BATCH.md): on when the variable SOCIAL_CLOUD_BATCH_FROM is not empty. GitHub starts scheduled
-# runs hours late or never, so this workflow also starts when something it waits for has just happened: a queue file or a note
-# merged by an agent, the end of the workflows that write the state or install the image. The hours below stay as an extra.
+# runs hours late or never, so this workflow also starts when an agent merges a queue file, receipts or a note, and stays until the
+# other workflows have written the state. Never `workflow_run` (docs/SECURITY_SEC-01.md). The hours below stay as an extra.
 #
 # With `e2e` it runs one end-to-end test instead (docs/SOCIAL_CLOUD_E2E.md): job "e2e", never together with "tick". It is
 # here because Google accepts this workflow and no other; people start it from "Social cloud E2E test".
@@ -30,11 +30,8 @@ on:
     branches: [main]
     paths:
       - 'tools/social-engine/content/queue/**'
+      - 'tools/social-engine/publication/pending/**'
       - 'tools/social-engine/publication/batch/*.json'
-  workflow_run:
-    workflows: [Social render, Social publication state, Social cloud deploy]
-    types: [completed]
-    branches: [main]
   workflow_dispatch:
     inputs:
       mode:
@@ -69,8 +66,8 @@ on:
 
 concurrency:
   # A test or a rehearsal lasts longer than a tick: in the same group it would hold up the videos of the day. A run that will do
-  # nothing (an event while the daily batch is off) stays out too: it would take the place of one that waits.
-  group: ${{ inputs.e2e && 'social-cloud-e2e' || inputs.batch_day && 'social-cloud-rehearsal' || (github.event_name == 'push' || github.event_name == 'workflow_run') && !vars.SOCIAL_CLOUD_BATCH_FROM && 'social-cloud-off' || 'social-cloud-orchestrate' }}
+  # nothing (a merge while the daily batch is off) stays out too: it would take the place of one that waits.
+  group: ${{ inputs.e2e && 'social-cloud-e2e' || inputs.batch_day && 'social-cloud-rehearsal' || github.event_name == 'push' && !vars.SOCIAL_CLOUD_BATCH_FROM && 'social-cloud-off' || 'social-cloud-orchestrate' }}
   cancel-in-progress: false
 
 permissions:
@@ -79,9 +76,9 @@ permissions:
 jobs:
   tick:
     name: Next step
-    if: github.ref == 'refs/heads/main' && !inputs.e2e && (vars.SOCIAL_CLOUD_ORCHESTRATE == 'dry-run' || vars.SOCIAL_CLOUD_ORCHESTRATE == 'shadow' || vars.SOCIAL_CLOUD_ORCHESTRATE == 'production') && (github.event_name == 'schedule' || github.event_name == 'workflow_dispatch' || vars.SOCIAL_CLOUD_BATCH_FROM != '')
+    if: github.ref == 'refs/heads/main' && !inputs.e2e && (vars.SOCIAL_CLOUD_ORCHESTRATE == 'dry-run' || vars.SOCIAL_CLOUD_ORCHESTRATE == 'shadow' || vars.SOCIAL_CLOUD_ORCHESTRATE == 'production') && (github.event_name != 'push' || vars.SOCIAL_CLOUD_BATCH_FROM != '')
     runs-on: ubuntu-latest
-    # With the daily batch a run stays while Google Cloud is at work, 30 minutes at most (cloud/follow.ts).
+    # With the daily batch a run stays while Google Cloud or the state workflows are at work, 30 minutes at most (cloud/follow.ts).
     timeout-minutes: 45
     permissions:
       contents: read

@@ -14,7 +14,7 @@ import { batchErrors, Batches, batchSchema, noteErrors, NOTES_FOLDER, WAKE_CONTR
 import { follow, FOLLOW } from '../cloud/follow';
 import { Monitor } from '../cloud/monitor/monitor';
 import { keyOf } from '../cloud/monitor/notices';
-import { Orchestrator, OtherImageError, type RunMode, type SlotRecord, type TickReport } from '../cloud/orchestrate';
+import { Orchestrator, OtherImageError, REPOSITORY, type RunMode, type SlotRecord, type TickReport } from '../cloud/orchestrate';
 import { Briefs, briefSchema, type Brief } from '../cloud/publish/briefs';
 import { manifestErrors, manifestSchema, type Manifest } from '../cloud/publish/manifest';
 import { Publisher } from '../cloud/publish/publisher';
@@ -97,6 +97,8 @@ async function world({ mode = 'production' as RunMode, batch = { from: DAY } as 
       for (let n = 1; ; n++) {
         w.last = await w.make(() => at).tick();
         await w.work(at);
+        // The workflows of the repository take some minutes: the merge that started this run started them too.
+        if (n >= 3 && w.last.busy.includes(REPOSITORY)) await w.state(at.toISOString());
         if (!w.last.busy.length || !w.batch || n >= looks) return n;
         at = new Date(at.getTime() + 60_000);
       }
@@ -151,6 +153,13 @@ async function world({ mode = 'production' as RunMode, batch = { from: DAY } as 
       writeFileSync(dirs.historyFile, JSON.stringify(h));
       await regenerate(dirs, at);
     },
+    /** "Social render" and "Social publication state" with what is on main. */
+    state: async (at: string): Promise<void> => {
+      if (readdirSync(dirs.queue).length) await w.socialRender(at);
+      if (!readdirSync(dirs.publicationPending).length) return;
+      assert.ok(applyPendingReceipts({ dirs, now: () => at }).plan.valid);
+      await regenerate(dirs, at);
+    },
     /** The newest file of the day in Drive, and what it points to. */
     drivePlan: (date: string): DailyBatch | null => {
       const all = [...drive.files.values()].filter((f) => f.body && new RegExp(`^${date}-batch\\.r\\d+\\.json$`).test(f.name)).map((f) => JSON.parse(f.body!.toString()) as DailyBatch);
@@ -193,7 +202,10 @@ async function world({ mode = 'production' as RunMode, batch = { from: DAY } as 
           planner.add(post.networks, m.publishAt, post.text, { hasCover: c.kind === 'image' || w.pictures.has(c.picture!.name) });
           created++;
           // The post exists and the agent does not know it: no receipt from here.
-          if (answer === 'lost') return { created, receipts };
+          if (answer === 'lost') {
+            for (const f of readdirSync(dirs.publicationPending)) rmSync(path.join(dirs.publicationPending, f));
+            return { created, receipts: 0 };
+          }
         }
         const seen = m.posts.flatMap((post) => post.networks.flatMap((network) => (mine(post) ? [{ network, post: mine(post)! }] : [])));
         if (c.kind === 'image') {
@@ -209,8 +221,6 @@ async function world({ mode = 'production' as RunMode, batch = { from: DAY } as 
             receipts++;
           }
       }
-      if (readdirSync(dirs.publicationPending).length) assert.ok(applyPendingReceipts({ dirs, now: () => at }).plan.valid);
-      await regenerate(dirs, at);
       return { created, receipts };
     },
   };
@@ -219,8 +229,7 @@ async function world({ mode = 'production' as RunMode, batch = { from: DAY } as 
     prepared: () => w.run(before(batch?.from ?? DAY), '07:45'),
     queued: async (date: string) => {
       w.content();
-      await w.socialRender(at(date, '05:20'));
-      return w.run(date, '05:21');
+      return w.run(date, '05:05');
     },
     published: async (date: string, metricool?: Parameters<typeof w.publishing>[2]) => {
       const done = await w.publishing(date, at(date, '07:35'), metricool);
@@ -333,8 +342,7 @@ await test('made the day before, queued at 05:00, drawn, planned: complete befor
   const troubles = async (date: string, time: string) => (await w.monitor(date, time)).found.map((f) => `${f.code} ${f.subject}`).filter((f) => !f.includes(before(DAY))); // the day before is only a stand-in here
   assert.deepEqual(await troubles(before(DAY), '09:00'), [], 'a day made ahead is not a day in trouble');
   assert.deepEqual(w.content(), [a, b]);
-  await w.socialRender(at(DAY, '05:20'));
-  await w.run(DAY, '05:21');
+  await w.run(DAY, '05:05');
   day = w.drivePlan(DAY)!;
   assert.deepEqual([day.status, day.outlook, statuses(day), batchErrors(day)], ['ready', 'on-time', ['ready', 'ready', 'ready'], []]);
   assert.equal(w.images(DAY), 3);
@@ -376,11 +384,10 @@ await test('a run too many changes nothing: no revision, no execution, no file',
 });
 
 section('daily batch: late, interrupted, incomplete');
-await test('GitHub was silent from the day before to 05:20: the push of the queue alone brings the day to "ready"', async () => {
+await test('GitHub was silent from the day before to 05:05: the merge of the queue alone brings the day to "ready"', async () => {
   const w = await world();
   w.content();
-  await w.socialRender(at(DAY, '05:20'));
-  const looks = await w.run(DAY, '05:21');
+  const looks = await w.run(DAY, '05:05');
   assert.ok(looks <= FOLLOW.minutes, `${looks} looks`);
   assert.deepEqual([w.drivePlan(DAY)!.status, renders(w)], ['ready', 2]);
   // The same with a single look per run, as in V2: three runs are needed, none of them certain.
@@ -484,6 +491,7 @@ await test('receipts that are already there: the day is read as planned, nothing
   w.images(DAY);
   // The planner was filled and the receipts merged while no run of the cloud came by.
   await w.publishing(DAY, at(DAY, '07:35'));
+  await w.state(at(DAY, '07:40'));
   const manifests = (await w.store.list('handoff/production/manifests/')).length;
   await w.run(DAY, '07:59');
   assert.deepEqual([(await w.day(DAY)).status, (await w.store.list('handoff/production/manifests/')).filter((o) => o.name.includes(DAY)).length], ['complete', manifests]);
@@ -584,6 +592,9 @@ await test('it looks again only while the cloud is at work, with the state of no
   assert.deepEqual(await go([['x'], ['archive'], []]), { end: 'done', calls: ['refresh', 'look 0', 'refresh', 'look 1', 'refresh', 'look 2'] });
   const long = await go([['x']]);
   assert.deepEqual([long.end, long.calls.filter((c) => c !== 'refresh').length], ['time', (FOLLOW.minutes * 60_000) / FOLLOW.pauseMs + 1]);
+  // Of a workflow that has failed nobody waits so long, and the run of the next merge is not held up.
+  const state = await go([[REPOSITORY]]);
+  assert.deepEqual([state.end, state.calls.filter((c) => c !== 'refresh').length], ['time', (FOLLOW.repositoryMinutes * 60_000) / FOLLOW.pauseMs + 1]);
   assert.equal((await go([['x']], { look: async (n) => { if (n) throw new OtherImageError('new'); return { busy: ['x'] }; } })).end, 'other-image');
   await assert.rejects(go([['x']], { look: async () => { throw new OtherImageError('new'); } }), OtherImageError);
   assert.equal((await go([['x']], { look: async () => null })).end, 'broken');
@@ -695,15 +706,12 @@ await test('four prompts: the batch by name, never the hour; fields and files th
 section('daily batch: what starts it');
 await test('events of the repository start it, only with its variable; a run that does nothing never takes the place of one that waits', () => {
   const y = readFileSync(path.join(REPO_ROOT, '.github/workflows/social-cloud-orchestrate.yml'), 'utf8');
-  const [, watched] = /workflows: \[(.+)\]\n {4}types: \[completed\]\n {4}branches: \[main\]/.exec(y)!;
-  const names = readdirSync(path.join(REPO_ROOT, '.github/workflows')).map((f) => /^name: (.+)$/m.exec(readFileSync(path.join(REPO_ROOT, '.github/workflows', f), 'utf8'))?.[1]);
-  for (const name of watched.split(', ')) assert.ok(names.includes(name), `${name} exists`);
-  assert.match(y, /push:\n {4}branches: \[main\]\n {4}paths:\n {6}- 'tools\/social-engine\/content\/queue\/\*\*'\n {6}- 'tools\/social-engine\/publication\/batch\/\*\.json'/);
+  assert.match(y, /push:\n {4}branches: \[main\]\n {4}paths:\n {6}- 'tools\/social-engine\/content\/queue\/\*\*'\n {6}- 'tools\/social-engine\/publication\/pending\/\*\*'\n {6}- 'tools\/social-engine\/publication\/batch\/\*\.json'/);
   const tick = /\n {2}tick:\n([^]*?)\n {2}e2e:/.exec(y)![1];
-  assert.match(tick, /&& \(github\.event_name == 'schedule' \|\| github\.event_name == 'workflow_dispatch' \|\| vars\.SOCIAL_CLOUD_BATCH_FROM != ''\)\n/);
+  assert.match(tick, /&& \(github\.event_name != 'push' \|\| vars\.SOCIAL_CLOUD_BATCH_FROM != ''\)\n/);
   assert.match(tick, /MODE: \$\{\{ inputs\.batch_day && vars\.SOCIAL_CLOUD_ORCHESTRATE != 'dry-run' && 'shadow' \|\| /);
   assert.ok(Number(/timeout-minutes: (\d+)/.exec(tick)![1]) >= FOLLOW.minutes + 10);
-  assert.match(y, /inputs\.batch_day && 'social-cloud-rehearsal' \|\| \(github\.event_name == 'push' \|\| github\.event_name == 'workflow_run'\) && !vars\.SOCIAL_CLOUD_BATCH_FROM && 'social-cloud-off' \|\| 'social-cloud-orchestrate'/);
+  assert.match(y, /inputs\.batch_day && 'social-cloud-rehearsal' \|\| github\.event_name == 'push' && !vars\.SOCIAL_CLOUD_BATCH_FROM && 'social-cloud-off' \|\| 'social-cloud-orchestrate'/);
   // An installed image of before must never meet an option it does not know: the batch travels as environment only.
   assert.match(tick, /run: npm run --silent social:cloud:orchestrate -- tick --mode "\$MODE" \$ARCHIVE\n/);
   for (const key of ['SOCIAL_CLOUD_BATCH_FROM', 'SOCIAL_CLOUD_BATCH_ONLY']) assert.match(tick, new RegExp(`${key}: \\$`));

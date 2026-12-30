@@ -1,3 +1,4 @@
+import { existsSync, readdirSync } from 'node:fs';
 import { GROWTH_CONFIG } from '../growth/config';
 import { buildFeed, feedItemFromSocial } from '../growth/feed';
 import type { PlatformMetadata } from '../growth/metadata';
@@ -124,7 +125,7 @@ export type OrchestratorOptions = {
   /** Writes down how each of those days stands. */
   batches?: Pick<Batches, 'tick'>;
 };
-export type TickReport = { mode: RunMode; at: string; rome: string; slots: { slot: string; status: SlotStatus | 'waiting' | 'would-start'; renderId: string | null; detail: string }[]; alerts: string[]; briefs: string[]; publishing: PublishReport | null; batches: BatchLine[]; archive: string | null; cleanup: string | null; /** What is at work in Google Cloud now: worth looking again in a moment. */ busy: string[] };
+export type TickReport = { mode: RunMode; at: string; rome: string; slots: { slot: string; status: SlotStatus | 'waiting' | 'would-start'; renderId: string | null; detail: string }[]; alerts: string[]; briefs: string[]; publishing: PublishReport | null; batches: BatchLine[]; archive: string | null; cleanup: string | null; /** What is at work now, in Google Cloud or in the workflows of the repository: worth looking again in a moment. */ busy: string[] };
 
 type Choice = { kind: 'content'; from: 'selection' | 'backlog'; content: Record<string, unknown>; renderId: string } | { kind: 'wait' | 'blocked'; reason: string };
 /** Everything that is not production stays in the test lane and in the test folder of the archive. */
@@ -204,7 +205,11 @@ export async function chooseForBatch(dirs: PipelineDirs, history: History, now: 
   return { kind: 'content', from: 'selection', content: result.entry, renderId: result.renderId };
 }
 
-/** Between two ticks of the same run it means: somebody installed another image, a new run goes on. */
+/** In `TickReport.busy`: a queue file or receipts are on main, and the workflows that write the state have not finished with them. */
+export const REPOSITORY = 'repository';
+const waitsForState = (dirs: PipelineDirs) => [dirs.queue, dirs.publicationPending].some((d) => existsSync(d) && readdirSync(d).some((f) => f.endsWith('.json')));
+
+/** Between two ticks of the same run it means: somebody installed another image, the next run goes on. */
 export class OtherImageError extends Error {}
 
 export class Orchestrator {
@@ -287,7 +292,7 @@ export class Orchestrator {
         ({ deleted, kept, recent }) => `${deleted.length} deleted, ${kept.length} older than ${CLEANUP.afterDays} days kept${kept.length ? ` (${kept[0].folder}: ${kept[0].why})` : ''}, ${recent} recent`,
         (err) => (this.alerts.push(`cleanup: ${message(err)}`), message(err)),
       );
-    report.busy = [...report.slots.filter((s) => (s.status === 'running' || s.status === 'planned') && !this.alerts.some((a) => a.startsWith(`${s.slot}: `))).map((s) => s.slot), ...(this.archiving ? ['archive'] : [])];
+    report.busy = [...report.slots.filter((s) => (s.status === 'running' || s.status === 'planned') && !this.alerts.some((a) => a.startsWith(`${s.slot}: `))).map((s) => s.slot), ...(this.archiving ? ['archive'] : []), ...(this.o.batch && mode === 'production' && waitsForState(this.o.dirs) ? [REPOSITORY] : [])];
     return report;
   }
 

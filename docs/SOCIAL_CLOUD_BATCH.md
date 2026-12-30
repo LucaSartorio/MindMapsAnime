@@ -32,7 +32,7 @@ More cron lines would not have helped: they are dropped together.
 | --- | --- | --- |
 | the day before, about 07:45 | the receipts merged by the Publishing Agent | free the next two selections: both videos and the briefs of **tomorrow** are made, 21 hours ahead |
 | 05:00 | Content Agent | puts those two videos in the queue. If the choice has changed since, the slot takes the one of the queue |
-| 05:30 | cloud, started by that merge | records and checks; makes only what is missing |
+| about 05:10 | cloud, started by that merge | waits for *Social render* (3 minutes today), then makes only what is missing |
 | 06:45 | Image Agent | two covers and the image post |
 | 07:30 | Publishing Agent | everything in Metricool, one pull request of proofs |
 | 08:00 | Recovery Agent | `complete`: stops at once. Otherwise only what is missing |
@@ -43,14 +43,15 @@ publisher refuses a slot without it.
 
 ## What starts it
 
-`Social cloud orchestrate` starts from **something that has just happened**, and stays (30 minutes at most, one look every 45 seconds, `cloud/follow.ts`) while Google Cloud is at work.
+`Social cloud orchestrate` starts from **something that has just happened**, and stays (30 minutes at most, one look every 45 seconds, `cloud/follow.ts`) while Google Cloud is at work, or while the workflows of the state are writing what was just merged (15 minutes at most).
 
 | Start | Whose clock |
 | --- | --- |
-| A merge in `content/queue/` or `publication/batch/` | the ChatGPT agents: 05:00, 07:30, 08:00 |
-| The end of *Social render*, *Social publication state*, *Social cloud deploy* | the same merges, one step later |
+| A merge in `content/queue/`, `publication/pending/` or `publication/batch/` | the ChatGPT agents: 05:00, 07:30, 08:00 |
 | The cron lines of V2 | GitHub, when it can: an extra |
 | By hand | a person |
+
+The commits of the State Bot start nothing, on purpose, and `workflow_run` is forbidden here ([SEC-01](SECURITY_SEC-01.md)): this is why the run waits for the state instead of being started by it.
 
 One run waits at most, one works: the group of V2 is unchanged. Each look reads again the state on `main` (`infra/refresh-state.sh`), with the code of the installed image.
 
@@ -247,4 +248,5 @@ Estimates on [these prices](SOCIAL_CLOUD.md#costs), not a bill.
 - **The cover** saved by ChatGPT can not be seen by the cloud (`drive.file`), nor can it be changed once the post is scheduled.
 - **The planner is only seen by the agents.** A post deleted by hand in Metricool stays `scheduled` here until its hour.
 - **Metrics of the last night** arrive after the choice of the videos: the queue takes the newer choice, so what is lost is one render.
+- **A new image installed during a run** ends it; the next merge or scheduled run goes on.
 - **GitHub Actions down**: nothing starts, from any trigger. Files already in Drive are enough for the Publishing Agent.
