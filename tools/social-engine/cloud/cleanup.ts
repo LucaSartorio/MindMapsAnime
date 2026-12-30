@@ -1,6 +1,6 @@
 import { PLATFORMS, platformState, type History } from '../pipeline/history';
 import { archiveItem, type ArchiveItem } from './archive';
-import { LANES, RESULT_CONTRACT } from './config';
+import { LANES, RESULT_CONTRACT, mediaValidationPassed } from './config';
 import { Lease, LeaseError } from './lease';
 import type { Handoff, SlotRecord } from './orchestrate';
 import { objectName, PreconditionError, type ObjectStore, type StoredObject } from './store';
@@ -67,7 +67,11 @@ export async function cleanup({ store, history, now, log, dryRun = false }: Clea
     const { narrated, subtitled } = result.derivatives ?? { narrated: null, subtitled: null };
     if (result.contract !== RESULT_CONTRACT || !narrated) return 'its result can not be read';
     if (!(await inDrive('video', result.renderId, narrated))) return 'not in Drive';
-    if (subtitled?.status === 'PASS' && !(await inDrive('subtitled', result.renderId, subtitled))) return 'the version with subtitles is not in Drive';
+    if (subtitled) {
+      if (mediaValidationPassed(subtitled.status)) {
+        if (!(await inDrive('subtitled', result.renderId, subtitled))) return 'the version with subtitles is not in Drive';
+      } else if (subtitled.status !== 'FAILED' && subtitled.status !== 'FAIL') return 'the status of the version with subtitles is unknown';
+    }
     for (const { doc } of mine) {
       const handoff = parse<Handoff>(await store.read(objectName(`handoff/${doc.mode}/${doc.slot}.json`)));
       const states = history.records[result.renderId];

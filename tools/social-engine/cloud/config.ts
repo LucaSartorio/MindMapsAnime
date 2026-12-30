@@ -6,6 +6,9 @@ export const JOB_CONTRACT = 'cloud-job/1';
 export const REPORT_CONTRACT = 'cloud-job-report/1';
 export const RESULT_CONTRACT = 'cloud-result/1';
 
+/** Media reports use SUCCESS; older handoffs used PASS. No other status proves validation. */
+export const mediaValidationPassed = (status: unknown): boolean => status === 'SUCCESS' || status === 'PASS';
+
 /** full = render + voice + subtitles + checks · render / media = the two halves · validate = checks again. */
 export const MODES = ['full', 'render', 'media', 'validate'] as const;
 export type JobMode = (typeof MODES)[number];

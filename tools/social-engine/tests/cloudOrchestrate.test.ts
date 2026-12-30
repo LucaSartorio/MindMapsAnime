@@ -59,7 +59,7 @@ const world = (next: Record<string, unknown> = { status: 'ready', request: { ...
       await store.write(`${results}/${rel}`, rel);
       files[rel] = { sha256: sha256(rel), bytes: rel.length };
     }
-    const one = (name: string, distributionEnabled: boolean) => ({ file: `derivatives/${name}.mp4`, sha256: files[`media/derivatives/${name}.mp4`].sha256, status: 'PASS', distributionEnabled });
+    const one = (name: string, distributionEnabled: boolean) => ({ file: `derivatives/${name}.mp4`, sha256: files[`media/derivatives/${name}.mp4`].sha256, status: 'SUCCESS', distributionEnabled });
     await store.write(`${results}/result.json`, JSON.stringify({ contract: 'cloud-result/1', status: 'SUCCESS', lane: 'shadow', renderId, requestId, imageCommit: COMMIT, files, derivatives: { narrated: one('video-narrated', true), subtitled: one('video-final', false) } }));
   };
   const outcome = async (slot: string, exitCode: number, error: string) => {
@@ -316,6 +316,7 @@ await test('scheduled and published come from the receipts; the archive gets vid
   await w.finish(MORNING);
   const ready = await w.tick('2026-12-28T05:05:00Z', { archive: true });
   assert.match(ready.archive!, /^3 to do: social-archive-/);
+  assert.equal(JSON.parse((await w.store.read(`handoff/shadow/${MORNING}.json`))!.text).video.validation, 'SUCCESS');
   assert.equal((await w.tick('2026-12-28T05:25:00Z', { archive: true })).archive, '3 to do, an archive run is recent');
   const receipts = (status: string) => ({ [RENDER]: { ...sample, renderId: RENDER, contentId: RENDER.replace('@en', ''), template: 'guessCharacter', anime: 'attackontitan', subject: 'mikasa-ackerman', platforms: sample.platforms.map((p) => ({ ...p, status, publishedAt: status === 'published' ? '2026-12-28T08:00:00Z' : null })) } });
   w.state({ status: 'blocked' }, receipts('scheduled'));
@@ -337,7 +338,7 @@ await test('production: a lane, a folder of the archive and records of its own; 
     await w.store.write(`${results}/${rel}`, rel);
     files[rel] = { sha256: sha256(rel), bytes: rel.length };
   }
-  const result = (lane: string) => JSON.stringify({ contract: 'cloud-result/1', status: 'SUCCESS', lane, renderId, requestId, imageCommit: COMMIT, files, derivatives: { narrated: { file: 'derivatives/video-narrated.mp4', sha256: files['media/derivatives/video-narrated.mp4'].sha256, status: 'PASS', distributionEnabled: true }, subtitled: null } });
+  const result = (lane: string) => JSON.stringify({ contract: 'cloud-result/1', status: 'SUCCESS', lane, renderId, requestId, imageCommit: COMMIT, files, derivatives: { narrated: { file: 'derivatives/video-narrated.mp4', sha256: files['media/derivatives/video-narrated.mp4'].sha256, status: 'SUCCESS', distributionEnabled: true }, subtitled: null } });
   await w.store.write(`${results}/result.json`, result('shadow'));
   assert.match((await w.tick('2026-12-28T05:05:00Z', { mode: 'production' })).alerts.join(), /is not the result of/, 'a test video never enters production');
   await w.store.write(`${results}/result.json`, result('production'));

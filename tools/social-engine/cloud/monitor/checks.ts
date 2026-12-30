@@ -1,7 +1,7 @@
 import { PLATFORMS, platformState, type History } from '../../pipeline/history';
 import { sha256 } from '../../pipeline/storyOutputs';
 import type { ArchiveReport, Waiting } from '../archive';
-import { LIMITS } from '../config';
+import { LIMITS, mediaValidationPassed } from '../config';
 import type { RunJob } from '../google';
 import type { JobReport } from '../job';
 import type { Handoff, RunMode, SlotRecord, TickReport } from '../orchestrate';
@@ -120,7 +120,7 @@ export function findings(f: Facts): Finding[] {
       else if (record.executions.length > 1) add('render-repeated', id, 'warning', 'automatic', `the first execution left no result: ${record.detail}`, AUTOMATIC);
       return;
     }
-    if (handoff && handoff.video.validation !== 'PASS') add('video-not-valid', id, 'critical', 'person', `the video is ${handoff.video.validation}`, 'it is not published; look at its validation report');
+    if (handoff && !mediaValidationPassed(handoff.video.validation)) add('video-not-valid', id, 'critical', 'person', `the video is ${handoff.video.validation}`, 'it is not published; look at its validation report');
     if (handoff && !handoff.cover) add('cover-missing', id, 'warning', 'person', 'the video has no cover, not even the one of the engine', 'hand one in with "deliver", or choose a frame in Metricool');
     publication(id, publish, record, publishing);
   }

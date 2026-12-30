@@ -56,7 +56,7 @@ async function world({ publisher = 'metricool-api' as PublisherName, day = DAY }
   const w = {
     dirs, store, planner, drive, log, ...g, publisher, commit: COMMIT, from: `${day}-morning`, last: null as TickReport | null, watch: null as Watch | null, told: [] as string[],
     /** Switches of the simulated outside. */
-    worker: true, archiver: true, fail: null as null | ((r: SlotRecord) => { exitCode: number; error: string } | null), validation: 'PASS', driveError: null as Error | null, contentAgent: true,
+    worker: true, archiver: true, fail: null as null | ((r: SlotRecord) => { exitCode: number; error: string } | null), validation: 'SUCCESS', driveError: null as Error | null, contentAgent: true,
     select: (content: Record<string, unknown>) => writeFileSync(path.join(dirs.catalog, 'next.json'), JSON.stringify({ status: 'ready', request: content })),
     read: async <T>(name: string): Promise<T | null> => {
       const found = await store.read(name);
@@ -118,7 +118,7 @@ async function world({ publisher = 'metricool-api' as PublisherName, day = DAY }
         files[rel] = { sha256: sha256(body), bytes: Buffer.byteLength(body) };
       }
       const one = (name: string, status: string, distributionEnabled: boolean) => ({ file: `derivatives/${name}.mp4`, sha256: files[`media/derivatives/${name}.mp4`].sha256, status, distributionEnabled });
-      await store.write(`${r.results}/result.json`, JSON.stringify({ contract: 'cloud-result/1', status: 'SUCCESS', lane: 'production', renderId: r.renderId, requestId: r.requestId, imageCommit: w.commit, files, derivatives: { narrated: one('video-narrated', w.validation, true), subtitled: one('video-final', 'PASS', false) } }));
+      await store.write(`${r.results}/result.json`, JSON.stringify({ contract: 'cloud-result/1', status: 'SUCCESS', lane: 'production', renderId: r.renderId, requestId: r.requestId, imageCommit: w.commit, files, derivatives: { narrated: one('video-narrated', w.validation, true), subtitled: one('video-final', 'SUCCESS', false) } }));
     },
     /** Runs of the workflow with what happens in between; `before` changes the world just before one of them. */
     run: async (date: string, times: string[], before: Record<string, () => void | Promise<void>> = {}): Promise<void> => {
@@ -310,7 +310,7 @@ await test('16. a video that is not valid: not published, a person is told, the 
   await w.run(DAY, AM);
   assert.deepEqual([(await w.record(M)).status, w.planner.calls.length, w.told], ['failed', 0, [`video-not-valid:${M}`]]);
   const other = await world();
-  other.validation = 'FAIL';
+  other.validation = 'FAILED';
   await other.run(DAY, AM);
   assert.equal(created(other), 0);
   assert.ok(other.told.includes(`video-not-valid:${M}`));

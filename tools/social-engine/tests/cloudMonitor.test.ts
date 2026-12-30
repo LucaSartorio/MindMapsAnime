@@ -30,7 +30,7 @@ const facts = (extra: Partial<Facts> = {}): Facts => ({
   jobs: [job('social-media'), job('social-archive')], archive: { total: 0, due: 0, urgent: false, stuck: [], oldest: null }, archiveReport: null, reportsToday: [], runsPerDay: 20, backlog: 0,
   usage: { vcpuSeconds: 28_000, vcpuLimit: 60_000, projectedUsd: 1.3, budgetUsd: 3, bucketGib: 2.6, bucketLimitGib: 10 }, bucketGibBefore: 2.5, drive: { usedBytes: 5, limitBytes: 15 }, workflows: [], workflowsError: null, ...extra,
 });
-const slot = (record: Partial<SlotRecord> | null, publishing: Partial<PublishingState> | null = null, handoff: object | null = { video: { validation: 'PASS' }, cover: {} }): SlotFacts => ({ slot: slotOf(DAY, 'morning'), record: record && ({ renderId: RENDER, detail: 'because', executions: [{}], ...record } as SlotRecord), handoff: handoff as SlotFacts['handoff'], publishing: publishing && ({ detail: 'because', publisher: 'metricool-api', receipts: [], targets: {}, manifest: null, alerted: [], ...publishing } as PublishingState) });
+const slot = (record: Partial<SlotRecord> | null, publishing: Partial<PublishingState> | null = null, handoff: object | null = { video: { validation: 'SUCCESS' }, cover: {} }): SlotFacts => ({ slot: slotOf(DAY, 'morning'), record: record && ({ renderId: RENDER, detail: 'because', executions: [{}], ...record } as SlotRecord), handoff: handoff as SlotFacts['handoff'], publishing: publishing && ({ detail: 'because', publisher: 'metricool-api', receipts: [], targets: {}, manifest: null, alerted: [], ...publishing } as PublishingState) });
 const seen = (extra: Partial<Facts>) => findings(facts(extra)).map((f) => `${f.code} ${f.severity} ${f.recovery}`);
 const at = (time: string) => new Date(`${DAY}T${time}:00Z`);
 
@@ -40,6 +40,12 @@ await test('nothing wrong: nothing said', () => {
   assert.deepEqual(seen({ slots: [slot({ status: 'running' }), slot(null)] }), []);
   assert.deepEqual(seen({ slots: [slot({ status: 'scheduled' }, { status: 'scheduled' })] }), []);
 });
+await test('worker SUCCESS and legacy PASS are valid; failures and unknown states still alert', () => {
+  for (const validation of ['SUCCESS', 'PASS', 'FAILED', 'FAIL', 'UNKNOWN', undefined]) {
+    const result = seen({ slots: [slot({ status: 'ready' }, { status: 'open' }, { video: { validation }, cover: {} })] });
+    assert.equal(result.some((f) => f.startsWith('video-not-valid')), validation !== 'SUCCESS' && validation !== 'PASS', String(validation));
+  }
+});
 await test('every trouble asked for has its finding, and says whether it repairs itself', () => {
   const cases: [string, Partial<Facts>, string][] = [
     ['slot missing', { slots: [slot({ status: 'missed' })] }, 'slot-missed critical person'],
@@ -47,8 +53,8 @@ await test('every trouble asked for has its finding, and says whether it repairs
     ['render repeated', { slots: [slot({ status: 'running', executions: [{ name: 'a', askedAt: '' }, { name: 'b', askedAt: '' }] })] }, 'render-repeated warning automatic'],
     ['late', { now: at('07:31'), slots: [slot({ status: 'running' })] }, 'video-late critical automatic'],
     ['video not valid', { slots: [slot({ status: 'failed', detail: 'exit 5: SOURCE_FRAMES' })] }, 'video-not-valid critical person'],
-    ['video not valid, handed over', { slots: [slot({ status: 'ready' }, { status: 'open' }, { video: { validation: 'FAIL' }, cover: {} })] }, 'video-not-valid critical person'],
-    ['no cover at all', { slots: [slot({ status: 'ready' }, { status: 'open' }, { video: { validation: 'PASS' }, cover: null })] }, 'cover-missing warning person'],
+    ['video not valid, handed over', { slots: [slot({ status: 'ready' }, { status: 'open' }, { video: { validation: 'FAILED' }, cover: {} })] }, 'video-not-valid critical person'],
+    ['no cover at all', { slots: [slot({ status: 'ready' }, { status: 'open' }, { video: { validation: 'SUCCESS' }, cover: null })] }, 'cover-missing warning person'],
     ['no artistic cover', { tick: { alerts: [`${M}: no artistic cover: the one of the engine is used`], publishing: null } }, 'cover-missing warning person'],
     ['nobody took it', { now: at('07:45'), slots: [slot({ status: 'ready' })] }, 'not-scheduled critical person'],
     ['still not scheduled', { now: at('07:45'), slots: [slot({ status: 'ready' }, { status: 'open' })] }, 'not-scheduled critical automatic'],

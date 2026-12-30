@@ -279,13 +279,20 @@ await test('the artistic cover is waited for, then the one of the engine is used
   assert.deepEqual((await w.tick(`${DAY}T07:15:00Z`)).alerts, []);
 });
 await test('a video that did not pass its checks, or a version not approved: never published', async () => {
-  for (const change of [{ validation: 'FAIL' }, { distributionEnabled: false }]) {
+  for (const change of [{ validation: 'FAILED' }, { validation: 'FAIL' }, { validation: 'UNKNOWN' }, { validation: undefined }, { distributionEnabled: false }]) {
     const w = publishWorld();
     Object.assign(w.handoff.video, change);
     await w.ready();
     const r = await w.tick(T);
     assert.deepEqual([r.slots[0].status, w.planner.created], ['blocked', 0]);
   }
+});
+await test('legacy PASS remains accepted; real SUCCESS is exercised by the other publishing tests', async () => {
+  const w = publishWorld();
+  w.handoff.video.validation = 'PASS';
+  await w.ready();
+  await w.tick(T);
+  assert.equal(w.planner.created, 4);
 });
 await test('part 2 waits for part 1 on each platform', async () => {
   const [one, two] = ['part-01', 'part-02'].map((p) => `character-journey:naruto:sakura-haruno:${p}@en`);

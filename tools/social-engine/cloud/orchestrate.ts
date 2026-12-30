@@ -11,7 +11,7 @@ import { loadHistory, PLATFORMS, platformState, type History } from '../pipeline
 import { sha256 } from '../pipeline/storyOutputs';
 import { archiveItem, enqueue, waiting, type Area } from './archive';
 import type { FileEntry, RunState } from './checkpoint';
-import { LANES, RESULT_CONTRACT, isPermanent, type Lane } from './config';
+import { LANES, RESULT_CONTRACT, isPermanent, mediaValidationPassed, type Lane } from './config';
 import { CLEANUP, cleanup } from './cleanup';
 import { installedIn } from './deploy';
 import { SLOT_REQUEST } from './fault';
@@ -377,6 +377,7 @@ export class Orchestrator {
     const { narrated, subtitled } = result.derivatives;
     const at = (d: { file: string }) => `media/${d.file}`;
     if (!narrated || result.files[at(narrated)]?.sha256 !== narrated.sha256) throw new Error('the video with voice is not among the results');
+    if (subtitled && mediaValidationPassed(subtitled.status) && result.files[at(subtitled)]?.sha256 !== subtitled.sha256) throw new Error('the validated video with subtitles is not among the results');
     const parsed = parseContentRequest(record.content);
     if (!parsed.ok) throw new Error(parsed.errors.join('; '));
     const plan = await planContent(this.o.dirs, parsed.request);
@@ -388,7 +389,7 @@ export class Orchestrator {
     const item = (kind: 'video' | 'subtitled' | 'engineCover', rel: string) => archiveItem({ kind, area, subject: record.renderId!, date, source: `${record.results}/${rel}`, sha256: result.files[rel].sha256, bytes: result.files[rel].bytes, now: this.now() });
     return {
       files: result.files,
-      archive: [item('video', at(narrated)), ...(subtitled?.status === 'PASS' ? [item('subtitled', at(subtitled))] : []), ...(cover ? [item('engineCover', cover)] : [])],
+      archive: [item('video', at(narrated)), ...(subtitled && mediaValidationPassed(subtitled.status) ? [item('subtitled', at(subtitled))] : []), ...(cover ? [item('engineCover', cover)] : [])],
       document: <Handoff>{
         contract: HANDOFF_CONTRACT,
         mode,

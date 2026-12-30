@@ -16,7 +16,7 @@ const NOW = new Date();
 const ID = 'character-journey:naruto:itachi-uchiha@en';
 const FOLDER = 'shadow/renders/naruto_itachi/abc';
 const daysAgo = (n: number) => new Date(NOW.getTime() - n * 86_400_000);
-type Setup = { age?: number; archivedDaysAgo?: number | null; subtitled?: 'PASS' | 'FAIL'; subtitledArchived?: boolean; result?: boolean; derivatives?: boolean; folder?: string };
+type Setup = { age?: number; archivedDaysAgo?: number | null; subtitled?: 'SUCCESS' | 'PASS' | 'FAILED' | 'FAIL' | 'UNKNOWN'; subtitledArchived?: boolean; result?: boolean; derivatives?: boolean; folder?: string };
 const world = async () => {
   const root = mkdtempSync(path.join(temp, 'w-'));
   const store = new FolderStore(root);
@@ -26,11 +26,11 @@ const world = async () => {
   };
   const archived = async (item: ArchiveItem, days: number) => store.write(`archive/done/${item.id}.json`, JSON.stringify({ ...item, drive: { fileId: 'f', folderId: 'd', url: null, md5: null, archivedAt: daysAgo(days).toISOString(), seconds: 1, existing: false } }));
   const item = (kind: 'video' | 'subtitled', folder = FOLDER) => archiveItem({ kind, area: 'test', subject: ID, date: '2027-01-01', source: `${folder}/media/derivatives/${kind}.mp4`, sha256: sha256(kind), bytes: 5 });
-  const video = async ({ age = 45, archivedDaysAgo = 40, subtitled = 'PASS', subtitledArchived = true, result = true, derivatives = true, folder = FOLDER }: Setup = {}) => {
+  const video = async ({ age = 45, archivedDaysAgo = 40, subtitled = 'SUCCESS', subtitledArchived = true, result = true, derivatives = true, folder = FOLDER }: Setup = {}) => {
     await put(`${folder}/source/a.mp4`, 'source', age);
     await put(`${folder}/state.json`, '{}', age);
     if (derivatives) for (const k of ['video', 'subtitled']) await put(`${folder}/media/derivatives/${k}.mp4`, k, age);
-    if (result) await put(`${folder}/result.json`, JSON.stringify({ contract: 'cloud-result/1', renderId: ID, derivatives: { narrated: { sha256: sha256('video'), status: 'PASS' }, subtitled: { sha256: sha256('subtitled'), status: subtitled } } }), age);
+    if (result) await put(`${folder}/result.json`, JSON.stringify({ contract: 'cloud-result/1', renderId: ID, derivatives: { narrated: { sha256: sha256('video'), status: 'SUCCESS' }, subtitled: { sha256: sha256('subtitled'), status: subtitled } } }), age);
     if (archivedDaysAgo !== null) {
       await archived(item('video'), archivedDaysAgo);
       if (subtitledArchived) await archived(item('subtitled'), archivedDaysAgo);
@@ -66,6 +66,8 @@ await test('a validated video stays, however old, until it is archived AND, if i
     ['waiting, and its result was withdrawn', /waits for the archive/, async (w) => { await w.video({ result: false, archivedDaysAgo: null }); await enqueue(w.store, w.item('video')); }],
     ['archived yesterday', /^not in Drive/, (w) => w.video({ archivedDaysAgo: 1 })],
     ['one version missing', /subtitles is not in Drive/, (w) => w.video({ subtitledArchived: false })],
+    ['legacy successful version missing', /subtitles is not in Drive/, (w) => w.video({ subtitled: 'PASS', subtitledArchived: false })],
+    ['unknown subtitle status', /status of the version with subtitles is unknown/, (w) => w.video({ subtitled: 'UNKNOWN', subtitledArchived: false })],
     ['another content in Drive', /^not in Drive/, async (w) => { await w.video({ archivedDaysAgo: null }); await w.archived({ ...w.item('video'), sha256: 'f'.repeat(64) }, 40); }],
     ['for the public, no receipts', /not published/, async (w) => { await w.video(); await w.slot('ready', true); }],
     ['for the public, only scheduled', /not published/, async (w) => { await w.video(); await w.slot('scheduled', true); }, history(() => 'scheduled')],
@@ -89,7 +91,7 @@ await test('a validated video stays, however old, until it is archived AND, if i
 });
 await test('a version that did not pass its checks does not keep the folder; an attempt abandoned for a month goes', async () => {
   const w = await world();
-  await w.video({ subtitled: 'FAIL', subtitledArchived: false });
+  await w.video({ subtitled: 'FAILED', subtitledArchived: false });
   await w.video({ folder: 'benchmark/renders/a/b', result: false, derivatives: false, archivedDaysAgo: null });
   assert.equal((await w.run()).deleted.length, 2);
 });
