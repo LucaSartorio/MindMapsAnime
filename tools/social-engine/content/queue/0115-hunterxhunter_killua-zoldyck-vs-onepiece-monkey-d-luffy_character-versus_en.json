@@ -1,0 +1,22 @@
+{
+  "$schema": "../../schemas/social-content.schema.json",
+  "template": "characterVersus",
+  "anime": "hunterxhunter",
+  "subject": "killua-zoldyck",
+  "opponent": {
+    "anime": "onepiece",
+    "subject": "monkey-d-luffy"
+  },
+  "locale": "en",
+  "hook": "Killua Zoldyck vs Monkey D. Luffy: whose journey is bigger?",
+  "hookType": "versus",
+  "hookId": "cv-versus-2",
+  "cta": "Killua Zoldyck or Monkey D. Luffy? Tell us.",
+  "ctaType": "comment-pick-side",
+  "selection": {
+    "mode": "coldstart",
+    "score": 91.49,
+    "seed": "feed109:guess-character:naruto:obito-uchiha@en:samples0"
+  },
+  "notes": "growth selector (coldstart): coldstart: novelty +23.5, jitter +6.0; +12 main character"
+}
