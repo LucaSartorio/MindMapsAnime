@@ -91,8 +91,8 @@ jobs:
     env:
       PROJECT: ${{ vars.GCP_PROJECT }}
       SERVICE_ACCOUNT: social-orchestrator@${{ vars.GCP_PROJECT }}.iam.gserviceaccount.com
-      # The variable is the limit: by hand a run can only do less. A rehearsal is always shadow.
-      MODE: ${{ inputs.batch_day && 'shadow' || (!inputs.mode || inputs.mode == vars.SOCIAL_CLOUD_ORCHESTRATE) && vars.SOCIAL_CLOUD_ORCHESTRATE || 'dry-run' }}
+      # The variable is the limit: by hand a run can only do less. A rehearsal is always shadow, and with "dry-run" it only says what it would do.
+      MODE: ${{ inputs.batch_day && vars.SOCIAL_CLOUD_ORCHESTRATE != 'dry-run' && 'shadow' || (!inputs.mode || inputs.mode == vars.SOCIAL_CLOUD_ORCHESTRATE) && vars.SOCIAL_CLOUD_ORCHESTRATE || 'dry-run' }}
       ARCHIVE: ${{ vars.SOCIAL_CLOUD_ARCHIVE == 'on' && '--archive' || '' }}
       SOCIAL_CLOUD_BRIEFS: ${{ vars.SOCIAL_CLOUD_BRIEFS }}
       SOCIAL_CLOUD_BATCH_FROM: ${{ vars.SOCIAL_CLOUD_BATCH_FROM }}

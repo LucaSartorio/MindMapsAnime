@@ -9,7 +9,7 @@ export const FOLLOW = { minutes: 30, pauseMs: 45_000 } as const;
 export type FollowOptions = {
   /** One look at everything. Null = it broke, and it is already written down. */
   look: (n: number) => Promise<{ busy: string[] } | null>;
-  /** The state of the repository of this moment, before every look but the first. */
+  /** The state of the repository of this moment, before every look. */
   refresh: () => void | Promise<void>;
   log: (line: string) => void;
   now?: () => number;
@@ -18,10 +18,9 @@ export type FollowOptions = {
 export async function follow({ look, refresh, log, now = Date.now, pause = (ms) => new Promise((r) => setTimeout(r, ms)) }: FollowOptions): Promise<'done' | 'broken' | 'time' | 'other-image'> {
   const until = now() + FOLLOW.minutes * 60_000;
   for (let n = 0; ; n++) {
-    if (n) {
-      await pause(FOLLOW.pauseMs);
-      await refresh();
-    }
+    if (n) await pause(FOLLOW.pauseMs);
+    // Also before the first one: this run may have waited for another to end, and its checkout is of when it was asked for.
+    await refresh();
     try {
       const seen = await look(n);
       if (!seen?.busy.length) return seen ? 'done' : 'broken';

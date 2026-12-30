@@ -112,7 +112,7 @@ export function fakeGoogle() {
   const tags = new Map<string, string>();
   const calls: string[] = [];
   /** `lost`: the work is done and the answer never arrives. */
-  const control: { before: (call: string) => number | 'lost' | undefined; steps: number; denied: string[] } = { before: () => undefined, steps: 0, denied: [] };
+  const control: { before: (call: string) => number | 'lost' | undefined; steps: number; denied: string[]; /** An execution changes the version of its job. Not known whether Google does it. */ strict?: boolean } = { before: () => undefined, steps: 0, denied: [] };
   const addJob = (name: string, n: number, extra: Partial<RunJob> = {}) => {
     jobs.set(name, { name: `projects/proj/locations/europe-west1/jobs/${name}`, version: 1, etag: '"1"', template: { parallelism: 1, template: { maxRetries: 2, timeout: '2700s', serviceAccount: 'worker@proj', containers: [{ image: image(n), args: ['run'], resources: { limits: { cpu: '2', memory: '4Gi' } }, env: [{ name: 'A', value: 'b' }] } as { image: string }] } }, ...extra });
     return jobs.get(name)!;
@@ -142,6 +142,8 @@ export function fakeGoogle() {
         const override = (body as unknown as { overrides?: { containerOverrides: { args: string[]; env?: { name: string; value: string }[] }[] } }).overrides?.containerOverrides[0];
         executions.set(name, { name, job: run[1], startTime: new Date().toISOString(), args: override?.args ?? [], env: Object.fromEntries((override?.env ?? []).map((e) => [e.name, e.value])) });
         job.latestCreatedExecution = { name, createTime: new Date().toISOString() };
+        // The job has changed: who starts another execution must have read it again.
+        if (control.strict) job.etag = `"${job.version}.${executions.size}"`;
         return done(200, { metadata: { name: `projects/proj/locations/europe-west1/jobs/${run[1]}/executions/${name}` } });
       }
       if (method === 'PATCH') {

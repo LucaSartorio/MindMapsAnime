@@ -62,7 +62,7 @@ executes what `next.json` returns.
 
 *Social validate* enforces this (**Editorial rules**, `social:editorial:check:selection`): a queued
 EN video that is not `next.json`'s `request` (different video, or a rewritten hook / CTA / seed), a
-second new video in the same PR that is not the next of `batch.selections`, or any new video while the plan is `backlog` → **red PR**. If `main`
+second new video in the same PR that is not the next of `batch.selections`, or any other new video while the plan is `backlog` → **red PR**. If `main`
 moved meanwhile (a render, receipts or analytics regenerated `next.json`) and the check says "not the
 growth engine selection", re-read `next.json` and replace the queue file with the new `request`. Every
 hard rule comes from `growth/config.ts` (the single source): **MAX SAME ANIME STREAK = 2** (after two

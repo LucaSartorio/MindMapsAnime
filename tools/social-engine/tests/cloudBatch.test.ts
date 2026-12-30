@@ -9,7 +9,7 @@ import { spawnSync } from 'node:child_process';
 import { cpSync, existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, renameSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
-import { runArchive } from '../cloud/archive';
+import { archiveItem, enqueue, runArchive } from '../cloud/archive';
 import { batchErrors, Batches, batchSchema, noteErrors, NOTES_FOLDER, WAKE_CONTRACT, wrongNotes, type BatchState, type DailyBatch } from '../cloud/batch';
 import { follow, FOLLOW } from '../cloud/follow';
 import { Monitor } from '../cloud/monitor/monitor';
@@ -61,6 +61,7 @@ async function world({ mode = 'production' as RunMode, batch = { from: DAY } as 
   const dirs = pipelineDirs(path.join(temp, `w${++count}`));
   cpSync(seed.root, dirs.root, { recursive: true });
   const g = fakeGoogle();
+  g.control.strict = true;
   const drive = await fakeDrive();
   drives.push(drive);
   g.addJob('social-media', 1, { labels: { 'source-commit': COMMIT } });
@@ -329,6 +330,8 @@ await test('made the day before, queued at 05:00, drawn, planned: complete befor
   assert.deepEqual([day.contents.map((c) => c.renderId), statuses(day), renders(w)], [[a, null, b], ['preparing', 'ready', 'preparing'], 2]);
   assert.ok(day.contents[0].video!.driveUrl && day.contents[2].video!.driveUrl, 'both videos are in Drive the day before');
   assert.deepEqual([w.planner.posts.length, day.missing.filter((m) => m.who === 'cloud'), day.missing.filter((m) => m.step === 'queue').length], [0, [], 2]);
+  const troubles = async (date: string, time: string) => (await w.monitor(date, time)).found.map((f) => `${f.code} ${f.subject}`).filter((f) => !f.includes(before(DAY))); // the day before is only a stand-in here
+  assert.deepEqual(await troubles(before(DAY), '09:00'), [], 'a day made ahead is not a day in trouble');
   assert.deepEqual(w.content(), [a, b]);
   await w.socialRender(at(DAY, '05:20'));
   await w.run(DAY, '05:21');
@@ -340,6 +343,7 @@ await test('made the day before, queued at 05:00, drawn, planned: complete befor
   assert.deepEqual([day.status, day.publication, statuses(day), day.missing], ['complete', 'scheduled', ['scheduled', 'scheduled', 'scheduled'], []]);
   assert.deepEqual([...new Set(w.planner.posts.map((p) => p.at))], [at(DAY, '09:00'), at(DAY, '14:00'), at(DAY, '20:00')]);
   assert.ok(w.planner.posts.every((p) => p.hasCover));
+  assert.deepEqual(await troubles(DAY, '08:30'), []);
   // The recovery agent has nothing to do, and the receipts have already started the day after.
   assert.equal((await w.publishing(DAY, at(DAY, '08:00'))).created, 0);
   const next = await w.day(NEXT);
@@ -410,6 +414,17 @@ await test('two runs at once: two videos, two executions, one revision', async (
   assert.equal(renders(w), 2);
   const day = await w.day(DAY);
   assert.notEqual(day.contents[0].renderId, day.contents[2].renderId);
+});
+await test('a video never waits half an hour for the next round of the archive', async () => {
+  for (const batch of [{ from: DAY }, undefined]) {
+    const w = await world({ batch });
+    const now = romeInstant(before(DAY), '15:00');
+    w.jobs.get('social-archive')!.latestCreatedExecution = { name: 'x', createTime: new Date(now.getTime() - 5 * 60_000).toISOString(), completionTime: new Date(now.getTime() - 4 * 60_000).toISOString() };
+    await enqueue(w.store, { ...archiveItem({ kind: 'video', area: 'production', subject: 'guess-character:naruto:naruto-uzumaki@en', date: DAY, source: 'x', sha256: '0'.repeat(64), bytes: 1 }), attempts: 0, createdAt: now.toISOString() } as Parameters<typeof enqueue>[1]);
+    // Nothing else to do that would start it by itself.
+    w.batch = batch && { from: '2099-01-01' };
+    assert.match((await w.make(() => now).tick()).archive!, batch ? /1 to do: social-archive-/ : /an archive run is recent/);
+  }
 });
 await test('one video fails: the rest of the day goes on, the block is said, and the recovery repeats nothing', async () => {
   const w = await world();
@@ -565,8 +580,8 @@ await test('it looks again only while the cloud is at work, with the state of no
     const end = await follow({ look: async (n) => (calls.push(`look ${n}`), { busy: busy[Math.min(n, busy.length - 1)] }), refresh: () => void calls.push('refresh'), log: () => undefined, now: () => clock, pause: async (ms) => void (clock += ms), ...extra });
     return { end, calls };
   };
-  assert.deepEqual(await go([[]]), { end: 'done', calls: ['look 0'] });
-  assert.deepEqual(await go([['x'], ['archive'], []]), { end: 'done', calls: ['look 0', 'refresh', 'look 1', 'refresh', 'look 2'] });
+  assert.deepEqual(await go([[]]), { end: 'done', calls: ['refresh', 'look 0'] });
+  assert.deepEqual(await go([['x'], ['archive'], []]), { end: 'done', calls: ['refresh', 'look 0', 'refresh', 'look 1', 'refresh', 'look 2'] });
   const long = await go([['x']]);
   assert.deepEqual([long.end, long.calls.filter((c) => c !== 'refresh').length], ['time', (FOLLOW.minutes * 60_000) / FOLLOW.pauseMs + 1]);
   assert.equal((await go([['x']], { look: async (n) => { if (n) throw new OtherImageError('new'); return { busy: ['x'] }; } })).end, 'other-image');
@@ -686,7 +701,7 @@ await test('events of the repository start it, only with its variable; a run tha
   assert.match(y, /push:\n {4}branches: \[main\]\n {4}paths:\n {6}- 'tools\/social-engine\/content\/queue\/\*\*'\n {6}- 'tools\/social-engine\/publication\/batch\/\*\.json'/);
   const tick = /\n {2}tick:\n([^]*?)\n {2}e2e:/.exec(y)![1];
   assert.match(tick, /&& \(github\.event_name == 'schedule' \|\| github\.event_name == 'workflow_dispatch' \|\| vars\.SOCIAL_CLOUD_BATCH_FROM != ''\)\n/);
-  assert.match(tick, /MODE: \$\{\{ inputs\.batch_day && 'shadow' \|\| /);
+  assert.match(tick, /MODE: \$\{\{ inputs\.batch_day && vars\.SOCIAL_CLOUD_ORCHESTRATE != 'dry-run' && 'shadow' \|\| /);
   assert.ok(Number(/timeout-minutes: (\d+)/.exec(tick)![1]) >= FOLLOW.minutes + 10);
   assert.match(y, /inputs\.batch_day && 'social-cloud-rehearsal' \|\| \(github\.event_name == 'push' \|\| github\.event_name == 'workflow_run'\) && !vars\.SOCIAL_CLOUD_BATCH_FROM && 'social-cloud-off' \|\| 'social-cloud-orchestrate'/);
   // An installed image of before must never meet an option it does not know: the batch travels as environment only.
