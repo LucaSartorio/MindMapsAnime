@@ -2,11 +2,12 @@ import { PLATFORMS, platformState, type History } from '../../pipeline/history';
 import { sha256 } from '../../pipeline/storyOutputs';
 import type { ArchiveReport, Waiting } from '../archive';
 import { LIMITS, mediaValidationPassed } from '../config';
+import type { BatchLine } from '../batch';
 import type { RunJob } from '../google';
 import type { JobReport } from '../job';
 import type { Handoff, RunMode, SlotRecord, TickReport } from '../orchestrate';
 import type { PublisherName, PublishingState } from '../publish/publisher';
-import type { Slot } from '../schedule';
+import { BATCH, romeInstant, type Slot } from '../schedule';
 import type { WorkflowRun } from './github';
 
 /**
@@ -52,6 +53,8 @@ export type Facts = {
   publisher: PublisherName;
   archiveOn: boolean;
   slots: SlotFacts[];
+  /** Days made as a batch. */
+  batches?: BatchLine[];
   history: History;
   /** Null = the tick itself broke, for `tickError`. */
   tick: Pick<TickReport, 'alerts' | 'publishing'> | null;
@@ -90,6 +93,7 @@ export function findings(f: Facts): Finding[] {
 
   for (const s of f.slots) slot(s);
   duplicates();
+  for (const b of f.batches ?? []) batch(b);
 
   for (const { name, job, ofTest } of f.jobs) {
     if (!job) {
@@ -147,6 +151,19 @@ export function findings(f: Facts): Finding[] {
     if ((state.status === 'open' || state.status === 'blocked') && (early || minutesLeft < MONITOR.scheduledMinutes)) return add('not-scheduled', id, 'critical', state.status === 'open' ? 'automatic' : 'person', `${state.status}: ${state.detail}`, state.status === 'open' ? AUTOMATIC : 'remove what blocks it, or let the slot go');
     if (state.status === 'scheduled' && -minutesLeft > MONITOR.confirmHours * 60 && unconfirmed.length) add('receipts-missing', id, 'warning', 'person', `scheduled, never confirmed as published: ${unconfirmed.join(', ')}`, 'the publishing agent writes the confirmations of the last three days; look at the planner if it can not');
     else if (state.publisher === 'metricool-api' && state.receipts.some((r) => f.tick?.publishing?.receiptsWaiting.includes(r)) && -minutesLeft > 12 * 60) add('receipts-missing', id, 'warning', 'person', 'the receipts are in the bucket and not in the repository', '"social:cloud:orchestrate -- receipts", then a pull request');
+  }
+
+  /** The day as a whole, once its last hour of preparation is over. The single contents have their own checks. */
+  function batch(b: BatchLine): void {
+    if (f.mode !== 'production' || now < romeInstant(b.date, BATCH.overdue).getTime()) return;
+    const id = `${b.date}-batch`;
+    const image = b.contents[`${b.date}-image`];
+    const imageOver = now >= romeInstant(b.date, '14:00').getTime();
+    if (imageOver && image !== 'scheduled' && image !== 'published') add('image-unverified', `${b.date}-image`, 'warning', 'person', 'the image post has no proof that it was in the planner', `look at the planner; if it is there, write publication/batch/${b.date}-image.json`, true);
+    if (b.status === 'complete' || now >= romeInstant(b.date, '20:00').getTime()) return;
+    const left = b.missing.filter((m) => !imageOver || !m.startsWith(`${b.date}-image`));
+    if (b.outlook === 'blocked') add('batch-blocked', id, 'critical', 'person', `${b.status}: ${Object.entries(b.contents).filter(([, s]) => s === 'blocked').map(([s]) => s).join(', ') || 'see the file of the day'}`, 'open the file of the day in Google Drive, field "blocks"');
+    else if (left.length) add('batch-late', id, 'warning', 'automatic', left.join('; '), 'the recovery agent does what is missing; without it, a person before each hour of publication');
   }
 
   function duplicates(): void {

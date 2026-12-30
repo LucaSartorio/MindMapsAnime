@@ -8,7 +8,8 @@ import { monthlyReport } from '../costs';
 import type { GoogleCloud } from '../google';
 import { areaOf, laneOf, ORCHESTRATOR_LIMITS, recordName, type Handoff, type RunMode, type SlotRecord, type TickReport } from '../orchestrate';
 import { stateName, type PublisherName, type PublishingState } from '../publish/publisher';
-import { recentSlots, romeTime } from '../schedule';
+import { batchLine, batchName, type BatchLine, type BatchState } from '../batch';
+import { inBatch, romeTime, slotsAt, type BatchDays } from '../schedule';
 import { ABSENT, objectName, PreconditionError, type ObjectStore } from '../store';
 import { readReports } from '../summary';
 import { findings, MONITOR, type Facts, type Finding, type SlotFacts, type Usage } from './checks';
@@ -36,12 +37,13 @@ export type MonitorOptions = {
   google: Pick<GoogleCloud, 'job' | 'cloud'>;
   /** Null = not inside GitHub. */
   workflows: (() => Promise<WorkflowRun[]>) | null;
+  batch?: BatchDays;
   limits?: { monthlyVcpuSeconds?: number; budgetUsd?: number; bucketGib?: number; runsPerDay?: number };
   log: (line: string) => void;
   now?: () => Date;
 };
 export type Watch = { found: Finding[]; due: Notice[]; resolved: string[]; daily: Daily | null };
-export type Daily = { contract: typeof DAILY_CONTRACT; date: string; mode: RunMode; slots: { slot: string; video: string | null; made: string; published: string | null; networks: Record<string, string> }[]; open: Pick<Finding, 'code' | 'subject' | 'severity' | 'recovery' | 'cause' | 'action'>[]; resolved: string[]; archive: { waiting: number; stuck: number }; usage: Usage | null; notKnown: string[] };
+export type Daily = { contract: typeof DAILY_CONTRACT; date: string; mode: RunMode; /** Only of a day made as a batch. */ batch?: BatchLine; slots: { slot: string; video: string | null; made: string; published: string | null; networks: Record<string, string> }[]; open: Pick<Finding, 'code' | 'subject' | 'severity' | 'recovery' | 'cause' | 'action'>[]; resolved: string[]; archive: { waiting: number; stuck: number }; usage: Usage | null; notKnown: string[] };
 
 const message = (err: unknown) => (err instanceof Error ? err.message : String(err));
 
@@ -106,11 +108,13 @@ export class Monitor {
       const found = await store.read(name);
       return found ? (JSON.parse(found.text) as T) : null;
     };
-    const slots = await Promise.all(recentSlots(now, ORCHESTRATOR_LIMITS.days).map(async (slot): Promise<SlotFacts> => {
+    const slots = await Promise.all(slotsAt(now, ORCHESTRATOR_LIMITS.days, this.o.batch).map(async (slot): Promise<SlotFacts> => {
       const record = await read<SlotRecord>(recordName(mode, slot.id));
       const made = record !== null && ['ready', 'scheduled', 'published'].includes(record.status);
       return { slot, record, handoff: made ? await read<Handoff>(objectName(`handoff/${mode}/${slot.id}.json`)) : null, publishing: made ? await read<PublishingState>(stateName(mode, slot.id)) : null };
     }));
+    const days = [...new Set(slots.map((s) => s.slot.date))].filter((d) => inBatch(d, this.o.batch));
+    const batches = (await Promise.all(days.map((d) => read<BatchState>(batchName(mode, d))))).flatMap((b): BatchLine[] => (b ? [batchLine(b.batch)] : []));
     const { cloud } = google;
     const jobs = (await Promise.all([cloud.job, cloud.archiveJob].map((name) => google.job(name, { mayBeHidden: true }).then(async (job) => {
       const execution = (job?.latestCreatedExecution as { name?: string } | undefined)?.name?.split('/').at(-1);
@@ -123,8 +127,8 @@ export class Monitor {
     const plan = safeJoin(dirs.catalog, 'next.json');
     const week = romeTime(new Date(now.getTime() - 7 * 86_400_000)).date;
     return {
-      now, mode, publisher, archiveOn: archive, slots, history: loadHistory(dirs), tick, tickError, lastTickAt, jobs,
-      archive: archive ? await waiting(store, now) : { total: 0, due: 0, urgent: false, stuck: [], oldest: null },
+      now, mode, publisher, archiveOn: archive, slots, batches, history: loadHistory(dirs), tick, tickError, lastTickAt, jobs,
+      archive: archive ? await waiting(store, now) : { total: 0, due: 0, urgent: false, videos: false, stuck: [], oldest: null },
       archiveReport,
       reportsToday: await readReports(store, laneOf(mode), now.toISOString().slice(0, 10)),
       runsPerDay: limits.runsPerDay ?? LIMITS.runsPerDay,
@@ -136,12 +140,13 @@ export class Monitor {
   private daily(date: string, f: Facts, found: Finding[], resolved: string[]): Daily {
     return {
       contract: DAILY_CONTRACT, date, mode: this.o.mode,
+      ...(f.batches?.some((b) => b.date === date) && { batch: f.batches.find((b) => b.date === date) }),
       slots: f.slots.filter((s) => s.slot.date === date).map(({ slot, record, publishing }) => ({ slot: slot.id, video: record?.renderId ?? null, made: record ? record.status : 'nothing', published: publishing?.status ?? null, networks: Object.fromEntries(Object.entries(publishing?.targets ?? {}).map(([n, t]) => [n, t.status])) })),
       open: found.map(({ code, subject, severity, recovery, cause, action }) => ({ code, subject, severity, recovery, cause, action })),
       resolved,
       archive: { waiting: f.archive.total, stuck: f.archive.stuck.length },
       usage: f.usage,
-      notKnown: ['whether the ChatGPT automations are on or ran: only what they leave is seen', 'the image post of the day: it leaves no receipt', 'what Google really billed'],
+      notKnown: ['whether the ChatGPT automations are on or ran: only what they leave is seen', ...(f.batches?.some((b) => b.date === date) ? [] : ['the image post of the day: it leaves no receipt']), 'what Google really billed'],
     };
   }
 }
@@ -151,6 +156,6 @@ export function watchMarkdown(w: Watch): string[] {
   const { daily } = w;
   return [
     '', `**Monitor**: ${w.found.length ? `${w.found.length} open, ${w.due.length} told now` : 'nothing wrong'}${w.resolved.length ? `; no longer there: ${w.resolved.join(', ')}` : ''}`, '', ...table(w.found), '',
-    ...(daily ? [`**${daily.date}**`, '', '| Slot | Video | Made | Published |', '| --- | --- | --- | --- |', ...daily.slots.map((s) => `| ${s.slot} | ${s.video ?? ''} | ${s.made} | ${s.published ?? ''} |`), '', daily.usage ? `Month: ${Math.round(daily.usage.vcpuSeconds)} vCPU seconds of ${daily.usage.vcpuLimit}, about $${daily.usage.projectedUsd.toFixed(2)} at list price by its end (an estimate, not a bill); bucket ${daily.usage.bucketGib.toFixed(2)} GiB; ${daily.archive.waiting} files wait for Drive`: '', ''] : []),
+    ...(daily ? [`**${daily.date}**${daily.batch ? `: batch ${daily.batch.status}, ${daily.batch.outlook}, publication ${daily.batch.publication}` : ''}`, '', '| Slot | Video | Made | Published |', '| --- | --- | --- | --- |', ...daily.slots.map((s) => `| ${s.slot} | ${s.video ?? ''} | ${s.made} | ${s.published ?? ''} |`), '', daily.usage ? `Month: ${Math.round(daily.usage.vcpuSeconds)} vCPU seconds of ${daily.usage.vcpuLimit}, about $${daily.usage.projectedUsd.toFixed(2)} at list price by its end (an estimate, not a bill); bucket ${daily.usage.bucketGib.toFixed(2)} GiB; ${daily.archive.waiting} files wait for Drive`: '', ''] : []),
   ];
 }

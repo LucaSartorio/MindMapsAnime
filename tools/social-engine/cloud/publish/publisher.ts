@@ -184,6 +184,8 @@ export class Publisher {
         contract: STATE_CONTRACT, slot: slot.id, renderId: handoff.doc.renderId, publisher: publisher as PublishingState['publisher'], status: 'open', detail: '', publishAt: slot.publish.toISOString(),
         revision: 0, decision: null, manifest: null, targets: {}, media: { video: null, cover: null, coverOf: null }, receipts: [], alerted: [], history: [],
       };
+      // The day was made ahead of time and the repository queued another video: nothing of the first one was ever handed over.
+      if (state.renderId !== handoff.doc.renderId && !state.manifest && !Object.keys(state.targets).length) Object.assign(state, { renderId: handoff.doc.renderId, status: 'open', detail: '', alerted: [], media: { video: null, cover: null, coverOf: null } });
       if (state.renderId !== handoff.doc.renderId) throw new Error(`it began with ${state.renderId}, the hand-off is of ${handoff.doc.renderId}`);
       const run = new SlotRun(slot, handoff.doc, state, fresh?.generation ?? ABSENT, lease);
       if (!this.off && publisher !== state.publisher) this.o.log(`${slot.id}: goes on with ${state.publisher}, which began it`);

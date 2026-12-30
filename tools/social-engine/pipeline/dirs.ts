@@ -17,6 +17,7 @@ import { ENGINE_DIR, PUBLIC_DIR, REPO_ROOT } from '../render/paths';
  *   publication/pending/  receipts to apply (written by the Publishing Agent)
  *   publication/applied/  audit trail of applied receipts
  *   publication/failed/   rejected receipts + .error.json
+ *   publication/batch/    notes about a day: proof of the image post, wake (cloud/batch.ts)
  *   publication/schemas/  publication-receipt.schema.json
  *   analytics/pending/    metric snapshots to apply (Analyst Agent) · applied/ · failed/
  *   analytics/metrics.json latest metrics per renderId × platform
@@ -37,6 +38,8 @@ export type PipelineDirs = {
   publicationPending: string;
   publicationApplied: string;
   publicationFailed: string;
+  /** Notes of the agents about a day: proof of the image post, request to look again (cloud/batch.ts). */
+  publicationBatch: string;
   analyticsPending: string;
   analyticsApplied: string;
   analyticsFailed: string;
@@ -65,6 +68,7 @@ export function pipelineDirs(root: string = process.env.SOCIAL_PIPELINE_ROOT ? p
     publicationPending: path.join(root, 'publication', 'pending'),
     publicationApplied: path.join(root, 'publication', 'applied'),
     publicationFailed: path.join(root, 'publication', 'failed'),
+    publicationBatch: path.join(root, 'publication', 'batch'),
     analyticsPending: path.join(root, 'analytics', 'pending'),
     analyticsApplied: path.join(root, 'analytics', 'applied'),
     analyticsFailed: path.join(root, 'analytics', 'failed'),

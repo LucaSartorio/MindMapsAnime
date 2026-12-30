@@ -1,18 +1,22 @@
 import { spawnSync } from 'node:child_process';
 import { appendFileSync } from 'node:fs';
+import path from 'node:path';
 import { status } from '../cloud/deploy';
 import { cloudFromEnv, GoogleCloud } from '../cloud/google';
 import { lastRuns } from '../cloud/monitor/github';
-import { Monitor, watchMarkdown } from '../cloud/monitor/monitor';
-import { annotation, noticeText } from '../cloud/monitor/notices';
-import { Orchestrator, RUN_MODES, type RunMode, type TickReport } from '../cloud/orchestrate';
+import { Monitor, watchMarkdown, type Watch } from '../cloud/monitor/monitor';
+import { annotation, noticeText, type Notice } from '../cloud/monitor/notices';
+import { Batches } from '../cloud/batch';
+import { follow } from '../cloud/follow';
+import { Orchestrator, OtherImageError, RUN_MODES, type RunMode, type TickReport } from '../cloud/orchestrate';
 import { Briefs } from '../cloud/publish/briefs';
 import { MetricoolApi } from '../cloud/publish/metricool';
 import { exportReceipts, Publisher, PUBLISHERS, type PublisherName } from '../cloud/publish/publisher';
+import { isDay, romeTime, type BatchDays } from '../cloud/schedule';
 import { openStore } from '../cloud/store';
 import { pipelineDirs } from '../pipeline/dirs';
 import { loadHistory } from '../pipeline/history';
-import { REPO_ROOT } from '../render/paths';
+import { ENGINE_DIR, REPO_ROOT } from '../render/paths';
 import { parseArgs, type FlagSpec } from './args';
 import { fail, stringFlag } from './common';
 
@@ -31,6 +35,9 @@ Environment: PROJECT (needed), REGION, JOB, BUCKET as in cloud/infra/settings.sh
   SOCIAL_CLOUD_PUBLISH       ${PUBLISHERS.join(' | ')} (default off; docs/SOCIAL_CLOUD_PUBLISHING.md)
   SOCIAL_CLOUD_PUBLISH_FROM  first slot of the new publisher, for example 2027-01-15-morning
   SOCIAL_CLOUD_BRIEFS        on: asks for the covers and the image post of the day (docs/SOCIAL_CLOUD_AGENTS.md); needs --archive
+  SOCIAL_CLOUD_BATCH_FROM    first day made as a daily batch, for example 2027-01-15 (empty = slot by slot, V2;
+                             docs/SOCIAL_CLOUD_BATCH.md). The run then goes on until only others have something to do
+  SOCIAL_CLOUD_BATCH_ONLY    a day to come, only with --mode shadow: rehearsal of that batch, now, nothing published
   SOCIAL_CLOUD_MONITOR       on: exit 1 only for what is new, worse or still open after a day (docs/SOCIAL_CLOUD_READINESS.md)
   SOCIAL_CLOUD_MONTHLY_BUDGET_USD, SOCIAL_CLOUD_MAX_BUCKET_GIB  limits of its warnings; they stop nothing
 Exit 1 = something needs a person (a slot failed or was missed, nothing valid to make, a refusal).
@@ -70,16 +77,32 @@ async function main(): Promise<void> {
     if (value && !/^(?=.*[1-9])\d{1,5}(\.\d{1,2})?$/.test(value)) fail(`${key} must be a number greater than 0`, 2);
     return value ? Number(value) : undefined;
   };
-  const watched = process.env.SOCIAL_CLOUD_MONITOR === 'on';
+  // A rehearsal is watched by who asked for it, and leaves no note for the days after.
+  const watched = process.env.SOCIAL_CLOUD_MONITOR === 'on' && !process.env.SOCIAL_CLOUD_BATCH_ONLY;
   const budgetUsd = amount('SOCIAL_CLOUD_MONTHLY_BUDGET_USD');
   const bucketGib = amount('SOCIAL_CLOUD_MAX_BUCKET_GIB');
-  const orchestrator = new Orchestrator({
+  const day = (key: string): string | null => {
+    const value = process.env[key] || null;
+    if (value && !isDay(value)) fail(`${key} must be a day, for example 2027-01-15`, 2);
+    return value;
+  };
+  const only = day('SOCIAL_CLOUD_BATCH_ONLY');
+  if (only && (mode === 'production' || only <= romeTime(new Date()).date)) fail('SOCIAL_CLOUD_BATCH_ONLY is a rehearsal: a day to come, and never --mode production', 2);
+  const batchFrom = day('SOCIAL_CLOUD_BATCH_FROM');
+  const batch: BatchDays | undefined = only ? { from: null, only } : batchFrom ? { from: batchFrom } : undefined;
+  const commit = spawnSync('git', ['rev-parse', 'HEAD'], { cwd: REPO_ROOT, encoding: 'utf8' }).stdout.trim();
+  const archive = Boolean(flags.archive);
+
+  /** One look at everything, as a run of its own would do. */
+  const tick = (): Promise<TickReport> => new Orchestrator({
     mode,
     dirs,
-    commit: spawnSync('git', ['rev-parse', 'HEAD'], { cwd: REPO_ROOT, encoding: 'utf8' }).stdout.trim(),
+    commit,
     store,
     google,
-    briefs: process.env.SOCIAL_CLOUD_BRIEFS === 'on' ? new Briefs({ mode, dirs, store, log: say, publisher, from }) : undefined,
+    batch,
+    batches: batch && new Batches({ mode, dirs, store, log: say, archive }),
+    briefs: process.env.SOCIAL_CLOUD_BRIEFS === 'on' ? new Briefs({ mode, dirs, store, log: say, publisher, from, batch }) : undefined,
     publisher: new Publisher({
       mode,
       publisher: mode === 'production' || publisher === 'off' ? publisher : 'dry-run', // outside production nothing real, whatever the variable says
@@ -92,41 +115,60 @@ async function main(): Promise<void> {
       owner: process.env.GITHUB_RUN_ID ? `run-${process.env.GITHUB_RUN_ID}-${process.env.GITHUB_RUN_ATTEMPT}` : undefined,
     }),
     log: say,
-    archive: Boolean(flags.archive),
+    archive,
     monthlyVcpuSeconds: limit ? Number(limit) : undefined,
-  });
+  }).tick();
+  const { GITHUB_REPOSITORY: repository, GITHUB_TOKEN: token } = process.env;
+  const told: Notice[] = [];
+  const alerts = new Set<string>();
   let broken: string | null = null;
-  const report: TickReport | null = await orchestrator.tick().catch((err: unknown) => {
-    if (!watched) throw err;
-    broken = err instanceof Error ? err.message : String(err);
-    return null;
-  });
+  let report = null as TickReport | null;
+  let watch = null as Watch | null;
+  const refresh = () => {
+    const fresh = spawnSync('bash', [path.join(ENGINE_DIR, 'cloud/infra/refresh-state.sh')], { encoding: 'utf8', timeout: 120_000 });
+    say(fresh.status === 0 ? fresh.stdout.trim() : `the state of the repository could not be read again, the one of before is used: ${(fresh.stderr || String(fresh.error ?? '')).trim().slice(-300)}`);
+  };
+  const look = async (n: number): Promise<TickReport | null> => {
+    try {
+      report = await tick();
+    } catch (err) {
+      if (!watched || (n && err instanceof OtherImageError)) throw err;
+      broken = err instanceof Error ? err.message : String(err);
+      report = null;
+    }
+    for (const text of [...(broken ? [broken] : []), ...(report?.alerts ?? [])]) {
+      if (!alerts.has(text)) say(`⚠ ${text}`);
+      alerts.add(text);
+    }
+    if (!watched) return report;
+    // At every look: what a tick says only once would be lost at the end.
+    watch = await new Monitor({
+      mode, publisher, dirs, store, google, log: say, archive, batch,
+      workflows: repository && token ? () => lastRuns({ repository, token }) : null,
+      limits: { monthlyVcpuSeconds: limit ? Number(limit) : undefined, budgetUsd, bucketGib },
+    }).run(report, broken).catch((err: unknown) => fail([`the monitor broke: ${err instanceof Error ? err.message : String(err)}`, ...alerts].join('\n  ')));
+    told.push(...watch.due);
+    return report;
+  };
+  if (batch && mode !== 'dry-run') await follow({ look, refresh, log: say });
+  else await look(0);
   if (report) {
     console.log(JSON.stringify(report, null, 2));
     summary(report);
   }
-  const alerts = [...(broken ? [broken] : []), ...(report?.alerts ?? [])];
-  if (!watched) return alerts.length ? fail(alerts.join('\n  ')) : undefined;
-  for (const text of alerts) say(`⚠ ${text}`);
-  const { GITHUB_REPOSITORY: repository, GITHUB_TOKEN: token } = process.env;
-  const watch = await new Monitor({
-    mode, publisher, dirs, store, google, log: say,
-    archive: Boolean(flags.archive),
-    workflows: repository && token ? () => lastRuns({ repository, token }) : null,
-    limits: { monthlyVcpuSeconds: limit ? Number(limit) : undefined, budgetUsd, bucketGib },
-  }).run(report, broken).catch((err: unknown) => fail([`the monitor broke: ${err instanceof Error ? err.message : String(err)}`, ...alerts].join('\n  ')));
-  if (process.env.GITHUB_STEP_SUMMARY) appendFileSync(process.env.GITHUB_STEP_SUMMARY, `${watchMarkdown(watch).join('\n')}\n`);
-  if (!watch.due.length) return;
+  if (!watched) return alerts.size ? fail([...alerts].join('\n  ')) : undefined;
+  if (watch && process.env.GITHUB_STEP_SUMMARY) appendFileSync(process.env.GITHUB_STEP_SUMMARY, `${watchMarkdown({ ...watch, due: told }).join('\n')}\n`);
+  if (!told.length) return;
   // A failed run is the notice: GitHub writes to the owner by itself.
-  if (process.env.GITHUB_ACTIONS) for (const n of watch.due) console.log(annotation(n));
-  fail(watch.due.map(noticeText).join('\n  '));
+  if (process.env.GITHUB_ACTIONS) for (const n of told) console.log(annotation(n));
+  fail(told.map(noticeText).join('\n  '));
 }
 
 function summary(report: TickReport): void {
   if (process.env.GITHUB_STEP_SUMMARY) {
     const published = report.publishing?.slots.map((s) => `| ${s.slot} | ${s.publisher} | ${s.status} | ${s.detail.replace(/[|\n]/g, ' ')} |`) ?? [];
     const rows = report.slots.map((s) => `| ${s.slot} | ${s.status} | ${s.renderId ?? ''} | ${s.detail.replace(/[|\n]/g, ' ')} |`);
-    appendFileSync(process.env.GITHUB_STEP_SUMMARY, [`**${report.mode}**, ${report.rome} (Rome)`, '', '| Slot | Status | Video | |', '| --- | --- | --- | --- |', ...rows, '', ...(published.length ? ['| Slot | Publisher | Status | |', '| --- | --- | --- | --- |', ...published, ''] : []), report.briefs.length ? `Pictures asked for: ${report.briefs.join(', ')}` : '', '', report.archive ? `Archive: ${report.archive}` : '', '', report.cleanup ? `Cleanup: ${report.cleanup}` : '', ...report.alerts.map((a) => `- ⚠ ${a}`), ''].join('\n'));
+    appendFileSync(process.env.GITHUB_STEP_SUMMARY, [`**${report.mode}**, ${report.rome} (Rome)`, '', '| Slot | Status | Video | |', '| --- | --- | --- | --- |', ...rows, '', ...(published.length ? ['| Slot | Publisher | Status | |', '| --- | --- | --- | --- |', ...published, ''] : []), ...report.batches.flatMap((b) => [`Batch **${b.id}**: ${b.status}, ${b.outlook}, publication ${b.publication}`, ...b.missing.map((m) => `- ${m}`), '']), report.briefs.length ? `Pictures asked for: ${report.briefs.join(', ')}` : '', '', report.archive ? `Archive: ${report.archive}` : '', '', report.cleanup ? `Cleanup: ${report.cleanup}` : '', ...report.alerts.map((a) => `- ⚠ ${a}`), ''].join('\n'));
   }
 }
 

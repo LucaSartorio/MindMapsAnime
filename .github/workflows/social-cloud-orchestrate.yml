@@ -6,6 +6,10 @@
 # Off until the repository variable SOCIAL_CLOUD_ORCHESTRATE is "dry-run", "shadow" or "production". Publishing is a second
 # switch, SOCIAL_CLOUD_PUBLISH, that works only in "production" (docs/SOCIAL_CLOUD_PUBLISHING.md).
 #
+# Daily batch (docs/SOCIAL_CLOUD_BATCH.md): on when the variable SOCIAL_CLOUD_BATCH_FROM is not empty. GitHub starts scheduled
+# runs hours late or never, so this workflow also starts when something it waits for has just happened: a queue file or a note
+# merged by an agent, the end of the workflows that write the state or install the image. The hours below stay as an extra.
+#
 # With `e2e` it runs one end-to-end test instead (docs/SOCIAL_CLOUD_E2E.md): job "e2e", never together with "tick". It is
 # here because Google accepts this workflow and no other; people start it from "Social cloud E2E test".
 name: Social cloud orchestrate
@@ -21,6 +25,16 @@ on:
     # Receipts and archive.
     - cron: '41 9,21 * * *'
       timezone: 'Europe/Rome'
+  # Only with the daily batch (see `if` of the job): merges of the agents, which have a clock of their own.
+  push:
+    branches: [main]
+    paths:
+      - 'tools/social-engine/content/queue/**'
+      - 'tools/social-engine/publication/batch/*.json'
+  workflow_run:
+    workflows: [Social render, Social publication state, Social cloud deploy]
+    types: [completed]
+    branches: [main]
   workflow_dispatch:
     inputs:
       mode:
@@ -28,6 +42,10 @@ on:
         type: choice
         options: [dry-run, shadow, production]
         default: dry-run
+      batch_day:
+        description: 'Leave empty. Rehearsal of a daily batch: a day to come, for example 2027-01-15. In Test, nothing is published'
+        type: string
+        default: ''
       e2e:
         description: 'Leave empty. Name of an end-to-end test, written by "Social cloud E2E test"'
         type: string
@@ -50,8 +68,9 @@ on:
         default: true
 
 concurrency:
-  # A test lasts longer than a tick: in the same group it would hold up the videos of the day.
-  group: ${{ inputs.e2e && 'social-cloud-e2e' || 'social-cloud-orchestrate' }}
+  # A test or a rehearsal lasts longer than a tick: in the same group it would hold up the videos of the day. A run that will do
+  # nothing (an event while the daily batch is off) stays out too: it would take the place of one that waits.
+  group: ${{ inputs.e2e && 'social-cloud-e2e' || inputs.batch_day && 'social-cloud-rehearsal' || (github.event_name == 'push' || github.event_name == 'workflow_run') && !vars.SOCIAL_CLOUD_BATCH_FROM && 'social-cloud-off' || 'social-cloud-orchestrate' }}
   cancel-in-progress: false
 
 permissions:
@@ -60,9 +79,10 @@ permissions:
 jobs:
   tick:
     name: Next step
-    if: github.ref == 'refs/heads/main' && !inputs.e2e && (vars.SOCIAL_CLOUD_ORCHESTRATE == 'dry-run' || vars.SOCIAL_CLOUD_ORCHESTRATE == 'shadow' || vars.SOCIAL_CLOUD_ORCHESTRATE == 'production')
+    if: github.ref == 'refs/heads/main' && !inputs.e2e && (vars.SOCIAL_CLOUD_ORCHESTRATE == 'dry-run' || vars.SOCIAL_CLOUD_ORCHESTRATE == 'shadow' || vars.SOCIAL_CLOUD_ORCHESTRATE == 'production') && (github.event_name == 'schedule' || github.event_name == 'workflow_dispatch' || vars.SOCIAL_CLOUD_BATCH_FROM != '')
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    # With the daily batch a run stays while Google Cloud is at work, 30 minutes at most (cloud/follow.ts).
+    timeout-minutes: 45
     permissions:
       contents: read
       id-token: write
@@ -71,10 +91,12 @@ jobs:
     env:
       PROJECT: ${{ vars.GCP_PROJECT }}
       SERVICE_ACCOUNT: social-orchestrator@${{ vars.GCP_PROJECT }}.iam.gserviceaccount.com
-      # The variable is the limit: by hand a run can only do less.
-      MODE: ${{ (!inputs.mode || inputs.mode == vars.SOCIAL_CLOUD_ORCHESTRATE) && vars.SOCIAL_CLOUD_ORCHESTRATE || 'dry-run' }}
+      # The variable is the limit: by hand a run can only do less. A rehearsal is always shadow.
+      MODE: ${{ inputs.batch_day && 'shadow' || (!inputs.mode || inputs.mode == vars.SOCIAL_CLOUD_ORCHESTRATE) && vars.SOCIAL_CLOUD_ORCHESTRATE || 'dry-run' }}
       ARCHIVE: ${{ vars.SOCIAL_CLOUD_ARCHIVE == 'on' && '--archive' || '' }}
       SOCIAL_CLOUD_BRIEFS: ${{ vars.SOCIAL_CLOUD_BRIEFS }}
+      SOCIAL_CLOUD_BATCH_FROM: ${{ vars.SOCIAL_CLOUD_BATCH_FROM }}
+      SOCIAL_CLOUD_BATCH_ONLY: ${{ inputs.batch_day }}
       SOCIAL_CLOUD_PUBLISH: ${{ vars.SOCIAL_CLOUD_PUBLISH }}
       SOCIAL_CLOUD_PUBLISH_FROM: ${{ vars.SOCIAL_CLOUD_PUBLISH_FROM }}
       SOCIAL_CLOUD_MONTHLY_VCPU_SECONDS: ${{ vars.SOCIAL_CLOUD_MONTHLY_VCPU_SECONDS }}

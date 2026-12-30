@@ -566,10 +566,12 @@ export function applyPendingReceipts(opts: { dirs: PipelineDirs; dryRun?: boolea
  * snapshot FILE (`*.json` directly in an inbox folder); such a change may only
  * ADD those files. Anything else in the inbox folders (README.md…) is engine
  * content: it doesn't make a PR a receipt PR (an engine PR is not checked here).
+ * `notes`: folder of the notes about a day (docs/SOCIAL_CLOUD_BATCH.md), which may also be written again.
  */
-export function receiptScope(changes: { status: string; file: string }[], inboxes: string[]): { receipts: number; violations: { status: string; file: string }[] } {
+export function receiptScope(changes: { status: string; file: string }[], inboxes: string[], notes?: string): { receipts: number; violations: { status: string; file: string }[] } {
   const isReceiptFile = (file: string) => inboxes.some((dir) => file.startsWith(dir) && /^[^/]+\.json$/.test(file.slice(dir.length)));
-  const receipts = changes.filter((c) => isReceiptFile(c.file));
+  const isNote = (file: string) => notes !== undefined && file.startsWith(notes) && /^\d{4}-\d\d-\d\d-(image|wake)\.json$/.test(file.slice(notes.length));
+  const receipts = changes.filter((c) => isReceiptFile(c.file) || isNote(c.file));
   if (!receipts.length) return { receipts: 0, violations: [] };
-  return { receipts: receipts.length, violations: changes.filter((c) => !(c.status === 'A' && isReceiptFile(c.file))) };
+  return { receipts: receipts.length, violations: changes.filter((c) => !(c.status === 'A' && isReceiptFile(c.file)) && !(['A', 'M'].includes(c.status) && isNote(c.file))) };
 }

@@ -15,7 +15,7 @@ import { readJsonFile, safeJoin } from '../../pipeline/fs';
 import type { History } from '../../pipeline/history';
 import { archiveFolder, archiveItem, enqueueDocument, enqueueFile } from '../archive';
 import { areaOf, type RunMode } from '../orchestrate';
-import { romeInstant, romeTime, TIME_ZONE, type Slot } from '../schedule';
+import { BATCH, inBatch, romeInstant, romeTime, TIME_ZONE, type BatchDays, type Slot } from '../schedule';
 import { ABSENT, objectName, PreconditionError, type ObjectStore } from '../store';
 import { buildImageManifest, decisionOf, MANIFEST_SHAPE, manifestErrors, romeIso, type Creative, type Manifest } from './manifest';
 import { creativeName, parseSlot, PUBLISHER_LIMITS, type PublisherName } from './publisher';
@@ -87,7 +87,7 @@ const minutes = (n: number) => n * 60_000;
 /** A slot whose video is known. */
 export type Chosen = { slot: Slot; content: Record<string, unknown>; renderId: string };
 export type BriefReport = { made: string[]; alerts: string[] };
-export type BriefsOptions = { mode: RunMode; dirs: PipelineDirs; store: ObjectStore; log: (line: string) => void; publisher: PublisherName; from: string | null };
+export type BriefsOptions = { mode: RunMode; dirs: PipelineDirs; store: ObjectStore; log: (line: string) => void; publisher: PublisherName; from: string | null; /** Days made ahead of time: their image post is asked for with the videos. */ batch?: BatchDays };
 
 export class Briefs {
   private at = new Date();
@@ -108,20 +108,29 @@ export class Briefs {
     };
     for (const c of chosen) if (now.getTime() < c.slot.publish.getTime() - minutes(PUBLISHER_LIMITS.coverMinutes)) await attempt(c.slot.id, () => this.cover(c));
     const { date, time } = romeTime(now);
-    if (time >= IMAGE_POST.from && time < IMAGE_POST.makeBy) await attempt(`${date}-image`, () => this.image(date, chosen, history, now));
+    if (time >= IMAGE_POST.from && time < IMAGE_POST.makeBy && !inBatch(date, this.o.batch)) await attempt(`${date}-image`, () => this.image(date, chosen, history, now));
+    for (const day of new Set([...chosen.map((c) => c.slot.date), date])) {
+      if (!inBatch(day, this.o.batch) || now >= romeInstant(day, IMAGE_POST.makeBy)) continue;
+      // Of another subject than the two videos: it waits for both, but not longer than the morning of the day.
+      if (chosen.filter((c) => c.slot.date === day).length === 2 || now >= romeInstant(day, IMAGE_POST.from)) await attempt(`${day}-image`, () => this.image(day, chosen, history, now));
+    }
     return report;
   }
 
   private async cover({ slot, content, renderId }: Chosen): Promise<string | null> {
-    if (await this.o.store.read(briefName(this.o.mode, slot.id))) return null;
+    const saved = await this.o.store.read(briefName(this.o.mode, slot.id));
+    const before = saved && (JSON.parse(saved.text) as BriefState);
+    if (before?.renderId === renderId) return null;
+    // Another video in the slot (orchestrate.ts, 1b): another cover, and the highest revision is the valid one.
+    const revision = (before?.revision ?? 0) + 1;
     const plan = await this.plan(content);
     const { story, cover } = plan.resolved;
     const { name } = archiveItem({ kind: 'cover', area: areaOf(this.o.mode), subject: renderId, date: slot.date, source: 'x', sha256: '0'.repeat(64), bytes: 1 });
     const { width, height } = VERTICAL_FORMAT;
     return this.save({
       slot: slot.id, renderId, item: null,
-      brief: { ...this.head(slot.id, 1, 'cover', new Date(slot.publish.getTime() - minutes(PUBLISHER_LIMITS.coverMinutes))), prompt: only(buildCoverPrompt({ renderId, story, cover })), deliver: { name, folder: archiveFolder('cover', slot.date, areaOf(this.o.mode)).join('/'), mimeType: 'image/png', width, height }, publication: null },
-    }, slot.date, ABSENT, null);
+      brief: { ...this.head(slot.id, revision, 'cover', new Date(slot.publish.getTime() - minutes(PUBLISHER_LIMITS.coverMinutes))), prompt: only(buildCoverPrompt({ renderId, story, cover })), deliver: { name, folder: archiveFolder('cover', slot.date, areaOf(this.o.mode)).join('/'), mimeType: 'image/png', width, height }, publication: null },
+    }, slot.date, saved?.generation ?? ABSENT, null);
   }
 
   private async image(date: string, chosen: readonly Chosen[], history: History, now: Date): Promise<string | null> {
@@ -131,7 +140,10 @@ export class Briefs {
     const saved = await store.read(briefName(mode, slot));
     const before = saved ? (JSON.parse(saved.text) as BriefState) : null;
     const blockedBy = this.blocked(publishAt);
-    if (before) {
+    const today = before && !inBatch(date, this.o.batch) ? [] : await Promise.all(chosen.filter((c) => c.slot.date === date).map(async (c) => socialMetaFor(await this.plan(c.content))));
+    // A video of the day was replaced by one about the same character: another subject, as long as nobody is drawing it.
+    const clash = before && inBatch(date, this.o.batch) && now < romeInstant(date, BATCH.images) && today.some((r) => r.characters.some((c) => before.item!.characters.includes(c)));
+    if (before && !clash) {
       // Same picture, same words: only the permission to publish it can change.
       const publication: Manifest = { ...before.brief.publication!, blockedBy, publishable: !blockedBy.length };
       if (decisionOf(publication) === before.decision) return null;
@@ -139,10 +151,10 @@ export class Briefs {
       const id = `${slot}.r${revision}`;
       return this.save({ ...before, brief: { ...before.brief, id, revision, publication: { ...publication, id, revision } } }, date, saved!.generation, decisionOf(publication));
     }
-    const past = await this.pastImages();
+    const revision = (before?.revision ?? 0) + 1;
+    const past = await this.pastImages(slot);
     const catalog = readJsonFile(safeJoin(this.o.dirs.catalog, 'catalog.json'), 32 * 1024 * 1024) as Catalog;
     const next = readJsonFile(safeJoin(this.o.dirs.catalog, 'next.json'), 4 * 1024 * 1024) as NextPlan;
-    const today = await Promise.all(chosen.filter((c) => c.slot.date === date).map(async (c) => socialMetaFor(await this.plan(c.content))));
     const pick = planImagePost({
       catalog, history, performance: buildPerformance(history, loadMetricsSafe(this.o.dirs).store), now: now.toISOString(), past,
       today: { animes: [...today.flatMap((r) => r.animes), ...(next.pick?.animes ?? [])], characters: [...today.flatMap((r) => r.characters), ...(next.pick?.characters ?? [])] },
@@ -154,16 +166,16 @@ export class Briefs {
     const { name } = archiveItem({ kind: 'post', area: areaOf(mode), subject: date, date, source: 'x', sha256: '0'.repeat(64), bytes: 1 });
     const view = POST_VIEWS[Math.floor(Date.parse(date) / 86_400_000) % POST_VIEWS.length];
     const { badge: _part, ...cover } = resolved.cover;
-    const publication = buildImageManifest({ mode, slot, publishAt, revision: 1, name, blockedBy, contentType: pick.item.contentType, title: cover.title, metadata });
+    const publication = buildImageManifest({ mode, slot, publishAt, revision, name, blockedBy, contentType: pick.item.contentType, title: cover.title, metadata });
     return this.save({
       slot, renderId: pick.item.renderId, item: pick.item,
       brief: {
-        ...this.head(slot, 1, 'image-post', romeInstant(date, IMAGE_POST.makeBy)),
+        ...this.head(slot, revision, 'image-post', romeInstant(date, IMAGE_POST.makeBy)),
         prompt: only(buildCoverPrompt({ renderId: pick.item.renderId, story: { brief: { ...resolved.story.brief, part: null } }, cover, post: { view } })),
         deliver: { name, folder: archiveFolder('post', date, areaOf(mode)).join('/'), mimeType: 'image/png', width: POST_FORMAT.width, height: POST_FORMAT.height },
         publication,
       },
-    }, date, ABSENT, decisionOf(publication));
+    }, date, saved?.generation ?? ABSENT, decisionOf(publication));
   }
 
   /** Why today's image post is not for the new agent. */
@@ -173,8 +185,8 @@ export class Briefs {
     if (publisher !== 'connector') return ['publishing through the connector is switched off'];
     return from && publishAt >= parseSlot(from).publish ? [] : ['the slot belongs to the previous publisher'];
   }
-  private async pastImages(): Promise<FeedItem[]> {
-    const names = (await this.o.store.list(`handoff/${this.o.mode}/briefs/`)).map((o) => o.name).filter((n) => n.endsWith('-image.json'));
+  private async pastImages(slot: string): Promise<FeedItem[]> {
+    const names = (await this.o.store.list(`handoff/${this.o.mode}/briefs/`)).map((o) => o.name).filter((n) => n.endsWith('-image.json') && n !== briefName(this.o.mode, slot));
     const docs = await Promise.all(names.map((n) => this.o.store.read(n)));
     return docs.flatMap((d) => (d ? [(JSON.parse(d.text) as BriefState).item!] : [])).sort((a, b) => a.createdAt.localeCompare(b.createdAt));
   }

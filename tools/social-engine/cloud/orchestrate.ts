@@ -1,8 +1,9 @@
 import { GROWTH_CONFIG } from '../growth/config';
 import { buildFeed, feedItemFromSocial } from '../growth/feed';
 import type { PlatformMetadata } from '../growth/metadata';
-import type { NextPlan } from '../growth/plan';
+import type { BatchPlan, NextPlan } from '../growth/plan';
 import { ruleViolations } from '../growth/rules';
+import { buildCatalog } from '../pipeline/catalog';
 import { parseContentRequest, planContent, socialMetaFor } from '../pipeline/content';
 import type { PipelineDirs } from '../pipeline/dirs';
 import { enqueueMany } from '../pipeline/enqueue';
@@ -10,16 +11,17 @@ import { isRegularFile, readJsonFile, safeJoin } from '../pipeline/fs';
 import { loadHistory, PLATFORMS, platformState, type History } from '../pipeline/history';
 import { sha256 } from '../pipeline/storyOutputs';
 import { archiveItem, enqueue, waiting, type Area } from './archive';
+import type { Batches, BatchLine } from './batch';
 import type { FileEntry, RunState } from './checkpoint';
 import { LANES, RESULT_CONTRACT, isPermanent, mediaValidationPassed, type Lane } from './config';
 import { CLEANUP, cleanup } from './cleanup';
 import { installedIn } from './deploy';
 import { SLOT_REQUEST } from './fault';
 import type { BriefReport, Chosen } from './publish/briefs';
-import type { PublishReport } from './publish/publisher';
+import { stateName, type PublishingState, type PublishReport } from './publish/publisher';
 import { ChangedError, type GoogleCloud, type RunJob } from './google';
 import { requestForContent, runKey, stemOf, type JobRequest } from './request';
-import { recentSlots, romeTime, TIME_ZONE, type Slot } from './schedule';
+import { inBatch, romeTime, slotsAt, TIME_ZONE, type BatchDays, type Slot } from './schedule';
 import { ABSENT, objectName, PreconditionError, StoreError, type ObjectStore } from './store';
 import { readReports, summarize } from './summary';
 
@@ -65,6 +67,10 @@ export type SlotRecord = {
   executions: { name: string | null; askedAt: string }[];
   /** Attempts of the requests this one replaced: the limit of the worker is for the video, not for the request. */
   attemptsBefore?: number;
+  /** Chosen for a daily batch, ahead of its pull request. */
+  batch?: true;
+  /** Daily batch: videos this slot had before, given up because the repository queued another one. */
+  replaced?: string[];
   history: { status: SlotStatus; at: string; detail: string }[];
 };
 type StoredFile = FileEntry & { object: string };
@@ -113,8 +119,12 @@ export type OrchestratorOptions = {
   /** Goes on with what is ready. Without it nothing is published. */
   publisher?: { tick(slots: readonly Slot[], history: History, now: Date): Promise<PublishReport> };
   monthlyVcpuSeconds?: number;
+  /** Days made all together, ahead of time (V3). Without it every slot has its own hours, as before. */
+  batch?: BatchDays;
+  /** Writes down how each of those days stands. */
+  batches?: Pick<Batches, 'tick'>;
 };
-export type TickReport = { mode: RunMode; at: string; rome: string; slots: { slot: string; status: SlotStatus | 'waiting' | 'would-start'; renderId: string | null; detail: string }[]; alerts: string[]; briefs: string[]; publishing: PublishReport | null; archive: string | null; cleanup: string | null };
+export type TickReport = { mode: RunMode; at: string; rome: string; slots: { slot: string; status: SlotStatus | 'waiting' | 'would-start'; renderId: string | null; detail: string }[]; alerts: string[]; briefs: string[]; publishing: PublishReport | null; batches: BatchLine[]; archive: string | null; cleanup: string | null; /** What is at work in Google Cloud now: worth looking again in a moment. */ busy: string[] };
 
 type Choice = { kind: 'content'; from: 'selection' | 'backlog'; content: Record<string, unknown>; renderId: string } | { kind: 'wait' | 'blocked'; reason: string };
 /** Everything that is not production stays in the test lane and in the test folder of the archive. */
@@ -127,20 +137,13 @@ const message = (err: unknown) => (err instanceof Error ? err.message : String(e
 
 /** What the growth engine says to make now. A video already chosen comes first, exactly as for the daily agent. */
 export async function choose(dirs: PipelineDirs, history: History, now: Date): Promise<Choice> {
-  const plan = readJsonFile(safeJoin(dirs.catalog, 'next.json'), 4 * 1024 * 1024) as NextPlan;
+  const plan = readPlan(dirs);
   if (plan.status === 'blocked') return { kind: 'blocked', reason: `the growth engine has no valid content: ${plan.reason ?? 'no reason given'}` };
   if (plan.status === 'backlog') {
     const { unpublished, inProgress } = plan.backlog;
     const first = unpublished[0]?.renderId ?? inProgress[0]?.id;
     if (!first) return { kind: 'wait', reason: 'backlog without a video' };
-    const file = /\.json$/.test(first) ? first : history.records[first]?.sourceFile;
-    const where = file && [dirs.rendered, dirs.queue].map((d) => safeJoin(d, file)).find((f) => isRegularFile(f));
-    if (!where) return { kind: 'wait', reason: `the content file of ${first} is not here yet` };
-    const parsed = parseContentRequest(readJsonFile(where));
-    if (!parsed.ok) return { kind: 'blocked', reason: `${file}: ${parsed.errors.join('; ')}` };
-    const content = readJsonFile(where) as Record<string, unknown>;
-    // Already accepted by the checks of its own pull request; the rules look at videos that come after it.
-    return { kind: 'content', from: 'backlog', content, renderId: (await planContent(dirs, parsed.request)).renderId };
+    return known(dirs, history, first);
   }
   if (!plan.request) return { kind: 'blocked', reason: 'catalog/next.json has no request' };
   // The same checks as a pull request of the daily agent: schema, data, duplicates, editorial rules.
@@ -151,11 +154,66 @@ export async function choose(dirs: PipelineDirs, history: History, now: Date): P
   if (broken.length) return { kind: 'blocked', reason: `editorial rules: ${broken.map((v) => v.code).join(', ')}` };
   return { kind: 'content', from: 'selection', content: result.entry, renderId: result.renderId };
 }
+const readPlan = (dirs: PipelineDirs) => readJsonFile(safeJoin(dirs.catalog, 'next.json'), 4 * 1024 * 1024) as NextPlan;
+
+/** A video already chosen: its render id, or the name of its file in the queue. */
+async function known(dirs: PipelineDirs, history: History, id: string): Promise<Choice> {
+  const file = /\.json$/.test(id) ? id : history.records[id]?.sourceFile;
+  const where = file && [dirs.rendered, dirs.queue].map((d) => safeJoin(d, file)).find((f) => isRegularFile(f));
+  if (!where) return { kind: 'wait', reason: `the content file of ${id} is not here yet` };
+  const parsed = parseContentRequest(readJsonFile(where));
+  if (!parsed.ok) return { kind: 'blocked', reason: `${file}: ${parsed.errors.join('; ')}` };
+  const content = readJsonFile(where) as Record<string, unknown>;
+  // Already accepted by the checks of its own pull request; the rules look at videos that come after it.
+  return { kind: 'content', from: 'backlog', content, renderId: (await planContent(dirs, parsed.request)).renderId };
+}
+
+/** Videos the repository has already accepted (queued, being made, made) and no slot has taken, oldest first. */
+async function acceptedAndFree(dirs: PipelineDirs, history: History, plan: NextPlan, taken: ReadonlySet<string>): Promise<Choice[]> {
+  const found: Choice[] = [];
+  for (const id of [...plan.backlog.unpublished.map((b) => b.renderId), ...plan.backlog.inProgress.map((b) => b.id)]) {
+    if (taken.has(id)) continue;
+    const choice = await known(dirs, history, id);
+    if (choice.kind !== 'content' || !taken.has(choice.renderId)) found.push(choice);
+  }
+  return found;
+}
+
+/**
+ * The next free video of a daily batch: what is already accepted first, then the selections of the growth engine in their
+ * order. `taken`: the videos of the other slots. Each selection passes the checks of a queue pull request, with the ones
+ * before it already in the feed.
+ */
+export async function chooseForBatch(dirs: PipelineDirs, history: History, now: Date, taken: ReadonlySet<string>): Promise<Choice> {
+  const at = now.toISOString();
+  let plan = readPlan(dirs);
+  // Written before the engine planned whole days: the same planner, on the same state.
+  if (!plan.batch) plan = (await buildCatalog(dirs, history, at)).plan;
+  const [first] = await acceptedAndFree(dirs, history, plan, taken);
+  if (first) return first;
+  const { selections, short } = plan.batch as BatchPlan;
+  const index = selections.findIndex((s) => !taken.has(s.renderId));
+  if (index < 0) return { kind: plan.status === 'blocked' ? 'blocked' : 'wait', reason: `no other video for this day: ${short ?? 'the planned ones have a slot, the next selection comes when they are out'}` };
+  const results = await enqueueMany(dirs, selections.slice(0, index + 1).map((s) => s.request), { dryRun: true, now: () => at });
+  const result = results[index];
+  if (!result.ok) return { kind: 'blocked', reason: `the selected content is refused: ${result.errors.join('; ')}` };
+  const itemOf = (r: Extract<typeof result, { ok: true }>) => feedItemFromSocial(r.renderId, r.plan.contentId, socialMetaFor(r.plan), at);
+  const before = results.slice(0, index).flatMap((r) => (r.ok ? [itemOf(r)] : []));
+  const broken = ruleViolations(itemOf(result), buildFeed(history, at, before), GROWTH_CONFIG);
+  if (broken.length) return { kind: 'blocked', reason: `editorial rules: ${broken.map((v) => v.code).join(', ')}` };
+  return { kind: 'content', from: 'selection', content: result.entry, renderId: result.renderId };
+}
+
+/** Between two ticks of the same run it means: somebody installed another image, a new run goes on. */
+export class OtherImageError extends Error {}
 
 export class Orchestrator {
   private readonly now: () => Date;
   private history: History;
   private job: RunJob | null = null;
+  /** A job changes when one of its executions starts: it is read again before the next one. */
+  private started = false;
+  private archiving = false;
   private readonly alerts: string[] = [];
   constructor(private readonly o: OrchestratorOptions) {
     this.now = o.now ?? (() => new Date());
@@ -164,17 +222,13 @@ export class Orchestrator {
 
   async tick(): Promise<TickReport> {
     const now = this.now();
-    const { mode, google, store, log } = this.o;
+    const { mode, store, log } = this.o;
     const rome = romeTime(now);
-    const report: TickReport = { mode, at: now.toISOString(), rome: `${rome.date} ${rome.time}`, slots: [], alerts: this.alerts, briefs: [], publishing: null, archive: null, cleanup: null };
-    this.job = await google.job(google.cloud.job);
-    if (!this.job) throw new Error(`there is no Cloud Run job ${google.cloud.job}`);
-    const { commit } = installedIn(this.job);
-    // The contract of every request: it is written with the data and code that will carry it out.
-    if (commit !== this.o.commit) throw new Error(`the installed image is of commit ${commit ?? 'unknown'}, this checkout is ${this.o.commit}: requests must be written from the installed commit (cloud/infra/at-installed.sh)`);
+    const report: TickReport = { mode, at: now.toISOString(), rome: `${rome.date} ${rome.time}`, slots: [], alerts: this.alerts, briefs: [], publishing: null, batches: [], archive: null, cleanup: null, busy: [] };
+    await this.readJob();
 
     const names = (await store.list(`orchestration/${mode}/`)).map((x) => x.name);
-    const slots = recentSlots(now, ORCHESTRATOR_LIMITS.days);
+    const slots = slotsAt(now, ORCHESTRATOR_LIMITS.days, this.o.batch);
     const records = new Map<string, { record: SlotRecord; generation: string }>();
     for (const slot of slots) {
       const name = recordName(mode, slot.id);
@@ -187,6 +241,12 @@ export class Orchestrator {
       if (!saved && now < slot.from) continue;
       // Over and never seen: missed, also days later when GitHub was silent. Before the first record this was not switched on.
       if (!saved && now > slot.lastStart && (!oldest || orderOf(slot.id) < oldest)) continue;
+      // The videos are given out in the order of their hours: a day made ahead never takes the one an earlier slot still needs.
+      const first = !saved && inBatch(slot.date, this.o.batch) && slots.slice(0, slots.indexOf(slot)).find((s) => !records.has(s.id) && now <= s.lastStart);
+      if (first) {
+        report.slots.push({ slot: slot.id, status: 'waiting', renderId: null, detail: `${first.id} comes first and has no video yet` });
+        continue;
+      }
       try {
         const others = [...records].filter(([id, r]) => id !== slot.id && LIVE.includes(r.record.status)).map(([id, r]) => ({ id, renderId: r.record.renderId }));
         const line = await this.advance(slot, saved ?? null, others, (r) => records.set(slot.id, { record: r, generation: '' }));
@@ -213,6 +273,13 @@ export class Orchestrator {
         (r) => (this.alerts.push(...r.alerts), r),
         (err) => (this.alerts.push(`publishing: ${message(err)}`), null),
       );
+    if (this.o.batches && mode !== 'dry-run') {
+      const days = [...new Set(slots.map((s) => s.date))].filter((d) => inBatch(d, this.o.batch));
+      for (const date of days) {
+        const ofDay = slots.filter((s) => s.date === date).map((slot) => ({ slot, record: records.get(slot.id)?.record ?? null, waiting: report.slots.find((x) => x.slot === slot.id && x.status === 'waiting')?.detail ?? null }));
+        await this.o.batches.tick(date, ofDay, this.history, now).then(({ alerts, ...line }) => (report.batches.push(line), void this.alerts.push(...alerts)), (err) => void (err instanceof PreconditionError ? log(`${date}: another run is writing its batch`) : this.alerts.push(`${date}: batch: ${message(err)}`)));
+      }
+    }
     if (this.o.archive && mode !== 'dry-run') report.archive = await this.archive(now).catch((err) => (this.alerts.push(`archive: ${message(err)}`), message(err)));
     // Between the two videos, never next to one. Only when there is an archive: what is not in Drive is not deleted.
     if (this.o.archive && mode !== 'dry-run' && !(rome.time < '09:00' || (rome.time >= '16:00' && rome.time < '20:00')))
@@ -220,7 +287,18 @@ export class Orchestrator {
         ({ deleted, kept, recent }) => `${deleted.length} deleted, ${kept.length} older than ${CLEANUP.afterDays} days kept${kept.length ? ` (${kept[0].folder}: ${kept[0].why})` : ''}, ${recent} recent`,
         (err) => (this.alerts.push(`cleanup: ${message(err)}`), message(err)),
       );
+    report.busy = [...report.slots.filter((s) => (s.status === 'running' || s.status === 'planned') && !this.alerts.some((a) => a.startsWith(`${s.slot}: `))).map((s) => s.slot), ...(this.archiving ? ['archive'] : [])];
     return report;
+  }
+
+  private async readJob(): Promise<void> {
+    const { google } = this.o;
+    this.job = await google.job(google.cloud.job);
+    if (!this.job) throw new Error(`there is no Cloud Run job ${google.cloud.job}`);
+    const { commit } = installedIn(this.job);
+    // The contract of every request: it is written with the data and code that will carry it out.
+    if (commit !== this.o.commit) throw new OtherImageError(`the installed image is of commit ${commit ?? 'unknown'}, this checkout is ${this.o.commit}: requests must be written from the installed commit (cloud/infra/at-installed.sh)`);
+    this.started = false;
   }
 
   // --- one slot -------------------------------------------------------------------
@@ -240,9 +318,12 @@ export class Orchestrator {
       if (status === 'failed' || status === 'missed') this.alerts.push(`${slot.id}: ${status}, ${detail}`);
     };
 
-    // 1. Which video. Chosen once: from here on the slot never changes its content.
+    const batch = inBatch(slot.date, this.o.batch);
+    const taken = new Set(others.flatMap((x) => (x.renderId ? [x.renderId] : [])));
+
+    // 1. Which video. Chosen once: from here on the slot never changes its content (but see 1b).
     if (!saved) {
-      const choice = now > slot.lastStart ? { kind: 'wait' as const, reason: 'nothing could be started in time' } : await choose(dirs, this.history, now);
+      const choice = now > slot.lastStart ? { kind: 'wait' as const, reason: 'nothing could be started in time' } : await (batch ? chooseForBatch(dirs, this.history, now, taken) : choose(dirs, this.history, now));
       const twice = choice.kind === 'content' && others.find((x) => x.renderId === choice.renderId);
       const why = choice.kind !== 'content' ? choice.reason : twice ? `${choice.renderId} is already the video of ${twice.id}: waiting for the next selection` : null;
       if (choice.kind !== 'content' || why) {
@@ -257,7 +338,18 @@ export class Orchestrator {
       const request = await this.request(slot, choice.content);
       if (mode === 'dry-run') return { status: 'would-start', renderId: request.renderId, detail: `${choice.from}: ${request.requestId} on ${this.o.commit.slice(0, 12)}, to publish at ${slot.publish.toISOString()}` };
       await this.writeRequest(request);
-      await save('planned', `${choice.from}: ${request.renderId}`, { chosenFrom: choice.from, content: choice.content, ...identity(request) });
+      await save('planned', `${choice.from}: ${request.renderId}`, { chosenFrom: choice.from, content: choice.content, ...(batch && { batch }), ...identity(request) });
+    }
+
+    // 1b. A day made ahead of time is chosen before its pull request exists. If the repository then accepts another video, that
+    // one is right: only what is in the queue can have receipts. Nothing of ours was published, because it was never queued.
+    if (saved && record.batch && mode === 'production' && now <= slot.lastStart && ['planned', 'running', 'rendered', 'ready'].includes(record.status) && !this.history.records[record.renderId!]) {
+      const instead = (await acceptedAndFree(dirs, this.history, readPlan(dirs), new Set([...taken, record.renderId!]))).find((c) => c.kind === 'content');
+      if (instead?.kind === 'content') {
+        const request = await this.request(slot, instead.content);
+        await this.writeRequest(request);
+        await save('planned', `${instead.renderId} was queued in place of ${record.renderId}`, { chosenFrom: 'backlog', content: instead.content, ...identity(request), executions: [], attemptsBefore: 0, replaced: [...(record.replaced ?? []), record.renderId!] });
+      }
     }
 
     // 2. Is it made? The results say so, whoever made them.
@@ -284,6 +376,14 @@ export class Orchestrator {
       if (count('published') === PLATFORMS.length) await save('published', 'on all platforms, from the receipts');
       else if (count('scheduled') + count('published') > 0 && record.status === 'ready') await save('scheduled', `${count('scheduled')} scheduled, ${count('published')} published, from the receipts`);
       if (this.o.archive && count('scheduled') + count('published') === PLATFORMS.length) await this.archiveReceipts(slot, record.renderId!);
+    }
+    // 5. Its hour is over and it is surely out nowhere: the slot is lost, the video is free for another one. "Surely" = nobody was
+    // ever given a manifest, or the receipts say it failed. Handed over and no word at all could be a post without its receipts.
+    if (record.status === 'ready' && mode === 'production' && now > slot.publish) {
+      const saved5 = await store.read(stateName(mode, slot.id));
+      const publishing = saved5 && (JSON.parse(saved5.text) as PublishingState);
+      const failed = now4 ? PLATFORMS.filter((p) => platformState(now4, p) === 'failed') : [];
+      if (publishing && (!publishing.manifest || (publishing.publisher === 'connector' && failed.length))) await save('missed', failed.length ? `not published: failed on ${failed.join(', ')}` : `never handed over: ${publishing.detail}`);
     }
     return line();
   }
@@ -337,9 +437,11 @@ export class Orchestrator {
     // Written down before asking: if the answer is lost, the next tick knows that something may be running.
     const askedAt = now.toISOString();
     const before = record.executions;
+    if (this.started) await this.readJob();
     await save('running', 'asking Cloud Run', { executions: [...before, { name: null, askedAt }] });
     try {
       const name = await google.start(this.job!, { args: ['run', '--request', requestId, ...(attemptsBefore ? ['--attempts-before', String(attemptsBefore)] : [])] });
+      this.started = true;
       await save('running', name, { executions: [...before, { name, askedAt }] });
     } catch (err) {
       // Refused: surely nothing is running. Anything else could have started, and stays written as such.
@@ -391,8 +493,11 @@ export class Orchestrator {
     const job = await google.job(google.cloud.archiveJob, { mayBeHidden: true });
     if (!job) return `${left.due} to do, but there is no job ${google.cloud.archiveJob}, or no role on it (infra/setup-automation.sh)`;
     const last = job.latestCreatedExecution as { createTime?: string; completionTime?: string } | undefined;
-    if (last?.createTime && (!last.completionTime || (!left.urgent && now.getTime() - Date.parse(last.createTime) < 30 * 60_000))) return `${left.due} to do, an archive run is recent`;
-    return `${left.due} to do: ${await google.start(job)}`;
+    if (last?.createTime && !last.completionTime) this.archiving = true;
+    if (last?.createTime && (!last.completionTime || (!(left.urgent || (this.o.batch && left.videos)) && now.getTime() - Date.parse(last.createTime) < 30 * 60_000))) return `${left.due} to do, an archive run is recent`;
+    const name = await google.start(job);
+    this.archiving = true;
+    return `${left.due} to do: ${name}`;
   }
 }
 

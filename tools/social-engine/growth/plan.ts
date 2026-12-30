@@ -6,6 +6,7 @@ import { chooseCta } from './ctas';
 import { buildFeed, feedItemOf, inFeed, type FeedItem } from './feed';
 import { chooseHook, type HookRole } from './hooks';
 import { buildPerformance, estimate, type PerformanceReport } from './performance';
+import { parseContentId } from '../pipeline/ids';
 import { createRng } from './rng';
 import { candidatesFromCatalog, selectNext, type Candidate, type Selection, type SelectionTrace } from './selector';
 
@@ -32,6 +33,21 @@ export type PlanBacklog = {
   unfinished: { renderId: string; missing: Platform[] }[];
   /** Queued / rendering videos (history) and queue files waiting for the Social render workflow. */
   inProgress: { id: string; state: 'queued' | 'rendering' | 'queue-file' }[];
+};
+
+type Pick = NonNullable<NextPlan['pick']>;
+/** One video of a daily batch that is not made yet: `request` is copied into the queue as it is. */
+export type BatchSelection = Pick & { request: Record<string, unknown> };
+/**
+ * What the next daily batch is made of. The videos already made and not published come first (`backlog`, oldest first) and
+ * take a place each; `selections` fill the places left, in order: the second was chosen knowing the first.
+ */
+export type BatchPlan = {
+  size: number;
+  backlog: string[];
+  selections: BatchSelection[];
+  /** Why there are fewer videos than places; null = every place has one. */
+  short: string | null;
 };
 
 export type NextPlan = {
@@ -68,6 +84,8 @@ export type NextPlan = {
   eligible: number;
   /** Machine-readable explanation of the decision (null when the selector didn't run: backlog). */
   trace: SelectionTrace | null;
+  /** The whole day, for the daily batch (V3). Missing in the files written before it existed. */
+  batch?: BatchPlan;
 };
 
 /** What must be published / finished before a NEW video is selected (backlog first, no duplicates). */
@@ -113,7 +131,7 @@ function hookRole(c: Candidate): HookRole {
   return c.part === c.partCount ? 'last' : 'continuation';
 }
 
-export function planNext(args: {
+type PlanInput = {
   catalog: Catalog;
   history: History;
   performance: PerformanceReport;
@@ -124,12 +142,49 @@ export function planNext(args: {
   queueFiles?: readonly string[];
   analytics?: AnalyticsStatus;
   config?: GrowthConfig;
-}): { plan: NextPlan; selection: Selection | null } {
+};
+
+/** The next video, and the one after it with the first already taken: same candidates, rules, scores and banks. */
+export function planNext(args: PlanInput): { plan: NextPlan; selection: Selection | null } {
+  const config = args.config ?? GROWTH_CONFIG;
+  const first = planOne(args);
+  const { plan } = first;
+  const { unpublished, inProgress } = plan.backlog;
+  const batch: BatchPlan = { size: config.videosPerBatch, backlog: unpublished.map((b) => b.renderId), selections: [], short: null };
+  // What is being made is not in the feed with all its facts yet: nothing is chosen on top of it.
+  if (inProgress.length) batch.short = plan.reason ?? 'a render is in progress';
+  else {
+    const reserved = [...(args.extraFeed ?? [])];
+    for (let places = config.videosPerBatch - unpublished.length; places > 0; places--) {
+      const next = plan.status !== 'backlog' && !batch.selections.length ? plan : planOne({ ...args, extraFeed: reserved, overBacklog: true }).plan;
+      if (next.status !== 'ready' || !next.pick || !next.request) {
+        batch.short = next.reason ?? 'no valid content';
+        break;
+      }
+      batch.selections.push({ ...next.pick, request: next.request });
+      reserved.push(reservedItem(next.pick, next.request, args.now));
+    }
+  }
+  return { ...first, plan: { ...plan, batch } };
+}
+
+/** A chosen video as the feed will show it once it is queued. */
+function reservedItem(pick: Pick, request: Record<string, unknown>, now: string): FeedItem {
+  const { template, anime, subject, segment } = parseContentId(pick.contentId);
+  const said = (key: string) => (typeof request[key] === 'string' ? (request[key] as string) : null);
+  return {
+    renderId: pick.renderId, contentId: pick.contentId, contentType: pick.contentType, animes: pick.animes, characters: pick.characters,
+    seriesId: segment ? `${template}:${anime}:${subject}` : null, part: pick.part, partCount: pick.partCount,
+    hookType: said('hookType'), hookId: said('hookId'), ctaType: said('ctaType'), durationSeconds: null, createdAt: now, state: 'queued',
+  };
+}
+
+function planOne(args: PlanInput & { /** Choose although a finished video waits: it is in the feed, and has its own place in the batch. */ overBacklog?: boolean }): { plan: NextPlan; selection: Selection | null } {
   const config = args.config ?? GROWTH_CONFIG;
   const feed = buildFeed(args.history, args.now, args.extraFeed ?? [], config);
   const backlog = planBacklog(args.history, args.now, args.queueFiles ?? [], config);
   const analytics: AnalyticsStatus = args.analytics ?? { status: args.performance.samples ? 'ok' : 'empty', posts: args.performance.samples, error: null };
-  const taken = new Set(Object.values(args.history.records).filter((r) => r.renderStatus !== 'failed').map((r) => r.renderId));
+  const taken = new Set([...Object.values(args.history.records).filter((r) => r.renderStatus !== 'failed').map((r) => r.renderId), ...(args.extraFeed ?? []).map((f) => f.renderId)]);
   const candidates = candidatesFromCatalog(args.catalog, taken, config);
   const base = {
     schemaVersion: 1 as const,
@@ -147,7 +202,7 @@ export function planNext(args: {
     analytics,
     backlog,
   };
-  if (backlog.unpublished.length || backlog.inProgress.length) {
+  if (!args.overBacklog && (backlog.unpublished.length || backlog.inProgress.length)) {
     // BACKLOG FIRST: an unpublished render IS today's video; a pending render must finish. No new selection.
     const reason = backlog.unpublished.length
       ? `publish the existing render first: ${backlog.unpublished.map((b) => b.renderId).join(', ')} (it counts as today's video; no new content)`
@@ -220,8 +275,16 @@ export const PLAN_COPIED_FIELDS = ['locale', 'hook', 'hookType', 'hookId', 'cta'
  */
 export function planMismatch(plan: NextPlan, renderId: string, raw: Record<string, unknown>): string | null {
   if (plan.status !== 'ready' || !plan.pick || !plan.request) return `the growth plan is "${plan.status}"${plan.reason ? `: ${plan.reason}` : ''} — no new content may be queued`;
-  if (plan.pick.renderId !== renderId) return `the growth engine selected ${plan.pick.renderId}, not ${renderId}`;
-  const request = plan.request;
+  return selectionMismatch(plan.pick.renderId, plan.request, renderId, raw);
+}
+/** The same question for the video at place `index` of a daily batch: the videos before it must be queued with it. */
+export function batchMismatch(plan: NextPlan, index: number, renderId: string, raw: Record<string, unknown>): string | null {
+  const wanted = plan.batch?.selections[index];
+  if (!wanted) return `the batch of the growth plan has ${plan.batch?.selections.length ?? 0} new video(s)${plan.batch?.short ? `: ${plan.batch.short}` : ''}`;
+  return selectionMismatch(wanted.renderId, wanted.request, renderId, raw);
+}
+function selectionMismatch(selected: string, request: Record<string, unknown>, renderId: string, raw: Record<string, unknown>): string | null {
+  if (selected !== renderId) return `the growth engine selected ${selected}, not ${renderId}`;
   const norm = (v: unknown) => (v === undefined ? null : JSON.stringify(v));
   const diff = PLAN_COPIED_FIELDS.filter((f) => norm(request[f]) !== norm(raw[f]));
   if (diff.length) return `fields differ from the plan request: ${diff.join(', ')} (copy catalog/next.json "request" verbatim)`;

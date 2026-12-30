@@ -27,7 +27,7 @@ const job = (name: string, completionStatus = 'EXECUTION_SUCCEEDED') => ({ name,
 const report = (requestId: string, status: string) => ({ requestId, status }) as Facts['reportsToday'][number];
 const facts = (extra: Partial<Facts> = {}): Facts => ({
   now: new Date(`${DAY}T07:00:00Z`), mode: 'production', publisher: 'metricool-api', archiveOn: true, slots: [], history: historyOf(recordOf(RENDER)), tick: { alerts: [], publishing: null }, tickError: null, lastTickAt: `${DAY}T06:40:00Z`,
-  jobs: [job('social-media'), job('social-archive')], archive: { total: 0, due: 0, urgent: false, stuck: [], oldest: null }, archiveReport: null, reportsToday: [], runsPerDay: 20, backlog: 0,
+  jobs: [job('social-media'), job('social-archive')], archive: { total: 0, due: 0, urgent: false, videos: false, stuck: [], oldest: null }, archiveReport: null, reportsToday: [], runsPerDay: 20, backlog: 0,
   usage: { vcpuSeconds: 28_000, vcpuLimit: 60_000, projectedUsd: 1.3, budgetUsd: 3, bucketGib: 2.6, bucketLimitGib: 10 }, bucketGibBefore: 2.5, drive: { usedBytes: 5, limitBytes: 15 }, workflows: [], workflowsError: null, ...extra,
 });
 const slot = (record: Partial<SlotRecord> | null, publishing: Partial<PublishingState> | null = null, handoff: object | null = { video: { validation: 'SUCCESS' }, cover: {} }): SlotFacts => ({ slot: slotOf(DAY, 'morning'), record: record && ({ renderId: RENDER, detail: 'because', executions: [{}], ...record } as SlotRecord), handoff: handoff as SlotFacts['handoff'], publishing: publishing && ({ detail: 'because', publisher: 'metricool-api', receipts: [], targets: {}, manifest: null, alerted: [], ...publishing } as PublishingState) });
@@ -73,8 +73,8 @@ await test('every trouble asked for has its finding, and says whether it repairs
     ['Drive permission', { archiveReport: { needsPerson: 'Google no longer accepts the permission given to Drive' } as Facts['archiveReport'] }, 'drive-permission critical person'],
     ['Drive full', { archiveReport: { needsPerson: 'no space left in Google Drive' } as Facts['archiveReport'] }, 'drive-full critical person'],
     ['Drive nearly full', { drive: { usedBytes: 14, limitBytes: 15 } }, 'drive-nearly-full warning person'],
-    ['files given up', { archive: { total: 1, due: 0, urgent: false, stuck: [{ name: 'a', lastError: 'b' } as ArchiveItem], oldest: `${DAY}T06:00:00Z` } }, 'archive-stuck warning person'],
-    ['files late', { archive: { total: 9, due: 9, urgent: false, stuck: [], oldest: '2027-01-13T06:00:00Z' } }, 'archive-late warning automatic'],
+    ['files given up', { archive: { total: 1, due: 0, urgent: false, videos: false, stuck: [{ name: 'a', lastError: 'b' } as ArchiveItem], oldest: `${DAY}T06:00:00Z` } }, 'archive-stuck warning person'],
+    ['files late', { archive: { total: 9, due: 9, urgent: false, videos: false, stuck: [], oldest: '2027-01-13T06:00:00Z' } }, 'archive-late warning automatic'],
     ['Cloud Run failed', { jobs: [job('social-media'), job('social-archive', 'EXECUTION_FAILED')] }, 'execution-failed warning automatic'],
     ['job gone', { jobs: [{ name: 'social-media', job: null }, job('social-archive')] }, 'job-missing critical person'],
     ['workflow failed', { workflows: [{ workflow: 'social-render.yml', conclusion: 'failure', at: 'x', url: 'https://github.com/x' }] }, 'workflow-failed warning person'],
@@ -142,7 +142,7 @@ const world = () => {
   g.addJob('social-media', 1);
   g.addJob('social-archive', 1);
   const store = new FolderStore(path.join(root, 'store'));
-  const tick: TickReport = { mode: 'shadow', at: '', rome: '', slots: [], alerts: [], briefs: [], publishing: null, archive: null, cleanup: null };
+  const tick: TickReport = { mode: 'shadow', at: '', rome: '', slots: [], alerts: [], briefs: [], publishing: null, batches: [], archive: null, cleanup: null, busy: [] };
   const run = (when: string, extra: Partial<ConstructorParameters<typeof Monitor>[0]> = {}, alerts: string[] = [], error: string | null = null) => new Monitor({ mode: 'shadow', publisher: 'off', archive: true, dirs, store, google: g.google, workflows: async () => [], log: () => undefined, now: () => new Date(when), ...extra }).run(error ? null : { ...tick, alerts }, error);
   const state = async () => JSON.parse((await store.read(monitorName('shadow')))!.text) as MonitorState;
   return { ...g, store, run, state };

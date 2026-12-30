@@ -30,6 +30,8 @@ Permanent rules:
   `docs/SOCIAL_CLOUD_AGENTS.md`, monitoring in `docs/SOCIAL_CLOUD_READINESS.md`) and holds the ONE
   adapter of the Metricool API, `metricool.ts`: off by default, no account and no token in the repository. It never writes
   the social state. `SOCIAL_CLOUD_ORCHESTRATE=production` and `SOCIAL_CLOUD_PUBLISH` are switched on by the owner only.
+  Daily batch V3 (`docs/SOCIAL_CLOUD_BATCH.md`): `SOCIAL_CLOUD_BATCH_FROM` is set by the owner only; new behaviour reaches the
+  orchestrator as environment, never as a new CLI option (an older installed image would refuse it).
   End-to-end tests by hand (`cloud/e2e/`, `docs/SOCIAL_CLOUD_E2E.md`): publishing only simulated, writes only through `TestStore`
   (deletes only in `clean.ts`), never a way to `metricool.ts`.
 - **Agent-ready JSON**: requests follow `docs/SOCIAL_AGENT_CONTRACT.md`; the JSON Schemas are generated from the TS
@@ -40,7 +42,7 @@ Permanent rules:
   `platforms[]`; a render × platform is never scheduled twice. History is required and versioned; duplicates are
   rejected by render id (a new edition needs a `variant`; `allowRerender` is human-only).
 - **The growth engine is the ONLY selector** (`planNext`): agents and workflows execute `catalog/next.json`
-  (`ready | backlog | blocked`); editorial rotation rules are HARD and run before scoring; every decision carries a
+  (`ready | backlog | blocked`; `batch` = the videos of a day, chosen one knowing the other); editorial rotation rules are HARD and run before scoring; every decision carries a
   secret-free `SelectionTrace`; missing analytics = cold start, never a blocker. Knobs only in `growth/config.ts`.
 - **Deterministic rendering**: compositions are pure functions of (data, frame); no randomness, network assets,
   official artwork or copyrighted music; fonts only from bundled `@fontsource`. Templates only in `templates/registry.ts`;
