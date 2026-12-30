@@ -9892,6 +9892,90 @@
         }
       ]
     },
+    "character-versus:hunterxhunter:killua-zoldyck-vs-onepiece-monkey-d-luffy@en": {
+      "renderId": "character-versus:hunterxhunter:killua-zoldyck-vs-onepiece-monkey-d-luffy@en",
+      "contentId": "character-versus:hunterxhunter:killua-zoldyck-vs-onepiece-monkey-d-luffy",
+      "template": "characterVersus",
+      "anime": "hunterxhunter",
+      "subject": "killua-zoldyck-vs-onepiece-monkey-d-luffy",
+      "locale": "en",
+      "variant": null,
+      "segment": null,
+      "segmentFingerprint": null,
+      "createdAt": "2026-12-30T05:08:13.421Z",
+      "updatedAt": "2026-12-30T05:08:56.472Z",
+      "renderStatus": "rendered",
+      "renderedAt": "2026-12-30T05:08:56.472Z",
+      "outputFile": "tools/social-engine/output/hunterxhunter_killua-zoldyck-vs-onepiece-monkey-d-luffy_character-versus_en.mp4",
+      "manifestFile": "tools/social-engine/output/hunterxhunter_killua-zoldyck-vs-onepiece-monkey-d-luffy_character-versus_en.manifest.json",
+      "sourceFile": "0115-hunterxhunter_killua-zoldyck-vs-onepiece-monkey-d-luffy_character-versus_en.json",
+      "durationSeconds": 22,
+      "attempts": 1,
+      "lastError": null,
+      "artifact": {
+        "name": "animapverse-social-render-52684173446-1",
+        "runId": "52684173446",
+        "runAttempt": "1",
+        "runUrl": "https://github.com/LucaSartorio/MindMapsAnime/actions/runs/52684173446",
+        "video": "videos/hunterxhunter_killua-zoldyck-vs-onepiece-monkey-d-luffy_character-versus_en.mp4",
+        "manifest": "manifests/hunterxhunter_killua-zoldyck-vs-onepiece-monkey-d-luffy_character-versus_en.manifest.json",
+        "sha256": "50aae612aac046eed572a895142f3cb7ce31a8f05354166dfe2496f9c1ffb075",
+        "cover": "covers/hunterxhunter_killua-zoldyck-vs-onepiece-monkey-d-luffy_character-versus_en.cover.png",
+        "expiresAt": "2027-01-29T05:08:56.472Z"
+      },
+      "social": {
+        "contentType": "character-versus",
+        "animes": [
+          "hunterxhunter",
+          "onepiece"
+        ],
+        "characters": [
+          "hunterxhunter:killua-zoldyck",
+          "onepiece:monkey-d-luffy"
+        ],
+        "characterNames": [
+          "Killua Zoldyck",
+          "Monkey D. Luffy"
+        ],
+        "part": null,
+        "partCount": null,
+        "hookType": "versus",
+        "hookId": "cv-versus-2",
+        "hook": "Killua Zoldyck vs Monkey D. Luffy: whose journey is bigger?",
+        "ctaType": "comment-pick-side",
+        "cta": "Killua Zoldyck or Monkey D. Luffy? Tell us.",
+        "durationSeconds": 22,
+        "selection": {
+          "mode": "coldstart",
+          "score": 91.49,
+          "seed": "feed109:guess-character:naruto:obito-uchiha@en:samples0"
+        },
+        "platformMetadata": {
+          "instagramCaption": "Killua Zoldyck vs Monkey D. Luffy: whose journey is bigger?\n\nKillua Zoldyck (Hunter x Hunter) vs Monkey D. Luffy (One Piece): who visited more places on the map?\n\nKillua Zoldyck or Monkey D. Luffy? Pick a side 👇\n\nSave it for your next rewatch.\n\n#hunterxhunter #hxh #onepiece #killuazoldyck #monkeydluffy #anime #animemap #AniMapVerse",
+          "tiktokCaption": "Killua Zoldyck vs Monkey D. Luffy: whose journey is bigger? Killua Zoldyck or Monkey D. Luffy? Pick a side 👇 #hunterxhunter #hxh #onepiece #killuazoldyck #monkeydluffy",
+          "youtubeTitle": "Killua Zoldyck vs Monkey D. Luffy: Who Travelled More? 🎣",
+          "youtubeDescription": "Killua Zoldyck vs Monkey D. Luffy: whose journey is bigger?\n\nKillua Zoldyck (Hunter x Hunter) vs Monkey D. Luffy (One Piece): who visited more places on the map?\n\nKillua Zoldyck or Monkey D. Luffy? Pick a side 👇\n\nInteractive map: https://animapverse.com\n\n#hunterxhunter #hxh #onepiece",
+          "facebookCaption": "Killua Zoldyck vs Monkey D. Luffy: whose journey is bigger?\n\nKillua Zoldyck (Hunter x Hunter) vs Monkey D. Luffy (One Piece): who visited more places on the map?\n\nKillua Zoldyck or Monkey D. Luffy? Pick a side 👇\n\nInteractive map: https://animapverse.com",
+          "hashtags": [
+            "#hunterxhunter",
+            "#hxh",
+            "#onepiece",
+            "#killuazoldyck",
+            "#monkeydluffy",
+            "#anime",
+            "#animemap",
+            "#AniMapVerse"
+          ],
+          "youtube": {
+            "madeForKids": false
+          },
+          "madeForKids": false
+        }
+      },
+      "publicationStatus": "notPublished",
+      "publishedAt": null,
+      "platforms": []
+    },
     "character-versus:hunterxhunter:kurapika-vs-blackclover-yami-sukehiro@en": {
       "renderId": "character-versus:hunterxhunter:kurapika-vs-blackclover-yami-sukehiro@en",
       "contentId": "character-versus:hunterxhunter:kurapika-vs-blackclover-yami-sukehiro",

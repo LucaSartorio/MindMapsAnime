@@ -1,19 +1,8 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-29T16:30:31.511Z",
-  "status": "ready",
+  "generatedAt": "2026-12-30T05:08:57.366Z",
+  "status": "backlog",
   "feedTail": [
-    {
-      "renderId": "character-journey:naruto:sakura-haruno:part-02@en",
-      "contentType": "character-journey",
-      "animes": [
-        "naruto"
-      ],
-      "characters": [
-        "naruto:sakura-haruno"
-      ],
-      "part": 2
-    },
     {
       "renderId": "character-versus:dragonball:piccolo-vs-blackclover-asta@en",
       "contentType": "character-versus",
@@ -72,6 +61,19 @@
         "naruto:obito-uchiha"
       ],
       "part": null
+    },
+    {
+      "renderId": "character-versus:hunterxhunter:killua-zoldyck-vs-onepiece-monkey-d-luffy@en",
+      "contentType": "character-versus",
+      "animes": [
+        "hunterxhunter",
+        "onepiece"
+      ],
+      "characters": [
+        "hunterxhunter:killua-zoldyck",
+        "onepiece:monkey-d-luffy"
+      ],
+      "part": null
     }
   ],
   "rules": {
@@ -92,506 +94,28 @@
     "error": null
   },
   "backlog": {
-    "unpublished": [],
+    "unpublished": [
+      {
+        "renderId": "character-versus:hunterxhunter:killua-zoldyck-vs-onepiece-monkey-d-luffy@en",
+        "contentType": "character-versus",
+        "renderedAt": "2026-12-30T05:08:56.472Z",
+        "missing": [
+          "instagram",
+          "facebook",
+          "tiktok",
+          "youtube"
+        ]
+      }
+    ],
     "unfinished": [],
     "inProgress": []
   },
   "mode": "coldstart",
-  "seed": "feed109:guess-character:naruto:obito-uchiha@en:samples0",
-  "rejected": {
-    "JOURNEY_PART_ORDER": 29,
-    "MAX_SAME_CHARACTER_STREAK": 21,
-    "JOURNEY_PART_SPACING": 1
-  },
-  "considered": 711,
-  "trace": {
-    "traceVersion": 1,
-    "mode": "coldstart",
-    "seed": "feed109:guess-character:naruto:obito-uchiha@en:samples0",
-    "analytics": {
-      "coldStart": true,
-      "samples": 0,
-      "contents": 0,
-      "minimumSamples": 8
-    },
-    "recent": [
-      {
-        "renderId": "character-journey:naruto:sakura-haruno:part-02@en",
-        "contentType": "character-journey",
-        "animes": [
-          "naruto"
-        ],
-        "characters": [
-          "naruto:sakura-haruno"
-        ]
-      },
-      {
-        "renderId": "character-versus:dragonball:piccolo-vs-blackclover-asta@en",
-        "contentType": "character-versus",
-        "animes": [
-          "dragonball",
-          "blackclover"
-        ],
-        "characters": [
-          "dragonball:piccolo",
-          "blackclover:asta"
-        ]
-      },
-      {
-        "renderId": "character-journey:sololeveling:sung-jinwoo@en",
-        "contentType": "character-journey",
-        "animes": [
-          "sololeveling"
-        ],
-        "characters": [
-          "sololeveling:sung-jinwoo"
-        ]
-      },
-      {
-        "renderId": "character-versus:onepiece:roronoa-zoro-vs-fullmetalalchemist-alphonse-elric@en",
-        "contentType": "character-versus",
-        "animes": [
-          "onepiece",
-          "fullmetalalchemist"
-        ],
-        "characters": [
-          "onepiece:roronoa-zoro",
-          "fullmetalalchemist:alphonse-elric"
-        ]
-      },
-      {
-        "renderId": "character-journey:bleach:uryu-ishida:part-01@en",
-        "contentType": "character-journey",
-        "animes": [
-          "bleach"
-        ],
-        "characters": [
-          "bleach:uryu-ishida"
-        ]
-      },
-      {
-        "renderId": "guess-character:naruto:obito-uchiha@en",
-        "contentType": "guess-character",
-        "animes": [
-          "naruto"
-        ],
-        "characters": [
-          "naruto:obito-uchiha"
-        ]
-      }
-    ],
-    "constraints": {
-      "sameAnimeStreak": {
-        "animes": [
-          "naruto"
-        ],
-        "length": 1
-      },
-      "forcedAnimeRotation": false,
-      "blockedAnimes": [],
-      "blockedCharacters": [
-        "naruto:obito-uchiha"
-      ],
-      "characterCooldown": [
-        "naruto:sakura-haruno",
-        "dragonball:piccolo",
-        "blackclover:asta",
-        "sololeveling:sung-jinwoo",
-        "onepiece:roronoa-zoro",
-        "fullmetalalchemist:alphonse-elric",
-        "bleach:uryu-ishida",
-        "naruto:obito-uchiha"
-      ],
-      "contentTypeStreak": {
-        "contentType": "guess-character",
-        "length": 1
-      }
-    },
-    "hardRulesTriggered": {
-      "JOURNEY_PART_ORDER": 29,
-      "MAX_SAME_CHARACTER_STREAK": 21,
-      "JOURNEY_PART_SPACING": 1
-    },
-    "candidates": {
-      "considered": 711,
-      "eligible": 661,
-      "byContentType": {
-        "character-journey": {
-          "considered": 401,
-          "eligible": 370
-        },
-        "guess-character": {
-          "considered": 65,
-          "eligible": 65
-        },
-        "character-versus": {
-          "considered": 245,
-          "eligible": 226
-        }
-      }
-    },
-    "excluded": [
-      {
-        "renderId": "character-journey:naruto:obito-uchiha:part-01@en",
-        "contentType": "character-journey",
-        "animes": [
-          "naruto"
-        ],
-        "characters": [
-          "naruto:obito-uchiha"
-        ],
-        "reasons": [
-          "MAX_SAME_CHARACTER_STREAK"
-        ],
-        "messages": [
-          "character streak: naruto:obito-uchiha is in the last 1 item(s) (max 1)"
-        ],
-        "potentialScore": 62
-      },
-      {
-        "renderId": "character-journey:naruto:obito-uchiha:part-02@en",
-        "contentType": "character-journey",
-        "animes": [
-          "naruto"
-        ],
-        "characters": [
-          "naruto:obito-uchiha"
-        ],
-        "reasons": [
-          "JOURNEY_PART_ORDER",
-          "MAX_SAME_CHARACTER_STREAK"
-        ],
-        "messages": [
-          "sequence: Part 2 before Part 1 (never publish parts out of order)",
-          "character streak: naruto:obito-uchiha is in the last 1 item(s) (max 1)"
-        ],
-        "potentialScore": 62
-      },
-      {
-        "renderId": "character-versus:naruto:obito-uchiha-vs-attackontitan-mikasa-ackerman@en",
-        "contentType": "character-versus",
-        "animes": [
-          "naruto",
-          "attackontitan"
-        ],
-        "characters": [
-          "naruto:obito-uchiha",
-          "attackontitan:mikasa-ackerman"
-        ],
-        "reasons": [
-          "MAX_SAME_CHARACTER_STREAK"
-        ],
-        "messages": [
-          "character streak: naruto:obito-uchiha is in the last 1 item(s) (max 1)"
-        ],
-        "potentialScore": 62
-      },
-      {
-        "renderId": "character-versus:naruto:obito-uchiha-vs-attackontitan-reiner-braun@en",
-        "contentType": "character-versus",
-        "animes": [
-          "naruto",
-          "attackontitan"
-        ],
-        "characters": [
-          "naruto:obito-uchiha",
-          "attackontitan:reiner-braun"
-        ],
-        "reasons": [
-          "MAX_SAME_CHARACTER_STREAK"
-        ],
-        "messages": [
-          "character streak: naruto:obito-uchiha is in the last 1 item(s) (max 1)"
-        ],
-        "potentialScore": 62
-      },
-      {
-        "renderId": "character-versus:naruto:obito-uchiha-vs-blackclover-asta@en",
-        "contentType": "character-versus",
-        "animes": [
-          "naruto",
-          "blackclover"
-        ],
-        "characters": [
-          "naruto:obito-uchiha",
-          "blackclover:asta"
-        ],
-        "reasons": [
-          "MAX_SAME_CHARACTER_STREAK"
-        ],
-        "messages": [
-          "character streak: naruto:obito-uchiha is in the last 1 item(s) (max 1)"
-        ],
-        "potentialScore": 62
-      },
-      {
-        "renderId": "character-versus:naruto:obito-uchiha-vs-blackclover-noelle-silva@en",
-        "contentType": "character-versus",
-        "animes": [
-          "naruto",
-          "blackclover"
-        ],
-        "characters": [
-          "naruto:obito-uchiha",
-          "blackclover:noelle-silva"
-        ],
-        "reasons": [
-          "MAX_SAME_CHARACTER_STREAK"
-        ],
-        "messages": [
-          "character streak: naruto:obito-uchiha is in the last 1 item(s) (max 1)"
-        ],
-        "potentialScore": 62
-      },
-      {
-        "renderId": "character-versus:naruto:obito-uchiha-vs-blackclover-yami-sukehiro@en",
-        "contentType": "character-versus",
-        "animes": [
-          "naruto",
-          "blackclover"
-        ],
-        "characters": [
-          "naruto:obito-uchiha",
-          "blackclover:yami-sukehiro"
-        ],
-        "reasons": [
-          "MAX_SAME_CHARACTER_STREAK"
-        ],
-        "messages": [
-          "character streak: naruto:obito-uchiha is in the last 1 item(s) (max 1)"
-        ],
-        "potentialScore": 62
-      },
-      {
-        "renderId": "character-versus:naruto:obito-uchiha-vs-bleach-ichigo-kurosaki@en",
-        "contentType": "character-versus",
-        "animes": [
-          "naruto",
-          "bleach"
-        ],
-        "characters": [
-          "naruto:obito-uchiha",
-          "bleach:ichigo-kurosaki"
-        ],
-        "reasons": [
-          "MAX_SAME_CHARACTER_STREAK"
-        ],
-        "messages": [
-          "character streak: naruto:obito-uchiha is in the last 1 item(s) (max 1)"
-        ],
-        "potentialScore": 62
-      },
-      {
-        "renderId": "character-versus:naruto:obito-uchiha-vs-bleach-rukia-kuchiki@en",
-        "contentType": "character-versus",
-        "animes": [
-          "naruto",
-          "bleach"
-        ],
-        "characters": [
-          "naruto:obito-uchiha",
-          "bleach:rukia-kuchiki"
-        ],
-        "reasons": [
-          "MAX_SAME_CHARACTER_STREAK"
-        ],
-        "messages": [
-          "character streak: naruto:obito-uchiha is in the last 1 item(s) (max 1)"
-        ],
-        "potentialScore": 62
-      },
-      {
-        "renderId": "character-versus:naruto:obito-uchiha-vs-dragonball-goku@en",
-        "contentType": "character-versus",
-        "animes": [
-          "naruto",
-          "dragonball"
-        ],
-        "characters": [
-          "naruto:obito-uchiha",
-          "dragonball:goku"
-        ],
-        "reasons": [
-          "MAX_SAME_CHARACTER_STREAK"
-        ],
-        "messages": [
-          "character streak: naruto:obito-uchiha is in the last 1 item(s) (max 1)"
-        ],
-        "potentialScore": 62
-      }
-    ],
-    "status": "selected",
-    "selectedId": "character-versus:hunterxhunter:killua-zoldyck-vs-onepiece-monkey-d-luffy",
-    "renderId": "character-versus:hunterxhunter:killua-zoldyck-vs-onepiece-monkey-d-luffy@en",
-    "contentType": "character-versus",
-    "animes": [
-      "hunterxhunter",
-      "onepiece"
-    ],
-    "characters": [
-      "hunterxhunter:killua-zoldyck",
-      "onepiece:monkey-d-luffy"
-    ],
-    "score": 91.49,
-    "base": 79.49,
-    "reasons": [
-      "coldstart: novelty +23.5, jitter +6.0",
-      "+12 main character"
-    ],
-    "ranked": [
-      {
-        "renderId": "character-versus:hunterxhunter:killua-zoldyck-vs-onepiece-monkey-d-luffy@en",
-        "contentType": "character-versus",
-        "animes": [
-          "hunterxhunter",
-          "onepiece"
-        ],
-        "score": 91.49,
-        "reasons": [
-          "coldstart: novelty +23.5, jitter +6.0",
-          "+12 main character"
-        ]
-      },
-      {
-        "renderId": "character-journey:attackontitan:reiner-braun@en",
-        "contentType": "character-journey",
-        "animes": [
-          "attackontitan"
-        ],
-        "score": 91.46,
-        "reasons": [
-          "coldstart: novelty +21.5, jitter +6.0",
-          "+12 main character",
-          "+2 format below its target share (45% < 50%)"
-        ]
-      },
-      {
-        "renderId": "character-versus:bleach:ichigo-kurosaki-vs-fullmetalalchemist-scar@en",
-        "contentType": "character-versus",
-        "animes": [
-          "bleach",
-          "fullmetalalchemist"
-        ],
-        "score": 91.44,
-        "reasons": [
-          "coldstart: novelty +23.5, jitter +5.9",
-          "+12 main character"
-        ]
-      },
-      {
-        "renderId": "character-versus:onepiece:sanji-vs-dragonball-goku@en",
-        "contentType": "character-versus",
-        "animes": [
-          "onepiece",
-          "dragonball"
-        ],
-        "score": 91.44,
-        "reasons": [
-          "coldstart: novelty +23.5, jitter +5.9",
-          "+12 main character"
-        ]
-      },
-      {
-        "renderId": "character-versus:attackontitan:armin-arlert-vs-bleach-ichigo-kurosaki@en",
-        "contentType": "character-versus",
-        "animes": [
-          "attackontitan",
-          "bleach"
-        ],
-        "score": 91.42,
-        "reasons": [
-          "coldstart: novelty +23.5, jitter +5.9",
-          "+12 main character"
-        ]
-      },
-      {
-        "renderId": "character-versus:hunterxhunter:gon-freecss-vs-bleach-ichigo-kurosaki@en",
-        "contentType": "character-versus",
-        "animes": [
-          "hunterxhunter",
-          "bleach"
-        ],
-        "score": 91.33,
-        "reasons": [
-          "coldstart: novelty +23.5, jitter +5.8",
-          "+12 main character"
-        ]
-      }
-    ],
-    "explanation": [
-      "Cold start: 0 scored video(s) < minimumSamples 8 → editorial/variety selection (performance not used yet).",
-      "naruto:obito-uchiha excluded in every format (maxSameCharacterStreak 1).",
-      "1 series part(s) wait for spacing (≥ 2 items between parts).",
-      "Selected character-versus:hunterxhunter:killua-zoldyck-vs-onepiece-monkey-d-luffy@en (character-versus, hunterxhunter + onepiece) — coldstart, score 91.49 among 661 valid candidate(s)."
-    ]
-  },
-  "pick": {
-    "contentId": "character-versus:hunterxhunter:killua-zoldyck-vs-onepiece-monkey-d-luffy",
-    "renderId": "character-versus:hunterxhunter:killua-zoldyck-vs-onepiece-monkey-d-luffy@en",
-    "contentType": "character-versus",
-    "animes": [
-      "hunterxhunter",
-      "onepiece"
-    ],
-    "characters": [
-      "hunterxhunter:killua-zoldyck",
-      "onepiece:monkey-d-luffy"
-    ],
-    "part": null,
-    "partCount": null,
-    "score": 91.49,
-    "reasons": [
-      "coldstart: novelty +23.5, jitter +6.0",
-      "+12 main character"
-    ]
-  },
-  "request": {
-    "template": "characterVersus",
-    "anime": "hunterxhunter",
-    "subject": "killua-zoldyck",
-    "opponent": {
-      "anime": "onepiece",
-      "subject": "monkey-d-luffy"
-    },
-    "locale": "en",
-    "hook": "Killua Zoldyck vs Monkey D. Luffy: whose journey is bigger?",
-    "hookType": "versus",
-    "hookId": "cv-versus-2",
-    "cta": "Killua Zoldyck or Monkey D. Luffy? Tell us.",
-    "ctaType": "comment-pick-side",
-    "selection": {
-      "mode": "coldstart",
-      "score": 91.49,
-      "seed": "feed109:guess-character:naruto:obito-uchiha@en:samples0"
-    },
-    "notes": "growth selector (coldstart): coldstart: novelty +23.5, jitter +6.0; +12 main character"
-  },
-  "alternatives": [
-    {
-      "renderId": "character-journey:attackontitan:reiner-braun@en",
-      "contentType": "character-journey",
-      "score": 91.46
-    },
-    {
-      "renderId": "character-versus:bleach:ichigo-kurosaki-vs-fullmetalalchemist-scar@en",
-      "contentType": "character-versus",
-      "score": 91.44
-    },
-    {
-      "renderId": "character-versus:onepiece:sanji-vs-dragonball-goku@en",
-      "contentType": "character-versus",
-      "score": 91.44
-    },
-    {
-      "renderId": "character-versus:attackontitan:armin-arlert-vs-bleach-ichigo-kurosaki@en",
-      "contentType": "character-versus",
-      "score": 91.42
-    },
-    {
-      "renderId": "character-versus:hunterxhunter:gon-freecss-vs-bleach-ichigo-kurosaki@en",
-      "contentType": "character-versus",
-      "score": 91.33
-    }
-  ],
-  "eligible": 661
+  "seed": "",
+  "reason": "publish the existing render first: character-versus:hunterxhunter:killua-zoldyck-vs-onepiece-monkey-d-luffy@en (it counts as today's video; no new content)",
+  "alternatives": [],
+  "rejected": {},
+  "considered": 0,
+  "eligible": 0,
+  "trace": null
 }
