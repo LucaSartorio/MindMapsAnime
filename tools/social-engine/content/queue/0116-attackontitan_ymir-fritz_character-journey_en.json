@@ -1,0 +1,17 @@
+{
+  "template": "characterJourney",
+  "anime": "attackontitan",
+  "subject": "ymir-fritz",
+  "locale": "en",
+  "hook": "Ymir Fritz's journey is bigger than you remember.",
+  "hookType": "curiosity",
+  "hookId": "cj-curiosity-1",
+  "cta": "Which location did we miss?",
+  "ctaType": "comment-missed-location",
+  "selection": {
+    "mode": "coldstart",
+    "score": 93.32,
+    "seed": "feed110:h761654d9:samples0"
+  },
+  "notes": "growth selector (coldstart): coldstart: novelty +21.5, jitter +5.8; +12 main character; +4 format below its target share (40% < 50%)"
+}
