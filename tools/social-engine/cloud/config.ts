@@ -20,6 +20,11 @@ export type JobMode = (typeof MODES)[number];
 export const LANES = ['shadow', 'benchmark', 'production'] as const;
 export type Lane = (typeof LANES)[number];
 
+/** Notes and reports of the end-to-end tests (e2e/run.ts), apart from the slots of the orchestrator. */
+export const E2E_FOLDER = 'orchestration/e2e/';
+/** One empty note per execution started by a test: a failure made on purpose is not a trouble of production. */
+export const testExecutionName = (execution: string): string => `${E2E_FOLDER}executions/${execution}.json`;
+
 /** Allowed machine sizes. The request names one; the machine itself is set in the Cloud Run job. */
 export const PROFILES = {
   'cpu2-mem2': { cpus: 2, memoryMiB: 2048, renders: false },

@@ -23,7 +23,7 @@ export type NewPost = { post: PostPlan; at: string; media: RemoteMedia; cover: R
  * accepted, only the planner says that the post is there.
  */
 export interface PublishingProvider {
-  readonly name: 'metricool-api' | 'dry-run' | 'mock';
+  readonly name: 'metricool-api' | 'dry-run' | 'simulated';
   planner(from: Date, to: Date): Promise<PlannedPost[]>;
   /** Gives the provider its own copy of a file of the store. */
   upload(file: FileRef): Promise<RemoteMedia>;

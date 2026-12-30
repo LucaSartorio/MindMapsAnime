@@ -18,6 +18,8 @@ export const PRICES = {
   /** Per 1,000 requests to the bucket; free ones only outside Europe. */
   storageWrites: 0.005,
   storageReads: 0.0004,
+  /** From the bucket to a machine outside Google Cloud, per GiB. */
+  egressGib: 0.12,
   secretVersion: 0.06,
   freeSecretVersions: 6,
 } as const;

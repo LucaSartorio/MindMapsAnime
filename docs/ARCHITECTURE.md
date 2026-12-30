@@ -788,7 +788,7 @@ subtitled derivative is not approved for distribution.
 **CLOUD WORKER** (docs/SOCIAL_CLOUD.md) — `cloud/` + `social:cloud`: one container, one immutable request, one video (render + voice +
 subtitles + checks), with checkpoints and a lock in Cloud Storage, on Google Cloud Run. Two workflows, off until switched on, keep its
 image equal to `main` (by a fingerprint of what a video depends on) and make the two daily videos in `dry-run` or `shadow`; a second job copies finished files
-to Google Drive. Production still renders on GitHub Actions. It only wraps the engine and never writes queue, history, catalog or receipts.
+to Google Drive. A test of the whole chain is started by hand, with publishing simulated (docs/SOCIAL_CLOUD_E2E.md). Production still renders on GitHub Actions. It only wraps the engine and never writes queue, history, catalog or receipts.
 
 **SOCIAL ENGINE ARCHITECTURE** — `data` (site datasets, read-only) → `social:catalog` (`catalog/catalog.json`:
 what's really renderable + history status) → [future agent, not connected] → JSON requests in

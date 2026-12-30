@@ -34,19 +34,28 @@ export const KINDS = {
   brief: { folder: 'Publishing', suffix: '.brief.json', mimeType: 'application/json' },
   /** How the publication of a slot went. */
   report: { folder: 'Publishing', suffix: '.report.json', mimeType: 'application/json' },
+  /** Only of an end-to-end test (e2e/run.ts): what was said, how it was checked, how it would have been published. */
+  script: { folder: 'E2E', suffix: '.script.txt', mimeType: 'text/plain' },
+  validation: { folder: 'E2E', suffix: '.validation.json', mimeType: 'application/json' },
+  simulated: { folder: 'E2E', suffix: '.simulated-publication.json', mimeType: 'application/json' },
 } as const;
 export type Kind = keyof typeof KINDS;
 /** Somebody waits for these: they do not wait for the next round of the archive. */
 const URGENT: readonly Kind[] = ['manifest', 'brief'];
 /** Named after a slot, not after a content: `2027-01-15-morning.r1`, `….scheduled`. */
 const OF_A_SLOT: readonly Kind[] = ['manifest', 'brief', 'report'];
+const OF_A_TEST: readonly Kind[] = ['script', 'validation', 'simulated'];
 /** Test results never mix with the real archive. */
 export type Area = 'production' | 'test';
+/** Name of an end-to-end test: also its folder in Drive, so nothing else is accepted. */
+export const TEST_RUN = /^e2e-[a-z0-9]+(-[a-z0-9]+)*$/;
 export type ArchiveItem = {
   contract: typeof ARCHIVE_CONTRACT;
   id: string;
   kind: Kind;
   area: Area;
+  /** End-to-end test it belongs to: a folder of its own, and a name no agent looks for. */
+  run?: string;
   /** Render id, the date of an image post, or a slot and its revision. */
   subject: string;
   date: string;
@@ -64,24 +73,26 @@ export type ArchiveItem = {
   drive: { fileId: string; folderId: string; url: string | null; md5: string | null; archivedAt: string; seconds: number; existing: boolean } | null;
 };
 export const ARCHIVE_LIMITS = { attempts: 10, perRun: 20, firstPauseMs: 15 * 60_000, longestPauseMs: 24 * 3_600_000 } as const;
-const pending = (id: string) => objectName(`archive/pending/${id}.json`);
-const done = (id: string) => objectName(`archive/done/${id}.json`);
+export const pendingName = (id: string) => objectName(`archive/pending/${id}.json`);
+export const doneName = (id: string) => objectName(`archive/done/${id}.json`);
 const text = (item: ArchiveItem) => `${JSON.stringify(item, null, 2)}\n`;
 
-export type NewItem = { kind: Kind; area: Area; subject: string; date: string; source: string; sha256: string; bytes: number; extension?: string; now?: Date };
-export function archiveItem({ kind, area, subject, date, source, sha256: digest, bytes, extension, now = new Date() }: NewItem): ArchiveItem {
+export type NewItem = { kind: Kind; area: Area; run?: string; subject: string; date: string; source: string; sha256: string; bytes: number; extension?: string; now?: Date };
+export function archiveItem({ kind, area, run, subject, date, source, sha256: digest, bytes, extension, now = new Date() }: NewItem): ArchiveItem {
   if (!/^\d{4}-\d\d-\d\d$/.test(date)) throw new Error(`date "${date}" must be YYYY-MM-DD`);
   if (!/^[0-9a-f]{64}$/.test(digest)) throw new Error('the SHA-256 of the file is needed');
+  checkRun(area, run);
+  if (OF_A_TEST.includes(kind) && !run) throw new Error(`a ${kind} belongs to an end-to-end test`);
   const { suffix, mimeType } = KINDS[kind];
   const image = extension === '.jpg' || extension === '.jpeg' ? { ext: '.jpg', type: 'image/jpeg' } : { ext: '.png', type: 'image/png' };
   const isImage = mimeType.startsWith('image/');
   const own = OF_A_SLOT.includes(kind);
   if (own && !/^\d{4}-\d\d-\d\d-[a-z]+\.[a-z0-9]+$/.test(subject)) throw new Error(`"${subject}" is not the name of a ${kind}`);
-  const stem = own ? subject : `${date}_${kind === 'post' ? 'image-post' : fileStemFor(parseRenderId(subject))}`;
+  const stem = `${run ? 'E2E-TEST_' : ''}${own ? subject : `${date}_${kind === 'post' ? 'image-post' : fileStemFor(parseRenderId(subject))}`}`;
   return {
     contract: ARCHIVE_CONTRACT,
-    id: `${kind}-${sha256(JSON.stringify([kind, area, subject, digest])).slice(0, 32)}`,
-    kind, area, subject, date,
+    id: `${kind}-${sha256(JSON.stringify([kind, area, subject, digest, ...(run ? [run] : [])])).slice(0, 32)}`,
+    kind, area, ...(run && { run }), subject, date,
     name: `${stem}${suffix}${isImage ? image.ext : ''}`,
     source: objectName(source),
     sha256: digest, bytes,
@@ -91,13 +102,20 @@ export function archiveItem({ kind, area, subject, date, source, sha256: digest,
   };
 }
 
-export const archiveFolder = (kind: Kind, date: string, area: Area): string[] => [...(area === 'test' ? ['Test'] : []), date.slice(0, 7), KINDS[kind].folder];
+function checkRun(area: Area, run: string | undefined): void {
+  if (run !== undefined && (area !== 'test' || !TEST_RUN.test(run) || run.length > 64)) throw new Error(`"${run}" is not the name of an end-to-end test`);
+}
+/** Everything of an end-to-end test is in one folder: `Test/E2E/<run>`. */
+export function archiveFolder(kind: Kind, date: string, area: Area, run?: string): string[] {
+  checkRun(area, run);
+  return run ? ['Test', 'E2E', run] : [...(area === 'test' ? ['Test'] : []), date.slice(0, 7), KINDS[kind].folder];
+}
 
 /** Adds an item if it is new. True = there is something to do. */
 export async function enqueue(store: ObjectStore, item: ArchiveItem): Promise<boolean> {
-  if (await store.read(done(item.id))) return false;
+  if (await store.read(doneName(item.id))) return false;
   try {
-    await store.write(pending(item.id), text(item), ABSENT);
+    await store.write(pendingName(item.id), text(item), ABSENT);
   } catch (err) {
     if (!(err instanceof PreconditionError)) throw err; // already waiting
   }
@@ -120,7 +138,7 @@ export async function enqueueFile(store: ObjectStore, file: string, item: Omit<N
   const extension = path.extname(file).toLowerCase();
   const name = `archive/files/${digest}${/^\.[a-z0-9]{1,5}$/.test(extension) ? extension : ''}`;
   const made = archiveItem({ ...item, source: name, sha256: digest, bytes: statSync(file).size, extension });
-  if (!(await store.read(done(made.id)))) {
+  if (!(await store.read(doneName(made.id)))) {
     await store.upload(name, file, digest);
     await enqueue(store, made);
   }
@@ -159,7 +177,7 @@ export async function runArchive({ store, drive, owner, log, now = () => new Dat
       let generation = read;
       const from = performance.now();
       const seconds = () => Math.round((performance.now() - from) / 100) / 10;
-      const save = async () => void (generation = await store.write(pending(item.id), text(item), generation));
+      const save = async () => void (generation = await store.write(pendingName(item.id), text(item), generation));
       const file = path.join(dir, item.id);
       try {
         lease.assertHeld();
@@ -169,11 +187,11 @@ export async function runArchive({ store, drive, owner, log, now = () => new Dat
         }
         if (!(await store.download(item.source, file, item.sha256))) throw new Error(`${item.source} is no longer in the store`);
         lease.assertHeld();
-        const put = await drive.put({ itemId: item.id, name: item.name, mimeType: item.mimeType, file, sha256: item.sha256, folder: archiveFolder(item.kind, item.date, item.area), description: `${item.subject} · SHA-256 ${item.sha256}` }, item.driveId);
+        const put = await drive.put({ itemId: item.id, name: item.name, mimeType: item.mimeType, file, sha256: item.sha256, folder: archiveFolder(item.kind, item.date, item.area, item.run), description: `${item.subject} · SHA-256 ${item.sha256}` }, item.driveId);
         item.drive = { fileId: put.file.id, folderId: put.folderId, url: put.file.webViewLink ?? null, md5: put.file.md5Checksum ?? null, archivedAt: now().toISOString(), seconds: seconds(), existing: put.existing };
         item.lastError = null;
-        await store.write(done(item.id), text(item));
-        await store.remove(pending(item.id));
+        await store.write(doneName(item.id), text(item));
+        await store.remove(pendingName(item.id));
         report[put.existing ? 'existing' : 'archived']++;
         report.bytes += put.existing ? 0 : item.bytes;
         report.items.push({ id: item.id, name: item.name, outcome: put.existing ? 'existing' : 'archived', bytes: item.bytes, seconds: seconds(), error: null, url: item.drive.url });

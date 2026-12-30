@@ -58,7 +58,8 @@ export type Facts = {
   tickError: string | null;
   lastTickAt: string | null;
   /** Null = not there. A job that could not be read is not in the list. */
-  jobs: { name: string; job: RunJob | null }[];
+  /** `ofTest`: its last execution was started by an end-to-end test, which says by itself how it went. */
+  jobs: { name: string; job: RunJob | null; ofTest?: boolean }[];
   archive: Waiting;
   archiveReport: ArchiveReport | null;
   reportsToday: JobReport[];
@@ -90,14 +91,14 @@ export function findings(f: Facts): Finding[] {
   for (const s of f.slots) slot(s);
   duplicates();
 
-  for (const { name, job } of f.jobs) {
+  for (const { name, job, ofTest } of f.jobs) {
     if (!job) {
       if (f.archiveOn || !name.includes('archive')) add('job-missing', name, 'critical', 'person', `there is no Cloud Run job ${name}, or no role on it`, 'infra/setup.sh or infra/setup-automation.sh');
       continue;
     }
     const last = job.latestCreatedExecution as { name?: string; completionStatus?: string } | undefined;
     // A slot that failed has already said it.
-    if (last?.completionStatus === 'EXECUTION_FAILED' && !(!name.includes('archive') && out.some((x) => x.code === 'render-failed' || x.code === 'video-not-valid'))) add('execution-failed', name, 'warning', 'automatic', `the last execution of ${name} failed (${last.name?.split('/').at(-1) ?? 'no name'})`, AUTOMATIC);
+    if (last?.completionStatus === 'EXECUTION_FAILED' && !ofTest && !(!name.includes('archive') && out.some((x) => x.code === 'render-failed' || x.code === 'video-not-valid'))) add('execution-failed', name, 'warning', 'automatic', `the last execution of ${name} failed (${last.name?.split('/').at(-1) ?? 'no name'})`, AUTOMATIC);
   }
   archive();
   limits();

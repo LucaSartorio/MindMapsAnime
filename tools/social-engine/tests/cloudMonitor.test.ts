@@ -277,7 +277,7 @@ exit 0
 await test('the workflow: monitor off by default, one more permission, to read', () => {
   const text = readFileSync(path.join(REPO_ROOT, '.github/workflows/social-cloud-orchestrate.yml'), 'utf8');
   assert.match(text, /SOCIAL_CLOUD_MONITOR: \$\{\{ vars\.SOCIAL_CLOUD_MONITOR \}\}/);
-  assert.deepEqual([...text.matchAll(/^ +([a-z-]+): (read|write)$/gm)].map((m) => `${m[1]}:${m[2]}`), ['contents:read', 'contents:read', 'id-token:write', 'actions:read']);
+  assert.deepEqual([...text.matchAll(/^ +([a-z-]+): (read|write)$/gm)].map((m) => `${m[1]}:${m[2]}`), ['contents:read', 'contents:read', 'id-token:write', 'actions:read', 'contents:read', 'id-token:write']);
   assert.match(readFileSync(path.join(REPO_ROOT, 'tools/social-engine/cli/orchestrate.ts'), 'utf8'), /process\.env\.SOCIAL_CLOUD_MONITOR === 'on'/);
 });
 assert.equal(COMMIT.length, 40);

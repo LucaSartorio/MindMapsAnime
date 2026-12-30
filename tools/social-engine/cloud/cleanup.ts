@@ -1,6 +1,6 @@
 import { PLATFORMS, platformState, type History } from '../pipeline/history';
 import { archiveItem, type ArchiveItem } from './archive';
-import { LANES, RESULT_CONTRACT, mediaValidationPassed } from './config';
+import { E2E_FOLDER, LANES, RESULT_CONTRACT, mediaValidationPassed } from './config';
 import { Lease, LeaseError } from './lease';
 import type { Handoff, SlotRecord } from './orchestrate';
 import { objectName, PreconditionError, type ObjectStore, type StoredObject } from './store';
@@ -46,7 +46,10 @@ export async function cleanup({ store, history, now, log, dryRun = false }: Clea
     for (let i = 0; i < names.length; i += 8) for (const [j, found] of (await Promise.all(names.slice(i, i + 8).map((n) => store.read(n)))).entries()) if (found) all.push({ name: names[i + j], doc: JSON.parse(found.text) as T });
     return all;
   };
-  const slots = await read<SlotRecord>('orchestration/');
+  const notes = await read<SlotRecord>('orchestration/');
+  const slots = notes.filter((s) => !s.name.startsWith(E2E_FOLDER));
+  // The end-to-end tests clean up after themselves (e2e/clean.ts).
+  const ofTests = new Set(notes.filter((s) => s.name.startsWith(E2E_FOLDER)).map((s) => s.doc.results));
   const waiting = (await read<ArchiveItem>('archive/pending/')).map((x) => x.doc);
 
   const inDrive = async (kind: 'video' | 'subtitled', renderId: string, d: NonNullable<Derivative>): Promise<boolean> => {
@@ -81,6 +84,7 @@ export async function cleanup({ store, history, now, log, dryRun = false }: Clea
   };
 
   for (const [folder, list] of due) {
+    if (ofTests.has(folder)) continue;
     if (report.deleted.length >= CLEANUP.foldersPerRun) break;
     const why = await reason(folder, list);
     if (why) {

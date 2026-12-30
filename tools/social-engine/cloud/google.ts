@@ -31,7 +31,7 @@ export type RunJob = {
   template: { template: { containers: { image: string; args?: string[] }[]; [key: string]: unknown }; [key: string]: unknown };
   [key: string]: unknown;
 };
-export type Execution = { name: string; completionTime?: string; succeededCount?: number; failedCount?: number; runningCount?: number };
+export type Execution = { name: string; startTime?: string; completionTime?: string; succeededCount?: number; failedCount?: number; runningCount?: number };
 /** Somebody changed the job between our reading and our writing. */
 export class ChangedError extends Error {}
 
@@ -93,11 +93,13 @@ export class GoogleCloud {
 
   /**
    * Starts an execution, only of the version of the job that was read. Asked ONCE: after a lost answer nobody knows
-   * whether it started, and asking again could start two. Without `override` the job runs as it is configured.
+   * whether it started, and asking again could start two. Without `override` the job runs as it is configured. `env` is
+   * for this execution only, on top of the variables of the job, which stay as they are.
    */
-  async start(job: RunJob, override?: { args: string[] }): Promise<string> {
+  async start(job: RunJob, override?: { args: string[]; env?: Record<string, string> }): Promise<string> {
     const name = last(job.name);
-    const { res } = await this.http.call(`start job ${name}`, `${this.jobUrl(name)}:run`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ etag: job.etag, ...(override && { overrides: { containerOverrides: [{ args: override.args }] } }) }) }, { accept: [409, 412], attempts: 1 });
+    const container = override && { args: override.args, ...(override.env && { env: Object.entries(override.env).map(([key, value]) => ({ name: key, value })) }) };
+    const { res } = await this.http.call(`start job ${name}`, `${this.jobUrl(name)}:run`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ etag: job.etag, ...(container && { overrides: { containerOverrides: [container] } }) }) }, { accept: [409, 412], attempts: 1 });
     if (!res.ok) throw new ChangedError(`job ${name} was changed in the meantime: nothing was started`);
     const { metadata } = (await res.json()) as { metadata?: { name?: string } };
     return last(metadata?.name ?? 'unknown');

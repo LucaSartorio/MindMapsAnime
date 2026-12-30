@@ -30,6 +30,8 @@ Permanent rules:
   `docs/SOCIAL_CLOUD_AGENTS.md`, monitoring in `docs/SOCIAL_CLOUD_READINESS.md`) and holds the ONE
   adapter of the Metricool API, `metricool.ts`: off by default, no account and no token in the repository. It never writes
   the social state. `SOCIAL_CLOUD_ORCHESTRATE=production` and `SOCIAL_CLOUD_PUBLISH` are switched on by the owner only.
+  End-to-end tests by hand (`cloud/e2e/`, `docs/SOCIAL_CLOUD_E2E.md`): publishing only simulated, writes only through `TestStore`
+  (deletes only in `clean.ts`), never a way to `metricool.ts`.
 - **Agent-ready JSON**: requests follow `docs/SOCIAL_AGENT_CONTRACT.md`; the JSON Schemas are generated from the TS
   constants (`npm run social:schema`, keep in sync); unknown fields are errors; queue JSON is untrusted input
   (schema, data, duplicates, path guards via `safeJoin`).

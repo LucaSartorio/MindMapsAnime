@@ -106,6 +106,7 @@ The old ones read `history.json`, which knows everything the new ones did throug
 
 ## Limits
 
+- What an [end-to-end test](SOCIAL_CLOUD_E2E.md) makes is never for the agents: folder `Test/E2E`, names `E2E-TEST_…`, `publishable: false`. It checks the files the agents read, not the agents.
 - Whether a ChatGPT automation is on, ran, or failed can't be asked by a program. It is seen from what it leaves: receipts for the videos; **nothing at all for the image post**, whose result is only in Metricool.
 - The receipts have no Threads and no image posts: the contract was not changed.
 - A cover with other proportions than 9:16 is cropped by the agent; the publishing agent does not measure it again.

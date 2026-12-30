@@ -107,7 +107,7 @@ export function fakeGoogle() {
   const image = (n: number) => `europe-west1-docker.pkg.dev/proj/media-engine/worker@${DIGEST(n)}`;
   type Job = RunJob & { version: number };
   const jobs = new Map<string, Job>();
-  const executions = new Map<string, Execution & { args: string[]; job: string }>();
+  const executions = new Map<string, Execution & { args: string[]; env: Record<string, string>; job: string }>();
   /** tag → digest */
   const tags = new Map<string, string>();
   const calls: string[] = [];
@@ -139,7 +139,8 @@ export function fakeGoogle() {
       if (run[2]) {
         if (body.etag !== job.etag) return done(409);
         const name = `${run[1]}-${executions.size + 1}`;
-        executions.set(name, { name, job: run[1], args: (body as unknown as { overrides?: { containerOverrides: { args: string[] }[] } }).overrides?.containerOverrides[0].args ?? [] });
+        const override = (body as unknown as { overrides?: { containerOverrides: { args: string[]; env?: { name: string; value: string }[] }[] } }).overrides?.containerOverrides[0];
+        executions.set(name, { name, job: run[1], startTime: new Date().toISOString(), args: override?.args ?? [], env: Object.fromEntries((override?.env ?? []).map((e) => [e.name, e.value])) });
         job.latestCreatedExecution = { name, createTime: new Date().toISOString() };
         return done(200, { metadata: { name: `projects/proj/locations/europe-west1/jobs/${run[1]}/executions/${name}` } });
       }

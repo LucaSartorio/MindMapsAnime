@@ -1,0 +1,95 @@
+# AniMapVerse — INTERNAL social engine: end-to-end test of the whole cloud pipeline, by hand, at any hour
+# (docs/SOCIAL_CLOUD_E2E.md). A real video, voice, subtitles, storage and Google Drive, in places of their own; publishing
+# is simulated. Nothing is published, scheduled, queued or written in the social state.
+#
+# This workflow has no identity at Google: it starts "Social cloud orchestrate", the one Google accepts, with a test in
+# place of its usual work, waits for it, and shows its report. All logic is in cloud/e2e/.
+name: Social cloud E2E test
+
+on:
+  workflow_dispatch:
+    inputs:
+      scenario:
+        description: 'full = un ciclo completo. Gli altri provano un guasto alla volta'
+        type: choice
+        options: [full, retry, resume, resume-voice, cache, failure, archive-recovery, publishing]
+        default: full
+      content_type:
+        description: 'auto = la prossima scelta del Growth Engine'
+        type: choice
+        options: [auto, character-journey, guess-character, character-versus]
+        default: auto
+      render_id:
+        description: 'Facoltativo, un video preciso: <contentId>@en. Deve essere ammesso dalle regole editoriali'
+        type: string
+        default: ''
+      archive_to_drive:
+        description: 'Copia i risultati in Google Drive, cartella Test/E2E'
+        type: boolean
+        default: true
+
+concurrency:
+  group: social-cloud-e2e-start
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    name: End-to-end test
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 140
+    permissions:
+      contents: read
+      # Starts "Social cloud orchestrate" and reads its report. Nothing in the repository, nothing at Google.
+      actions: write
+    env:
+      SCENARIO: ${{ inputs.scenario }}
+      CONTENT_TYPE: ${{ inputs.content_type }}
+      RENDER_ID: ${{ inputs.render_id }}
+      ARCHIVE: ${{ inputs.archive_to_drive && '--archive' || '' }}
+      RUN: e2e-${{ github.run_id }}-${{ github.run_attempt }}
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+
+      - name: Setup Node.js
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: '22'
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci --no-audit --no-fund --ignore-scripts
+
+      - name: Start the test and wait for it
+        id: test
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: npm run --silent social:cloud:e2e -- launch --run "$RUN" --scenario "$SCENARIO" --content-type "$CONTENT_TYPE" --render-id "$RENDER_ID" $ARCHIVE
+
+      - name: Take its report
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          pattern: social-e2e-report
+          path: ${{ runner.temp }}/social-e2e
+          merge-multiple: true
+          run-id: ${{ steps.test.outputs.run_id }}
+          github-token: ${{ github.token }}
+
+      - name: Keep the report here too
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: social-e2e-report
+          path: ${{ runner.temp }}/social-e2e/social-e2e-report.json
+          if-no-files-found: ignore
+          retention-days: 30
+
+      - name: Summary and result
+        env:
+          OUT: ${{ runner.temp }}/social-e2e
+        run: npm run --silent social:cloud:e2e -- show --out "$OUT"

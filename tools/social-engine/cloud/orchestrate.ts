@@ -321,7 +321,7 @@ export class Orchestrator {
     } else if (now > slot.lastStart) return save('missed', 'nothing could be started in time');
 
     const limit = this.o.monthlyVcpuSeconds ?? ORCHESTRATOR_LIMITS.monthlyVcpuSeconds;
-    const used = await this.usedThisMonth(now);
+    const used = await usedThisMonth(this.o.store, now);
     if (used >= limit) throw new Error(`${used} vCPU seconds used this month, the limit is ${limit}: nothing starts until it is raised (SOCIAL_CLOUD_MONTHLY_VCPU_SECONDS)`);
     // A new image since the request was written: same content, written again with the data it holds now.
     let requestId = record.requestId!;
@@ -363,57 +363,9 @@ export class Orchestrator {
     await this.o.store.write(objectName(`requests/${request.requestId}.json`), `${JSON.stringify(request, null, 2)}\n`);
   }
 
-  /** Every file of the result is in the store with the size and hash it should have. */
-  private async verify(record: SlotRecord) {
-    const { store, mode } = this.o;
-    const result = JSON.parse((await store.read(objectName(`${record.results}/result.json`)))!.text) as { contract: string; status: string; renderId: string; lane: string; imageCommit: string; files: Record<string, FileEntry>; derivatives: Record<string, { file: string; sha256: string; status: string; distributionEnabled: boolean } | null> };
-    if (result.contract !== RESULT_CONTRACT || result.status !== 'SUCCESS' || result.renderId !== record.renderId || result.lane !== laneOf(mode)) throw new Error(`${record.results}/result.json is not the result of ${record.renderId}`);
-    const there = new Map((await store.list(`${record.results}/`)).map((x) => [x.name, x]));
-    const wrong = Object.entries(result.files).filter(([rel, f]) => {
-      const x = there.get(`${record.results}/${rel}`);
-      return !x || x.bytes !== f.bytes || (x.sha256 !== null && x.sha256 !== f.sha256);
-    });
-    if (wrong.length) throw new Error(`missing or different in the store: ${wrong.map(([rel]) => rel).join(', ')}`);
-    const { narrated, subtitled } = result.derivatives;
-    const at = (d: { file: string }) => `media/${d.file}`;
-    if (!narrated || result.files[at(narrated)]?.sha256 !== narrated.sha256) throw new Error('the video with voice is not among the results');
-    if (subtitled && mediaValidationPassed(subtitled.status) && result.files[at(subtitled)]?.sha256 !== subtitled.sha256) throw new Error('the validated video with subtitles is not among the results');
-    const parsed = parseContentRequest(record.content);
-    if (!parsed.ok) throw new Error(parsed.errors.join('; '));
-    const plan = await planContent(this.o.dirs, parsed.request);
-    const { platformMetadata, contentType } = socialMetaFor(plan);
-    const cover = Object.keys(result.files).find((f) => f.endsWith('.cover.png'));
-    const ref = (rel: string) => ({ object: `${record.results}/${rel}`, ...result.files[rel] });
-    const area = areaOf(mode);
-    const date = record.slot.slice(0, 10);
-    const item = (kind: 'video' | 'subtitled' | 'engineCover', rel: string) => archiveItem({ kind, area, subject: record.renderId!, date, source: `${record.results}/${rel}`, sha256: result.files[rel].sha256, bytes: result.files[rel].bytes, now: this.now() });
-    return {
-      files: result.files,
-      archive: [item('video', at(narrated)), ...(subtitled && mediaValidationPassed(subtitled.status) ? [item('subtitled', at(subtitled))] : []), ...(cover ? [item('engineCover', cover)] : [])],
-      document: <Handoff>{
-        contract: HANDOFF_CONTRACT,
-        mode,
-        publishable: mode === 'production',
-        slot: record.slot,
-        publishAt: record.publishAt,
-        timeZone: record.timeZone,
-        renderId: record.renderId,
-        requestId: record.requestId,
-        imageCommit: result.imageCommit,
-        video: { ...ref(at(narrated)), kind: 'narrated', validation: narrated.status, distributionEnabled: narrated.distributionEnabled },
-        cover: cover ? ref(cover) : null,
-        durationSeconds: plan.resolved.durationSeconds,
-        platformMetadata,
-        contentType,
-      },
-    };
-  }
-
-  private async usedThisMonth(now: Date): Promise<number> {
-    const month = now.toISOString().slice(0, 7);
-    let used = 0;
-    for (const lane of LANES) used += summarize(await readReports(this.o.store, lane, `${month}-`)).billable.vcpuSeconds;
-    return used;
+  private verify(record: SlotRecord) {
+    const { store, dirs, mode } = this.o;
+    return verifyResult({ store, dirs, mode, lane: laneOf(mode), record, now: this.now() });
   }
 
   // --- archive --------------------------------------------------------------------
@@ -450,3 +402,60 @@ const identity = (request: JobRequest): Pick<SlotRecord, 'requestId' | 'renderId
   sourceCommit: request.sourceCommit,
   results: `${request.lane}/renders/${stemOf(request)}/${runKey(request)}`,
 });
+
+/** `run`: an end-to-end test (e2e/run.ts), with its own lane and its own folder in Drive. */
+export type ToVerify = { store: ObjectStore; dirs: PipelineDirs; mode: RunMode; lane: Lane; record: Pick<SlotRecord, 'slot' | 'publishAt' | 'timeZone' | 'results' | 'renderId' | 'requestId' | 'content'>; run?: string; now: Date };
+/** Every file of the result is in the store with the size and hash it should have. */
+export async function verifyResult({ store, dirs, mode, lane, record, run, now }: ToVerify) {
+  const result = JSON.parse((await store.read(objectName(`${record.results}/result.json`)))!.text) as { contract: string; status: string; renderId: string; lane: string; imageCommit: string; files: Record<string, FileEntry>; derivatives: Record<string, { file: string; sha256: string; status: string; distributionEnabled: boolean } | null> };
+  if (result.contract !== RESULT_CONTRACT || result.status !== 'SUCCESS' || result.renderId !== record.renderId || result.lane !== lane) throw new Error(`${record.results}/result.json is not the result of ${record.renderId}`);
+  const there = new Map((await store.list(`${record.results}/`)).map((x) => [x.name, x]));
+  const wrong = Object.entries(result.files).filter(([rel, f]) => {
+    const x = there.get(`${record.results}/${rel}`);
+    return !x || x.bytes !== f.bytes || (x.sha256 !== null && x.sha256 !== f.sha256);
+  });
+  if (wrong.length) throw new Error(`missing or different in the store: ${wrong.map(([rel]) => rel).join(', ')}`);
+  const { narrated, subtitled } = result.derivatives;
+  const at = (d: { file: string }) => `media/${d.file}`;
+  if (!narrated || result.files[at(narrated)]?.sha256 !== narrated.sha256) throw new Error('the video with voice is not among the results');
+  if (subtitled && mediaValidationPassed(subtitled.status) && result.files[at(subtitled)]?.sha256 !== subtitled.sha256) throw new Error('the validated video with subtitles is not among the results');
+  const parsed = parseContentRequest(record.content);
+  if (!parsed.ok) throw new Error(parsed.errors.join('; '));
+  const plan = await planContent(dirs, parsed.request);
+  const { platformMetadata, contentType } = socialMetaFor(plan);
+  const cover = Object.keys(result.files).find((f) => f.endsWith('.cover.png'));
+  const ref = (rel: string) => ({ object: `${record.results}/${rel}`, ...result.files[rel] });
+  const area = areaOf(mode);
+  const date = record.slot.slice(0, 10);
+  const item = (kind: 'video' | 'subtitled' | 'engineCover', rel: string) => archiveItem({ kind, area, run, subject: record.renderId!, date, source: `${record.results}/${rel}`, sha256: result.files[rel].sha256, bytes: result.files[rel].bytes, now });
+  return {
+    files: result.files,
+    derivatives: result.derivatives,
+    plan,
+    archive: [item('video', at(narrated)), ...(subtitled && mediaValidationPassed(subtitled.status) ? [item('subtitled', at(subtitled))] : []), ...(cover ? [item('engineCover', cover)] : [])],
+    document: <Handoff>{
+      contract: HANDOFF_CONTRACT,
+      mode,
+      publishable: mode === 'production',
+      slot: record.slot,
+      publishAt: record.publishAt,
+      timeZone: record.timeZone,
+      renderId: record.renderId,
+      requestId: record.requestId,
+      imageCommit: result.imageCommit,
+      video: { ...ref(at(narrated)), kind: 'narrated', validation: narrated.status, distributionEnabled: narrated.distributionEnabled },
+      cover: cover ? ref(cover) : null,
+      durationSeconds: plan.resolved.durationSeconds,
+      platformMetadata,
+      contentType,
+    },
+  };
+}
+
+/** vCPU seconds of all lanes: the tests count too. */
+export async function usedThisMonth(store: ObjectStore, now: Date): Promise<number> {
+  const month = now.toISOString().slice(0, 7);
+  let used = 0;
+  for (const lane of LANES) used += summarize(await readReports(store, lane, `${month}-`)).billable.vcpuSeconds;
+  return used;
+}

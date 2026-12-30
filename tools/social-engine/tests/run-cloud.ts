@@ -8,48 +8,19 @@ import { spawn } from 'node:child_process';
 import { copyFileSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
 import { compareRenders } from '../cloud/compare';
-import { runJob, type JobOptions, type JobReport } from '../cloud/job';
-import { checkRendered, type RenderVideo } from '../cloud/render';
-import { requestForArtifact, requestForContent, runKey, stemOf, type JobRequest } from '../cloud/request';
+import type { JobReport } from '../cloud/job';
+import { requestForArtifact, requestForContent, runKey, stemOf } from '../cloud/request';
 import { FolderStore, type ObjectStore } from '../cloud/store';
-import { mediaSettings } from '../media/config';
 import { fileSha256 } from '../media/files';
 import { MEDIA_FILES } from '../media/pipeline';
-import { run } from '../media/process';
 import { findSource } from '../media/source';
-import { runBatch, type ItemRenderer } from '../pipeline/batch';
 import { pipelineDirs } from '../pipeline/dirs';
-import { readJsonFile, writeJsonAtomic } from '../pipeline/fs';
 import { ENGINE_DIR, REPO_ROOT } from '../render/paths';
 import { COMMIT, fakeBucket } from './cloudFixtures';
+import { job, machine, render, settings, work } from './cloudWorker';
 import { report as summary, section, test } from './harness';
 import { cleanSandboxes, fakeVoice, MIKASA, sandbox } from './mediaFixtures';
 
-const settings = { ...mediaSettings(pipelineDirs().cache), timeoutMs: 120_000 };
-const work = sandbox().root;
-let renders = 0;
-const render: RenderVideo = async (request, dirs) => {
-  renders++;
-  // Same files as the real renderer (cloud/render.ts), with a drawn picture.
-  writeJsonAtomic(path.join(dirs.queue, `0001-${stemOf(request)}.json`), (request.source as { content: Record<string, unknown> }).content);
-  const draw: ItemRenderer['render'] = async (p, out) => {
-    const frames = p.resolved.story.totalFrames;
-    mkdirSync(path.dirname(out), { recursive: true });
-    await run(settings.ffmpeg, ['-v', 'error', '-nostdin', '-y', '-f', 'lavfi', '-i', 'testsrc2=s=1080x1920:r=30', '-frames:v', String(frames), '-c:v', 'libx264', '-preset', 'ultrafast', '-crf', '30', '-pix_fmt', 'yuv420p', out], settings);
-    return { width: 1080, height: 1920, fps: 30, durationInFrames: frames };
-  };
-  const result = await runBatch({ dirs, createRenderer: async () => ({ render: draw, renderCover: async (_p, out) => writeFileSync(out, 'cover') }) });
-  assert.equal(result.rendered.length, 1, JSON.stringify(result.failed));
-  checkRendered(request, readJsonFile(path.join(dirs.output, `${stemOf(request)}.manifest.json`)) as Parameters<typeof checkRendered>[1]);
-};
-let voice = fakeVoice();
-let execution = 0;
-const job = async (request: JobRequest, store: ObjectStore, extra: Partial<JobOptions> & { env?: NodeJS.ProcessEnv } = {}): Promise<{ report: JobReport; did: string[]; kept: string[]; lines: string[] }> => {
-  const lines: string[] = [];
-  const env = { SOCIAL_CLOUD_WORK: path.join(work, `machine-${++execution}`), SOCIAL_IMAGE_COMMIT: COMMIT, CLOUD_RUN_EXECUTION: `exec-${execution}`, ...extra.env };
-  const report = await runJob(request, { store, render, startVoice: voice.start, settings, pause: async () => undefined, write: (l) => lines.push(l), ...extra, env });
-  return { report, lines, did: report.phases.filter((p) => !p.cached).map((p) => p.name), kept: report.phases.filter((p) => p.cached).map((p) => p.name) };
-};
 const options = { mode: 'full', lane: 'shadow', correlationId: 'test', sourceCommit: COMMIT } as const;
 const STAGES = ['voice', 'audio', 'narrated', 'subtitles', 'final', 'validate'];
 const queue = () => readdirSync(path.join(ENGINE_DIR, 'content'), { recursive: true }).length;
@@ -74,9 +45,9 @@ await test('from the request to the finished videos, each file saved with its ha
   assert.equal([...bucket.objects.keys()].filter((k) => k.startsWith('social/shadow/executions/')).length, 1);
 });
 await test('the same request again: nothing is rendered, said or uploaded twice', async () => {
-  const [before, said] = [renders, voice.said.length];
+  const [before, said] = [machine.renders, machine.voice.said.length];
   const { report, did, kept } = await job(request, bucket.store);
-  assert.deepEqual([report.status, renders - before, voice.said.length - said], ['SUCCESS', 0, 0]);
+  assert.deepEqual([report.status, machine.renders - before, machine.voice.said.length - said], ['SUCCESS', 0, 0]);
   assert.deepEqual([did, kept], [['download', 'download results', 'save results'], ['render', ...STAGES]]);
   assert.equal(report.transfer!.uploadedFiles, 0);
 });
@@ -99,7 +70,7 @@ await test('"validate" runs only the checks again', async () => {
 const fresh = (correlationId: string) => requestForContent(pipelineDirs(), MIKASA, { ...options, lane: 'benchmark', correlationId });
 await test('a machine lost half way: the next attempt goes on, even in another place', async () => {
   const lost = await fresh('lost');
-  voice = fakeVoice();
+  machine.voice = fakeVoice();
   const gone = await job(lost, bucket.store, {
     onPhase: (name) => {
       if (name === 'narrated') throw new Error('machine lost');
@@ -108,34 +79,34 @@ await test('a machine lost half way: the next attempt goes on, even in another p
   assert.equal(gone.report.status, 'ERROR');
   const key = `social/benchmark/renders/${stemOf(lost)}/${runKey(lost)}`;
   assert.equal(bucket.objects.has(`${key}/result.json`), false, 'an unfinished video is never published');
-  const said = voice.said.length;
+  const said = machine.voice.said.length;
   const { report, did } = await job(lost, bucket.store, { env: { CLOUD_RUN_TASK_ATTEMPT: '1' } });
   assert.equal(report.status, 'SUCCESS', report.error ?? '');
   assert.deepEqual(did, ['download', 'download results', 'subtitles', 'final', 'validate', 'save results']);
-  assert.equal(voice.said.length, said);
+  assert.equal(machine.voice.said.length, said);
 });
 await test('a fault made on purpose after the render is saved: the next attempt finds the video and finishes', async () => {
   const broken = await fresh('fault');
   const env = { CLOUD_RUN_EXECUTION: 'exec-fault', SOCIAL_CLOUD_FAULT: 'error@render' };
-  const before = renders;
+  const before = machine.renders;
   const first = await job(broken, bucket.store, { env });
   assert.deepEqual([first.report.status, first.report.exitCode, first.report.retryable, first.report.errorClass, first.report.fault], ['ERROR', 1, true, 'temporary', 'error@render']);
   // Cloud Run gives the same variables to the second attempt.
   const second = await job(broken, bucket.store, { env: { ...env, CLOUD_RUN_TASK_ATTEMPT: '1' } });
   assert.equal(second.report.status, 'SUCCESS', second.report.error ?? '');
-  assert.deepEqual([renders - before, second.report.fault, second.report.attemptsOfRequest], [1, null, 2]);
+  assert.deepEqual([machine.renders - before, second.report.fault, second.report.attemptsOfRequest], [1, null, 2]);
   assert.deepEqual([second.kept, second.did[0]], [['render'], 'download']);
 });
 await test('a permanent error after the render: the attempts that follow do no work', async () => {
   const blocked = await fresh('blocked');
   const env = { CLOUD_RUN_EXECUTION: 'exec-blocked', SOCIAL_CLOUD_FAULT: 'permanent@render' };
-  const before = renders;
+  const before = machine.renders;
   assert.equal((await job(blocked, bucket.store, { env })).report.exitCode, 4);
   for (const n of ['1', '2']) {
     const { report, did } = await job(blocked, bucket.store, { env: { ...env, CLOUD_RUN_TASK_ATTEMPT: n } });
     assert.deepEqual([report.exitCode, report.waitedSeconds, did], [4, 0, []]);
   }
-  assert.equal(renders - before, 1);
+  assert.equal(machine.renders - before, 1);
 });
 await test('storage that fails: short problems are absorbed, long ones end in an error that can be tried again', async () => {
   const cut = await fresh('cut');
@@ -157,12 +128,12 @@ await test('a render saved only in part is made again, not taken for a finished 
     if (name.endsWith('.mp4')) return new Promise((_, no) => setTimeout(() => no(new Error('upload lost')), 300));
     return bucket.store.upload(name, file, digest);
   } } }) as ObjectStore;
-  const before = renders;
+  const before = machine.renders;
   const { report } = await job(half, only);
   assert.deepEqual([report.status, report.error], ['ERROR', 'upload lost']);
   assert.ok([...bucket.objects.keys()].some((k) => k.includes(runKey(half)) && k.endsWith('.manifest.json')));
   const again = await job(half, bucket.store);
-  assert.deepEqual([again.report.status, renders - before], ['SUCCESS', 2], again.report.error ?? '');
+  assert.deepEqual([again.report.status, machine.renders - before], ['SUCCESS', 2], again.report.error ?? '');
 });
 await test('a content that can not be told is blocked: no silent video, no second try', async () => {
   const slowVoice = fakeVoice({ speed: 1.9 });

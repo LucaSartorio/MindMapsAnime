@@ -85,6 +85,8 @@
     "social:cloud": "tsx --tsconfig tools/social-engine/tsconfig.json tools/social-engine/cli/cloud.ts",
     "social:cloud:deploy": "tsx --tsconfig tools/social-engine/tsconfig.json tools/social-engine/cli/deploy.ts",
     "social:cloud:orchestrate": "tsx --tsconfig tools/social-engine/tsconfig.json tools/social-engine/cli/orchestrate.ts",
+    "social:cloud:e2e": "tsx --tsconfig tools/social-engine/tsconfig.json tools/social-engine/cli/e2e.ts",
+    "social:cloud:e2e:test": "tsx --tsconfig tools/social-engine/tsconfig.json tools/social-engine/tests/run-e2e.ts",
     "social:cloud:drive-login": "tsx --tsconfig tools/social-engine/tsconfig.json tools/social-engine/cli/drive-login.ts",
     "social:cloud:test": "tsx --tsconfig tools/social-engine/tsconfig.json tools/social-engine/tests/run-cloud.ts",
     "social:growth:test": "tsx --tsconfig tools/social-engine/tsconfig.json tools/social-engine/tests/run-growth.ts"
