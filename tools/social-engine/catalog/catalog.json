@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-31T07:25:19.187Z",
+  "generatedAt": "2026-12-31T07:34:48.076Z",
   "locales": [
     "en",
     "it"
@@ -18215,7 +18215,9 @@
           "renderedLocales": [
             "en"
           ],
-          "scheduledLocales": [],
+          "scheduledLocales": [
+            "en"
+          ],
           "publishedLocales": [],
           "queuedLocales": [],
           "renderedBefore": true,
@@ -18225,12 +18227,12 @@
               "renderId": "guess-character:onepiece:usopp@en",
               "locale": "en",
               "variant": null,
-              "status": "notPublished",
+              "status": "scheduled",
               "platforms": {
-                "instagram": "notScheduled",
-                "facebook": "notScheduled",
-                "tiktok": "notScheduled",
-                "youtube": "notScheduled"
+                "instagram": "scheduled",
+                "facebook": "scheduled",
+                "tiktok": "scheduled",
+                "youtube": "scheduled"
               }
             }
           ]
@@ -31650,65 +31652,13 @@
     "summary": {
       "rendered": 117,
       "unavailable": 5,
-      "notPublished": 6,
-      "scheduled": 105,
+      "notPublished": 5,
+      "scheduled": 106,
       "partiallyPublished": 3,
       "published": 3,
       "failed": 0
     },
-    "ready": [
-      {
-        "renderId": "guess-character:onepiece:usopp@en",
-        "contentId": "guess-character:onepiece:usopp",
-        "anime": "onepiece",
-        "subject": "usopp",
-        "subjectName": "Usopp",
-        "locale": "en",
-        "variant": null,
-        "segment": null,
-        "partNumber": null,
-        "partCount": null,
-        "renderedAt": "2026-12-31T07:25:17.917Z",
-        "durationSeconds": 26,
-        "publicationStatus": "notPublished",
-        "platforms": {
-          "instagram": "notScheduled",
-          "facebook": "notScheduled",
-          "tiktok": "notScheduled",
-          "youtube": "notScheduled"
-        },
-        "artifact": {
-          "name": "animapverse-social-render-52923037514-1",
-          "runId": "52923037514",
-          "runAttempt": "1",
-          "runUrl": "https://github.com/LucaSartorio/MindMapsAnime/actions/runs/52923037514",
-          "video": "videos/onepiece_usopp_guess-character_en.mp4",
-          "manifest": "manifests/onepiece_usopp_guess-character_en.manifest.json",
-          "sha256": "94a6b99242c0fbdc04678f2766df0ff0fda8133780a54eb12e86a6805e83e322",
-          "cover": "covers/onepiece_usopp_guess-character_en.cover.png",
-          "expiresAt": "2027-01-30T07:25:17.917Z"
-        },
-        "contentType": "guess-character",
-        "platformMetadata": {
-          "instagramCaption": "Who visited all these places?\n\n6 places, one One Piece character. Guess before the reveal!\n\nDid you get it right? Tell us how many places it took you 👇\n\nSave it for your next rewatch.\n\n#onepiece #anime #animemap #AniMapVerse",
-          "tiktokCaption": "Who visited all these places? Did you get it right? Tell us how many places it took you 👇 #onepiece #anime #animemap #AniMapVerse",
-          "youtubeTitle": "Guess the One Piece Character From the Places They Visited 🏴‍☠️",
-          "youtubeDescription": "Who visited all these places?\n\n6 places, one One Piece character. Guess before the reveal!\n\nDid you get it right? Tell us how many places it took you 👇\n\nInteractive map: https://animapverse.com/en/one-piece/map\n\n#onepiece #anime #animemap",
-          "facebookCaption": "Who visited all these places?\n\n6 places, one One Piece character. Guess before the reveal!\n\nDid you get it right? Tell us how many places it took you 👇\n\nInteractive map: https://animapverse.com/en/one-piece/map",
-          "hashtags": [
-            "#onepiece",
-            "#anime",
-            "#animemap",
-            "#AniMapVerse"
-          ],
-          "youtube": {
-            "madeForKids": false
-          },
-          "madeForKids": false
-        },
-        "waitFor": {}
-      }
-    ],
+    "ready": [],
     "unavailable": [
       {
         "renderId": "character-journey:naruto:itachi-uchiha@it",

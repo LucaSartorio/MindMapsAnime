@@ -1,0 +1,30 @@
+{
+  "receiptId": "onepiece_usopp_guess-character_en.tiktok.scheduled.29e5e57927b8",
+  "outcome": "applied",
+  "transition": {
+    "from": "notScheduled",
+    "to": "scheduled"
+  },
+  "note": null,
+  "appliedAt": "2026-12-31T07:34:48.045Z",
+  "sourceFile": "20261231T200000-onepiece_usopp_guess-character_en-tiktok-scheduled.json",
+  "run": {
+    "runId": "52924415736",
+    "runAttempt": "1",
+    "runUrl": "https://github.com/LucaSartorio/MindMapsAnime/actions/runs/52924415736",
+    "workflow": "Social publication state"
+  },
+  "receipt": {
+    "receiptVersion": 1,
+    "renderId": "guess-character:onepiece:usopp@en",
+    "platform": "tiktok",
+    "provider": "metricool",
+    "status": "scheduled",
+    "scheduledFor": "2026-12-31T20:00:00+01:00",
+    "recordedBy": "chatgpt-work-publishing-agent",
+    "recordedAt": "2026-12-31T07:27:58.887Z",
+    "providerPostId": "495673318",
+    "providerPostUuid": "-324898007440339591",
+    "plannerUrl": "https://app.metricool.com/planner/calendar?blogId=6468337&openWithPostUuid=-324898007440339591"
+  }
+}

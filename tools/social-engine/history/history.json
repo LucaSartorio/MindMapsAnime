@@ -17293,7 +17293,7 @@
       "segment": null,
       "segmentFingerprint": null,
       "createdAt": "2026-12-31T07:24:10.211Z",
-      "updatedAt": "2026-12-31T07:25:17.917Z",
+      "updatedAt": "2026-12-31T07:34:48.045Z",
       "renderStatus": "rendered",
       "renderedAt": "2026-12-31T07:25:17.917Z",
       "outputFile": "tools/social-engine/output/onepiece_usopp_guess-character_en.mp4",
@@ -17355,9 +17355,86 @@
           "madeForKids": false
         }
       },
-      "publicationStatus": "notPublished",
+      "publicationStatus": "scheduled",
       "publishedAt": null,
-      "platforms": []
+      "platforms": [
+        {
+          "platform": "instagram",
+          "provider": "metricool",
+          "status": "scheduled",
+          "scheduledFor": "2026-12-31T20:00:00+01:00",
+          "scheduledAt": "2026-12-31T07:27:54.855Z",
+          "publishedAt": null,
+          "failedAt": null,
+          "providerPostId": "495673286",
+          "providerPostUuid": "-7776372445905465887",
+          "plannerUrl": "https://app.metricool.com/planner/calendar?blogId=6468337&openWithPostUuid=-7776372445905465887",
+          "publicUrl": null,
+          "lastError": null,
+          "attempts": 1,
+          "receipts": [
+            "onepiece_usopp_guess-character_en.instagram.scheduled.8351bcc58dc0"
+          ],
+          "updatedAt": "2026-12-31T07:34:48.045Z"
+        },
+        {
+          "platform": "facebook",
+          "provider": "metricool",
+          "status": "scheduled",
+          "scheduledFor": "2026-12-31T20:00:00+01:00",
+          "scheduledAt": "2026-12-31T07:27:56.105Z",
+          "publishedAt": null,
+          "failedAt": null,
+          "providerPostId": "495673248",
+          "providerPostUuid": "-7677547122318162456",
+          "plannerUrl": "https://app.metricool.com/planner/calendar?blogId=6468337&openWithPostUuid=-7677547122318162456",
+          "publicUrl": null,
+          "lastError": null,
+          "attempts": 1,
+          "receipts": [
+            "onepiece_usopp_guess-character_en.facebook.scheduled.982f4f623690"
+          ],
+          "updatedAt": "2026-12-31T07:34:48.045Z"
+        },
+        {
+          "platform": "tiktok",
+          "provider": "metricool",
+          "status": "scheduled",
+          "scheduledFor": "2026-12-31T20:00:00+01:00",
+          "scheduledAt": "2026-12-31T07:27:58.887Z",
+          "publishedAt": null,
+          "failedAt": null,
+          "providerPostId": "495673318",
+          "providerPostUuid": "-324898007440339591",
+          "plannerUrl": "https://app.metricool.com/planner/calendar?blogId=6468337&openWithPostUuid=-324898007440339591",
+          "publicUrl": null,
+          "lastError": null,
+          "attempts": 1,
+          "receipts": [
+            "onepiece_usopp_guess-character_en.tiktok.scheduled.29e5e57927b8"
+          ],
+          "updatedAt": "2026-12-31T07:34:48.045Z"
+        },
+        {
+          "platform": "youtube",
+          "provider": "metricool",
+          "status": "scheduled",
+          "scheduledFor": "2026-12-31T20:00:00+01:00",
+          "scheduledAt": "2026-12-31T07:27:57.492Z",
+          "publishedAt": null,
+          "failedAt": null,
+          "providerPostId": "495673212",
+          "providerPostUuid": "-7153044676282333185",
+          "plannerUrl": "https://app.metricool.com/planner/calendar?blogId=6468337&openWithPostUuid=-7153044676282333185",
+          "publicUrl": null,
+          "lastError": null,
+          "attempts": 1,
+          "receipts": [
+            "onepiece_usopp_guess-character_en.youtube.scheduled.8b5a4da1aa7a"
+          ],
+          "updatedAt": "2026-12-31T07:34:48.045Z"
+        }
+      ]
     },
     "guess-character:sololeveling:sung-jinwoo@en": {
       "renderId": "guess-character:sololeveling:sung-jinwoo@en",
