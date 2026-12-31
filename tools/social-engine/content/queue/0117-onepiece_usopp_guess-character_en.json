@@ -1,0 +1,17 @@
+{
+  "template": "guessCharacter",
+  "anime": "onepiece",
+  "subject": "usopp",
+  "locale": "en",
+  "hook": "Who visited all these places?",
+  "hookType": "question",
+  "hookId": "gc-question-1",
+  "cta": "How many places did you recognize?",
+  "ctaType": "comment-guess",
+  "selection": {
+    "mode": "coldstart",
+    "score": 91.82,
+    "seed": "feed111:character-journey:attackontitan:ymir-fritz@en:samples0"
+  },
+  "notes": "growth selector (coldstart): coldstart: novelty +24.0, jitter +5.8; +12 main character"
+}
