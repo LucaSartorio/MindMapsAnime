@@ -1,0 +1,30 @@
+{
+  "receiptId": "attackontitan_ymir-fritz_character-journey_en.facebook.scheduled.434b2bb196dc",
+  "outcome": "applied",
+  "transition": {
+    "from": "notScheduled",
+    "to": "scheduled"
+  },
+  "note": null,
+  "appliedAt": "2026-12-31T07:12:22.009Z",
+  "sourceFile": "20261231T090000-attackontitan_ymir-fritz_character-journey_en-facebook-scheduled.json",
+  "run": {
+    "runId": "52921523355",
+    "runAttempt": "1",
+    "runUrl": "https://github.com/LucaSartorio/MindMapsAnime/actions/runs/52921523355",
+    "workflow": "Social publication state"
+  },
+  "receipt": {
+    "receiptVersion": 1,
+    "renderId": "character-journey:attackontitan:ymir-fritz@en",
+    "platform": "facebook",
+    "provider": "metricool",
+    "status": "scheduled",
+    "scheduledFor": "2026-12-31T09:00:00+01:00",
+    "recordedBy": "chatgpt-work-publishing-agent",
+    "recordedAt": "2026-12-31T07:01:05.027Z",
+    "providerPostId": "495645946",
+    "providerPostUuid": "-2517332939603425930",
+    "plannerUrl": "https://app.metricool.com/planner/calendar?blogId=6468337&openWithPostUuid=-2517332939603425930"
+  }
+}
