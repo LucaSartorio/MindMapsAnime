@@ -17282,6 +17282,83 @@
         }
       ]
     },
+    "guess-character:onepiece:usopp@en": {
+      "renderId": "guess-character:onepiece:usopp@en",
+      "contentId": "guess-character:onepiece:usopp",
+      "template": "guessCharacter",
+      "anime": "onepiece",
+      "subject": "usopp",
+      "locale": "en",
+      "variant": null,
+      "segment": null,
+      "segmentFingerprint": null,
+      "createdAt": "2026-12-31T07:24:10.211Z",
+      "updatedAt": "2026-12-31T07:25:17.917Z",
+      "renderStatus": "rendered",
+      "renderedAt": "2026-12-31T07:25:17.917Z",
+      "outputFile": "tools/social-engine/output/onepiece_usopp_guess-character_en.mp4",
+      "manifestFile": "tools/social-engine/output/onepiece_usopp_guess-character_en.manifest.json",
+      "sourceFile": "0117-onepiece_usopp_guess-character_en.json",
+      "durationSeconds": 26,
+      "attempts": 1,
+      "lastError": null,
+      "artifact": {
+        "name": "animapverse-social-render-52923037514-1",
+        "runId": "52923037514",
+        "runAttempt": "1",
+        "runUrl": "https://github.com/LucaSartorio/MindMapsAnime/actions/runs/52923037514",
+        "video": "videos/onepiece_usopp_guess-character_en.mp4",
+        "manifest": "manifests/onepiece_usopp_guess-character_en.manifest.json",
+        "sha256": "94a6b99242c0fbdc04678f2766df0ff0fda8133780a54eb12e86a6805e83e322",
+        "cover": "covers/onepiece_usopp_guess-character_en.cover.png",
+        "expiresAt": "2027-01-30T07:25:17.917Z"
+      },
+      "social": {
+        "contentType": "guess-character",
+        "animes": [
+          "onepiece"
+        ],
+        "characters": [
+          "onepiece:usopp"
+        ],
+        "characterNames": [
+          "Usopp"
+        ],
+        "part": null,
+        "partCount": null,
+        "hookType": "question",
+        "hookId": "gc-question-1",
+        "hook": "Who visited all these places?",
+        "ctaType": "comment-guess",
+        "cta": "How many places did you recognize?",
+        "durationSeconds": 26,
+        "selection": {
+          "mode": "coldstart",
+          "score": 91.82,
+          "seed": "feed111:character-journey:attackontitan:ymir-fritz@en:samples0"
+        },
+        "platformMetadata": {
+          "instagramCaption": "Who visited all these places?\n\n6 places, one One Piece character. Guess before the reveal!\n\nDid you get it right? Tell us how many places it took you 👇\n\nSave it for your next rewatch.\n\n#onepiece #anime #animemap #AniMapVerse",
+          "tiktokCaption": "Who visited all these places? Did you get it right? Tell us how many places it took you 👇 #onepiece #anime #animemap #AniMapVerse",
+          "youtubeTitle": "Guess the One Piece Character From the Places They Visited 🏴‍☠️",
+          "youtubeDescription": "Who visited all these places?\n\n6 places, one One Piece character. Guess before the reveal!\n\nDid you get it right? Tell us how many places it took you 👇\n\nInteractive map: https://animapverse.com/en/one-piece/map\n\n#onepiece #anime #animemap",
+          "facebookCaption": "Who visited all these places?\n\n6 places, one One Piece character. Guess before the reveal!\n\nDid you get it right? Tell us how many places it took you 👇\n\nInteractive map: https://animapverse.com/en/one-piece/map",
+          "hashtags": [
+            "#onepiece",
+            "#anime",
+            "#animemap",
+            "#AniMapVerse"
+          ],
+          "youtube": {
+            "madeForKids": false
+          },
+          "madeForKids": false
+        }
+      },
+      "publicationStatus": "notPublished",
+      "publishedAt": null,
+      "platforms": []
+    },
     "guess-character:sololeveling:sung-jinwoo@en": {
       "renderId": "guess-character:sololeveling:sung-jinwoo@en",
       "contentId": "guess-character:sololeveling:sung-jinwoo",
