@@ -158,7 +158,7 @@ Each step only after the one before has worked; each is undone by emptying its v
 7. The change, with the [checklist](#checklist) done: [publishing](SOCIAL_CLOUD_PUBLISHING.md#switch-on) from step 3 on, with the [agents](SOCIAL_CLOUD_AGENTS.md#switch-on).
 8. After a good week in production, delete the old automations. Until then they are only paused.
 
-`SUBTITLED_DISTRIBUTION_ENABLED` stays `false` in all of this: it is a decision of its own.
+Subtitled distribution was separately approved by the owner on 2026-12-31.
 
 ## Go back
 

@@ -1,6 +1,7 @@
 import { createHash } from 'node:crypto';
 import { mkdirSync, readdirSync, readFileSync, statSync } from 'node:fs';
 import path from 'node:path';
+import { SUBTITLED_DISTRIBUTION_ENABLED } from '../../media/config';
 import { STAGES } from '../../media/pipeline';
 import type { PipelineDirs } from '../../pipeline/dirs';
 import { loadHistory, type History } from '../../pipeline/history';
@@ -211,7 +212,7 @@ export class E2eTest {
       const found = await inspect({ files: verified.files, read: async (rel) => (await this.o.store.read(objectName(`${this.results}/${rel}`)))!.text, plan: verified.plan, stem: stemOf(this.sent!), commit: this.o.commit, imageCommit: verified.document.imageCommit });
       this.close('render', found.render, this.secondsOf(['render', 'save render']));
       this.close('voice', found.voice, this.secondsOf(['voice', 'audio', 'narrated']));
-      this.close('subtitles', [...found.subtitles, { what: 'distribuzione dei sottotitoli', ok: verified.derivatives.subtitled?.distributionEnabled === false, detail: 'spenta, come in produzione' }], this.secondsOf(['subtitles', 'final', 'validate']));
+      this.close('subtitles', [...found.subtitles, { what: 'distribuzione dei sottotitoli', ok: verified.derivatives.subtitled?.distributionEnabled === SUBTITLED_DISTRIBUTION_ENABLED && verified.document.video.kind === (SUBTITLED_DISTRIBUTION_ENABLED ? 'subtitled' : 'narrated'), detail: 'derivata selezionata dalla configurazione di produzione' }], this.secondsOf(['subtitles', 'final', 'validate']));
       this.texts = { script: found.script, validation: found.report };
     } catch (err) {
       storage.push({ what: 'risultati', ok: false, detail: message(err) });

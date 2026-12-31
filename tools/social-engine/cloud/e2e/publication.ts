@@ -165,7 +165,7 @@ async function scene({ x, slot, creative }: Ready, name: string) {
   const handoff: Handoff = { ...x.handoff, mode, publishable: true, slot: slot.id, publishAt: slot.publish.toISOString() };
   await store.write(`handoff/${mode}/${slot.id}.json`, JSON.stringify(handoff));
   if (creative) await store.write(creativeName(mode, slot.id), JSON.stringify(creative));
-  for (const [kind, file] of [['video', handoff.video], ['engineCover', handoff.cover]] as const) {
+  for (const [kind, file] of [[handoff.video.kind === 'subtitled' ? 'subtitled' : 'video', handoff.video], ['engineCover', handoff.cover]] as const) {
     if (!file) continue;
     const item = archiveItem({ kind, area: 'production', subject: handoff.renderId, date: slot.date, source: file.object, sha256: file.sha256, bytes: file.bytes });
     await store.write(`archive/done/${item.id}.json`, JSON.stringify({ ...item, drive: { fileId: `simulated-${kind}`, folderId: 'simulated', url: `https://drive.example.com/${kind}`, md5: null, archivedAt: x.now.toISOString(), seconds: 0, existing: false } }));

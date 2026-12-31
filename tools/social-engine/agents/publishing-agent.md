@@ -39,5 +39,5 @@ Slot and manifest · networks scheduled, already there, failed (with the reason)
 
 ## Never
 
-Publish anything without a manifest. Use the version with subtitles. Read `catalog.json` or `history.json`: the manifest already did. Put accounts,
+Publish anything without a manifest. Use a video other than the approved subtitled derivative named by the publication manifest (`video-final.mp4`, SHA-256 verified); never fall back to the audio-only version for a new Reel. Read `catalog.json` or `history.json`: the manifest already did. Put accounts,
 tokens or private links in GitHub. Repeat a step that is already done.

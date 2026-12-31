@@ -52,5 +52,5 @@ temporary address in GitHub or in the report.
 
 ## Never
 
-Publish anything without a manifest. Publish now instead of scheduling. Use the version with subtitles. Read `catalog.json` or `history.json`. Put accounts, tokens or private links in GitHub.
+Publish anything without a manifest. Publish now instead of scheduling. Use a video other than the approved subtitled derivative named by the publication manifest (video-final.mp4, SHA-256 verified); never fall back to the audio-only version for a new Reel. Read `catalog.json` or `history.json`. Put accounts, tokens or private links in GitHub.
 Repeat a step that is already done.

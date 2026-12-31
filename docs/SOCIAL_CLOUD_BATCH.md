@@ -189,7 +189,7 @@ Only the owner. V2 goes on until the last step. Each step can be undone by empty
 | `SOCIAL_CLOUD_BATCH_FROM` | not there | `2099-01-01`, then the first day |
 | `SOCIAL_CLOUD_ORCHESTRATE` `_ARCHIVE` `_BRIEFS` `_PUBLISH` `_PUBLISH_FROM` `_MONITOR` | `production` `on` `on` `connector` `2026-12-30-evening` `on` | the same |
 
-Nothing changes in Google Cloud: no role, no job, no service. `SUBTITLED_DISTRIBUTION_ENABLED` stays `false`.
+Nothing changes in Google Cloud: no role, no job, no service. Subtitled distribution is separately owner-approved (2026-12-31).
 
 ## Go back
 

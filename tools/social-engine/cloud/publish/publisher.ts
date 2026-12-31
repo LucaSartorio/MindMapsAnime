@@ -6,7 +6,7 @@ import { MAX_ERROR_CHARS, parseReceipt, readReceiptFile, receiptIdOf, RECEIPT_VE
 import { listContentFiles } from '../../pipeline/queue';
 import { archiveItem, enqueueDocument, type ArchiveItem } from '../archive';
 import { Lease, LeaseError } from '../lease';
-import { areaOf, HANDOFF_CONTRACT, type Handoff, type RunMode } from '../orchestrate';
+import { areaOf, HANDOFF_CONTRACT, videoArchiveKind, type Handoff, type RunMode } from '../orchestrate';
 import { slotOf, type Slot, type SlotName } from '../schedule';
 import { ABSENT, objectName, PreconditionError, type ObjectStore } from '../store';
 import { buildReelManifest, confirmOf, decisionOf, manifestErrors, PUBLICATION_LIMITS, RECORDED_BY, romeIso, type Confirm, type Creative, type Manifest } from './manifest';
@@ -200,7 +200,7 @@ export class Publisher {
   /** What would happen: nothing is written but the manifest, which says itself that it is not for use. */
   private async preview(slot: Slot, h: Handoff, now: Date): Promise<void> {
     const blockedBy = [...(this.o.mode === 'production' ? [] : [`mode ${this.o.mode}`]), ...this.conflicts(h, slot)];
-    const manifest = this.checked(buildReelManifest({ handoff: h, revision: 1, area: areaOf(this.o.mode), blockedBy, networks: NETWORKS, videoInDrive: await this.inDrive('video', h, h.video.sha256), cover: await this.cover(slot.id), fallbackInDrive: h.cover && (await this.inDrive('engineCover', h, h.cover.sha256)), coverExpected: true, confirm: [] }));
+    const manifest = this.checked(buildReelManifest({ handoff: h, revision: 1, area: areaOf(this.o.mode), blockedBy, networks: NETWORKS, videoInDrive: await this.inDrive(videoArchiveKind(h), h, h.video.sha256), cover: await this.cover(slot.id), fallbackInDrive: h.cover && (await this.inDrive('engineCover', h, h.cover.sha256)), coverExpected: true, confirm: [] }));
     if (this.o.mode !== 'production') await this.o.store.write(manifestName(this.o.mode, manifest.id), json(manifest));
     const dry = new DryRunProvider(null);
     const seen = await dry.planner(new Date(slot.publish.getTime() - minutes(PUBLICATION_LIMITS.slotMinutes)), new Date(slot.publish.getTime() + minutes(PUBLICATION_LIMITS.slotMinutes)));
@@ -221,7 +221,7 @@ export class Publisher {
     }
     const stop = this.off ? ['taken back: publishing is switched off'] : [];
     if (stop.length && !state.manifest) return;
-    const video = await this.inDrive('video', h, h.video.sha256);
+    const video = await this.inDrive(videoArchiveKind(h), h, h.video.sha256);
     const blockedBy = [...stop, ...this.conflicts(h, slot), ...(video ? [] : ['the video is not in Drive yet'])];
     const cover = await this.cover(slot.id);
     const manifest = this.checked(buildReelManifest({
@@ -429,7 +429,7 @@ export class Publisher {
 
   // --- files ----------------------------------------------------------------------------
   /** Address in Drive, only for a copy whose hash was checked. */
-  private async inDrive(kind: 'video' | 'engineCover', h: Handoff, digest: string): Promise<{ fileId: string; url: string | null } | null> {
+  private async inDrive(kind: 'video' | 'subtitled' | 'engineCover', h: Handoff, digest: string): Promise<{ fileId: string; url: string | null } | null> {
     const { id } = archiveItem({ kind, area: areaOf(this.o.mode), subject: h.renderId, date: h.slot.slice(0, 10), source: 'x', sha256: digest, bytes: 1 });
     const item = (await this.read<ArchiveItem>(objectName(`archive/done/${id}.json`)))?.doc;
     return item?.drive && item.sha256 === digest ? { fileId: item.drive.fileId, url: item.drive.url } : null;

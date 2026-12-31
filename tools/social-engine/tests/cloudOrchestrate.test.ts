@@ -87,8 +87,27 @@ await test('from the choice of the growth engine to a video ready to be handed o
   assert.equal((await w.tick('2026-12-28T06:05:00Z')).slots[0].status, 'ready');
   assert.deepEqual((await w.record(MORNING)).history.map((h) => h.status), ['planned', 'running', 'rendered', 'ready']);
   const doc = JSON.parse((await w.store.read(`handoff/shadow/${MORNING}.json`))!.text) as Record<string, never> & { video: Record<string, unknown>; platformMetadata: Record<string, string> };
-  assert.deepEqual([doc.publishable, doc.video.kind, doc.video.distributionEnabled, doc.publishAt], [false, 'narrated', true, '2026-12-28T08:00:00.000Z']);
+  assert.deepEqual([doc.publishable, doc.video.kind, doc.video.distributionEnabled, doc.publishAt], [false, 'subtitled', true, '2026-12-28T08:00:00.000Z']);
+  assert.match(String(doc.video.object), /video-final\.mp4$/); // valid cached result, even if its old distribution flag was false
   assert.ok(doc.platformMetadata.instagramCaption.length > 20);
+});
+await test('a missing subtitled derivative never falls back to the narrated video', async () => {
+  const w = world();
+  await w.tick('2026-12-28T04:40:00Z');
+  await w.finish(MORNING);
+  const { results } = await w.record(MORNING);
+  const name = `${results}/result.json`;
+  const found = (await w.store.read(name))!;
+  const result = JSON.parse(found.text);
+  result.derivatives.subtitled = null;
+  await w.store.write(name, JSON.stringify(result), found.generation);
+  const bad = await w.tick('2026-12-28T05:05:00Z');
+  assert.match(bad.alerts.join(), /required video with subtitles is missing/);
+  assert.equal(await w.store.read(`handoff/shadow/${MORNING}.json`), null);
+  await w.finish(MORNING);
+  await w.tick('2026-12-28T05:25:00Z');
+  const h = JSON.parse((await w.store.read(`handoff/shadow/${MORNING}.json`))!.text);
+  assert.equal(h.video.kind, 'subtitled');
 });
 await test('dry run: says what it would do, writes nothing, starts nothing', async () => {
   const w = world();
@@ -334,11 +353,11 @@ await test('production: a lane, a folder of the archive and records of its own; 
   const { results, renderId, requestId } = JSON.parse((await w.store.read(name))!.text) as SlotRecord;
   assert.match(results!, /^production\/renders\//);
   const files: Record<string, { sha256: string; bytes: number }> = {};
-  for (const rel of ['source/a.cover.png', 'media/derivatives/video-narrated.mp4']) {
+  for (const rel of ['source/a.cover.png', 'media/derivatives/video-narrated.mp4', 'media/derivatives/video-final.mp4']) {
     await w.store.write(`${results}/${rel}`, rel);
     files[rel] = { sha256: sha256(rel), bytes: rel.length };
   }
-  const result = (lane: string) => JSON.stringify({ contract: 'cloud-result/1', status: 'SUCCESS', lane, renderId, requestId, imageCommit: COMMIT, files, derivatives: { narrated: { file: 'derivatives/video-narrated.mp4', sha256: files['media/derivatives/video-narrated.mp4'].sha256, status: 'SUCCESS', distributionEnabled: true }, subtitled: null } });
+  const result = (lane: string) => JSON.stringify({ contract: 'cloud-result/1', status: 'SUCCESS', lane, renderId, requestId, imageCommit: COMMIT, files, derivatives: { narrated: { file: 'derivatives/video-narrated.mp4', sha256: files['media/derivatives/video-narrated.mp4'].sha256, status: 'SUCCESS', distributionEnabled: true }, subtitled: { file: 'derivatives/video-final.mp4', sha256: files['media/derivatives/video-final.mp4'].sha256, status: 'SUCCESS', distributionEnabled: true } } });
   await w.store.write(`${results}/result.json`, result('shadow'));
   assert.match((await w.tick('2026-12-28T05:05:00Z', { mode: 'production' })).alerts.join(), /is not the result of/, 'a test video never enters production');
   await w.store.write(`${results}/result.json`, result('production'));
@@ -346,7 +365,7 @@ await test('production: a lane, a folder of the archive and records of its own; 
   const doc = JSON.parse((await w.store.read(`handoff/production/${MORNING}.json`))!.text) as { publishable: boolean; durationSeconds: number };
   assert.deepEqual([doc.publishable, doc.durationSeconds > 10, report.alerts, seen.at(-1)!.includes(MORNING)], [true, true, ['said by the publisher'], true]);
   const items = await Promise.all((await w.store.list('archive/pending/')).map(async (o) => JSON.parse((await w.store.read(o.name))!.text) as { area: string }));
-  assert.ok(items.length === 2 && items.every((i) => i.area === 'production'));
+  assert.ok(items.length === 3 && items.every((i) => i.area === 'production'));
   assert.equal((await w.store.list('orchestration/shadow/')).length, 0);
   // A dry run never reaches the publisher.
   await w.tick('2026-12-28T05:45:00Z', { mode: 'dry-run', publisher });

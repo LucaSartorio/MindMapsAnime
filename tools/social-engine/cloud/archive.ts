@@ -16,10 +16,10 @@ import { ABSENT, objectName, PreconditionError, StoreError, type ObjectStore } f
  */
 export const ARCHIVE_CONTRACT = 'cloud-archive/1';
 export const KINDS = {
-  /** The version meant to be distributed: original frames, voice added. */
+  /** Audio-only alternative: original frames, voice added. */
   video: { folder: 'Reels', suffix: '.mp4', mimeType: 'video/mp4' },
-  /** Validated, kept apart. Being here does not allow its publication. */
-  subtitled: { folder: 'Reels with subtitles (not distributed)', suffix: '.subtitled.mp4', mimeType: 'video/mp4' },
+  /** Subtitled derivative. Publication requires an approved, validated hand-off. */
+  subtitled: { folder: 'Reels with subtitles', suffix: '.subtitled.mp4', mimeType: 'video/mp4' },
   /** Artistic cover, made outside the engine. */
   cover: { folder: 'Covers', suffix: '.cover', mimeType: 'image/png' },
   /** Cover drawn by the engine: what a publisher uses when the artistic one is not there. */

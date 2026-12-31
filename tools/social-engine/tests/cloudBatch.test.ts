@@ -122,7 +122,7 @@ async function world({ mode = 'production' as RunMode, batch = { from: DAY } as 
               files[rel] = { sha256: sha256(body), bytes: Buffer.byteLength(body) };
             }
             const one = (name: string, distributionEnabled: boolean) => ({ file: `derivatives/${name}.mp4`, sha256: files[`media/derivatives/${name}.mp4`].sha256, status: 'SUCCESS', distributionEnabled });
-            await store.write(`${r.results}/result.json`, JSON.stringify({ contract: 'cloud-result/1', status: 'SUCCESS', lane, renderId: r.renderId, requestId, imageCommit: COMMIT, files, derivatives: { narrated: one('video-narrated', true), subtitled: one('video-final', false) } }));
+            await store.write(`${r.results}/result.json`, JSON.stringify({ contract: 'cloud-result/1', status: 'SUCCESS', lane, renderId: r.renderId, requestId, imageCommit: COMMIT, files, derivatives: { narrated: one('video-narrated', true), subtitled: one('video-final', true) } }));
           }
         }
         Object.assign(e, { completionTime: at.toISOString() });

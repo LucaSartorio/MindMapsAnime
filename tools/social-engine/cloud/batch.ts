@@ -5,7 +5,7 @@ import { platformState, type History } from '../pipeline/history';
 import { isIsoTimestamp, isSafeHttpsUrl, PROVIDER_REF_RE, PROVIDER_UUID_RE, readReceiptFile, RECORDED_BY_RE } from '../pipeline/publication';
 import { sha256 } from '../pipeline/storyOutputs';
 import { archiveFolder, archiveItem, doneName, enqueueDocument, type ArchiveItem, type Kind } from './archive';
-import { areaOf, type Handoff, type RunMode, type SlotRecord } from './orchestrate';
+import { areaOf, videoArchiveKind, type Handoff, type RunMode, type SlotRecord } from './orchestrate';
 import { briefName, IMAGE_POST, type BriefState } from './publish/briefs';
 import { PUBLICATION_LIMITS, romeIso, type Manifest } from './publish/manifest';
 import { inReceipts, NETWORKS, type Network } from './publish/networks';
@@ -280,7 +280,7 @@ export class Batches {
     const state = ours && (await this.read<PublishingState>(stateName(mode, slot.id)));
     const publishing = state?.renderId === renderId ? state : null;
     const known = history.records[renderId];
-    const copy = ours && (await this.file('video', renderId, slot.date, ours.video.sha256));
+    const copy = ours && (await this.file(videoArchiveKind(ours), renderId, slot.date, ours.video.sha256));
     const video = ours && copy && { name: copy.name, sha256: ours.video.sha256, validation: 'PASS', driveUrl: copy.driveUrl };
     const asked = await this.read<BriefState>(briefName(mode, slot.id));
     const brief = asked?.renderId === renderId ? asked.brief : null;
@@ -309,7 +309,7 @@ export class Batches {
         if (real && !known) add('queue', 'content-agent', `${renderId} is not in the queue: without it its receipts can not be applied`);
         else if (real && known.renderStatus !== 'rendered') add('record', 'repository', `history.json says ${known.renderStatus}: the workflow "Social render" has to finish`);
         if (!ours) add('video', 'cloud', record.detail);
-        else if (!video!.driveUrl) add('archive', 'cloud', 'the video is not in Google Drive yet');
+        else if (!video?.driveUrl) add('archive', 'cloud', 'the video is not in Google Drive yet');
         if (!briefRef?.driveUrl) add('brief', 'cloud', briefRef ? 'the brief of the cover is not in Google Drive yet' : 'the brief of the cover is not written yet');
         const waits = missing.length > first;
         if (manifest?.cover.status !== 'artistic') add('picture', 'image-agent', `${brief?.deliver.name ?? 'the cover'}: without it the cover of the engine is used`, false);

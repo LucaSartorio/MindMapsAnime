@@ -118,7 +118,7 @@ async function world({ publisher = 'metricool-api' as PublisherName, day = DAY }
         files[rel] = { sha256: sha256(body), bytes: Buffer.byteLength(body) };
       }
       const one = (name: string, status: string, distributionEnabled: boolean) => ({ file: `derivatives/${name}.mp4`, sha256: files[`media/derivatives/${name}.mp4`].sha256, status, distributionEnabled });
-      await store.write(`${r.results}/result.json`, JSON.stringify({ contract: 'cloud-result/1', status: 'SUCCESS', lane: 'production', renderId: r.renderId, requestId: r.requestId, imageCommit: w.commit, files, derivatives: { narrated: one('video-narrated', w.validation, true), subtitled: one('video-final', 'SUCCESS', false) } }));
+      await store.write(`${r.results}/result.json`, JSON.stringify({ contract: 'cloud-result/1', status: 'SUCCESS', lane: 'production', renderId: r.renderId, requestId: r.requestId, imageCommit: w.commit, files, derivatives: { narrated: one('video-narrated', w.validation, true), subtitled: one('video-final', w.validation, true) } }));
     },
     /** Runs of the workflow with what happens in between; `before` changes the world just before one of them. */
     run: async (date: string, times: string[], before: Record<string, () => void | Promise<void>> = {}): Promise<void> => {
@@ -174,7 +174,7 @@ await test('1. morning: chosen, made, archived, scheduled at 09:00, published, r
   w.select(RUKIA);
   await w.tick(DAY, '16:11');
   assert.equal((await w.record(M)).status, 'published');
-  assert.deepEqual([w.inDrive('Reels').length, w.inDrive('Reels with subtitles (not distributed)').length, w.inDrive('Publishing').some((f) => f === `${M}.published.report.json`)], [1, 1, true]);
+  assert.deepEqual([w.inDrive('Reels').length, w.inDrive('Reels with subtitles').length, w.inDrive('Publishing').some((f) => f === `${M}.published.report.json`)], [1, 1, true]);
   // The cover of the agent did not come: one word about it, and nothing else in the whole morning.
   assert.deepEqual(w.told, [`cover-missing:${M}`]);
 });
