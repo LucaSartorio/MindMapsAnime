@@ -43,7 +43,7 @@ await test('each file goes in the folder of its month and kind, checked, with it
   const report = await w.run();
   assert.deepEqual([report.archived, report.failed, report.needsPerson], [3, 0, null]);
   assert.deepEqual(drive.stored(), [
-    'AniMapVerse Social/2026-12/Reels with subtitles (not distributed)/2026-12-28_naruto_itachi-uchiha_character-journey_en.subtitled.mp4',
+    'AniMapVerse Social/2026-12/Reels with subtitles/2026-12-28_naruto_itachi-uchiha_character-journey_en.subtitled.mp4',
     'AniMapVerse Social/2026-12/Reels/2026-12-28_naruto_itachi-uchiha_character-journey_en.mp4',
     'AniMapVerse Social/Test/2026-12/Reels/2026-12-28_naruto_itachi-uchiha_character-journey_en.mp4',
   ]);

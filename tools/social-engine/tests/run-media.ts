@@ -56,7 +56,7 @@ await test('voice, both videos, subtitles, reports: valid, and the source is unt
   for (const d of [manifest.derivatives.narrated, manifest.derivatives.subtitled]) assert.equal(d.sha256, fileSha256(at(d.file)));
   assert.equal(manifest.validation.report.sha256, fileSha256(at(MEDIA_FILES.report)));
   assert.deepEqual([verdict.status, verdict.sourceSha256], ['SUCCESS', originalSha]);
-  assert.deepEqual([verdict.derivatives.narrated.distributionEnabled, verdict.derivatives.subtitled.distributionEnabled], [true, false]);
+  assert.deepEqual([verdict.derivatives.narrated.distributionEnabled, verdict.derivatives.subtitled.distributionEnabled], [true, true]);
   const aligned = json(MEDIA_FILES.timeline);
   assert.equal(aligned.subtitles.status, 'aligned');
   assert.equal(aligned.subtitles.timingSource, 'tts');

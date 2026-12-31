@@ -342,7 +342,7 @@ await test('settings come from the environment and are checked', () => {
   assert.equal(settings.customPython, false);
   assert.throws(() => mediaSettings('/c', { SOCIAL_MEDIA_THREADS: '-1' }), /SOCIAL_MEDIA_THREADS/);
 });
-await test('the subtitled video is not distributable until the owner activates its contract', () => assert.equal(SUBTITLED_DISTRIBUTION_ENABLED, false));
+await test('the owner-approved subtitled distribution is active', () => assert.equal(SUBTITLED_DISTRIBUTION_ENABLED, true));
 await test('nothing of the media engine is reachable from the renders, the site or the publication state', () => {
   const root = pipelineDirs().root;
   const users = ['pipeline', 'growth', 'publication', 'templates', 'components', 'render', 'narration', 'config', 'data', 'lib', 'analytics'].flatMap((folder) =>

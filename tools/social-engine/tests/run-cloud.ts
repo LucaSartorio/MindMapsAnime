@@ -37,7 +37,7 @@ await test('from the request to the finished videos, each file saved with its ha
   assert.equal(report.status, 'SUCCESS', report.error ?? '');
   assert.deepEqual(did, ['render', 'save render', ...STAGES, 'save results']);
   const result = JSON.parse(bucket.objects.get(`${base}/result.json`)!.body.toString()) as { files: Record<string, { sha256: string }>; derivatives: { subtitled: { distributionEnabled: boolean } }; lane: string };
-  assert.deepEqual([result.lane, result.derivatives.subtitled.distributionEnabled], ['shadow', false]);
+  assert.deepEqual([result.lane, result.derivatives.subtitled.distributionEnabled], ['shadow', true]);
   for (const name of Object.values(MEDIA_FILES)) assert.ok(result.files[`media/${name}`], name);
   for (const [name, f] of Object.entries(result.files)) assert.equal(bucket.objects.get(`${base}/${name}`)?.metadata?.sha256, f.sha256, name);
   assert.ok(report.total!.seconds > 0 && report.billable!.vcpuSeconds >= 120);

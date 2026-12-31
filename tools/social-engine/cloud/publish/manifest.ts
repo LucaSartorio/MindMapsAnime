@@ -190,7 +190,7 @@ export function buildReelManifest(x: ReelInput): Manifest {
   const at = new Date(h.publishAt);
   const date = h.slot.slice(0, 10);
   const { posts, skipped } = planPosts({ slot: h.slot, content: h.renderId, kind: 'reel', texts: reelTexts(h.platformMetadata), networks: x.networks });
-  const file = (kind: 'video' | 'cover' | 'engineCover', digest: string) => archiveItem({ kind, area: x.area, subject: h.renderId, date, source: 'x', sha256: digest, bytes: 1 });
+  const file = (kind: 'video' | 'subtitled' | 'cover' | 'engineCover', digest: string) => archiveItem({ kind, area: x.area, subject: h.renderId, date, source: 'x', sha256: digest, bytes: 1 });
   const engine: FileRef | null = h.cover && { name: file('engineCover', h.cover.sha256).name, sha256: h.cover.sha256, bytes: h.cover.bytes, mimeType: 'image/png', object: h.cover.object, driveFileId: x.fallbackInDrive?.fileId ?? null, driveUrl: x.fallbackInDrive?.url ?? null };
   const expected: FileRef = { name: file('cover', '0'.repeat(64)).name, sha256: null, bytes: null, mimeType: 'image/png', object: null, driveFileId: null, driveUrl: null };
   const cover: Manifest['cover'] = x.cover
@@ -222,7 +222,7 @@ export function buildReelManifest(x: ReelInput): Manifest {
     renderId: h.renderId,
     contentType: h.contentType,
     title: h.platformMetadata.youtubeTitle,
-    media: { name: file('video', h.video.sha256).name, sha256: h.video.sha256, bytes: h.video.bytes, mimeType: 'video/mp4', object: h.video.object, driveFileId: x.videoInDrive?.fileId ?? null, driveUrl: x.videoInDrive?.url ?? null, durationSeconds: h.durationSeconds, width: VERTICAL_FORMAT.width, height: VERTICAL_FORMAT.height, originalAudio: true, validation: 'PASS' },
+    media: { name: file(h.video.kind === 'subtitled' ? 'subtitled' : 'video', h.video.sha256).name, sha256: h.video.sha256, bytes: h.video.bytes, mimeType: 'video/mp4', object: h.video.object, driveFileId: x.videoInDrive?.fileId ?? null, driveUrl: x.videoInDrive?.url ?? null, durationSeconds: h.durationSeconds, width: VERTICAL_FORMAT.width, height: VERTICAL_FORMAT.height, originalAudio: true, validation: 'PASS' },
     cover,
     posts,
     skipped,

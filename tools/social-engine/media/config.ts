@@ -70,10 +70,10 @@ export const VIDEO = { codec: 'libx264', profile: 'high', crf: 17, preset: 'medi
 export const DURATION_TOLERANCE = 0.25;
 
 /**
- * Distribution of the derivative with burned-in subtitles (contract `subtitled/1`). OFF until the owner
- * approves it with a change of this line; the narrated derivative keeps its own approved contract.
+ * Distribution of the derivative with burned-in subtitles (contract `subtitled/1`), approved by the owner
+ * on 2026-12-31. The narrated derivative remains archived; the subtitled derivative is the publication default.
  */
-export const SUBTITLED_DISTRIBUTION_ENABLED = false;
+export const SUBTITLED_DISTRIBUTION_ENABLED = true;
 export const CONTRACTS = { narrated: 'audio-only/1', subtitled: 'subtitled/1' } as const;
 
 export type MediaSettings = {

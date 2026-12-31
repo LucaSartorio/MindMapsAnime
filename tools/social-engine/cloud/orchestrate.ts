@@ -1,4 +1,5 @@
 import { existsSync, readdirSync } from 'node:fs';
+import { SUBTITLED_DISTRIBUTION_ENABLED } from '../media/config';
 import { GROWTH_CONFIG } from '../growth/config';
 import { buildFeed, feedItemFromSocial } from '../growth/feed';
 import type { PlatformMetadata } from '../growth/metadata';
@@ -87,12 +88,16 @@ export type Handoff = {
   renderId: string;
   requestId: string;
   imageCommit: string;
-  video: StoredFile & { kind: 'narrated'; validation: string; distributionEnabled: boolean };
+  video: StoredFile & { kind: 'narrated' | 'subtitled'; validation: string; distributionEnabled: boolean };
   cover: StoredFile | null;
   durationSeconds: number;
   platformMetadata: PlatformMetadata;
   contentType: string;
 };
+/** The archive kind must match the exact derivative selected in the hand-off (including cached files). */
+export function videoArchiveKind(h: Handoff): 'video' | 'subtitled' {
+  return h.video.kind === 'subtitled' ? 'subtitled' : 'video';
+}
 export const ORCHESTRATOR_LIMITS = {
   /** Executions of one slot: Cloud Run already repeats each one twice. */
   executions: 2,
@@ -373,8 +378,25 @@ export class Orchestrator {
       if (this.o.archive) for (const item of handoff.archive) await enqueue(store, item);
       await save('ready', `${Object.keys(handoff.files).length} files verified`);
     }
-    // 4. What the receipts say. Written by the publishing side, only read here.
+    // Upgrade pre-rendered slots after the owner's approval, without re-rendering or touching an already handed-over post.
+    // The old report's false distribution flag was the global approval switch, not a failed quality check.
     const now4 = this.history.records[record.renderId!];
+    if (SUBTITLED_DISTRIBUTION_ENABLED && mode === 'production' && record.status === 'ready') {
+      const current = await store.read(objectName(`handoff/${mode}/${slot.id}.json`));
+      const h = current && JSON.parse(current.text) as Handoff;
+      if (h?.video.kind === 'narrated' && !(now4 && PLATFORMS.some((p) => ['scheduled', 'published'].includes(platformState(now4, p))))) {
+        const savedPublishing = await store.read(stateName(mode, slot.id));
+        const publishing = savedPublishing && JSON.parse(savedPublishing.text) as PublishingState;
+        // A manifest, target, or uploaded video may already have reached the planner. Never replace that automatically.
+        if (!publishing?.manifest && !Object.keys(publishing?.targets ?? {}).length && !publishing?.media?.video) {
+          const upgraded = await this.verify(record);
+          await store.write(objectName(`handoff/${mode}/${slot.id}.json`), `${JSON.stringify(upgraded.document, null, 2)}\n`, current!.generation);
+          if (this.o.archive) for (const item of upgraded.archive) await enqueue(store, item);
+          log(`${slot.id}: verified cached subtitled derivative selected for publication`);
+        }
+      }
+    }
+    // 4. What the receipts say. Written by the publishing side, only read here.
     if (now4 && (record.status === 'ready' || record.status === 'scheduled')) {
       const states = PLATFORMS.map((p) => platformState(now4, p));
       const count = (s: string) => states.filter((x) => x === s).length;
@@ -529,6 +551,9 @@ export async function verifyResult({ store, dirs, mode, lane, record, run, now }
   const at = (d: { file: string }) => `media/${d.file}`;
   if (!narrated || result.files[at(narrated)]?.sha256 !== narrated.sha256) throw new Error('the video with voice is not among the results');
   if (subtitled && mediaValidationPassed(subtitled.status) && result.files[at(subtitled)]?.sha256 !== subtitled.sha256) throw new Error('the validated video with subtitles is not among the results');
+  const selected = SUBTITLED_DISTRIBUTION_ENABLED ? subtitled : narrated;
+  if (!selected || (SUBTITLED_DISTRIBUTION_ENABLED && selected.file !== 'derivatives/video-final.mp4')) throw new Error('the required video with subtitles is missing');
+  if (result.files[at(selected)]?.sha256 !== selected.sha256) throw new Error('the selected derivative is not among the verified results');
   const parsed = parseContentRequest(record.content);
   if (!parsed.ok) throw new Error(parsed.errors.join('; '));
   const plan = await planContent(dirs, parsed.request);
@@ -553,7 +578,7 @@ export async function verifyResult({ store, dirs, mode, lane, record, run, now }
       renderId: record.renderId,
       requestId: record.requestId,
       imageCommit: result.imageCommit,
-      video: { ...ref(at(narrated)), kind: 'narrated', validation: narrated.status, distributionEnabled: narrated.distributionEnabled },
+      video: { ...ref(at(selected)), kind: SUBTITLED_DISTRIBUTION_ENABLED ? 'subtitled' : 'narrated', validation: selected.status, distributionEnabled: mediaValidationPassed(selected.status) && (SUBTITLED_DISTRIBUTION_ENABLED || selected.distributionEnabled) },
       cover: cover ? ref(cover) : null,
       durationSeconds: plan.resolved.durationSeconds,
       platformMetadata,

@@ -293,7 +293,7 @@ Cloud Storage is where the work happens; Drive is where finished files are kept.
 
 ```
 AniMapVerse Social/2026-12/Reels/                                   the version with voice, the one meant to be distributed
-                           Reels with subtitles (not distributed)/   validated, kept apart: being here allows nothing
+                           Reels with subtitles/                   validated, selected by the approved hand-off
                            Covers/                                   artistic ones, and the one the engine draws for each video
                            Image posts/  Receipts/  Publishing/      Publishing: what the agents read, and how each slot went
 AniMapVerse Social/Test/…                                            everything made in shadow mode
@@ -618,7 +618,7 @@ PROJECT=animapverse-media-engine-01 npm run social:cloud:deploy -- rollback
 for Drive, myaccount.google.com › Security › third-party access.
 
 **What production still needs**, each step decided by the owner: a week of shadow runs, then [Switch on](SOCIAL_CLOUD_PUBLISHING.md#switch-on) of the
-publishing. `SUBTITLED_DISTRIBUTION_ENABLED` stays `false` until a separate approval.
+publishing. The owner separately approved subtitled distribution on 2026-12-31; new reels use the verified subtitled derivative.
 
 ## Security
 

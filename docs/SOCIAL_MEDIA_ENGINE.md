@@ -181,13 +181,10 @@ The versions in `media/config.ts` are part of those hashes: **bump the one of th
 | | `audio-only/1` · `video-narrated.mp4` | `subtitled/1` · `video-final.mp4` |
 | --- | --- | --- |
 | Video | the original packets | encoded once from the original: H.264 High, CRF 17, same size, fps and frames |
-| Status | approved, unchanged | **produced for review only** |
-| `distributionEnabled` | true when valid | false |
+| Status | approved, unchanged | **approved, required for new Reel publications** |
+| `distributionEnabled` | true when valid | true when valid |
 
-To activate the second one the owner sets `SUBTITLED_DISTRIBUTION_ENABLED` to `true` in `media/config.ts` with a pull
-request that also updates §3 of the publishing contract. To go back, set it to `false`: the narrated video and every
-automation are not affected. Render id, deduplication, receipts, captions, hook and CTA never change: a derivative is
-another file of the same content.
+The owner approved subtitled distribution on 2026-12-31; the flag in `media/config.ts` and §3 of the publishing contract agree. The orchestrator uses the validated `video-final.mp4` and its archived copy; it never silently falls back when subtitles are missing. Previously validated results can be reused after verification, without regenerating video or modifying historic reports. To roll back, change the flag and contract together. Render id, deduplication, receipts, captions, hook and CTA never change: a derivative is another file of the same content.
 
 Nothing calls this engine today: no workflow, no automation, no render. Removing `media/`, `cli/media.ts` and the two npm
 scripts removes it.
