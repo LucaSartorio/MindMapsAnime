@@ -1,0 +1,18 @@
+{
+  "template": "characterJourney",
+  "anime": "dragonball",
+  "subject": "piccolo",
+  "segment": "part-01",
+  "locale": "en",
+  "hook": "Name every stop before Piccolo gets there.",
+  "hookType": "challenge",
+  "hookId": "cj-challenge-2",
+  "cta": "Follow for Part 2.",
+  "ctaType": "follow-next-part",
+  "selection": {
+    "mode": "coldstart",
+    "score": 93.64,
+    "seed": "feed112:guess-character:onepiece:usopp@en:samples0"
+  },
+  "notes": "growth selector (coldstart): coldstart: novelty +22.0, jitter +5.6; +12 main character; +4 format below its target share (40% < 50%)"
+}

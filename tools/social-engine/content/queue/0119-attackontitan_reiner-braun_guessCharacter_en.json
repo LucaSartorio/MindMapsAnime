@@ -1,0 +1,17 @@
+{
+  "template": "guessCharacter",
+  "anime": "attackontitan",
+  "subject": "reiner-braun",
+  "locale": "en",
+  "hook": "These 5 places belong to one Attack on Titan character.",
+  "hookType": "fact",
+  "hookId": "gc-fact-1",
+  "cta": "Follow for the next one.",
+  "ctaType": "follow-for-more",
+  "selection": {
+    "mode": "coldstart",
+    "score": 92.32,
+    "seed": "feed113:character-journey:dragonball:piccolo:part-01@en:samples0"
+  },
+  "notes": "growth selector (coldstart): coldstart: novelty +24.5, jitter +5.8; +12 main character"
+}
