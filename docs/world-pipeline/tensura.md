@@ -25,6 +25,13 @@
   "Grande Foresta di Jura", "Grande Alleanza della Foresta di Jura" [S12]. The dataset keeps the Dokusho/international form
   as the displayed name and lists the Star Comics forms as Italian `aliases`.
 - `japaneseName`: kana/kanji of en-wiki [S2].
+- **World title** (owner request 2027-01-01: official localized titles only): one rule for every language, the title of the
+  local manga edition, because the manga is the base of the perimeter [S24].
+  en "That Time I Got Reincarnated as a Slime" (Kodansha USA) · it "Vita da slime" (Star Comics) · es "Aquella vez que me
+  convertí en slime" (Norma; Panini México uses "La vez que reencarné en Slime") · fr "Moi, quand je me réincarne en Slime"
+  (Kurokawa) · de "Meine Wiedergeburt als Schleim in einer anderen Welt" (Altraverse) · ja 転生したらスライムだった件.
+  Italy has three official titles: the light novel is "Mi sono reincarnato in uno slime" (Dokusho) and the anime keeps the
+  English one (Crunchyroll); both stay in the Italian world description, so the site search finds them. The URL slug is permanent.
 
 ## Model mapping (from sources)
 
@@ -113,6 +120,7 @@ Levels: (1) Central World; (2) Great Forest of Jura; (3) city of Rimuru.
 | S21 | ludum.fr, mollat.com (Kurokawa blurbs of the French volumes), fr.wikipedia, fr.vikidia, manga-news.com | publisher texts on retailer pages + secondary | French names and terms (batch 11) | blurbs quoted by the shops, edition not read |
 | S23 | Wikipedia (ja) 転生したらスライムだった件, full article (characters, countries, organisations, terms, plot), cites light novel 1-20 and guidebooks 8.5 and 13.5 volume by volume | encyclopedia | borders, populations, volume names, secondary characters, second source for vol. 12-20 | full wikitext, read on 2027-01-01 |
 | S22 | es.wikipedia, bookish.org (Norma Editorial blurb) | secondary + publisher text | Spanish title and terms (batch 11) | edition not read |
+| S24 | starcomics.com, dokusho.it, normaeditorial.com, lisez.com (Kurokawa), altraverse.de product pages; it/de.wikipedia | official publishers + secondary | localized titles of the work | publisher pages through search results, it/de.wikipedia read |
 
 Not reachable: Fandom (search summaries only), Wikipedia (ja) answered HTTP 429 at first and was read later (S23).
 
