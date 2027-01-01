@@ -2773,7 +2773,7 @@
       "segment": "part-01",
       "segmentFingerprint": "eb3e08ee",
       "createdAt": "2027-01-01T07:14:03.989Z",
-      "updatedAt": "2027-01-01T07:15:11.956Z",
+      "updatedAt": "2027-01-01T07:27:02.652Z",
       "renderStatus": "rendered",
       "renderedAt": "2027-01-01T07:15:11.956Z",
       "outputFile": "tools/social-engine/output/dragonball_piccolo_character-journey_part-01_en.mp4",
@@ -2837,9 +2837,86 @@
           "madeForKids": false
         }
       },
-      "publicationStatus": "notPublished",
+      "publicationStatus": "scheduled",
       "publishedAt": null,
-      "platforms": []
+      "platforms": [
+        {
+          "platform": "instagram",
+          "provider": "metricool",
+          "status": "scheduled",
+          "scheduledFor": "2027-01-01T09:00:00+01:00",
+          "scheduledAt": "2027-01-01T07:21:07Z",
+          "publishedAt": null,
+          "failedAt": null,
+          "providerPostId": "497362437",
+          "providerPostUuid": "-4533648442844820097",
+          "plannerUrl": "https://app.metricool.com/planner/calendar?blogId=6468337&openWithPostUuid=-4533648442844820097",
+          "publicUrl": null,
+          "lastError": null,
+          "attempts": 1,
+          "receipts": [
+            "dragonball_piccolo_character-journey_part-01_en.instagram.scheduled.4f773fcf8623"
+          ],
+          "updatedAt": "2027-01-01T07:27:02.652Z"
+        },
+        {
+          "platform": "facebook",
+          "provider": "metricool",
+          "status": "scheduled",
+          "scheduledFor": "2027-01-01T09:00:00+01:00",
+          "scheduledAt": "2027-01-01T07:21:07Z",
+          "publishedAt": null,
+          "failedAt": null,
+          "providerPostId": "497362477",
+          "providerPostUuid": "5226733315615113756",
+          "plannerUrl": "https://app.metricool.com/planner/calendar?blogId=6468337&openWithPostUuid=5226733315615113756",
+          "publicUrl": null,
+          "lastError": null,
+          "attempts": 1,
+          "receipts": [
+            "dragonball_piccolo_character-journey_part-01_en.facebook.scheduled.eafdfef66a69"
+          ],
+          "updatedAt": "2027-01-01T07:27:02.652Z"
+        },
+        {
+          "platform": "tiktok",
+          "provider": "metricool",
+          "status": "scheduled",
+          "scheduledFor": "2027-01-01T09:00:00+01:00",
+          "scheduledAt": "2027-01-01T07:21:07Z",
+          "publishedAt": null,
+          "failedAt": null,
+          "providerPostId": "497362457",
+          "providerPostUuid": "-384285005105314390",
+          "plannerUrl": "https://app.metricool.com/planner/calendar?blogId=6468337&openWithPostUuid=-384285005105314390",
+          "publicUrl": null,
+          "lastError": null,
+          "attempts": 1,
+          "receipts": [
+            "dragonball_piccolo_character-journey_part-01_en.tiktok.scheduled.3de2ad83e7ab"
+          ],
+          "updatedAt": "2027-01-01T07:27:02.652Z"
+        },
+        {
+          "platform": "youtube",
+          "provider": "metricool",
+          "status": "scheduled",
+          "scheduledFor": "2027-01-01T09:00:00+01:00",
+          "scheduledAt": "2027-01-01T07:21:07Z",
+          "publishedAt": null,
+          "failedAt": null,
+          "providerPostId": "497362505",
+          "providerPostUuid": "-2546100350152062082",
+          "plannerUrl": "https://app.metricool.com/planner/calendar?blogId=6468337&openWithPostUuid=-2546100350152062082",
+          "publicUrl": null,
+          "lastError": null,
+          "attempts": 1,
+          "receipts": [
+            "dragonball_piccolo_character-journey_part-01_en.youtube.scheduled.71e6deb37955"
+          ],
+          "updatedAt": "2027-01-01T07:27:02.652Z"
+        }
+      ]
     },
     "character-journey:hunterxhunter:gon-freecss:part-01@en": {
       "renderId": "character-journey:hunterxhunter:gon-freecss:part-01@en",
@@ -13817,7 +13894,7 @@
       "segment": null,
       "segmentFingerprint": null,
       "createdAt": "2027-01-01T07:14:03.990Z",
-      "updatedAt": "2027-01-01T07:16:00.962Z",
+      "updatedAt": "2027-01-01T07:27:02.652Z",
       "renderStatus": "rendered",
       "renderedAt": "2027-01-01T07:16:00.962Z",
       "outputFile": "tools/social-engine/output/attackontitan_reiner-braun_guess-character_en.mp4",
@@ -13880,9 +13957,86 @@
           "madeForKids": false
         }
       },
-      "publicationStatus": "notPublished",
+      "publicationStatus": "scheduled",
       "publishedAt": null,
-      "platforms": []
+      "platforms": [
+        {
+          "platform": "instagram",
+          "provider": "metricool",
+          "status": "scheduled",
+          "scheduledFor": "2027-01-01T20:00:00+01:00",
+          "scheduledAt": "2027-01-01T07:21:07Z",
+          "publishedAt": null,
+          "failedAt": null,
+          "providerPostId": "497361942",
+          "providerPostUuid": "8327871314069048454",
+          "plannerUrl": "https://app.metricool.com/planner/calendar?blogId=6468337&openWithPostUuid=8327871314069048454",
+          "publicUrl": null,
+          "lastError": null,
+          "attempts": 1,
+          "receipts": [
+            "attackontitan_reiner-braun_guess-character_en.instagram.scheduled.df7bd7852145"
+          ],
+          "updatedAt": "2027-01-01T07:27:02.652Z"
+        },
+        {
+          "platform": "facebook",
+          "provider": "metricool",
+          "status": "scheduled",
+          "scheduledFor": "2027-01-01T20:00:00+01:00",
+          "scheduledAt": "2027-01-01T07:21:07Z",
+          "publishedAt": null,
+          "failedAt": null,
+          "providerPostId": "497361957",
+          "providerPostUuid": "4467378822352619605",
+          "plannerUrl": "https://app.metricool.com/planner/calendar?blogId=6468337&openWithPostUuid=4467378822352619605",
+          "publicUrl": null,
+          "lastError": null,
+          "attempts": 1,
+          "receipts": [
+            "attackontitan_reiner-braun_guess-character_en.facebook.scheduled.2983c340c9af"
+          ],
+          "updatedAt": "2027-01-01T07:27:02.652Z"
+        },
+        {
+          "platform": "tiktok",
+          "provider": "metricool",
+          "status": "scheduled",
+          "scheduledFor": "2027-01-01T20:00:00+01:00",
+          "scheduledAt": "2027-01-01T07:21:07Z",
+          "publishedAt": null,
+          "failedAt": null,
+          "providerPostId": "497361910",
+          "providerPostUuid": "-753213062618856918",
+          "plannerUrl": "https://app.metricool.com/planner/calendar?blogId=6468337&openWithPostUuid=-753213062618856918",
+          "publicUrl": null,
+          "lastError": null,
+          "attempts": 1,
+          "receipts": [
+            "attackontitan_reiner-braun_guess-character_en.tiktok.scheduled.33d5588cbe7b"
+          ],
+          "updatedAt": "2027-01-01T07:27:02.652Z"
+        },
+        {
+          "platform": "youtube",
+          "provider": "metricool",
+          "status": "scheduled",
+          "scheduledFor": "2027-01-01T20:00:00+01:00",
+          "scheduledAt": "2027-01-01T07:21:07Z",
+          "publishedAt": null,
+          "failedAt": null,
+          "providerPostId": "497361980",
+          "providerPostUuid": "-5468265723665692472",
+          "plannerUrl": "https://app.metricool.com/planner/calendar?blogId=6468337&openWithPostUuid=-5468265723665692472",
+          "publicUrl": null,
+          "lastError": null,
+          "attempts": 1,
+          "receipts": [
+            "attackontitan_reiner-braun_guess-character_en.youtube.scheduled.49358d8f3080"
+          ],
+          "updatedAt": "2027-01-01T07:27:02.652Z"
+        }
+      ]
     },
     "guess-character:attackontitan:ymir-fritz@en": {
       "renderId": "guess-character:attackontitan:ymir-fritz@en",

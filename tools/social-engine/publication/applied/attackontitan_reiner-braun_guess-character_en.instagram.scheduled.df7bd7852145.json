@@ -1,0 +1,30 @@
+{
+  "receiptId": "attackontitan_reiner-braun_guess-character_en.instagram.scheduled.df7bd7852145",
+  "outcome": "applied",
+  "transition": {
+    "from": "notScheduled",
+    "to": "scheduled"
+  },
+  "note": null,
+  "appliedAt": "2027-01-01T07:27:02.652Z",
+  "sourceFile": "20270101T200000-attackontitan_reiner-braun_guess-character_en-instagram-scheduled.json",
+  "run": {
+    "runId": "53106792255",
+    "runAttempt": "1",
+    "runUrl": "https://github.com/LucaSartorio/MindMapsAnime/actions/runs/53106792255",
+    "workflow": "Social publication state"
+  },
+  "receipt": {
+    "receiptVersion": 1,
+    "renderId": "guess-character:attackontitan:reiner-braun@en",
+    "platform": "instagram",
+    "provider": "metricool",
+    "status": "scheduled",
+    "scheduledFor": "2027-01-01T20:00:00+01:00",
+    "recordedBy": "chatgpt-work-publishing-agent",
+    "providerPostId": "497361942",
+    "providerPostUuid": "8327871314069048454",
+    "plannerUrl": "https://app.metricool.com/planner/calendar?blogId=6468337&openWithPostUuid=8327871314069048454",
+    "recordedAt": "2027-01-01T07:21:07Z"
+  }
+}
