@@ -8,7 +8,7 @@ import type { SupportedLocale } from '@/types/i18n';
 export const UPDATE_TEXTS: Record<SupportedLocale, Record<string, { title: string; body: string }>> = {
   it: {
     'world-tensura': {
-      title: 'Nuovo mondo: That Time I Got Reincarnated as a Slime',
+      title: 'Nuovo mondo: Vita da slime',
       body: 'Tre mappe interattive, personaggi, nazioni, fazioni, archi e abilità, anche in spagnolo e francese.',
     },
     'roadmap-19-worlds': {
@@ -160,7 +160,7 @@ export const UPDATE_TEXTS: Record<SupportedLocale, Record<string, { title: strin
   },
   de: {
     'world-tensura': {
-      title: 'Neue Welt: That Time I Got Reincarnated as a Slime',
+      title: 'Neue Welt: Meine Wiedergeburt als Schleim in einer anderen Welt',
       body: 'Drei interaktive Karten, Charaktere, Nationen, Fraktionen, Handlungsbögen und Fertigkeiten, auch auf Spanisch und Französisch.',
     },
     'roadmap-19-worlds': {

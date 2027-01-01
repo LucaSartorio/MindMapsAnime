@@ -77,9 +77,9 @@ export const worldTextsDe: WorldTexts = {
     description: 'Die Erde von Solo Leveling auf originalen Karten rekonstruiert: die Länder der Jäger auf nationaler Ebene, Südkorea mit Seoul und der Insel Jeju sowie eine erzählerische Karte der Dungeons und anderen Welten, vom Doppel-Dungeon bis zum Dämonenschloss. Sung Jinwoo, der schwächste Jäger, den das System als einzigen Spieler auswählt, die Gilden und die Jägervereinigung, die Schattenarmee, die Monarchen und die Herrscher: die 22 Arcs des Webtoons und seiner Nebengeschichte.',
   },
   tensura: {
-    title: "That Time I Got Reincarnated as a Slime",
+    title: "Meine Wiedergeburt als Schleim in einer anderen Welt",
     subtitle: "Tempest · Großer Wald von Jura",
-    description: "Die Welt von That Time I Got Reincarnated as a Slime auf originalen Karten rekonstruiert: die Zentrale Welt, der Große Wald von Jura und die Stadt Rimuru, Hauptstadt der Monsternation Tempest. Rimuru, der als Schleim wiedergeborene Büroangestellte, der Drache Veldora, Milim und die anderen Dämonenkönige, die Westliche Heilige Kirche, der Rat des Westens und das Östliche Kaiserreich: 13 Arcs des Mangas und der Light Novel, von der Höhle des versiegelten Drachen bis zum Krieg zwischen Engeln und Dämonen.",
+    description: "Die Welt von Meine Wiedergeburt als Schleim in einer anderen Welt (That Time I Got Reincarnated as a Slime) auf originalen Karten rekonstruiert: die Zentrale Welt, der Große Wald von Jura und die Stadt Rimuru, Hauptstadt der Monsternation Tempest. Rimuru, der als Schleim wiedergeborene Büroangestellte, der Drache Veldora, Milim und die anderen Dämonenkönige, die Westliche Heilige Kirche, der Rat des Westens und das Östliche Kaiserreich: 13 Arcs des Mangas und der Light Novel, von der Höhle des versiegelten Drachen bis zum Krieg zwischen Engeln und Dämonen.",
   },
   mushokutensei: {
     title: "Mushoku Tensei",
