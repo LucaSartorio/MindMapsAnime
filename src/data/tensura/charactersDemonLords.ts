@@ -250,7 +250,7 @@ export const tsrCharactersDemonLords: Character[] = [
       en: 'King of the beastmen of Eurazania: a warrior Demon Lord with a cool head, who later gives up the title to serve Milim.',
     },
     longDescription: {
-      it: "Carrion governa Eurazania, il paese delle bestie a sud della Foresta di Jura, ed è più equilibrato della media dei suoi sudditi, ma severo con chi sgarra. Dopo l'incidente provocato da Fobio stringe con Tempest un patto di non aggressione che diventa rapporto commerciale. Clayman trama per toglierlo di mezzo: Milim, affiancata da Frey, lo abbatte e la capitale viene cancellata, mentre la popolazione trova rifugio a Tempest. La sua morte è solo una finta per ingannare Clayman, e al Walpurgis Carrion ricompare. Riconosciuti i propri limiti, lascia il titolo di re demone e passa al servizio di Milim.",
+      it: "Carrion governa Eurazania, il paese delle bestie a sud della Foresta di Jura, ed è più equilibrato della media dei suoi sudditi, ma severo con chi sgarra. Dopo l'incidente provocato da Phobio stringe con Tempest un patto di non aggressione che diventa rapporto commerciale. Clayman trama per toglierlo di mezzo: Milim, affiancata da Frey, lo abbatte e la capitale viene cancellata, mentre la popolazione trova rifugio a Tempest. La sua morte è solo una finta per ingannare Clayman, e al Walpurgis Carrion ricompare. Riconosciuti i propri limiti, lascia il titolo di re demone e passa al servizio di Milim.",
       en: "Carrion rules Eurazania, the beast country south of the Forest of Jura, and is more level-headed than most of his subjects, though strict with those who step out of line. After the incident caused by Phobio he signs a non-aggression pact with Tempest that grows into trade. Clayman plots to remove him: Milim, backed by Frey, strikes him down and the capital is wiped out, while the people take refuge in Tempest. His death is only a ruse to deceive Clayman, and Carrion reappears at Walpurgis. Acknowledging his limits, he gives up his Demon Lord title and enters Milim's service.",
     },
     tags: ['eurazania', 're-demone'],
@@ -396,7 +396,7 @@ export const tsrCharactersDemonLords: Character[] = [
       en: 'A reckless panther beastman of the Three Beastketeers, tricked by the harlequins and possessed by Charybdis.',
     },
     longDescription: {
-      it: "Fobio arriva a Tempest con l'intenzione di imporsi e viene rimesso al suo posto da Milim. Roso dall'umiliazione, si lascia convincere da Tear e Footman a risvegliare Charybdis e a farsene possedere; salvato, si scusa. Più tardi tenta la rivincita contro i due insieme a Geld, ma sono troppo forti.",
+      it: "Phobio arriva a Tempest con l'intenzione di imporsi e viene rimesso al suo posto da Milim. Roso dall'umiliazione, si lascia convincere da Tear e Footman a risvegliare Charybdis e a farsene possedere; salvato, si scusa. Più tardi tenta la rivincita contro i due insieme a Geld, ma sono troppo forti.",
       en: 'Phobio comes to Tempest meaning to take over and is put in his place by Milim. Stung by the humiliation, he lets Tear and Footman talk him into waking Charybdis and letting it possess him; once saved, he apologises. Later he tries to get even with the pair alongside Geld, but they are too strong.',
     },
     tags: ['eurazania', 'guerrieri-bestia'],
@@ -535,7 +535,7 @@ export const tsrCharactersDemonLords: Character[] = [
       en: 'The harlequin with the mask of anger, often paired with Tear.',
     },
     longDescription: {
-      it: "Footman agisce per conto della compagnia e, con Tear, convince Fobio a farsi possedere da Charybdis. Nella battaglia contro Clayman sovrasta Fobio e Geld, che risparmia solo perché non ha l'ordine di ucciderli. La notizia della morte di Clayman lo porta quasi a venire alle mani con Laplace.",
+      it: "Footman agisce per conto della compagnia e, con Tear, convince Phobio a farsi possedere da Charybdis. Nella battaglia contro Clayman sovrasta Phobio e Geld, che risparmia solo perché non ha l'ordine di ucciderli. La notizia della morte di Clayman lo porta quasi a venire alle mani con Laplace.",
       en: "Footman acts for the alliance and, with Tear, persuades Phobio to let Charybdis possess him. In the battle against Clayman he overpowers Phobio and Geld, sparing them only because he has no order to kill them. The news of Clayman's death brings him close to blows with Laplace.",
     },
     tags: ['pagliacci-moderati'],
@@ -561,7 +561,7 @@ export const tsrCharactersDemonLords: Character[] = [
       en: "The harlequin with the weeping mask, Clayman's emissary and often paired with Footman.",
     },
     longDescription: {
-      it: "Tear viene inviata a indagare su Charybdis e, con Footman, persuade Fobio a risvegliarlo per scagliarlo contro Milim. In seguito resta al servizio dei piani di Yuuki, e a Lubelius indirizza la furia di Chronoa contro Leon.",
+      it: "Tear viene inviata a indagare su Charybdis e, con Footman, persuade Phobio a risvegliarlo per scagliarlo contro Milim. In seguito resta al servizio dei piani di Yuuki, e a Lubelius indirizza la furia di Chronoa contro Leon.",
       en: "Tear is sent to look into Charybdis and, with Footman, persuades Phobio to wake it and set it on Milim. She remains in the service of Yuuki's plans, and in Lubelius she turns Chronoa's fury on Leon.",
     },
     tags: ['pagliacci-moderati'],
@@ -691,7 +691,7 @@ export const tsrCharactersDemonLords: Character[] = [
       en: "A calamity of the skies born of Veldora's magicules, woken by the harlequins to strike at Milim.",
     },
     longDescription: {
-      it: "Creatura priva di ragione e votata solo alla distruzione, resta sigillata finché Fobio la libera e se ne lascia possedere. Avanza verso la Foresta di Jura scortata da grandi squali evocati e resiste agli attacchi di Tempest e Dwargon, finché Milim la annienta risparmiando Fobio.",
+      it: "Creatura priva di ragione e votata solo alla distruzione, resta sigillata finché Phobio la libera e se ne lascia possedere. Avanza verso la Foresta di Jura scortata da grandi squali evocati e resiste agli attacchi di Tempest e Dwargon, finché Milim la annienta risparmiando Phobio.",
       en: 'A mindless creature bent only on destruction, it stays sealed until Phobio releases it and lets it possess him. It advances on the Forest of Jura escorted by great summoned sharks and withstands the attacks of Tempest and Dwargon, until Milim destroys it while sparing Phobio.',
     },
     tags: ['calamita'],

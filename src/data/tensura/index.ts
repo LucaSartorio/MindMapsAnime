@@ -21,6 +21,7 @@ import { tsrBattles } from './battles';
 import { tsrTournaments } from './tournaments';
 import { tsrAbilities } from './abilities';
 import { tsrMarkerTags } from './markerTags';
+import { tsrRoutes } from './routes';
 import { withFactionExtras } from '../shared/factionKit';
 import { withFamily } from '../shared/familyKit';
 import { applyBattles } from '../shared/battleKit';
@@ -95,7 +96,7 @@ const tsrBaseDataset: WorldDataset = {
   factions: tsrFactions,
   arcs,
   events,
-  routes: [],
+  routes: tsrRoutes,
   jutsu: tsrAbilities,
   tournaments: tsrTournaments,
   assets: tsrAssets,

@@ -13,7 +13,7 @@
   spin-offs (Slime Diaries, Trinity in Tempest, Clayman's Revenge…) → not modelled.
 - `animeEpisodes` = continuous numbering: S1 1-24, S2 25-48, S3 49-72, S4 73-96 (aired up to 2026-09-25) [S4][S8]
 - id prefix: `tsr` (`char-tsr-…`, `loc-tsr-…`, `evt-tsr-…`, `arc-tsr-…`, `faction-tsr-…`, `tec-tsr-…`); export `tensuraDataset`
-- last update: 2027-01-01 · next step: batch 10 (hand-written routes), batch 11 (translation check), then batch 12: owner approval
+- last update: 2027-01-01 · next step: batch 12 (publication gate), **waiting for the owner's approval**
 
 ## Naming policy
 
@@ -73,8 +73,8 @@ Levels: (1) Central World; (2) Great Forest of Jura; (3) city of Rimuru.
 | 8 | battles, tournaments, markers | done | battles 31, tournaments 1 (7 matches), markers 3 | S4, S16 | 17 battle events left without an outcome (opponent without an entry, or unclear); markers: deaths, namings, alliances (`markerTags.ts`) |
 | 9 | power system | done | abilities 45 (unique 22, ultimate 7, extra 2, magic 7, arts 3, items 4) | S16, S2, S4 | 45/45 above the content threshold |
 | 6b | light-novel extension (vol. 12-23) | done | arcs +3, characters +18, events +28 | S13, S14, S15, S17 | `canonStatus: novel`; all arcs and characters and 16 events needs_verification; the ending (vol. 23) rests on secondary sources only |
-| 10 | routes, secondary chars, portraits | in-progress | portraits 82, drawings for every skill, faction, place, arc and nation | S18, S19 | hand-written routes still missing |
-| 11 | translations | todo | | | |
+| 10 | routes, secondary chars, portraits | done | hand-written routes 4 (28 steps), portraits 82, drawings for every skill, faction, place, arc and nation | S18, S19, S4 | other main characters get a derived journey; 12 characters without a documented look keep the neutral drawing |
+| 11 | translations | done (it/en) | every narrative text `{ it, en }` | — | `validate:i18n` green; es/fr overlays only if the owner wants the world on /es and /fr |
 | 12 | publication gate | todo | | | owner approval required |
 
 ## Sources
@@ -162,6 +162,8 @@ Not reachable: Fandom (search summaries only), Wikipedia (ja) (HTTP 429, retry l
   not (ogre village, Lizardmen's Domain, tengu village, Ice Continent, Amrita) the text says so and the place is `verified`.
 - `metadata` in `worlds.ts` names the light novel (Fuse, Mitz Vah, Micro Magazine, 2014); the manga is drawn by Taiki Kawakami
   (Kodansha, 2015).
+- Publication rehearsed in an isolated copy (status `available`, slugs generated there): it exposed 21 missing tag labels and a
+  landing description over 200 characters; both fixed (`src/lib/tagLabels.ts`, shorter nation names with the epithet in `nameLocal`).
 - At publication: remove `tensura` from `src/data/comingSoonArt.ts`, rewrite `description` ("is coming"), run `seo:slugs`,
   `i18n:index`, `social:catalog`, `social:validate`, `smoke`.
 - Named in the sources but without an entry: Edward, Razul, Maria, Glenda, Johann, Gaban, Elric, Girard, Venom, Charys, Takt,

@@ -499,11 +499,11 @@ export const tsrFactions: Faction[] = [
     japaneseName: '三獣士',
     nationId: 'nation-tsr-eurazania',
     description: {
-      it: 'La guardia scelta del re delle bestie Carrion: Albis, Fobio e Suphia.',
+      it: 'La guardia scelta del re delle bestie Carrion: Albis, Phobio e Suphia.',
       en: 'The elite guard of the Beast King Carrion: Albis, Phobio and Suphia.',
     },
     longDescription: {
-      it: 'Sono i più forti fra i guerrieri di Eurazania. Fobio, impulsivo, attacca Tempest e finisce posseduto da Charybdis; dopo il suo salvataggio fra i due paesi nasce un patto. Durante la guerra contro Clayman i tre combattono accanto alle forze di Rimuru; in seguito il loro signore rinuncia al titolo di re demone e passa al servizio di Milim.',
+      it: 'Sono i più forti fra i guerrieri di Eurazania. Phobio, impulsivo, attacca Tempest e finisce posseduto da Charybdis; dopo il suo salvataggio fra i due paesi nasce un patto. Durante la guerra contro Clayman i tre combattono accanto alle forze di Rimuru; in seguito il loro signore rinuncia al titolo di re demone e passa al servizio di Milim.',
       en: "They are the strongest of Eurazania's warriors. The reckless Phobio attacks Tempest and ends up possessed by Charybdis; after his rescue a pact is born between the two countries. In the war against Clayman the three fight alongside Rimuru's forces; later their liege gives up the title of Demon Lord and enters Milim's service.",
     },
     leaderIds: ['char-tsr-albis'],
@@ -542,7 +542,7 @@ export const tsrFactions: Faction[] = [
       en: "The army that takes shape in Milim's domain after Carrion and Frey enter her service.",
     },
     longDescription: {
-      it: 'Comprende i cavalieri delle bestie volanti di Carrion, con Suphia capitana e Fobio vice, la guardia di Milim agli ordini di Frey con le sue guerriere alate, e un corpo di supporto che fa capo a Middray. Milim istituisce anche quattro re celesti: Carrion gran generale, Frey capo della guardia, Middray gran sacerdote e uno stratega.',
+      it: 'Comprende i cavalieri delle bestie volanti di Carrion, con Suphia capitana e Phobio vice, la guardia di Milim agli ordini di Frey con le sue guerriere alate, e un corpo di supporto che fa capo a Middray. Milim istituisce anche quattro re celesti: Carrion gran generale, Frey capo della guardia, Middray gran sacerdote e uno stratega.',
       en: "It includes Carrion's flying beast knights, with Suphia as captain and Phobio as her second, Milim's guard under Frey with its winged fighters, and a support corps headed by Middray. Milim also creates four heavenly kings of her own: Carrion as grand general, Frey as head of the guard, Middray as high priest and a strategist.",
     },
     leaderIds: ['char-tsr-milim-nava'],
@@ -813,14 +813,14 @@ export const tsrFactions: Faction[] = [
       en: 'The family that rules Siltrosso and holds the purse strings and politics of the West.',
     },
     longDescription: {
-      it: "Il capofamiglia Granville, un tempo Eroe, agisce per proteggere a suo modo l'umanità dai re demoni, come aveva promesso alla moglie Maria. La nipote Mariabel, rinata dalla Terra con l'abilità Avidità, vuole portare la pace conquistando il mondo. Al loro servizio ci sono sicari e guerrieri fedeli, fra cui il generale insettoide Razul.",
+      it: "Il capofamiglia Granville, un tempo Eroe, agisce per proteggere a suo modo l'umanità dai re demoni, come aveva promesso alla moglie Maria. La nipote Mariabel, rinata dalla Terra con l'abilità Greed, vuole portare la pace conquistando il mondo. Al loro servizio ci sono sicari e guerrieri fedeli, fra cui il generale insettoide Razul.",
       en: 'The head of the family, Granville, once a Hero, acts to protect humanity from Demon Lords in his own way, as he had promised his wife Maria. His granddaughter Mariabel, reborn from Earth with the skill Greed, means to bring peace by conquering the world. Loyal killers and warriors serve them, among them the insectoid general Razul.',
     },
     leaderIds: ['char-tsr-granville-rozzo'],
     characterIds: ['char-tsr-granville-rozzo', 'char-tsr-mariabel-rozzo'],
     locationIds: ['loc-tsr-siltrosso'],
     arcIds: ['arc-tsr-council-of-the-west', 'arc-tsr-turmoil-in-the-west'],
-    tags: ['rozzo', 'seltrosso'],
+    tags: ['rozzo', 'siltrosso'],
   }),
   fac({
     id: 'faction-tsr-falmuth-court',
@@ -873,7 +873,7 @@ export const tsrFactions: Faction[] = [
       en: "Youm's survey party, which becomes the core of the new kingdom of Farmenas.",
     },
     longDescription: {
-      it: "Youm guida una spedizione di frontiera di Falmuth e accetta di passare per l'uccisore dell'Orc Lord, a beneficio di Tempest. A lui si uniscono la maga Mjurran e il lycanthrope Grucius. Con l'appoggio di Rimuru e Diablo diventa re di Farmenas e sposa Mjurran.",
+      it: "Youm guida una spedizione di frontiera di Falmuth e accetta di passare per l'uccisore dell'Orc Lord, a beneficio di Tempest. A lui si uniscono la maga Mjurran e il Lycanthrope Grucius. Con l'appoggio di Rimuru e Diablo diventa re di Farmenas e sposa Mjurran.",
       en: "Youm leads a frontier expedition of Falmuth and agrees to pass as the slayer of the Orc Lord, to Tempest's benefit. The witch Mjurran and the lycanthrope Grucius join him. With the backing of Rimuru and Diablo he becomes king of Farmenas and marries Mjurran.",
     },
     leaderIds: ['char-tsr-youm'],

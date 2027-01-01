@@ -829,7 +829,7 @@ export const tsrCharactersPeople: Character[] = [
       it: "Granville è il capo della famiglia Rozzo di Siltrosso e ha fondato il Concilio dell'Ovest, che controlla attraverso i Cinque Anziani. In segreto è anche Gran, il Luminare del Sole: un tempo Eroe e alleato di Luminous, ha giurato alla moglie Maria in punto di morte di proteggere l'umanità. Manovra i Sette Luminari contro Hinata e Rimuru e, fallito il colpo, si finge morto. Dopo la perdita di Mariabel assale Lubelius, assorbe il corpo di Maria per tornare giovane e scatena il risveglio di Chronoa. Sconfitto da Luminous, muore augurandosi che l'umanità venga comunque protetta.",
       en: "Granville heads the Rozzo family of Siltrosso and founded the Council of the West, which he controls through the Five Elders. In secret he is also Gran, Luminary of the Sun: once a Hero and an ally of Luminous, he promised his dying wife Maria that he would protect humanity. He steers the Seven Luminaries against Hinata and Rimuru and, when the blow fails, lets himself be thought dead. After losing Mariabel he attacks Lubelius, absorbs Maria's body to regain his youth and triggers the awakening of Chronoa. Defeated by Luminous, he dies still hoping that humanity will be protected.",
     },
-    tags: ['rozzo', 'seltrosso', 'sette-luminari'],
+    tags: ['rozzo', 'siltrosso', 'sette-luminari'],
   }),
   ch({
     id: 'char-tsr-mariabel-rozzo',
@@ -858,7 +858,7 @@ export const tsrCharactersPeople: Character[] = [
       it: "Nella vita precedente Mariabel fu una nobildonna della Terra, abile nel manovrare denaro e politica, morta di vecchiaia. Nel Mondo Centrale sogna, con il nonno, di portare la pace conquistandolo, e usa il Concilio dell'Ovest per stringere Tempest in un cappio. Fallito il tentativo, attira Rimuru tra le rovine di Amrita e libera contro di lui e Milim il Chaos Dragon. Lì scopre che Yuuki la ingannava: lui la trafigge e si impadronisce della sua Avidità.",
       en: "In her previous life Mariabel was a noblewoman on Earth, skilled at steering money and politics, who died of old age. In the Central World she dreams, with her grandfather, of bringing peace by conquering it, and uses the Council of the West to tie a noose around Tempest. When that fails, she lures Rimuru to the ruins of Amrita and looses the Chaos Dragon on him and Milim. There she learns that Yuuki has been deceiving her: he stabs her and takes her Greed.",
     },
-    tags: ['rozzo', 'seltrosso', 'otherworlder'],
+    tags: ['rozzo', 'siltrosso', 'otherworlder'],
   }),
   ch({
     id: 'char-tsr-damrada',

@@ -30,7 +30,7 @@ export const tsrMapLevels: MapLevel[] = [
     name: 'Great Forest of Jura',
     localizedName: { it: 'Grande Foresta di Jura', en: 'Great Forest of Jura' },
     description: {
-      it: 'La Grande Foresta di Jura: la grotta del sigillo e la città di Rimuru nelle sue vicinanze, i Monti Canaat a nord, il lago e le paludi degli uomini lucertola, l’antico villaggio degli ogre, i Monti Kusha dei tengu verso Thalion e le strade per Blumund, Dwargon ed Eurazania. Le posizioni reciproche dei luoghi interni sono schematiche.',
+      it: 'La Grande Foresta di Jura: la grotta del sigillo e la città di Rimuru nelle sue vicinanze, i Monti Canaat a nord, il lago e le paludi dei Lizardmen, l’antico villaggio degli ogre, i Monti Kusha dei tengu verso Thalion e le strade per Blumund, Dwargon ed Eurazania. Le posizioni reciproche dei luoghi interni sono schematiche.',
       en: 'The Great Forest of Jura: the sealed cave with the city of Rimuru nearby, the Canaat Mountains to the north, the lake and the lizardmen marshes, the former ogre village, the tengu’s Kusha Mountains towards Thalion and the roads to Blumund, Dwargon and Eurazania. The relative positions of places inside the forest are schematic.',
     },
     parentLevelId: 'tsr-map-world',

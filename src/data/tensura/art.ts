@@ -50,7 +50,7 @@ dragon-buster | rays #a8a8c0 | longblade:#f0f4ff beast/dragon:#3a3a4a:gold@tr*1.
 export const emblems = `
 jura-tempest-federation? | shield #2a5a8a | slime:#7ac8f0@0,10,.95 tree:#5ab06a@t*1.2 who/rimuru-tempest@-104,104,.42
 six-surviving-ogres | none #5a2a2a | who/shuna@-112,-14,.5 who/shion@112,-14,.5 who/souei@-66,70,.5 who/hakuro@66,70,.5 who/benimaru@0,14,.56
-elite-four | none #3a3a6a | who/shion@-104,-10,.54 who/souei@104,-10,.54 who/diablo@-54,64,.5 who/benimaru@60,64,.52
+elite-four | none #3a3a6a | who/shion@-104,-10,.54 who/gobta@104,-10,.54 who/diablo@-54,64,.5 who/benimaru@60,64,.52
 goblin-riders | shield #4a6a3a | beast/wolf:#3a4466:gold@0,-6,.95 who/gobta@-104,104,.42
 team-reborn? | shield #7a4a9a | fist:#e8c8b0 star:#ffd84a@t*1.2 who/shion@-104,104,.42
 souei-spy-corps | disc #26304e | wings_dark:#3a4a7a dagger:#d8e4f4@c*.8 who/souei@-104,104,.42

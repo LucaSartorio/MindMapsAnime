@@ -20,6 +20,28 @@ import { humanizeId } from '@/lib/worldConfig';
  */
 
 export const TAG_LABELS: Record<string, Localizable> = {
+  // That Time I Got Reincarnated as a Slime
+  jura: { it: 'Foresta di Jura', en: 'Forest of Jura', es: 'Bosque de Jura', ja: 'ジュラの大森林', fr: 'Forêt de Jura', de: 'Jura-Wald' },
+  tempest: 'Tempest',
+  nani: { it: 'Nani', en: 'Dwarves', es: 'Enanos', ja: 'ドワーフ', fr: 'Nains', de: 'Zwerge' },
+  'nazioni-occidentali': { it: 'Nazioni occidentali', en: 'Western Nations', es: 'Naciones occidentales', ja: '西側諸国', fr: 'Nations de l’Ouest', de: 'Westliche Nationen' },
+  farmenas: 'Farmenas',
+  concilio: { it: 'Concilio dell’Ovest', en: 'Council of the West', es: 'Consejo del Oeste', ja: '西方諸国評議会', fr: 'Conseil de l’Ouest', de: 'Rat des Westens' },
+  rozzo: 'Rozzo',
+  chiesa: { it: 'Chiesa Sacra Occidentale', en: 'Western Holy Church', es: 'Santa Iglesia Occidental', ja: '西方聖教会', fr: 'Sainte Église de l’Ouest', de: 'Westliche Heilige Kirche' },
+  luminous: 'Luminous',
+  lycanthrope: { it: 'Lycanthrope', en: 'Lycanthropes', es: 'Licántropos', ja: '獣人族', fr: 'Lycanthropes', de: 'Lykanthropen' },
+  're-demoni': { it: 'Re demoni', en: 'Demon Lords', es: 'Reyes demonio', ja: '魔王', fr: 'Rois-démons', de: 'Dämonenfürsten' },
+  arpie: { it: 'Arpie', en: 'Harpies', es: 'Arpías', ja: '有翼族', fr: 'Harpies', de: 'Harpyien' },
+  milim: 'Milim',
+  clayman: 'Clayman',
+  impero: { it: 'Impero', en: 'Empire', es: 'Imperio', ja: '帝国', fr: 'Empire', de: 'Kaiserreich' },
+  giganti: { it: 'Giganti', en: 'Giants', es: 'Gigantes', ja: '巨人族', fr: 'Géants', de: 'Riesen' },
+  leon: 'Leon',
+  guy: 'Guy',
+  isekai: 'Isekai',
+  fuse: 'Fuse',
+  'micro magazine': 'Micro Magazine',
   /* --- Tag mostrati di nazioni, confini e mondi (nomi propri: stringa unica, uguale in ogni lingua) --- */
   'paese-onorevole': { it: 'Paese onorevole', en: 'Honorable nation', es: 'País honorable', ja: '名誉ある国', fr: 'Pays honorable', de: 'Ehrenwertes Land' },
   hokage: 'Hokage',

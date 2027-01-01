@@ -44,7 +44,7 @@ export const tsrNations: Nation[] = [
   nation({
     id: 'nation-tsr-dwargon',
     name: 'Dwargon',
-    localizedName: { it: 'Dwargon, regno dei nani', en: 'Dwargon, the Dwarven Kingdom' },
+    nameLocal: { it: 'Regno dei nani', en: 'The Dwarven Kingdom' },
     japaneseName: '武装国家ドワルゴン',
     type: 'great_nation',
     description: {
@@ -188,7 +188,7 @@ export const tsrNations: Nation[] = [
   nation({
     id: 'nation-tsr-fulbrosia',
     name: 'Fulbrosia',
-    localizedName: { it: 'Fulbrosia, il paese alato', en: 'Fulbrosia, the Winged Nation' },
+    nameLocal: { it: 'Il paese alato', en: 'The Winged Nation' },
     japaneseName: '天翼国フルブロジア',
     type: 'minor_nation',
     referenceStatus: 'needs_verification',
@@ -226,7 +226,7 @@ export const tsrNations: Nation[] = [
   nation({
     id: 'nation-tsr-jistav',
     name: 'Jistav',
-    localizedName: { it: 'Jistav, la nazione dei burattini', en: 'Jistav, the Puppet Nation' },
+    nameLocal: { it: 'La nazione dei burattini', en: 'The Puppet Nation' },
     japaneseName: '傀儡国ジスターヴ',
     type: 'minor_nation',
     referenceStatus: 'needs_verification',
@@ -263,7 +263,7 @@ export const tsrNations: Nation[] = [
   nation({
     id: 'nation-tsr-dhamargania',
     name: 'Dhamargania',
-    localizedName: { it: 'Dhamargania, la rovina sacra', en: 'Dhamargania, the Holy Ruin' },
+    nameLocal: { it: 'La rovina sacra', en: 'The Holy Ruin' },
     japaneseName: '聖虚ダマルガニア',
     type: 'neutral_land',
     referenceStatus: 'needs_verification',
@@ -282,7 +282,7 @@ export const tsrNations: Nation[] = [
   nation({
     id: 'nation-tsr-el-dorado',
     name: 'El Dorado',
-    localizedName: { it: "El Dorado, la terra dell'oro", en: 'El Dorado, the Land of Gold' },
+    nameLocal: { it: "La terra dell'oro", en: 'The Land of Gold' },
     japaneseName: '黄金郷エルドラド',
     type: 'great_nation',
     description: {

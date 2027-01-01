@@ -11,7 +11,7 @@ Livelli:
   * `tensura-rimuru-map.svg` (1800 × 1350)  città di Rimuru.
 
 Posizioni SOLO INDICATIVE (nessuna direzione nelle fonti): El Dorado (solo «oltre il mare»); Fulbrosia, Città del
-Drago Dimenticato e Jistav; nella foresta la posizione reciproca di grotta, lago, uomini lucertola e villaggio degli
+Drago Dimenticato e Jistav; nella foresta la posizione reciproca di grotta, lago, Lizardmen e villaggio degli
 ogre; in città i distretti residenziale, di ricevimento e industriale-commerciale.
 
 I confini in comune sono UNA sola spezzata (`edge`) percorsa dalle due aree; tra aree senza un confine dichiarato
@@ -714,7 +714,7 @@ def build_jura() -> Svg:
     labels = Svg(W, H, "tmp")
     area_label(labels, "rimuru-city", "Città di Rimuru", "City of Rimuru", 22)
     area_label(labels, "sealed-cave", "Grotta del Sigillo", "Sealed Cave", 17, spacing=1)
-    area_label(labels, "lizardmen-domain", "Uomini lucertola", "Lizardmen · marshes and caverns", 21)
+    area_label(labels, "lizardmen-domain", "Lizardmen", "Marshes and caverns · paludi e caverne", 21)
     area_label(labels, "ogre-village", "Villaggio ogre", "Former ogre village", 19)
     area_label(labels, "tengu-mountains", "Monti Kusha", "Tengu village · Villaggio tengu", 21)
     label_lines(labels, "jura", "canaat", 420, 132, "Monti Canaat", "Canaat Mountains", 30, spacing=5)
@@ -777,7 +777,7 @@ def build_jura() -> Svg:
     pines = scatter(rng, 280, (30, 235, W - 30, H - 30), forest_ok, mind=34)
     svg.add(wood(svg, pines, rng, r=8, fill="#1d5c47", dark="#0a2e23", light="#3f8f6c", stroke="#081e17", kind="pine"))
 
-    # dominio degli uomini lucertola: paludi
+    # dominio degli Lizardmen: paludi
     svg.add(f'<path d="{poly(liz)}" fill="#2d6a66" fill-opacity="0.72" stroke="{HIGH}" stroke-width="2.4" '
             f'stroke-dasharray="10 7" stroke-linejoin="round"/>')
     pools = ['<g fill="#3f93a3" opacity="0.75">']
