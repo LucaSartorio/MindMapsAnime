@@ -13,9 +13,8 @@ import {
 import {
   getEntityDisplayName,
   getLocalizedText,
-  getRaceLabel,
 } from '@/utils/localization';
-import { humanizeId } from '@/lib/worldConfig';
+import { getCharacterRaceLabel, humanizeId } from '@/lib/worldConfig';
 
 /**
  * Adapter UI: risolve un `EntityRef` del grafo nel suo nome visualizzabile,
@@ -62,7 +61,7 @@ export function entityRefLabel(
     }
     case 'race':
       // `race` è un id libero (es. 'saiyan'): etichetta nota → humanize fallback.
-      return getRaceLabel(ref.id, locale) || humanizeId(ref.id);
+      return getCharacterRaceLabel(dataset.world, ref.id, locale);
     case 'saga': {
       // Nodo derivato: risolvo l'etichetta localizzata dal primo arco della saga.
       const arc = dataset.arcs.find((a) => a.saga && sagaKey(a.saga) === ref.id);

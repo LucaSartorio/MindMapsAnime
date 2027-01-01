@@ -12,8 +12,8 @@ import { ArchiveHead, ArchiveToolbar, ARCHIVE_SELECT, archiveGridClass, type Arc
 import { SourceNotice } from '@/components/common/SourceNotice';
 import { useMapStore, useUiStore } from '@/store';
 import { useLocaleStore } from '@/store/useLocaleStore';
-import { getLocalizedText, getRaceLabel, getEntityDisplayName } from '@/utils/localization';
-import { getCharacterRankOrder, getCharacterRankSystem, humanizeId } from '@/lib/worldConfig';
+import { getLocalizedText, getEntityDisplayName } from '@/utils/localization';
+import { getCharacterRaceLabel, getCharacterRankOrder, getCharacterRankSystem } from '@/lib/worldConfig';
 import { filterCharactersBySeries } from '@/lib/filters';
 
 interface CharactersPageProps {
@@ -73,11 +73,11 @@ export function CharactersPage({ dataset, resolved }: CharactersPageProps) {
       dataset.characters.map((c) => c.race).filter((r): r is string => !!r),
     );
     return Array.from(present).sort((a, b) =>
-      (getRaceLabel(a, locale) || humanizeId(a)).localeCompare(
-        getRaceLabel(b, locale) || humanizeId(b),
+      getCharacterRaceLabel(dataset.world, a, locale).localeCompare(
+        getCharacterRaceLabel(dataset.world, b, locale),
       ),
     );
-  }, [dataset.characters, locale]);
+  }, [dataset.characters, dataset.world, locale]);
 
   const filtered = useMemo(() => {
     const q = deferredQuery.trim().toLowerCase();
@@ -195,7 +195,7 @@ export function CharactersPage({ dataset, resolved }: CharactersPageProps) {
             <option value="">{t('characters.raceFilter')}</option>
             {races.map((r) => (
               <option key={r} value={r}>
-                {getRaceLabel(r, locale) || humanizeId(r)}
+                {getCharacterRaceLabel(dataset.world, r, locale)}
               </option>
             ))}
           </select>

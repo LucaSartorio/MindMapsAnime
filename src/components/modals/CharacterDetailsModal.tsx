@@ -9,7 +9,6 @@ import {
   getLocalizedAliases,
   getLocalizedArray,
   getLocalizedText,
-  getRaceLabel,
   getTransformationKindLabel,
   getEntityDisplayName,
 } from '@/utils/localization';
@@ -34,7 +33,7 @@ import {
   getAbilityTerm,
   getCharacterRankSystem,
   getRoleLabel,
-  humanizeId,
+  getCharacterRaceLabel,
 } from '@/lib/worldConfig';
 import { buildRelationGroups } from '@/lib/relationGroups';
 import { RelationsPanel } from '@/components/common/RelationsPanel';
@@ -124,7 +123,7 @@ export function CharacterDetailsModal({
   const battles = characterBattles(dataset, character.id);
   const rankSystem = getCharacterRankSystem(dataset.world, locale);
   const raceLabel = character.race
-    ? getRaceLabel(character.race, locale) || humanizeId(character.race)
+    ? getCharacterRaceLabel(dataset.world, character.race, locale)
     : undefined;
   const transformations = [...(character.transformations ?? [])].sort(
     (a, b) => a.order - b.order,

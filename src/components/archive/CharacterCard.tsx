@@ -5,8 +5,8 @@ import { EntityImage } from '@/components/common/EntityImage';
 import { ReferencePill } from '@/components/common/StatusPill';
 import { cn } from '@/lib/cn';
 import { useLocaleStore } from '@/store/useLocaleStore';
-import { getCharacterStatusLabel, getChakraNatureLabel, getLocalizedText, getRaceLabel, getEntityDisplayName } from '@/utils/localization';
-import { getAbilityCategoryLabel, getCharacterRankSystem, humanizeId } from '@/lib/worldConfig';
+import { getCharacterStatusLabel, getChakraNatureLabel, getLocalizedText, getEntityDisplayName } from '@/utils/localization';
+import { getAbilityCategoryLabel, getCharacterRaceLabel, getCharacterRankSystem } from '@/lib/worldConfig';
 import { getCharacterChakraNatures } from '@/lib/characterChakra';
 import { CHAKRA_COLORS } from '@/utils/entityImage';
 import { CardLink } from '@/components/seo/CardLink';
@@ -39,7 +39,7 @@ function CharacterCardComponent({
     character.clanIds?.map((id) => dataset.factions.find((f) => f.id === id)) ?? [];
   const natures = getCharacterChakraNatures(character, dataset);
   const raceLabel = character.race
-    ? getRaceLabel(character.race, locale) || humanizeId(character.race)
+    ? getCharacterRaceLabel(dataset.world, character.race, locale)
     : undefined;
 
   return (

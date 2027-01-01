@@ -22,7 +22,6 @@ import {
   getLocalizedAliases,
   getLocalizedText,
   getLocationTypeLabel,
-  getRaceLabel,
   getTransformationKindLabel,
 } from '@/utils/localization';
 import {
@@ -32,6 +31,7 @@ import {
   getCharacterRankSystem,
   getFactionsTerm,
   getRoleLabel,
+  getCharacterRaceLabel,
   humanizeId,
 } from '@/lib/worldConfig';
 import {
@@ -236,7 +236,7 @@ export function EntityPage({
       const rankSystem = getCharacterRankSystem(world, locale);
       facts.push(
         { label: t('seoPages.fact.status'), value: getCharacterStatusLabel(c.status, locale) },
-        { label: t('modals.race'), value: c.race ? getRaceLabel(c.race, locale) || humanizeId(c.race) : undefined },
+        { label: t('modals.race'), value: c.race ? getCharacterRaceLabel(world, c.race, locale) : undefined },
         {
           label: rankSystem?.term ?? t('seoPages.fact.rank'),
           value: c.ninjaRank && rankSystem ? rankSystem.label(c.ninjaRank) : getLocalizedText(c.rank, locale),
