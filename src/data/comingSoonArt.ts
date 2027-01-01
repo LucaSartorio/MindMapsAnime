@@ -20,10 +20,6 @@ tanjiro|#6a2430 messy|haori #2a8a6a/#1f2a2a|male round thick neutral|crimson lig
 nezuko|#1f1a22 parted_wavy|kimono #f0a0b0/#c83a3a|female big thin none|#f08ab0 fair|ribbon:#f0a0b0 muzzle
 zenitsu|#f0c03a bangs+bob|haori #f0a83a/white|male round thick open|amber fair|
 inosuke|#5a6a8a -|fur #4a5a7a|beast:boar|lightblue #7a7a8a|`,
-  tensura: `
-rimuru|#a8d0f0 bangs+long|coat #1f2230/white|female big thin smile|gold fair|fur_collar:#26242e
-milim|#f08ac0 bangs+twin_tails|tank #26242e|female big thick grin|lightblue fair|
-benimaru|#c8302e messy|kimono #26242e/white|male narrow thick smirk|crimson light|horns:#26242e`,
   mushokutensei: `
 rudeus|#b88a5a side|robe #6a6a72/white|male round thin smile|#6a8a5a fair|mole_eye
 roxy|#5a7ac8 bangs+twin_braids|robe white/#6a4a3a|female calm thin neutral|#5a8ae0 fair|witch_hat:#6a4a3a
@@ -101,7 +97,6 @@ frieren | field/day | castle@bg*.6 bigtrees@rr*.9 tree@ll petals:#8ab0f0@tr who/
 toriko | forest/day | mountain@bg*.8 meat@tl*1.5 longtree@rr beast/dino:#5a9a5a@ll who/komatsu@126,54,.42 who/toriko@-20,12,.6
 fairytail | town/day | castle@bg fireball@tl*1.3 houses@rr beast/cat:#4a9ae0@tr*1.2 who/gray@-136,50,.44 who/lucy@136,50,.44 who/natsu@0,20,.56
 demonslayer | mountains/night | bamboo@ll bamboo@rr moon@tl torii@bg*.9 who/zenitsu@-150,56,.4 who/inosuke@150,56,.4 who/nezuko@84,44,.46 who/tanjiro@-34,20,.56
-tensura | forest/green | bigtrees@bg*.9 slime:#7ac8f0@tl*1.2 houses@rr who/benimaru@-136,50,.44 who/milim@136,50,.44 who/rimuru@0,20,.56
 mushokutensei | field/dawn | tower@bg*.9 magic_circle:#5ab0ff@tl*1.4 houses@rr who/roxy@-136,50,.44 who/eris@136,50,.44 who/rudeus@0,20,.56
 rezero | town/sunset | mansion@bg*.9 clock@tl*1.3 beast/cat:#b8b8c8@tr*1.1 who/emilia@-136,50,.44 who/rem@136,50,.44 who/subaru@0,20,.56
 swordartonline | sky/day | castle_dark:#8a94a8@0,-24,.9 swords_light:#8ad0ff@tr*1.2 crystal:#6ac8f0@tl*1.2 who/asuna@84,34,.52 who/kirito@-72,22,.55

@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2027-01-01T07:27:02.687Z",
+  "generatedAt": "2027-01-01T17:37:23.948Z",
   "locales": [
     "en",
     "it"
@@ -75,6 +75,12 @@
           "videos": 6,
           "series": 0,
           "excluded": 43
+        },
+        "tensura": {
+          "characters": 55,
+          "videos": 56,
+          "series": 1,
+          "excluded": 48
         }
       },
       "items": [
@@ -17327,6 +17333,1754 @@
           "renderedBefore": false,
           "publishedBefore": false,
           "publication": []
+        },
+        {
+          "id": "character-journey:tensura:rimuru-tempest:part-01",
+          "anime": "tensura",
+          "animeTitle": "That Time I Got Reincarnated as a Slime",
+          "subject": "rimuru-tempest",
+          "series": {
+            "id": "character-journey:tensura:rimuru-tempest",
+            "segment": "part-01",
+            "partNumber": 1,
+            "partCount": 2,
+            "previousId": null,
+            "nextId": "character-journey:tensura:rimuru-tempest:part-02",
+            "arcIds": [
+              "arc-tsr-rise-of-the-slime",
+              "arc-tsr-great-forest-turmoil",
+              "arc-tsr-royal-capital-life",
+              "arc-tsr-walpurgis"
+            ],
+            "arcTitles": {
+              "en": [
+                "Rise of the Slime",
+                "Turmoil in the Great Forest",
+                "Life in the Royal Capital",
+                "Walpurgis"
+              ],
+              "it": [
+                "L'ascesa dello slime",
+                "Tumulti nella grande foresta",
+                "Vita nella capitale",
+                "Walpurgis"
+              ]
+            },
+            "firstArc": "Rise of the Slime",
+            "lastArc": "Walpurgis",
+            "segmentationVersion": 1,
+            "fingerprint": "3d635eb9"
+          },
+          "displayName": {
+            "en": "Rimuru Tempest",
+            "it": "Rimuru Tempest"
+          },
+          "locales": [
+            "en",
+            "it"
+          ],
+          "recommendedDurationSeconds": 30,
+          "facts": {
+            "importance": "main",
+            "places": 13,
+            "animatedStops": 6,
+            "arcs": 4,
+            "journeyArcs": 10
+          },
+          "renderedLocales": [],
+          "scheduledLocales": [],
+          "publishedLocales": [],
+          "queuedLocales": [],
+          "renderedBefore": false,
+          "publishedBefore": false,
+          "publication": []
+        },
+        {
+          "id": "character-journey:tensura:rimuru-tempest:part-02",
+          "anime": "tensura",
+          "animeTitle": "That Time I Got Reincarnated as a Slime",
+          "subject": "rimuru-tempest",
+          "series": {
+            "id": "character-journey:tensura:rimuru-tempest",
+            "segment": "part-02",
+            "partNumber": 2,
+            "partCount": 2,
+            "previousId": "character-journey:tensura:rimuru-tempest:part-01",
+            "nextId": null,
+            "arcIds": [
+              "arc-tsr-saint-and-demon",
+              "arc-tsr-council-of-the-west",
+              "arc-tsr-turmoil-in-the-west",
+              "arc-tsr-empire-invasion",
+              "arc-tsr-clash-of-dragons-and-demons",
+              "arc-tsr-tenma-war"
+            ],
+            "arcTitles": {
+              "en": [
+                "Clash of Saint and Demon",
+                "The Council of the West",
+                "Turmoil in the West",
+                "The Imperial Invasion",
+                "Clash of Dragons and Demons",
+                "The War of Angels and Demons"
+              ],
+              "it": [
+                "Lo scontro tra sacro e demoniaco",
+                "Il Concilio dell'Ovest",
+                "Tumulti a ovest",
+                "L'invasione dell'Impero",
+                "Lo scontro fra draghi e demoni",
+                "La guerra fra angeli e demoni"
+              ]
+            },
+            "firstArc": "Clash of Saint and Demon",
+            "lastArc": "The War of Angels and Demons",
+            "segmentationVersion": 1,
+            "fingerprint": "49218d91"
+          },
+          "displayName": {
+            "en": "Rimuru Tempest",
+            "it": "Rimuru Tempest"
+          },
+          "locales": [
+            "en",
+            "it"
+          ],
+          "recommendedDurationSeconds": 33,
+          "facts": {
+            "importance": "main",
+            "places": 13,
+            "animatedStops": 7,
+            "arcs": 6,
+            "journeyArcs": 10
+          },
+          "renderedLocales": [],
+          "scheduledLocales": [],
+          "publishedLocales": [],
+          "queuedLocales": [],
+          "renderedBefore": false,
+          "publishedBefore": false,
+          "publication": []
+        },
+        {
+          "id": "character-journey:tensura:veldora-tempest",
+          "anime": "tensura",
+          "animeTitle": "That Time I Got Reincarnated as a Slime",
+          "subject": "veldora-tempest",
+          "series": null,
+          "displayName": {
+            "en": "Veldora Tempest",
+            "it": "Veldora Tempest"
+          },
+          "locales": [
+            "en",
+            "it"
+          ],
+          "recommendedDurationSeconds": 24,
+          "facts": {
+            "importance": "major",
+            "places": 2,
+            "animatedStops": 2,
+            "arcs": 2,
+            "journeyArcs": 2
+          },
+          "renderedLocales": [],
+          "scheduledLocales": [],
+          "publishedLocales": [],
+          "queuedLocales": [],
+          "renderedBefore": false,
+          "publishedBefore": false,
+          "publication": []
+        },
+        {
+          "id": "character-journey:tensura:great-sage",
+          "anime": "tensura",
+          "animeTitle": "That Time I Got Reincarnated as a Slime",
+          "subject": "great-sage",
+          "series": null,
+          "displayName": {
+            "en": "Great Sage",
+            "it": "Great Sage"
+          },
+          "locales": [
+            "en",
+            "it"
+          ],
+          "recommendedDurationSeconds": 30,
+          "facts": {
+            "importance": "supporting",
+            "places": 6,
+            "animatedStops": 6,
+            "arcs": 5,
+            "journeyArcs": 5
+          },
+          "renderedLocales": [],
+          "scheduledLocales": [],
+          "publishedLocales": [],
+          "queuedLocales": [],
+          "renderedBefore": false,
+          "publishedBefore": false,
+          "publication": []
+        },
+        {
+          "id": "character-journey:tensura:benimaru",
+          "anime": "tensura",
+          "animeTitle": "That Time I Got Reincarnated as a Slime",
+          "subject": "benimaru",
+          "series": null,
+          "displayName": {
+            "en": "Benimaru",
+            "it": "Benimaru"
+          },
+          "locales": [
+            "en",
+            "it"
+          ],
+          "recommendedDurationSeconds": 27,
+          "facts": {
+            "importance": "major",
+            "places": 5,
+            "animatedStops": 5,
+            "arcs": 5,
+            "journeyArcs": 5
+          },
+          "renderedLocales": [],
+          "scheduledLocales": [],
+          "publishedLocales": [],
+          "queuedLocales": [],
+          "renderedBefore": false,
+          "publishedBefore": false,
+          "publication": []
+        },
+        {
+          "id": "character-journey:tensura:shuna",
+          "anime": "tensura",
+          "animeTitle": "That Time I Got Reincarnated as a Slime",
+          "subject": "shuna",
+          "series": null,
+          "displayName": {
+            "en": "Shuna",
+            "it": "Shuna"
+          },
+          "locales": [
+            "en",
+            "it"
+          ],
+          "recommendedDurationSeconds": 27,
+          "facts": {
+            "importance": "major",
+            "places": 5,
+            "animatedStops": 5,
+            "arcs": 5,
+            "journeyArcs": 5
+          },
+          "renderedLocales": [],
+          "scheduledLocales": [],
+          "publishedLocales": [],
+          "queuedLocales": [],
+          "renderedBefore": false,
+          "publishedBefore": false,
+          "publication": []
+        },
+        {
+          "id": "character-journey:tensura:shion",
+          "anime": "tensura",
+          "animeTitle": "That Time I Got Reincarnated as a Slime",
+          "subject": "shion",
+          "series": null,
+          "displayName": {
+            "en": "Shion",
+            "it": "Shion"
+          },
+          "locales": [
+            "en",
+            "it"
+          ],
+          "recommendedDurationSeconds": 24,
+          "facts": {
+            "importance": "major",
+            "places": 3,
+            "animatedStops": 3,
+            "arcs": 3,
+            "journeyArcs": 3
+          },
+          "renderedLocales": [],
+          "scheduledLocales": [],
+          "publishedLocales": [],
+          "queuedLocales": [],
+          "renderedBefore": false,
+          "publishedBefore": false,
+          "publication": []
+        },
+        {
+          "id": "character-journey:tensura:souei",
+          "anime": "tensura",
+          "animeTitle": "That Time I Got Reincarnated as a Slime",
+          "subject": "souei",
+          "series": null,
+          "displayName": {
+            "en": "Souei",
+            "it": "Souei"
+          },
+          "locales": [
+            "en",
+            "it"
+          ],
+          "recommendedDurationSeconds": 27,
+          "facts": {
+            "importance": "major",
+            "places": 5,
+            "animatedStops": 5,
+            "arcs": 5,
+            "journeyArcs": 5
+          },
+          "renderedLocales": [],
+          "scheduledLocales": [],
+          "publishedLocales": [],
+          "queuedLocales": [],
+          "renderedBefore": false,
+          "publishedBefore": false,
+          "publication": []
+        },
+        {
+          "id": "character-journey:tensura:hakuro",
+          "anime": "tensura",
+          "animeTitle": "That Time I Got Reincarnated as a Slime",
+          "subject": "hakuro",
+          "series": null,
+          "displayName": {
+            "en": "Hakuro",
+            "it": "Hakuro"
+          },
+          "locales": [
+            "en",
+            "it"
+          ],
+          "recommendedDurationSeconds": 25,
+          "facts": {
+            "importance": "major",
+            "places": 4,
+            "animatedStops": 4,
+            "arcs": 4,
+            "journeyArcs": 4
+          },
+          "renderedLocales": [],
+          "scheduledLocales": [],
+          "publishedLocales": [],
+          "queuedLocales": [],
+          "renderedBefore": false,
+          "publishedBefore": false,
+          "publication": []
+        },
+        {
+          "id": "character-journey:tensura:ranga",
+          "anime": "tensura",
+          "animeTitle": "That Time I Got Reincarnated as a Slime",
+          "subject": "ranga",
+          "series": null,
+          "displayName": {
+            "en": "Ranga",
+            "it": "Ranga"
+          },
+          "locales": [
+            "en",
+            "it"
+          ],
+          "recommendedDurationSeconds": 27,
+          "facts": {
+            "importance": "major",
+            "places": 5,
+            "animatedStops": 5,
+            "arcs": 4,
+            "journeyArcs": 4
+          },
+          "renderedLocales": [],
+          "scheduledLocales": [],
+          "publishedLocales": [],
+          "queuedLocales": [],
+          "renderedBefore": false,
+          "publishedBefore": false,
+          "publication": []
+        },
+        {
+          "id": "character-journey:tensura:gobta",
+          "anime": "tensura",
+          "animeTitle": "That Time I Got Reincarnated as a Slime",
+          "subject": "gobta",
+          "series": null,
+          "displayName": {
+            "en": "Gobta",
+            "it": "Gobta"
+          },
+          "locales": [
+            "en",
+            "it"
+          ],
+          "recommendedDurationSeconds": 25,
+          "facts": {
+            "importance": "major",
+            "places": 4,
+            "animatedStops": 4,
+            "arcs": 3,
+            "journeyArcs": 3
+          },
+          "renderedLocales": [],
+          "scheduledLocales": [],
+          "publishedLocales": [],
+          "queuedLocales": [],
+          "renderedBefore": false,
+          "publishedBefore": false,
+          "publication": []
+        },
+        {
+          "id": "character-journey:tensura:gabiru",
+          "anime": "tensura",
+          "animeTitle": "That Time I Got Reincarnated as a Slime",
+          "subject": "gabiru",
+          "series": null,
+          "displayName": {
+            "en": "Gabiru",
+            "it": "Gabiru"
+          },
+          "locales": [
+            "en",
+            "it"
+          ],
+          "recommendedDurationSeconds": 24,
+          "facts": {
+            "importance": "major",
+            "places": 2,
+            "animatedStops": 2,
+            "arcs": 2,
+            "journeyArcs": 2
+          },
+          "renderedLocales": [],
+          "scheduledLocales": [],
+          "publishedLocales": [],
+          "queuedLocales": [],
+          "renderedBefore": false,
+          "publishedBefore": false,
+          "publication": []
+        },
+        {
+          "id": "character-journey:tensura:souka",
+          "anime": "tensura",
+          "animeTitle": "That Time I Got Reincarnated as a Slime",
+          "subject": "souka",
+          "series": null,
+          "displayName": {
+            "en": "Souka",
+            "it": "Souka"
+          },
+          "locales": [
+            "en",
+            "it"
+          ],
+          "recommendedDurationSeconds": 24,
+          "facts": {
+            "importance": "supporting",
+            "places": 2,
+            "animatedStops": 2,
+            "arcs": 2,
+            "journeyArcs": 2
+          },
+          "renderedLocales": [],
+          "scheduledLocales": [],
+          "publishedLocales": [],
+          "queuedLocales": [],
+          "renderedBefore": false,
+          "publishedBefore": false,
+          "publication": []
+        },
+        {
+          "id": "character-journey:tensura:kaijin",
+          "anime": "tensura",
+          "animeTitle": "That Time I Got Reincarnated as a Slime",
+          "subject": "kaijin",
+          "series": null,
+          "displayName": {
+            "en": "Kaijin",
+            "it": "Kaijin"
+          },
+          "locales": [
+            "en",
+            "it"
+          ],
+          "recommendedDurationSeconds": 24,
+          "facts": {
+            "importance": "supporting",
+            "places": 2,
+            "animatedStops": 2,
+            "arcs": 2,
+            "journeyArcs": 2
+          },
+          "renderedLocales": [],
+          "scheduledLocales": [],
+          "publishedLocales": [],
+          "queuedLocales": [],
+          "renderedBefore": false,
+          "publishedBefore": false,
+          "publication": []
+        },
+        {
+          "id": "character-journey:tensura:vesta",
+          "anime": "tensura",
+          "animeTitle": "That Time I Got Reincarnated as a Slime",
+          "subject": "vesta",
+          "series": null,
+          "displayName": {
+            "en": "Vesta",
+            "it": "Vesta"
+          },
+          "locales": [
+            "en",
+            "it"
+          ],
+          "recommendedDurationSeconds": 24,
+          "facts": {
+            "importance": "supporting",
+            "places": 2,
+            "animatedStops": 2,
+            "arcs": 2,
+            "journeyArcs": 2
+          },
+          "renderedLocales": [],
+          "scheduledLocales": [],
+          "publishedLocales": [],
+          "queuedLocales": [],
+          "renderedBefore": false,
+          "publishedBefore": false,
+          "publication": []
+        },
+        {
+          "id": "character-journey:tensura:diablo",
+          "anime": "tensura",
+          "animeTitle": "That Time I Got Reincarnated as a Slime",
+          "subject": "diablo",
+          "series": null,
+          "displayName": {
+            "en": "Diablo",
+            "it": "Diablo"
+          },
+          "locales": [
+            "en",
+            "it"
+          ],
+          "recommendedDurationSeconds": 33,
+          "facts": {
+            "importance": "major",
+            "places": 7,
+            "animatedStops": 7,
+            "arcs": 5,
+            "journeyArcs": 5
+          },
+          "renderedLocales": [],
+          "scheduledLocales": [],
+          "publishedLocales": [],
+          "queuedLocales": [],
+          "renderedBefore": false,
+          "publishedBefore": false,
+          "publication": []
+        },
+        {
+          "id": "character-journey:tensura:testarossa",
+          "anime": "tensura",
+          "animeTitle": "That Time I Got Reincarnated as a Slime",
+          "subject": "testarossa",
+          "series": null,
+          "displayName": {
+            "en": "Testarossa",
+            "it": "Testarossa"
+          },
+          "locales": [
+            "en",
+            "it"
+          ],
+          "recommendedDurationSeconds": 24,
+          "facts": {
+            "importance": "supporting",
+            "places": 3,
+            "animatedStops": 3,
+            "arcs": 3,
+            "journeyArcs": 3
+          },
+          "renderedLocales": [],
+          "scheduledLocales": [],
+          "publishedLocales": [],
+          "queuedLocales": [],
+          "renderedBefore": false,
+          "publishedBefore": false,
+          "publication": []
+        },
+        {
+          "id": "character-journey:tensura:ultima",
+          "anime": "tensura",
+          "animeTitle": "That Time I Got Reincarnated as a Slime",
+          "subject": "ultima",
+          "series": null,
+          "displayName": {
+            "en": "Ultima",
+            "it": "Ultima"
+          },
+          "locales": [
+            "en",
+            "it"
+          ],
+          "recommendedDurationSeconds": 24,
+          "facts": {
+            "importance": "supporting",
+            "places": 2,
+            "animatedStops": 2,
+            "arcs": 2,
+            "journeyArcs": 2
+          },
+          "renderedLocales": [],
+          "scheduledLocales": [],
+          "publishedLocales": [],
+          "queuedLocales": [],
+          "renderedBefore": false,
+          "publishedBefore": false,
+          "publication": []
+        },
+        {
+          "id": "character-journey:tensura:gard-mjollmile",
+          "anime": "tensura",
+          "animeTitle": "That Time I Got Reincarnated as a Slime",
+          "subject": "gard-mjollmile",
+          "series": null,
+          "displayName": {
+            "en": "Gard Mjöllmile",
+            "it": "Gard Mjöllmile"
+          },
+          "locales": [
+            "en",
+            "it"
+          ],
+          "recommendedDurationSeconds": 24,
+          "facts": {
+            "importance": "supporting",
+            "places": 2,
+            "animatedStops": 2,
+            "arcs": 2,
+            "journeyArcs": 2
+          },
+          "renderedLocales": [],
+          "scheduledLocales": [],
+          "publishedLocales": [],
+          "queuedLocales": [],
+          "renderedBefore": false,
+          "publishedBefore": false,
+          "publication": []
+        },
+        {
+          "id": "character-journey:tensura:milim-nava",
+          "anime": "tensura",
+          "animeTitle": "That Time I Got Reincarnated as a Slime",
+          "subject": "milim-nava",
+          "series": null,
+          "displayName": {
+            "en": "Milim Nava",
+            "it": "Milim Nava"
+          },
+          "locales": [
+            "en",
+            "it"
+          ],
+          "recommendedDurationSeconds": 30,
+          "facts": {
+            "importance": "major",
+            "places": 6,
+            "animatedStops": 6,
+            "arcs": 5,
+            "journeyArcs": 5
+          },
+          "renderedLocales": [],
+          "scheduledLocales": [],
+          "publishedLocales": [],
+          "queuedLocales": [],
+          "renderedBefore": false,
+          "publishedBefore": false,
+          "publication": []
+        },
+        {
+          "id": "character-journey:tensura:leon-cromwell",
+          "anime": "tensura",
+          "animeTitle": "That Time I Got Reincarnated as a Slime",
+          "subject": "leon-cromwell",
+          "series": null,
+          "displayName": {
+            "en": "Leon Cromwell",
+            "it": "Leon Cromwell"
+          },
+          "locales": [
+            "en",
+            "it"
+          ],
+          "recommendedDurationSeconds": 24,
+          "facts": {
+            "importance": "major",
+            "places": 2,
+            "animatedStops": 2,
+            "arcs": 2,
+            "journeyArcs": 2
+          },
+          "renderedLocales": [],
+          "scheduledLocales": [],
+          "publishedLocales": [],
+          "queuedLocales": [],
+          "renderedBefore": false,
+          "publishedBefore": false,
+          "publication": []
+        },
+        {
+          "id": "character-journey:tensura:luminous-valentine",
+          "anime": "tensura",
+          "animeTitle": "That Time I Got Reincarnated as a Slime",
+          "subject": "luminous-valentine",
+          "series": null,
+          "displayName": {
+            "en": "Luminous Valentine",
+            "it": "Luminous Valentine"
+          },
+          "locales": [
+            "en",
+            "it"
+          ],
+          "recommendedDurationSeconds": 25,
+          "facts": {
+            "importance": "major",
+            "places": 4,
+            "animatedStops": 4,
+            "arcs": 3,
+            "journeyArcs": 3
+          },
+          "renderedLocales": [],
+          "scheduledLocales": [],
+          "publishedLocales": [],
+          "queuedLocales": [],
+          "renderedBefore": false,
+          "publishedBefore": false,
+          "publication": []
+        },
+        {
+          "id": "character-journey:tensura:carrion",
+          "anime": "tensura",
+          "animeTitle": "That Time I Got Reincarnated as a Slime",
+          "subject": "carrion",
+          "series": null,
+          "displayName": {
+            "en": "Carrion",
+            "it": "Carrion"
+          },
+          "locales": [
+            "en",
+            "it"
+          ],
+          "recommendedDurationSeconds": 25,
+          "facts": {
+            "importance": "major",
+            "places": 4,
+            "animatedStops": 4,
+            "arcs": 4,
+            "journeyArcs": 4
+          },
+          "renderedLocales": [],
+          "scheduledLocales": [],
+          "publishedLocales": [],
+          "queuedLocales": [],
+          "renderedBefore": false,
+          "publishedBefore": false,
+          "publication": []
+        },
+        {
+          "id": "character-journey:tensura:frey",
+          "anime": "tensura",
+          "animeTitle": "That Time I Got Reincarnated as a Slime",
+          "subject": "frey",
+          "series": null,
+          "displayName": {
+            "en": "Frey",
+            "it": "Frey"
+          },
+          "locales": [
+            "en",
+            "it"
+          ],
+          "recommendedDurationSeconds": 25,
+          "facts": {
+            "importance": "supporting",
+            "places": 4,
+            "animatedStops": 4,
+            "arcs": 4,
+            "journeyArcs": 4
+          },
+          "renderedLocales": [],
+          "scheduledLocales": [],
+          "publishedLocales": [],
+          "queuedLocales": [],
+          "renderedBefore": false,
+          "publishedBefore": false,
+          "publication": []
+        },
+        {
+          "id": "character-journey:tensura:clayman",
+          "anime": "tensura",
+          "animeTitle": "That Time I Got Reincarnated as a Slime",
+          "subject": "clayman",
+          "series": null,
+          "displayName": {
+            "en": "Clayman",
+            "it": "Clayman"
+          },
+          "locales": [
+            "en",
+            "it"
+          ],
+          "recommendedDurationSeconds": 24,
+          "facts": {
+            "importance": "major",
+            "places": 3,
+            "animatedStops": 3,
+            "arcs": 3,
+            "journeyArcs": 3
+          },
+          "renderedLocales": [],
+          "scheduledLocales": [],
+          "publishedLocales": [],
+          "queuedLocales": [],
+          "renderedBefore": false,
+          "publishedBefore": false,
+          "publication": []
+        },
+        {
+          "id": "character-journey:tensura:kagali",
+          "anime": "tensura",
+          "animeTitle": "That Time I Got Reincarnated as a Slime",
+          "subject": "kagali",
+          "series": null,
+          "displayName": {
+            "en": "Kagali",
+            "it": "Kagali"
+          },
+          "locales": [
+            "en",
+            "it"
+          ],
+          "recommendedDurationSeconds": 24,
+          "facts": {
+            "importance": "major",
+            "places": 2,
+            "animatedStops": 2,
+            "arcs": 2,
+            "journeyArcs": 2
+          },
+          "renderedLocales": [],
+          "scheduledLocales": [],
+          "publishedLocales": [],
+          "queuedLocales": [],
+          "renderedBefore": false,
+          "publishedBefore": false,
+          "publication": []
+        },
+        {
+          "id": "character-journey:tensura:laplace",
+          "anime": "tensura",
+          "animeTitle": "That Time I Got Reincarnated as a Slime",
+          "subject": "laplace",
+          "series": null,
+          "displayName": {
+            "en": "Laplace",
+            "it": "Laplace"
+          },
+          "locales": [
+            "en",
+            "it"
+          ],
+          "recommendedDurationSeconds": 24,
+          "facts": {
+            "importance": "major",
+            "places": 2,
+            "animatedStops": 2,
+            "arcs": 2,
+            "journeyArcs": 2
+          },
+          "renderedLocales": [],
+          "scheduledLocales": [],
+          "publishedLocales": [],
+          "queuedLocales": [],
+          "renderedBefore": false,
+          "publishedBefore": false,
+          "publication": []
+        },
+        {
+          "id": "character-journey:tensura:footman",
+          "anime": "tensura",
+          "animeTitle": "That Time I Got Reincarnated as a Slime",
+          "subject": "footman",
+          "series": null,
+          "displayName": {
+            "en": "Footman",
+            "it": "Footman"
+          },
+          "locales": [
+            "en",
+            "it"
+          ],
+          "recommendedDurationSeconds": 24,
+          "facts": {
+            "importance": "supporting",
+            "places": 2,
+            "animatedStops": 2,
+            "arcs": 2,
+            "journeyArcs": 2
+          },
+          "renderedLocales": [],
+          "scheduledLocales": [],
+          "publishedLocales": [],
+          "queuedLocales": [],
+          "renderedBefore": false,
+          "publishedBefore": false,
+          "publication": []
+        },
+        {
+          "id": "character-journey:tensura:velzard",
+          "anime": "tensura",
+          "animeTitle": "That Time I Got Reincarnated as a Slime",
+          "subject": "velzard",
+          "series": null,
+          "displayName": {
+            "en": "Velzard",
+            "it": "Velzard"
+          },
+          "locales": [
+            "en",
+            "it"
+          ],
+          "recommendedDurationSeconds": 24,
+          "facts": {
+            "importance": "supporting",
+            "places": 2,
+            "animatedStops": 2,
+            "arcs": 2,
+            "journeyArcs": 2
+          },
+          "renderedLocales": [],
+          "scheduledLocales": [],
+          "publishedLocales": [],
+          "queuedLocales": [],
+          "renderedBefore": false,
+          "publishedBefore": false,
+          "publication": []
+        },
+        {
+          "id": "character-journey:tensura:shizue-izawa",
+          "anime": "tensura",
+          "animeTitle": "That Time I Got Reincarnated as a Slime",
+          "subject": "shizue-izawa",
+          "series": null,
+          "displayName": {
+            "en": "Shizue Izawa",
+            "it": "Shizue Izawa"
+          },
+          "locales": [
+            "en",
+            "it"
+          ],
+          "recommendedDurationSeconds": 24,
+          "facts": {
+            "importance": "major",
+            "places": 2,
+            "animatedStops": 2,
+            "arcs": 2,
+            "journeyArcs": 2
+          },
+          "renderedLocales": [],
+          "scheduledLocales": [],
+          "publishedLocales": [],
+          "queuedLocales": [],
+          "renderedBefore": false,
+          "publishedBefore": false,
+          "publication": []
+        },
+        {
+          "id": "character-journey:tensura:hinata-sakaguchi",
+          "anime": "tensura",
+          "animeTitle": "That Time I Got Reincarnated as a Slime",
+          "subject": "hinata-sakaguchi",
+          "series": null,
+          "displayName": {
+            "en": "Hinata Sakaguchi",
+            "it": "Hinata Sakaguchi"
+          },
+          "locales": [
+            "en",
+            "it"
+          ],
+          "recommendedDurationSeconds": 33,
+          "facts": {
+            "importance": "major",
+            "places": 7,
+            "animatedStops": 7,
+            "arcs": 5,
+            "journeyArcs": 5
+          },
+          "renderedLocales": [],
+          "scheduledLocales": [],
+          "publishedLocales": [],
+          "queuedLocales": [],
+          "renderedBefore": false,
+          "publishedBefore": false,
+          "publication": []
+        },
+        {
+          "id": "character-journey:tensura:yuuki-kagurazaka",
+          "anime": "tensura",
+          "animeTitle": "That Time I Got Reincarnated as a Slime",
+          "subject": "yuuki-kagurazaka",
+          "series": null,
+          "displayName": {
+            "en": "Yuuki Kagurazaka",
+            "it": "Yuuki Kagurazaka"
+          },
+          "locales": [
+            "en",
+            "it"
+          ],
+          "recommendedDurationSeconds": 30,
+          "facts": {
+            "importance": "major",
+            "places": 6,
+            "animatedStops": 6,
+            "arcs": 5,
+            "journeyArcs": 5
+          },
+          "renderedLocales": [],
+          "scheduledLocales": [],
+          "publishedLocales": [],
+          "queuedLocales": [],
+          "renderedBefore": false,
+          "publishedBefore": false,
+          "publication": []
+        },
+        {
+          "id": "character-journey:tensura:chloe-aubert",
+          "anime": "tensura",
+          "animeTitle": "That Time I Got Reincarnated as a Slime",
+          "subject": "chloe-aubert",
+          "series": null,
+          "displayName": {
+            "en": "Chloe Aubert",
+            "it": "Chloe Aubert"
+          },
+          "locales": [
+            "en",
+            "it"
+          ],
+          "recommendedDurationSeconds": 25,
+          "facts": {
+            "importance": "major",
+            "places": 4,
+            "animatedStops": 4,
+            "arcs": 3,
+            "journeyArcs": 3
+          },
+          "renderedLocales": [],
+          "scheduledLocales": [],
+          "publishedLocales": [],
+          "queuedLocales": [],
+          "renderedBefore": false,
+          "publishedBefore": false,
+          "publication": []
+        },
+        {
+          "id": "character-journey:tensura:kenya-misaki",
+          "anime": "tensura",
+          "animeTitle": "That Time I Got Reincarnated as a Slime",
+          "subject": "kenya-misaki",
+          "series": null,
+          "displayName": {
+            "en": "Kenya Misaki",
+            "it": "Kenya Misaki"
+          },
+          "locales": [
+            "en",
+            "it"
+          ],
+          "recommendedDurationSeconds": 24,
+          "facts": {
+            "importance": "supporting",
+            "places": 2,
+            "animatedStops": 2,
+            "arcs": 1,
+            "journeyArcs": 1
+          },
+          "renderedLocales": [],
+          "scheduledLocales": [],
+          "publishedLocales": [],
+          "queuedLocales": [],
+          "renderedBefore": false,
+          "publishedBefore": false,
+          "publication": []
+        },
+        {
+          "id": "character-journey:tensura:ryota-sekiguchi",
+          "anime": "tensura",
+          "animeTitle": "That Time I Got Reincarnated as a Slime",
+          "subject": "ryota-sekiguchi",
+          "series": null,
+          "displayName": {
+            "en": "Ryota Sekiguchi",
+            "it": "Ryota Sekiguchi"
+          },
+          "locales": [
+            "en",
+            "it"
+          ],
+          "recommendedDurationSeconds": 24,
+          "facts": {
+            "importance": "supporting",
+            "places": 2,
+            "animatedStops": 2,
+            "arcs": 1,
+            "journeyArcs": 1
+          },
+          "renderedLocales": [],
+          "scheduledLocales": [],
+          "publishedLocales": [],
+          "queuedLocales": [],
+          "renderedBefore": false,
+          "publishedBefore": false,
+          "publication": []
+        },
+        {
+          "id": "character-journey:tensura:gale-gibson",
+          "anime": "tensura",
+          "animeTitle": "That Time I Got Reincarnated as a Slime",
+          "subject": "gale-gibson",
+          "series": null,
+          "displayName": {
+            "en": "Gale Gibson",
+            "it": "Gale Gibson"
+          },
+          "locales": [
+            "en",
+            "it"
+          ],
+          "recommendedDurationSeconds": 24,
+          "facts": {
+            "importance": "supporting",
+            "places": 2,
+            "animatedStops": 2,
+            "arcs": 1,
+            "journeyArcs": 1
+          },
+          "renderedLocales": [],
+          "scheduledLocales": [],
+          "publishedLocales": [],
+          "queuedLocales": [],
+          "renderedBefore": false,
+          "publishedBefore": false,
+          "publication": []
+        },
+        {
+          "id": "character-journey:tensura:alice-rondo",
+          "anime": "tensura",
+          "animeTitle": "That Time I Got Reincarnated as a Slime",
+          "subject": "alice-rondo",
+          "series": null,
+          "displayName": {
+            "en": "Alice Rondo",
+            "it": "Alice Rondo"
+          },
+          "locales": [
+            "en",
+            "it"
+          ],
+          "recommendedDurationSeconds": 24,
+          "facts": {
+            "importance": "supporting",
+            "places": 2,
+            "animatedStops": 2,
+            "arcs": 1,
+            "journeyArcs": 1
+          },
+          "renderedLocales": [],
+          "scheduledLocales": [],
+          "publishedLocales": [],
+          "queuedLocales": [],
+          "renderedBefore": false,
+          "publishedBefore": false,
+          "publication": []
+        },
+        {
+          "id": "character-journey:tensura:gazel-dwargo",
+          "anime": "tensura",
+          "animeTitle": "That Time I Got Reincarnated as a Slime",
+          "subject": "gazel-dwargo",
+          "series": null,
+          "displayName": {
+            "en": "Gazel Dwargo",
+            "it": "Gazel Dwargo"
+          },
+          "locales": [
+            "en",
+            "it"
+          ],
+          "recommendedDurationSeconds": 25,
+          "facts": {
+            "importance": "major",
+            "places": 4,
+            "animatedStops": 4,
+            "arcs": 4,
+            "journeyArcs": 4
+          },
+          "renderedLocales": [],
+          "scheduledLocales": [],
+          "publishedLocales": [],
+          "queuedLocales": [],
+          "renderedBefore": false,
+          "publishedBefore": false,
+          "publication": []
+        },
+        {
+          "id": "character-journey:tensura:youm-farmenas",
+          "anime": "tensura",
+          "animeTitle": "That Time I Got Reincarnated as a Slime",
+          "subject": "youm-farmenas",
+          "series": null,
+          "displayName": {
+            "en": "Youm Farmenas",
+            "it": "Youm Farmenas"
+          },
+          "locales": [
+            "en",
+            "it"
+          ],
+          "recommendedDurationSeconds": 25,
+          "facts": {
+            "importance": "major",
+            "places": 4,
+            "animatedStops": 4,
+            "arcs": 4,
+            "journeyArcs": 4
+          },
+          "renderedLocales": [],
+          "scheduledLocales": [],
+          "publishedLocales": [],
+          "queuedLocales": [],
+          "renderedBefore": false,
+          "publishedBefore": false,
+          "publication": []
+        },
+        {
+          "id": "character-journey:tensura:mjurran",
+          "anime": "tensura",
+          "animeTitle": "That Time I Got Reincarnated as a Slime",
+          "subject": "mjurran",
+          "series": null,
+          "displayName": {
+            "en": "Mjurran",
+            "it": "Mjurran"
+          },
+          "locales": [
+            "en",
+            "it"
+          ],
+          "recommendedDurationSeconds": 25,
+          "facts": {
+            "importance": "major",
+            "places": 4,
+            "animatedStops": 4,
+            "arcs": 4,
+            "journeyArcs": 4
+          },
+          "renderedLocales": [],
+          "scheduledLocales": [],
+          "publishedLocales": [],
+          "queuedLocales": [],
+          "renderedBefore": false,
+          "publishedBefore": false,
+          "publication": []
+        },
+        {
+          "id": "character-journey:tensura:grucius",
+          "anime": "tensura",
+          "animeTitle": "That Time I Got Reincarnated as a Slime",
+          "subject": "grucius",
+          "series": null,
+          "displayName": {
+            "en": "Grucius",
+            "it": "Grucius"
+          },
+          "locales": [
+            "en",
+            "it"
+          ],
+          "recommendedDurationSeconds": 24,
+          "facts": {
+            "importance": "supporting",
+            "places": 2,
+            "animatedStops": 2,
+            "arcs": 2,
+            "journeyArcs": 2
+          },
+          "renderedLocales": [],
+          "scheduledLocales": [],
+          "publishedLocales": [],
+          "queuedLocales": [],
+          "renderedBefore": false,
+          "publishedBefore": false,
+          "publication": []
+        },
+        {
+          "id": "character-journey:tensura:razen",
+          "anime": "tensura",
+          "animeTitle": "That Time I Got Reincarnated as a Slime",
+          "subject": "razen",
+          "series": null,
+          "displayName": {
+            "en": "Razen",
+            "it": "Razen"
+          },
+          "locales": [
+            "en",
+            "it"
+          ],
+          "recommendedDurationSeconds": 24,
+          "facts": {
+            "importance": "supporting",
+            "places": 2,
+            "animatedStops": 2,
+            "arcs": 2,
+            "journeyArcs": 2
+          },
+          "renderedLocales": [],
+          "scheduledLocales": [],
+          "publishedLocales": [],
+          "queuedLocales": [],
+          "renderedBefore": false,
+          "publishedBefore": false,
+          "publication": []
+        },
+        {
+          "id": "character-journey:tensura:edmaris",
+          "anime": "tensura",
+          "animeTitle": "That Time I Got Reincarnated as a Slime",
+          "subject": "edmaris",
+          "series": null,
+          "displayName": {
+            "en": "Edmaris",
+            "it": "Edmaris"
+          },
+          "locales": [
+            "en",
+            "it"
+          ],
+          "recommendedDurationSeconds": 24,
+          "facts": {
+            "importance": "supporting",
+            "places": 2,
+            "animatedStops": 2,
+            "arcs": 2,
+            "journeyArcs": 2
+          },
+          "renderedLocales": [],
+          "scheduledLocales": [],
+          "publishedLocales": [],
+          "queuedLocales": [],
+          "renderedBefore": false,
+          "publishedBefore": false,
+          "publication": []
+        },
+        {
+          "id": "character-journey:tensura:reyhiem",
+          "anime": "tensura",
+          "animeTitle": "That Time I Got Reincarnated as a Slime",
+          "subject": "reyhiem",
+          "series": null,
+          "displayName": {
+            "en": "Reyhiem",
+            "it": "Reyhiem"
+          },
+          "locales": [
+            "en",
+            "it"
+          ],
+          "recommendedDurationSeconds": 24,
+          "facts": {
+            "importance": "supporting",
+            "places": 3,
+            "animatedStops": 3,
+            "arcs": 2,
+            "journeyArcs": 2
+          },
+          "renderedLocales": [],
+          "scheduledLocales": [],
+          "publishedLocales": [],
+          "queuedLocales": [],
+          "renderedBefore": false,
+          "publishedBefore": false,
+          "publication": []
+        },
+        {
+          "id": "character-journey:tensura:louis-valentine",
+          "anime": "tensura",
+          "animeTitle": "That Time I Got Reincarnated as a Slime",
+          "subject": "louis-valentine",
+          "series": null,
+          "displayName": {
+            "en": "Louis Valentine",
+            "it": "Louis Valentine"
+          },
+          "locales": [
+            "en",
+            "it"
+          ],
+          "recommendedDurationSeconds": 24,
+          "facts": {
+            "importance": "supporting",
+            "places": 3,
+            "animatedStops": 3,
+            "arcs": 2,
+            "journeyArcs": 2
+          },
+          "renderedLocales": [],
+          "scheduledLocales": [],
+          "publishedLocales": [],
+          "queuedLocales": [],
+          "renderedBefore": false,
+          "publishedBefore": false,
+          "publication": []
+        },
+        {
+          "id": "character-journey:tensura:nikolaus-spertus",
+          "anime": "tensura",
+          "animeTitle": "That Time I Got Reincarnated as a Slime",
+          "subject": "nikolaus-spertus",
+          "series": null,
+          "displayName": {
+            "en": "Nikolaus Spertus",
+            "it": "Nikolaus Spertus"
+          },
+          "locales": [
+            "en",
+            "it"
+          ],
+          "recommendedDurationSeconds": 25,
+          "facts": {
+            "importance": "supporting",
+            "places": 4,
+            "animatedStops": 4,
+            "arcs": 2,
+            "journeyArcs": 2
+          },
+          "renderedLocales": [],
+          "scheduledLocales": [],
+          "publishedLocales": [],
+          "queuedLocales": [],
+          "renderedBefore": false,
+          "publishedBefore": false,
+          "publication": []
+        },
+        {
+          "id": "character-journey:tensura:arnaud-bauman",
+          "anime": "tensura",
+          "animeTitle": "That Time I Got Reincarnated as a Slime",
+          "subject": "arnaud-bauman",
+          "series": null,
+          "displayName": {
+            "en": "Arnaud Bauman",
+            "it": "Arnaud Bauman"
+          },
+          "locales": [
+            "en",
+            "it"
+          ],
+          "recommendedDurationSeconds": 24,
+          "facts": {
+            "importance": "supporting",
+            "places": 2,
+            "animatedStops": 2,
+            "arcs": 1,
+            "journeyArcs": 1
+          },
+          "renderedLocales": [],
+          "scheduledLocales": [],
+          "publishedLocales": [],
+          "queuedLocales": [],
+          "renderedBefore": false,
+          "publishedBefore": false,
+          "publication": []
+        },
+        {
+          "id": "character-journey:tensura:leonard-jester",
+          "anime": "tensura",
+          "animeTitle": "That Time I Got Reincarnated as a Slime",
+          "subject": "leonard-jester",
+          "series": null,
+          "displayName": {
+            "en": "Leonard Jester",
+            "it": "Leonard Jester"
+          },
+          "locales": [
+            "en",
+            "it"
+          ],
+          "recommendedDurationSeconds": 24,
+          "facts": {
+            "importance": "supporting",
+            "places": 2,
+            "animatedStops": 2,
+            "arcs": 1,
+            "journeyArcs": 1
+          },
+          "renderedLocales": [],
+          "scheduledLocales": [],
+          "publishedLocales": [],
+          "queuedLocales": [],
+          "renderedBefore": false,
+          "publishedBefore": false,
+          "publication": []
+        },
+        {
+          "id": "character-journey:tensura:masayuki-honjo",
+          "anime": "tensura",
+          "animeTitle": "That Time I Got Reincarnated as a Slime",
+          "subject": "masayuki-honjo",
+          "series": null,
+          "displayName": {
+            "en": "Masayuki Honjo",
+            "it": "Masayuki Honjo"
+          },
+          "locales": [
+            "en",
+            "it"
+          ],
+          "recommendedDurationSeconds": 24,
+          "facts": {
+            "importance": "major",
+            "places": 2,
+            "animatedStops": 2,
+            "arcs": 2,
+            "journeyArcs": 2
+          },
+          "renderedLocales": [],
+          "scheduledLocales": [],
+          "publishedLocales": [],
+          "queuedLocales": [],
+          "renderedBefore": false,
+          "publishedBefore": false,
+          "publication": []
+        },
+        {
+          "id": "character-journey:tensura:granville-rozzo",
+          "anime": "tensura",
+          "animeTitle": "That Time I Got Reincarnated as a Slime",
+          "subject": "granville-rozzo",
+          "series": null,
+          "displayName": {
+            "en": "Granville Rozzo",
+            "it": "Granville Rozzo"
+          },
+          "locales": [
+            "en",
+            "it"
+          ],
+          "recommendedDurationSeconds": 24,
+          "facts": {
+            "importance": "major",
+            "places": 3,
+            "animatedStops": 3,
+            "arcs": 3,
+            "journeyArcs": 3
+          },
+          "renderedLocales": [],
+          "scheduledLocales": [],
+          "publishedLocales": [],
+          "queuedLocales": [],
+          "renderedBefore": false,
+          "publishedBefore": false,
+          "publication": []
+        },
+        {
+          "id": "character-journey:tensura:mariabel-rozzo",
+          "anime": "tensura",
+          "animeTitle": "That Time I Got Reincarnated as a Slime",
+          "subject": "mariabel-rozzo",
+          "series": null,
+          "displayName": {
+            "en": "Mariabel Rozzo",
+            "it": "Mariabel Rozzo"
+          },
+          "locales": [
+            "en",
+            "it"
+          ],
+          "recommendedDurationSeconds": 24,
+          "facts": {
+            "importance": "major",
+            "places": 3,
+            "animatedStops": 3,
+            "arcs": 2,
+            "journeyArcs": 2
+          },
+          "renderedLocales": [],
+          "scheduledLocales": [],
+          "publishedLocales": [],
+          "queuedLocales": [],
+          "renderedBefore": false,
+          "publishedBefore": false,
+          "publication": []
+        },
+        {
+          "id": "character-journey:tensura:velgrynd",
+          "anime": "tensura",
+          "animeTitle": "That Time I Got Reincarnated as a Slime",
+          "subject": "velgrynd",
+          "series": null,
+          "displayName": {
+            "en": "Velgrynd",
+            "it": "Velgrynd"
+          },
+          "locales": [
+            "en",
+            "it"
+          ],
+          "recommendedDurationSeconds": 24,
+          "facts": {
+            "importance": "major",
+            "places": 3,
+            "animatedStops": 3,
+            "arcs": 2,
+            "journeyArcs": 2
+          },
+          "renderedLocales": [],
+          "scheduledLocales": [],
+          "publishedLocales": [],
+          "queuedLocales": [],
+          "renderedBefore": false,
+          "publishedBefore": false,
+          "publication": []
+        },
+        {
+          "id": "character-journey:tensura:ludora",
+          "anime": "tensura",
+          "animeTitle": "That Time I Got Reincarnated as a Slime",
+          "subject": "ludora",
+          "series": null,
+          "displayName": {
+            "en": "Ludora",
+            "it": "Ludora"
+          },
+          "locales": [
+            "en",
+            "it"
+          ],
+          "recommendedDurationSeconds": 24,
+          "facts": {
+            "importance": "major",
+            "places": 2,
+            "animatedStops": 2,
+            "arcs": 2,
+            "journeyArcs": 2
+          },
+          "renderedLocales": [],
+          "scheduledLocales": [],
+          "publishedLocales": [],
+          "queuedLocales": [],
+          "renderedBefore": false,
+          "publishedBefore": false,
+          "publication": []
+        },
+        {
+          "id": "character-journey:tensura:caligulio",
+          "anime": "tensura",
+          "animeTitle": "That Time I Got Reincarnated as a Slime",
+          "subject": "caligulio",
+          "series": null,
+          "displayName": {
+            "en": "Caligulio",
+            "it": "Caligulio"
+          },
+          "locales": [
+            "en",
+            "it"
+          ],
+          "recommendedDurationSeconds": 24,
+          "facts": {
+            "importance": "supporting",
+            "places": 2,
+            "animatedStops": 2,
+            "arcs": 1,
+            "journeyArcs": 1
+          },
+          "renderedLocales": [],
+          "scheduledLocales": [],
+          "publishedLocales": [],
+          "queuedLocales": [],
+          "renderedBefore": false,
+          "publishedBefore": false,
+          "publication": []
+        },
+        {
+          "id": "character-journey:tensura:vega",
+          "anime": "tensura",
+          "animeTitle": "That Time I Got Reincarnated as a Slime",
+          "subject": "vega",
+          "series": null,
+          "displayName": {
+            "en": "Vega",
+            "it": "Vega"
+          },
+          "locales": [
+            "en",
+            "it"
+          ],
+          "recommendedDurationSeconds": 24,
+          "facts": {
+            "importance": "supporting",
+            "places": 2,
+            "animatedStops": 2,
+            "arcs": 1,
+            "journeyArcs": 1
+          },
+          "renderedLocales": [],
+          "scheduledLocales": [],
+          "publishedLocales": [],
+          "queuedLocales": [],
+          "renderedBefore": false,
+          "publishedBefore": false,
+          "publication": []
+        },
+        {
+          "id": "character-journey:tensura:zeranus",
+          "anime": "tensura",
+          "animeTitle": "That Time I Got Reincarnated as a Slime",
+          "subject": "zeranus",
+          "series": null,
+          "displayName": {
+            "en": "Zeranus",
+            "it": "Zeranus"
+          },
+          "locales": [
+            "en",
+            "it"
+          ],
+          "recommendedDurationSeconds": 24,
+          "facts": {
+            "importance": "supporting",
+            "places": 2,
+            "animatedStops": 2,
+            "arcs": 1,
+            "journeyArcs": 1
+          },
+          "renderedLocales": [],
+          "scheduledLocales": [],
+          "publishedLocales": [],
+          "queuedLocales": [],
+          "renderedBefore": false,
+          "publishedBefore": false,
+          "publication": []
         }
       ]
     },
@@ -17398,6 +19152,12 @@
           "videos": 1,
           "series": 0,
           "excluded": 18
+        },
+        "tensura": {
+          "characters": 6,
+          "videos": 6,
+          "series": 0,
+          "excluded": 32
         }
       },
       "items": [
@@ -20561,6 +22321,174 @@
               }
             }
           ]
+        },
+        {
+          "id": "guess-character:tensura:rimuru-tempest",
+          "anime": "tensura",
+          "animeTitle": "That Time I Got Reincarnated as a Slime",
+          "subject": "rimuru-tempest",
+          "series": null,
+          "displayName": {
+            "en": "Rimuru Tempest",
+            "it": "Rimuru Tempest"
+          },
+          "locales": [
+            "en",
+            "it"
+          ],
+          "recommendedDurationSeconds": 26,
+          "facts": {
+            "importance": "main",
+            "places": 9,
+            "clues": 6
+          },
+          "renderedLocales": [],
+          "scheduledLocales": [],
+          "publishedLocales": [],
+          "queuedLocales": [],
+          "renderedBefore": false,
+          "publishedBefore": false,
+          "publication": []
+        },
+        {
+          "id": "guess-character:tensura:souei",
+          "anime": "tensura",
+          "animeTitle": "That Time I Got Reincarnated as a Slime",
+          "subject": "souei",
+          "series": null,
+          "displayName": {
+            "en": "Souei",
+            "it": "Souei"
+          },
+          "locales": [
+            "en",
+            "it"
+          ],
+          "recommendedDurationSeconds": 21,
+          "facts": {
+            "importance": "major",
+            "places": 4,
+            "clues": 4
+          },
+          "renderedLocales": [],
+          "scheduledLocales": [],
+          "publishedLocales": [],
+          "queuedLocales": [],
+          "renderedBefore": false,
+          "publishedBefore": false,
+          "publication": []
+        },
+        {
+          "id": "guess-character:tensura:ranga",
+          "anime": "tensura",
+          "animeTitle": "That Time I Got Reincarnated as a Slime",
+          "subject": "ranga",
+          "series": null,
+          "displayName": {
+            "en": "Ranga",
+            "it": "Ranga"
+          },
+          "locales": [
+            "en",
+            "it"
+          ],
+          "recommendedDurationSeconds": 21,
+          "facts": {
+            "importance": "major",
+            "places": 4,
+            "clues": 4
+          },
+          "renderedLocales": [],
+          "scheduledLocales": [],
+          "publishedLocales": [],
+          "queuedLocales": [],
+          "renderedBefore": false,
+          "publishedBefore": false,
+          "publication": []
+        },
+        {
+          "id": "guess-character:tensura:diablo",
+          "anime": "tensura",
+          "animeTitle": "That Time I Got Reincarnated as a Slime",
+          "subject": "diablo",
+          "series": null,
+          "displayName": {
+            "en": "Diablo",
+            "it": "Diablo"
+          },
+          "locales": [
+            "en",
+            "it"
+          ],
+          "recommendedDurationSeconds": 21,
+          "facts": {
+            "importance": "major",
+            "places": 4,
+            "clues": 4
+          },
+          "renderedLocales": [],
+          "scheduledLocales": [],
+          "publishedLocales": [],
+          "queuedLocales": [],
+          "renderedBefore": false,
+          "publishedBefore": false,
+          "publication": []
+        },
+        {
+          "id": "guess-character:tensura:hinata-sakaguchi",
+          "anime": "tensura",
+          "animeTitle": "That Time I Got Reincarnated as a Slime",
+          "subject": "hinata-sakaguchi",
+          "series": null,
+          "displayName": {
+            "en": "Hinata Sakaguchi",
+            "it": "Hinata Sakaguchi"
+          },
+          "locales": [
+            "en",
+            "it"
+          ],
+          "recommendedDurationSeconds": 21,
+          "facts": {
+            "importance": "major",
+            "places": 4,
+            "clues": 4
+          },
+          "renderedLocales": [],
+          "scheduledLocales": [],
+          "publishedLocales": [],
+          "queuedLocales": [],
+          "renderedBefore": false,
+          "publishedBefore": false,
+          "publication": []
+        },
+        {
+          "id": "guess-character:tensura:yuuki-kagurazaka",
+          "anime": "tensura",
+          "animeTitle": "That Time I Got Reincarnated as a Slime",
+          "subject": "yuuki-kagurazaka",
+          "series": null,
+          "displayName": {
+            "en": "Yuuki Kagurazaka",
+            "it": "Yuuki Kagurazaka"
+          },
+          "locales": [
+            "en",
+            "it"
+          ],
+          "recommendedDurationSeconds": 26,
+          "facts": {
+            "importance": "major",
+            "places": 6,
+            "clues": 6
+          },
+          "renderedLocales": [],
+          "scheduledLocales": [],
+          "publishedLocales": [],
+          "queuedLocales": [],
+          "renderedBefore": false,
+          "publishedBefore": false,
+          "publication": []
         }
       ]
     },
@@ -20574,44 +22502,44 @@
       },
       "summary": {
         "naruto": {
+          "characters": 75,
+          "videos": 75,
+          "series": 0,
+          "excluded": 0
+        },
+        "hunterxhunter": {
           "characters": 66,
           "videos": 66,
           "series": 0,
           "excluded": 0
         },
-        "hunterxhunter": {
+        "onepiece": {
           "characters": 57,
           "videos": 57,
           "series": 0,
           "excluded": 0
         },
-        "onepiece": {
+        "dragonball": {
           "characters": 48,
           "videos": 48,
           "series": 0,
           "excluded": 0
         },
-        "dragonball": {
+        "attackontitan": {
           "characters": 39,
           "videos": 39,
           "series": 0,
           "excluded": 0
         },
-        "attackontitan": {
+        "bleach": {
           "characters": 30,
           "videos": 30,
           "series": 0,
           "excluded": 0
         },
-        "bleach": {
+        "fullmetalalchemist": {
           "characters": 21,
           "videos": 21,
-          "series": 0,
-          "excluded": 0
-        },
-        "fullmetalalchemist": {
-          "characters": 12,
-          "videos": 12,
           "series": 0,
           "excluded": 0
         },
@@ -20622,12 +22550,18 @@
           "excluded": 0
         },
         "blackclover": {
+          "characters": 12,
+          "videos": 12,
+          "series": 0,
+          "excluded": 0
+        },
+        "sololeveling": {
           "characters": 3,
           "videos": 3,
           "series": 0,
           "excluded": 0
         },
-        "sololeveling": {
+        "tensura": {
           "characters": 0,
           "videos": 0,
           "series": 0,
@@ -21502,6 +23436,120 @@
             "opponent": {
               "anime": "sololeveling",
               "subject": "sung-jinwoo"
+            }
+          }
+        },
+        {
+          "id": "character-versus:naruto:naruto-uzumaki-vs-tensura-rimuru-tempest",
+          "anime": "naruto",
+          "animeTitle": "Naruto",
+          "subject": "naruto-uzumaki-vs-tensura-rimuru-tempest",
+          "series": null,
+          "displayName": {
+            "en": "Naruto Uzumaki vs Rimuru Tempest",
+            "it": "Naruto Uzumaki vs Rimuru Tempest"
+          },
+          "locales": [
+            "en",
+            "it"
+          ],
+          "recommendedDurationSeconds": 22,
+          "facts": {
+            "importance": "main",
+            "opponentImportance": "main",
+            "opponentAnime": "tensura",
+            "opponentSubject": "rimuru-tempest",
+            "placesA": 9,
+            "placesB": 9
+          },
+          "renderedLocales": [],
+          "scheduledLocales": [],
+          "publishedLocales": [],
+          "queuedLocales": [],
+          "renderedBefore": false,
+          "publishedBefore": false,
+          "publication": [],
+          "request": {
+            "subject": "naruto-uzumaki",
+            "opponent": {
+              "anime": "tensura",
+              "subject": "rimuru-tempest"
+            }
+          }
+        },
+        {
+          "id": "character-versus:naruto:naruto-uzumaki-vs-tensura-yuuki-kagurazaka",
+          "anime": "naruto",
+          "animeTitle": "Naruto",
+          "subject": "naruto-uzumaki-vs-tensura-yuuki-kagurazaka",
+          "series": null,
+          "displayName": {
+            "en": "Naruto Uzumaki vs Yuuki Kagurazaka",
+            "it": "Naruto Uzumaki vs Yuuki Kagurazaka"
+          },
+          "locales": [
+            "en",
+            "it"
+          ],
+          "recommendedDurationSeconds": 22,
+          "facts": {
+            "importance": "main",
+            "opponentImportance": "major",
+            "opponentAnime": "tensura",
+            "opponentSubject": "yuuki-kagurazaka",
+            "placesA": 9,
+            "placesB": 6
+          },
+          "renderedLocales": [],
+          "scheduledLocales": [],
+          "publishedLocales": [],
+          "queuedLocales": [],
+          "renderedBefore": false,
+          "publishedBefore": false,
+          "publication": [],
+          "request": {
+            "subject": "naruto-uzumaki",
+            "opponent": {
+              "anime": "tensura",
+              "subject": "yuuki-kagurazaka"
+            }
+          }
+        },
+        {
+          "id": "character-versus:naruto:naruto-uzumaki-vs-tensura-diablo",
+          "anime": "naruto",
+          "animeTitle": "Naruto",
+          "subject": "naruto-uzumaki-vs-tensura-diablo",
+          "series": null,
+          "displayName": {
+            "en": "Naruto Uzumaki vs Diablo",
+            "it": "Naruto Uzumaki vs Diablo"
+          },
+          "locales": [
+            "en",
+            "it"
+          ],
+          "recommendedDurationSeconds": 22,
+          "facts": {
+            "importance": "main",
+            "opponentImportance": "major",
+            "opponentAnime": "tensura",
+            "opponentSubject": "diablo",
+            "placesA": 9,
+            "placesB": 4
+          },
+          "renderedLocales": [],
+          "scheduledLocales": [],
+          "publishedLocales": [],
+          "queuedLocales": [],
+          "renderedBefore": false,
+          "publishedBefore": false,
+          "publication": [],
+          "request": {
+            "subject": "naruto-uzumaki",
+            "opponent": {
+              "anime": "tensura",
+              "subject": "diablo"
             }
           }
         },
@@ -22389,6 +24437,120 @@
             "opponent": {
               "anime": "sololeveling",
               "subject": "sung-jinwoo"
+            }
+          }
+        },
+        {
+          "id": "character-versus:naruto:obito-uchiha-vs-tensura-rimuru-tempest",
+          "anime": "naruto",
+          "animeTitle": "Naruto",
+          "subject": "obito-uchiha-vs-tensura-rimuru-tempest",
+          "series": null,
+          "displayName": {
+            "en": "Obito Uchiha vs Rimuru Tempest",
+            "it": "Obito Uchiha vs Rimuru Tempest"
+          },
+          "locales": [
+            "en",
+            "it"
+          ],
+          "recommendedDurationSeconds": 22,
+          "facts": {
+            "importance": "main",
+            "opponentImportance": "main",
+            "opponentAnime": "tensura",
+            "opponentSubject": "rimuru-tempest",
+            "placesA": 9,
+            "placesB": 9
+          },
+          "renderedLocales": [],
+          "scheduledLocales": [],
+          "publishedLocales": [],
+          "queuedLocales": [],
+          "renderedBefore": false,
+          "publishedBefore": false,
+          "publication": [],
+          "request": {
+            "subject": "obito-uchiha",
+            "opponent": {
+              "anime": "tensura",
+              "subject": "rimuru-tempest"
+            }
+          }
+        },
+        {
+          "id": "character-versus:naruto:obito-uchiha-vs-tensura-yuuki-kagurazaka",
+          "anime": "naruto",
+          "animeTitle": "Naruto",
+          "subject": "obito-uchiha-vs-tensura-yuuki-kagurazaka",
+          "series": null,
+          "displayName": {
+            "en": "Obito Uchiha vs Yuuki Kagurazaka",
+            "it": "Obito Uchiha vs Yuuki Kagurazaka"
+          },
+          "locales": [
+            "en",
+            "it"
+          ],
+          "recommendedDurationSeconds": 22,
+          "facts": {
+            "importance": "main",
+            "opponentImportance": "major",
+            "opponentAnime": "tensura",
+            "opponentSubject": "yuuki-kagurazaka",
+            "placesA": 9,
+            "placesB": 6
+          },
+          "renderedLocales": [],
+          "scheduledLocales": [],
+          "publishedLocales": [],
+          "queuedLocales": [],
+          "renderedBefore": false,
+          "publishedBefore": false,
+          "publication": [],
+          "request": {
+            "subject": "obito-uchiha",
+            "opponent": {
+              "anime": "tensura",
+              "subject": "yuuki-kagurazaka"
+            }
+          }
+        },
+        {
+          "id": "character-versus:naruto:obito-uchiha-vs-tensura-diablo",
+          "anime": "naruto",
+          "animeTitle": "Naruto",
+          "subject": "obito-uchiha-vs-tensura-diablo",
+          "series": null,
+          "displayName": {
+            "en": "Obito Uchiha vs Diablo",
+            "it": "Obito Uchiha vs Diablo"
+          },
+          "locales": [
+            "en",
+            "it"
+          ],
+          "recommendedDurationSeconds": 22,
+          "facts": {
+            "importance": "main",
+            "opponentImportance": "major",
+            "opponentAnime": "tensura",
+            "opponentSubject": "diablo",
+            "placesA": 9,
+            "placesB": 4
+          },
+          "renderedLocales": [],
+          "scheduledLocales": [],
+          "publishedLocales": [],
+          "queuedLocales": [],
+          "renderedBefore": false,
+          "publishedBefore": false,
+          "publication": [],
+          "request": {
+            "subject": "obito-uchiha",
+            "opponent": {
+              "anime": "tensura",
+              "subject": "diablo"
             }
           }
         },
@@ -23314,6 +25476,120 @@
           }
         },
         {
+          "id": "character-versus:naruto:sasuke-uchiha-vs-tensura-rimuru-tempest",
+          "anime": "naruto",
+          "animeTitle": "Naruto",
+          "subject": "sasuke-uchiha-vs-tensura-rimuru-tempest",
+          "series": null,
+          "displayName": {
+            "en": "Sasuke Uchiha vs Rimuru Tempest",
+            "it": "Sasuke Uchiha vs Rimuru Tempest"
+          },
+          "locales": [
+            "en",
+            "it"
+          ],
+          "recommendedDurationSeconds": 22,
+          "facts": {
+            "importance": "main",
+            "opponentImportance": "main",
+            "opponentAnime": "tensura",
+            "opponentSubject": "rimuru-tempest",
+            "placesA": 9,
+            "placesB": 9
+          },
+          "renderedLocales": [],
+          "scheduledLocales": [],
+          "publishedLocales": [],
+          "queuedLocales": [],
+          "renderedBefore": false,
+          "publishedBefore": false,
+          "publication": [],
+          "request": {
+            "subject": "sasuke-uchiha",
+            "opponent": {
+              "anime": "tensura",
+              "subject": "rimuru-tempest"
+            }
+          }
+        },
+        {
+          "id": "character-versus:naruto:sasuke-uchiha-vs-tensura-yuuki-kagurazaka",
+          "anime": "naruto",
+          "animeTitle": "Naruto",
+          "subject": "sasuke-uchiha-vs-tensura-yuuki-kagurazaka",
+          "series": null,
+          "displayName": {
+            "en": "Sasuke Uchiha vs Yuuki Kagurazaka",
+            "it": "Sasuke Uchiha vs Yuuki Kagurazaka"
+          },
+          "locales": [
+            "en",
+            "it"
+          ],
+          "recommendedDurationSeconds": 22,
+          "facts": {
+            "importance": "main",
+            "opponentImportance": "major",
+            "opponentAnime": "tensura",
+            "opponentSubject": "yuuki-kagurazaka",
+            "placesA": 9,
+            "placesB": 6
+          },
+          "renderedLocales": [],
+          "scheduledLocales": [],
+          "publishedLocales": [],
+          "queuedLocales": [],
+          "renderedBefore": false,
+          "publishedBefore": false,
+          "publication": [],
+          "request": {
+            "subject": "sasuke-uchiha",
+            "opponent": {
+              "anime": "tensura",
+              "subject": "yuuki-kagurazaka"
+            }
+          }
+        },
+        {
+          "id": "character-versus:naruto:sasuke-uchiha-vs-tensura-diablo",
+          "anime": "naruto",
+          "animeTitle": "Naruto",
+          "subject": "sasuke-uchiha-vs-tensura-diablo",
+          "series": null,
+          "displayName": {
+            "en": "Sasuke Uchiha vs Diablo",
+            "it": "Sasuke Uchiha vs Diablo"
+          },
+          "locales": [
+            "en",
+            "it"
+          ],
+          "recommendedDurationSeconds": 22,
+          "facts": {
+            "importance": "main",
+            "opponentImportance": "major",
+            "opponentAnime": "tensura",
+            "opponentSubject": "diablo",
+            "placesA": 9,
+            "placesB": 4
+          },
+          "renderedLocales": [],
+          "scheduledLocales": [],
+          "publishedLocales": [],
+          "queuedLocales": [],
+          "renderedBefore": false,
+          "publishedBefore": false,
+          "publication": [],
+          "request": {
+            "subject": "sasuke-uchiha",
+            "opponent": {
+              "anime": "tensura",
+              "subject": "diablo"
+            }
+          }
+        },
+        {
           "id": "character-versus:hunterxhunter:gon-freecss-vs-onepiece-monkey-d-luffy",
           "anime": "hunterxhunter",
           "animeTitle": "Hunter x Hunter",
@@ -24053,6 +26329,120 @@
           }
         },
         {
+          "id": "character-versus:hunterxhunter:gon-freecss-vs-tensura-rimuru-tempest",
+          "anime": "hunterxhunter",
+          "animeTitle": "Hunter x Hunter",
+          "subject": "gon-freecss-vs-tensura-rimuru-tempest",
+          "series": null,
+          "displayName": {
+            "en": "Gon Freecss vs Rimuru Tempest",
+            "it": "Gon Freecss vs Rimuru Tempest"
+          },
+          "locales": [
+            "en",
+            "it"
+          ],
+          "recommendedDurationSeconds": 22,
+          "facts": {
+            "importance": "main",
+            "opponentImportance": "main",
+            "opponentAnime": "tensura",
+            "opponentSubject": "rimuru-tempest",
+            "placesA": 9,
+            "placesB": 9
+          },
+          "renderedLocales": [],
+          "scheduledLocales": [],
+          "publishedLocales": [],
+          "queuedLocales": [],
+          "renderedBefore": false,
+          "publishedBefore": false,
+          "publication": [],
+          "request": {
+            "subject": "gon-freecss",
+            "opponent": {
+              "anime": "tensura",
+              "subject": "rimuru-tempest"
+            }
+          }
+        },
+        {
+          "id": "character-versus:hunterxhunter:gon-freecss-vs-tensura-yuuki-kagurazaka",
+          "anime": "hunterxhunter",
+          "animeTitle": "Hunter x Hunter",
+          "subject": "gon-freecss-vs-tensura-yuuki-kagurazaka",
+          "series": null,
+          "displayName": {
+            "en": "Gon Freecss vs Yuuki Kagurazaka",
+            "it": "Gon Freecss vs Yuuki Kagurazaka"
+          },
+          "locales": [
+            "en",
+            "it"
+          ],
+          "recommendedDurationSeconds": 22,
+          "facts": {
+            "importance": "main",
+            "opponentImportance": "major",
+            "opponentAnime": "tensura",
+            "opponentSubject": "yuuki-kagurazaka",
+            "placesA": 9,
+            "placesB": 6
+          },
+          "renderedLocales": [],
+          "scheduledLocales": [],
+          "publishedLocales": [],
+          "queuedLocales": [],
+          "renderedBefore": false,
+          "publishedBefore": false,
+          "publication": [],
+          "request": {
+            "subject": "gon-freecss",
+            "opponent": {
+              "anime": "tensura",
+              "subject": "yuuki-kagurazaka"
+            }
+          }
+        },
+        {
+          "id": "character-versus:hunterxhunter:gon-freecss-vs-tensura-diablo",
+          "anime": "hunterxhunter",
+          "animeTitle": "Hunter x Hunter",
+          "subject": "gon-freecss-vs-tensura-diablo",
+          "series": null,
+          "displayName": {
+            "en": "Gon Freecss vs Diablo",
+            "it": "Gon Freecss vs Diablo"
+          },
+          "locales": [
+            "en",
+            "it"
+          ],
+          "recommendedDurationSeconds": 22,
+          "facts": {
+            "importance": "main",
+            "opponentImportance": "major",
+            "opponentAnime": "tensura",
+            "opponentSubject": "diablo",
+            "placesA": 9,
+            "placesB": 4
+          },
+          "renderedLocales": [],
+          "scheduledLocales": [],
+          "publishedLocales": [],
+          "queuedLocales": [],
+          "renderedBefore": false,
+          "publishedBefore": false,
+          "publication": [],
+          "request": {
+            "subject": "gon-freecss",
+            "opponent": {
+              "anime": "tensura",
+              "subject": "diablo"
+            }
+          }
+        },
+        {
           "id": "character-versus:hunterxhunter:killua-zoldyck-vs-onepiece-monkey-d-luffy",
           "anime": "hunterxhunter",
           "animeTitle": "Hunter x Hunter",
@@ -24788,6 +27178,120 @@
             "opponent": {
               "anime": "sololeveling",
               "subject": "sung-jinwoo"
+            }
+          }
+        },
+        {
+          "id": "character-versus:hunterxhunter:killua-zoldyck-vs-tensura-rimuru-tempest",
+          "anime": "hunterxhunter",
+          "animeTitle": "Hunter x Hunter",
+          "subject": "killua-zoldyck-vs-tensura-rimuru-tempest",
+          "series": null,
+          "displayName": {
+            "en": "Killua Zoldyck vs Rimuru Tempest",
+            "it": "Killua Zoldyck vs Rimuru Tempest"
+          },
+          "locales": [
+            "en",
+            "it"
+          ],
+          "recommendedDurationSeconds": 22,
+          "facts": {
+            "importance": "main",
+            "opponentImportance": "main",
+            "opponentAnime": "tensura",
+            "opponentSubject": "rimuru-tempest",
+            "placesA": 8,
+            "placesB": 9
+          },
+          "renderedLocales": [],
+          "scheduledLocales": [],
+          "publishedLocales": [],
+          "queuedLocales": [],
+          "renderedBefore": false,
+          "publishedBefore": false,
+          "publication": [],
+          "request": {
+            "subject": "killua-zoldyck",
+            "opponent": {
+              "anime": "tensura",
+              "subject": "rimuru-tempest"
+            }
+          }
+        },
+        {
+          "id": "character-versus:hunterxhunter:killua-zoldyck-vs-tensura-yuuki-kagurazaka",
+          "anime": "hunterxhunter",
+          "animeTitle": "Hunter x Hunter",
+          "subject": "killua-zoldyck-vs-tensura-yuuki-kagurazaka",
+          "series": null,
+          "displayName": {
+            "en": "Killua Zoldyck vs Yuuki Kagurazaka",
+            "it": "Killua Zoldyck vs Yuuki Kagurazaka"
+          },
+          "locales": [
+            "en",
+            "it"
+          ],
+          "recommendedDurationSeconds": 22,
+          "facts": {
+            "importance": "main",
+            "opponentImportance": "major",
+            "opponentAnime": "tensura",
+            "opponentSubject": "yuuki-kagurazaka",
+            "placesA": 8,
+            "placesB": 6
+          },
+          "renderedLocales": [],
+          "scheduledLocales": [],
+          "publishedLocales": [],
+          "queuedLocales": [],
+          "renderedBefore": false,
+          "publishedBefore": false,
+          "publication": [],
+          "request": {
+            "subject": "killua-zoldyck",
+            "opponent": {
+              "anime": "tensura",
+              "subject": "yuuki-kagurazaka"
+            }
+          }
+        },
+        {
+          "id": "character-versus:hunterxhunter:killua-zoldyck-vs-tensura-diablo",
+          "anime": "hunterxhunter",
+          "animeTitle": "Hunter x Hunter",
+          "subject": "killua-zoldyck-vs-tensura-diablo",
+          "series": null,
+          "displayName": {
+            "en": "Killua Zoldyck vs Diablo",
+            "it": "Killua Zoldyck vs Diablo"
+          },
+          "locales": [
+            "en",
+            "it"
+          ],
+          "recommendedDurationSeconds": 22,
+          "facts": {
+            "importance": "main",
+            "opponentImportance": "major",
+            "opponentAnime": "tensura",
+            "opponentSubject": "diablo",
+            "placesA": 8,
+            "placesB": 4
+          },
+          "renderedLocales": [],
+          "scheduledLocales": [],
+          "publishedLocales": [],
+          "queuedLocales": [],
+          "renderedBefore": false,
+          "publishedBefore": false,
+          "publication": [],
+          "request": {
+            "subject": "killua-zoldyck",
+            "opponent": {
+              "anime": "tensura",
+              "subject": "diablo"
             }
           }
         },
@@ -25582,6 +28086,120 @@
           }
         },
         {
+          "id": "character-versus:hunterxhunter:kurapika-vs-tensura-rimuru-tempest",
+          "anime": "hunterxhunter",
+          "animeTitle": "Hunter x Hunter",
+          "subject": "kurapika-vs-tensura-rimuru-tempest",
+          "series": null,
+          "displayName": {
+            "en": "Kurapika vs Rimuru Tempest",
+            "it": "Kurapika vs Rimuru Tempest"
+          },
+          "locales": [
+            "en",
+            "it"
+          ],
+          "recommendedDurationSeconds": 22,
+          "facts": {
+            "importance": "main",
+            "opponentImportance": "main",
+            "opponentAnime": "tensura",
+            "opponentSubject": "rimuru-tempest",
+            "placesA": 4,
+            "placesB": 9
+          },
+          "renderedLocales": [],
+          "scheduledLocales": [],
+          "publishedLocales": [],
+          "queuedLocales": [],
+          "renderedBefore": false,
+          "publishedBefore": false,
+          "publication": [],
+          "request": {
+            "subject": "kurapika",
+            "opponent": {
+              "anime": "tensura",
+              "subject": "rimuru-tempest"
+            }
+          }
+        },
+        {
+          "id": "character-versus:hunterxhunter:kurapika-vs-tensura-yuuki-kagurazaka",
+          "anime": "hunterxhunter",
+          "animeTitle": "Hunter x Hunter",
+          "subject": "kurapika-vs-tensura-yuuki-kagurazaka",
+          "series": null,
+          "displayName": {
+            "en": "Kurapika vs Yuuki Kagurazaka",
+            "it": "Kurapika vs Yuuki Kagurazaka"
+          },
+          "locales": [
+            "en",
+            "it"
+          ],
+          "recommendedDurationSeconds": 22,
+          "facts": {
+            "importance": "main",
+            "opponentImportance": "major",
+            "opponentAnime": "tensura",
+            "opponentSubject": "yuuki-kagurazaka",
+            "placesA": 4,
+            "placesB": 6
+          },
+          "renderedLocales": [],
+          "scheduledLocales": [],
+          "publishedLocales": [],
+          "queuedLocales": [],
+          "renderedBefore": false,
+          "publishedBefore": false,
+          "publication": [],
+          "request": {
+            "subject": "kurapika",
+            "opponent": {
+              "anime": "tensura",
+              "subject": "yuuki-kagurazaka"
+            }
+          }
+        },
+        {
+          "id": "character-versus:hunterxhunter:kurapika-vs-tensura-diablo",
+          "anime": "hunterxhunter",
+          "animeTitle": "Hunter x Hunter",
+          "subject": "kurapika-vs-tensura-diablo",
+          "series": null,
+          "displayName": {
+            "en": "Kurapika vs Diablo",
+            "it": "Kurapika vs Diablo"
+          },
+          "locales": [
+            "en",
+            "it"
+          ],
+          "recommendedDurationSeconds": 22,
+          "facts": {
+            "importance": "main",
+            "opponentImportance": "major",
+            "opponentAnime": "tensura",
+            "opponentSubject": "diablo",
+            "placesA": 4,
+            "placesB": 4
+          },
+          "renderedLocales": [],
+          "scheduledLocales": [],
+          "publishedLocales": [],
+          "queuedLocales": [],
+          "renderedBefore": false,
+          "publishedBefore": false,
+          "publication": [],
+          "request": {
+            "subject": "kurapika",
+            "opponent": {
+              "anime": "tensura",
+              "subject": "diablo"
+            }
+          }
+        },
+        {
           "id": "character-versus:onepiece:monkey-d-luffy-vs-dragonball-goku",
           "anime": "onepiece",
           "animeTitle": "One Piece",
@@ -26203,6 +28821,120 @@
             "opponent": {
               "anime": "sololeveling",
               "subject": "sung-jinwoo"
+            }
+          }
+        },
+        {
+          "id": "character-versus:onepiece:monkey-d-luffy-vs-tensura-rimuru-tempest",
+          "anime": "onepiece",
+          "animeTitle": "One Piece",
+          "subject": "monkey-d-luffy-vs-tensura-rimuru-tempest",
+          "series": null,
+          "displayName": {
+            "en": "Monkey D. Luffy vs Rimuru Tempest",
+            "it": "Monkey D. Rufy vs Rimuru Tempest"
+          },
+          "locales": [
+            "en",
+            "it"
+          ],
+          "recommendedDurationSeconds": 22,
+          "facts": {
+            "importance": "main",
+            "opponentImportance": "main",
+            "opponentAnime": "tensura",
+            "opponentSubject": "rimuru-tempest",
+            "placesA": 31,
+            "placesB": 9
+          },
+          "renderedLocales": [],
+          "scheduledLocales": [],
+          "publishedLocales": [],
+          "queuedLocales": [],
+          "renderedBefore": false,
+          "publishedBefore": false,
+          "publication": [],
+          "request": {
+            "subject": "monkey-d-luffy",
+            "opponent": {
+              "anime": "tensura",
+              "subject": "rimuru-tempest"
+            }
+          }
+        },
+        {
+          "id": "character-versus:onepiece:monkey-d-luffy-vs-tensura-yuuki-kagurazaka",
+          "anime": "onepiece",
+          "animeTitle": "One Piece",
+          "subject": "monkey-d-luffy-vs-tensura-yuuki-kagurazaka",
+          "series": null,
+          "displayName": {
+            "en": "Monkey D. Luffy vs Yuuki Kagurazaka",
+            "it": "Monkey D. Rufy vs Yuuki Kagurazaka"
+          },
+          "locales": [
+            "en",
+            "it"
+          ],
+          "recommendedDurationSeconds": 22,
+          "facts": {
+            "importance": "main",
+            "opponentImportance": "major",
+            "opponentAnime": "tensura",
+            "opponentSubject": "yuuki-kagurazaka",
+            "placesA": 31,
+            "placesB": 6
+          },
+          "renderedLocales": [],
+          "scheduledLocales": [],
+          "publishedLocales": [],
+          "queuedLocales": [],
+          "renderedBefore": false,
+          "publishedBefore": false,
+          "publication": [],
+          "request": {
+            "subject": "monkey-d-luffy",
+            "opponent": {
+              "anime": "tensura",
+              "subject": "yuuki-kagurazaka"
+            }
+          }
+        },
+        {
+          "id": "character-versus:onepiece:monkey-d-luffy-vs-tensura-diablo",
+          "anime": "onepiece",
+          "animeTitle": "One Piece",
+          "subject": "monkey-d-luffy-vs-tensura-diablo",
+          "series": null,
+          "displayName": {
+            "en": "Monkey D. Luffy vs Diablo",
+            "it": "Monkey D. Rufy vs Diablo"
+          },
+          "locales": [
+            "en",
+            "it"
+          ],
+          "recommendedDurationSeconds": 22,
+          "facts": {
+            "importance": "main",
+            "opponentImportance": "major",
+            "opponentAnime": "tensura",
+            "opponentSubject": "diablo",
+            "placesA": 31,
+            "placesB": 4
+          },
+          "renderedLocales": [],
+          "scheduledLocales": [],
+          "publishedLocales": [],
+          "queuedLocales": [],
+          "renderedBefore": false,
+          "publishedBefore": false,
+          "publication": [],
+          "request": {
+            "subject": "monkey-d-luffy",
+            "opponent": {
+              "anime": "tensura",
+              "subject": "diablo"
             }
           }
         },
@@ -26832,6 +29564,120 @@
           }
         },
         {
+          "id": "character-versus:onepiece:roronoa-zoro-vs-tensura-rimuru-tempest",
+          "anime": "onepiece",
+          "animeTitle": "One Piece",
+          "subject": "roronoa-zoro-vs-tensura-rimuru-tempest",
+          "series": null,
+          "displayName": {
+            "en": "Roronoa Zoro vs Rimuru Tempest",
+            "it": "Roronoa Zoro vs Rimuru Tempest"
+          },
+          "locales": [
+            "en",
+            "it"
+          ],
+          "recommendedDurationSeconds": 22,
+          "facts": {
+            "importance": "main",
+            "opponentImportance": "main",
+            "opponentAnime": "tensura",
+            "opponentSubject": "rimuru-tempest",
+            "placesA": 20,
+            "placesB": 9
+          },
+          "renderedLocales": [],
+          "scheduledLocales": [],
+          "publishedLocales": [],
+          "queuedLocales": [],
+          "renderedBefore": false,
+          "publishedBefore": false,
+          "publication": [],
+          "request": {
+            "subject": "roronoa-zoro",
+            "opponent": {
+              "anime": "tensura",
+              "subject": "rimuru-tempest"
+            }
+          }
+        },
+        {
+          "id": "character-versus:onepiece:roronoa-zoro-vs-tensura-yuuki-kagurazaka",
+          "anime": "onepiece",
+          "animeTitle": "One Piece",
+          "subject": "roronoa-zoro-vs-tensura-yuuki-kagurazaka",
+          "series": null,
+          "displayName": {
+            "en": "Roronoa Zoro vs Yuuki Kagurazaka",
+            "it": "Roronoa Zoro vs Yuuki Kagurazaka"
+          },
+          "locales": [
+            "en",
+            "it"
+          ],
+          "recommendedDurationSeconds": 22,
+          "facts": {
+            "importance": "main",
+            "opponentImportance": "major",
+            "opponentAnime": "tensura",
+            "opponentSubject": "yuuki-kagurazaka",
+            "placesA": 20,
+            "placesB": 6
+          },
+          "renderedLocales": [],
+          "scheduledLocales": [],
+          "publishedLocales": [],
+          "queuedLocales": [],
+          "renderedBefore": false,
+          "publishedBefore": false,
+          "publication": [],
+          "request": {
+            "subject": "roronoa-zoro",
+            "opponent": {
+              "anime": "tensura",
+              "subject": "yuuki-kagurazaka"
+            }
+          }
+        },
+        {
+          "id": "character-versus:onepiece:roronoa-zoro-vs-tensura-diablo",
+          "anime": "onepiece",
+          "animeTitle": "One Piece",
+          "subject": "roronoa-zoro-vs-tensura-diablo",
+          "series": null,
+          "displayName": {
+            "en": "Roronoa Zoro vs Diablo",
+            "it": "Roronoa Zoro vs Diablo"
+          },
+          "locales": [
+            "en",
+            "it"
+          ],
+          "recommendedDurationSeconds": 22,
+          "facts": {
+            "importance": "main",
+            "opponentImportance": "major",
+            "opponentAnime": "tensura",
+            "opponentSubject": "diablo",
+            "placesA": 20,
+            "placesB": 4
+          },
+          "renderedLocales": [],
+          "scheduledLocales": [],
+          "publishedLocales": [],
+          "queuedLocales": [],
+          "renderedBefore": false,
+          "publishedBefore": false,
+          "publication": [],
+          "request": {
+            "subject": "roronoa-zoro",
+            "opponent": {
+              "anime": "tensura",
+              "subject": "diablo"
+            }
+          }
+        },
+        {
           "id": "character-versus:onepiece:sanji-vs-dragonball-goku",
           "anime": "onepiece",
           "animeTitle": "One Piece",
@@ -27457,6 +30303,120 @@
           }
         },
         {
+          "id": "character-versus:onepiece:sanji-vs-tensura-rimuru-tempest",
+          "anime": "onepiece",
+          "animeTitle": "One Piece",
+          "subject": "sanji-vs-tensura-rimuru-tempest",
+          "series": null,
+          "displayName": {
+            "en": "Sanji vs Rimuru Tempest",
+            "it": "Sanji vs Rimuru Tempest"
+          },
+          "locales": [
+            "en",
+            "it"
+          ],
+          "recommendedDurationSeconds": 22,
+          "facts": {
+            "importance": "main",
+            "opponentImportance": "main",
+            "opponentAnime": "tensura",
+            "opponentSubject": "rimuru-tempest",
+            "placesA": 18,
+            "placesB": 9
+          },
+          "renderedLocales": [],
+          "scheduledLocales": [],
+          "publishedLocales": [],
+          "queuedLocales": [],
+          "renderedBefore": false,
+          "publishedBefore": false,
+          "publication": [],
+          "request": {
+            "subject": "sanji",
+            "opponent": {
+              "anime": "tensura",
+              "subject": "rimuru-tempest"
+            }
+          }
+        },
+        {
+          "id": "character-versus:onepiece:sanji-vs-tensura-yuuki-kagurazaka",
+          "anime": "onepiece",
+          "animeTitle": "One Piece",
+          "subject": "sanji-vs-tensura-yuuki-kagurazaka",
+          "series": null,
+          "displayName": {
+            "en": "Sanji vs Yuuki Kagurazaka",
+            "it": "Sanji vs Yuuki Kagurazaka"
+          },
+          "locales": [
+            "en",
+            "it"
+          ],
+          "recommendedDurationSeconds": 22,
+          "facts": {
+            "importance": "main",
+            "opponentImportance": "major",
+            "opponentAnime": "tensura",
+            "opponentSubject": "yuuki-kagurazaka",
+            "placesA": 18,
+            "placesB": 6
+          },
+          "renderedLocales": [],
+          "scheduledLocales": [],
+          "publishedLocales": [],
+          "queuedLocales": [],
+          "renderedBefore": false,
+          "publishedBefore": false,
+          "publication": [],
+          "request": {
+            "subject": "sanji",
+            "opponent": {
+              "anime": "tensura",
+              "subject": "yuuki-kagurazaka"
+            }
+          }
+        },
+        {
+          "id": "character-versus:onepiece:sanji-vs-tensura-diablo",
+          "anime": "onepiece",
+          "animeTitle": "One Piece",
+          "subject": "sanji-vs-tensura-diablo",
+          "series": null,
+          "displayName": {
+            "en": "Sanji vs Diablo",
+            "it": "Sanji vs Diablo"
+          },
+          "locales": [
+            "en",
+            "it"
+          ],
+          "recommendedDurationSeconds": 22,
+          "facts": {
+            "importance": "main",
+            "opponentImportance": "major",
+            "opponentAnime": "tensura",
+            "opponentSubject": "diablo",
+            "placesA": 18,
+            "placesB": 4
+          },
+          "renderedLocales": [],
+          "scheduledLocales": [],
+          "publishedLocales": [],
+          "queuedLocales": [],
+          "renderedBefore": false,
+          "publishedBefore": false,
+          "publication": [],
+          "request": {
+            "subject": "sanji",
+            "opponent": {
+              "anime": "tensura",
+              "subject": "diablo"
+            }
+          }
+        },
+        {
           "id": "character-versus:dragonball:goku-vs-attackontitan-armin-arlert",
           "anime": "dragonball",
           "animeTitle": "Dragon Ball",
@@ -27964,6 +30924,120 @@
             "opponent": {
               "anime": "sololeveling",
               "subject": "sung-jinwoo"
+            }
+          }
+        },
+        {
+          "id": "character-versus:dragonball:goku-vs-tensura-rimuru-tempest",
+          "anime": "dragonball",
+          "animeTitle": "Dragon Ball",
+          "subject": "goku-vs-tensura-rimuru-tempest",
+          "series": null,
+          "displayName": {
+            "en": "Goku vs Rimuru Tempest",
+            "it": "Son Goku vs Rimuru Tempest"
+          },
+          "locales": [
+            "en",
+            "it"
+          ],
+          "recommendedDurationSeconds": 22,
+          "facts": {
+            "importance": "main",
+            "opponentImportance": "main",
+            "opponentAnime": "tensura",
+            "opponentSubject": "rimuru-tempest",
+            "placesA": 17,
+            "placesB": 9
+          },
+          "renderedLocales": [],
+          "scheduledLocales": [],
+          "publishedLocales": [],
+          "queuedLocales": [],
+          "renderedBefore": false,
+          "publishedBefore": false,
+          "publication": [],
+          "request": {
+            "subject": "goku",
+            "opponent": {
+              "anime": "tensura",
+              "subject": "rimuru-tempest"
+            }
+          }
+        },
+        {
+          "id": "character-versus:dragonball:goku-vs-tensura-yuuki-kagurazaka",
+          "anime": "dragonball",
+          "animeTitle": "Dragon Ball",
+          "subject": "goku-vs-tensura-yuuki-kagurazaka",
+          "series": null,
+          "displayName": {
+            "en": "Goku vs Yuuki Kagurazaka",
+            "it": "Son Goku vs Yuuki Kagurazaka"
+          },
+          "locales": [
+            "en",
+            "it"
+          ],
+          "recommendedDurationSeconds": 22,
+          "facts": {
+            "importance": "main",
+            "opponentImportance": "major",
+            "opponentAnime": "tensura",
+            "opponentSubject": "yuuki-kagurazaka",
+            "placesA": 17,
+            "placesB": 6
+          },
+          "renderedLocales": [],
+          "scheduledLocales": [],
+          "publishedLocales": [],
+          "queuedLocales": [],
+          "renderedBefore": false,
+          "publishedBefore": false,
+          "publication": [],
+          "request": {
+            "subject": "goku",
+            "opponent": {
+              "anime": "tensura",
+              "subject": "yuuki-kagurazaka"
+            }
+          }
+        },
+        {
+          "id": "character-versus:dragonball:goku-vs-tensura-diablo",
+          "anime": "dragonball",
+          "animeTitle": "Dragon Ball",
+          "subject": "goku-vs-tensura-diablo",
+          "series": null,
+          "displayName": {
+            "en": "Goku vs Diablo",
+            "it": "Son Goku vs Diablo"
+          },
+          "locales": [
+            "en",
+            "it"
+          ],
+          "recommendedDurationSeconds": 22,
+          "facts": {
+            "importance": "main",
+            "opponentImportance": "major",
+            "opponentAnime": "tensura",
+            "opponentSubject": "diablo",
+            "placesA": 17,
+            "placesB": 4
+          },
+          "renderedLocales": [],
+          "scheduledLocales": [],
+          "publishedLocales": [],
+          "queuedLocales": [],
+          "renderedBefore": false,
+          "publishedBefore": false,
+          "publication": [],
+          "request": {
+            "subject": "goku",
+            "opponent": {
+              "anime": "tensura",
+              "subject": "diablo"
             }
           }
         },
@@ -28513,6 +31587,120 @@
           }
         },
         {
+          "id": "character-versus:dragonball:piccolo-vs-tensura-rimuru-tempest",
+          "anime": "dragonball",
+          "animeTitle": "Dragon Ball",
+          "subject": "piccolo-vs-tensura-rimuru-tempest",
+          "series": null,
+          "displayName": {
+            "en": "Piccolo vs Rimuru Tempest",
+            "it": "Piccolo vs Rimuru Tempest"
+          },
+          "locales": [
+            "en",
+            "it"
+          ],
+          "recommendedDurationSeconds": 22,
+          "facts": {
+            "importance": "main",
+            "opponentImportance": "main",
+            "opponentAnime": "tensura",
+            "opponentSubject": "rimuru-tempest",
+            "placesA": 11,
+            "placesB": 9
+          },
+          "renderedLocales": [],
+          "scheduledLocales": [],
+          "publishedLocales": [],
+          "queuedLocales": [],
+          "renderedBefore": false,
+          "publishedBefore": false,
+          "publication": [],
+          "request": {
+            "subject": "piccolo",
+            "opponent": {
+              "anime": "tensura",
+              "subject": "rimuru-tempest"
+            }
+          }
+        },
+        {
+          "id": "character-versus:dragonball:piccolo-vs-tensura-yuuki-kagurazaka",
+          "anime": "dragonball",
+          "animeTitle": "Dragon Ball",
+          "subject": "piccolo-vs-tensura-yuuki-kagurazaka",
+          "series": null,
+          "displayName": {
+            "en": "Piccolo vs Yuuki Kagurazaka",
+            "it": "Piccolo vs Yuuki Kagurazaka"
+          },
+          "locales": [
+            "en",
+            "it"
+          ],
+          "recommendedDurationSeconds": 22,
+          "facts": {
+            "importance": "main",
+            "opponentImportance": "major",
+            "opponentAnime": "tensura",
+            "opponentSubject": "yuuki-kagurazaka",
+            "placesA": 11,
+            "placesB": 6
+          },
+          "renderedLocales": [],
+          "scheduledLocales": [],
+          "publishedLocales": [],
+          "queuedLocales": [],
+          "renderedBefore": false,
+          "publishedBefore": false,
+          "publication": [],
+          "request": {
+            "subject": "piccolo",
+            "opponent": {
+              "anime": "tensura",
+              "subject": "yuuki-kagurazaka"
+            }
+          }
+        },
+        {
+          "id": "character-versus:dragonball:piccolo-vs-tensura-diablo",
+          "anime": "dragonball",
+          "animeTitle": "Dragon Ball",
+          "subject": "piccolo-vs-tensura-diablo",
+          "series": null,
+          "displayName": {
+            "en": "Piccolo vs Diablo",
+            "it": "Piccolo vs Diablo"
+          },
+          "locales": [
+            "en",
+            "it"
+          ],
+          "recommendedDurationSeconds": 22,
+          "facts": {
+            "importance": "main",
+            "opponentImportance": "major",
+            "opponentAnime": "tensura",
+            "opponentSubject": "diablo",
+            "placesA": 11,
+            "placesB": 4
+          },
+          "renderedLocales": [],
+          "scheduledLocales": [],
+          "publishedLocales": [],
+          "queuedLocales": [],
+          "renderedBefore": false,
+          "publishedBefore": false,
+          "publication": [],
+          "request": {
+            "subject": "piccolo",
+            "opponent": {
+              "anime": "tensura",
+              "subject": "diablo"
+            }
+          }
+        },
+        {
           "id": "character-versus:dragonball:vegeta-vs-attackontitan-armin-arlert",
           "anime": "dragonball",
           "animeTitle": "Dragon Ball",
@@ -29007,6 +32195,120 @@
           }
         },
         {
+          "id": "character-versus:dragonball:vegeta-vs-tensura-rimuru-tempest",
+          "anime": "dragonball",
+          "animeTitle": "Dragon Ball",
+          "subject": "vegeta-vs-tensura-rimuru-tempest",
+          "series": null,
+          "displayName": {
+            "en": "Vegeta vs Rimuru Tempest",
+            "it": "Vegeta vs Rimuru Tempest"
+          },
+          "locales": [
+            "en",
+            "it"
+          ],
+          "recommendedDurationSeconds": 22,
+          "facts": {
+            "importance": "main",
+            "opponentImportance": "main",
+            "opponentAnime": "tensura",
+            "opponentSubject": "rimuru-tempest",
+            "placesA": 10,
+            "placesB": 9
+          },
+          "renderedLocales": [],
+          "scheduledLocales": [],
+          "publishedLocales": [],
+          "queuedLocales": [],
+          "renderedBefore": false,
+          "publishedBefore": false,
+          "publication": [],
+          "request": {
+            "subject": "vegeta",
+            "opponent": {
+              "anime": "tensura",
+              "subject": "rimuru-tempest"
+            }
+          }
+        },
+        {
+          "id": "character-versus:dragonball:vegeta-vs-tensura-yuuki-kagurazaka",
+          "anime": "dragonball",
+          "animeTitle": "Dragon Ball",
+          "subject": "vegeta-vs-tensura-yuuki-kagurazaka",
+          "series": null,
+          "displayName": {
+            "en": "Vegeta vs Yuuki Kagurazaka",
+            "it": "Vegeta vs Yuuki Kagurazaka"
+          },
+          "locales": [
+            "en",
+            "it"
+          ],
+          "recommendedDurationSeconds": 22,
+          "facts": {
+            "importance": "main",
+            "opponentImportance": "major",
+            "opponentAnime": "tensura",
+            "opponentSubject": "yuuki-kagurazaka",
+            "placesA": 10,
+            "placesB": 6
+          },
+          "renderedLocales": [],
+          "scheduledLocales": [],
+          "publishedLocales": [],
+          "queuedLocales": [],
+          "renderedBefore": false,
+          "publishedBefore": false,
+          "publication": [],
+          "request": {
+            "subject": "vegeta",
+            "opponent": {
+              "anime": "tensura",
+              "subject": "yuuki-kagurazaka"
+            }
+          }
+        },
+        {
+          "id": "character-versus:dragonball:vegeta-vs-tensura-diablo",
+          "anime": "dragonball",
+          "animeTitle": "Dragon Ball",
+          "subject": "vegeta-vs-tensura-diablo",
+          "series": null,
+          "displayName": {
+            "en": "Vegeta vs Diablo",
+            "it": "Vegeta vs Diablo"
+          },
+          "locales": [
+            "en",
+            "it"
+          ],
+          "recommendedDurationSeconds": 22,
+          "facts": {
+            "importance": "main",
+            "opponentImportance": "major",
+            "opponentAnime": "tensura",
+            "opponentSubject": "diablo",
+            "placesA": 10,
+            "placesB": 4
+          },
+          "renderedLocales": [],
+          "scheduledLocales": [],
+          "publishedLocales": [],
+          "queuedLocales": [],
+          "renderedBefore": false,
+          "publishedBefore": false,
+          "publication": [],
+          "request": {
+            "subject": "vegeta",
+            "opponent": {
+              "anime": "tensura",
+              "subject": "diablo"
+            }
+          }
+        },
+        {
           "id": "character-versus:attackontitan:armin-arlert-vs-bleach-rukia-kuchiki",
           "anime": "attackontitan",
           "animeTitle": "Attack on Titan",
@@ -29383,6 +32685,120 @@
             "opponent": {
               "anime": "sololeveling",
               "subject": "sung-jinwoo"
+            }
+          }
+        },
+        {
+          "id": "character-versus:attackontitan:armin-arlert-vs-tensura-rimuru-tempest",
+          "anime": "attackontitan",
+          "animeTitle": "Attack on Titan",
+          "subject": "armin-arlert-vs-tensura-rimuru-tempest",
+          "series": null,
+          "displayName": {
+            "en": "Armin Arlert vs Rimuru Tempest",
+            "it": "Armin Arlert vs Rimuru Tempest"
+          },
+          "locales": [
+            "en",
+            "it"
+          ],
+          "recommendedDurationSeconds": 22,
+          "facts": {
+            "importance": "main",
+            "opponentImportance": "main",
+            "opponentAnime": "tensura",
+            "opponentSubject": "rimuru-tempest",
+            "placesA": 5,
+            "placesB": 9
+          },
+          "renderedLocales": [],
+          "scheduledLocales": [],
+          "publishedLocales": [],
+          "queuedLocales": [],
+          "renderedBefore": false,
+          "publishedBefore": false,
+          "publication": [],
+          "request": {
+            "subject": "armin-arlert",
+            "opponent": {
+              "anime": "tensura",
+              "subject": "rimuru-tempest"
+            }
+          }
+        },
+        {
+          "id": "character-versus:attackontitan:armin-arlert-vs-tensura-yuuki-kagurazaka",
+          "anime": "attackontitan",
+          "animeTitle": "Attack on Titan",
+          "subject": "armin-arlert-vs-tensura-yuuki-kagurazaka",
+          "series": null,
+          "displayName": {
+            "en": "Armin Arlert vs Yuuki Kagurazaka",
+            "it": "Armin Arlert vs Yuuki Kagurazaka"
+          },
+          "locales": [
+            "en",
+            "it"
+          ],
+          "recommendedDurationSeconds": 22,
+          "facts": {
+            "importance": "main",
+            "opponentImportance": "major",
+            "opponentAnime": "tensura",
+            "opponentSubject": "yuuki-kagurazaka",
+            "placesA": 5,
+            "placesB": 6
+          },
+          "renderedLocales": [],
+          "scheduledLocales": [],
+          "publishedLocales": [],
+          "queuedLocales": [],
+          "renderedBefore": false,
+          "publishedBefore": false,
+          "publication": [],
+          "request": {
+            "subject": "armin-arlert",
+            "opponent": {
+              "anime": "tensura",
+              "subject": "yuuki-kagurazaka"
+            }
+          }
+        },
+        {
+          "id": "character-versus:attackontitan:armin-arlert-vs-tensura-diablo",
+          "anime": "attackontitan",
+          "animeTitle": "Attack on Titan",
+          "subject": "armin-arlert-vs-tensura-diablo",
+          "series": null,
+          "displayName": {
+            "en": "Armin Arlert vs Diablo",
+            "it": "Armin Arlert vs Diablo"
+          },
+          "locales": [
+            "en",
+            "it"
+          ],
+          "recommendedDurationSeconds": 22,
+          "facts": {
+            "importance": "main",
+            "opponentImportance": "major",
+            "opponentAnime": "tensura",
+            "opponentSubject": "diablo",
+            "placesA": 5,
+            "placesB": 4
+          },
+          "renderedLocales": [],
+          "scheduledLocales": [],
+          "publishedLocales": [],
+          "queuedLocales": [],
+          "renderedBefore": false,
+          "publishedBefore": false,
+          "publication": [],
+          "request": {
+            "subject": "armin-arlert",
+            "opponent": {
+              "anime": "tensura",
+              "subject": "diablo"
             }
           }
         },
@@ -29803,6 +33219,120 @@
           }
         },
         {
+          "id": "character-versus:attackontitan:mikasa-ackerman-vs-tensura-rimuru-tempest",
+          "anime": "attackontitan",
+          "animeTitle": "Attack on Titan",
+          "subject": "mikasa-ackerman-vs-tensura-rimuru-tempest",
+          "series": null,
+          "displayName": {
+            "en": "Mikasa Ackerman vs Rimuru Tempest",
+            "it": "Mikasa Ackerman vs Rimuru Tempest"
+          },
+          "locales": [
+            "en",
+            "it"
+          ],
+          "recommendedDurationSeconds": 22,
+          "facts": {
+            "importance": "main",
+            "opponentImportance": "main",
+            "opponentAnime": "tensura",
+            "opponentSubject": "rimuru-tempest",
+            "placesA": 5,
+            "placesB": 9
+          },
+          "renderedLocales": [],
+          "scheduledLocales": [],
+          "publishedLocales": [],
+          "queuedLocales": [],
+          "renderedBefore": false,
+          "publishedBefore": false,
+          "publication": [],
+          "request": {
+            "subject": "mikasa-ackerman",
+            "opponent": {
+              "anime": "tensura",
+              "subject": "rimuru-tempest"
+            }
+          }
+        },
+        {
+          "id": "character-versus:attackontitan:mikasa-ackerman-vs-tensura-yuuki-kagurazaka",
+          "anime": "attackontitan",
+          "animeTitle": "Attack on Titan",
+          "subject": "mikasa-ackerman-vs-tensura-yuuki-kagurazaka",
+          "series": null,
+          "displayName": {
+            "en": "Mikasa Ackerman vs Yuuki Kagurazaka",
+            "it": "Mikasa Ackerman vs Yuuki Kagurazaka"
+          },
+          "locales": [
+            "en",
+            "it"
+          ],
+          "recommendedDurationSeconds": 22,
+          "facts": {
+            "importance": "main",
+            "opponentImportance": "major",
+            "opponentAnime": "tensura",
+            "opponentSubject": "yuuki-kagurazaka",
+            "placesA": 5,
+            "placesB": 6
+          },
+          "renderedLocales": [],
+          "scheduledLocales": [],
+          "publishedLocales": [],
+          "queuedLocales": [],
+          "renderedBefore": false,
+          "publishedBefore": false,
+          "publication": [],
+          "request": {
+            "subject": "mikasa-ackerman",
+            "opponent": {
+              "anime": "tensura",
+              "subject": "yuuki-kagurazaka"
+            }
+          }
+        },
+        {
+          "id": "character-versus:attackontitan:mikasa-ackerman-vs-tensura-diablo",
+          "anime": "attackontitan",
+          "animeTitle": "Attack on Titan",
+          "subject": "mikasa-ackerman-vs-tensura-diablo",
+          "series": null,
+          "displayName": {
+            "en": "Mikasa Ackerman vs Diablo",
+            "it": "Mikasa Ackerman vs Diablo"
+          },
+          "locales": [
+            "en",
+            "it"
+          ],
+          "recommendedDurationSeconds": 22,
+          "facts": {
+            "importance": "main",
+            "opponentImportance": "major",
+            "opponentAnime": "tensura",
+            "opponentSubject": "diablo",
+            "placesA": 5,
+            "placesB": 4
+          },
+          "renderedLocales": [],
+          "scheduledLocales": [],
+          "publishedLocales": [],
+          "queuedLocales": [],
+          "renderedBefore": false,
+          "publishedBefore": false,
+          "publication": [],
+          "request": {
+            "subject": "mikasa-ackerman",
+            "opponent": {
+              "anime": "tensura",
+              "subject": "diablo"
+            }
+          }
+        },
+        {
           "id": "character-versus:attackontitan:reiner-braun-vs-bleach-rukia-kuchiki",
           "anime": "attackontitan",
           "animeTitle": "Attack on Titan",
@@ -30200,6 +33730,120 @@
           }
         },
         {
+          "id": "character-versus:attackontitan:reiner-braun-vs-tensura-rimuru-tempest",
+          "anime": "attackontitan",
+          "animeTitle": "Attack on Titan",
+          "subject": "reiner-braun-vs-tensura-rimuru-tempest",
+          "series": null,
+          "displayName": {
+            "en": "Reiner Braun vs Rimuru Tempest",
+            "it": "Reiner Braun vs Rimuru Tempest"
+          },
+          "locales": [
+            "en",
+            "it"
+          ],
+          "recommendedDurationSeconds": 22,
+          "facts": {
+            "importance": "main",
+            "opponentImportance": "main",
+            "opponentAnime": "tensura",
+            "opponentSubject": "rimuru-tempest",
+            "placesA": 5,
+            "placesB": 9
+          },
+          "renderedLocales": [],
+          "scheduledLocales": [],
+          "publishedLocales": [],
+          "queuedLocales": [],
+          "renderedBefore": false,
+          "publishedBefore": false,
+          "publication": [],
+          "request": {
+            "subject": "reiner-braun",
+            "opponent": {
+              "anime": "tensura",
+              "subject": "rimuru-tempest"
+            }
+          }
+        },
+        {
+          "id": "character-versus:attackontitan:reiner-braun-vs-tensura-yuuki-kagurazaka",
+          "anime": "attackontitan",
+          "animeTitle": "Attack on Titan",
+          "subject": "reiner-braun-vs-tensura-yuuki-kagurazaka",
+          "series": null,
+          "displayName": {
+            "en": "Reiner Braun vs Yuuki Kagurazaka",
+            "it": "Reiner Braun vs Yuuki Kagurazaka"
+          },
+          "locales": [
+            "en",
+            "it"
+          ],
+          "recommendedDurationSeconds": 22,
+          "facts": {
+            "importance": "main",
+            "opponentImportance": "major",
+            "opponentAnime": "tensura",
+            "opponentSubject": "yuuki-kagurazaka",
+            "placesA": 5,
+            "placesB": 6
+          },
+          "renderedLocales": [],
+          "scheduledLocales": [],
+          "publishedLocales": [],
+          "queuedLocales": [],
+          "renderedBefore": false,
+          "publishedBefore": false,
+          "publication": [],
+          "request": {
+            "subject": "reiner-braun",
+            "opponent": {
+              "anime": "tensura",
+              "subject": "yuuki-kagurazaka"
+            }
+          }
+        },
+        {
+          "id": "character-versus:attackontitan:reiner-braun-vs-tensura-diablo",
+          "anime": "attackontitan",
+          "animeTitle": "Attack on Titan",
+          "subject": "reiner-braun-vs-tensura-diablo",
+          "series": null,
+          "displayName": {
+            "en": "Reiner Braun vs Diablo",
+            "it": "Reiner Braun vs Diablo"
+          },
+          "locales": [
+            "en",
+            "it"
+          ],
+          "recommendedDurationSeconds": 22,
+          "facts": {
+            "importance": "main",
+            "opponentImportance": "major",
+            "opponentAnime": "tensura",
+            "opponentSubject": "diablo",
+            "placesA": 5,
+            "placesB": 4
+          },
+          "renderedLocales": [],
+          "scheduledLocales": [],
+          "publishedLocales": [],
+          "queuedLocales": [],
+          "renderedBefore": false,
+          "publishedBefore": false,
+          "publication": [],
+          "request": {
+            "subject": "reiner-braun",
+            "opponent": {
+              "anime": "tensura",
+              "subject": "diablo"
+            }
+          }
+        },
+        {
           "id": "character-versus:bleach:rukia-kuchiki-vs-fullmetalalchemist-edward-elric",
           "anime": "bleach",
           "animeTitle": "Bleach",
@@ -30517,6 +34161,120 @@
           }
         },
         {
+          "id": "character-versus:bleach:rukia-kuchiki-vs-tensura-rimuru-tempest",
+          "anime": "bleach",
+          "animeTitle": "Bleach",
+          "subject": "rukia-kuchiki-vs-tensura-rimuru-tempest",
+          "series": null,
+          "displayName": {
+            "en": "Rukia Kuchiki vs Rimuru Tempest",
+            "it": "Rukia Kuchiki vs Rimuru Tempest"
+          },
+          "locales": [
+            "en",
+            "it"
+          ],
+          "recommendedDurationSeconds": 22,
+          "facts": {
+            "importance": "main",
+            "opponentImportance": "main",
+            "opponentAnime": "tensura",
+            "opponentSubject": "rimuru-tempest",
+            "placesA": 11,
+            "placesB": 9
+          },
+          "renderedLocales": [],
+          "scheduledLocales": [],
+          "publishedLocales": [],
+          "queuedLocales": [],
+          "renderedBefore": false,
+          "publishedBefore": false,
+          "publication": [],
+          "request": {
+            "subject": "rukia-kuchiki",
+            "opponent": {
+              "anime": "tensura",
+              "subject": "rimuru-tempest"
+            }
+          }
+        },
+        {
+          "id": "character-versus:bleach:rukia-kuchiki-vs-tensura-yuuki-kagurazaka",
+          "anime": "bleach",
+          "animeTitle": "Bleach",
+          "subject": "rukia-kuchiki-vs-tensura-yuuki-kagurazaka",
+          "series": null,
+          "displayName": {
+            "en": "Rukia Kuchiki vs Yuuki Kagurazaka",
+            "it": "Rukia Kuchiki vs Yuuki Kagurazaka"
+          },
+          "locales": [
+            "en",
+            "it"
+          ],
+          "recommendedDurationSeconds": 22,
+          "facts": {
+            "importance": "main",
+            "opponentImportance": "major",
+            "opponentAnime": "tensura",
+            "opponentSubject": "yuuki-kagurazaka",
+            "placesA": 11,
+            "placesB": 6
+          },
+          "renderedLocales": [],
+          "scheduledLocales": [],
+          "publishedLocales": [],
+          "queuedLocales": [],
+          "renderedBefore": false,
+          "publishedBefore": false,
+          "publication": [],
+          "request": {
+            "subject": "rukia-kuchiki",
+            "opponent": {
+              "anime": "tensura",
+              "subject": "yuuki-kagurazaka"
+            }
+          }
+        },
+        {
+          "id": "character-versus:bleach:rukia-kuchiki-vs-tensura-diablo",
+          "anime": "bleach",
+          "animeTitle": "Bleach",
+          "subject": "rukia-kuchiki-vs-tensura-diablo",
+          "series": null,
+          "displayName": {
+            "en": "Rukia Kuchiki vs Diablo",
+            "it": "Rukia Kuchiki vs Diablo"
+          },
+          "locales": [
+            "en",
+            "it"
+          ],
+          "recommendedDurationSeconds": 22,
+          "facts": {
+            "importance": "main",
+            "opponentImportance": "major",
+            "opponentAnime": "tensura",
+            "opponentSubject": "diablo",
+            "placesA": 11,
+            "placesB": 4
+          },
+          "renderedLocales": [],
+          "scheduledLocales": [],
+          "publishedLocales": [],
+          "queuedLocales": [],
+          "renderedBefore": false,
+          "publishedBefore": false,
+          "publication": [],
+          "request": {
+            "subject": "rukia-kuchiki",
+            "opponent": {
+              "anime": "tensura",
+              "subject": "diablo"
+            }
+          }
+        },
+        {
           "id": "character-versus:bleach:ichigo-kurosaki-vs-fullmetalalchemist-edward-elric",
           "anime": "bleach",
           "animeTitle": "Bleach",
@@ -30779,6 +34537,120 @@
             "opponent": {
               "anime": "sololeveling",
               "subject": "sung-jinwoo"
+            }
+          }
+        },
+        {
+          "id": "character-versus:bleach:ichigo-kurosaki-vs-tensura-rimuru-tempest",
+          "anime": "bleach",
+          "animeTitle": "Bleach",
+          "subject": "ichigo-kurosaki-vs-tensura-rimuru-tempest",
+          "series": null,
+          "displayName": {
+            "en": "Ichigo Kurosaki vs Rimuru Tempest",
+            "it": "Ichigo Kurosaki vs Rimuru Tempest"
+          },
+          "locales": [
+            "en",
+            "it"
+          ],
+          "recommendedDurationSeconds": 22,
+          "facts": {
+            "importance": "main",
+            "opponentImportance": "main",
+            "opponentAnime": "tensura",
+            "opponentSubject": "rimuru-tempest",
+            "placesA": 10,
+            "placesB": 9
+          },
+          "renderedLocales": [],
+          "scheduledLocales": [],
+          "publishedLocales": [],
+          "queuedLocales": [],
+          "renderedBefore": false,
+          "publishedBefore": false,
+          "publication": [],
+          "request": {
+            "subject": "ichigo-kurosaki",
+            "opponent": {
+              "anime": "tensura",
+              "subject": "rimuru-tempest"
+            }
+          }
+        },
+        {
+          "id": "character-versus:bleach:ichigo-kurosaki-vs-tensura-yuuki-kagurazaka",
+          "anime": "bleach",
+          "animeTitle": "Bleach",
+          "subject": "ichigo-kurosaki-vs-tensura-yuuki-kagurazaka",
+          "series": null,
+          "displayName": {
+            "en": "Ichigo Kurosaki vs Yuuki Kagurazaka",
+            "it": "Ichigo Kurosaki vs Yuuki Kagurazaka"
+          },
+          "locales": [
+            "en",
+            "it"
+          ],
+          "recommendedDurationSeconds": 22,
+          "facts": {
+            "importance": "main",
+            "opponentImportance": "major",
+            "opponentAnime": "tensura",
+            "opponentSubject": "yuuki-kagurazaka",
+            "placesA": 10,
+            "placesB": 6
+          },
+          "renderedLocales": [],
+          "scheduledLocales": [],
+          "publishedLocales": [],
+          "queuedLocales": [],
+          "renderedBefore": false,
+          "publishedBefore": false,
+          "publication": [],
+          "request": {
+            "subject": "ichigo-kurosaki",
+            "opponent": {
+              "anime": "tensura",
+              "subject": "yuuki-kagurazaka"
+            }
+          }
+        },
+        {
+          "id": "character-versus:bleach:ichigo-kurosaki-vs-tensura-diablo",
+          "anime": "bleach",
+          "animeTitle": "Bleach",
+          "subject": "ichigo-kurosaki-vs-tensura-diablo",
+          "series": null,
+          "displayName": {
+            "en": "Ichigo Kurosaki vs Diablo",
+            "it": "Ichigo Kurosaki vs Diablo"
+          },
+          "locales": [
+            "en",
+            "it"
+          ],
+          "recommendedDurationSeconds": 22,
+          "facts": {
+            "importance": "main",
+            "opponentImportance": "major",
+            "opponentAnime": "tensura",
+            "opponentSubject": "diablo",
+            "placesA": 10,
+            "placesB": 4
+          },
+          "renderedLocales": [],
+          "scheduledLocales": [],
+          "publishedLocales": [],
+          "queuedLocales": [],
+          "renderedBefore": false,
+          "publishedBefore": false,
+          "publication": [],
+          "request": {
+            "subject": "ichigo-kurosaki",
+            "opponent": {
+              "anime": "tensura",
+              "subject": "diablo"
             }
           }
         },
@@ -31100,6 +34972,120 @@
           }
         },
         {
+          "id": "character-versus:bleach:yasutora-chad-sado-vs-tensura-rimuru-tempest",
+          "anime": "bleach",
+          "animeTitle": "Bleach",
+          "subject": "yasutora-chad-sado-vs-tensura-rimuru-tempest",
+          "series": null,
+          "displayName": {
+            "en": "Yasutora \"Chad\" Sado vs Rimuru Tempest",
+            "it": "Yasutora «Chad» Sado vs Rimuru Tempest"
+          },
+          "locales": [
+            "en",
+            "it"
+          ],
+          "recommendedDurationSeconds": 22,
+          "facts": {
+            "importance": "main",
+            "opponentImportance": "main",
+            "opponentAnime": "tensura",
+            "opponentSubject": "rimuru-tempest",
+            "placesA": 8,
+            "placesB": 9
+          },
+          "renderedLocales": [],
+          "scheduledLocales": [],
+          "publishedLocales": [],
+          "queuedLocales": [],
+          "renderedBefore": false,
+          "publishedBefore": false,
+          "publication": [],
+          "request": {
+            "subject": "yasutora-chad-sado",
+            "opponent": {
+              "anime": "tensura",
+              "subject": "rimuru-tempest"
+            }
+          }
+        },
+        {
+          "id": "character-versus:bleach:yasutora-chad-sado-vs-tensura-yuuki-kagurazaka",
+          "anime": "bleach",
+          "animeTitle": "Bleach",
+          "subject": "yasutora-chad-sado-vs-tensura-yuuki-kagurazaka",
+          "series": null,
+          "displayName": {
+            "en": "Yasutora \"Chad\" Sado vs Yuuki Kagurazaka",
+            "it": "Yasutora «Chad» Sado vs Yuuki Kagurazaka"
+          },
+          "locales": [
+            "en",
+            "it"
+          ],
+          "recommendedDurationSeconds": 22,
+          "facts": {
+            "importance": "main",
+            "opponentImportance": "major",
+            "opponentAnime": "tensura",
+            "opponentSubject": "yuuki-kagurazaka",
+            "placesA": 8,
+            "placesB": 6
+          },
+          "renderedLocales": [],
+          "scheduledLocales": [],
+          "publishedLocales": [],
+          "queuedLocales": [],
+          "renderedBefore": false,
+          "publishedBefore": false,
+          "publication": [],
+          "request": {
+            "subject": "yasutora-chad-sado",
+            "opponent": {
+              "anime": "tensura",
+              "subject": "yuuki-kagurazaka"
+            }
+          }
+        },
+        {
+          "id": "character-versus:bleach:yasutora-chad-sado-vs-tensura-diablo",
+          "anime": "bleach",
+          "animeTitle": "Bleach",
+          "subject": "yasutora-chad-sado-vs-tensura-diablo",
+          "series": null,
+          "displayName": {
+            "en": "Yasutora \"Chad\" Sado vs Diablo",
+            "it": "Yasutora «Chad» Sado vs Diablo"
+          },
+          "locales": [
+            "en",
+            "it"
+          ],
+          "recommendedDurationSeconds": 22,
+          "facts": {
+            "importance": "main",
+            "opponentImportance": "major",
+            "opponentAnime": "tensura",
+            "opponentSubject": "diablo",
+            "placesA": 8,
+            "placesB": 4
+          },
+          "renderedLocales": [],
+          "scheduledLocales": [],
+          "publishedLocales": [],
+          "queuedLocales": [],
+          "renderedBefore": false,
+          "publishedBefore": false,
+          "publication": [],
+          "request": {
+            "subject": "yasutora-chad-sado",
+            "opponent": {
+              "anime": "tensura",
+              "subject": "diablo"
+            }
+          }
+        },
+        {
           "id": "character-versus:fullmetalalchemist:edward-elric-vs-blackclover-asta",
           "anime": "fullmetalalchemist",
           "animeTitle": "Fullmetal Alchemist",
@@ -31248,6 +35234,120 @@
             "opponent": {
               "anime": "sololeveling",
               "subject": "sung-jinwoo"
+            }
+          }
+        },
+        {
+          "id": "character-versus:fullmetalalchemist:edward-elric-vs-tensura-rimuru-tempest",
+          "anime": "fullmetalalchemist",
+          "animeTitle": "Fullmetal Alchemist",
+          "subject": "edward-elric-vs-tensura-rimuru-tempest",
+          "series": null,
+          "displayName": {
+            "en": "Edward Elric vs Rimuru Tempest",
+            "it": "Edward Elric vs Rimuru Tempest"
+          },
+          "locales": [
+            "en",
+            "it"
+          ],
+          "recommendedDurationSeconds": 22,
+          "facts": {
+            "importance": "main",
+            "opponentImportance": "main",
+            "opponentAnime": "tensura",
+            "opponentSubject": "rimuru-tempest",
+            "placesA": 10,
+            "placesB": 9
+          },
+          "renderedLocales": [],
+          "scheduledLocales": [],
+          "publishedLocales": [],
+          "queuedLocales": [],
+          "renderedBefore": false,
+          "publishedBefore": false,
+          "publication": [],
+          "request": {
+            "subject": "edward-elric",
+            "opponent": {
+              "anime": "tensura",
+              "subject": "rimuru-tempest"
+            }
+          }
+        },
+        {
+          "id": "character-versus:fullmetalalchemist:edward-elric-vs-tensura-yuuki-kagurazaka",
+          "anime": "fullmetalalchemist",
+          "animeTitle": "Fullmetal Alchemist",
+          "subject": "edward-elric-vs-tensura-yuuki-kagurazaka",
+          "series": null,
+          "displayName": {
+            "en": "Edward Elric vs Yuuki Kagurazaka",
+            "it": "Edward Elric vs Yuuki Kagurazaka"
+          },
+          "locales": [
+            "en",
+            "it"
+          ],
+          "recommendedDurationSeconds": 22,
+          "facts": {
+            "importance": "main",
+            "opponentImportance": "major",
+            "opponentAnime": "tensura",
+            "opponentSubject": "yuuki-kagurazaka",
+            "placesA": 10,
+            "placesB": 6
+          },
+          "renderedLocales": [],
+          "scheduledLocales": [],
+          "publishedLocales": [],
+          "queuedLocales": [],
+          "renderedBefore": false,
+          "publishedBefore": false,
+          "publication": [],
+          "request": {
+            "subject": "edward-elric",
+            "opponent": {
+              "anime": "tensura",
+              "subject": "yuuki-kagurazaka"
+            }
+          }
+        },
+        {
+          "id": "character-versus:fullmetalalchemist:edward-elric-vs-tensura-diablo",
+          "anime": "fullmetalalchemist",
+          "animeTitle": "Fullmetal Alchemist",
+          "subject": "edward-elric-vs-tensura-diablo",
+          "series": null,
+          "displayName": {
+            "en": "Edward Elric vs Diablo",
+            "it": "Edward Elric vs Diablo"
+          },
+          "locales": [
+            "en",
+            "it"
+          ],
+          "recommendedDurationSeconds": 22,
+          "facts": {
+            "importance": "main",
+            "opponentImportance": "major",
+            "opponentAnime": "tensura",
+            "opponentSubject": "diablo",
+            "placesA": 10,
+            "placesB": 4
+          },
+          "renderedLocales": [],
+          "scheduledLocales": [],
+          "publishedLocales": [],
+          "queuedLocales": [],
+          "renderedBefore": false,
+          "publishedBefore": false,
+          "publication": [],
+          "request": {
+            "subject": "edward-elric",
+            "opponent": {
+              "anime": "tensura",
+              "subject": "diablo"
             }
           }
         },
@@ -31404,6 +35504,120 @@
           }
         },
         {
+          "id": "character-versus:fullmetalalchemist:alphonse-elric-vs-tensura-rimuru-tempest",
+          "anime": "fullmetalalchemist",
+          "animeTitle": "Fullmetal Alchemist",
+          "subject": "alphonse-elric-vs-tensura-rimuru-tempest",
+          "series": null,
+          "displayName": {
+            "en": "Alphonse Elric vs Rimuru Tempest",
+            "it": "Alphonse Elric vs Rimuru Tempest"
+          },
+          "locales": [
+            "en",
+            "it"
+          ],
+          "recommendedDurationSeconds": 22,
+          "facts": {
+            "importance": "main",
+            "opponentImportance": "main",
+            "opponentAnime": "tensura",
+            "opponentSubject": "rimuru-tempest",
+            "placesA": 9,
+            "placesB": 9
+          },
+          "renderedLocales": [],
+          "scheduledLocales": [],
+          "publishedLocales": [],
+          "queuedLocales": [],
+          "renderedBefore": false,
+          "publishedBefore": false,
+          "publication": [],
+          "request": {
+            "subject": "alphonse-elric",
+            "opponent": {
+              "anime": "tensura",
+              "subject": "rimuru-tempest"
+            }
+          }
+        },
+        {
+          "id": "character-versus:fullmetalalchemist:alphonse-elric-vs-tensura-yuuki-kagurazaka",
+          "anime": "fullmetalalchemist",
+          "animeTitle": "Fullmetal Alchemist",
+          "subject": "alphonse-elric-vs-tensura-yuuki-kagurazaka",
+          "series": null,
+          "displayName": {
+            "en": "Alphonse Elric vs Yuuki Kagurazaka",
+            "it": "Alphonse Elric vs Yuuki Kagurazaka"
+          },
+          "locales": [
+            "en",
+            "it"
+          ],
+          "recommendedDurationSeconds": 22,
+          "facts": {
+            "importance": "main",
+            "opponentImportance": "major",
+            "opponentAnime": "tensura",
+            "opponentSubject": "yuuki-kagurazaka",
+            "placesA": 9,
+            "placesB": 6
+          },
+          "renderedLocales": [],
+          "scheduledLocales": [],
+          "publishedLocales": [],
+          "queuedLocales": [],
+          "renderedBefore": false,
+          "publishedBefore": false,
+          "publication": [],
+          "request": {
+            "subject": "alphonse-elric",
+            "opponent": {
+              "anime": "tensura",
+              "subject": "yuuki-kagurazaka"
+            }
+          }
+        },
+        {
+          "id": "character-versus:fullmetalalchemist:alphonse-elric-vs-tensura-diablo",
+          "anime": "fullmetalalchemist",
+          "animeTitle": "Fullmetal Alchemist",
+          "subject": "alphonse-elric-vs-tensura-diablo",
+          "series": null,
+          "displayName": {
+            "en": "Alphonse Elric vs Diablo",
+            "it": "Alphonse Elric vs Diablo"
+          },
+          "locales": [
+            "en",
+            "it"
+          ],
+          "recommendedDurationSeconds": 22,
+          "facts": {
+            "importance": "main",
+            "opponentImportance": "major",
+            "opponentAnime": "tensura",
+            "opponentSubject": "diablo",
+            "placesA": 9,
+            "placesB": 4
+          },
+          "renderedLocales": [],
+          "scheduledLocales": [],
+          "publishedLocales": [],
+          "queuedLocales": [],
+          "renderedBefore": false,
+          "publishedBefore": false,
+          "publication": [],
+          "request": {
+            "subject": "alphonse-elric",
+            "opponent": {
+              "anime": "tensura",
+              "subject": "diablo"
+            }
+          }
+        },
+        {
           "id": "character-versus:fullmetalalchemist:scar-vs-blackclover-asta",
           "anime": "fullmetalalchemist",
           "animeTitle": "Fullmetal Alchemist",
@@ -31556,6 +35770,120 @@
           }
         },
         {
+          "id": "character-versus:fullmetalalchemist:scar-vs-tensura-rimuru-tempest",
+          "anime": "fullmetalalchemist",
+          "animeTitle": "Fullmetal Alchemist",
+          "subject": "scar-vs-tensura-rimuru-tempest",
+          "series": null,
+          "displayName": {
+            "en": "Scar vs Rimuru Tempest",
+            "it": "Scar vs Rimuru Tempest"
+          },
+          "locales": [
+            "en",
+            "it"
+          ],
+          "recommendedDurationSeconds": 22,
+          "facts": {
+            "importance": "major",
+            "opponentImportance": "main",
+            "opponentAnime": "tensura",
+            "opponentSubject": "rimuru-tempest",
+            "placesA": 4,
+            "placesB": 9
+          },
+          "renderedLocales": [],
+          "scheduledLocales": [],
+          "publishedLocales": [],
+          "queuedLocales": [],
+          "renderedBefore": false,
+          "publishedBefore": false,
+          "publication": [],
+          "request": {
+            "subject": "scar",
+            "opponent": {
+              "anime": "tensura",
+              "subject": "rimuru-tempest"
+            }
+          }
+        },
+        {
+          "id": "character-versus:fullmetalalchemist:scar-vs-tensura-yuuki-kagurazaka",
+          "anime": "fullmetalalchemist",
+          "animeTitle": "Fullmetal Alchemist",
+          "subject": "scar-vs-tensura-yuuki-kagurazaka",
+          "series": null,
+          "displayName": {
+            "en": "Scar vs Yuuki Kagurazaka",
+            "it": "Scar vs Yuuki Kagurazaka"
+          },
+          "locales": [
+            "en",
+            "it"
+          ],
+          "recommendedDurationSeconds": 22,
+          "facts": {
+            "importance": "major",
+            "opponentImportance": "major",
+            "opponentAnime": "tensura",
+            "opponentSubject": "yuuki-kagurazaka",
+            "placesA": 4,
+            "placesB": 6
+          },
+          "renderedLocales": [],
+          "scheduledLocales": [],
+          "publishedLocales": [],
+          "queuedLocales": [],
+          "renderedBefore": false,
+          "publishedBefore": false,
+          "publication": [],
+          "request": {
+            "subject": "scar",
+            "opponent": {
+              "anime": "tensura",
+              "subject": "yuuki-kagurazaka"
+            }
+          }
+        },
+        {
+          "id": "character-versus:fullmetalalchemist:scar-vs-tensura-diablo",
+          "anime": "fullmetalalchemist",
+          "animeTitle": "Fullmetal Alchemist",
+          "subject": "scar-vs-tensura-diablo",
+          "series": null,
+          "displayName": {
+            "en": "Scar vs Diablo",
+            "it": "Scar vs Diablo"
+          },
+          "locales": [
+            "en",
+            "it"
+          ],
+          "recommendedDurationSeconds": 22,
+          "facts": {
+            "importance": "major",
+            "opponentImportance": "major",
+            "opponentAnime": "tensura",
+            "opponentSubject": "diablo",
+            "placesA": 4,
+            "placesB": 4
+          },
+          "renderedLocales": [],
+          "scheduledLocales": [],
+          "publishedLocales": [],
+          "queuedLocales": [],
+          "renderedBefore": false,
+          "publishedBefore": false,
+          "publication": [],
+          "request": {
+            "subject": "scar",
+            "opponent": {
+              "anime": "tensura",
+              "subject": "diablo"
+            }
+          }
+        },
+        {
           "id": "character-versus:blackclover:asta-vs-sololeveling-sung-jinwoo",
           "anime": "blackclover",
           "animeTitle": "Black Clover",
@@ -31590,6 +35918,120 @@
             "opponent": {
               "anime": "sololeveling",
               "subject": "sung-jinwoo"
+            }
+          }
+        },
+        {
+          "id": "character-versus:blackclover:asta-vs-tensura-rimuru-tempest",
+          "anime": "blackclover",
+          "animeTitle": "Black Clover",
+          "subject": "asta-vs-tensura-rimuru-tempest",
+          "series": null,
+          "displayName": {
+            "en": "Asta vs Rimuru Tempest",
+            "it": "Asta vs Rimuru Tempest"
+          },
+          "locales": [
+            "en",
+            "it"
+          ],
+          "recommendedDurationSeconds": 22,
+          "facts": {
+            "importance": "main",
+            "opponentImportance": "main",
+            "opponentAnime": "tensura",
+            "opponentSubject": "rimuru-tempest",
+            "placesA": 13,
+            "placesB": 9
+          },
+          "renderedLocales": [],
+          "scheduledLocales": [],
+          "publishedLocales": [],
+          "queuedLocales": [],
+          "renderedBefore": false,
+          "publishedBefore": false,
+          "publication": [],
+          "request": {
+            "subject": "asta",
+            "opponent": {
+              "anime": "tensura",
+              "subject": "rimuru-tempest"
+            }
+          }
+        },
+        {
+          "id": "character-versus:blackclover:asta-vs-tensura-yuuki-kagurazaka",
+          "anime": "blackclover",
+          "animeTitle": "Black Clover",
+          "subject": "asta-vs-tensura-yuuki-kagurazaka",
+          "series": null,
+          "displayName": {
+            "en": "Asta vs Yuuki Kagurazaka",
+            "it": "Asta vs Yuuki Kagurazaka"
+          },
+          "locales": [
+            "en",
+            "it"
+          ],
+          "recommendedDurationSeconds": 22,
+          "facts": {
+            "importance": "main",
+            "opponentImportance": "major",
+            "opponentAnime": "tensura",
+            "opponentSubject": "yuuki-kagurazaka",
+            "placesA": 13,
+            "placesB": 6
+          },
+          "renderedLocales": [],
+          "scheduledLocales": [],
+          "publishedLocales": [],
+          "queuedLocales": [],
+          "renderedBefore": false,
+          "publishedBefore": false,
+          "publication": [],
+          "request": {
+            "subject": "asta",
+            "opponent": {
+              "anime": "tensura",
+              "subject": "yuuki-kagurazaka"
+            }
+          }
+        },
+        {
+          "id": "character-versus:blackclover:asta-vs-tensura-diablo",
+          "anime": "blackclover",
+          "animeTitle": "Black Clover",
+          "subject": "asta-vs-tensura-diablo",
+          "series": null,
+          "displayName": {
+            "en": "Asta vs Diablo",
+            "it": "Asta vs Diablo"
+          },
+          "locales": [
+            "en",
+            "it"
+          ],
+          "recommendedDurationSeconds": 22,
+          "facts": {
+            "importance": "main",
+            "opponentImportance": "major",
+            "opponentAnime": "tensura",
+            "opponentSubject": "diablo",
+            "placesA": 13,
+            "placesB": 4
+          },
+          "renderedLocales": [],
+          "scheduledLocales": [],
+          "publishedLocales": [],
+          "queuedLocales": [],
+          "renderedBefore": false,
+          "publishedBefore": false,
+          "publication": [],
+          "request": {
+            "subject": "asta",
+            "opponent": {
+              "anime": "tensura",
+              "subject": "diablo"
             }
           }
         },
@@ -31632,6 +36074,120 @@
           }
         },
         {
+          "id": "character-versus:blackclover:noelle-silva-vs-tensura-rimuru-tempest",
+          "anime": "blackclover",
+          "animeTitle": "Black Clover",
+          "subject": "noelle-silva-vs-tensura-rimuru-tempest",
+          "series": null,
+          "displayName": {
+            "en": "Noelle Silva vs Rimuru Tempest",
+            "it": "Noelle Silva vs Rimuru Tempest"
+          },
+          "locales": [
+            "en",
+            "it"
+          ],
+          "recommendedDurationSeconds": 22,
+          "facts": {
+            "importance": "main",
+            "opponentImportance": "main",
+            "opponentAnime": "tensura",
+            "opponentSubject": "rimuru-tempest",
+            "placesA": 9,
+            "placesB": 9
+          },
+          "renderedLocales": [],
+          "scheduledLocales": [],
+          "publishedLocales": [],
+          "queuedLocales": [],
+          "renderedBefore": false,
+          "publishedBefore": false,
+          "publication": [],
+          "request": {
+            "subject": "noelle-silva",
+            "opponent": {
+              "anime": "tensura",
+              "subject": "rimuru-tempest"
+            }
+          }
+        },
+        {
+          "id": "character-versus:blackclover:noelle-silva-vs-tensura-yuuki-kagurazaka",
+          "anime": "blackclover",
+          "animeTitle": "Black Clover",
+          "subject": "noelle-silva-vs-tensura-yuuki-kagurazaka",
+          "series": null,
+          "displayName": {
+            "en": "Noelle Silva vs Yuuki Kagurazaka",
+            "it": "Noelle Silva vs Yuuki Kagurazaka"
+          },
+          "locales": [
+            "en",
+            "it"
+          ],
+          "recommendedDurationSeconds": 22,
+          "facts": {
+            "importance": "main",
+            "opponentImportance": "major",
+            "opponentAnime": "tensura",
+            "opponentSubject": "yuuki-kagurazaka",
+            "placesA": 9,
+            "placesB": 6
+          },
+          "renderedLocales": [],
+          "scheduledLocales": [],
+          "publishedLocales": [],
+          "queuedLocales": [],
+          "renderedBefore": false,
+          "publishedBefore": false,
+          "publication": [],
+          "request": {
+            "subject": "noelle-silva",
+            "opponent": {
+              "anime": "tensura",
+              "subject": "yuuki-kagurazaka"
+            }
+          }
+        },
+        {
+          "id": "character-versus:blackclover:noelle-silva-vs-tensura-diablo",
+          "anime": "blackclover",
+          "animeTitle": "Black Clover",
+          "subject": "noelle-silva-vs-tensura-diablo",
+          "series": null,
+          "displayName": {
+            "en": "Noelle Silva vs Diablo",
+            "it": "Noelle Silva vs Diablo"
+          },
+          "locales": [
+            "en",
+            "it"
+          ],
+          "recommendedDurationSeconds": 22,
+          "facts": {
+            "importance": "main",
+            "opponentImportance": "major",
+            "opponentAnime": "tensura",
+            "opponentSubject": "diablo",
+            "placesA": 9,
+            "placesB": 4
+          },
+          "renderedLocales": [],
+          "scheduledLocales": [],
+          "publishedLocales": [],
+          "queuedLocales": [],
+          "renderedBefore": false,
+          "publishedBefore": false,
+          "publication": [],
+          "request": {
+            "subject": "noelle-silva",
+            "opponent": {
+              "anime": "tensura",
+              "subject": "diablo"
+            }
+          }
+        },
+        {
           "id": "character-versus:blackclover:yami-sukehiro-vs-sololeveling-sung-jinwoo",
           "anime": "blackclover",
           "animeTitle": "Black Clover",
@@ -31666,6 +36222,234 @@
             "opponent": {
               "anime": "sololeveling",
               "subject": "sung-jinwoo"
+            }
+          }
+        },
+        {
+          "id": "character-versus:blackclover:yami-sukehiro-vs-tensura-rimuru-tempest",
+          "anime": "blackclover",
+          "animeTitle": "Black Clover",
+          "subject": "yami-sukehiro-vs-tensura-rimuru-tempest",
+          "series": null,
+          "displayName": {
+            "en": "Yami Sukehiro vs Rimuru Tempest",
+            "it": "Yami Sukehiro vs Rimuru Tempest"
+          },
+          "locales": [
+            "en",
+            "it"
+          ],
+          "recommendedDurationSeconds": 22,
+          "facts": {
+            "importance": "main",
+            "opponentImportance": "main",
+            "opponentAnime": "tensura",
+            "opponentSubject": "rimuru-tempest",
+            "placesA": 8,
+            "placesB": 9
+          },
+          "renderedLocales": [],
+          "scheduledLocales": [],
+          "publishedLocales": [],
+          "queuedLocales": [],
+          "renderedBefore": false,
+          "publishedBefore": false,
+          "publication": [],
+          "request": {
+            "subject": "yami-sukehiro",
+            "opponent": {
+              "anime": "tensura",
+              "subject": "rimuru-tempest"
+            }
+          }
+        },
+        {
+          "id": "character-versus:blackclover:yami-sukehiro-vs-tensura-yuuki-kagurazaka",
+          "anime": "blackclover",
+          "animeTitle": "Black Clover",
+          "subject": "yami-sukehiro-vs-tensura-yuuki-kagurazaka",
+          "series": null,
+          "displayName": {
+            "en": "Yami Sukehiro vs Yuuki Kagurazaka",
+            "it": "Yami Sukehiro vs Yuuki Kagurazaka"
+          },
+          "locales": [
+            "en",
+            "it"
+          ],
+          "recommendedDurationSeconds": 22,
+          "facts": {
+            "importance": "main",
+            "opponentImportance": "major",
+            "opponentAnime": "tensura",
+            "opponentSubject": "yuuki-kagurazaka",
+            "placesA": 8,
+            "placesB": 6
+          },
+          "renderedLocales": [],
+          "scheduledLocales": [],
+          "publishedLocales": [],
+          "queuedLocales": [],
+          "renderedBefore": false,
+          "publishedBefore": false,
+          "publication": [],
+          "request": {
+            "subject": "yami-sukehiro",
+            "opponent": {
+              "anime": "tensura",
+              "subject": "yuuki-kagurazaka"
+            }
+          }
+        },
+        {
+          "id": "character-versus:blackclover:yami-sukehiro-vs-tensura-diablo",
+          "anime": "blackclover",
+          "animeTitle": "Black Clover",
+          "subject": "yami-sukehiro-vs-tensura-diablo",
+          "series": null,
+          "displayName": {
+            "en": "Yami Sukehiro vs Diablo",
+            "it": "Yami Sukehiro vs Diablo"
+          },
+          "locales": [
+            "en",
+            "it"
+          ],
+          "recommendedDurationSeconds": 22,
+          "facts": {
+            "importance": "main",
+            "opponentImportance": "major",
+            "opponentAnime": "tensura",
+            "opponentSubject": "diablo",
+            "placesA": 8,
+            "placesB": 4
+          },
+          "renderedLocales": [],
+          "scheduledLocales": [],
+          "publishedLocales": [],
+          "queuedLocales": [],
+          "renderedBefore": false,
+          "publishedBefore": false,
+          "publication": [],
+          "request": {
+            "subject": "yami-sukehiro",
+            "opponent": {
+              "anime": "tensura",
+              "subject": "diablo"
+            }
+          }
+        },
+        {
+          "id": "character-versus:sololeveling:sung-jinwoo-vs-tensura-rimuru-tempest",
+          "anime": "sololeveling",
+          "animeTitle": "Solo Leveling",
+          "subject": "sung-jinwoo-vs-tensura-rimuru-tempest",
+          "series": null,
+          "displayName": {
+            "en": "Sung Jinwoo vs Rimuru Tempest",
+            "it": "Sung Jinwoo vs Rimuru Tempest"
+          },
+          "locales": [
+            "en",
+            "it"
+          ],
+          "recommendedDurationSeconds": 22,
+          "facts": {
+            "importance": "main",
+            "opponentImportance": "main",
+            "opponentAnime": "tensura",
+            "opponentSubject": "rimuru-tempest",
+            "placesA": 4,
+            "placesB": 9
+          },
+          "renderedLocales": [],
+          "scheduledLocales": [],
+          "publishedLocales": [],
+          "queuedLocales": [],
+          "renderedBefore": false,
+          "publishedBefore": false,
+          "publication": [],
+          "request": {
+            "subject": "sung-jinwoo",
+            "opponent": {
+              "anime": "tensura",
+              "subject": "rimuru-tempest"
+            }
+          }
+        },
+        {
+          "id": "character-versus:sololeveling:sung-jinwoo-vs-tensura-yuuki-kagurazaka",
+          "anime": "sololeveling",
+          "animeTitle": "Solo Leveling",
+          "subject": "sung-jinwoo-vs-tensura-yuuki-kagurazaka",
+          "series": null,
+          "displayName": {
+            "en": "Sung Jinwoo vs Yuuki Kagurazaka",
+            "it": "Sung Jinwoo vs Yuuki Kagurazaka"
+          },
+          "locales": [
+            "en",
+            "it"
+          ],
+          "recommendedDurationSeconds": 22,
+          "facts": {
+            "importance": "main",
+            "opponentImportance": "major",
+            "opponentAnime": "tensura",
+            "opponentSubject": "yuuki-kagurazaka",
+            "placesA": 4,
+            "placesB": 6
+          },
+          "renderedLocales": [],
+          "scheduledLocales": [],
+          "publishedLocales": [],
+          "queuedLocales": [],
+          "renderedBefore": false,
+          "publishedBefore": false,
+          "publication": [],
+          "request": {
+            "subject": "sung-jinwoo",
+            "opponent": {
+              "anime": "tensura",
+              "subject": "yuuki-kagurazaka"
+            }
+          }
+        },
+        {
+          "id": "character-versus:sololeveling:sung-jinwoo-vs-tensura-diablo",
+          "anime": "sololeveling",
+          "animeTitle": "Solo Leveling",
+          "subject": "sung-jinwoo-vs-tensura-diablo",
+          "series": null,
+          "displayName": {
+            "en": "Sung Jinwoo vs Diablo",
+            "it": "Sung Jinwoo vs Diablo"
+          },
+          "locales": [
+            "en",
+            "it"
+          ],
+          "recommendedDurationSeconds": 22,
+          "facts": {
+            "importance": "main",
+            "opponentImportance": "major",
+            "opponentAnime": "tensura",
+            "opponentSubject": "diablo",
+            "placesA": 4,
+            "placesB": 4
+          },
+          "renderedLocales": [],
+          "scheduledLocales": [],
+          "publishedLocales": [],
+          "queuedLocales": [],
+          "renderedBefore": false,
+          "publishedBefore": false,
+          "publication": [],
+          "request": {
+            "subject": "sung-jinwoo",
+            "opponent": {
+              "anime": "tensura",
+              "subject": "diablo"
             }
           }
         }

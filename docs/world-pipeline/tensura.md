@@ -1,6 +1,6 @@
 # That Time I Got Reincarnated as a Slime — world pipeline
 
-- slug: `tensura` · urlSlug: `reincarnated-as-a-slime` (already registered, permanent) · status in worlds.ts: coming_soon
+- slug: `tensura` · urlSlug: `reincarnated-as-a-slime` (already registered, permanent) · status in worlds.ts: available
 - canon perimeter (**owner decision 2027-01-01: manga and light novel**): the **manga** 転生したらスライムだった件 (story Fuse,
   art Taiki Kawakami, character design Mitz Vah; Monthly Shōnen Sirius / Kodansha, from 2015-03-26, ongoing) [S1][S3] is the
   base and gives the numbering; the **light novel** (Fuse / Mitz Vah, Micro Magazine, 23 volumes, 2014-2025, complete
@@ -13,7 +13,7 @@
   spin-offs (Slime Diaries, Trinity in Tempest, Clayman's Revenge…) → not modelled.
 - `animeEpisodes` = continuous numbering: S1 1-24, S2 25-48, S3 49-72, S4 73-96 (aired up to 2026-09-25) [S4][S8]
 - id prefix: `tsr` (`char-tsr-…`, `loc-tsr-…`, `evt-tsr-…`, `arc-tsr-…`, `faction-tsr-…`, `tec-tsr-…`); export `tensuraDataset`
-- last update: 2027-01-01 · next step: batch 12 (publication gate), **waiting for the owner's approval**
+- last update: 2027-01-01 · published (batch 12 done, live once the branch is merged) · next step: enrichment only (`/enrich-anime-world`)
 
 ## Naming policy
 
@@ -75,7 +75,7 @@ Levels: (1) Central World; (2) Great Forest of Jura; (3) city of Rimuru.
 | 6b | light-novel extension (vol. 12-23) | done | arcs +3, characters +18, events +28 | S13, S14, S15, S17 | `canonStatus: novel`; all arcs and characters and 16 events needs_verification; the ending (vol. 23) rests on secondary sources only |
 | 10 | routes, secondary chars, portraits | done | hand-written routes 4 (28 steps), portraits 82, drawings for every skill, faction, place, arc and nation | S18, S19, S4 | other main characters get a derived journey; 12 characters without a documented look keep the neutral drawing |
 | 11 | translations | done (it/en/es/fr) | 2,159 texts per language, 0 missing (2,085 in the overlay, 74 labels in `worlds.ts`/`config.ts`) | S21, S22 | `{ it, en }` in the dataset; es/fr as overlays (`src/data/tensura/i18n/`), loaders in `registry.ts`, `translatedLocales: ['es', 'fr']`; glossary in `docs/I18N.md` |
-| 12 | publication gate | todo | | | owner approval required |
+| 12 | publication gate | done | 251 slugs frozen (`slugs.ts`); 1128 prerendered pages in it/en/es/fr (282 per language, 21 of them canonicalized to another page); 1044 URLs in `sitemap-reincarnated-as-a-slime.xml` (261 per language) | (this commit) | owner approval 2027-01-01 ("Pubblica Tensura"). `status: 'available'`, published description in 6 UI languages, What's new entry, `comingSoonArt.ts` entry removed; `seo:slugs` + `i18n:index` (es/fr 0/272 untranslated); `social:catalog` + `social:schema` → `social:validate` 474/474; `seo:baseline` rewritten; `smoke` 100/100 (its What's new date now comes from `updates.ts`). The long English title exposed a gap in the social engine: hooks and CTAs were limited in characters but not in speaking time (`MAX_HOOK_SECONDS`, `MAX_CTA_SECONDS` in `config/defaults.ts`) |
 
 ## Sources
 
@@ -172,8 +172,5 @@ Not reachable: Fandom (search summaries only), Wikipedia (ja) (HTTP 429, retry l
 - World artwork supplied by the owner on 2027-01-01: 5 AVIF variants in `src/assets/worlds/art/tensura/`, used by the landing page
   and, once published, by the home (hero, card, portal, Discover). Provenance row in `src/assets/worlds/art/README.md`: **tool,
   generation date, prompt summary and terms still to be filled in by the owner**; it shows recognisable elements (slime, dragon).
-- At publication: remove `tensura` from `src/data/comingSoonArt.ts`, rewrite `description` ("is coming") in `worlds.ts` and in
-  every `worldTexts/<lang>.ts`, import `tensuraSlugs` in `index.ts`, run `seo:slugs`,
-  `i18n:index`, `social:catalog`, `social:validate`, `smoke`.
 - Named in the sources but without an entry: Edward, Razul, Maria, Glenda, Johann, Gaban, Elric, Girard, Venom, Charys, Takt,
   Kaede, Dagruel's sons, Gobzo, Haruna, Tiss, Jinrai, Gaiye, Saare.

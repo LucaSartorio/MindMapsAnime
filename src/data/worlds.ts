@@ -1166,10 +1166,10 @@ export const animeWorlds: AnimeWorld[] = [
       en: "Tempest · Great Forest of Jura",
     },
     description: {
-      it: "Il mondo di Rimuru è in arrivo: la Grande Foresta di Jura, la nazione dei mostri di Tempest, i re demoni e i regni umani confinanti.",
-      en: "Rimuru's world is coming: the Great Forest of Jura, the monster nation of Tempest, the Demon Lords and the neighbouring human kingdoms.",
+      it: "Il mondo di That Time I Got Reincarnated as a Slime ricostruito in mappe originali: il Mondo Centrale, la Grande Foresta di Jura e la Città di Rimuru, capitale della nazione di mostri Tempest. Rimuru, l'impiegato reincarnato in uno slime, il drago Veldora, Milim e gli altri re demoni, la Chiesa Sacra Occidentale, il Concilio dell'Ovest e l'Impero d'Oriente: 13 archi del manga e della light novel, dalla grotta del drago sigillato alla guerra fra angeli e demoni.",
+      en: "The world of That Time I Got Reincarnated as a Slime rebuilt in original maps: the Central World, the Great Forest of Jura and the City of Rimuru, capital of the monster nation of Tempest. Rimuru, the office worker reincarnated as a slime, the dragon Veldora, Milim and the other Demon Lords, the Western Holy Church, the Council of the West and the Eastern Empire: 13 arcs of the manga and the light novel, from the cave of the sealed dragon to the war of angels and demons.",
     },
-    status: 'coming_soon',
+    status: 'available',
     translatedLocales: ['es', 'fr'],
     theme: {
       primary: '#3aa7d6',

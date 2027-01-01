@@ -1,6 +1,7 @@
 import type { Character, Location, Nation, StoryArc, TimelineEvent, WorldDataset } from '@/types';
 import { animeWorlds } from '@/data/worlds';
 import { tsrAssets } from './assets';
+import { tensuraSlugs } from './slugs';
 import { tsrMapLevels } from './mapLevels';
 import { tsrCharactersTempest } from './charactersTempest';
 import { tsrCharactersDemonLords } from './charactersDemonLords';
@@ -87,6 +88,7 @@ const nations: Nation[] = tsrNations.map((n) => ({
  * Prefisso degli id: `tsr` (`char-tsr-…`, `loc-tsr-…`, `evt-tsr-…`, `arc-tsr-…`, `faction-tsr-…`).
  */
 const tsrBaseDataset: WorldDataset = {
+  seoSlugs: tensuraSlugs,
   world: tensura,
   mapLevels: tsrMapLevels,
   nations,

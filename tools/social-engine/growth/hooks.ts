@@ -1,5 +1,6 @@
 import { fillTemplate } from '../config/copy';
-import { MAX_HOOK_CHARS } from '../config/defaults';
+import { MAX_HOOK_CHARS, MAX_HOOK_SECONDS } from '../config/defaults';
+import { estimateSeconds, toSpeech } from '../narration/speech';
 import { GROWTH_CONFIG, HOOK_TYPES, type GrowthConfig, type HookType } from './config';
 import type { FeedItem } from './feed';
 import type { Rng } from './rng';
@@ -9,7 +10,8 @@ import type { Rng } from './rng';
  * Placeholders: {character} {anime} {places} {arcs} {part} {total} {prev}
  * {count} {characterA} {characterB} {animeA} {animeB}. A template is usable
  * only when every placeholder it needs is known AND the filled text fits the
- * video (≤ MAX_HOOK_CHARS). Guess hooks never contain the answer.
+ * video, read (≤ MAX_HOOK_CHARS) and spoken (≤ MAX_HOOK_SECONDS: a long world title
+ * rules out the hooks that name it). Guess hooks never contain the answer.
  */
 export type HookRole = 'single' | 'first' | 'continuation' | 'last';
 export type HookTemplate = { id: string; contentType: string; hookType: HookType; text: string; roles?: HookRole[] };
@@ -51,6 +53,8 @@ export type HookChoice = { hookId: string; hookType: HookType; hook: string };
 export function fillHook(t: HookTemplate, vars: Record<string, string>): string | null {
   const text = fillTemplate(t.text, vars).replace(/\b1 story arcs\b/, '1 story arc');
   if (/\{\w+\}/.test(text) || text.length > MAX_HOOK_CHARS) return null;
+  // The bank is English.
+  if (estimateSeconds(toSpeech(text, 'en'), 'en') > (MAX_HOOK_SECONDS[t.contentType] ?? Infinity)) return null;
   return text;
 }
 

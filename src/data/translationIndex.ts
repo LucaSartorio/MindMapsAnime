@@ -105,5 +105,15 @@ export const TRANSLATION_GAPS: TranslationGapIndex = {
       "entities": 119,
       "gaps": []
     }
+  },
+  "tensura": {
+    "es": {
+      "entities": 272,
+      "gaps": []
+    },
+    "fr": {
+      "entities": 272,
+      "gaps": []
+    }
   }
 };

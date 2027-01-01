@@ -79,7 +79,7 @@ export const worldTextsEs: WorldTexts = {
   tensura: {
     title: "Aquella vez que me convertí en slime",
     subtitle: "Tempest · Gran Bosque de Jura",
-    description: "El mundo de Rimuru está en camino: el Gran Bosque de Jura, la nación de monstruos de Tempest, los reyes demonio y los reinos humanos vecinos.",
+    description: "El mundo de Aquella vez que me convertí en slime reconstruido en mapas originales: el Mundo Central, el Gran Bosque de Jura y la Ciudad de Rimuru, capital de la nación de monstruos de Tempest. Rimuru, el oficinista reencarnado en slime, el dragón Veldora, Milim y los demás reyes demonio, la Santa Iglesia Occidental, el Consejo del Oeste y el Imperio del Este: 13 arcos del manga y de la novela ligera, de la cueva del dragón sellado a la guerra entre ángeles y demonios.",
   },
   mushokutensei: {
     title: "Mushoku Tensei",

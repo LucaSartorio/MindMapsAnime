@@ -274,6 +274,15 @@ await test('every producible content has a valid script with every hook and CTA 
 });
 
 section('wording on screen and in captions');
+await test('a hook or a CTA the voice has no time for is never offered', () => {
+  const fact = HOOK_BANK.find((h) => h.id === 'cj-fact-1')!;
+  const vars = { character: 'Rimuru Tempest', places: '13' };
+  assert.equal(fillHook(fact, { ...vars, anime: 'That Time I Got Reincarnated as a Slime' }), null);
+  assert.match(fillHook(fact, { ...vars, anime: 'Fullmetal Alchemist' })!, /13 places across Fullmetal Alchemist/);
+  const ctas = (characterA: string, characterB: string) => ctaOptions({ contentType: 'character-versus', nextPart: null, vars: { characterA, characterB } }).map((c) => c.ctaType);
+  assert.ok(ctas('Naruto Uzumaki', 'Edward Elric').includes('comment-pick-side'));
+  assert.deepEqual(ctas('Yasutora "Chad" Sado', 'Yuuki Kagurazaka'), ['comment-next-matchup', 'follow-for-more']);
+});
 await test('one arc is singular on screen and in the hook; a versus caption never promises a winner', () => {
   assert.equal(countArcs(1, VIDEO_COPY.en), '1 story arc');
   assert.equal(countArcs(3, VIDEO_COPY.en), '3 story arcs');

@@ -1,11 +1,11 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2027-01-01T07:27:02.687Z",
+  "generatedAt": "2027-01-01T17:37:23.948Z",
   "templates": {
     "characterJourney": {
       "byReason": {
-        "single_location": 557,
-        "no_journey_data": 601
+        "single_location": 601,
+        "no_journey_data": 605
       },
       "items": [
         {
@@ -8113,13 +8113,349 @@
           "subjectId": "char-sl-sung-suho",
           "displayName": "Sung Suho",
           "reason": "no_journey_data"
+        },
+        {
+          "anime": "tensura",
+          "subject": "kurobe",
+          "subjectId": "char-tsr-kurobe",
+          "displayName": "Kurobe",
+          "reason": "single_location"
+        },
+        {
+          "anime": "tensura",
+          "subject": "rigurd",
+          "subjectId": "char-tsr-rigurd",
+          "displayName": "Rigurd",
+          "reason": "single_location"
+        },
+        {
+          "anime": "tensura",
+          "subject": "rigur",
+          "subjectId": "char-tsr-rigur",
+          "displayName": "Rigur",
+          "reason": "single_location"
+        },
+        {
+          "anime": "tensura",
+          "subject": "abil",
+          "subjectId": "char-tsr-abil",
+          "displayName": "Abil",
+          "reason": "single_location"
+        },
+        {
+          "anime": "tensura",
+          "subject": "geld",
+          "subjectId": "char-tsr-geld",
+          "displayName": "Geld",
+          "reason": "single_location"
+        },
+        {
+          "anime": "tensura",
+          "subject": "treyni",
+          "subjectId": "char-tsr-treyni",
+          "displayName": "Treyni",
+          "reason": "single_location"
+        },
+        {
+          "anime": "tensura",
+          "subject": "carrera",
+          "subjectId": "char-tsr-carrera",
+          "displayName": "Carrera",
+          "reason": "single_location"
+        },
+        {
+          "anime": "tensura",
+          "subject": "beretta",
+          "subjectId": "char-tsr-beretta",
+          "displayName": "Beretta",
+          "reason": "single_location"
+        },
+        {
+          "anime": "tensura",
+          "subject": "adalman",
+          "subjectId": "char-tsr-adalman",
+          "displayName": "Adalman",
+          "reason": "single_location"
+        },
+        {
+          "anime": "tensura",
+          "subject": "kumara",
+          "subjectId": "char-tsr-kumara",
+          "displayName": "Kumara",
+          "reason": "single_location"
+        },
+        {
+          "anime": "tensura",
+          "subject": "momiji",
+          "subjectId": "char-tsr-momiji",
+          "displayName": "Momiji",
+          "reason": "single_location"
+        },
+        {
+          "anime": "tensura",
+          "subject": "ramiris",
+          "subjectId": "char-tsr-ramiris",
+          "displayName": "Ramiris",
+          "reason": "single_location"
+        },
+        {
+          "anime": "tensura",
+          "subject": "guy-crimson",
+          "subjectId": "char-tsr-guy-crimson",
+          "displayName": "Guy Crimson",
+          "reason": "single_location"
+        },
+        {
+          "anime": "tensura",
+          "subject": "dagruel",
+          "subjectId": "char-tsr-dagruel",
+          "displayName": "Dagruel",
+          "reason": "single_location"
+        },
+        {
+          "anime": "tensura",
+          "subject": "dino",
+          "subjectId": "char-tsr-dino",
+          "displayName": "Dino",
+          "reason": "single_location"
+        },
+        {
+          "anime": "tensura",
+          "subject": "roy-valentine",
+          "subjectId": "char-tsr-roy-valentine",
+          "displayName": "Roy Valentine",
+          "reason": "single_location"
+        },
+        {
+          "anime": "tensura",
+          "subject": "albis",
+          "subjectId": "char-tsr-albis",
+          "displayName": "Albis",
+          "reason": "single_location"
+        },
+        {
+          "anime": "tensura",
+          "subject": "phobio",
+          "subjectId": "char-tsr-phobio",
+          "displayName": "Phobio",
+          "reason": "single_location"
+        },
+        {
+          "anime": "tensura",
+          "subject": "suphia",
+          "subjectId": "char-tsr-suphia",
+          "displayName": "Suphia",
+          "reason": "single_location"
+        },
+        {
+          "anime": "tensura",
+          "subject": "middray",
+          "subjectId": "char-tsr-middray",
+          "displayName": "Middray",
+          "reason": "single_location"
+        },
+        {
+          "anime": "tensura",
+          "subject": "tear",
+          "subjectId": "char-tsr-tear",
+          "displayName": "Tear",
+          "reason": "single_location"
+        },
+        {
+          "anime": "tensura",
+          "subject": "gelmud",
+          "subjectId": "char-tsr-gelmud",
+          "displayName": "Gelmud",
+          "reason": "single_location"
+        },
+        {
+          "anime": "tensura",
+          "subject": "yamza",
+          "subjectId": "char-tsr-yamza",
+          "displayName": "Yamza",
+          "reason": "single_location"
+        },
+        {
+          "anime": "tensura",
+          "subject": "orc-disaster",
+          "subjectId": "char-tsr-orc-disaster",
+          "displayName": "Orc Disaster",
+          "reason": "single_location"
+        },
+        {
+          "anime": "tensura",
+          "subject": "charybdis",
+          "subjectId": "char-tsr-charybdis",
+          "displayName": "Charybdis",
+          "reason": "single_location"
+        },
+        {
+          "anime": "tensura",
+          "subject": "kabal",
+          "subjectId": "char-tsr-kabal",
+          "displayName": "Kabal",
+          "reason": "single_location"
+        },
+        {
+          "anime": "tensura",
+          "subject": "elen",
+          "subjectId": "char-tsr-elen-grimwald",
+          "displayName": "Elen",
+          "reason": "single_location"
+        },
+        {
+          "anime": "tensura",
+          "subject": "gido",
+          "subjectId": "char-tsr-gido",
+          "displayName": "Gido",
+          "reason": "single_location"
+        },
+        {
+          "anime": "tensura",
+          "subject": "fuze",
+          "subjectId": "char-tsr-fuze",
+          "displayName": "Fuze",
+          "reason": "single_location"
+        },
+        {
+          "anime": "tensura",
+          "subject": "shogo-taguchi",
+          "subjectId": "char-tsr-shogo-taguchi",
+          "displayName": "Shogo Taguchi",
+          "reason": "single_location"
+        },
+        {
+          "anime": "tensura",
+          "subject": "kyoya-tachibana",
+          "subjectId": "char-tsr-kyoya-tachibana",
+          "displayName": "Kyoya Tachibana",
+          "reason": "single_location"
+        },
+        {
+          "anime": "tensura",
+          "subject": "kirara-mizutani",
+          "subjectId": "char-tsr-kirara-mizutani",
+          "displayName": "Kirara Mizutani",
+          "reason": "single_location"
+        },
+        {
+          "anime": "tensura",
+          "subject": "elmesia-el-ru-thalion",
+          "subjectId": "char-tsr-elmesia-el-ru-thalion",
+          "displayName": "Elmesia El-Ru Thalion",
+          "reason": "single_location"
+        },
+        {
+          "anime": "tensura",
+          "subject": "elalude-grimwald",
+          "subjectId": "char-tsr-elalude-grimwald",
+          "displayName": "Elalude Grimwald",
+          "reason": "single_location"
+        },
+        {
+          "anime": "tensura",
+          "subject": "damrada",
+          "subjectId": "char-tsr-damrada",
+          "displayName": "Damrada",
+          "reason": "no_journey_data"
+        },
+        {
+          "anime": "tensura",
+          "subject": "michael",
+          "subjectId": "char-tsr-michael",
+          "displayName": "Michael",
+          "reason": "single_location"
+        },
+        {
+          "anime": "tensura",
+          "subject": "feldway",
+          "subjectId": "char-tsr-feldway",
+          "displayName": "Feldway",
+          "reason": "single_location"
+        },
+        {
+          "anime": "tensura",
+          "subject": "ivalage",
+          "subjectId": "char-tsr-ivalage",
+          "displayName": "Ivalage",
+          "reason": "single_location"
+        },
+        {
+          "anime": "tensura",
+          "subject": "veldanava",
+          "subjectId": "char-tsr-veldanava",
+          "displayName": "Veldanava",
+          "reason": "no_journey_data"
+        },
+        {
+          "anime": "tensura",
+          "subject": "tatsuya-kondo",
+          "subjectId": "char-tsr-kondo",
+          "displayName": "Tatsuya Kondo",
+          "reason": "single_location"
+        },
+        {
+          "anime": "tensura",
+          "subject": "gadora",
+          "subjectId": "char-tsr-gadora",
+          "displayName": "Gadora",
+          "reason": "single_location"
+        },
+        {
+          "anime": "tensura",
+          "subject": "zegion",
+          "subjectId": "char-tsr-zegion",
+          "displayName": "Zegion",
+          "reason": "single_location"
+        },
+        {
+          "anime": "tensura",
+          "subject": "zarario",
+          "subjectId": "char-tsr-zarario",
+          "displayName": "Zarario",
+          "reason": "single_location"
+        },
+        {
+          "anime": "tensura",
+          "subject": "obela",
+          "subjectId": "char-tsr-obela",
+          "displayName": "Obela",
+          "reason": "no_journey_data"
+        },
+        {
+          "anime": "tensura",
+          "subject": "pico",
+          "subjectId": "char-tsr-pico",
+          "displayName": "Pico",
+          "reason": "single_location"
+        },
+        {
+          "anime": "tensura",
+          "subject": "garasha",
+          "subjectId": "char-tsr-garasha",
+          "displayName": "Garasha",
+          "reason": "single_location"
+        },
+        {
+          "anime": "tensura",
+          "subject": "raine",
+          "subjectId": "char-tsr-raine",
+          "displayName": "Raine",
+          "reason": "no_journey_data"
+        },
+        {
+          "anime": "tensura",
+          "subject": "misery",
+          "subjectId": "char-tsr-misery",
+          "displayName": "Misery",
+          "reason": "single_location"
         }
       ]
     },
     "guessCharacter": {
       "byReason": {
-        "not_guessable": 225,
-        "no_journey_data": 17
+        "not_guessable": 256,
+        "no_journey_data": 18
       },
       "items": [
         {
@@ -10057,6 +10393,262 @@
           "displayName": "Legia",
           "reason": "not_guessable",
           "detail": "1 spoiler-free places"
+        },
+        {
+          "anime": "tensura",
+          "subject": "veldora-tempest",
+          "subjectId": "char-tsr-veldora-tempest",
+          "displayName": "Veldora Tempest",
+          "reason": "not_guessable",
+          "detail": "2 spoiler-free places"
+        },
+        {
+          "anime": "tensura",
+          "subject": "benimaru",
+          "subjectId": "char-tsr-benimaru",
+          "displayName": "Benimaru",
+          "reason": "not_guessable",
+          "detail": "3 spoiler-free places"
+        },
+        {
+          "anime": "tensura",
+          "subject": "shuna",
+          "subjectId": "char-tsr-shuna",
+          "displayName": "Shuna",
+          "reason": "not_guessable",
+          "detail": "3 spoiler-free places"
+        },
+        {
+          "anime": "tensura",
+          "subject": "shion",
+          "subjectId": "char-tsr-shion",
+          "displayName": "Shion",
+          "reason": "not_guessable",
+          "detail": "3 spoiler-free places"
+        },
+        {
+          "anime": "tensura",
+          "subject": "hakuro",
+          "subjectId": "char-tsr-hakuro",
+          "displayName": "Hakuro",
+          "reason": "not_guessable",
+          "detail": "3 spoiler-free places"
+        },
+        {
+          "anime": "tensura",
+          "subject": "gobta",
+          "subjectId": "char-tsr-gobta",
+          "displayName": "Gobta",
+          "reason": "not_guessable",
+          "detail": "3 spoiler-free places"
+        },
+        {
+          "anime": "tensura",
+          "subject": "rigurd",
+          "subjectId": "char-tsr-rigurd",
+          "displayName": "Rigurd",
+          "reason": "not_guessable",
+          "detail": "1 spoiler-free places"
+        },
+        {
+          "anime": "tensura",
+          "subject": "gabiru",
+          "subjectId": "char-tsr-gabiru",
+          "displayName": "Gabiru",
+          "reason": "not_guessable",
+          "detail": "2 spoiler-free places"
+        },
+        {
+          "anime": "tensura",
+          "subject": "geld",
+          "subjectId": "char-tsr-geld",
+          "displayName": "Geld",
+          "reason": "not_guessable",
+          "detail": "1 spoiler-free places"
+        },
+        {
+          "anime": "tensura",
+          "subject": "milim-nava",
+          "subjectId": "char-tsr-milim-nava",
+          "displayName": "Milim Nava",
+          "reason": "not_guessable",
+          "detail": "3 spoiler-free places"
+        },
+        {
+          "anime": "tensura",
+          "subject": "ramiris",
+          "subjectId": "char-tsr-ramiris",
+          "displayName": "Ramiris",
+          "reason": "not_guessable",
+          "detail": "1 spoiler-free places"
+        },
+        {
+          "anime": "tensura",
+          "subject": "guy-crimson",
+          "subjectId": "char-tsr-guy-crimson",
+          "displayName": "Guy Crimson",
+          "reason": "not_guessable",
+          "detail": "1 spoiler-free places"
+        },
+        {
+          "anime": "tensura",
+          "subject": "leon-cromwell",
+          "subjectId": "char-tsr-leon-cromwell",
+          "displayName": "Leon Cromwell",
+          "reason": "not_guessable",
+          "detail": "2 spoiler-free places"
+        },
+        {
+          "anime": "tensura",
+          "subject": "luminous-valentine",
+          "subjectId": "char-tsr-luminous-valentine",
+          "displayName": "Luminous Valentine",
+          "reason": "not_guessable",
+          "detail": "3 spoiler-free places"
+        },
+        {
+          "anime": "tensura",
+          "subject": "carrion",
+          "subjectId": "char-tsr-carrion",
+          "displayName": "Carrion",
+          "reason": "not_guessable",
+          "detail": "2 spoiler-free places"
+        },
+        {
+          "anime": "tensura",
+          "subject": "clayman",
+          "subjectId": "char-tsr-clayman",
+          "displayName": "Clayman",
+          "reason": "not_guessable",
+          "detail": "3 spoiler-free places"
+        },
+        {
+          "anime": "tensura",
+          "subject": "kagali",
+          "subjectId": "char-tsr-kagali",
+          "displayName": "Kagali",
+          "reason": "not_guessable",
+          "detail": "2 spoiler-free places"
+        },
+        {
+          "anime": "tensura",
+          "subject": "laplace",
+          "subjectId": "char-tsr-laplace",
+          "displayName": "Laplace",
+          "reason": "not_guessable",
+          "detail": "2 spoiler-free places"
+        },
+        {
+          "anime": "tensura",
+          "subject": "shizue-izawa",
+          "subjectId": "char-tsr-shizue-izawa",
+          "displayName": "Shizue Izawa",
+          "reason": "not_guessable",
+          "detail": "2 spoiler-free places"
+        },
+        {
+          "anime": "tensura",
+          "subject": "chloe-aubert",
+          "subjectId": "char-tsr-chloe-aubert",
+          "displayName": "Chloe Aubert",
+          "reason": "not_guessable",
+          "detail": "3 spoiler-free places"
+        },
+        {
+          "anime": "tensura",
+          "subject": "gazel-dwargo",
+          "subjectId": "char-tsr-gazel-dwargo",
+          "displayName": "Gazel Dwargo",
+          "reason": "not_guessable",
+          "detail": "2 spoiler-free places"
+        },
+        {
+          "anime": "tensura",
+          "subject": "youm-farmenas",
+          "subjectId": "char-tsr-youm",
+          "displayName": "Youm Farmenas",
+          "reason": "not_guessable",
+          "detail": "3 spoiler-free places"
+        },
+        {
+          "anime": "tensura",
+          "subject": "mjurran",
+          "subjectId": "char-tsr-mjurran",
+          "displayName": "Mjurran",
+          "reason": "not_guessable",
+          "detail": "3 spoiler-free places"
+        },
+        {
+          "anime": "tensura",
+          "subject": "masayuki-honjo",
+          "subjectId": "char-tsr-masayuki-honjo",
+          "displayName": "Masayuki Honjo",
+          "reason": "not_guessable",
+          "detail": "2 spoiler-free places"
+        },
+        {
+          "anime": "tensura",
+          "subject": "granville-rozzo",
+          "subjectId": "char-tsr-granville-rozzo",
+          "displayName": "Granville Rozzo",
+          "reason": "not_guessable",
+          "detail": "3 spoiler-free places"
+        },
+        {
+          "anime": "tensura",
+          "subject": "mariabel-rozzo",
+          "subjectId": "char-tsr-mariabel-rozzo",
+          "displayName": "Mariabel Rozzo",
+          "reason": "not_guessable",
+          "detail": "3 spoiler-free places"
+        },
+        {
+          "anime": "tensura",
+          "subject": "velgrynd",
+          "subjectId": "char-tsr-velgrynd",
+          "displayName": "Velgrynd",
+          "reason": "not_guessable",
+          "detail": "3 spoiler-free places"
+        },
+        {
+          "anime": "tensura",
+          "subject": "ludora",
+          "subjectId": "char-tsr-ludora",
+          "displayName": "Ludora",
+          "reason": "not_guessable",
+          "detail": "2 spoiler-free places"
+        },
+        {
+          "anime": "tensura",
+          "subject": "michael",
+          "subjectId": "char-tsr-michael",
+          "displayName": "Michael",
+          "reason": "not_guessable",
+          "detail": "1 spoiler-free places"
+        },
+        {
+          "anime": "tensura",
+          "subject": "feldway",
+          "subjectId": "char-tsr-feldway",
+          "displayName": "Feldway",
+          "reason": "not_guessable",
+          "detail": "1 spoiler-free places"
+        },
+        {
+          "anime": "tensura",
+          "subject": "ivalage",
+          "subjectId": "char-tsr-ivalage",
+          "displayName": "Ivalage",
+          "reason": "not_guessable",
+          "detail": "1 spoiler-free places"
+        },
+        {
+          "anime": "tensura",
+          "subject": "veldanava",
+          "subjectId": "char-tsr-veldanava",
+          "displayName": "Veldanava",
+          "reason": "no_journey_data",
+          "detail": "0 spoiler-free places"
         }
       ]
     },

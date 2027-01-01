@@ -79,7 +79,7 @@ export const worldTextsFr: WorldTexts = {
   tensura: {
     title: "Moi, quand je me réincarne en Slime",
     subtitle: "Tempest · Grande Forêt de Jura",
-    description: "Le monde de Limule arrive bientôt : la Grande Forêt de Jura, la nation des monstres de Tempest, les rois-démons et les royaumes humains voisins.",
+    description: "Le monde de Moi, quand je me réincarne en Slime reconstitué dans des cartes originales : le Monde central, la Grande Forêt de Jura et la Ville de Limule, capitale de la nation des monstres de Tempest. Limule, l'employé de bureau réincarné en slime, le dragon Veldra, Millim et les autres rois-démons, l'Église d'Occident, le Conseil des pays de l'Occident et l'Empire de l'Est : 13 arcs du manga et du light novel, de la grotte du dragon scellé à la guerre entre anges et démons.",
   },
   mushokutensei: {
     title: "Mushoku Tensei",
