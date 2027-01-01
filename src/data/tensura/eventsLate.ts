@@ -873,7 +873,7 @@ export const tsrEventsLate: TimelineEvent[] = [
     arcId: 'arc-tsr-turmoil-in-the-west',
     locationId: 'loc-tsr-ingrassia',
     nationIds: n('ingrassia', 'tempest'),
-    characterIds: c('testarossa'),
+    characterIds: c('testarossa', 'misery'),
     mangaChapters: ['139'],
     animeEpisodes: ['ep. 90'],
     order: 8040,

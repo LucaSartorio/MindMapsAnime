@@ -164,6 +164,9 @@ Not reachable: Fandom (search summaries only), Wikipedia (ja) (HTTP 429, retry l
   (Kodansha, 2015).
 - Publication rehearsed in an isolated copy (status `available`, slugs generated there): it exposed 21 missing tag labels and a
   landing description over 200 characters; both fixed (`src/lib/tagLabels.ts`, shorter nation names with the epithet in `nameLocal`).
+- Rehearsal result: validators, `test:seo`, `i18n:audit`, build, `seo:check` and `perf:budget` pass; the browser smoke fails only 4
+  checks that expect every published world on /es and /fr too. So es/fr overlays (about 2,080 fields per language) come before
+  publication, unless the owner prefers it/en only and those checks are adapted.
 - At publication: remove `tensura` from `src/data/comingSoonArt.ts`, rewrite `description` ("is coming"), run `seo:slugs`,
   `i18n:index`, `social:catalog`, `social:validate`, `smoke`.
 - Named in the sources but without an entry: Edward, Razul, Maria, Glenda, Johann, Gaban, Elric, Girard, Venom, Charys, Takt,
