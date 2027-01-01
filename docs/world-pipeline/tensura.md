@@ -1,25 +1,29 @@
 # That Time I Got Reincarnated as a Slime — world pipeline
 
 - slug: `tensura` · urlSlug: `reincarnated-as-a-slime` (already registered, permanent) · status in worlds.ts: coming_soon
-- canon perimeter: the **manga** 転生したらスライムだった件 (story Fuse, art Taiki Kawakami, character design Mitz Vah;
-  Monthly Shōnen Sirius / Kodansha, from 2015-03-26, ongoing) [S1][S3]. Skill default, **to be confirmed by the owner**;
-  nothing done so far depends on it, because the manga is the common part of every perimeter.
+- canon perimeter (**owner decision 2027-01-01: manga and light novel**): the **manga** 転生したらスライムだった件 (story Fuse,
+  art Taiki Kawakami, character design Mitz Vah; Monthly Shōnen Sirius / Kodansha, from 2015-03-26, ongoing) [S1][S3] is the
+  base and gives the numbering; the **light novel** (Fuse / Mitz Vah, Micro Magazine, 23 volumes, 2014-2025, complete
+  [S3][S9]) continues the story where the manga has not arrived yet: that content is included and flagged
+  `canonStatus: 'novel'`, with light-novel volumes named in the text/period and never in `mangaChapters`.
+  The web novel (2013-2016, different ending and details) is NOT a continuity source: only its arc names are used [S6].
 - `mangaChapters` = manga chapter numbers: vol. 1-32 = ch. 1-140 (vol. 32: 2026-06-09) [S3][S5]; vol. 33 (2026-10-08) not itemized.
-- adaptations flagged as: light novel (Micro Magazine, 23 vol., 2014-05-30 → 2025-11-29, complete [S3][S9]) and web novel
-  (2013-2016 [S1][S6]) content that the manga has not reached → `novel`; anime-original scenes → `anime_only`; film
+- adaptations flagged as: light-novel content that the manga has not reached → `novel`; anime-original scenes → `anime_only`; film
   *Scarlet Bond* (Raja, Towa, Hiiro) and the later film (Kaien) → `movie`; *Visions of Coleus* (Coleus) → `anime_only`;
   spin-offs (Slime Diaries, Trinity in Tempest, Clayman's Revenge…) → not modelled.
 - `animeEpisodes` = continuous numbering: S1 1-24, S2 25-48, S3 49-72, S4 73-96 (aired up to 2026-09-25) [S4][S8]
 - id prefix: `tsr` (`char-tsr-…`, `loc-tsr-…`, `evt-tsr-…`, `arc-tsr-…`, `faction-tsr-…`, `tec-tsr-…`); export `tensuraDataset`
-- last update: 2027-01-01 · next step: batch 2 — map levels + generator; batch 3 — main characters
+- last update: 2027-01-01 · next step: batches 7 (factions, family), 8 (battles, tournament), 9 (skills), then the light-novel extension (vol. 12-23)
 
 ## Naming policy
 
 - `name` / `en`: the spelling of the English Kodansha manga chapter titles where they attest one (Gabiru, Mjurran, Gazel,
   Yuuki Kagurazaka, Gard Mjöllmile) [S3], else en-wiki [S2]. Known variants go in `aliases` (Myulan/Mjurran, Gabil/Gabiru,
   Lubelius/Ruberios, Sarion/Thalion, Kabal/Kaval, Elen/Eren).
-- `it`: the Star Comics manga ("Vita da slime") where its chapter titles attest a name (Limur, Gazehr, Bulmund, Myuran,
-  Yurasania, Inglasia, Yuki Kagurazaka, Gard Mjolmair) [S5] → `names.ts` (`withSourceNames`); never guessed from other names.
+- `it`: two official Italian editions disagree. Star Comics manga "Vita da slime": Limur, Gazehr, Bulmund, Myuran,
+  Yurasania, Inglasia, Yuki Kagurazaka, Gard Mjolmair [S5]; Dokusho light novel: Rimuru, Gazel Dwargo, Milim Nava,
+  "Grande Foresta di Jura", "Grande Alleanza della Foresta di Jura" [S12]. The dataset keeps the Dokusho/international form
+  as the displayed name and lists the Star Comics forms as Italian `aliases`.
 - `japaneseName`: kana/kanji of en-wiki [S2].
 
 ## Model mapping (from sources)
@@ -60,11 +64,11 @@ Levels: (1) Central World; (2) Great Forest of Jura; (3) city of Rimuru.
 | # | Batch | Status | Counts | Commit | Notes |
 |---|---|---|---|---|---|
 | 1 | config + skeleton + loader | done | all kinds 0 | (this commit) | entry already registered (terms, theme, 6-language texts kept); `src/data/tensura/index.ts` + loader in `registry.ts`; `metadata` still names the light novel (Fuse / Mitz Vah / Micro Magazine, 2014) until the perimeter is confirmed |
-| 2 | map levels + generator | todo | levels 0 | | |
-| 3 | main characters | todo | chars 0 | | |
-| 4 | places, nations/regions | todo | | | |
-| 5 | arcs | todo | | | |
-| 6 | events | todo | | | |
+| 2 | map levels + generator | done | levels 3, areas 27 | S2, S4, S6 (text notes), S7 | `scripts/mapgen/tensura.py`; viewBox 2000×1250, 1600×1200, 1800×1350; previews inspected |
+| 3 | main characters | done | characters 85 (1 main, 31 major, 53 supporting) | S2, S4 | 84 verified, 1 needs_verification |
+| 4 | places, nations/regions | done | nations 16, locations 28, boundaries 27 | S2, S4, S7 | pins from the generator; unknown directions → needs_verification and stated in the text |
+| 5 | arcs | done | arcs 10 (ch. 1-140, ep. 1-96) | S3, S4, S6 | names from the author's own division where it exists [S6]; boundaries = alignment of chapter and episode titles, editorial → needs_verification |
+| 6 | events | done | events 94 (6 backstory, 36 arcs 1-5, 52 arcs 6-10) | S4, S2, S3 | only ch. 133 has no event; ep. 91-96 (7 events) → `novel`, no chapter |
 | 7 | factions, relations, family | todo | | | |
 | 8 | battles, tournaments, markers | todo | | | |
 | 9 | power system | todo | | | |
@@ -86,6 +90,10 @@ Levels: (1) Central World; (2) Great Forest of Jura; (3) city of Rimuru.
 | S8 | Anime News Network / Anime Corner (season 4 schedule) | editorial | season 4: 2 cours Apr-Sep 2026, next cours Jul 2027 and Apr 2028 | search results |
 | S9 | Anime News Network, 2025-09-22 "Novels End in 23rd Volume" | editorial | end of the light novel | search results |
 | S10 | Anime News Network, 2026-04-14 correction on vol. 32 | editorial | the manga does not end with vol. 32 | search results |
+| S13 | GC Novels (Micro Magazine) volume pages 12-22 | official publisher | light-novel synopses (Japanese) | gcnovels.jp/book/112, 136, 157, 590, 628, 702, 1164, 1245, 1403, 1578, 1807 |
+| S14 | Yen Press volume pages 12-22 | official publisher (US) | light-novel synopses, English spelling of names (Feldway, Ludora, Ivalage, Caligulio, Deeno…) | yenpress.com/titles/… |
+| S15 | ciatr, "転スラ最終回までネタバレ解説" | entertainment press | plot of every light-novel volume, 1-23, with the subtitle of each | ciatr.jp/topics/313559 |
+| S12 | Dokusho Edizioni, vol. 3 blurb (bookshop listing) | publisher text via shop | Italian light novel names | search result summary |
 | S11 | Wikipedia (fr) "Moi, quand je me réincarne en Slime" | encyclopedia | French names | full wikitext |
 
 Not reachable: Fandom (search summaries only), Wikipedia (ja) (HTTP 429, retry later).
@@ -95,9 +103,31 @@ Not reachable: Fandom (search summaries only), Wikipedia (ja) (HTTP 429, retry l
 | entity id | claim | source(s) | status | note |
 |---|---|---|---|---|
 | world | the manga ended with vol. 32 | S10 | rejected | corrected by ANN: "latest", not "final"; vol. 33-34 listed in S3 |
+| char-tsr-mariabel-rozzo | killed by Yuuki, who takes her Greed skill | S4 ep. 82 | verified | S2 not yet cross-checked |
+| (map) | the web novel has a map by the author (part 47) | S6 | not used | image not opened (no official map may be copied); only its text notes: eastern entrance of Dwargon on the Empire's border, lizardmen dwelling under the mountains |
+| loc-tsr-dwelling-of-the-spirits | inside the Great Forest of Jura | S2 | needs_verification | S4 ep. 21: even the dryads no longer know the entrance; the exact spot is indicative |
+| char-tsr-roy-valentine | emperor of Lubelius | S2 (Roy) vs S2 (Louis), S4 ep. 48, 50 | rejected | Louis is emperor, Roy the puppet demon lord |
+| char-tsr-kagali | leader of the Moderate Harlequin Alliance | S4 ep. 38, S2 (Kagali) vs S2 (Clayman) | verified | Kagali founder and president, Clayman a leading member |
+| char-tsr-footman / gelmud | who led the orcs against the ogre village | S4 ep. 10 (Gelmud) vs S2 (Footman) | disputed | characters leave it out |
+| char-tsr-yuuki-kagurazaka | head of the Free Guild or of the Freedom Academy | S2 vs S7 | disputed | "grandmaster" in Ingrassia |
+| char-tsr-yuuki-kagurazaka | was he really controlled by Mariabel | S4 ep. 82 vs 83 | needs_verification | ep. 82 followed (he was pretending) |
+| char-tsr-mariabel-rozzo | reincarnation of Maria | S2, S4 ep. 84 vs ep. 75 | disputed | link not stated |
+| char-tsr-masayuki-honjo | 本城 or 本条 | ABEMA TIMES, MyAnimeList vs anibase | verified | 本城 |
+| char-tsr-hakuro | relation with Kaede: husband or former lover | S2 (two entries), S4 ep. 64 | disputed | only the daughter Momiji is stated: decide before batch 7 |
+| char-tsr-geld | High Orc or Orc King | S2 vs S4 ep. 15 | S4 followed | |
+| char-tsr-kurobe | appears only in the spin-off manga | S2 vs S4 ep. 10, 62, 75, 84 | rejected | |
+| char-tsr-veldora-tempest | four or five True Dragons | S2, S4 ep. 83 | disputed | "one of the True Dragons" |
+| evt-tsr-clayman-army-crushed | fought in Eurazania or in Milim's domain | S4 ep. 43 vs 45 | disputed | no location |
+| evt-tsr-paladins-march-on-tempest | Leonard follows Hinata or leads a separate force | S2 vs S4 ep. 55 | S4 followed | |
+| evt-tsr-attack-on-tempest | Shogo kills Shion | S2 | single source | S4 does not name the killer |
+| evt-tsr-milim-loses-her-dragon | the nation that killed the dragon is the elven capital | S4 ep. 81 vs 83 | needs_verification | wording kept to what each episode says |
+| evt-tsr-shizu-duels-black | manga, novel or anime-original (ep. 24) | S4 | `uncertain` | |
+| evt-tsr-fighting-tournament | winner of the final | S4 ep. 70 (Masayuki forfeits, Gobta wins) vs S15 (Masayuki wins) | disputed | S4 followed: S15 describes the novel |
 | (Falmuth) | west of Dwargon vs north-west of Jura | S2, S7 | verified | compatible: Dwargon is north of Jura |
+| (capitals) | names of most capitals | S7 | unverified | only Chinese transcriptions → omitted from the texts |
+| nation-tsr-dhamargania | Latin spelling of ダマルガニア | S7 | unverified | no edition spelling read |
 | (Jistav, Fulbrosia, Forgotten Dragon) | position | — | unknown | no direction in the sources read |
 
 ## Open issues
 
-- Owner: confirm the canon perimeter (manga) and whether novel-only endgame content may be added later as `novel`.
+- Light-novel endgame (vol. 12-23): sources still to be read; add arcs, events and characters as `novel` after the manga part is green.

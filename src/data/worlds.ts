@@ -26,6 +26,7 @@ import {
 import { FMA_ABILITY_CATEGORIES, FMA_ROLES } from '@/data/fullmetalalchemist/config';
 import { NARUTO_SERIES } from '@/data/naruto/config';
 import { SL_ABILITY_CATEGORIES, SL_RANKS, SL_ROLES } from '@/data/sololeveling/config';
+import { TSR_RACES, TSR_ROLES } from '@/data/tensura/config';
 import { EAGER_WORLD_TEXTS } from '@/data/worldTexts/eager';
 import { applyWorldTexts, type WorldTextLocale } from '@/data/worldTexts/types';
 
@@ -1165,7 +1166,7 @@ export const animeWorlds: AnimeWorld[] = [
       en: "Tempest · Great Forest of Jura",
     },
     description: {
-      it: "Il mondo di Rimuru è in arrivo: la Grande Foresta di Jura, la nazione dei mostri di Tempest, i Signori dei Demoni e i regni umani confinanti.",
+      it: "Il mondo di Rimuru è in arrivo: la Grande Foresta di Jura, la nazione dei mostri di Tempest, i re demoni e i regni umani confinanti.",
       en: "Rimuru's world is coming: the Great Forest of Jura, the monster nation of Tempest, the Demon Lords and the neighbouring human kingdoms.",
     },
     status: 'coming_soon',
@@ -1175,7 +1176,8 @@ export const animeWorlds: AnimeWorld[] = [
       highlight: '#7fd4c1',
       background: '#0c0d11',
     },
-    availableMapLevelIds: [],
+    availableMapLevelIds: ['tsr-map-world', 'tsr-map-jura', 'tsr-map-rimuru'],
+    defaultMapLevelId: 'tsr-map-world',
     tags: ["isekai", "fantasy", "fuse", "micro magazine"],
     metadata: {
       author: "Fuse",
@@ -1188,6 +1190,8 @@ export const animeWorlds: AnimeWorld[] = [
         term: { it: "Abilità", en: "Skills", ja: "スキル", fr: "Compétences", de: "Fertigkeiten", es: "Habilidades" },
         categoryTerm: { it: "Tipo", en: "Type", ja: "タイプ", fr: "Type", de: "Typ", es: "Tipo" },
       },
+      characterRoles: TSR_ROLES,
+      characterRaces: TSR_RACES,
       nationTerm: { it: "Nazione / Regione", en: "Nation / Region", ja: "国 / 地方", fr: "Nation / Région", de: "Nation / Region", es: "Nación / Región" },
       factionsTerm: { it: "Fazioni & Organizzazioni", en: "Factions & Organizations", ja: "勢力と組織", fr: "Factions & Organisations", de: "Fraktionen & Organisationen", es: "Facciones y organizaciones" },
       placesTerm: { it: "luoghi", en: "places", ja: "場所", fr: "lieux", de: "Orte", es: "lugares" },
