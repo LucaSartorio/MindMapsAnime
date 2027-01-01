@@ -16,12 +16,14 @@ check, a release, or anything about canonical/hreflang/sitemap/titles/links in t
 sitemap, duplicate titles, broken links, the prerender per-language summary) is reported as
 `not verified — needs FULL`, never as verified or absent.
 
-1. **Facts from the repo** (no Google data unless the owner provides an export path in the arguments):
-   - `npm run data:coverage -- <world>` → thin pages per category, orphans;
-   - `npm run i18n:status` + `translatedLocales` in `worlds.ts` → pages blocked from /es /fr indexing;
+1. **Facts from the repo** (no Google data unless the owner provides an export path in the arguments; `<slug>` /
+   `<urlSlug>` come from `src/data/worlds.ts`, titles are rejected):
+   - `npm run data:coverage -- <slug>` → thin pages per category, orphans;
+   - `npm run i18n:status` (es; fr: `-- --locale fr`) + `translatedLocales` in `worlds.ts` → pages blocked from /es
+     /fr indexing;
    - `npm run test:seo`; then `npm run build` → `seo:check` output (canonical, hreflang, duplicate titles, broken
      links), prerender per-language indexable summary;
-   - sample `dist/<lang>/<world>/...` HTML (grep `<title>`, `rel="canonical"`, `hreflang`) only for suspicious pages;
+   - sample `dist/<lang>/<urlSlug>/...` HTML (grep `<title>`, `rel="canonical"`, `hreflang`) only for suspicious pages;
    - `[baseline]` lines of `seo:check` (mass changes vs `scripts/seo-baseline.json`): a regression is a verified issue.
 2. **If an export (CSV or folder) is given**: `npm run seo:gsc -- <path> [--split YYYY-MM-DD] --out <scratch>/gsc.md`
    (Compare-mode UI exports in it/en, or API/BigQuery rows), then rank with its real impressions/clicks/positions:

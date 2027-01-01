@@ -24,6 +24,7 @@ You verify AniMapVerse changes. Read `.claude/rules/testing.md` first if it is n
   `perf:budget` is blocking (end of `build`); `perf:interactions` and Lighthouse are measurements, never gates:
   procedure in skill `optimize-performance`, reports in `docs/performance/`.
 - A11y: `npm run preview:static` then `npm run audit:a11y` / `npm run audit:contrast` with `BASE=http://localhost:4173`.
+- Before handing back, stop the servers you started, by PID (a `smoke` can leave `serve-static` alive on port 4188).
 - Redesign V15 visual QA: follow `.claude/skills/redesign-animapverse/references/visual-qa.md` (matrix, both
   themes, contact sheets, no unseen approvals); compare with the dated M1 baseline on its documented fingerprints,
   budgets as delta vs M1 measured values (never relaxed); tell pre-existing from environmental anomalies; never commit
