@@ -79,6 +79,8 @@ Levels: (1) Central World; (2) Great Forest of Jura; (3) city of Rimuru.
 | 10 | routes, secondary chars, portraits | done | hand-written routes 4 (28 steps), portraits 82, drawings for every skill, faction, place, arc and nation | S18, S19, S4 | other main characters get a derived journey; 12 characters without a documented look keep the neutral drawing |
 | 11 | translations | done (it/en/es/fr) | 2,159 texts per language, 0 missing (2,085 in the overlay, 74 labels in `worlds.ts`/`config.ts`) | S21, S22 | `{ it, en }` in the dataset; es/fr as overlays (`src/data/tensura/i18n/`), loaders in `registry.ts`, `translatedLocales: ['es', 'fr']`; glossary in `docs/I18N.md` |
 | 12 | publication gate | done | 251 slugs frozen (`slugs.ts`); 1128 prerendered pages in it/en/es/fr (282 per language, 21 of them canonicalized to another page); 1044 URLs in `sitemap-reincarnated-as-a-slime.xml` (261 per language) | (this commit) | owner approval 2027-01-01 ("Pubblica Tensura"). `status: 'available'`, published description in 6 UI languages, What's new entry, `comingSoonArt.ts` entry removed; `seo:slugs` + `i18n:index` (es/fr 0/272 untranslated); `social:catalog` + `social:schema` → `social:validate` 474/474; `seo:baseline` rewritten; `smoke` 100/100 (its What's new date now comes from `updates.ts`). The long English title exposed a gap in the social engine: hooks and CTAs were limited in characters but not in speaking time (`MAX_HOOK_SECONDS`, `MAX_CTA_SECONDS` in `config/defaults.ts`) |
+| E1 | enrichment: map and placement | done | nations 16 → 17, events without a place 32 → 13 (the rest happen in no mapped place), places without events 7 → 3 | S23, S4 | south of the world map redrawn on attested borders; journeys' steps rechecked |
+| E2 | enrichment: missing characters and battle outcomes | done | characters 103 → 141, events 122 → 133, battles with an outcome 31 → 54 | S2, S4, S17, S23 | `charactersWest.ts`, `charactersRetinues.ts`, `eventsExtra.ts`; memberships in the factions, 3 new family links |
 
 ## Sources
 
@@ -162,6 +164,9 @@ Not reachable: Fandom (search summaries only), Wikipedia (ja) answered HTTP 429 
 | (vol. 23) | name of the merged being ("Ruvelge") | S15, S17 | omitted | no official spelling |
 | (portraits) | Michael, Feldway and ten others | — | no documented look | neutral drawing on purpose |
 | (Jistav, Fulbrosia, Forgotten Dragon) | position | S23 | verified | borders stated country by country |
+| evt-tsr-obela-joins-milim | "Obela" among the lords of the last Walpurgis | S17 | rejected | S23: she reaches Milim only after the break with Feldway |
+| evt-tsr-frey-becomes-queen | who loses the duel | S23 | left out | the previous queen has no name: no battle outcome recorded |
+| nation-tsr-ulgracia | system of government | S23 | verified | democratic republic that trades with Thalion |
 
 ## Open issues
 
@@ -178,5 +183,5 @@ Not reachable: Fandom (search summaries only), Wikipedia (ja) answered HTTP 429 
 - World artwork supplied by the owner on 2027-01-01: 5 AVIF variants in `src/assets/worlds/art/tensura/`, used by the landing page
   and, once published, by the home (hero, card, portal, Discover). Provenance row in `src/assets/worlds/art/README.md`: **tool,
   generation date, prompt summary and terms still to be filled in by the owner**; it shows recognisable elements (slime, dragon).
-- Named in the sources but without an entry: Edward, Razul, Maria, Glenda, Johann, Gaban, Elric, Girard, Venom, Charys, Takt,
-  Kaede, Dagruel's sons, Gobzo, Haruna, Tiss, Jinrai, Gaiye, Saare.
+- Named in the sources but without an entry (no attested event, or a walk-on part): Girard, Takt, Dagruel's three sons, Haruna, Tiss,
+  Gaiye, Hermes, Gobwa, Kanzas, Cornu, Arios, Mai Furuki, the officers of the insectors.

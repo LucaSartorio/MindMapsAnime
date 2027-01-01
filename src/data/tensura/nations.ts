@@ -173,12 +173,12 @@ export const tsrNations: Nation[] = [
     japaneseName: 'ウルグレイシア共和国',
     type: 'minor_nation',
     description: {
-      it: "Piccola repubblica pacifica sulla punta meridionale del continente, sotto Thalion. Nel suo estremo nord si trova l'ingresso della Dimora degli Spiriti.",
-      en: 'A small, peaceful republic at the southern tip of the continent, below Thalion. The entrance to the Dwelling of the Spirits lies in its far north.',
+      it: "Piccola repubblica democratica e pacifica sulla punta meridionale del continente, sotto Thalion, con cui commercia. Nel suo estremo nord si trova l'ingresso della Dimora degli Spiriti.",
+      en: 'A small, democratic and peaceful republic at the southern tip of the continent, below Thalion, with which it trades. The entrance to the Dwelling of the Spirits lies in its far north.',
     },
     descriptionLong: {
-      it: "Conta meno di dieci milioni di abitanti e vive degli scambi con Thalion. Non aderisce al Concilio dell'Ovest e sfugge all'influenza della Chiesa Sacra Occidentale, perciò ha pochi rapporti diretti con le altre nazioni occidentali. Sul suo territorio vive un gran numero di spiriti: è qui che Rimuru accompagna i cinque bambini di Ingrassia per salvarli.",
-      en: 'It has fewer than ten million inhabitants and lives on trade with Thalion. It does not belong to the Council of the West and lies outside the influence of the Western Holy Church, so it has few direct ties with the other Western Nations. A great number of spirits dwell on its land: this is where Rimuru brings the five children of Ingrassia to save them.',
+      it: "Conta meno di dieci milioni di abitanti. Non aderisce al Concilio dell'Ovest e sfugge all'influenza della Chiesa Sacra Occidentale, perciò ha pochi rapporti diretti con le altre nazioni occidentali. Sul suo territorio vive un gran numero di spiriti: è qui che Rimuru accompagna i cinque bambini di Ingrassia per salvarli.",
+      en: 'It has fewer than ten million inhabitants. It does not belong to the Council of the West and lies outside the influence of the Western Holy Church, so it has few direct ties with the other Western Nations. A great number of spirits dwell on its land: this is where Rimuru brings the five children of Ingrassia to save them.',
     },
     color: '#3f8a8f',
     tags: ['spiriti', 'ramiris'],

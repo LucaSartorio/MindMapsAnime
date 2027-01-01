@@ -13,8 +13,11 @@ import { tsrNations } from './nations';
 import { tsrBoundaries } from './boundaries';
 import { tsrLocations } from './locations';
 import { tsrCharactersNovel } from './charactersNovel';
+import { tsrCharactersWest } from './charactersWest';
+import { tsrCharactersRetinues } from './charactersRetinues';
 import { tsrArcsNovel } from './arcsNovel';
 import { tsrEventsNovel } from './eventsNovel';
+import { tsrEventsExtra } from './eventsExtra';
 import { tsrFactions } from './factions';
 import { tsrStructure } from './structure';
 import { tsrFamily } from './family';
@@ -31,7 +34,7 @@ import { withEventTags } from '../shared/eventTagKit';
 const tensura = animeWorlds.find((w) => w.slug === 'tensura')!;
 
 // Eventi in ordine cronologico della storia (`order`); gli `eventIds` degli archi sono derivati da qui.
-const events: TimelineEvent[] = applyBattles([...tsrEventsEarly, ...tsrEventsLate, ...tsrEventsNovel], tsrBattles).sort((a, b) => a.order - b.order);
+const events: TimelineEvent[] = applyBattles([...tsrEventsEarly, ...tsrEventsLate, ...tsrEventsNovel, ...tsrEventsExtra], tsrBattles).sort((a, b) => a.order - b.order);
 
 // Le abilità dichiarano i propri utilizzatori: la scheda del personaggio le riceve in `jutsuIds`.
 const characters: Character[] = [
@@ -39,6 +42,8 @@ const characters: Character[] = [
   ...tsrCharactersDemonLords,
   ...tsrCharactersPeople,
   ...tsrCharactersNovel,
+  ...tsrCharactersWest,
+  ...tsrCharactersRetinues,
 ].map((c) => {
   const derived = tsrAbilities.filter((a) => a.characterIds?.includes(c.id)).map((a) => a.id);
   const jutsuIds = [...new Set([...(c.jutsuIds ?? []), ...derived])];
@@ -76,14 +81,14 @@ const nations: Nation[] = tsrNations.map((n) => ({
 }));
 
 /**
- * Dataset That Time I Got Reincarnated as a Slime — in costruzione (`status: 'coming_soon'` in
- * `worlds.ts`): privato ovunque, ma già controllato da `validate:data` e `validate:i18n`.
+ * Dataset That Time I Got Reincarnated as a Slime, pubblicato (`status: 'available'` in `worlds.ts`) anche in
+ * spagnolo e francese: chi cambia un testo aggiorna nello stesso giro gli overlay (`i18n/`).
  *
  * Perimetro canonico: il manga (storia Fuse, disegni Taiki Kawakami, Kodansha, dal 2015, in corso),
  * di cui `mangaChapters` usa la numerazione, più la light novel (23 volumi, conclusa) per la parte che
  * il manga non ha ancora raggiunto, segnata `canonStatus: 'novel'`; le scene originali dell'anime `anime_only`; i film `movie`.
  *
- * Il mondo si costruisce a batch verificati (`/add-anime-world`): stato, fonti e ledger in
+ * Il mondo cresce a batch verificati (`/enrich-anime-world`): stato, fonti e ledger in
  * `docs/world-pipeline/tensura.md`.
  * Prefisso degli id: `tsr` (`char-tsr-…`, `loc-tsr-…`, `evt-tsr-…`, `arc-tsr-…`, `faction-tsr-…`).
  */
