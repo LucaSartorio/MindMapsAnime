@@ -292,7 +292,8 @@ export const tensuraSlugs: SeoSlugLock = {
       "nation-tsr-lubelius": "holy-empire-of-lubelius",
       "nation-tsr-siltrosso": "kingdom-of-siltrosso",
       "nation-tsr-tempest": "jura-tempest-federation",
-      "nation-tsr-thalion": "sorcerous-dynasty-of-thalion"
+      "nation-tsr-thalion": "sorcerous-dynasty-of-thalion",
+      "nation-tsr-ulgracia": "republic-of-ulgracia"
     }
   },
   "redirects": {}

@@ -40,7 +40,7 @@
 
 | place | stated position | source |
 |---|---|---|
-| three continents | Magic Continent (largest), Ice Continent (north; Guy), El Dorado (across the sea; Leon) | S2, S7 |
+| three continents | Magic Continent (largest), Ice Continent (north; Guy), El Dorado (across the sea, to the south-west; Leon) | S2, S7, S23 |
 | Great Forest of Jura | centre of the Central World | S2 |
 | Dwargon | north of Jura, inside the Canaat Mountains, in the north of the continent | S2, S7 |
 | Blumund | due west of Jura, on its border; neighbours Falmuth | S2, S7 |
@@ -52,7 +52,10 @@
 | Thalion / Sarion | south-west of Jura, beyond a mountain range | S7 |
 | Eurazania | south of Jura | S2, S7 |
 | Eastern Empire | north-east of the continent | S7 |
-| Fulbrosia, Forgotten Dragon, Jistav | demon-lord lands later merged under Milim; **no stated direction** | S2, S7 → needs_verification |
+| Fulbrosia | south of Jura beyond the Kusha Mountains; sea to the west, Eurazania to the east | S23 |
+| City of the Forgotten Dragon | south of Jura, between Eurazania (west) and Jistav (east) | S23 |
+| Jistav | borders Jura, the Forgotten Dragon and the Eastern Empire, with steep mountains towards the Empire | S23 |
+| Ulgracia | borders Thalion; southern tip of the central continent; entrance of the Dwelling of the Spirits in its far north | S23 |
 | Raja (film) | west of Tempest | S2 |
 | Coleus (anime) | far west, between the Western Nations and the Barren Lands | S2 |
 | Rimuru city | near the cave where Veldora was sealed; ~4 km square; 4 districts on crossing avenues, government building in the north centre, south-east = leisure district with arena and labyrinth | S7 |
@@ -103,9 +106,10 @@ Levels: (1) Central World; (2) Great Forest of Jura; (3) city of Rimuru.
 | S19 | mystiqora.com (?p=22970), anibase (Misery, Rain, Zegion) | community | look of Velgrynd, Raine, Misery, Zegion | search result summaries |
 | S20 | Google Books "common terms" of vol. 15, 18, 19, 20 | publisher text | spelling of Veldanava, Zegion, Zeranus, Gadora, Kondo, Obela, Zarario, Pico, Garasha | search view |
 | S21 | ludum.fr, mollat.com (Kurokawa blurbs of the French volumes), fr.wikipedia, fr.vikidia, manga-news.com | publisher texts on retailer pages + secondary | French names and terms (batch 11) | blurbs quoted by the shops, edition not read |
+| S23 | Wikipedia (ja) 転生したらスライムだった件, full article (characters, countries, organisations, terms, plot), cites light novel 1-20 and guidebooks 8.5 and 13.5 volume by volume | encyclopedia | borders, populations, volume names, secondary characters, second source for vol. 12-20 | full wikitext, read on 2027-01-01 |
 | S22 | es.wikipedia, bookish.org (Norma Editorial blurb) | secondary + publisher text | Spanish title and terms (batch 11) | edition not read |
 
-Not reachable: Fandom (search summaries only), Wikipedia (ja) (HTTP 429, retry later).
+Not reachable: Fandom (search summaries only), Wikipedia (ja) answered HTTP 429 at first and was read later (S23).
 
 ## Ledger (significant claims only)
 
@@ -114,7 +118,9 @@ Not reachable: Fandom (search summaries only), Wikipedia (ja) (HTTP 429, retry l
 | world | the manga ended with vol. 32 | S10 | rejected | corrected by ANN: "latest", not "final"; vol. 33-34 listed in S3 |
 | char-tsr-mariabel-rozzo | killed by Yuuki, who takes her Greed skill | S4 ep. 82 | verified | S2 not yet cross-checked |
 | (map) | the web novel has a map by the author (part 47) | S6 | not used | image not opened (no official map may be copied); only its text notes: eastern entrance of Dwargon on the Empire's border, lizardmen dwelling under the mountains |
-| loc-tsr-dwelling-of-the-spirits | inside the Great Forest of Jura | S2 | needs_verification | S4 ep. 21: even the dryads no longer know the entrance; the exact spot is indicative |
+| loc-tsr-dwelling-of-the-spirits | inside the Great Forest of Jura, or in the republic of Ulgracia | S2 vs S23 (guidebook 8.5), anibase (es) | S23 followed | moved to the world level, far north of Ulgracia; S4 ep. 21: even the dryads no longer know the entrance |
+| nation-tsr-ulgracia | Latin spelling of ウルグレイシア | anibase (es): "Ulgracia" | single source | |
+| nation-tsr-el-dorado | direction across the sea | S23: demon-lord lands on the northern continent and on the south-western one | verified | moved from the south-east to the south-west |
 | char-tsr-roy-valentine | emperor of Lubelius | S2 (Roy) vs S2 (Louis), S4 ep. 48, 50 | rejected | Louis is emperor, Roy the puppet demon lord |
 | char-tsr-kagali | leader of the Moderate Harlequin Alliance | S4 ep. 38, S2 (Kagali) vs S2 (Clayman) | verified | Kagali founder and president, Clayman a leading member |
 | char-tsr-footman / gelmud | who led the orcs against the ogre village | S4 ep. 10 (Gelmud) vs S2 (Footman) | disputed | characters leave it out |
@@ -126,7 +132,7 @@ Not reachable: Fandom (search summaries only), Wikipedia (ja) (HTTP 429, retry l
 | char-tsr-geld | High Orc or Orc King | S2 vs S4 ep. 15 | S4 followed | |
 | char-tsr-kurobe | appears only in the spin-off manga | S2 vs S4 ep. 10, 62, 75, 84 | rejected | |
 | char-tsr-veldora-tempest | four or five True Dragons | S2, S4 ep. 83 | disputed | "one of the True Dragons" |
-| evt-tsr-clayman-army-crushed | fought in Eurazania or in Milim's domain | S4 ep. 43 vs 45 | disputed | no location |
+| evt-tsr-clayman-army-crushed | fought in Eurazania or in Milim's domain | S4 ep. 43 vs 45, S23 (vol. 6: battlefield in Eurazania) | S23 followed | placed in Eurazania |
 | evt-tsr-paladins-march-on-tempest | Leonard follows Hinata or leads a separate force | S2 vs S4 ep. 55 | S4 followed | |
 | evt-tsr-attack-on-tempest | Shogo kills Shion | S2 | single source | S4 does not name the killer |
 | evt-tsr-milim-loses-her-dragon | the nation that killed the dragon is the elven capital | S4 ep. 81 vs 83 | needs_verification | wording kept to what each episode says |
@@ -155,13 +161,13 @@ Not reachable: Fandom (search summaries only), Wikipedia (ja) (HTTP 429, retry l
 | char-tsr-veldanava | absorbed by Ivalage; final fate | S15, S17 | needs_verification | |
 | (vol. 23) | name of the merged being ("Ruvelge") | S15, S17 | omitted | no official spelling |
 | (portraits) | Michael, Feldway and ten others | — | no documented look | neutral drawing on purpose |
-| (Jistav, Fulbrosia, Forgotten Dragon) | position | — | unknown | no direction in the sources read |
+| (Jistav, Fulbrosia, Forgotten Dragon) | position | S23 | verified | borders stated country by country |
 
 ## Open issues
 
-- Rule for the map: a place is `needs_verification` (hidden by default) when no source gives its direction: Fulbrosia, Jistav,
-  Forgotten Dragon, Dwelling of the Spirits, plus Dhamargania (Latin spelling). Where the area is attested but the spot is
-  not (ogre village, Lizardmen's Domain, tengu village, Ice Continent, Amrita) the text says so and the place is `verified`.
+- Rule for the map: a place is `needs_verification` (hidden by default) when no source gives its direction; today no place is.
+  Where the area is attested but the spot is not (ogre village, Lizardmen's Domain, tengu village, Ice Continent, Amrita) the
+  text says so and the place is `verified`.
 - `metadata` in `worlds.ts` names the light novel (Fuse, Mitz Vah, Micro Magazine, 2014); the manga is drawn by Taiki Kawakami
   (Kodansha, 2015).
 - Publication rehearsed in an isolated copy (status `available`, slugs generated there): it exposed 21 missing tag labels and a

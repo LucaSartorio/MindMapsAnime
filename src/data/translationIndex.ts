@@ -108,12 +108,16 @@ export const TRANSLATION_GAPS: TranslationGapIndex = {
   },
   "tensura": {
     "es": {
-      "entities": 272,
-      "gaps": []
+      "entities": 271,
+      "gaps": [
+        "regions:nation-tsr-ulgracia"
+      ]
     },
     "fr": {
-      "entities": 272,
-      "gaps": []
+      "entities": 271,
+      "gaps": [
+        "regions:nation-tsr-ulgracia"
+      ]
     }
   }
 };
