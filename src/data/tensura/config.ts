@@ -62,5 +62,19 @@ export const TSR_RACES: LabeledOption[] = [
   { id: 'tengu', label: { it: 'Tengu', en: 'Tengu', fr: 'Tengu', de: 'Tengu', es: 'Tengu', ja: '天狗' } },
   { id: 'fox_demon', label: { it: 'Demone volpe', en: 'Fox demon', fr: 'Démon renard', de: 'Fuchsdämon', es: 'Demonio zorro', ja: '妖狐' } },
   { id: 'arch_doll', label: { it: 'Arch Doll', en: 'Arch Doll', fr: 'Arch Doll', de: 'Arch Doll', es: 'Arch Doll', ja: '魔将人形' } },
+  { id: 'mystic', label: { it: 'Mystic', en: 'Mystic', fr: 'Mystique', de: 'Mystic', es: 'Místico', ja: '妖魔族' } },
+  { id: 'insector', label: { it: 'Insector', en: 'Insector', fr: 'Insectoïde', de: 'Insektoid', es: 'Insectoide', ja: '蟲型魔人' } },
+  { id: 'cryptid', label: { it: 'Criptide', en: 'Cryptid', fr: 'Cryptide', de: 'Kryptid', es: 'Críptido', ja: '幻獣族' } },
+  { id: 'manas', label: { it: 'Manas', en: 'Manas', fr: 'Manas', de: 'Manas', es: 'Manas', ja: '神智核' } },
   { id: 'wight', label: { it: 'Wight', en: 'Wight', fr: 'Wight', de: 'Wight', es: 'Wight', ja: '死霊' } },
+];
+
+/** Categorie di `Jutsu.type` (termine UI «Abilità»). Le lingue diverse da it/en sono traduzioni descrittive. */
+export const TSR_ABILITY_CATEGORIES: LabeledOption[] = [
+  { id: 'unique_skill', label: { it: 'Abilità uniche', en: 'Unique Skills', fr: 'Compétences uniques', de: 'Einzigartige Fähigkeiten', es: 'Habilidades únicas', ja: 'ユニークスキル' } },
+  { id: 'ultimate_skill', label: { it: 'Abilità supreme', en: 'Ultimate Skills', fr: 'Compétences ultimes', de: 'Ultimative Fähigkeiten', es: 'Habilidades definitivas', ja: '究極能力' } },
+  { id: 'extra_skill', label: { it: 'Abilità extra e doti innate', en: 'Extra Skills and innate traits', fr: 'Compétences extra et innées', de: 'Extra- und angeborene Fähigkeiten', es: 'Habilidades extra e innatas', ja: 'エクストラスキル・固有能力' } },
+  { id: 'magic', label: { it: 'Magia', en: 'Magic', fr: 'Magie', de: 'Magie', es: 'Magia', ja: '魔法' } },
+  { id: 'art', label: { it: 'Arti di combattimento', en: 'Combat arts', fr: 'Arts de combat', de: 'Kampfkünste', es: 'Artes de combate', ja: '技術（アーツ）' } },
+  { id: 'magic_item', label: { it: 'Oggetti magici', en: 'Magic items', fr: 'Objets magiques', de: 'Magische Gegenstände', es: 'Objetos mágicos', ja: '魔法道具' } },
 ];

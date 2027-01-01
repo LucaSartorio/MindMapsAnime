@@ -1,4 +1,4 @@
-import type { Location, Nation, StoryArc, TimelineEvent, WorldDataset } from '@/types';
+import type { Character, Location, Nation, StoryArc, TimelineEvent, WorldDataset } from '@/types';
 import { animeWorlds } from '@/data/worlds';
 import { tsrAssets } from './assets';
 import { tsrMapLevels } from './mapLevels';
@@ -11,18 +11,56 @@ import { tsrEventsLate } from './eventsLate';
 import { tsrNations } from './nations';
 import { tsrBoundaries } from './boundaries';
 import { tsrLocations } from './locations';
+import { tsrCharactersNovel } from './charactersNovel';
+import { tsrArcsNovel } from './arcsNovel';
+import { tsrEventsNovel } from './eventsNovel';
+import { tsrFactions } from './factions';
+import { tsrStructure } from './structure';
+import { tsrFamily } from './family';
+import { tsrBattles } from './battles';
+import { tsrTournaments } from './tournaments';
+import { tsrAbilities } from './abilities';
+import { tsrMarkerTags } from './markerTags';
+import { withFactionExtras } from '../shared/factionKit';
+import { withFamily } from '../shared/familyKit';
+import { applyBattles } from '../shared/battleKit';
+import { withEventTags } from '../shared/eventTagKit';
 
 const tensura = animeWorlds.find((w) => w.slug === 'tensura')!;
 
 // Eventi in ordine cronologico della storia (`order`); gli `eventIds` degli archi sono derivati da qui.
-const events: TimelineEvent[] = [...tsrEventsEarly, ...tsrEventsLate].sort((a, b) => a.order - b.order);
+const events: TimelineEvent[] = applyBattles([...tsrEventsEarly, ...tsrEventsLate, ...tsrEventsNovel], tsrBattles).sort((a, b) => a.order - b.order);
 
-const arcs: StoryArc[] = tsrArcs.map((arc) => ({
-  ...arc,
-  eventIds: events.filter((e) => e.arcId === arc.id).map((e) => e.id),
-}));
+// Le abilità dichiarano i propri utilizzatori: la scheda del personaggio le riceve in `jutsuIds`.
+const characters: Character[] = [
+  ...tsrCharactersTempest,
+  ...tsrCharactersDemonLords,
+  ...tsrCharactersPeople,
+  ...tsrCharactersNovel,
+].map((c) => {
+  const derived = tsrAbilities.filter((a) => a.characterIds?.includes(c.id)).map((a) => a.id);
+  const jutsuIds = [...new Set([...(c.jutsuIds ?? []), ...derived])];
+  // L'appartenenza è dichiarata una volta sola, nelle fazioni.
+  const factionIds = tsrFactions.filter((f) => f.characterIds?.includes(c.id)).map((f) => f.id);
+  return { ...c, ...(jutsuIds.length ? { jutsuIds } : {}), ...(factionIds.length ? { factionIds } : {}) };
+});
 
-// `eventIds` dei luoghi e `relatedLocationIds` delle nazioni sono derivati: una sola fonte di verità.
+const uniq = (ids: (string | undefined)[]) => [...new Set(ids.filter((id): id is string => !!id))];
+
+// Luoghi e nazioni di un arco: quelli dichiarati più quelli dei suoi eventi.
+const arcs: StoryArc[] = [...tsrArcs, ...tsrArcsNovel].map((arc) => {
+  const own = events.filter((e) => e.arcId === arc.id);
+  const locationIds = uniq([...(arc.locationIds ?? []), ...own.flatMap((e) => [e.locationId, ...(e.locationIds ?? [])])]);
+  const nationOf = (id: string) => tsrLocations.find((l) => l.id === id)?.nationId;
+  return {
+    ...arc,
+    eventIds: own.map((e) => e.id),
+    locationIds,
+    nationIds: uniq([...(arc.nationIds ?? []), ...locationIds.map(nationOf)]),
+  };
+});
+
+// `eventIds` dei luoghi e i collegamenti delle nazioni sono derivati: una sola fonte di verità.
 const locations: Location[] = tsrLocations.map((l) => ({
   ...l,
   eventIds: events.filter((e) => e.locationId === l.id || e.locationIds?.includes(l.id)).map((e) => e.id),
@@ -31,6 +69,8 @@ const locations: Location[] = tsrLocations.map((l) => ({
 const nations: Nation[] = tsrNations.map((n) => ({
   ...n,
   relatedLocationIds: tsrLocations.filter((l) => l.nationId === n.id).map((l) => l.id),
+  relatedEventIds: events.filter((e) => e.nationIds?.includes(n.id)).map((e) => e.id),
+  relatedArcIds: uniq(events.filter((e) => e.nationIds?.includes(n.id)).map((e) => e.arcId)),
 }));
 
 /**
@@ -38,24 +78,30 @@ const nations: Nation[] = tsrNations.map((n) => ({
  * `worlds.ts`): privato ovunque, ma già controllato da `validate:data` e `validate:i18n`.
  *
  * Perimetro canonico: il manga (storia Fuse, disegni Taiki Kawakami, Kodansha, dal 2015, in corso),
- * di cui `mangaChapters` usa la numerazione. Ciò che esiste solo nella light novel è
- * `canonStatus: 'novel'`; le scene originali dell'anime `anime_only`; i film `movie`.
+ * di cui `mangaChapters` usa la numerazione, più la light novel (23 volumi, conclusa) per la parte che
+ * il manga non ha ancora raggiunto, segnata `canonStatus: 'novel'`; le scene originali dell'anime `anime_only`; i film `movie`.
  *
  * Il mondo si costruisce a batch verificati (`/add-anime-world`): stato, fonti e ledger in
  * `docs/world-pipeline/tensura.md`.
  * Prefisso degli id: `tsr` (`char-tsr-…`, `loc-tsr-…`, `evt-tsr-…`, `arc-tsr-…`, `faction-tsr-…`).
  */
-export const tensuraDataset: WorldDataset = {
+const tsrBaseDataset: WorldDataset = {
   world: tensura,
   mapLevels: tsrMapLevels,
   nations,
   boundaries: tsrBoundaries,
   locations,
-  characters: [...tsrCharactersTempest, ...tsrCharactersDemonLords, ...tsrCharactersPeople],
-  factions: [],
+  characters,
+  factions: tsrFactions,
   arcs,
   events,
   routes: [],
-  jutsu: [],
+  jutsu: tsrAbilities,
+  tournaments: tsrTournaments,
   assets: tsrAssets,
 };
+
+export const tensuraDataset: WorldDataset = withEventTags(
+  withFactionExtras(withFamily(tsrBaseDataset, tsrFamily, 'char-tsr-'), tsrStructure),
+  tsrMarkerTags,
+);

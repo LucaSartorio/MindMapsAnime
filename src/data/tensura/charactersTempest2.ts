@@ -250,8 +250,8 @@ export const tsrCharactersTempestMembers: Character[] = [
       en: 'The Primordial of White: a demon of noble, refined manners recruited by Diablo.',
     },
     longDescription: {
-      it: "Convincerla è più difficile che per gli altri: Diablo deve abbattere molti dei suoi sottoposti per raggiungerla. Rimuru le dà un corpo e il nome di Testarossa, e lei entra nei Black Numbers. Inviata al Concilio dell'Ovest, sventa il complotto di Johann e costringe Misery a ritirarsi.",
-      en: "She is harder to convince than the others: Diablo has to cut through many of her subordinates to reach her. Rimuru gives her a body and the name Testarossa, and she joins the Black Numbers. Sent to the Council of the West, she foils Johann's plot and makes Misery withdraw.",
+      it: "Convincerla è più difficile che per gli altri: Diablo deve abbattere molti dei suoi sottoposti per raggiungerla. Rimuru le dà un corpo e il nome di Testarossa, e lei entra nei Black Numbers. Inviata al Concilio dell'Ovest, sventa il complotto di Johann e costringe Misery a ritirarsi. Nella light novel infligge con Ultima perdite devastanti all'esercito dell'Impero d'Oriente.",
+      en: "She is harder to convince than the others: Diablo has to cut through many of her subordinates to reach her. Rimuru gives her a body and the name Testarossa, and she joins the Black Numbers. Sent to the Council of the West, she foils Johann's plot and makes Misery withdraw. In the light novel she and Ultima inflict devastating losses on the army of the Eastern Empire.",
     },
     tags: ['tempest', 'demoni-primordiali', 'black-numbers'],
   }),
@@ -277,8 +277,8 @@ export const tsrCharactersTempestMembers: Character[] = [
       en: 'The Primordial of Violet: a demon who loves stirring up trouble but will not have her plans spoiled.',
     },
     longDescription: {
-      it: "Ultima cerca lo scompiglio per divertimento, ma è severissima con i sottoposti che violano i suoi accordi. Diablo la raggiunge mentre punisce alcuni demoni che si sono intromessi nei suoi piani e, nonostante lo scetticismo iniziale, la convince. Ricevuti un corpo e un nome da Rimuru, entra nei Black Numbers e ottiene un incarico presso il Concilio dell'Ovest.",
-      en: "Ultima seeks mayhem for her own amusement, but is extremely strict with subordinates who break her agreements. Diablo finds her while she is punishing some demons who meddled in her plans and, despite her initial scepticism, wins her over. Given a body and a name by Rimuru, she joins the Black Numbers and receives a post at the Council of the West.",
+      it: "Ultima cerca lo scompiglio per divertimento, ma è severissima con i sottoposti che violano i suoi accordi. Diablo la raggiunge mentre punisce alcuni demoni che si sono intromessi nei suoi piani e, nonostante lo scetticismo iniziale, la convince. Ricevuti un corpo e un nome da Rimuru, entra nei Black Numbers e ottiene un incarico presso il Concilio dell'Ovest. Nella light novel combatte in prima linea con Testarossa contro l'esercito dell'Impero d'Oriente.",
+      en: "Ultima seeks mayhem for her own amusement, but is extremely strict with subordinates who break her agreements. Diablo finds her while she is punishing some demons who meddled in her plans and, despite her initial scepticism, wins her over. Given a body and a name by Rimuru, she joins the Black Numbers and receives a post at the Council of the West. In the light novel she fights on the front line with Testarossa against the army of the Eastern Empire.",
     },
     tags: ['tempest', 'demoni-primordiali', 'black-numbers'],
   }),
@@ -298,14 +298,15 @@ export const tsrCharactersTempestMembers: Character[] = [
     relationships: [
       { targetCharacterId: 'char-tsr-rimuru-tempest', label: { it: 'Signore che le dà un corpo e un nome', en: 'Lord who gives her a body and a name' } },
       { targetCharacterId: 'char-tsr-diablo', label: { it: 'Primordiale che la sconfigge e la recluta', en: 'Primordial who defeats and recruits her' } },
+      { targetCharacterId: 'char-tsr-kondo', label: { it: "Avversario che batte in duello", en: "Opponent she beats in a duel" } },
     ],
     shortDescription: {
       it: 'Il Primordiale del Giallo: demone spensierata ed esuberante, piegata da Diablo e passata al servizio di Rimuru.',
       en: "The Primordial of Yellow: a carefree, energetic demon whom Diablo overcomes and brings into Rimuru's service.",
     },
     longDescription: {
-      it: "All'inizio non ha alcun interesse per la proposta di Diablo e vorrebbe anzi abbattere lui e Rimuru. Dopo una sconfitta netta cambia idea. Lo slime le dà un corpo e il nome di Carrera: entra così nei Black Numbers e riceve un incarico presso il Concilio dell'Ovest.",
-      en: "At first she has no interest in Diablo's offer and would rather take down both him and Rimuru. A clear defeat makes her reconsider. The slime gives her a body and the name Carrera: she thus joins the Black Numbers and receives a post at the Council of the West.",
+      it: "All'inizio non ha alcun interesse per la proposta di Diablo e vorrebbe anzi abbattere lui e Rimuru. Dopo una sconfitta netta cambia idea. Lo slime le dà un corpo e il nome di Carrera: entra così nei Black Numbers e riceve un incarico presso il Concilio dell'Ovest. Nella light novel, durante la guerra con l'Impero d'Oriente, batte in duello Kondo risvegliando un'abilità suprema.",
+      en: "At first she has no interest in Diablo's offer and would rather take down both him and Rimuru. A clear defeat makes her reconsider. The slime gives her a body and the name Carrera: she thus joins the Black Numbers and receives a post at the Council of the West. In the light novel, during the war with the Eastern Empire, she beats Kondo in a duel by awakening an ultimate skill.",
     },
     tags: ['tempest', 'demoni-primordiali', 'black-numbers'],
   }),

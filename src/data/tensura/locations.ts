@@ -3,7 +3,8 @@ import type { Location } from '@/types';
 /**
  * Luoghi di That Time I Got Reincarnated as a Slime (batch 4): solo ciò che le fonti nominano come luogo (S2 = Wikipedia
  * en, S4 = trame degli episodi, S7 = Wikipedia zh; `docs/world-pipeline/tensura.md`). Le posizioni sono schematiche: dove
- * nessuna fonte dà una direzione il testo lo dice e il luogo è `needs_verification`.
+ * le fonti danno solo la zona (foresta, monti Kusha) il testo dice che il punto è indicativo; dove non danno nemmeno la
+ * direzione (Fulbrosia, Drago Dimenticato, Jistav, Dimora degli Spiriti) il luogo è `needs_verification`.
  *
  * `x`/`y` li scrive `apply_pins` del generatore `scripts/mapgen/tensura.py` (`PINS_BY_LEVEL`): non modificarle a mano.
  * `eventIds` è derivato dagli eventi in `index.ts`.
@@ -22,7 +23,7 @@ export const tsrLocations: Location[] = [
     id: 'loc-tsr-jura-forest',
     mapLevelId: 'tsr-map-world',
     x: 1012,
-    y: 702,
+    y: 775,
     name: 'Great Forest of Jura',
     localizedName: { it: 'Grande Foresta di Jura', en: 'Great Forest of Jura' },
     type: 'forest',
@@ -45,8 +46,8 @@ export const tsrLocations: Location[] = [
   loc({
     id: 'loc-tsr-dwargon',
     mapLevelId: 'tsr-map-world',
-    x: 988,
-    y: 490,
+    x: 1075,
+    y: 492,
     name: 'Dwargon',
     localizedName: { it: 'Dwargon', en: 'Dwargon' },
     type: 'city',
@@ -68,8 +69,8 @@ export const tsrLocations: Location[] = [
   loc({
     id: 'loc-tsr-blumund',
     mapLevelId: 'tsr-map-world',
-    x: 722,
-    y: 690,
+    x: 745,
+    y: 692,
     name: 'Blumund',
     localizedName: { it: 'Blumund', en: 'Blumund' },
     type: 'nation',
@@ -92,7 +93,7 @@ export const tsrLocations: Location[] = [
     id: 'loc-tsr-falmuth',
     mapLevelId: 'tsr-map-world',
     x: 722,
-    y: 516,
+    y: 505,
     name: 'Falmuth',
     localizedName: { it: 'Falmuth', en: 'Falmuth' },
     type: 'nation',
@@ -114,8 +115,8 @@ export const tsrLocations: Location[] = [
   loc({
     id: 'loc-tsr-ingrassia',
     mapLevelId: 'tsr-map-world',
-    x: 464,
-    y: 630,
+    x: 400,
+    y: 668,
     name: 'Ingrassia',
     localizedName: { it: 'Ingrassia', en: 'Ingrassia' },
     type: 'city',
@@ -137,8 +138,8 @@ export const tsrLocations: Location[] = [
   loc({
     id: 'loc-tsr-freedom-academy',
     mapLevelId: 'tsr-map-world',
-    x: 530,
-    y: 604,
+    x: 545,
+    y: 586,
     name: 'Freedom Academy',
     localizedName: { it: 'Freedom Academy', en: 'Freedom Academy' },
     type: 'training_area',
@@ -160,8 +161,8 @@ export const tsrLocations: Location[] = [
   loc({
     id: 'loc-tsr-siltrosso',
     mapLevelId: 'tsr-map-world',
-    x: 500,
-    y: 438,
+    x: 440,
+    y: 423,
     name: 'Siltrosso',
     localizedName: { it: 'Siltrosso', en: 'Siltrosso' },
     type: 'nation',
@@ -354,7 +355,6 @@ export const tsrLocations: Location[] = [
     importance: 'secondary',
     nationId: 'nation-tsr-jistav',
     boundaryId: 'bnd-tsr-jistav',
-    referenceStatus: 'needs_verification',
     arcIds: ['arc-tsr-council-of-the-west'],
     characterIds: ['char-tsr-kagali', 'char-tsr-mariabel-rozzo', 'char-tsr-yuuki-kagurazaka', 'char-tsr-milim-nava'],
     shortDescription: {
@@ -422,7 +422,6 @@ export const tsrLocations: Location[] = [
     importance: 'secondary',
     nationId: 'nation-tsr-ice-continent',
     boundaryId: 'bnd-tsr-ice-continent',
-    referenceStatus: 'needs_verification',
     characterIds: ['char-tsr-guy-crimson', 'char-tsr-velzard'],
     shortDescription: {
       it: 'La dimora di Guy Crimson, il più antico dei re demoni, fra i ghiacci del nord.',
@@ -492,7 +491,6 @@ export const tsrLocations: Location[] = [
     type: 'ruins',
     importance: 'secondary',
     boundaryId: 'bnd-tsr-ogre-village',
-    referenceStatus: 'needs_verification',
     arcIds: ['arc-tsr-great-forest-turmoil'],
     characterIds: ['char-tsr-benimaru', 'char-tsr-shuna', 'char-tsr-shion', 'char-tsr-souei', 'char-tsr-hakuro', 'char-tsr-kurobe'],
     shortDescription: {
@@ -516,7 +514,6 @@ export const tsrLocations: Location[] = [
     importance: 'main',
     nationId: 'nation-tsr-tempest',
     boundaryId: 'bnd-tsr-lizardmen-domain',
-    referenceStatus: 'needs_verification',
     arcIds: ['arc-tsr-great-forest-turmoil'],
     characterIds: ['char-tsr-abil', 'char-tsr-gabiru', 'char-tsr-souka', 'char-tsr-orc-disaster', 'char-tsr-geld'],
     shortDescription: {
@@ -540,7 +537,6 @@ export const tsrLocations: Location[] = [
     importance: 'secondary',
     nationId: 'nation-tsr-tempest',
     boundaryId: 'bnd-tsr-tengu-mountains',
-    referenceStatus: 'needs_verification',
     arcIds: ['arc-tsr-saint-and-demon', 'arc-tsr-founders-festival'],
     characterIds: ['char-tsr-momiji', 'char-tsr-hakuro', 'char-tsr-benimaru'],
     shortDescription: {

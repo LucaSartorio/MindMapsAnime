@@ -88,6 +88,7 @@ export const tsrEventsLate: TimelineEvent[] = [
     },
     period: P.demonLord,
     arcId: 'arc-tsr-walpurgis',
+    locationId: 'loc-tsr-eurazania',
     nationIds: n('tempest', 'eurazania'),
     characterIds: c('rimuru-tempest', 'great-sage', 'mjurran', 'souei', 'souka', 'benimaru', 'yamza', 'youm', 'diablo'),
     mangaChapters: ['77'],

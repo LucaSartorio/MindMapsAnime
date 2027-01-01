@@ -3,7 +3,7 @@ import { ch } from './characterHelpers';
 
 /**
  * That Time I Got Reincarnated as a Slime · persone delle nazioni umane e naniche: gli ospiti da un altro mondo
- * (Shizue, Hinata, Yuuki, gli allievi), Dwargon, Blumund, Falmuth/Farmenas, Lubelius, Thalion, Seltrosso e i
+ * (Shizue, Hinata, Yuuki, gli allievi), Dwargon, Blumund, Falmuth/Farmenas, Lubelius, Thalion, Siltrosso e i
  * mercanti dell'est. Tempest sta in `charactersTempest.ts`, i Re Demoni in `charactersDemonLords.ts`.
  *
  * Qui non ci sono nazioni, luoghi, fazioni, archi, eventi, abilità né famiglia: arrivano nei batch successivi
@@ -97,12 +97,12 @@ export const tsrCharactersPeople: Character[] = [
       { targetCharacterId: 'char-tsr-damrada', label: { it: "Socio dell'Est nelle sue trame", en: 'Eastern partner in his schemes' } },
     ],
     shortDescription: {
-      it: "Giovane otherworlder dall'aria cordiale, Gran Maestro a Ingrassia: dietro la facciata è il regista di molte delle trame contro Tempest.",
+      it: "Giovane Otherworlder dall'aria cordiale, Gran Maestro a Ingrassia: dietro la facciata è il regista di molte delle trame contro Tempest.",
       en: 'A young, friendly-looking Otherworlder who serves as Grand Master in Ingrassia: behind the facade he is the mind behind many plots against Tempest.',
     },
     longDescription: {
-      it: "Yuuki, un tempo allievo di Shizu, affida a Rimuru la classe dei bambini evocati e si mostra un alleato premuroso. In segreto vuole sprofondare il mondo nel caos per rifondarlo e muove la compagnia dei pagliacci, di cui è il committente, dietro l'armata degli orchi e l'invasione di Falmuth. È immune alle abilità e alla magia grazie all'Anti-skill. Si fa credere soggiogato da Mariabel, la uccide impadronendosi del suo potere e collabora poi con Granville per liberare Chronoa. Quando la situazione gli sfugge di mano si ritira verso est.",
-      en: "Yuuki, once a pupil of Shizu, entrusts the class of summoned children to Rimuru and presents himself as a considerate ally. In secret he wants to plunge the world into chaos in order to remake it, and he is the patron moving the harlequins behind the orc army and Falmuth's invasion. His Anti-skill makes him immune to abilities and magic. He lets Mariabel believe she has enthralled him, kills her while seizing her power and then works with Granville to free Chronoa. When matters slip out of his control he withdraws to the east.",
+      it: "Yuuki, un tempo allievo di Shizu, affida a Rimuru la classe dei bambini evocati e si mostra un alleato premuroso. In segreto vuole sprofondare il mondo nel caos per rifondarlo e muove la compagnia dei pagliacci, di cui è il committente, dietro l'armata degli orchi e l'invasione di Falmuth. È immune alle abilità e alla magia grazie all'Anti-skill. Si fa credere soggiogato da Mariabel, la uccide impadronendosi del suo potere e collabora poi con Granville per liberare Chronoa. Quando la situazione gli sfugge di mano si ritira verso est. Nella light novel risale le gerarchie dell'Impero d'Oriente per usurparne il trono.",
+      en: "Yuuki, once a pupil of Shizu, entrusts the class of summoned children to Rimuru and presents himself as a considerate ally. In secret he wants to plunge the world into chaos in order to remake it, and he is the patron moving the harlequins behind the orc army and Falmuth's invasion. His Anti-skill makes him immune to abilities and magic. He lets Mariabel believe she has enthralled him, kills her while seizing her power and then works with Granville to free Chronoa. When matters slip out of his control he withdraws to the east. In the light novel he climbs the ranks of the Eastern Empire in order to usurp its throne.",
     },
     tags: ['otherworlder', 'ingrassia'],
   }),
@@ -482,7 +482,7 @@ export const tsrCharactersPeople: Character[] = [
       en: "An ancient sorcerer turned majin, pillar of the kingdom of Falmuth and later Diablo's servant.",
     },
     longDescription: {
-      it: "Da secoli al servizio di Falmuth, Razen impiega gli otherworlder di Shogo per i lavori sporchi. Quando l'esercito viene annientato si impossessa del corpo di Shogo, ma Diablo lo sconfigge; piegato e risanato, aiuta a portare Youm sul trono.",
+      it: "Da secoli al servizio di Falmuth, Razen impiega gli Otherworlder di Shogo per i lavori sporchi. Quando l'esercito viene annientato si impossessa del corpo di Shogo, ma Diablo lo sconfigge; piegato e risanato, aiuta a portare Youm sul trono.",
       en: "In Falmuth's service for centuries, Razen employs Shogo's Otherworlders for the dirty work. When the army is wiped out he takes over Shogo's body, but Diablo defeats him; broken and then restored, he helps put Youm on the throne.",
     },
     tags: ['falmuth'],
@@ -505,7 +505,7 @@ export const tsrCharactersPeople: Character[] = [
       { targetCharacterId: 'char-tsr-geld', label: { it: 'Lo travolge nel contrattacco', en: 'Crushes him in the counterattack' } },
     ],
     shortDescription: {
-      it: "Violento otherworlder al servizio di Falmuth, dotato dell'abilità unica Berserker.",
+      it: "Violento Otherworlder al servizio di Falmuth, dotato dell'abilità unica Berserker.",
       en: "A violent Otherworlder in Falmuth's service, wielder of the unique skill Berserker.",
     },
     longDescription: {
@@ -530,7 +530,7 @@ export const tsrCharactersPeople: Character[] = [
       { targetCharacterId: 'char-tsr-gobta', label: { it: "Lo ferisce durante l'assalto", en: 'Wounds him during the assault' } },
     ],
     shortDescription: {
-      it: "Spadaccino otherworlder di Falmuth, la cui abilità Occhio Onniveggente accelera percezione e pensiero.",
+      it: "Spadaccino Otherworlder di Falmuth, la cui abilità Occhio Onniveggente accelera percezione e pensiero.",
       en: 'An Otherworlder swordsman of Falmuth whose All-Seeing Eye skill speeds up his perception and thought.',
     },
     longDescription: {
@@ -789,14 +789,15 @@ export const tsrCharactersPeople: Character[] = [
       { targetCharacterId: 'char-tsr-rimuru-tempest', label: { it: 'Arriva come sfidante e finisce al suo servizio', en: "Arrives as a challenger and ends up in the slime's service" } },
       { targetCharacterId: 'char-tsr-yuuki-kagurazaka', label: { it: 'Gli affida la caccia ai trafficanti di schiavi', en: 'Asks him to take down a slave-trading ring' } },
       { targetCharacterId: 'char-tsr-gobta', label: { it: 'Avversario nella finale del torneo', en: 'Opponent in the tournament final' } },
+      { targetCharacterId: 'char-tsr-velgrynd', label: { it: "Riconosce in lui l’anima di Ludora", en: "Recognises the soul of Ludora in him" } },
     ],
     shortDescription: {
       it: "Otherworlder acclamato come Eroe nelle nazioni occidentali, molto meno sicuro di sé di quanto credano i suoi ammiratori.",
       en: 'An Otherworlder hailed as a Hero across the western nations, far less sure of himself than his admirers believe.',
     },
     longDescription: {
-      it: "Masayuki arriva dal Giappone e si ritrova a guidare una squadra di avventurieri, con una fama da Eroe che cresce a ogni impresa. Smantella l'organizzazione di trafficanti Orthrus e riporta nella Foresta di Jura gli elfi liberati. Spinto dai compagni, accetta di sfidare Rimuru e partecipa al torneo del festival, dove però rinuncia alla finale contro Gobta. Confidato allo slime di non trovarsi a suo agio nel ruolo, passa al suo fianco e suggerisce migliorie per il Dungeon.",
-      en: "Masayuki comes from Japan and finds himself leading a party of adventurers, with a heroic reputation that grows with every deed. He dismantles the Orthrus trafficking ring and brings the freed elves back to the Forest of Jura. Pushed by his companions, he agrees to challenge Rimuru and enters the festival tournament, where he nonetheless forfeits the final against Gobta. Confessing to the slime that he is not at ease in the role, he joins its side and suggests improvements for the Dungeon.",
+      it: "Masayuki arriva dal Giappone e si ritrova a guidare una squadra di avventurieri, con una fama da Eroe che cresce a ogni impresa. Smantella l'organizzazione di trafficanti Orthrus e riporta nella Foresta di Jura gli elfi liberati. Spinto dai compagni, accetta di sfidare Rimuru e partecipa al torneo del festival, dove però rinuncia alla finale contro Gobta. Confidato allo slime di non trovarsi a suo agio nel ruolo, passa al suo fianco e suggerisce migliorie per il Dungeon. Nella light novel si scopre che porta in sé l'anima dell'imperatore Ludora, e dopo la guerra sale al trono dell'Impero d'Oriente.",
+      en: "Masayuki comes from Japan and finds himself leading a party of adventurers, with a heroic reputation that grows with every deed. He dismantles the Orthrus trafficking ring and brings the freed elves back to the Forest of Jura. Pushed by his companions, he agrees to challenge Rimuru and enters the festival tournament, where he nonetheless forfeits the final against Gobta. Confessing to the slime that he is not at ease in the role, he joins its side and suggests improvements for the Dungeon. In the light novel he turns out to carry the soul of Emperor Ludora, and after the war he takes the throne of the Eastern Empire.",
     },
     tags: ['otherworlder', 'avventurieri'],
   }),
@@ -825,8 +826,8 @@ export const tsrCharactersPeople: Character[] = [
       en: 'Patriarch of the Rozzo family and an ancient Hero who, as the Luminary Gran, drives the plots against Tempest.',
     },
     longDescription: {
-      it: "Granville è il capo della famiglia Rozzo di Seltrosso e ha fondato il Concilio dell'Ovest, che controlla attraverso i Cinque Anziani. In segreto è anche Gran, il Luminare del Sole: un tempo Eroe e alleato di Luminous, ha giurato alla moglie Maria in punto di morte di proteggere l'umanità. Manovra i Sette Luminari contro Hinata e Rimuru e, fallito il colpo, si finge morto. Dopo la perdita di Mariabel assale Lubelius, assorbe il corpo di Maria per tornare giovane e scatena il risveglio di Chronoa. Sconfitto da Luminous, muore augurandosi che l'umanità venga comunque protetta.",
-      en: "Granville heads the Rozzo family of Seltrosso and founded the Council of the West, which he controls through the Five Elders. In secret he is also Gran, Luminary of the Sun: once a Hero and an ally of Luminous, he promised his dying wife Maria that he would protect humanity. He steers the Seven Luminaries against Hinata and Rimuru and, when the blow fails, lets himself be thought dead. After losing Mariabel he attacks Lubelius, absorbs Maria's body to regain his youth and triggers the awakening of Chronoa. Defeated by Luminous, he dies still hoping that humanity will be protected.",
+      it: "Granville è il capo della famiglia Rozzo di Siltrosso e ha fondato il Concilio dell'Ovest, che controlla attraverso i Cinque Anziani. In segreto è anche Gran, il Luminare del Sole: un tempo Eroe e alleato di Luminous, ha giurato alla moglie Maria in punto di morte di proteggere l'umanità. Manovra i Sette Luminari contro Hinata e Rimuru e, fallito il colpo, si finge morto. Dopo la perdita di Mariabel assale Lubelius, assorbe il corpo di Maria per tornare giovane e scatena il risveglio di Chronoa. Sconfitto da Luminous, muore augurandosi che l'umanità venga comunque protetta.",
+      en: "Granville heads the Rozzo family of Siltrosso and founded the Council of the West, which he controls through the Five Elders. In secret he is also Gran, Luminary of the Sun: once a Hero and an ally of Luminous, he promised his dying wife Maria that he would protect humanity. He steers the Seven Luminaries against Hinata and Rimuru and, when the blow fails, lets himself be thought dead. After losing Mariabel he attacks Lubelius, absorbs Maria's body to regain his youth and triggers the awakening of Chronoa. Defeated by Luminous, he dies still hoping that humanity will be protected.",
     },
     tags: ['rozzo', 'seltrosso', 'sette-luminari'],
   }),
@@ -881,8 +882,8 @@ export const tsrCharactersPeople: Character[] = [
       en: "An eastern merchant and a head of the underground organisation Cerberus, behind several moves against Tempest.",
     },
     longDescription: {
-      it: "Damrada alimenta con le sue notizie l'ostilità di Hinata verso Rimuru e collabora con i Rozzo. Quando la presenza di Diablo rende la partita troppo rischiosa si tira indietro. Serba rancore a Rimuru per la morte di Clayman.",
-      en: "Damrada feeds Hinata's hostility towards Rimuru with his information and works with the Rozzos. When Diablo's presence makes the game too risky, he pulls out. He bears Rimuru a grudge for Clayman's death.",
+      it: "Damrada alimenta con le sue notizie l'ostilità di Hinata verso Rimuru e collabora con i Rozzo. Quando la presenza di Diablo rende la partita troppo rischiosa si tira indietro. Serba rancore a Rimuru per la morte di Clayman. Nella light novel è anche il vice comandante della Guardia Imperiale dell'Impero d'Oriente.",
+      en: "Damrada feeds Hinata's hostility towards Rimuru with his information and works with the Rozzos. When Diablo's presence makes the game too risky, he pulls out. He bears Rimuru a grudge for Clayman's death. In the light novel he is also the vice commander of the Eastern Empire's Imperial Guard.",
     },
     tags: ['cerberus', 'mercanti-dell-est'],
   }),

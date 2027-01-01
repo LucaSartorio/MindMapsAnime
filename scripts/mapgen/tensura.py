@@ -55,14 +55,14 @@ Pt = tuple[float, float]
 # I centri liberi di ogni area sono in `AREA_ANCHORS`.
 PINS_BY_LEVEL: dict[str, dict[str, Pt]] = {
     "world": {
-        "loc-tsr-jura-forest": (1012, 702),
-        "loc-tsr-dwargon": (988, 490),
+        "loc-tsr-jura-forest": (1012, 775),
+        "loc-tsr-dwargon": (1075, 492),
         "loc-tsr-eastern-empire": (1470, 500),
-        "loc-tsr-blumund": (722, 690),
-        "loc-tsr-falmuth": (722, 516),
-        "loc-tsr-siltrosso": (500, 438),
-        "loc-tsr-ingrassia": (464, 630),
-        "loc-tsr-freedom-academy": (530, 604),
+        "loc-tsr-blumund": (745, 692),
+        "loc-tsr-falmuth": (722, 505),
+        "loc-tsr-siltrosso": (440, 423),
+        "loc-tsr-ingrassia": (400, 668),
+        "loc-tsr-freedom-academy": (545, 586),
         "loc-tsr-lubelius": (388, 824),
         "loc-tsr-dhamargania": (206, 798),
         "loc-tsr-thalion": (652, 1010),
@@ -104,16 +104,26 @@ PIN_AREA: dict[str, str | None] = {
 MIN_PIN_GAP = 45.0        # distanza minima tra due pin dello stesso livello
 PIN_LABEL_CLEAR = 14.0    # distanza minima tra il pallino e il testo disegnato nell'SVG
 PIN_EDGE_MIN = 4.0        # il pin sta dentro l'area con almeno questo margine dal bordo
-# Zoom di fit per livello a cui le etichette dei pin non devono sovrapporsi (da misurare nel batch dei luoghi).
-LABEL_FIT_ZOOMS: dict[str, tuple[float, ...]] = {}
-PIN_LABEL_PX: dict[str, float] = {}
+# Zoom di fit per livello a cui le etichette dei pin non devono sovrapporsi.
+LABEL_FIT_ZOOMS: dict[str, tuple[float, ...]] = {   # misurati nel browser: 820×1180, 1440×900, 390×844
+    "world": (0.348, 0.5488, 0.6296),
+    "jura": (0.435, 0.5717, 0.6558),
+    "rimuru": (0.3867, 0.5081, 0.583),
+}
+PIN_LABEL_PX: dict[str, float] = {f"loc-tsr-{k}": w for k, w in {   # larghezze misurate nel browser (px di schermo, it)
+    "jura-forest": 228, "dwargon": 119, "blumund": 101, "falmuth": 113, "siltrosso": 100, "lubelius": 119, "thalion": 93,
+    "eurazania": 125, "eastern-empire": 171, "el-dorado": 110, "ingrassia": 112, "freedom-academy": 136,
+    "rimuru-city": 169, "sealed-cave": 172, "government-hall": 166, "central-plaza": 139, "arena": 149, "labyrinth": 191,
+}.items()}
 PIN_LABEL_PX_DEFAULT = 140.0
-PIN_LABEL_SLACK = 1.15
+PIN_LABEL_SLACK = 1.04
 PIN_LABEL_H_PX = 26.0
 CLUSTER_PX = 28.0
 CLUSTER_CELL_PX = 54.0    # `targetPx` di clusterLocations
 LABEL_GAP_PX = 2.0
-PIN_HIDDEN_BY_DEFAULT: set[str] = set()
+# `needs_verification`: la mappa li mostra solo con il filtro dei dati da verificare.
+PIN_HIDDEN_BY_DEFAULT: set[str] = {f"loc-tsr-{k}" for k in (
+    "dhamargania", "fulbrosia", "forgotten-dragon", "jistav", "dwelling-of-the-spirits")}
 
 PINS: dict[str, Pt] = {}
 LABEL_BOXES: dict[str, list[tuple[str, float, float, float, float]]] = {}   # livello → (nome, x0, y0, x1, y1)

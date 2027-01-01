@@ -18,7 +18,7 @@ const CITY = {
   it: 'La pianta della città è schematica: la divisione in quartieri segue la storia, edifici e proporzioni sono indicativi.',
   en: 'The city plan is schematic: the division into districts follows the story, while buildings and proportions are indicative.',
 };
-const UNPLACED_KEYS: TsrAreaKey[] = ['fulbrosia', 'jistav', 'forgotten-dragon', 'dhamargania', 'ogre-village', 'lizardmen-domain'];
+const UNPLACED_KEYS: TsrAreaKey[] = ['fulbrosia', 'jistav', 'forgotten-dragon'];
 
 const area = (
   key: TsrAreaKey,
@@ -32,7 +32,8 @@ const area = (
     mapLevelId: g.levelId,
     slug: key,
     canonStatus: 'canon',
-    referenceStatus: UNPLACED_KEYS.includes(key) ? 'needs_verification' : 'verified',
+    // Dhamargania: direzione nota, grafia latina del nome da verificare.
+    referenceStatus: UNPLACED_KEYS.includes(key) || key === 'dhamargania' ? 'needs_verification' : 'verified',
     svgPathD: g.svgPathD,
     labelPosition: g.labelPosition,
     descriptionLong: g.levelId === 'tsr-map-rimuru' ? CITY : UNPLACED_KEYS.includes(key) ? UNPLACED : OUTLINE,

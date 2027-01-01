@@ -114,7 +114,7 @@ export const tsrEventsEarly: TimelineEvent[] = [
     animeEpisodes: ['ep. 6', 'ep. 7', 'ep. 8'],
     order: 500,
     referenceStatus: 'verified',
-    tags: ['backstory', 'morte'],
+    tags: ['backstory'],
   }),
   ev({
     id: 'evt-tsr-shizu-duels-black',

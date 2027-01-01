@@ -13,7 +13,7 @@
   spin-offs (Slime Diaries, Trinity in Tempest, Clayman's Revenge…) → not modelled.
 - `animeEpisodes` = continuous numbering: S1 1-24, S2 25-48, S3 49-72, S4 73-96 (aired up to 2026-09-25) [S4][S8]
 - id prefix: `tsr` (`char-tsr-…`, `loc-tsr-…`, `evt-tsr-…`, `arc-tsr-…`, `faction-tsr-…`, `tec-tsr-…`); export `tensuraDataset`
-- last update: 2027-01-01 · next step: batches 7 (factions, family), 8 (battles, tournament), 9 (skills), then the light-novel extension (vol. 12-23)
+- last update: 2027-01-01 · next step: batch 10 (hand-written routes), batch 11 (translation check), then batch 12: owner approval
 
 ## Naming policy
 
@@ -69,10 +69,11 @@ Levels: (1) Central World; (2) Great Forest of Jura; (3) city of Rimuru.
 | 4 | places, nations/regions | done | nations 16, locations 28, boundaries 27 | S2, S4, S7 | pins from the generator; unknown directions → needs_verification and stated in the text |
 | 5 | arcs | done | arcs 10 (ch. 1-140, ep. 1-96) | S3, S4, S6 | names from the author's own division where it exists [S6]; boundaries = alignment of chapter and episode titles, editorial → needs_verification |
 | 6 | events | done | events 94 (6 backstory, 36 arcs 1-5, 52 arcs 6-10) | S4, S2, S3 | only ch. 133 has no event; ep. 91-96 (7 events) → `novel`, no chapter |
-| 7 | factions, relations, family | todo | | | |
-| 8 | battles, tournaments, markers | todo | | | |
-| 9 | power system | todo | | | |
-| 10 | routes, secondary chars, portraits | todo | | | |
+| 7 | factions, relations, family | done | factions 42, family links 8 | S2, S4, S7, S14 | 36 verified, 6 needs_verification; membership declared once in the factions, `factionIds` derived in `index.ts` |
+| 8 | battles, tournaments, markers | done | battles 31, tournaments 1 (7 matches), markers 3 | S4, S16 | 17 battle events left without an outcome (opponent without an entry, or unclear); markers: deaths, namings, alliances (`markerTags.ts`) |
+| 9 | power system | done | abilities 45 (unique 22, ultimate 7, extra 2, magic 7, arts 3, items 4) | S16, S2, S4 | 45/45 above the content threshold |
+| 6b | light-novel extension (vol. 12-23) | done | arcs +3, characters +18, events +28 | S13, S14, S15, S17 | `canonStatus: novel`; all arcs and characters and 16 events needs_verification; the ending (vol. 23) rests on secondary sources only |
+| 10 | routes, secondary chars, portraits | in-progress | portraits 82, drawings for every skill, faction, place, arc and nation | S18, S19 | hand-written routes still missing |
 | 11 | translations | todo | | | |
 | 12 | publication gate | todo | | | owner approval required |
 
@@ -95,6 +96,12 @@ Levels: (1) Central World; (2) Great Forest of Jura; (3) city of Rimuru.
 | S15 | ciatr, "転スラ最終回までネタバレ解説" | entertainment press | plot of every light-novel volume, 1-23, with the subtitle of each | ciatr.jp/topics/313559 |
 | S12 | Dokusho Edizioni, vol. 3 blurb (bookshop listing) | publisher text via shop | Italian light novel names | search result summary |
 | S11 | Wikipedia (fr) "Moi, quand je me réincarne en Slime" | encyclopedia | French names | full wikitext |
+
+| S16 | Official anime portal, glossary (ten-sura.com/keyword) | official | skills, terms, Japanese names | web page |
+| S17 | kashiwa1969.online, reviews of vol. 12-23 | fan blog | second source for the plot of vol. 12-23 | detailed but partly inconsistent: never used alone for a `verified` fact |
+| S18 | Moegirlpedia (en), anibase, MyWaifuList, animemanga.com | community | hair, eyes, clothing of the portraits | textual descriptions only, no image opened |
+| S19 | mystiqora.com (?p=22970), anibase (Misery, Rain, Zegion) | community | look of Velgrynd, Raine, Misery, Zegion | search result summaries |
+| S20 | Google Books "common terms" of vol. 15, 18, 19, 20 | publisher text | spelling of Veldanava, Zegion, Zeranus, Gadora, Kondo, Obela, Zarario, Pico, Garasha | search view |
 
 Not reachable: Fandom (search summaries only), Wikipedia (ja) (HTTP 429, retry later).
 
@@ -126,8 +133,36 @@ Not reachable: Fandom (search summaries only), Wikipedia (ja) (HTTP 429, retry l
 | (Falmuth) | west of Dwargon vs north-west of Jura | S2, S7 | verified | compatible: Dwargon is north of Jura |
 | (capitals) | names of most capitals | S7 | unverified | only Chinese transcriptions → omitted from the texts |
 | nation-tsr-dhamargania | Latin spelling of ダマルガニア | S7 | unverified | no edition spelling read |
+| faction-tsr-five-elders | Mariabel co-leads the Five Elders | S2 vs S7 (list without her) | disputed, needs_verification | |
+| faction-tsr-ten-great-demon-lords | eleven members for ten seats | S2, S4 | verified | Roy sits as the double of Luminous |
+| faction-tsr-five-fingers | which finger Kumara is; who the fifth member is | — | unknown | not stated |
+| faction-tsr-milim-army, tempest-army-corps | composition | S7 | single source, needs_verification | |
+| faction-tsr-labyrinth-ten, twelve-guardian-lords, eastern-imperial-army | members | S7, S14, S2 | needs_verification | |
+| (Gabiru and Suphia) | they marry and have a child | S2 | left out | endgame spoiler, single source |
+| tec-tsr-severer | Kyoya's unique skill: Severer or All-Seeing Eye | S16 vs S2 | S16 followed | the Eye is an extra skill |
+| tec-tsr-anti-skill | inborn constitution or skill | S16 vs S4 ep. 82 | S16 followed | classed as extra skill |
+| (skill names) | English names of Degenerate, Mathematician, Usurper, Chosen One, Severer, Bewilderer, Generalissimo, Analyst, Cook, Covert Operative, Manipulator, Tempter, Demon Wolf Summon, Time Traveller, Lord of Storms | S16 (Japanese only) | unverified | renderings, no edition read |
+| evt-tsr-fall-of-eurazania | Carrion's defeat was staged | S4 ep. 36, 47 | verified | outcome note says so |
+| evt-tsr-walpurgis-against-the-angels | "eight demon lords" meet although Dino is dominated | S14, S13 vs S17 | disputed | Dino left out of the event |
+| char-tsr-vega | who traps him in the void; final fate | S15 vs S17 | disputed | not stated; status unknown |
+| char-tsr-dagruel | dies in vol. 20 | search summary vs S15, S17 | rejected | |
+| char-tsr-ludora | gone for good, yet a Ludora persona acts through Masayuki | S15 vs S17 | needs_verification | status deceased |
+| char-tsr-kondo | commander of the Imperial Guardians | S15, S7 vs S17 (second in rank) | two sources followed | |
+| char-tsr-zegion | first manga appearance (ch. 30) | search summary | not recorded | |
+| char-tsr-ivalage | annihilated or sealed | S15 vs S17 | disputed | the text only says Rimuru brings her down |
+| char-tsr-veldanava | absorbed by Ivalage; final fate | S15, S17 | needs_verification | |
+| (vol. 23) | name of the merged being ("Ruvelge") | S15, S17 | omitted | no official spelling |
+| (portraits) | Michael, Feldway and ten others | — | no documented look | neutral drawing on purpose |
 | (Jistav, Fulbrosia, Forgotten Dragon) | position | — | unknown | no direction in the sources read |
 
 ## Open issues
 
-- Light-novel endgame (vol. 12-23): sources still to be read; add arcs, events and characters as `novel` after the manga part is green.
+- Rule for the map: a place is `needs_verification` (hidden by default) when no source gives its direction: Fulbrosia, Jistav,
+  Forgotten Dragon, Dwelling of the Spirits, plus Dhamargania (Latin spelling). Where the area is attested but the spot is
+  not (ogre village, Lizardmen's Domain, tengu village, Ice Continent, Amrita) the text says so and the place is `verified`.
+- `metadata` in `worlds.ts` names the light novel (Fuse, Mitz Vah, Micro Magazine, 2014); the manga is drawn by Taiki Kawakami
+  (Kodansha, 2015).
+- At publication: remove `tensura` from `src/data/comingSoonArt.ts`, rewrite `description` ("is coming"), run `seo:slugs`,
+  `i18n:index`, `social:catalog`, `social:validate`, `smoke`.
+- Named in the sources but without an entry: Edward, Razul, Maria, Glenda, Johann, Gaban, Elric, Girard, Venom, Charys, Takt,
+  Kaede, Dagruel's sons, Gobzo, Haruna, Tiss, Jinrai, Gaiye, Saare.
