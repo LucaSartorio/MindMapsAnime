@@ -1170,6 +1170,7 @@ export const animeWorlds: AnimeWorld[] = [
       en: "Rimuru's world is coming: the Great Forest of Jura, the monster nation of Tempest, the Demon Lords and the neighbouring human kingdoms.",
     },
     status: 'coming_soon',
+    translatedLocales: ['es', 'fr'],
     theme: {
       primary: '#3aa7d6',
       accent: '#f2c14e',
@@ -1207,7 +1208,7 @@ export const animeWorlds: AnimeWorld[] = [
           id: 'namings',
           eventTag: 'nome-dato',
           icon: '✦',
-          filterLabel: { it: 'Evidenzia dove Rimuru dà un nome ai mostri', en: 'Highlight where Rimuru names monsters', ja: '名付けの場所を強調', fr: 'Mettre en évidence les lieux où Rimuru nomme des monstres', de: 'Orte der Namensgebung hervorheben', es: 'Resaltar dónde Rimuru da nombre a los monstruos' },
+          filterLabel: { it: 'Evidenzia dove Rimuru dà un nome ai mostri', en: 'Highlight where Rimuru names monsters', ja: '名付けの場所を強調', fr: 'Mettre en évidence les lieux où Limule nomme des monstres', de: 'Orte der Namensgebung hervorheben', es: 'Resaltar dónde Rimuru da nombre a los monstruos' },
           sectionTitle: { it: 'Nomi dati in questo luogo', en: 'Names given at this place', ja: 'この場所での名付け', fr: 'Noms donnés en ce lieu', de: 'An diesem Ort vergebene Namen', es: 'Nombres dados en este lugar' },
         },
         {

@@ -133,6 +133,10 @@ const worldTranslationLoaders: Record<string, Partial<Record<SupportedLocale, ()
     es: () => import('@/data/sololeveling/i18n/es').then((m) => m.default),
     fr: () => import('@/data/sololeveling/i18n/fr').then((m) => m.default),
   },
+  tensura: {
+    es: () => import('@/data/tensura/i18n/es').then((m) => m.default),
+    fr: () => import('@/data/tensura/i18n/fr').then((m) => m.default),
+  },
 };
 
 const appliedTranslations = new Set<string>();

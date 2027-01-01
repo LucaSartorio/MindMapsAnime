@@ -74,7 +74,7 @@ Levels: (1) Central World; (2) Great Forest of Jura; (3) city of Rimuru.
 | 9 | power system | done | abilities 45 (unique 22, ultimate 7, extra 2, magic 7, arts 3, items 4) | S16, S2, S4 | 45/45 above the content threshold |
 | 6b | light-novel extension (vol. 12-23) | done | arcs +3, characters +18, events +28 | S13, S14, S15, S17 | `canonStatus: novel`; all arcs and characters and 16 events needs_verification; the ending (vol. 23) rests on secondary sources only |
 | 10 | routes, secondary chars, portraits | done | hand-written routes 4 (28 steps), portraits 82, drawings for every skill, faction, place, arc and nation | S18, S19, S4 | other main characters get a derived journey; 12 characters without a documented look keep the neutral drawing |
-| 11 | translations | done (it/en) | every narrative text `{ it, en }` | — | `validate:i18n` green; es/fr overlays only if the owner wants the world on /es and /fr |
+| 11 | translations | done (it/en/es/fr) | 2,159 texts per language, 0 missing (2,085 in the overlay, 74 labels in `worlds.ts`/`config.ts`) | S21, S22 | `{ it, en }` in the dataset; es/fr as overlays (`src/data/tensura/i18n/`), loaders in `registry.ts`, `translatedLocales: ['es', 'fr']`; glossary in `docs/I18N.md` |
 | 12 | publication gate | todo | | | owner approval required |
 
 ## Sources
@@ -102,6 +102,8 @@ Levels: (1) Central World; (2) Great Forest of Jura; (3) city of Rimuru.
 | S18 | Moegirlpedia (en), anibase, MyWaifuList, animemanga.com | community | hair, eyes, clothing of the portraits | textual descriptions only, no image opened |
 | S19 | mystiqora.com (?p=22970), anibase (Misery, Rain, Zegion) | community | look of Velgrynd, Raine, Misery, Zegion | search result summaries |
 | S20 | Google Books "common terms" of vol. 15, 18, 19, 20 | publisher text | spelling of Veldanava, Zegion, Zeranus, Gadora, Kondo, Obela, Zarario, Pico, Garasha | search view |
+| S21 | ludum.fr, mollat.com (Kurokawa blurbs of the French volumes), fr.wikipedia, fr.vikidia, manga-news.com | publisher texts on retailer pages + secondary | French names and terms (batch 11) | blurbs quoted by the shops, edition not read |
+| S22 | es.wikipedia, bookish.org (Norma Editorial blurb) | secondary + publisher text | Spanish title and terms (batch 11) | edition not read |
 
 Not reachable: Fandom (search summaries only), Wikipedia (ja) (HTTP 429, retry later).
 
@@ -164,10 +166,11 @@ Not reachable: Fandom (search summaries only), Wikipedia (ja) (HTTP 429, retry l
   (Kodansha, 2015).
 - Publication rehearsed in an isolated copy (status `available`, slugs generated there): it exposed 21 missing tag labels and a
   landing description over 200 characters; both fixed (`src/lib/tagLabels.ts`, shorter nation names with the epithet in `nameLocal`).
-- Rehearsal result: validators, `test:seo`, `i18n:audit`, build, `seo:check` and `perf:budget` pass; the browser smoke fails only 4
-  checks that expect every published world on /es and /fr too. So es/fr overlays (about 2,080 fields per language) come before
-  publication, unless the owner prefers it/en only and those checks are adapted.
-- At publication: remove `tensura` from `src/data/comingSoonArt.ts`, rewrite `description` ("is coming"), run `seo:slugs`,
+- Rehearsal repeated on 2027-01-01 with es/fr (isolated copy, status `available`): validators, `test:seo`, `i18n:audit`, build,
+  `seo:check`, `perf:budget` and the browser smoke all pass, including the 4 checks that need every published world on /es and
+  /fr. 261 indexable pages per language; a word scan of the 564 built es/fr pages found none with English sentences.
+- At publication: remove `tensura` from `src/data/comingSoonArt.ts`, rewrite `description` ("is coming") in `worlds.ts` and in
+  every `worldTexts/<lang>.ts`, import `tensuraSlugs` in `index.ts`, run `seo:slugs`,
   `i18n:index`, `social:catalog`, `social:validate`, `smoke`.
 - Named in the sources but without an entry: Edward, Razul, Maria, Glenda, Johann, Gaban, Elric, Girard, Venom, Charys, Takt,
   Kaede, Dagruel's sons, Gobzo, Haruna, Tiss, Jinrai, Gaiye, Saare.

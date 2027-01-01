@@ -86,7 +86,9 @@ export function CharactersPage({ dataset, resolved }: CharactersPageProps) {
       .filter((c) => {
         if (q) {
           const desc = getLocalizedText(c.shortDescription, locale).toLowerCase();
-          if (!c.name.toLowerCase().includes(q) && !desc.includes(q))
+          // Nome mostrato e nome originale: in francese si trova sia «Uchiwa» sia «Uchiha».
+          const displayName = getEntityDisplayName(c, locale).toLowerCase();
+          if (!displayName.includes(q) && !c.name.toLowerCase().includes(q) && !desc.includes(q))
             return false;
         }
         if (filterVillage && c.villageLocationId !== filterVillage)
@@ -97,7 +99,7 @@ export function CharactersPage({ dataset, resolved }: CharactersPageProps) {
           return false;
         return true;
       })
-      .sort((a, b) => a.name.localeCompare(b.name));
+      .sort((a, b) => getEntityDisplayName(a, locale).localeCompare(getEntityDisplayName(b, locale)));
   }, [dataset, filters, deferredQuery, filterVillage, filterRank, filterRace, locale]);
 
   /** Vetrina iniziale: i sei "main" più rappresentativi (filtrati per serie,
@@ -121,7 +123,7 @@ export function CharactersPage({ dataset, resolved }: CharactersPageProps) {
         : undefined;
       return {
         id: c.id,
-        title: c.name,
+        title: getEntityDisplayName(c, locale),
         subtitle: v
           ? getLocalizedText(v.localizedName, locale) || v.name
           : undefined,

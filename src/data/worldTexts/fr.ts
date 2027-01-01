@@ -77,9 +77,9 @@ export const worldTextsFr: WorldTexts = {
     description: "La Terre de Solo Leveling reconstituée dans des cartes originales : les pays des chasseurs de niveau national, la Corée du Sud avec Séoul et l'île de Jeju, et une carte narrative des donjons et des autres mondes, du double donjon à la Forteresse démoniaque. Sung Jinwoo, le chasseur le plus faible choisi par le Système comme unique Joueur, les guildes et l'Association des chasseurs, l'Armée des ombres, les Monarques et les Dirigeants : les 22 arcs du webtoon et de son histoire parallèle, du double donjon à la guerre des Monarques.",
   },
   tensura: {
-    title: "That Time I Got Reincarnated as a Slime",
+    title: "Moi, quand je me réincarne en Slime",
     subtitle: "Tempest · Grande Forêt de Jura",
-    description: "Le monde de Rimuru arrive bientôt : la Grande Forêt de Jura, la nation des monstres de Tempest, les Seigneurs Démons et les royaumes humains voisins.",
+    description: "Le monde de Limule arrive bientôt : la Grande Forêt de Jura, la nation des monstres de Tempest, les rois-démons et les royaumes humains voisins.",
   },
   mushokutensei: {
     title: "Mushoku Tensei",
