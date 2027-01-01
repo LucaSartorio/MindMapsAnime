@@ -169,6 +169,9 @@ Not reachable: Fandom (search summaries only), Wikipedia (ja) (HTTP 429, retry l
 - Rehearsal repeated on 2027-01-01 with es/fr (isolated copy, status `available`): validators, `test:seo`, `i18n:audit`, build,
   `seo:check`, `perf:budget` and the browser smoke all pass, including the 4 checks that need every published world on /es and
   /fr. 261 indexable pages per language; a word scan of the 564 built es/fr pages found none with English sentences.
+- World artwork supplied by the owner on 2027-01-01: 5 AVIF variants in `src/assets/worlds/art/tensura/`, used by the landing page
+  and, once published, by the home (hero, card, portal, Discover). Provenance row in `src/assets/worlds/art/README.md`: **tool,
+  generation date, prompt summary and terms still to be filled in by the owner**; it shows recognisable elements (slime, dragon).
 - At publication: remove `tensura` from `src/data/comingSoonArt.ts`, rewrite `description` ("is coming") in `worlds.ts` and in
   every `worldTexts/<lang>.ts`, import `tensuraSlugs` in `index.ts`, run `seo:slugs`,
   `i18n:index`, `social:catalog`, `social:validate`, `smoke`.
