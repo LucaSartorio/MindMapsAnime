@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2027-01-01T17:37:23.948Z",
+  "generatedAt": "2027-01-01T20:47:44.562Z",
   "status": "ready",
   "feedTail": [
     {
@@ -97,11 +97,11 @@
   "mode": "coldstart",
   "seed": "feed114:guess-character:attackontitan:reiner-braun@en:samples0",
   "rejected": {
-    "JOURNEY_PART_ORDER": 29,
+    "JOURNEY_PART_ORDER": 35,
     "JOURNEY_PART_SPACING": 1,
     "MAX_SAME_CHARACTER_STREAK": 25
   },
-  "considered": 843,
+  "considered": 912,
   "trace": {
     "traceVersion": 1,
     "mode": "coldstart",
@@ -203,21 +203,21 @@
       }
     },
     "hardRulesTriggered": {
-      "JOURNEY_PART_ORDER": 29,
+      "JOURNEY_PART_ORDER": 35,
       "JOURNEY_PART_SPACING": 1,
       "MAX_SAME_CHARACTER_STREAK": 25
     },
     "candidates": {
-      "considered": 843,
-      "eligible": 788,
+      "considered": 912,
+      "eligible": 851,
       "byContentType": {
         "character-journey": {
-          "considered": 455,
-          "eligible": 424
+          "considered": 506,
+          "eligible": 469
         },
         "guess-character": {
-          "considered": 69,
-          "eligible": 69
+          "considered": 87,
+          "eligible": 87
         },
         "character-versus": {
           "considered": 319,
@@ -518,7 +518,7 @@
       "Cold start: 0 scored video(s) < minimumSamples 8 → editorial/variety selection (performance not used yet).",
       "attackontitan:reiner-braun excluded in every format (maxSameCharacterStreak 1).",
       "1 series part(s) wait for spacing (≥ 2 items between parts).",
-      "Selected character-journey:bleach:uryu-ishida:part-02@en (character-journey, bleach) — coldstart, score 103.31 among 788 valid candidate(s)."
+      "Selected character-journey:bleach:uryu-ishida:part-02@en (character-journey, bleach) — coldstart, score 103.31 among 851 valid candidate(s)."
     ]
   },
   "pick": {
@@ -586,7 +586,7 @@
       "score": 92.68
     }
   ],
-  "eligible": 788,
+  "eligible": 851,
   "batch": {
     "size": 2,
     "backlog": [],
@@ -630,41 +630,41 @@
         }
       },
       {
-        "contentId": "character-versus:blackclover:asta-vs-tensura-diablo",
-        "renderId": "character-versus:blackclover:asta-vs-tensura-diablo@en",
+        "contentId": "character-versus:naruto:obito-uchiha-vs-dragonball-goku",
+        "renderId": "character-versus:naruto:obito-uchiha-vs-dragonball-goku@en",
         "contentType": "character-versus",
         "animes": [
-          "blackclover",
-          "tensura"
+          "naruto",
+          "dragonball"
         ],
         "characters": [
-          "blackclover:asta",
-          "tensura:diablo"
+          "naruto:obito-uchiha",
+          "dragonball:goku"
         ],
         "part": null,
         "partCount": null,
-        "score": 91.94,
+        "score": 91.88,
         "reasons": [
           "coldstart: novelty +24.0, jitter +5.9",
           "+12 main character"
         ],
         "request": {
           "template": "characterVersus",
-          "anime": "blackclover",
-          "subject": "asta",
+          "anime": "naruto",
+          "subject": "obito-uchiha",
           "opponent": {
-            "anime": "tensura",
-            "subject": "diablo"
+            "anime": "dragonball",
+            "subject": "goku"
           },
           "locale": "en",
-          "hook": "Who travelled more: Asta or Diablo?",
+          "hook": "Who travelled more: Obito Uchiha or Goku?",
           "hookType": "versus",
           "hookId": "cv-versus-1",
           "cta": "Who should compete next?",
           "ctaType": "comment-next-matchup",
           "selection": {
             "mode": "coldstart",
-            "score": 91.94,
+            "score": 91.88,
             "seed": "feed115:character-journey:bleach:uryu-ishida:part-02@en:samples0"
           },
           "notes": "growth selector (coldstart): coldstart: novelty +24.0, jitter +5.9; +12 main character"

@@ -37,7 +37,7 @@ export const tsrCharactersRetinues: Character[] = [
     },
     longDescription: {
       it: "Gobzo è addestrato da Hakuro come gli altri cavalieri dei lupi. Quando gli Otherworlder di Falmuth arrivano in città, Kirara lo accusa a torto per scatenare uno scontro, e Gobzo si mette fra Shogo e Shuna pagando con la vita. Rimuru, divenuto Vero Re Demone, lo resuscita insieme agli altri caduti. Da allora appartiene al gruppo dei risorti guidato da Shion.",
-      en: "Gobzo is trained by Hakuro like the other goblin riders. When the Otherworlders of Falmuth come to the city, Kirara falsely accuses him to start a clash, and Gobzo steps between Shogo and Shuna, paying with his life. Once he is a True Demon Lord, Rimuru resurrects him with the rest of the fallen. Since then Gobzo has belonged to the group of the revived led by Shion.",
+      en: "Gobzo is trained by Hakuro like the other goblin riders. When the Otherworlders of Falmuth come to the city, Kirara falsely accuses him to start a clash, and Gobzo steps between Shogo and Shuna, paying with his life. After becoming a True Demon Lord, Rimuru resurrects him with the rest of the fallen. Since then Gobzo has belonged to the group of the revived led by Shion.",
     },
     tags: ['tempest', 'goblin'],
   }),

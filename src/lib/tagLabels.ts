@@ -33,6 +33,8 @@ export const TAG_LABELS: Record<string, Localizable> = {
   lycanthrope: { it: 'Lycanthrope', en: 'Lycanthropes', es: 'Licántropos', ja: '獣人族', fr: 'Lycanthropes', de: 'Lykanthropen' },
   're-demoni': { it: 'Re demoni', en: 'Demon Lords', es: 'Reyes demonio', ja: '魔王', fr: 'Rois-démons', de: 'Dämonenfürsten' },
   arpie: { it: 'Arpie', en: 'Harpies', es: 'Arpías', ja: '有翼族', fr: 'Harpies', de: 'Harpyien' },
+  spiriti: { it: 'Spiriti', en: 'Spirits', es: 'Espíritus', ja: '精霊', fr: 'Esprits', de: 'Geister' },
+  ramiris: { it: 'Ramiris', en: 'Ramiris', es: 'Ramiris', ja: 'ラミリス', fr: 'Lamrys', de: 'Ramiris' },
   milim: { it: 'Milim', en: 'Milim', es: 'Milim', ja: 'ミリム', fr: 'Millim', de: 'Milim' },
   clayman: { it: 'Clayman', en: 'Clayman', es: 'Clayman', ja: 'クレイマン', fr: 'Kleiman', de: 'Clayman' },
   impero: { it: 'Impero', en: 'Empire', es: 'Imperio', ja: '帝国', fr: 'Empire', de: 'Kaiserreich' },
