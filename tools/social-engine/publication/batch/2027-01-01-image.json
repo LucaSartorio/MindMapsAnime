@@ -1,0 +1,29 @@
+{
+  "contract": "social-image-receipt/1",
+  "slot": "2027-01-01-image",
+  "recordedBy": "chatgpt-work-publishing-agent",
+  "networks": [
+    {
+      "network": "instagram",
+      "status": "scheduled",
+      "providerPostId": "497362868",
+      "providerPostUuid": "-3988885314718578778",
+      "plannerUrl": "https://app.metricool.com/planner/calendar?blogId=6468337&openWithPostUuid=-3988885314718578778"
+    },
+    {
+      "network": "threads",
+      "status": "scheduled",
+      "providerPostId": "497362868",
+      "providerPostUuid": "-3988885314718578778",
+      "plannerUrl": "https://app.metricool.com/planner/calendar?blogId=6468337&openWithPostUuid=-3988885314718578778"
+    },
+    {
+      "network": "facebook",
+      "status": "scheduled",
+      "providerPostId": "497362844",
+      "providerPostUuid": "6558643130394100905",
+      "plannerUrl": "https://app.metricool.com/planner/calendar?blogId=6468337&openWithPostUuid=6558643130394100905"
+    }
+  ],
+  "recordedAt": "2027-01-01T07:21:07Z"
+}
