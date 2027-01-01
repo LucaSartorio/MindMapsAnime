@@ -34,6 +34,8 @@ const worldDatasetLoaders: Record<string, () => Promise<WorldDataset>> = {
     import('@/data/fullmetalalchemist').then((m) => m.fmaDataset),
   sololeveling: () =>
     import('@/data/sololeveling').then((m) => m.slDataset),
+  tensura: () =>
+    import('@/data/tensura').then((m) => m.tensuraDataset),
 };
 
 /** Cache dei dataset già caricati (gli oggetti sono singleton immutabili). */
