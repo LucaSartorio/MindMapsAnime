@@ -24,7 +24,7 @@ get green. Keep only summaries and failing lines of the logs.
 | Area | Deterministic baseline |
 |---|---|
 | data | `npm run validate:data` (errors/warnings per world), `npm run data:coverage` |
-| i18n | `npm run validate:i18n`, `npm run i18n:audit`, `npm run i18n:status` |
+| i18n | `npm run validate:i18n`, `npm run i18n:audit`, `npm run i18n:status` (es only; fr: `-- --locale fr`) |
 | seo | `npm run test:seo`; for `all`/`seo` `npm run build` (prerender + `seo:check`) |
 | a11y | step 4 of the release gate (needs a `dist/`: reuse the build of this audit) |
 | perf | chunk sizes from the `vite build` output, largest `dist/assets/*.js` |

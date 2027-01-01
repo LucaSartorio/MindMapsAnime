@@ -9,8 +9,11 @@ argument-hint: <world> [focus: characters|locations|events|arcs|factions|abiliti
 Data only: never creates 3D scenes (that is `/create-3d-location`, on explicit request). If a location has a
 scene (`src/features/explorer3d/launcher/manifests.ts`), keep the ids its hotspots use; `npm run validate:3d` checks them.
 
-1. **Measure (deterministic, cheap):** `npm run data:coverage -- $0 --json --limit 40`, `npm run validate:data`
-   (errors/warnings for this world), `npm run coverage:chapters -- $0`. Read `docs/world-pipeline/<slug>.md` if it
+`<slug>` = the `slug` of the requested world in `src/data/worlds.ts` (match slug, `urlSlug` or a localized title;
+scripts reject titles, `coverage:chapters` silently ignores a `urlSlug`); the rest of the request is the focus.
+
+1. **Measure (deterministic, cheap):** `npm run data:coverage -- <slug> --json --limit 40`, `npm run validate:data`
+   (errors/warnings for this world), `npm run coverage:chapters -- <slug>`. Read `docs/world-pipeline/<slug>.md` if it
    exists (previous batches, ledger). Do not open whole dataset files: grep for the ids you need.
 2. **Prioritize** (write the plan in 5-10 lines, ask nothing unless scope is ambiguous):
    narrative importance (main/major first) > broken or missing relations that hurt the map (events without
@@ -22,17 +25,18 @@ scene (`src/features/explorer3d/launcher/manifests.ts`), keep the ids its hotspo
    → `npm run validate:i18n` → `npm run seo:slugs` + `npm run i18n:index` if entities were added → `npx tsc -b` → re-run
    `data:coverage` to prove the delta → update the manifest (create it from `docs/world-pipeline/README.md` if
    missing) → commit.
-   **Editorial check before each commit**: the "Editorial hygiene" rule in `data-integrity.md` (cases a content
-   review caught: "Frieza kills Nail", Obito's death, the Kamehameha origin chapter); also check pronoun ambiguity
-   in long sentences ("until she is sealed").
-4. If the world is published in /es or /fr (`translatedLocales` in `worlds.ts`), changed/added texts make the
-   overlays stale: run `npm run i18n:status` and plan `/sync-translations <world> es|fr` (pages are noindex in that
-   language until 100 % translated). After changing any narrative text of a world published in es/fr, refresh its
-   overlay in the same PR (extract → translate → merge → `i18n:index`, as in `i18n.md`).
-5. **Finish:** rebase on `main`, then `npm run social:catalog` (the world is `available`, so its social catalog
-   changes with the data) and commit `tools/social-engine/catalog/*.json`, except when
+   **Editorial check before each commit**: the "Editorial hygiene" rule in `data-integrity.md` (who kills or dies,
+   origin chapters) and pronoun ambiguity in long sentences ("until she is sealed").
+4. World published in es/fr (`translatedLocales` in `worlds.ts`): new or edited narrative text makes the overlays
+   stale (those pages are noindex until 100 % translated). After the last text edit, run `/sync-translations` for
+   each language in the same PR.
+5. **Finish:** bring the branch up to date with `main` (`git fetch origin main`; branch already pushed →
+   `git merge origin/main`, else rebase; never force-push). Then `npm run social:catalog`
+   and commit `tools/social-engine/catalog/*.json`, except when
    `git diff -I '"generatedAt"' --quiet -- tools/social-engine/catalog/` succeeds (only timestamps changed): then
    `git checkout -- tools/social-engine/catalog/` (they only conflict with the daily automations)
-   → `npm run social:validate` →
-   `npm run build`. Report gap counts before → after (from data:coverage), entities added/edited,
-   sources, remaining needs_verification and disputes, SEO impact (indexable before → after), checks run.
+   → `npm run social:validate` → `npm run build`, or `npm run smoke` instead if map or pin data changed. New nation
+   tags need a label in `src/lib/tagLabels.ts` (`i18n:audit` blocks the build). On a `[baseline]` growth warning of
+   `seo:check`: quality-check the new pages, `npm run seo:baseline`, commit it and explain it in the PR. Report gap counts before → after
+   (from data:coverage), entities added/edited, sources, remaining needs_verification and disputes, SEO impact
+   (indexable before → after), checks run.

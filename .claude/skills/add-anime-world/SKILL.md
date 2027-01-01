@@ -10,33 +10,33 @@ Goal: maximum **verifiable** coverage, never an artificial 100 %. The site must 
 the world stays unpublished (`status: 'coming_soon'`) until the publication gate (batch 12) passes.
 
 ## 0. Resolve and resume
-1. Resolve the world against `src/data/worlds.ts` (`slug`, `urlSlug` or title). If it is registered as
-   `coming_soon`, reuse its `slug`/`urlSlug` (permanent - never change them). If it is not registered, propose
-   `slug` (lowercase, no dashes) + `urlSlug` (kebab-case) and confirm with the owner before writing.
+1. Resolve the world against `src/data/worlds.ts` (`slug`, `urlSlug` or localized title). Registered as
+   `coming_soon` (e.g. `frieren`): extend that entry, keep `id`/`slug`/`urlSlug` (permanent), review
+   `config`/`theme`, fill `availableMapLevelIds`/default level in batch 2. Not registered: propose `slug`
+   (lowercase, no dashes) + `urlSlug` (kebab-case) and confirm with the owner before writing. Already `available`:
+   use `/enrich-anime-world`.
 2. Open `docs/world-pipeline/<slug>.md`. If it exists, **resume** from its first batch not marked `done`; never redo a
    `done` batch. If it does not exist, create it from `docs/world-pipeline/README.md` (template section).
 3. `npm run data:coverage -- <slug>` shows whether a dataset already exists.
-4. While the world is `coming_soon` **with a loader in `registry.ts`** it is "in progress": private everywhere (site,
-   sitemap, social catalog all require `status: 'available'`), but `npm run validate:data` and `npm run validate:i18n`
-   already check it (integrity + IT/EN), so `main` stays green batch after batch. SEO slug locks and thin-content
-   checks start at publication (batch 12). A world already `available` is extended with `/enrich-anime-world` (its
-   social catalog must be regenerated with the data). If the world is already registered (e.g. `fullmetalalchemist`), extend its
-   entry: keep `id`/`slug`/`urlSlug`, review `config`/`theme`, fill `availableMapLevelIds`/default level in batch 2.
+4. `coming_soon` **with a loader in `registry.ts`** = "in progress": private everywhere, yet already checked by
+   `validate:data` and `validate:i18n` (`data-integrity.md`), so `main` stays green batch after batch. SEO slug
+   locks and thin-content checks start at publication (batch 12).
 
 ## 1. Discovery (no data written yet) → manifest sections "Scope" and "Sources"
 - Identify the work: original title, Japanese title, author, publisher, years, adaptations (manga, anime series,
   reboots such as FMA 2003 vs Brotherhood, films, spin-offs). **Pick one canon perimeter** (usually the manga) and
   record how adaptations are flagged (`canonStatus`). Never merge incompatible continuities.
+- **World title** (owner rule): the official title of each local edition (default: that of the base work, e.g. the
+  manga), else keep the name the owner gave; record the sources (example: `docs/world-pipeline/tensura.md`).
 - Map the work onto the real model (`src/types/index.ts`, `.claude/rules/data-integrity.md`): power system term
   and categories (`config.ability`), rank system, roles, nation/places/factions terms, map levels needed, which
   optional kinds make sense (teams, tournaments, battles, family, structure). Skip categories with no real use.
 - Sources (preference order): official material → databooks/editorial → official adaptation material →
   reputable secondary sources → community wikis for discovery only. Respect licences, robots, rate limits; never
   bypass protections; never copy prose or images. Model memory is never a source.
-- Research tools: delegate research to `anime-data-curator` (its allowlist has WebSearch + WebFetch; a tool missing
-  on the current surface is silently dropped, so check what it actually used). If web tools are unavailable, in
-  Claude Code Cloud the orchestrator may read pages with the harness-provided `web-fetch` agent type (present only
-  where WebFetch is missing; it is not a repo agent) and hand URLs + extracted facts to the curator. Otherwise
+- Research tools: delegate to `anime-data-curator` (WebSearch + WebFetch; a tool missing on this surface is silently
+  dropped, so check what it used). Without web tools, in Claude Code Cloud the harness `web-fetch` agent type (not a
+  repo agent, present only where WebFetch is missing) can read pages: hand URLs + facts to the curator. Otherwise
   stop at a source plan and say so: no data without a consulted source.
 
 ## 2. Batches (default order; adapt per world, one batch per step, each resumable)
@@ -52,20 +52,28 @@ the world stays unpublished (`status: 'coming_soon'`) until the publication gate
 | 8 | Battles, tournaments, map markers (`markerTags.ts`) | anime-data-curator | validate:data |
 | 9 | Power system (abilities) | anime-data-curator | validate:data |
 | 10 | Routes/journeys, secondary characters, enrichment, `looks.ts` portraits + `art.ts` drawings | curator + frontend for art checks | data:coverage gaps reviewed |
-| 11 | Translations: `{ it, en }` everywhere; es/fr overlays only if the owner wants the world on /es /fr (`/sync-translations`) | curator | validate:i18n, i18n:audit |
-| 12 | Publication gate: `npm run seo:slugs` + import `slugs.ts`, `npm run i18n:index`, flip `status: 'available'` **only with owner approval**, then `npm run social:catalog` (commit `catalog/*.json`) + `npm run social:validate`, `npm run smoke` (runs the full build first: no separate `npm run build`), `seo-growth-engineer` spot check | qa-performance-engineer + seo-growth-engineer | build + smoke green |
+| 11 | Translations: `{ it, en }` everywhere + es/fr overlays (`/sync-translations`) | curator | validate:i18n, es/fr `i18n:extract` → 0 texts |
+| 12 | Publication gate (below), **only with owner approval** | orchestrator + qa-performance-engineer | build + smoke green |
 
-Batch rules: write ids with the world prefix (`char-<abbr>-…`), never rename an existing id, every narrative
-text `{ it, en }`, uncertain → `referenceStatus: 'needs_verification'`, filler/anime-only/movie → `canonStatus`.
-Allowed values (`src/types/index.ts`): `canonStatus` = `canon | anime_only | movie | filler | novel | uncertain`;
-`referenceStatus` = `verified | needs_verification | unknown`.
-Large kinds go in several files (`charactersBatch1.ts`…) merged in `index.ts`, like existing worlds.
+Batch rules (`data-integrity.md`): ids with the world prefix (`char-<abbr>-…`), never renamed; narrative text
+`{ it, en }`; uncertain → `referenceStatus: 'needs_verification'`; filler/anime-only/movie → `canonStatus`.
+
+**Publication gate, in order:**
+1. es/fr overlays complete (batch 11 check) + `translatedLocales`: `npm run smoke` expects every published world on
+   /es and /fr (publishing without them needs an owner decision and a smoke change).
+2. Flip `status: 'available'` → `npm run seo:slugs` + import `slugs.ts` → `npm run i18n:index` (both skip other
+   statuses) → `npm run i18n:status -- --world <slug> --locale es`, then `fr`: 0 missing/stale.
+3. Remove it from `src/data/comingSoonArt.ts` (`heroes` and `covers`); replace its coming-soon `description`
+   (`worlds.ts`, `src/data/worldTexts/`); add its news entry (`src/data/updates.ts` + `src/pages/updatesTexts.ts`);
+   label its nation tags in `src/lib/tagLabels.ts`.
+4. `npm run social:catalog` + `npm run social:schema` → `npm run social:validate`.
+5. `npm run smoke` (includes the build) → check the new pages → `npm run seo:baseline` → commit the generated
+   files → `seo-growth-engineer` spot check.
 
 ## 3. Checkpoint after EVERY batch (this is what makes the work resumable)
 Update `docs/world-pipeline/<slug>.md`: batch status (`done` / `in-progress` / `blocked`), entity counts,
 sources used, ledger entries for disputed/unverified facts, open errors, next step. Commit the batch
-(`feat(<slug>): batch N - <what>`). A Cloud session can end at any time: the manifest + git history are the
-state, never the conversation.
+(`feat(<slug>): batch N - <what>`). The manifest + git history are the state, never the conversation.
 
 ## 4. Done / report
 Report: entity counts per kind (from `npm run data:coverage -- <slug>`), verified vs needs_verification, sources,

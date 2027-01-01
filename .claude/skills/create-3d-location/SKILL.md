@@ -6,7 +6,9 @@ argument-hint: <world> <location> [exterior|explorable|fidelity|optimize|resume]
 
 # 3D location: $ARGUMENTS
 
-`$0` = world slug (`src/data/worlds.ts`), `$1` = location (dataset id `loc-…` or its slug), mode `$2`:
+Read from the request, not by position (names have spaces): `<world>` = `slug` in `src/data/worlds.ts` (from slug,
+`urlSlug` or title); `<loc-id>` = the location's dataset id (`rg -n -i "<name>" src/data/<world>/`), `<location>` its
+slug; mode:
 `exterior` (default: exterior + observation), `explorable` (interiors, walking, collisions), `fidelity` (make an
 existing scene closer to the work: references → iterations → before/after), `optimize` (budgets only), `resume`
 (continue from the ledger). Rules: `.claude/rules/explorer-3d.md`; reference: `docs/3D_EXPLORER.md`.
@@ -20,8 +22,8 @@ Never auto-run from `/enrich-anime-world`: 3D scenes are created only on explici
   lists the primitives.
 
 ## 1. Identify the location (no new data for rendering)
-`rg -n "id: '$1'" src/data/$0/` → the entity; note `characterIds`, `arcIds`, `eventIds`, events with
-`locationId: '$1'`, factions with it in `locationIds`, `referenceStatus`. Hotspots may only use those ids. If a
+`rg -n "id: '<loc-id>'" src/data/<world>/` → the entity; note `characterIds`, `arcIds`, `eventIds`, events with
+`locationId: '<loc-id>'`, factions with it in `locationIds`, `referenceStatus`. Hotspots may only use those ids. If a
 link is missing in the dataset, stop and propose a data change (`anime-data-curator`), never patch it in the scene.
 
 ## 2. References & rights (all modes that create or reshape geometry)
@@ -31,8 +33,7 @@ link is missing in the dataset, stop and propose a data change (`anime-data-cura
 - Legitimately accessible only: pages and images served normally to a visitor or a crawler (search results, review
   sites, owner uploads). Never bypass a paywall, an anti-bot challenge, a login or a blocked page through another
   endpoint; if a source answers 402/403/challenge, drop it and ask the owner for images instead.
-- Images are downloaded only to the scratchpad and only to be LOOKED at (Read). Never commit, embed, trace, sample
-  colours pixel-by-pixel into textures, or ship them; the scene stays procedural code.
+- Images: scratchpad only, only to be LOOKED at (Read); never committed, traced, sampled into textures or shipped.
 - Write a reference table in the ledger: source (URL or "owner"), what it shows, what was taken from it
   (silhouette, proportions, colours, layout), confidence. Mark what no reference shows as `interpretive`.
 - Never claim a comparison with an image you could not open, and never give similarity percentages.
@@ -46,7 +47,7 @@ rooms are `canon`), walkable areas, hotspot placement, target budgets (`docs/3D_
 primitives vs genuinely new ones (new engine code only if no primitive fits — world-agnostic, unit-tested if pure).
 
 ## 4. Build (delegate to `3d-world-engineer` for screenshot-heavy iterations; one agent per file set)
-1. `worlds/$0/<location>/config.ts`: plan constants (single source for builder, zones, spawns, tests),
+1. `worlds/<world>/<location>/config.ts`: plan constants (single source for builder, zones, spawns, tests),
    `definition` (seed, camera, bounds, zones with `reconstruction`/`footprint`, named spawns incl. one at the bottom of
    every stair flight, hotspots, provenance). 2. `scene.ts`: `build(ctx)` with batches, colliders from the same
    primitive calls, `details`, `interiors` (zone loading), `animate`. 3. Register in `launcher/manifests.ts` +

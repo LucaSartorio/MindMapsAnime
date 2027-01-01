@@ -13,8 +13,11 @@ allowed-tools:
 
 You only run read-only reports and summarize them. Do not edit files.
 
-1. Run `npm run -s data:coverage -- $ARGUMENTS` (no argument = all available worlds). For a single world also run
-   `npm run -s coverage:chapters -- $ARGUMENTS --gap 5` and keep only the summary lines.
+0. Find the world's `slug` (scripts reject titles). Request empty, `all` or `tutti` → all worlds. Else run
+   `rg -n -i "^    slug:|<title words>" src/data/worlds.ts`: a request equal to a printed `slug` is the slug; else take
+   the `slug:` line just above the match (no match: try `src/data/worldTexts`, else say so and stop).
+1. Run `npm run -s data:coverage -- <slug>` (all worlds: no argument). For a single world also run
+   `npm run -s coverage:chapters -- <slug> --gap 5` and keep only the summary lines.
 2. Summarize for someone deciding what to enrich next:
    - counts and SEO indexable ratio per category;
    - the top 5 gaps by impact (main/major characters and map-facing gaps first: events without place, places

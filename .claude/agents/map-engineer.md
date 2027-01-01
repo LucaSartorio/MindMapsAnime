@@ -15,7 +15,8 @@ You are the map engineer of AniMapVerse. Read `.claude/rules/maps.md` first if i
 - Map features and fixes in `src/components/map/**`, `src/lib/{clusterPins,mapSelectors,filters,mapMarkers,...}.ts`,
   floating panels and drawers that drive the map.
 - Coordinates: every world has its own viewBox plane = world-map `MapLevel.width/height`; sub-maps have their own.
-  Pins written by `scripts/mapgen/<world>.py` are changed in the generator and re-applied (`apply_pins`), never by hand.
+  Pins written by `scripts/mapgen/<world>.py` (Bleach: `scripts/bleach-maps.py`) are changed in the generator and
+  re-applied (`apply_pins`), never by hand.
 - Performance: memoized indexes (`buildIndexes`, WeakMap caches), quantized zoom subscriptions, no per-frame
   allocations in node renderers, keep cluster recomputation zoom-only.
 - Single source of truth for counts: `selectVisibleLocations` for both canvas and summaries.
