@@ -77,9 +77,9 @@ export const worldTextsEs: WorldTexts = {
     description: 'La Tierra de Solo Leveling reconstruida en mapas originales: los países de los cazadores de nivel nacional, Corea del Sur con Seúl y la isla de Jeju, y un mapa narrativo de las mazmorras y otros mundos, de la Mazmorra Doble al Castillo del Demonio. Sung Jinwoo, el cazador más débil al que el Sistema elige como único Jugador, los gremios y la Asociación de Cazadores, el Ejército de las Sombras, los Monarcas y los Gobernantes: los 22 arcos del webtoon y su historia paralela, de la Mazmorra Doble a la guerra de los Monarcas.',
   },
   tensura: {
-    title: "That Time I Got Reincarnated as a Slime",
+    title: "Aquella vez que me convertí en slime",
     subtitle: "Tempest · Gran Bosque de Jura",
-    description: "El mundo de Rimuru está en camino: el Gran Bosque de Jura, la nación de monstruos de Tempest, los Señores Demonio y los reinos humanos vecinos.",
+    description: "El mundo de Aquella vez que me convertí en slime reconstruido en mapas originales: el Mundo Central, el Gran Bosque de Jura y la Ciudad de Rimuru, capital de la nación de monstruos de Tempest. Rimuru, el oficinista reencarnado en slime, el dragón Veldora, Milim y los demás reyes demonio, la Santa Iglesia Occidental, el Consejo del Oeste y el Imperio del Este: 13 arcos del manga y de la novela ligera, de la cueva del dragón sellado a la guerra entre ángeles y demonios.",
   },
   mushokutensei: {
     title: "Mushoku Tensei",

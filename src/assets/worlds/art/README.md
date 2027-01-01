@@ -84,6 +84,7 @@ Compila una riga per ogni master **prima** di pubblicarlo. Per le immagini gener
 | naruto | `naruto.png` 2400×1350, `caf5db7eb08b1bc1…` | generata su richiesta dell'owner, approvata dall'owner | ChatGPT, generazione immagini OpenAI (versione non verificata) | 2026-12-14 | Villaggio di Konoha e monumento degli Hokage. | non verificata (vedi sotto) | master verificato, 5 varianti AVIF generate e verificate (tetti, dimensioni, ritagli) |
 | onepiece | `onepiece.png` 2400×1350, `a1ac700658852c4a…` | generata su richiesta dell'owner, approvata dall'owner | ChatGPT, generazione immagini OpenAI (versione non verificata) | 2026-12-14 | Porto insulare al tramonto, nave ispirata alla Thousand Sunny. | non verificata (vedi sotto) | master verificato, 5 varianti AVIF generate e verificate (tetti, dimensioni, ritagli) |
 | sololeveling | `sololeveling.png` 2400×1350, `366cb5991ab5dfc4…` | generata su richiesta dell'owner, approvata dall'owner | ChatGPT, generazione immagini OpenAI (versione non verificata) | 2026-12-14 | Seoul notturna e grande portale dimensionale. | non verificata (vedi sotto) | master verificato, 5 varianti AVIF generate e verificate (tetti, dimensioni, ritagli) |
+| tensura | `tensura.png` 2400×1350, `f2009cf054211d45…` | consegnata dall'owner con la richiesta di inserirla | non dichiarato dall'owner (da completare) | consegnata il 2027-01-01 | Città di Tempest al tramonto: portone, ponte, fontana, edificio a cupola e foresta di Jura. | non verificata (vedi sotto) | 5 varianti AVIF generate e verificate (tetti, dimensioni, ritagli) |
 
 Note sulla serie del 14 dicembre 2026 (dal documento di consegna dell'owner, `PROVENIENZA.md`):
 
@@ -111,5 +112,15 @@ Note sulla serie del 14 dicembre 2026 (dal documento di consegna dell'owner, `PR
   - `naruto.png`: `caf5db7eb08b1bc1c6da577fb1342ed674acb18cf79ac76e8612ac91c3dc0cd8`
   - `onepiece.png`: `a1ac700658852c4aab0c070b7ead5c11a0a104836f3878d144c77c8b6c83f57d`
   - `sololeveling.png`: `366cb5991ab5dfc4e73c2a7a8902a38259a57c9535a47fb1d4a8bfc3a267bd98`
+
+Note su `tensura` (1 gennaio 2027):
+
+- **Origine**: WebP 1672×941 sRGB, SHA-256 `adf61b4e7a78618d63654c6007ccda041f6e948ed66f459baed1c99f85ce4c8b`, portato a
+  2400×1350 come la serie del 14 dicembre (ritaglio centrale minimo per il 16:9, Lanczos, profilo sRGB). Master:
+  `f2009cf054211d45b045430e261c7ad8ad82c65debd8a95b23bb5ca2f037cbaf`, non nel repository.
+- **Da completare dall'owner**: strumento e versione, data di generazione, sintesi del prompt, termini d'uso.
+- **Elementi riconoscibili**, in contrasto con «niente personaggi, loghi»: lo slime in basso a destra (Rimuru; fuori dal
+  ritaglio mobile), la sagoma di drago fra le nuvole e lo slime sugli stendardi. I diritti d'uso vanno verificati
+  dall'owner prima della pubblicazione, come per gli altri mondi.
 
 Gli asset del Social Engine (`tools/social-engine/`) sono separati e questa cartella non li modifica.

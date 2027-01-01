@@ -69,7 +69,7 @@ function labelSource(world: AnimeWorld, kind: LabelKind, id: string): Localizabl
     case 'attribute': return fromOptions(c?.ability?.attribute?.options, id) ?? CHAKRA_NATURE_LABELS[id as keyof typeof CHAKRA_NATURE_LABELS];
     case 'rank': return fromOptions(c?.characterRank?.options, id) ?? NINJA_RANK_LABELS[id as keyof typeof NINJA_RANK_LABELS];
     case 'role': return fromOptions(c?.characterRoles, id) ?? CHARACTER_ROLE_LABELS[id];
-    case 'race': return RACE_LABELS[id as keyof typeof RACE_LABELS];
+    case 'race': return fromOptions(c?.characterRaces, id) ?? RACE_LABELS[id as keyof typeof RACE_LABELS];
     case 'locationType': return LOCATION_TYPE_LABELS[id as keyof typeof LOCATION_TYPE_LABELS];
     case 'factionType': return FACTION_TYPE_LABELS[id];
     case 'transformation': return TRANSFORMATION_KIND_LABELS[id as keyof typeof TRANSFORMATION_KIND_LABELS];

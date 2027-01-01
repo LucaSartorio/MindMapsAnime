@@ -20,6 +20,12 @@ export const MIN_SECONDS_PER_STOP = 1.6;
 
 /** Hook length above which the text no longer fits two lines on mobile. */
 export const MAX_HOOK_CHARS = 90;
+/**
+ * Seconds the voice has for the hook and the CTA in the tightest video of each content type, leaving the next (or previous)
+ * line its own time: two long names, or a long world title, run over. Estimates, checked on the whole catalog by `narration.test.ts`.
+ */
+export const MAX_HOOK_SECONDS: Record<string, number> = { 'character-journey': 5.4, 'guess-character': 4.8, 'character-versus': 5.25 };
+export const MAX_CTA_SECONDS = 3.8;
 export const MAX_CTA_CHARS = 80;
 
 /** GuessCharacter: places shown before the reveal. */

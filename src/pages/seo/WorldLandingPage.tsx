@@ -165,7 +165,8 @@ export function WorldLandingPage({ resolved, dataset }: { resolved: ResolvedPage
         <div aria-hidden className="absolute inset-0 -z-10 hidden lg:block" style={{ background: SCRIM_DESKTOP }} />
 
         <div className="relative mx-auto w-full max-w-6xl px-4 py-8 sm:px-6 lg:py-16">
-          <Breadcrumbs resolved={resolved} />
+          {/* Link più chiari del solito: su tablet la riga cade a metà artwork, dove il velo è più leggero (AA). */}
+          <Breadcrumbs resolved={resolved} className="[&_a]:text-ink-200" />
           <h1 className="mt-4 max-w-3xl font-display font-bold leading-[1.02] tracking-tight text-fg-strong">
             {h1Split ? (
               <>

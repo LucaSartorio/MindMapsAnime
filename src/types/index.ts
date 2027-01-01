@@ -583,7 +583,7 @@ export interface Character extends SeoSlugFields {
   importance?: CharacterImportance;
   /**
    * Razza/specie del personaggio (libera; noti in `Race`). Es. Dragon Ball:
-   * Saiyan, Namecciano, Majin, Androide… Etichetta risolta via `getRaceLabel`.
+   * Saiyan, Namecciano, Majin, Androide… Etichetta risolta via `getCharacterRaceLabel`.
    */
   race?: string;
   /** Trasformazioni e power-up ottenuti (Dragon Ball: Super Saiyan, Kaio-ken…). */
@@ -1050,6 +1050,12 @@ export interface WorldConfig {
    * akatsuki). I ruoli universali sono già localizzati di default.
    */
   characterRoles?: LabeledOption[];
+  /**
+   * Etichette delle razze/specie dell'opera (`Character.race`): aggiunge quelle
+   * sconosciute alla mappa globale o ne corregge una il cui nome globale viene da
+   * un'altra opera (es. `human` = "Terrestre"). Assente = mappa globale.
+   */
+  characterRaces?: LabeledOption[];
   /** Etichetta del facet "nazione" (es. "Nazione", "Continente", "Mare"). */
   nationTerm?: Localizable;
   /**

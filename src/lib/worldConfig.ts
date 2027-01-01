@@ -13,6 +13,7 @@ import {
   getJutsuTypeLabel,
   getLocalizedText,
   getNinjaRankLabel,
+  getRaceLabel,
 } from '@/utils/localization';
 
 /**
@@ -180,6 +181,21 @@ export function getRoleLabel(
   return (
     labelFromOptions(world?.config?.characterRoles, role, locale) ??
     (getCharacterRoleLabel(role, locale) || humanizeId(role))
+  );
+}
+
+/**
+ * Etichetta di una razza/specie: config del mondo → razze note globali →
+ * humanize.
+ */
+export function getCharacterRaceLabel(
+  world: AnimeWorld | undefined,
+  race: string,
+  locale: SupportedLocale,
+): string {
+  return (
+    labelFromOptions(world?.config?.characterRaces, race, locale) ??
+    (getRaceLabel(race, locale) || humanizeId(race))
   );
 }
 

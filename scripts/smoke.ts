@@ -14,6 +14,7 @@ import { existsSync, readdirSync } from 'node:fs';
 import { chromium, type ConsoleMessage } from 'playwright';
 import { isExplorerRequest, launchBrowser as launchWebGLBrowser, readExplorerReport, WEBGL_ARGS } from './explorer3d-lab';
 import { SCENE_MANIFESTS } from '../src/features/explorer3d/launcher/manifests';
+import { UPDATES } from '../src/data/updates';
 import { animeWorlds, getWorldUrlSlug } from '../src/data/worlds';
 import { worldsWithMap } from '../src/seo/worldLinks';
 import { en as EN_UI } from '../src/i18n/resources/en';
@@ -627,7 +628,7 @@ async function main() {
       const h1 = await page.locator('main h1').count();
       const ok =
         headerLink && hrefs.join() === '/en/whats-new,/en/roadmap' && currentA === '/en/whats-new' &&
-        firstDate === '2026-12-11' && currentB === '/en/roadmap' && h1 === 1;
+        firstDate === UPDATES[0].date && currentB === '/en/roadmap' && h1 === 1;
       if (!ok) failures += 1;
       console.log(`${ok ? '✓' : '✗'} novità/roadmap: header=${headerLink} schede=${hrefs.join('|')} attiva=${currentA} → ${currentB} · prima voce=${firstDate} · h1=${h1}`);
     }

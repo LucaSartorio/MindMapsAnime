@@ -1,5 +1,6 @@
 import { fillTemplate } from '../config/copy';
-import { MAX_CTA_CHARS } from '../config/defaults';
+import { MAX_CTA_CHARS, MAX_CTA_SECONDS } from '../config/defaults';
+import { estimateSeconds, toSpeech } from '../narration/speech';
 import { GROWTH_CONFIG, type CtaType, type GrowthConfig } from './config';
 import type { FeedItem } from './feed';
 import type { Rng } from './rng';
@@ -43,7 +44,7 @@ export type CtaChoice = { ctaType: CtaType; cta: string };
 export function ctaOptions(s: CtaSituation): CtaChoice[] {
   return CTA_BANK.filter((t) => t.contentTypes.includes(s.contentType) && (!t.when || t.when(s)))
     .map((t) => ({ ctaType: t.ctaType, cta: fillTemplate(t.video, { ...s.vars, next: String(s.nextPart ?? '') }) }))
-    .filter((c) => !/\{\w+\}/.test(c.cta) && c.cta.length <= MAX_CTA_CHARS);
+    .filter((c) => !/\{\w+\}/.test(c.cta) && c.cta.length <= MAX_CTA_CHARS && estimateSeconds(toSpeech(c.cta, 'en'), 'en') <= MAX_CTA_SECONDS);
 }
 
 /**

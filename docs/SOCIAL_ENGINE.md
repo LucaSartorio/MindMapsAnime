@@ -1118,9 +1118,10 @@ while the plan is `backlog`. Retries of a failed render and non-EN items are exe
 continuation / last part): `question` · `challenge` · `curiosity` · `fact` · `versus`, e.g.
 "Can you name every place {character} visited?", "Only real {anime} fans know all these places.",
 "{character} visited {places} places across {anime}.", "Who travelled more: {characterA} or {characterB}?".
-A template is used only if every placeholder is known and the text fits the video (≤ 90 chars); guess
-hooks never contain the answer. Rotation: templates used in the last `hookCooldown` videos are skipped,
-the previous hook type is avoided; exploit = best hook type by performance, explore / cold start = least
+A template is used only if every placeholder is known and the text fits the video: ≤ 90 chars read,
+and short enough to be spoken (`MAX_HOOK_SECONDS` per content type: a long world title rules out the hooks that name it; `MAX_CTA_SECONDS` does the
+same for the CTA).
+Guess hooks never contain the answer. Rotation: templates used in the last `hookCooldown` videos are skipped, the previous hook type is avoided; exploit = best hook type by performance, explore / cold start = least
 recently used type. History stores `hookType`, `hookId`, `hook`.
 
 ### CTA Engine

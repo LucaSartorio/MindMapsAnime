@@ -7,6 +7,10 @@ import type { SupportedLocale } from '@/types/i18n';
 
 export const UPDATE_TEXTS: Record<SupportedLocale, Record<string, { title: string; body: string }>> = {
   it: {
+    'world-tensura': {
+      title: 'Nuovo mondo: That Time I Got Reincarnated as a Slime',
+      body: 'Tre mappe interattive, personaggi, nazioni, fazioni, archi e abilità, anche in spagnolo e francese.',
+    },
     'roadmap-19-worlds': {
       title: '19 nuovi mondi in arrivo',
       body: 'Abbiamo aggiunto alla Roadmap 19 nuovi mondi in preparazione.',
@@ -41,6 +45,10 @@ export const UPDATE_TEXTS: Record<SupportedLocale, Record<string, { title: strin
     },
   },
   en: {
+    'world-tensura': {
+      title: 'New world: That Time I Got Reincarnated as a Slime',
+      body: 'Three interactive maps, characters, nations, factions, story arcs and skills, also in Spanish and French.',
+    },
     'roadmap-19-worlds': {
       title: '19 new worlds coming soon',
       body: 'We added 19 upcoming worlds to the Roadmap.',
@@ -75,6 +83,10 @@ export const UPDATE_TEXTS: Record<SupportedLocale, Record<string, { title: strin
     },
   },
   es: {
+    'world-tensura': {
+      title: 'Nuevo mundo: Aquella vez que me convertí en slime',
+      body: 'Tres mapas interactivos, personajes, naciones, facciones, arcos argumentales y habilidades, también en español y francés.',
+    },
     'roadmap-19-worlds': {
       title: '19 nuevos mundos en camino',
       body: 'Hemos añadido a la hoja de ruta 19 nuevos mundos en preparación.',
@@ -109,6 +121,10 @@ export const UPDATE_TEXTS: Record<SupportedLocale, Record<string, { title: strin
     },
   },
   fr: {
+    'world-tensura': {
+      title: 'Nouveau monde : Moi, quand je me réincarne en Slime',
+      body: 'Trois cartes interactives, personnages, nations, factions, arcs narratifs et compétences, aussi en espagnol et en français.',
+    },
     'roadmap-19-worlds': {
       title: '19 nouveaux mondes à venir',
       body: 'Nous avons ajouté à la feuille de route 19 nouveaux mondes en préparation.',
@@ -143,6 +159,10 @@ export const UPDATE_TEXTS: Record<SupportedLocale, Record<string, { title: strin
     },
   },
   de: {
+    'world-tensura': {
+      title: 'Neue Welt: That Time I Got Reincarnated as a Slime',
+      body: 'Drei interaktive Karten, Charaktere, Nationen, Fraktionen, Handlungsbögen und Fertigkeiten, auch auf Spanisch und Französisch.',
+    },
     'roadmap-19-worlds': {
       title: '19 neue Welten in Vorbereitung',
       body: 'Wir haben der Roadmap 19 kommende Welten hinzugefügt.',
@@ -177,6 +197,10 @@ export const UPDATE_TEXTS: Record<SupportedLocale, Record<string, { title: strin
     },
   },
   ja: {
+    'world-tensura': {
+      title: '新しい世界: 転生したらスライムだった件',
+      body: '3つのインタラクティブマップ、キャラクター、国、勢力、ストーリーアーク、スキル。スペイン語・フランス語にも対応。',
+    },
     'roadmap-19-worlds': {
       title: '19 の新しい世界が近日公開',
       body: '準備中の 19 の世界をロードマップに追加しました。',

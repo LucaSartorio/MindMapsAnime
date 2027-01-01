@@ -12,8 +12,8 @@ import { ArchiveHead, ArchiveToolbar, ARCHIVE_SELECT, archiveGridClass, type Arc
 import { SourceNotice } from '@/components/common/SourceNotice';
 import { useMapStore, useUiStore } from '@/store';
 import { useLocaleStore } from '@/store/useLocaleStore';
-import { getLocalizedText, getRaceLabel, getEntityDisplayName } from '@/utils/localization';
-import { getCharacterRankOrder, getCharacterRankSystem, humanizeId } from '@/lib/worldConfig';
+import { getLocalizedText, getEntityDisplayName } from '@/utils/localization';
+import { getCharacterRaceLabel, getCharacterRankOrder, getCharacterRankSystem } from '@/lib/worldConfig';
 import { filterCharactersBySeries } from '@/lib/filters';
 
 interface CharactersPageProps {
@@ -73,11 +73,11 @@ export function CharactersPage({ dataset, resolved }: CharactersPageProps) {
       dataset.characters.map((c) => c.race).filter((r): r is string => !!r),
     );
     return Array.from(present).sort((a, b) =>
-      (getRaceLabel(a, locale) || humanizeId(a)).localeCompare(
-        getRaceLabel(b, locale) || humanizeId(b),
+      getCharacterRaceLabel(dataset.world, a, locale).localeCompare(
+        getCharacterRaceLabel(dataset.world, b, locale),
       ),
     );
-  }, [dataset.characters, locale]);
+  }, [dataset.characters, dataset.world, locale]);
 
   const filtered = useMemo(() => {
     const q = deferredQuery.trim().toLowerCase();
@@ -86,7 +86,9 @@ export function CharactersPage({ dataset, resolved }: CharactersPageProps) {
       .filter((c) => {
         if (q) {
           const desc = getLocalizedText(c.shortDescription, locale).toLowerCase();
-          if (!c.name.toLowerCase().includes(q) && !desc.includes(q))
+          // Nome mostrato e nome originale: in francese si trova sia «Uchiwa» sia «Uchiha».
+          const displayName = getEntityDisplayName(c, locale).toLowerCase();
+          if (!displayName.includes(q) && !c.name.toLowerCase().includes(q) && !desc.includes(q))
             return false;
         }
         if (filterVillage && c.villageLocationId !== filterVillage)
@@ -97,7 +99,7 @@ export function CharactersPage({ dataset, resolved }: CharactersPageProps) {
           return false;
         return true;
       })
-      .sort((a, b) => a.name.localeCompare(b.name));
+      .sort((a, b) => getEntityDisplayName(a, locale).localeCompare(getEntityDisplayName(b, locale)));
   }, [dataset, filters, deferredQuery, filterVillage, filterRank, filterRace, locale]);
 
   /** Vetrina iniziale: i sei "main" più rappresentativi (filtrati per serie,
@@ -121,7 +123,7 @@ export function CharactersPage({ dataset, resolved }: CharactersPageProps) {
         : undefined;
       return {
         id: c.id,
-        title: c.name,
+        title: getEntityDisplayName(c, locale),
         subtitle: v
           ? getLocalizedText(v.localizedName, locale) || v.name
           : undefined,
@@ -195,7 +197,7 @@ export function CharactersPage({ dataset, resolved }: CharactersPageProps) {
             <option value="">{t('characters.raceFilter')}</option>
             {races.map((r) => (
               <option key={r} value={r}>
-                {getRaceLabel(r, locale) || humanizeId(r)}
+                {getCharacterRaceLabel(dataset.world, r, locale)}
               </option>
             ))}
           </select>

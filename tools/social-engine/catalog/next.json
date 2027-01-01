@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2027-01-01T07:27:02.687Z",
+  "generatedAt": "2027-01-01T17:37:23.948Z",
   "status": "ready",
   "feedTail": [
     {
@@ -97,11 +97,11 @@
   "mode": "coldstart",
   "seed": "feed114:guess-character:attackontitan:reiner-braun@en:samples0",
   "rejected": {
-    "JOURNEY_PART_ORDER": 28,
+    "JOURNEY_PART_ORDER": 29,
     "JOURNEY_PART_SPACING": 1,
-    "MAX_SAME_CHARACTER_STREAK": 22
+    "MAX_SAME_CHARACTER_STREAK": 25
   },
-  "considered": 706,
+  "considered": 843,
   "trace": {
     "traceVersion": 1,
     "mode": "coldstart",
@@ -203,25 +203,25 @@
       }
     },
     "hardRulesTriggered": {
-      "JOURNEY_PART_ORDER": 28,
+      "JOURNEY_PART_ORDER": 29,
       "JOURNEY_PART_SPACING": 1,
-      "MAX_SAME_CHARACTER_STREAK": 22
+      "MAX_SAME_CHARACTER_STREAK": 25
     },
     "candidates": {
-      "considered": 706,
-      "eligible": 655,
+      "considered": 843,
+      "eligible": 788,
       "byContentType": {
         "character-journey": {
-          "considered": 399,
-          "eligible": 369
+          "considered": 455,
+          "eligible": 424
         },
         "guess-character": {
-          "considered": 63,
-          "eligible": 63
+          "considered": 69,
+          "eligible": 69
         },
         "character-versus": {
-          "considered": 244,
-          "eligible": 223
+          "considered": 319,
+          "eligible": 295
         }
       }
     },
@@ -518,7 +518,7 @@
       "Cold start: 0 scored video(s) < minimumSamples 8 → editorial/variety selection (performance not used yet).",
       "attackontitan:reiner-braun excluded in every format (maxSameCharacterStreak 1).",
       "1 series part(s) wait for spacing (≥ 2 items between parts).",
-      "Selected character-journey:bleach:uryu-ishida:part-02@en (character-journey, bleach) — coldstart, score 103.31 among 655 valid candidate(s)."
+      "Selected character-journey:bleach:uryu-ishida:part-02@en (character-journey, bleach) — coldstart, score 103.31 among 788 valid candidate(s)."
     ]
   },
   "pick": {
@@ -586,7 +586,7 @@
       "score": 92.68
     }
   ],
-  "eligible": 655,
+  "eligible": 788,
   "batch": {
     "size": 2,
     "backlog": [],
@@ -630,41 +630,41 @@
         }
       },
       {
-        "contentId": "character-versus:fullmetalalchemist:edward-elric-vs-blackclover-yami-sukehiro",
-        "renderId": "character-versus:fullmetalalchemist:edward-elric-vs-blackclover-yami-sukehiro@en",
+        "contentId": "character-versus:blackclover:asta-vs-tensura-diablo",
+        "renderId": "character-versus:blackclover:asta-vs-tensura-diablo@en",
         "contentType": "character-versus",
         "animes": [
-          "fullmetalalchemist",
-          "blackclover"
+          "blackclover",
+          "tensura"
         ],
         "characters": [
-          "fullmetalalchemist:edward-elric",
-          "blackclover:yami-sukehiro"
+          "blackclover:asta",
+          "tensura:diablo"
         ],
         "part": null,
         "partCount": null,
-        "score": 91.92,
+        "score": 91.94,
         "reasons": [
           "coldstart: novelty +24.0, jitter +5.9",
           "+12 main character"
         ],
         "request": {
           "template": "characterVersus",
-          "anime": "fullmetalalchemist",
-          "subject": "edward-elric",
+          "anime": "blackclover",
+          "subject": "asta",
           "opponent": {
-            "anime": "blackclover",
-            "subject": "yami-sukehiro"
+            "anime": "tensura",
+            "subject": "diablo"
           },
           "locale": "en",
-          "hook": "Who travelled more: Edward Elric or Yami Sukehiro?",
+          "hook": "Who travelled more: Asta or Diablo?",
           "hookType": "versus",
           "hookId": "cv-versus-1",
           "cta": "Who should compete next?",
           "ctaType": "comment-next-matchup",
           "selection": {
             "mode": "coldstart",
-            "score": 91.92,
+            "score": 91.94,
             "seed": "feed115:character-journey:bleach:uryu-ishida:part-02@en:samples0"
           },
           "notes": "growth selector (coldstart): coldstart: novelty +24.0, jitter +5.9; +12 main character"

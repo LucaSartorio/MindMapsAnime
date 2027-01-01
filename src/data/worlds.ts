@@ -26,6 +26,7 @@ import {
 import { FMA_ABILITY_CATEGORIES, FMA_ROLES } from '@/data/fullmetalalchemist/config';
 import { NARUTO_SERIES } from '@/data/naruto/config';
 import { SL_ABILITY_CATEGORIES, SL_RANKS, SL_ROLES } from '@/data/sololeveling/config';
+import { TSR_ABILITY_CATEGORIES, TSR_RACES, TSR_ROLES } from '@/data/tensura/config';
 import { EAGER_WORLD_TEXTS } from '@/data/worldTexts/eager';
 import { applyWorldTexts, type WorldTextLocale } from '@/data/worldTexts/types';
 
@@ -1165,17 +1166,19 @@ export const animeWorlds: AnimeWorld[] = [
       en: "Tempest · Great Forest of Jura",
     },
     description: {
-      it: "Il mondo di Rimuru è in arrivo: la Grande Foresta di Jura, la nazione dei mostri di Tempest, i Signori dei Demoni e i regni umani confinanti.",
-      en: "Rimuru's world is coming: the Great Forest of Jura, the monster nation of Tempest, the Demon Lords and the neighbouring human kingdoms.",
+      it: "Il mondo di That Time I Got Reincarnated as a Slime ricostruito in mappe originali: il Mondo Centrale, la Grande Foresta di Jura e la Città di Rimuru, capitale della nazione di mostri Tempest. Rimuru, l'impiegato reincarnato in uno slime, il drago Veldora, Milim e gli altri re demoni, la Chiesa Sacra Occidentale, il Concilio dell'Ovest e l'Impero d'Oriente: 13 archi del manga e della light novel, dalla grotta del drago sigillato alla guerra fra angeli e demoni.",
+      en: "The world of That Time I Got Reincarnated as a Slime rebuilt in original maps: the Central World, the Great Forest of Jura and the City of Rimuru, capital of the monster nation of Tempest. Rimuru, the office worker reincarnated as a slime, the dragon Veldora, Milim and the other Demon Lords, the Western Holy Church, the Council of the West and the Eastern Empire: 13 arcs of the manga and the light novel, from the cave of the sealed dragon to the war of angels and demons.",
     },
-    status: 'coming_soon',
+    status: 'available',
+    translatedLocales: ['es', 'fr'],
     theme: {
       primary: '#3aa7d6',
       accent: '#f2c14e',
       highlight: '#7fd4c1',
       background: '#0c0d11',
     },
-    availableMapLevelIds: [],
+    availableMapLevelIds: ['tsr-map-world', 'tsr-map-jura', 'tsr-map-rimuru'],
+    defaultMapLevelId: 'tsr-map-world',
     tags: ["isekai", "fantasy", "fuse", "micro magazine"],
     metadata: {
       author: "Fuse",
@@ -1187,7 +1190,37 @@ export const animeWorlds: AnimeWorld[] = [
       ability: {
         term: { it: "Abilità", en: "Skills", ja: "スキル", fr: "Compétences", de: "Fertigkeiten", es: "Habilidades" },
         categoryTerm: { it: "Tipo", en: "Type", ja: "タイプ", fr: "Type", de: "Typ", es: "Tipo" },
+        categories: TSR_ABILITY_CATEGORIES,
       },
+      featured: {
+        abilities: ['tec-tsr-great-sage', 'tec-tsr-predator', 'tec-tsr-raphael', 'tec-tsr-megiddo', 'tec-tsr-disintegration', 'tec-tsr-shizu-mask'],
+        factions: ['faction-tsr-jura-tempest-federation', 'faction-tsr-octagram', 'faction-tsr-moderate-harlequin-alliance', 'faction-tsr-western-holy-church', 'faction-tsr-council-of-the-west', 'faction-tsr-free-guild'],
+      },
+      mapMarkers: [
+        {
+          id: 'deaths',
+          eventTag: 'morte',
+          icon: '✝',
+          filterLabel: { it: 'Evidenzia le morti', en: 'Highlight deaths', ja: '死を強調', fr: 'Mettre en évidence les morts', de: 'Tode hervorheben', es: 'Resaltar muertes' },
+          sectionTitle: { it: 'Morti in questo luogo', en: 'Deaths at this place', ja: 'この場所での死', fr: 'Morts en ce lieu', de: 'Tode an diesem Ort', es: 'Muertes en este lugar' },
+        },
+        {
+          id: 'namings',
+          eventTag: 'nome-dato',
+          icon: '✦',
+          filterLabel: { it: 'Evidenzia dove Rimuru dà un nome ai mostri', en: 'Highlight where Rimuru names monsters', ja: '名付けの場所を強調', fr: 'Mettre en évidence les lieux où Limule nomme des monstres', de: 'Orte der Namensgebung hervorheben', es: 'Resaltar dónde Rimuru da nombre a los monstruos' },
+          sectionTitle: { it: 'Nomi dati in questo luogo', en: 'Names given at this place', ja: 'この場所での名付け', fr: 'Noms donnés en ce lieu', de: 'An diesem Ort vergebene Namen', es: 'Nombres dados en este lugar' },
+        },
+        {
+          id: 'alliances',
+          eventTag: 'patto',
+          icon: '◎',
+          filterLabel: { it: 'Evidenzia alleanze e accordi', en: 'Highlight alliances and agreements', ja: '同盟と協定を強調', fr: 'Mettre en évidence alliances et accords', de: 'Bündnisse und Abkommen hervorheben', es: 'Resaltar alianzas y acuerdos' },
+          sectionTitle: { it: 'Alleanze strette in questo luogo', en: 'Alliances made at this place', ja: 'この場所で結ばれた同盟', fr: 'Alliances conclues en ce lieu', de: 'An diesem Ort geschlossene Bündnisse', es: 'Alianzas selladas en este lugar' },
+        },
+      ],
+      characterRoles: TSR_ROLES,
+      characterRaces: TSR_RACES,
       nationTerm: { it: "Nazione / Regione", en: "Nation / Region", ja: "国 / 地方", fr: "Nation / Région", de: "Nation / Region", es: "Nación / Región" },
       factionsTerm: { it: "Fazioni & Organizzazioni", en: "Factions & Organizations", ja: "勢力と組織", fr: "Factions & Organisations", de: "Fraktionen & Organisationen", es: "Facciones y organizaciones" },
       placesTerm: { it: "luoghi", en: "places", ja: "場所", fr: "lieux", de: "Orte", es: "lugares" },
