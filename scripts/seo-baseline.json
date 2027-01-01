@@ -1,9 +1,9 @@
 {
   "version": 1,
   "totals": {
-    "pages": 18389,
-    "indexable": 16948,
-    "sitemap": 16948
+    "pages": 18685,
+    "indexable": 17248,
+    "sitemap": 17248
   },
   "groups": {
     "-|-|static": {
@@ -1375,52 +1375,52 @@
       "medianLinks": 0
     },
     "en|reincarnated-as-a-slime|abilities": {
-      "pages": 45,
-      "indexable": 45,
+      "pages": 81,
+      "indexable": 81,
       "noindex": 0,
       "canonicalized": 0,
-      "medianText": 786,
-      "medianLinks": 6
+      "medianText": 812,
+      "medianLinks": 5
     },
     "en|reincarnated-as-a-slime|abilities:index": {
       "pages": 1,
       "indexable": 1,
       "noindex": 0,
       "canonicalized": 0,
-      "medianText": 8997,
-      "medianLinks": 45
+      "medianText": 15542,
+      "medianLinks": 81
     },
     "en|reincarnated-as-a-slime|arcs": {
       "pages": 13,
       "indexable": 13,
       "noindex": 0,
       "canonicalized": 0,
-      "medianText": 4514,
-      "medianLinks": 48
+      "medianText": 4484,
+      "medianLinks": 56
     },
     "en|reincarnated-as-a-slime|arcs:index": {
       "pages": 1,
       "indexable": 1,
       "noindex": 0,
       "canonicalized": 0,
-      "medianText": 3997,
+      "medianText": 3868,
       "medianLinks": 13
     },
     "en|reincarnated-as-a-slime|characters": {
-      "pages": 103,
-      "indexable": 103,
+      "pages": 141,
+      "indexable": 141,
       "noindex": 0,
       "canonicalized": 0,
-      "medianText": 2309,
-      "medianLinks": 23
+      "medianText": 2258,
+      "medianLinks": 22
     },
     "en|reincarnated-as-a-slime|characters:index": {
       "pages": 1,
       "indexable": 1,
       "noindex": 0,
       "canonicalized": 0,
-      "medianText": 16893,
-      "medianLinks": 103
+      "medianText": 22615,
+      "medianLinks": 141
     },
     "en|reincarnated-as-a-slime|factions": {
       "pages": 42,
@@ -1428,7 +1428,7 @@
       "noindex": 0,
       "canonicalized": 0,
       "medianText": 1163,
-      "medianLinks": 15
+      "medianLinks": 16
     },
     "en|reincarnated-as-a-slime|factions:index": {
       "pages": 1,
@@ -1439,10 +1439,10 @@
       "medianLinks": 42
     },
     "en|reincarnated-as-a-slime|journeys": {
-      "pages": 25,
+      "pages": 24,
       "indexable": 4,
       "noindex": 0,
-      "canonicalized": 21,
+      "canonicalized": 20,
       "medianText": 1433,
       "medianLinks": 16
     },
@@ -1451,31 +1451,31 @@
       "indexable": 1,
       "noindex": 0,
       "canonicalized": 0,
-      "medianText": 4202,
-      "medianLinks": 27
+      "medianText": 4044,
+      "medianLinks": 26
     },
     "en|reincarnated-as-a-slime|landing": {
       "pages": 1,
       "indexable": 1,
       "noindex": 0,
       "canonicalized": 0,
-      "medianText": 11541,
-      "medianLinks": 119
+      "medianText": 11643,
+      "medianLinks": 120
     },
     "en|reincarnated-as-a-slime|locations": {
       "pages": 28,
       "indexable": 28,
       "noindex": 0,
       "canonicalized": 0,
-      "medianText": 1826,
-      "medianLinks": 28
+      "medianText": 2232,
+      "medianLinks": 32
     },
     "en|reincarnated-as-a-slime|locations:index": {
       "pages": 1,
       "indexable": 1,
       "noindex": 0,
       "canonicalized": 0,
-      "medianText": 4357,
+      "medianText": 4420,
       "medianLinks": 30
     },
     "en|reincarnated-as-a-slime|map": {
@@ -1483,15 +1483,15 @@
       "indexable": 1,
       "noindex": 0,
       "canonicalized": 0,
-      "medianText": 3146,
-      "medianLinks": 69
+      "medianText": 3167,
+      "medianLinks": 70
     },
     "en|reincarnated-as-a-slime|regions": {
-      "pages": 16,
-      "indexable": 16,
+      "pages": 17,
+      "indexable": 17,
       "noindex": 0,
       "canonicalized": 0,
-      "medianText": 709,
+      "medianText": 682,
       "medianLinks": 6
     },
     "en|reincarnated-as-a-slime|regions:index": {
@@ -1499,16 +1499,16 @@
       "indexable": 1,
       "noindex": 0,
       "canonicalized": 0,
-      "medianText": 3447,
-      "medianLinks": 18
+      "medianText": 3684,
+      "medianLinks": 19
     },
     "en|reincarnated-as-a-slime|timeline": {
       "pages": 1,
       "indexable": 1,
       "noindex": 0,
       "canonicalized": 0,
-      "medianText": 38933,
-      "medianLinks": 346
+      "medianText": 43166,
+      "medianLinks": 403
     },
     "en|rising-of-the-shield-hero|landing": {
       "pages": 1,
@@ -2927,60 +2927,60 @@
       "medianLinks": 139
     },
     "es|reincarnated-as-a-slime|abilities": {
-      "pages": 45,
-      "indexable": 45,
+      "pages": 81,
+      "indexable": 81,
       "noindex": 0,
       "canonicalized": 0,
-      "medianText": 872,
-      "medianLinks": 6
+      "medianText": 889,
+      "medianLinks": 5
     },
     "es|reincarnated-as-a-slime|abilities:index": {
       "pages": 1,
       "indexable": 1,
       "noindex": 0,
       "canonicalized": 0,
-      "medianText": 9833,
-      "medianLinks": 45
+      "medianText": 16645,
+      "medianLinks": 81
     },
     "es|reincarnated-as-a-slime|arcs": {
       "pages": 13,
       "indexable": 13,
       "noindex": 0,
       "canonicalized": 0,
-      "medianText": 4603,
-      "medianLinks": 48
+      "medianText": 4624,
+      "medianLinks": 56
     },
     "es|reincarnated-as-a-slime|arcs:index": {
       "pages": 1,
       "indexable": 1,
       "noindex": 0,
       "canonicalized": 0,
-      "medianText": 4130,
+      "medianText": 4092,
       "medianLinks": 13
     },
     "es|reincarnated-as-a-slime|characters": {
-      "pages": 103,
-      "indexable": 103,
+      "pages": 141,
+      "indexable": 141,
       "noindex": 0,
       "canonicalized": 0,
-      "medianText": 2442,
-      "medianLinks": 23
+      "medianText": 2347,
+      "medianLinks": 22
     },
     "es|reincarnated-as-a-slime|characters:index": {
       "pages": 1,
       "indexable": 1,
       "noindex": 0,
       "canonicalized": 0,
-      "medianText": 17934,
-      "medianLinks": 103
+      "medianText": 24192,
+      "medianLinks": 141
     },
     "es|reincarnated-as-a-slime|factions": {
       "pages": 42,
       "indexable": 42,
       "noindex": 0,
       "canonicalized": 0,
-      "medianText": 1235,
-      "medianLinks": 15
+      "medianText": 1247,
+      "medianLinks": 16
     },
     "es|reincarnated-as-a-slime|factions:index": {
       "pages": 1,
@@ -2991,10 +2991,10 @@
       "medianLinks": 42
     },
     "es|reincarnated-as-a-slime|journeys": {
-      "pages": 25,
+      "pages": 24,
       "indexable": 4,
       "noindex": 0,
-      "canonicalized": 21,
+      "canonicalized": 20,
       "medianText": 1525,
       "medianLinks": 16
     },
@@ -3003,31 +3003,31 @@
       "indexable": 1,
       "noindex": 0,
       "canonicalized": 0,
-      "medianText": 4313,
-      "medianLinks": 27
+      "medianText": 4148,
+      "medianLinks": 26
     },
     "es|reincarnated-as-a-slime|landing": {
       "pages": 1,
       "indexable": 1,
       "noindex": 0,
       "canonicalized": 0,
-      "medianText": 12101,
-      "medianLinks": 119
+      "medianText": 12163,
+      "medianLinks": 120
     },
     "es|reincarnated-as-a-slime|locations": {
       "pages": 28,
       "indexable": 28,
       "noindex": 0,
       "canonicalized": 0,
-      "medianText": 1985,
-      "medianLinks": 28
+      "medianText": 2391,
+      "medianLinks": 32
     },
     "es|reincarnated-as-a-slime|locations:index": {
       "pages": 1,
       "indexable": 1,
       "noindex": 0,
       "canonicalized": 0,
-      "medianText": 4579,
+      "medianText": 4646,
       "medianLinks": 30
     },
     "es|reincarnated-as-a-slime|map": {
@@ -3035,15 +3035,15 @@
       "indexable": 1,
       "noindex": 0,
       "canonicalized": 0,
-      "medianText": 3330,
-      "medianLinks": 69
+      "medianText": 3352,
+      "medianLinks": 70
     },
     "es|reincarnated-as-a-slime|regions": {
-      "pages": 16,
-      "indexable": 16,
+      "pages": 17,
+      "indexable": 17,
       "noindex": 0,
       "canonicalized": 0,
-      "medianText": 750,
+      "medianText": 736,
       "medianLinks": 6
     },
     "es|reincarnated-as-a-slime|regions:index": {
@@ -3051,16 +3051,16 @@
       "indexable": 1,
       "noindex": 0,
       "canonicalized": 0,
-      "medianText": 3538,
-      "medianLinks": 18
+      "medianText": 3792,
+      "medianLinks": 19
     },
     "es|reincarnated-as-a-slime|timeline": {
       "pages": 1,
       "indexable": 1,
       "noindex": 0,
       "canonicalized": 0,
-      "medianText": 41293,
-      "medianLinks": 346
+      "medianText": 45664,
+      "medianLinks": 403
     },
     "es|solo-leveling|abilities": {
       "pages": 18,
@@ -4431,60 +4431,60 @@
       "medianLinks": 139
     },
     "fr|reincarnated-as-a-slime|abilities": {
-      "pages": 45,
-      "indexable": 45,
+      "pages": 81,
+      "indexable": 81,
       "noindex": 0,
       "canonicalized": 0,
-      "medianText": 883,
-      "medianLinks": 6
+      "medianText": 907,
+      "medianLinks": 5
     },
     "fr|reincarnated-as-a-slime|abilities:index": {
       "pages": 1,
       "indexable": 1,
       "noindex": 0,
       "canonicalized": 0,
-      "medianText": 10361,
-      "medianLinks": 45
+      "medianText": 17720,
+      "medianLinks": 81
     },
     "fr|reincarnated-as-a-slime|arcs": {
       "pages": 13,
       "indexable": 13,
       "noindex": 0,
       "canonicalized": 0,
-      "medianText": 4747,
-      "medianLinks": 48
+      "medianText": 4874,
+      "medianLinks": 56
     },
     "fr|reincarnated-as-a-slime|arcs:index": {
       "pages": 1,
       "indexable": 1,
       "noindex": 0,
       "canonicalized": 0,
-      "medianText": 4335,
+      "medianText": 4297,
       "medianLinks": 13
     },
     "fr|reincarnated-as-a-slime|characters": {
-      "pages": 103,
-      "indexable": 103,
+      "pages": 141,
+      "indexable": 141,
       "noindex": 0,
       "canonicalized": 0,
-      "medianText": 2558,
-      "medianLinks": 23
+      "medianText": 2394,
+      "medianLinks": 22
     },
     "fr|reincarnated-as-a-slime|characters:index": {
       "pages": 1,
       "indexable": 1,
       "noindex": 0,
       "canonicalized": 0,
-      "medianText": 18069,
-      "medianLinks": 103
+      "medianText": 24372,
+      "medianLinks": 141
     },
     "fr|reincarnated-as-a-slime|factions": {
       "pages": 42,
       "indexable": 42,
       "noindex": 0,
       "canonicalized": 0,
-      "medianText": 1245,
-      "medianLinks": 15
+      "medianText": 1254,
+      "medianLinks": 16
     },
     "fr|reincarnated-as-a-slime|factions:index": {
       "pages": 1,
@@ -4495,10 +4495,10 @@
       "medianLinks": 42
     },
     "fr|reincarnated-as-a-slime|journeys": {
-      "pages": 25,
+      "pages": 24,
       "indexable": 4,
       "noindex": 0,
-      "canonicalized": 21,
+      "canonicalized": 20,
       "medianText": 1537,
       "medianLinks": 16
     },
@@ -4507,31 +4507,31 @@
       "indexable": 1,
       "noindex": 0,
       "canonicalized": 0,
-      "medianText": 4717,
-      "medianLinks": 27
+      "medianText": 4549,
+      "medianLinks": 26
     },
     "fr|reincarnated-as-a-slime|landing": {
       "pages": 1,
       "indexable": 1,
       "noindex": 0,
       "canonicalized": 0,
-      "medianText": 12660,
-      "medianLinks": 119
+      "medianText": 12732,
+      "medianLinks": 120
     },
     "fr|reincarnated-as-a-slime|locations": {
       "pages": 28,
       "indexable": 28,
       "noindex": 0,
       "canonicalized": 0,
-      "medianText": 2003,
-      "medianLinks": 28
+      "medianText": 2426,
+      "medianLinks": 32
     },
     "fr|reincarnated-as-a-slime|locations:index": {
       "pages": 1,
       "indexable": 1,
       "noindex": 0,
       "canonicalized": 0,
-      "medianText": 4585,
+      "medianText": 4670,
       "medianLinks": 30
     },
     "fr|reincarnated-as-a-slime|map": {
@@ -4539,15 +4539,15 @@
       "indexable": 1,
       "noindex": 0,
       "canonicalized": 0,
-      "medianText": 3429,
-      "medianLinks": 69
+      "medianText": 3456,
+      "medianLinks": 70
     },
     "fr|reincarnated-as-a-slime|regions": {
-      "pages": 16,
-      "indexable": 16,
+      "pages": 17,
+      "indexable": 17,
       "noindex": 0,
       "canonicalized": 0,
-      "medianText": 764,
+      "medianText": 739,
       "medianLinks": 6
     },
     "fr|reincarnated-as-a-slime|regions:index": {
@@ -4555,16 +4555,16 @@
       "indexable": 1,
       "noindex": 0,
       "canonicalized": 0,
-      "medianText": 3631,
-      "medianLinks": 18
+      "medianText": 3890,
+      "medianLinks": 19
     },
     "fr|reincarnated-as-a-slime|timeline": {
       "pages": 1,
       "indexable": 1,
       "noindex": 0,
       "canonicalized": 0,
-      "medianText": 43759,
-      "medianLinks": 346
+      "medianText": 48369,
+      "medianLinks": 403
     },
     "fr|solo-leveling|abilities": {
       "pages": 18,
@@ -6063,60 +6063,60 @@
       "medianLinks": 0
     },
     "it|reincarnated-as-a-slime|abilities": {
-      "pages": 45,
-      "indexable": 45,
+      "pages": 81,
+      "indexable": 81,
       "noindex": 0,
       "canonicalized": 0,
-      "medianText": 852,
-      "medianLinks": 6
+      "medianText": 865,
+      "medianLinks": 5
     },
     "it|reincarnated-as-a-slime|abilities:index": {
       "pages": 1,
       "indexable": 1,
       "noindex": 0,
       "canonicalized": 0,
-      "medianText": 9559,
-      "medianLinks": 45
+      "medianText": 16225,
+      "medianLinks": 81
     },
     "it|reincarnated-as-a-slime|arcs": {
       "pages": 13,
       "indexable": 13,
       "noindex": 0,
       "canonicalized": 0,
-      "medianText": 4602,
-      "medianLinks": 48
+      "medianText": 4630,
+      "medianLinks": 56
     },
     "it|reincarnated-as-a-slime|arcs:index": {
       "pages": 1,
       "indexable": 1,
       "noindex": 0,
       "canonicalized": 0,
-      "medianText": 3987,
+      "medianText": 3949,
       "medianLinks": 13
     },
     "it|reincarnated-as-a-slime|characters": {
-      "pages": 103,
-      "indexable": 103,
+      "pages": 141,
+      "indexable": 141,
       "noindex": 0,
       "canonicalized": 0,
-      "medianText": 2387,
-      "medianLinks": 23
+      "medianText": 2317,
+      "medianLinks": 22
     },
     "it|reincarnated-as-a-slime|characters:index": {
       "pages": 1,
       "indexable": 1,
       "noindex": 0,
       "canonicalized": 0,
-      "medianText": 17026,
-      "medianLinks": 103
+      "medianText": 23090,
+      "medianLinks": 141
     },
     "it|reincarnated-as-a-slime|factions": {
       "pages": 42,
       "indexable": 42,
       "noindex": 0,
       "canonicalized": 0,
-      "medianText": 1221,
-      "medianLinks": 15
+      "medianText": 1223,
+      "medianLinks": 16
     },
     "it|reincarnated-as-a-slime|factions:index": {
       "pages": 1,
@@ -6127,10 +6127,10 @@
       "medianLinks": 42
     },
     "it|reincarnated-as-a-slime|journeys": {
-      "pages": 25,
+      "pages": 24,
       "indexable": 4,
       "noindex": 0,
-      "canonicalized": 21,
+      "canonicalized": 20,
       "medianText": 1482,
       "medianLinks": 16
     },
@@ -6139,31 +6139,31 @@
       "indexable": 1,
       "noindex": 0,
       "canonicalized": 0,
-      "medianText": 4184,
-      "medianLinks": 27
+      "medianText": 4034,
+      "medianLinks": 26
     },
     "it|reincarnated-as-a-slime|landing": {
       "pages": 1,
       "indexable": 1,
       "noindex": 0,
       "canonicalized": 0,
-      "medianText": 11982,
-      "medianLinks": 119
+      "medianText": 12074,
+      "medianLinks": 120
     },
     "it|reincarnated-as-a-slime|locations": {
       "pages": 28,
       "indexable": 28,
       "noindex": 0,
       "canonicalized": 0,
-      "medianText": 1977,
-      "medianLinks": 28
+      "medianText": 2390,
+      "medianLinks": 32
     },
     "it|reincarnated-as-a-slime|locations:index": {
       "pages": 1,
       "indexable": 1,
       "noindex": 0,
       "canonicalized": 0,
-      "medianText": 4480,
+      "medianText": 4545,
       "medianLinks": 30
     },
     "it|reincarnated-as-a-slime|map": {
@@ -6171,15 +6171,15 @@
       "indexable": 1,
       "noindex": 0,
       "canonicalized": 0,
-      "medianText": 3331,
-      "medianLinks": 69
+      "medianText": 3354,
+      "medianLinks": 70
     },
     "it|reincarnated-as-a-slime|regions": {
-      "pages": 16,
-      "indexable": 16,
+      "pages": 17,
+      "indexable": 17,
       "noindex": 0,
       "canonicalized": 0,
-      "medianText": 754,
+      "medianText": 729,
       "medianLinks": 6
     },
     "it|reincarnated-as-a-slime|regions:index": {
@@ -6187,16 +6187,16 @@
       "indexable": 1,
       "noindex": 0,
       "canonicalized": 0,
-      "medianText": 3440,
-      "medianLinks": 18
+      "medianText": 3676,
+      "medianLinks": 19
     },
     "it|reincarnated-as-a-slime|timeline": {
       "pages": 1,
       "indexable": 1,
       "noindex": 0,
       "canonicalized": 0,
-      "medianText": 40748,
-      "medianLinks": 346
+      "medianText": 45054,
+      "medianLinks": 403
     },
     "it|rising-of-the-shield-hero|landing": {
       "pages": 1,

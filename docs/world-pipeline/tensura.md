@@ -13,7 +13,7 @@
   spin-offs (Slime Diaries, Trinity in Tempest, Clayman's Revenge…) → not modelled.
 - `animeEpisodes` = continuous numbering: S1 1-24, S2 25-48, S3 49-72, S4 73-96 (aired up to 2026-09-25) [S4][S8]
 - id prefix: `tsr` (`char-tsr-…`, `loc-tsr-…`, `evt-tsr-…`, `arc-tsr-…`, `faction-tsr-…`, `tec-tsr-…`); export `tensuraDataset`
-- last update: 2027-01-01 · published (batch 12 done, live once the branch is merged) · next step: enrichment only (`/enrich-anime-world`)
+- last update: 2027-01-01 · published and live · enrichment E1-E5 done · next step: new manga chapters (vol. 33 onwards) and the open issues below
 
 ## Naming policy
 
@@ -83,6 +83,7 @@ Levels: (1) Central World; (2) Great Forest of Jura; (3) city of Rimuru.
 | E2 | enrichment: missing characters and battle outcomes | done | characters 103 → 141, events 122 → 133, battles with an outcome 31 → 54 | S2, S4, S17, S23 | `charactersWest.ts`, `charactersRetinues.ts`, `eventsExtra.ts`; memberships in the factions, 3 new family links |
 | E3 | enrichment: verification | done | entries to verify 71/353 → 14/402 | S23, S17, S15 | 16 characters, 22 events, 13 arcs, 6 factions confirmed by two sources; 45 character pages extended with their light-novel story; every arc now names the matching light-novel volume |
 | E4 | enrichment: power system, portraits | done | abilities 45 → 81 (`abilitiesNovel.ts`), 12 portraits, 36 ability drawings, 1 event | S23 (name, reading, holder, volume), S17 (use in the story) | 81/81 abilities above the threshold; main characters without a portrait 2 → 0. Looks marked `?` are symbolic: only traits the sources state are drawn on purpose (Michael has Ludora's body, Sylvia looks like Elmesia, Feldway has no described face) |
+| E5 | enrichment: translations and closing checks | done | es/fr overlays 79/346 → 0/346 entities untranslated (569 texts per language) | S21, S22 | labels of the nation tags `spiriti` and `ramiris`; `social:catalog` regenerated; build and `smoke` 100/100, `social:validate` green; 1044 → 1344 indexable URLs (261 → 336 per language), 0 noindex; `seo:baseline` rewritten |
 
 ## Sources
 
