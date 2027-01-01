@@ -10,9 +10,14 @@ Livelli:
   * `tensura-jura-map.svg`   (1600 × 1200)  Grande Foresta di Jura.
   * `tensura-rimuru-map.svg` (1800 × 1350)  città di Rimuru.
 
-Posizioni SOLO INDICATIVE (nessuna direzione nelle fonti): El Dorado (solo «oltre il mare»); Fulbrosia, Città del
-Drago Dimenticato e Jistav; nella foresta la posizione reciproca di grotta, lago, Lizardmen e villaggio degli
-ogre; in città i distretti residenziale, di ricevimento e industriale-commerciale.
+A sud di Jura le fonti dichiarano l'ordine da ovest a est: mare · Fulbrosia (oltre i Monti Kusha) · Eurazania ·
+Drago Dimenticato · Jistav, che tocca anche Jura e l'Impero. Ulgracia è la punta meridionale del continente, sotto Thalion.
+
+El Dorado è il continente a sud-ovest, oltre il mare: l'unico dominio di un re demone fuori dal continente, oltre a
+quello a nord di Guy.
+
+Posizioni SOLO INDICATIVE (nessuna direzione nelle fonti): nella foresta la posizione reciproca di grotta, lago,
+Lizardmen e villaggio degli ogre; in città i distretti residenziale, di ricevimento e industriale-commerciale.
 
 I confini in comune sono UNA sola spezzata (`edge`) percorsa dalle due aree; tra aree senza un confine dichiarato
 resta terra senza nome. Le aree (un livello = un piano) vivono come DATI NOMINATI (`AREAS`, `AREA_LABELS`) e il
@@ -55,7 +60,7 @@ Pt = tuple[float, float]
 # I centri liberi di ogni area sono in `AREA_ANCHORS`.
 PINS_BY_LEVEL: dict[str, dict[str, Pt]] = {
     "world": {
-        "loc-tsr-jura-forest": (1012, 775),
+        "loc-tsr-jura-forest": (1060, 740),
         "loc-tsr-dwargon": (1075, 492),
         "loc-tsr-eastern-empire": (1470, 500),
         "loc-tsr-blumund": (745, 692),
@@ -63,16 +68,17 @@ PINS_BY_LEVEL: dict[str, dict[str, Pt]] = {
         "loc-tsr-siltrosso": (440, 423),
         "loc-tsr-ingrassia": (400, 668),
         "loc-tsr-freedom-academy": (545, 586),
-        "loc-tsr-lubelius": (388, 824),
-        "loc-tsr-dhamargania": (206, 798),
-        "loc-tsr-thalion": (652, 1010),
-        "loc-tsr-eurazania": (1030, 936),
-        "loc-tsr-fulbrosia": (1290, 912),
-        "loc-tsr-forgotten-dragon": (1050, 1114),
-        "loc-tsr-jistav": (1240, 1062),
-        "loc-tsr-amrita": (1330, 1082),
+        "loc-tsr-lubelius": (388, 838),
+        "loc-tsr-dhamargania": (206, 753),
+        "loc-tsr-thalion": (656, 1010),
+        "loc-tsr-dwelling-of-the-spirits": (612, 1108),   # estremo nord di Ulgracia
+        "loc-tsr-eurazania": (1074, 832),
+        "loc-tsr-fulbrosia": (892, 915),
+        "loc-tsr-forgotten-dragon": (1300, 984),
+        "loc-tsr-jistav": (1440, 912),
+        "loc-tsr-amrita": (1500, 850),
         "loc-tsr-ice-continent": (980, 160),
-        "loc-tsr-el-dorado": (1822, 1058),
+        "loc-tsr-el-dorado": (262, 1142),
     },
     "jura": {
         "loc-tsr-rimuru-city": (830, 706),
@@ -80,7 +86,6 @@ PINS_BY_LEVEL: dict[str, dict[str, Pt]] = {
         "loc-tsr-lizardmen-domain": (1246, 690),
         "loc-tsr-ogre-village": (1188, 974),
         "loc-tsr-tengu-village": (356, 940),
-        "loc-tsr-dwelling-of-the-spirits": (540, 736),   # nella foresta (S2); il punto preciso è indicativo
     },
     "rimuru": {
         "loc-tsr-government-hall": (900, 340),
@@ -97,7 +102,7 @@ PIN_AREA: dict[str, str | None] = {
     "loc-tsr-freedom-academy": "ingrassia",
     "loc-tsr-amrita": "jistav",
     "loc-tsr-tengu-village": "tengu-mountains",
-    "loc-tsr-dwelling-of-the-spirits": None,
+    "loc-tsr-dwelling-of-the-spirits": "ulgracia",
     "loc-tsr-arena": "leisure-district",
     "loc-tsr-labyrinth": "leisure-district",
 }
@@ -114,6 +119,7 @@ PIN_LABEL_PX: dict[str, float] = {f"loc-tsr-{k}": w for k, w in {   # larghezze 
     "jura-forest": 228, "dwargon": 119, "blumund": 101, "falmuth": 113, "siltrosso": 100, "lubelius": 119, "thalion": 93,
     "eurazania": 125, "eastern-empire": 171, "el-dorado": 110, "ingrassia": 112, "freedom-academy": 136,
     "rimuru-city": 169, "sealed-cave": 172, "government-hall": 166, "central-plaza": 139, "arena": 149, "labyrinth": 191,
+    "fulbrosia": 113, "dhamargania": 135, "forgotten-dragon": 270, "jistav": 195, "amrita": 85, "dwelling-of-the-spirits": 205,
 }.items()}
 PIN_LABEL_PX_DEFAULT = 140.0
 PIN_LABEL_SLACK = 1.04
@@ -121,9 +127,8 @@ PIN_LABEL_H_PX = 26.0
 CLUSTER_PX = 28.0
 CLUSTER_CELL_PX = 54.0    # `targetPx` di clusterLocations
 LABEL_GAP_PX = 2.0
-# `needs_verification`: la mappa li mostra solo con il filtro dei dati da verificare.
-PIN_HIDDEN_BY_DEFAULT: set[str] = {f"loc-tsr-{k}" for k in (
-    "dhamargania", "fulbrosia", "forgotten-dragon", "jistav", "dwelling-of-the-spirits")}
+# Pin `needs_verification`: la mappa li mostra solo con il filtro dei dati da verificare (oggi nessuno).
+PIN_HIDDEN_BY_DEFAULT: set[str] = set()
 
 PINS: dict[str, Pt] = {}
 LABEL_BOXES: dict[str, list[tuple[str, float, float, float, float]]] = {}   # livello → (nome, x0, y0, x1, y1)
@@ -351,9 +356,15 @@ def build_world_areas() -> dict[str, list[Pt]]:
     f5, f6 = (790, 606), (642, 600)                       # Falmuth / Blumund
     jb = (806, 718)                                       # Blumund / Jura (basso)
     de1, dj = (1150, 376), (1132, 522)                    # Dwargon / Impero / Jura
-    ju_se, ju_sw = (1142, 806), (918, 812)                # Jura / Eurazania
+    je, jf = (1234, 668), (1212, 744)                     # Jura / Jistav / Drago Dimenticato
+    ju_se, jk, ju_sw = (1172, 792), (1000, 806), (918, 812)   # Jura / Eurazania (jk: angolo ovest)
+    ek, ef = (984, 858), (990, 1052)                      # Eurazania / Fulbrosia
+    fe, jd = (1206, 1004), (1428, 952)                    # Drago Dimenticato: lato Eurazania, lato Jistav
+    ej1, ej2 = (1500, 704), (1308, 640)                   # Jistav / Impero
+    gf, fw, gt = (930, 1092), (810, 934), (778, 940)      # golfo fra Fulbrosia e Thalion
+    ug1, ug2 = (774, 1094), (560, 1104)                   # Ulgracia / Thalion
     e1, e2 = (1196, 268), (1718, 690)                     # Impero sulla costa
-    ta, tb = (868, 1128), (452, 952)                      # Thalion sulla costa
+    tb = (440, 956)                                       # Thalion sulla costa
     d1, d3 = (214, 590), (284, 950)                       # Dhamargania sulla costa
     l1, l2 = (300, 718), (302, 872)                       # Lubelius / Dhamargania
 
@@ -361,9 +372,13 @@ def build_world_areas() -> dict[str, list[Pt]]:
     edge("c_north", [s2, (700, 272), (820, 292), (960, 258), (1090, 284), e1], 12, 0.09, 3)
     edge("c_empire", [e1, (1290, 246), (1400, 272), (1520, 244), (1650, 296), (1752, 372), (1796, 492), (1742, 592), e2],
          13, 0.09, 3)
-    edge("c_south_east", [e2, (1660, 760), (1668, 860), (1600, 965), (1505, 1040), (1420, 1064), (1366, 1132),
-                          (1240, 1162), (1102, 1150), (980, 1178), ta], 14, 0.09, 3)
-    edge("c_thalion", [ta, (728, 1146), (600, 1116), (502, 1052), tb], 15, 0.1, 3)
+    edge("c_south_east", [e2, (1660, 760), (1668, 860), (1600, 965), (1505, 1040), (1424, 1094), (1360, 1146),
+                          (1240, 1164), (1102, 1152), (1000, 1136), gf], 14, 0.09, 3)
+    edge("c_fulbrosia", [gf, (872, 1060), (826, 1000), fw], 53, 0.1, 3)
+    edge("c_gulf_head", [fw, gt], 54)
+    edge("c_gulf", [gt, (768, 1010), ug1], 55, 0.1, 3)
+    edge("c_ulgracia", [ug1, (758, 1150), (690, 1186), (604, 1172), ug2], 56, 0.1, 3)
+    edge("c_thalion", [ug2, (502, 1052), tb], 15, 0.1, 3)
     edge("c_south_west", [tb, (362, 932), d3], 16, 0.1, 3)
     edge("c_dhamargania", [d3, (212, 966), (142, 886), (116, 764), (152, 640), d1], 17, 0.09, 3)
     edge("c_north_west", [d1, (292, 528), (312, 430), (358, 356), s1], 18, 0.1, 3)
@@ -384,62 +399,75 @@ def build_world_areas() -> dict[str, list[Pt]]:
     edge("dwargon_empire", [de1, (1166, 450), dj], 34)
     edge("dwargon_jura", [f4, (920, 522), (1028, 534), dj], 35, 0.06)
     edge("empire_nw", [de1, (1172, 326), e1], 36)
-    edge("empire_s", [e2, (1566, 716), (1426, 690), (1308, 640), (1244, 550), (1178, 506), dj], 37, 0.06)
-    edge("jura_e", [dj, (1216, 568), (1238, 668), (1208, 762), ju_se], 38, 0.08, 3)
-    edge("jura_eurazania", [ju_se, (1030, 798), ju_sw], 39)
+    edge("empire_s1", [e2, (1600, 716), ej1], 37, 0.06)
+    edge("empire_jistav", [ej1, (1410, 684), ej2], 57, 0.06)
+    edge("empire_s2", [ej2, (1250, 556), (1182, 508), dj], 58, 0.06)
+    edge("jura_e", [dj, (1216, 568), je], 38, 0.08, 3)
+    edge("jura_jistav", [je, jf], 59)
+    edge("jura_dragon", [jf, ju_se], 60)
+    edge("jura_eurazania", [ju_se, (1088, 800), jk], 39)
+    edge("jura_s", [jk, ju_sw], 61)
     edge("jura_sw", [ju_sw, (842, 784), jb], 40)
-    edge("thalion_in", [tb, (488, 880), (598, 826), (692, 838), (786, 886), (846, 956), (874, 1042), ta], 41, 0.06)
+    edge("thalion_in", [tb, (472, 884), (584, 838), (684, 856), (744, 896), gt], 41, 0.06)
+    edge("thalion_ulgracia", [ug2, (640, 1072), (712, 1084), ug1], 62)
+    edge("eurazania_nw", [jk, ek], 63)
+    edge("eurazania_fulbrosia", [ek, (966, 950), ef], 64)
+    edge("eurazania_s", [ef, (1096, 1084), fe], 65)
+    edge("eurazania_dragon", [fe, (1196, 900), ju_se], 66)
+    edge("dragon_s", [fe, (1262, 1066), (1360, 1052), jd], 67)
+    edge("dragon_jistav", [jf, (1302, 808), (1392, 858), jd], 68)
+    edge("jistav_e", [jd, (1512, 938), (1566, 858), (1554, 766), ej1], 69)
+    edge("jistav_n", [ej2, je], 70)
+    edge("fulbrosia_s", [ef, gf], 71)
+    edge("fulbrosia_n", [fw, (846, 880), (916, 856), ek], 72)
     edge("dham_ne", [d1, (284, 632), l1], 42)
     edge("dham_lubelius", [l1, (284, 796), l2], 43)
     edge("dham_se", [l2, d3], 44)
 
     rings = {
-        "jura-forest": chain("dwargon_jura", "jura_e", "jura_eurazania", "jura_sw", "-blumund_jura", "-falmuth_jura"),
+        "jura-forest": chain("dwargon_jura", "jura_e", "jura_jistav", "jura_dragon", "jura_eurazania", "jura_s",
+                             "jura_sw", "-blumund_jura", "-falmuth_jura"),
         "dwargon": chain("dwargon_n", "dwargon_empire", "-dwargon_jura", "-falmuth_dwargon"),
-        "eastern-empire": chain("c_empire", "empire_s", "-dwargon_empire", "empire_nw"),
+        "eastern-empire": chain("c_empire", "empire_s1", "empire_jistav", "empire_s2", "-dwargon_empire", "empire_nw"),
         "blumund": chain("-falmuth_blumund", "blumund_jura", "blumund_sw"),
         "falmuth": chain("falmuth_n", "falmuth_dwargon", "falmuth_jura", "falmuth_blumund", "falmuth_w",
                          "-siltrosso_falmuth"),
         "siltrosso": chain("c_siltrosso", "sf_top", "siltrosso_falmuth", "siltrosso_se", "siltrosso_ingrassia",
                            "siltrosso_w"),
     }
-    lands = chain("c_siltrosso", "c_north", "c_empire", "c_south_east", "c_thalion", "c_south_west", "c_dhamargania",
-                  "c_north_west")
+    lands = chain("c_siltrosso", "c_north", "c_empire", "c_south_east", "c_fulbrosia", "c_gulf_head", "c_gulf",
+                  "c_ulgracia", "c_thalion", "c_south_west", "c_dhamargania", "c_north_west")
     rings["ingrassia"] = rnd([*reversed(EDGES["siltrosso_ingrassia"])] + jagged(
         [i2, (592, 598), (546, 694), (438, 696), (350, 652), i1], random.Random(45), 0.07, 2, closed=False)[1:-1])
     rings["lubelius"] = rnd(EDGES["dham_lubelius"] + jagged(
         [l2, (398, 894), (472, 842), (478, 748), (392, 710), l1], random.Random(46), 0.07, 2, closed=False)[1:-1])
     rings["dhamargania"] = chain("c_dhamargania", "dham_ne", "dham_lubelius", "dham_se")
-    rings["thalion"] = chain("c_thalion", "thalion_in")
-    rings["eurazania"] = rnd(EDGES["jura_eurazania"] + jagged(
-        [ju_sw, (892, 872), (916, 962), (1016, 998), (1120, 976), (1168, 890), ju_se], random.Random(47), 0.07, 2,
-        closed=False)[1:-1])
-    for key, ctrl, seed in (
-        ("fulbrosia", [(1196, 806), (1290, 778), (1388, 806), (1402, 890), (1352, 946), (1228, 948), (1178, 884)], 48),
-        ("jistav", [(1196, 978), (1300, 964), (1392, 978), (1402, 1040), (1340, 1100), (1230, 1122), (1182, 1056)], 49),
-        ("forgotten-dragon", [(948, 1032), (1050, 1018), (1154, 1032), (1166, 1090), (1100, 1138), (980, 1148),
-                              (934, 1094)], 50),
-    ):
-        rings[key] = rnd(jagged(ctrl, random.Random(seed), 0.07, 2))
+    rings["thalion"] = chain("c_thalion", "thalion_in", "c_gulf", "-thalion_ulgracia")
+    rings["ulgracia"] = chain("c_ulgracia", "thalion_ulgracia")
+    rings["fulbrosia"] = chain("fulbrosia_n", "eurazania_fulbrosia", "fulbrosia_s", "c_fulbrosia")
+    rings["eurazania"] = chain("jura_eurazania", "eurazania_nw", "eurazania_fulbrosia", "eurazania_s", "eurazania_dragon")
+    rings["forgotten-dragon"] = chain("-eurazania_dragon", "dragon_s", "-dragon_jistav", "jura_dragon")
+    rings["jistav"] = chain("jura_jistav", "dragon_jistav", "jistav_e", "empire_jistav", "jistav_n")
 
     ice = rnd(jagged([(548, 128), (640, 66), (760, 84), (880, 46), (1010, 62), (1130, 40), (1260, 78), (1400, 70),
                       (1462, 132), (1370, 178), (1250, 164), (1140, 206), (1000, 184), (880, 208), (760, 182),
                       (650, 196)], random.Random(51), 0.11, 3))
-    gold = rnd(jagged([(1718, 872), (1818, 832), (1912, 868), (1950, 950), (1930, 1048), (1856, 1118), (1756, 1108),
-                       (1700, 1030), (1728, 958)], random.Random(52), 0.11, 3))
+    gold = rnd(jagged([(112, 1042), (196, 1016), (296, 1022), (378, 1040), (416, 1092), (396, 1158), (318, 1194),
+                       (208, 1200), (122, 1176), (78, 1110)], random.Random(52), 0.08, 3))
     rings["ice-continent"] = ice
     rings["el-dorado"] = gold
 
     # (etichetta, centro riservato al pin)
     places = {
-        "jura-forest": ((1012, 612), (1012, 702)), "dwargon": ((988, 424), (988, 490)),
+        "jura-forest": ((1012, 612), (1060, 740)), "dwargon": ((988, 424), (988, 490)),
         "eastern-empire": ((1470, 390), (1470, 500)), "blumund": ((718, 632), (722, 690)),
         "falmuth": ((722, 438), (722, 516)), "siltrosso": ((500, 372), (500, 438)),
-        "ingrassia": ((464, 558), (464, 630)), "lubelius": ((390, 756), (388, 824)),
-        "dhamargania": ((202, 700), (206, 798)), "thalion": ((652, 918), (652, 1010)),
-        "eurazania": ((1030, 862), (1030, 936)), "fulbrosia": ((1290, 838), (1290, 912)),
-        "jistav": ((1294, 1010), (1292, 1070)), "forgotten-dragon": ((1050, 1056), (1050, 1114)),
-        "ice-continent": ((980, 102), (980, 160)), "el-dorado": ((1824, 916), (1822, 1058)),
+        "ingrassia": ((464, 558), (464, 630)), "lubelius": ((390, 756), (388, 838)),
+        "dhamargania": ((202, 694), (206, 753)), "thalion": ((650, 922), (656, 1010)),
+        "eurazania": ((1086, 908), (1074, 832)), "fulbrosia": ((890, 990), (892, 915)),
+        "jistav": ((1404, 780), (1430, 900)), "forgotten-dragon": ((1310, 912), (1300, 984)),
+        "ulgracia": ((690, 1146), (612, 1108)),
+        "ice-continent": ((980, 102), (980, 160)), "el-dorado": ((316, 1072), (262, 1142)),
     }
     for key, (lab, anc) in places.items():
         register("world", key, [rings[key]], lab, anc)
@@ -454,8 +482,8 @@ WORLD_STYLE = {   # chiave: (riempimento, opacità, bordo)
     "dhamargania": ("#b48a48", 0.94, "#ffe0a0"), "thalion": ("#23705f", 0.9, HIGH),
     "eurazania": ("#93752c", 0.9, ACCENT), "fulbrosia": ("#5c7b9c", 0.9, "#d8ecff"),
     "jistav": ("#6d4560", 0.86, "#efbddd"), "forgotten-dragon": ("#6a4f88", 0.86, "#dcc6ff"),
+    "ulgracia": ("#3f8a8f", 0.9, "#b6f0ee"),
 }
-INDICATIVE_WORLD = ("fulbrosia", "jistav", "forgotten-dragon")
 
 
 def build_world() -> Svg:
@@ -478,26 +506,25 @@ def build_world() -> Svg:
         "ingrassia": ("Ingrassia", None, 23), "lubelius": ("Lubelius", None, 20),
         "dhamargania": ("Dhamargania", None, 17), "thalion": ("Thalion", "Sarion", 30),
         "eurazania": ("Eurazania", None, 23), "fulbrosia": ("Fulbrosia", None, 19),
-        "jistav": ("Jistav", None, 19),
+        "jistav": ("Jistav", None, 19), "ulgracia": ("Ulgracia", None, 16),
         "forgotten-dragon": ("Drago Dimenticato", "Forgotten Dragon", 15),
-        "ice-continent": ("Continente di Ghiaccio", "Ice Continent", 26), "el-dorado": ("El Dorado", None, 26),
+        "ice-continent": ("Continente di Ghiaccio", "Ice Continent", 26), "el-dorado": ("El Dorado", None, 21),
     }
     for key, (it, en, size) in names.items():
-        note = "posizione indicativa · indicative" if key in INDICATIVE_WORLD else None
-        area_label(tmp, key, it, en, size, note=note, spacing=1 if key in ("forgotten-dragon", "dhamargania") else 2)
+        area_label(tmp, key, it, en, size, spacing=1 if key in ("forgotten-dragon", "dhamargania") else 2)
     top += tmp.parts
     keys = list(names)
     # testi extra (posizioni riservate)
     label_lines(tmp2 := Svg(W, H, "tmp"), "world", "canaat", 990, 318, "Monti Canaat", "Canaat Mountains", 17)
-    label_lines(tmp2, "world", "magic-continent", 1500, 780, "Continente Magico", "Magic Continent", 22, spacing=4,
+    label_lines(tmp2, "world", "magic-continent", 1236, 1114, "Continente Magico", "Magic Continent", 17, spacing=3,
                 color=HIGH)
     top += tmp2.parts
     reserve("world", "north-sea", 750, 224, 330, 30)
-    reserve("world", "kusha", 770, 822, 190, 90)
+    reserve("world", "kusha", 700, 826, 150, 60)
     reserve("world", "title", 262, 116, 420, 130)
     reserve("world", "compass", 1890, 128, 120, 150)
     disc = Svg(W, H, "tmp")
-    disclaimer(disc, "world", 1000, 1200,
+    disclaimer(disc, "world", 1090, 1200,
                "Schema indicativo AniMapVerse: contorni, distanze e proporzioni non sono canonici",
                "Indicative AniMapVerse schematic: outlines, distances and proportions are not canon")
     free = free_zone("world", keys, 30)
@@ -517,9 +544,8 @@ def build_world() -> Svg:
 
     # aree
     for key, (fill, op, edge_c) in WORLD_STYLE.items():
-        dash = ' stroke-dasharray="9 7"' if key in INDICATIVE_WORLD else ""
         svg.add(f'<path d="{poly(ring_of(key))}" fill="{fill}" fill-opacity="{op}" stroke="{edge_c}" stroke-width="2.2" '
-                f'stroke-linejoin="round"{dash}/>')
+                f'stroke-linejoin="round"/>')
 
     areas_rings = [ring_of(k) for k in WORLD_STYLE]
 
@@ -602,9 +628,9 @@ def build_world() -> Svg:
     hills(svg, "world", "mts", scat(rng, fu, 40, all_of(inside(fu, 14), free), 30), rng, (0.45, 0.85))
     # Drago Dimenticato: tempio
     svg.add('<g fill="#e8dcff" stroke="#2a1c40" stroke-width="1.3" stroke-linejoin="round">'
-            '<path d="M962,1108 L985,1090 L1008,1108 Z"/><rect x="966" y="1108" width="6" height="16"/>'
-            '<rect x="982" y="1108" width="6" height="16"/><rect x="998" y="1108" width="6" height="16"/>'
-            '<rect x="960" y="1124" width="50" height="5"/></g>')
+            '<path d="M1222,978 L1245,960 L1268,978 Z"/><rect x="1226" y="978" width="6" height="16"/>'
+            '<rect x="1242" y="978" width="6" height="16"/><rect x="1258" y="978" width="6" height="16"/>'
+            '<rect x="1220" y="994" width="50" height="5"/></g>')
     # Jistav: terre coltivate e una residenza
     ji = ring_of("jistav")
     rows = ['<g stroke="#f0bfe0" stroke-width="1.4" opacity="0.5">']
@@ -641,20 +667,21 @@ def build_world() -> Svg:
     svg.add(dots(rng, box_pts(ice), 130, "#ffffff", (0.8, 2.0), inside(ice, 8), (0.4, 0.9)))
 
     # El Dorado: vulcano centrale e città a cerchio magico
-    svg.add(f'<g fill="none" stroke="#ffe39a" stroke-width="1.8" opacity="0.75"><ellipse cx="1822" cy="1002" rx="80" ry="58"/>'
+    svg.add(f'<g transform="translate(172 1108) scale(0.78) translate(-1822 -1002)">',
+            f'<g fill="none" stroke="#ffe39a" stroke-width="1.8" opacity="0.75"><ellipse cx="1822" cy="1002" rx="80" ry="58"/>'
             f'<ellipse cx="1822" cy="1002" rx="66" ry="47" stroke-dasharray="5 6"/>'
             f'<path d="M1822,944 L1872,1030 H1772 Z M1822,1060 L1772,974 H1872 Z" stroke-width="1.1"/></g>')
     svg.add(f'<path d="M1784,1024 L1810,972 L1834,972 L1862,1024 Z" fill="#6b3f2a" stroke="{INK}" stroke-width="1.6" '
             f'stroke-linejoin="round"/><path d="M1810,972 L1816,986 L1822,978 L1829,990 L1834,972 Z" fill="#ff8a3d"/>'
-            f'<path d="M1820,968 q-10,-12 2,-20 q-4,12 10,16 q-2,6 -12,4 Z" fill="#ffb04d" opacity="0.9"/>')
-    gold_free = all_of(inside(gold, 14), free, lambda x, y: ((x - 1822) / 88) ** 2 + ((y - 1002) / 66) ** 2 > 1)
+            f'<path d="M1820,968 q-10,-12 2,-20 q-4,12 10,16 q-2,6 -12,4 Z" fill="#ffb04d" opacity="0.9"/></g>')
+    gold_free = all_of(inside(gold, 14), free, lambda x, y: ((x - 172) / 70) ** 2 + ((y - 1108) / 52) ** 2 > 1)
     svg.add(wood(svg, scat(rng, gold, 50, gold_free, 17), rng, r=5, fill="#d9ab3f", dark="#6b4a12", light="#ffe9a6",
                  stroke="#4a330c", kind="round"))
 
     # Monti Kusha: la catena tra Jura e Thalion
-    kusha = [(636, 760), (662, 768), (690, 776), (720, 790), (750, 800), (778, 814), (808, 830), (834, 848), (858, 870),
-             (876, 896), (888, 926), (896, 958), (904, 990), (672, 792), (706, 806), (738, 822), (766, 836), (796, 854),
-             (820, 876), (842, 900), (858, 930), (870, 962), (878, 996)]
+    kusha = [(636, 756), (664, 764), (694, 772), (724, 784), (756, 796), (788, 808), (820, 822), (852, 834), (884, 842),
+             (916, 844), (948, 842), (976, 838), (676, 790), (708, 802), (742, 814), (774, 828), (806, 842), (834, 858),
+             (790, 866), (806, 886), (790, 908)]
     # catena disegnata per intero: il nome corre sul suo fianco sud-ovest
     for x, y in sorted(kusha, key=lambda p: p[1]):
         svg.add(use("mt", x, y, rng.uniform(0.6, 0.85)))
@@ -662,7 +689,7 @@ def build_world() -> Svg:
     sparks(svg, rng, 90, lambda x, y: free(x, y) and not pip(x, y, magic), 0.6)
 
     vignette(svg)
-    svg.add(curved_text(svg, "kushaPath", [(634, 824), (730, 852), (800, 900), (840, 962), (856, 1050)],
+    svg.add(curved_text(svg, "kushaPath", [(588, 806), (668, 824), (730, 852), (768, 894), (784, 940)],
                         "Monti Kusha · Kusha Mountains", size=13, fill=LIGHT, family=DISPLAY, spacing=0, halo=INK))
     svg.add(text(750, 229, "MARE DEL NORD · North Sea", size=17, fill="#bfe4f5", family=DISPLAY, italic=True,
                  spacing=2, halo="#0d2536", halo_w=4))

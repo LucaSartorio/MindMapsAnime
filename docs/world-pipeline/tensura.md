@@ -13,7 +13,7 @@
   spin-offs (Slime Diaries, Trinity in Tempest, Clayman's Revenge…) → not modelled.
 - `animeEpisodes` = continuous numbering: S1 1-24, S2 25-48, S3 49-72, S4 73-96 (aired up to 2026-09-25) [S4][S8]
 - id prefix: `tsr` (`char-tsr-…`, `loc-tsr-…`, `evt-tsr-…`, `arc-tsr-…`, `faction-tsr-…`, `tec-tsr-…`); export `tensuraDataset`
-- last update: 2027-01-01 · published (batch 12 done, live once the branch is merged) · next step: enrichment only (`/enrich-anime-world`)
+- last update: 2027-01-01 · published and live · enrichment E1-E5 done · next step: new manga chapters (vol. 33 onwards) and the open issues below
 
 ## Naming policy
 
@@ -40,7 +40,7 @@
 
 | place | stated position | source |
 |---|---|---|
-| three continents | Magic Continent (largest), Ice Continent (north; Guy), El Dorado (across the sea; Leon) | S2, S7 |
+| three continents | Magic Continent (largest), Ice Continent (north; Guy), El Dorado (across the sea, to the south-west; Leon) | S2, S7, S23 |
 | Great Forest of Jura | centre of the Central World | S2 |
 | Dwargon | north of Jura, inside the Canaat Mountains, in the north of the continent | S2, S7 |
 | Blumund | due west of Jura, on its border; neighbours Falmuth | S2, S7 |
@@ -52,7 +52,10 @@
 | Thalion / Sarion | south-west of Jura, beyond a mountain range | S7 |
 | Eurazania | south of Jura | S2, S7 |
 | Eastern Empire | north-east of the continent | S7 |
-| Fulbrosia, Forgotten Dragon, Jistav | demon-lord lands later merged under Milim; **no stated direction** | S2, S7 → needs_verification |
+| Fulbrosia | south of Jura beyond the Kusha Mountains; sea to the west, Eurazania to the east | S23 |
+| City of the Forgotten Dragon | south of Jura, between Eurazania (west) and Jistav (east) | S23 |
+| Jistav | borders Jura, the Forgotten Dragon and the Eastern Empire, with steep mountains towards the Empire | S23 |
+| Ulgracia | borders Thalion; southern tip of the central continent; entrance of the Dwelling of the Spirits in its far north | S23 |
 | Raja (film) | west of Tempest | S2 |
 | Coleus (anime) | far west, between the Western Nations and the Barren Lands | S2 |
 | Rimuru city | near the cave where Veldora was sealed; ~4 km square; 4 districts on crossing avenues, government building in the north centre, south-east = leisure district with arena and labyrinth | S7 |
@@ -76,6 +79,11 @@ Levels: (1) Central World; (2) Great Forest of Jura; (3) city of Rimuru.
 | 10 | routes, secondary chars, portraits | done | hand-written routes 4 (28 steps), portraits 82, drawings for every skill, faction, place, arc and nation | S18, S19, S4 | other main characters get a derived journey; 12 characters without a documented look keep the neutral drawing |
 | 11 | translations | done (it/en/es/fr) | 2,159 texts per language, 0 missing (2,085 in the overlay, 74 labels in `worlds.ts`/`config.ts`) | S21, S22 | `{ it, en }` in the dataset; es/fr as overlays (`src/data/tensura/i18n/`), loaders in `registry.ts`, `translatedLocales: ['es', 'fr']`; glossary in `docs/I18N.md` |
 | 12 | publication gate | done | 251 slugs frozen (`slugs.ts`); 1128 prerendered pages in it/en/es/fr (282 per language, 21 of them canonicalized to another page); 1044 URLs in `sitemap-reincarnated-as-a-slime.xml` (261 per language) | (this commit) | owner approval 2027-01-01 ("Pubblica Tensura"). `status: 'available'`, published description in 6 UI languages, What's new entry, `comingSoonArt.ts` entry removed; `seo:slugs` + `i18n:index` (es/fr 0/272 untranslated); `social:catalog` + `social:schema` → `social:validate` 474/474; `seo:baseline` rewritten; `smoke` 100/100 (its What's new date now comes from `updates.ts`). The long English title exposed a gap in the social engine: hooks and CTAs were limited in characters but not in speaking time (`MAX_HOOK_SECONDS`, `MAX_CTA_SECONDS` in `config/defaults.ts`) |
+| E1 | enrichment: map and placement | done | nations 16 → 17, events without a place 32 → 13 (the rest happen in no mapped place), places without events 7 → 3 | S23, S4 | south of the world map redrawn on attested borders; journeys' steps rechecked |
+| E2 | enrichment: missing characters and battle outcomes | done | characters 103 → 141, events 122 → 133, battles with an outcome 31 → 54 | S2, S4, S17, S23 | `charactersWest.ts`, `charactersRetinues.ts`, `eventsExtra.ts`; memberships in the factions, 3 new family links |
+| E3 | enrichment: verification | done | entries to verify 71/353 → 14/402 | S23, S17, S15 | 16 characters, 22 events, 13 arcs, 6 factions confirmed by two sources; 45 character pages extended with their light-novel story; every arc now names the matching light-novel volume |
+| E4 | enrichment: power system, portraits | done | abilities 45 → 81 (`abilitiesNovel.ts`), 12 portraits, 36 ability drawings, 1 event | S23 (name, reading, holder, volume), S17 (use in the story) | 81/81 abilities above the threshold; main characters without a portrait 2 → 0. Looks marked `?` are symbolic: only traits the sources state are drawn on purpose (Michael has Ludora's body, Sylvia looks like Elmesia, Feldway has no described face) |
+| E5 | enrichment: translations and closing checks | done | es/fr overlays 79/346 → 0/346 entities untranslated (569 texts per language) | S21, S22 | labels of the nation tags `spiriti` and `ramiris`; `social:catalog` regenerated; build and `smoke` 100/100, `social:validate` green; 1044 → 1344 indexable URLs (261 → 336 per language), 0 noindex; `seo:baseline` rewritten |
 
 ## Sources
 
@@ -103,9 +111,10 @@ Levels: (1) Central World; (2) Great Forest of Jura; (3) city of Rimuru.
 | S19 | mystiqora.com (?p=22970), anibase (Misery, Rain, Zegion) | community | look of Velgrynd, Raine, Misery, Zegion | search result summaries |
 | S20 | Google Books "common terms" of vol. 15, 18, 19, 20 | publisher text | spelling of Veldanava, Zegion, Zeranus, Gadora, Kondo, Obela, Zarario, Pico, Garasha | search view |
 | S21 | ludum.fr, mollat.com (Kurokawa blurbs of the French volumes), fr.wikipedia, fr.vikidia, manga-news.com | publisher texts on retailer pages + secondary | French names and terms (batch 11) | blurbs quoted by the shops, edition not read |
+| S23 | Wikipedia (ja) 転生したらスライムだった件, full article (characters, countries, organisations, terms, plot), cites light novel 1-20 and guidebooks 8.5 and 13.5 volume by volume | encyclopedia | borders, populations, volume names, secondary characters, second source for vol. 12-20 | full wikitext, read on 2027-01-01 |
 | S22 | es.wikipedia, bookish.org (Norma Editorial blurb) | secondary + publisher text | Spanish title and terms (batch 11) | edition not read |
 
-Not reachable: Fandom (search summaries only), Wikipedia (ja) (HTTP 429, retry later).
+Not reachable: Fandom (search summaries only), Wikipedia (ja) answered HTTP 429 at first and was read later (S23).
 
 ## Ledger (significant claims only)
 
@@ -114,7 +123,9 @@ Not reachable: Fandom (search summaries only), Wikipedia (ja) (HTTP 429, retry l
 | world | the manga ended with vol. 32 | S10 | rejected | corrected by ANN: "latest", not "final"; vol. 33-34 listed in S3 |
 | char-tsr-mariabel-rozzo | killed by Yuuki, who takes her Greed skill | S4 ep. 82 | verified | S2 not yet cross-checked |
 | (map) | the web novel has a map by the author (part 47) | S6 | not used | image not opened (no official map may be copied); only its text notes: eastern entrance of Dwargon on the Empire's border, lizardmen dwelling under the mountains |
-| loc-tsr-dwelling-of-the-spirits | inside the Great Forest of Jura | S2 | needs_verification | S4 ep. 21: even the dryads no longer know the entrance; the exact spot is indicative |
+| loc-tsr-dwelling-of-the-spirits | inside the Great Forest of Jura, or in the republic of Ulgracia | S2 vs S23 (guidebook 8.5), anibase (es) | S23 followed | moved to the world level, far north of Ulgracia; S4 ep. 21: even the dryads no longer know the entrance |
+| nation-tsr-ulgracia | Latin spelling of ウルグレイシア | anibase (es): "Ulgracia" | single source | |
+| nation-tsr-el-dorado | direction across the sea | S23: demon-lord lands on the northern continent and on the south-western one | verified | moved from the south-east to the south-west |
 | char-tsr-roy-valentine | emperor of Lubelius | S2 (Roy) vs S2 (Louis), S4 ep. 48, 50 | rejected | Louis is emperor, Roy the puppet demon lord |
 | char-tsr-kagali | leader of the Moderate Harlequin Alliance | S4 ep. 38, S2 (Kagali) vs S2 (Clayman) | verified | Kagali founder and president, Clayman a leading member |
 | char-tsr-footman / gelmud | who led the orcs against the ogre village | S4 ep. 10 (Gelmud) vs S2 (Footman) | disputed | characters leave it out |
@@ -126,7 +137,7 @@ Not reachable: Fandom (search summaries only), Wikipedia (ja) (HTTP 429, retry l
 | char-tsr-geld | High Orc or Orc King | S2 vs S4 ep. 15 | S4 followed | |
 | char-tsr-kurobe | appears only in the spin-off manga | S2 vs S4 ep. 10, 62, 75, 84 | rejected | |
 | char-tsr-veldora-tempest | four or five True Dragons | S2, S4 ep. 83 | disputed | "one of the True Dragons" |
-| evt-tsr-clayman-army-crushed | fought in Eurazania or in Milim's domain | S4 ep. 43 vs 45 | disputed | no location |
+| evt-tsr-clayman-army-crushed | fought in Eurazania or in Milim's domain | S4 ep. 43 vs 45, S23 (vol. 6: battlefield in Eurazania) | S23 followed | placed in Eurazania |
 | evt-tsr-paladins-march-on-tempest | Leonard follows Hinata or leads a separate force | S2 vs S4 ep. 55 | S4 followed | |
 | evt-tsr-attack-on-tempest | Shogo kills Shion | S2 | single source | S4 does not name the killer |
 | evt-tsr-milim-loses-her-dragon | the nation that killed the dragon is the elven capital | S4 ep. 81 vs 83 | needs_verification | wording kept to what each episode says |
@@ -135,11 +146,11 @@ Not reachable: Fandom (search summaries only), Wikipedia (ja) (HTTP 429, retry l
 | (Falmuth) | west of Dwargon vs north-west of Jura | S2, S7 | verified | compatible: Dwargon is north of Jura |
 | (capitals) | names of most capitals | S7 | unverified | only Chinese transcriptions → omitted from the texts |
 | nation-tsr-dhamargania | Latin spelling of ダマルガニア | S7 | unverified | no edition spelling read |
-| faction-tsr-five-elders | Mariabel co-leads the Five Elders | S2 vs S7 (list without her) | disputed, needs_verification | |
+| faction-tsr-five-elders | Mariabel co-leads the Five Elders | S2 vs S7, S23 (list without her) | two sources followed | Granville, Gaban, Johann Rostia, シードル (margrave of Ingrassia, no attested Latin spelling: unnamed) and the king of Doran; Mariabel only steers them |
 | faction-tsr-ten-great-demon-lords | eleven members for ten seats | S2, S4 | verified | Roy sits as the double of Luminous |
 | faction-tsr-five-fingers | which finger Kumara is; who the fifth member is | — | unknown | not stated |
-| faction-tsr-milim-army, tempest-army-corps | composition | S7 | single source, needs_verification | |
-| faction-tsr-labyrinth-ten, twelve-guardian-lords, eastern-imperial-army | members | S7, S14, S2 | needs_verification | |
+| faction-tsr-milim-army, tempest-army-corps | composition | S7, S23 | verified | the strategist of Milim's four heavenly kings is Obela |
+| faction-tsr-labyrinth-ten, twelve-guardian-lords, eastern-imperial-army | members | S7, S14, S2, S23 | verified | the last four labyrinth guardians are the dragon kings of floors 96-99 |
 | (Gabiru and Suphia) | they marry and have a child | S2 | left out | endgame spoiler, single source |
 | tec-tsr-severer | Kyoya's unique skill: Severer or All-Seeing Eye | S16 vs S2 | S16 followed | the Eye is an extra skill |
 | tec-tsr-anti-skill | inborn constitution or skill | S16 vs S4 ep. 82 | S16 followed | classed as extra skill |
@@ -148,20 +159,30 @@ Not reachable: Fandom (search summaries only), Wikipedia (ja) (HTTP 429, retry l
 | evt-tsr-walpurgis-against-the-angels | "eight demon lords" meet although Dino is dominated | S14, S13 vs S17 | disputed | Dino left out of the event |
 | char-tsr-vega | who traps him in the void; final fate | S15 vs S17 | disputed | not stated; status unknown |
 | char-tsr-dagruel | dies in vol. 20 | search summary vs S15, S17 | rejected | |
-| char-tsr-ludora | gone for good, yet a Ludora persona acts through Masayuki | S15 vs S17 | needs_verification | status deceased |
-| char-tsr-kondo | commander of the Imperial Guardians | S15, S7 vs S17 (second in rank) | two sources followed | |
+| char-tsr-ludora | gone for good, yet a Ludora persona acts through Masayuki | S15, S17, S23 | verified | status deceased: Masayuki only calls him back for a while |
+| char-tsr-kondo | commander of the Imperial Guardians | S15, S7, S23 vs S17 (second in rank) | three sources followed | |
 | char-tsr-zegion | first manga appearance (ch. 30) | search summary | not recorded | |
 | char-tsr-ivalage | annihilated or sealed | S15 vs S17 | disputed | the text only says Rimuru brings her down |
 | char-tsr-veldanava | absorbed by Ivalage; final fate | S15, S17 | needs_verification | |
 | (vol. 23) | name of the merged being ("Ruvelge") | S15, S17 | omitted | no official spelling |
 | (portraits) | Michael, Feldway and ten others | — | no documented look | neutral drawing on purpose |
-| (Jistav, Fulbrosia, Forgotten Dragon) | position | — | unknown | no direction in the sources read |
+| (Jistav, Fulbrosia, Forgotten Dragon) | position | S23 | verified | borders stated country by country |
+| evt-tsr-obela-joins-milim | "Obela" among the lords of the last Walpurgis | S17 | rejected | S23: she reaches Milim only after the break with Feldway |
+| evt-tsr-frey-becomes-queen | who loses the duel | S23 | left out | the previous queen has no name: no battle outcome recorded |
+| nation-tsr-ulgracia | system of government | S23 | verified | democratic republic that trades with Thalion |
+| char-tsr-damrada | dies in the imperial war | S23 (vol. 15), S17 | verified | status deceased; he only comes back for a moment as a summoned hero (vol. 19) |
+| char-tsr-footman | fate after Jahil takes his body | S23 | unknown | status unknown |
+| (7 events of ch. 43-131) | exact manga chapter | chapter titles vs S4 | needs_verification | the events are certain, the chapter is inferred from titles that do not name the scene: 43-48, 76, 82, 87, 98, 107, 130-131. No chapter synopsis could be read (K MANGA and Kodansha refuse automated readers) |
+| (arcs) | boundaries | S23 | verified | each arc equals whole light-novel volumes with their own official name (guidebooks 8.5 and 13.5) |
+| evt-tsr-attack-on-masayuki | Ranga fights in Ingrassia | S17, S23: Ranga is in El Dorado, then with Gobta | corrected | Masayuki's escort is Venom, Minitz, Bernie and Jiwu |
+| tec-tsr-belphegor | when Sloth evolves: against Beretta and Apito, or against Zegion | S17 vs S23 (same battle) | S17 followed | |
+| tec-tsr-hero-king | 英雄之王 read シンナルエイユウ | S23 | rendered as "True Hero" | no attested English name |
 
 ## Open issues
 
-- Rule for the map: a place is `needs_verification` (hidden by default) when no source gives its direction: Fulbrosia, Jistav,
-  Forgotten Dragon, Dwelling of the Spirits, plus Dhamargania (Latin spelling). Where the area is attested but the spot is
-  not (ogre village, Lizardmen's Domain, tengu village, Ice Continent, Amrita) the text says so and the place is `verified`.
+- Rule for the map: a place is `needs_verification` (hidden by default) when no source gives its direction; today no place is.
+  Where the area is attested but the spot is not (ogre village, Lizardmen's Domain, tengu village, Ice Continent, Amrita) the
+  text says so and the place is `verified`.
 - `metadata` in `worlds.ts` names the light novel (Fuse, Mitz Vah, Micro Magazine, 2014); the manga is drawn by Taiki Kawakami
   (Kodansha, 2015).
 - Publication rehearsed in an isolated copy (status `available`, slugs generated there): it exposed 21 missing tag labels and a
@@ -172,5 +193,5 @@ Not reachable: Fandom (search summaries only), Wikipedia (ja) (HTTP 429, retry l
 - World artwork supplied by the owner on 2027-01-01: 5 AVIF variants in `src/assets/worlds/art/tensura/`, used by the landing page
   and, once published, by the home (hero, card, portal, Discover). Provenance row in `src/assets/worlds/art/README.md`: **tool,
   generation date, prompt summary and terms still to be filled in by the owner**; it shows recognisable elements (slime, dragon).
-- Named in the sources but without an entry: Edward, Razul, Maria, Glenda, Johann, Gaban, Elric, Girard, Venom, Charys, Takt,
-  Kaede, Dagruel's sons, Gobzo, Haruna, Tiss, Jinrai, Gaiye, Saare.
+- Named in the sources but without an entry (no attested event, or a walk-on part): Girard, Takt, Dagruel's three sons, Haruna, Tiss,
+  Gaiye, Hermes, Gobwa, Kanzas, Cornu, Arios, Mai Furuki, the officers of the insectors.

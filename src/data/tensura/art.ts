@@ -42,6 +42,42 @@ marionette-heart | dark #6a3a5a | heart:#e04a6a threads:#e8d0f0@t*1.8 who/clayma
 hell-flare | dark #3a1a1a | darkflame:#2a1a2a fire:#ff6a2a@c*.55 who/benimaru@-104,104,.44
 hazy-style | speed #6a8a9a | katana:#e8f0f8 smoke:#d8e4ec@b*1.8 who/hakuro@-104,104,.44
 death-storm | speed #3a4a6a | tornado:#a8b8d8 bolts:#ffe45a@c*1.1 beast/wolf:#3a4466:gold@-100,98,.5
+azathoth? | dark #2a1a4a | blackhole slime:#7ac8f0@t*1.3 who/rimuru-tempest@-104,104,.44
+shub-niggurath? | aura #4a9a6a | tree:#5ab06a orb:#ffe45a@tr*1.4 who/rimuru-tempest@-104,104,.44
+nyarlathotep? | dark #2a2a5a | spiral:#8a7ae0 openbook:#f4ecd8@tr*1.4 who/veldora-tempest@-104,104,.44
+raguel? | rays #d86a4a | wings:#fff0e8 fire:#ff7a2a@c*.6 who/velgrynd@-104,104,.44
+cthugha? | impact #c83a1a | fireball:#ff6a2a star:#ffe45a@c*.5 who/velgrynd@-104,104,.44
+cardinal-acceleration | speed #d84a2a | fireball:#ff8a3a wave_rings:#ffd0a0@tr*1.4 who/velgrynd@-104,104,.44
+gabriel? | rays #6ab0d8 | wings:#f4fbff ice:#c8ecff@c*.6 who/velzard@-104,104,.44
+amaterasu? | rays #e86a2a | sun:#ffd84a flame_mark:#ff6a2a@c*.55 who/benimaru@-104,104,.44
+susanoo? | impact #6a3ac8 | fist:#e8c8b0 swords_crossed:#c8b0f0@tr*1.4 who/shion@-104,104,.44
+hastur? | speed #4a8a8a | tornado:#c8f0e8 star:#ffe45a@tr*1.4 beast/wolf:#3a4466:gold@-100,98,.5
+tsukuyomi? | dark #2a3a6a | moon:#e8ecff threads:#a8c0f0@c*1.1 who/souei@-104,104,.44
+beelzebub? | aura #a8703a | meat barrier:#ffe0b0@c*1.1 who/geld@-104,104,.44
+mood-maker? | rays #d88a4a | star:#ffe45a dice:#f4f4f8@tr*1.4 who/gabiru@-104,104,.44
+azazel? | dark #5a1a2a | wings_dark:#2a1e26 eye:#ffd84a@c*.7 who/diablo@-104,104,.44
+belial? | dark #4a4a5a | skull:#f4f4f8 rose:#c83a4a@tr*1.5 who/testarossa@-104,104,.44
+samael? | dark #5a2a7a | vial:#b05ae0 skull:#e8d8f8@tr*1.4 who/ultima@-104,104,.44
+abaddon? | impact #c8a02a | explosion:#ffd84a gun:#e8c84a@c*.8 who/carrera@-104,104,.44
+mephisto? | waves #5a3a9a | mirrors:#c8b0f8 beast/insect:#1e1e28:#e04a5a@c*.7 who/zegion@-104,104,.44
+bahamut? | aura #d8a83a | tails:#f0c85a beast/fox:#f0c85a:#c84a3a@c*.7 who/kumara@-104,104,.44
+necronomicon? | dark #3a5a4a | openbook:#d8ccb0 skull:#f0f0e8@t*1.3 who/adalman@-104,104,.44
+holy-evil-reversal | waves #7a7ab0 | yinyang swap:#ffe8a0@tr*1.4 who/adalman@-104,104,.44
+lucifer? | dark #8a1a1a | wings_dark:#3a1a1a crown:gold@t*1.5 who/guy-crimson@-104,104,.44
+asmodeus? | aura #c83a7a | heart:#ff5a8a hourglass:#ffe0ec@tr*1.4 who/luminous-valentine@-104,104,.44
+metatron? | rays #e8d86a | wings:#fffbe8 star:#ffe45a@c*.6 who/leon-cromwell@-104,104,.44
+indra? | speed #4a6ad8 | bolts:#ffe45a bolt:#ffffff@tr*1.4 who/sylvia@-104,104,.44
+mammon? | dark #8a6a1a | hand_shadow:#5a4a1a coin:gold@c*.7 who/yuuki-kagurazaka@-104,104,.44
+hero-king | rays #e8b83a | crown:gold swords_light:#fff4c8@b*1.7 who/masayuki-honjo@-104,104,.44
+michael-lord-of-justice? | rays #d8c05a | wings:#fffbe8 scale:#e8b83a@c*.75 halo:gold@t*1.4 who/michael@-104,104,.44
+sandalphon? | dark #4a4a3a | gun:#e8c84a wings:#f4f0e0@t*1.6 who/kondo@-104,104,.44
+belphegor? | waves #4a5a8a | zzz:#d8e4ff moon:#e8ecff@tr*1.5 who/dino@-104,104,.44
+azhi-dahaka? | dark #3a5a2a | beast/dragon:#3a4a2a:#e04a3a mouth@b*1.4
+sephirot? | aura #7a8a3a | tree:#b8d86a beast/insect:#2a2a20:#e8d84a@c*.6 who/zeranus@-104,104,.44
+agni? | impact #c84a1a | fire:#ff7a2a spear:#ffe0a0@c*1.1
+death-streak | dark #5a5a6a | pillar_light:#f4f4ff skull:#ffffff@c*.6 who/testarossa@-104,104,.44
+nuclear-flame | impact #d86a2a | explosion:#ffb04a fire:#ff6a2a@b*1.7 who/ultima@-104,104,.44
+gravity-collapse | dark #3a3a1a | blackhole rings:#ffe08a@c*1.3 who/carrera@-104,104,.44
 shizu-mask | aura #7a8ab0 | mask:#f4f4f8 who/shizue-izawa@-104,104,.44
 resurrection-bracelet | aura #5ab08a | rings:#e8c84a heart:#ff8aa0@c*.5 who/ramiris@-104,104,.44
 orb-of-domination | dark #6a2a8a | orb:#b05ae0 chains:#c8b8d8@c*1.1 who/clayman@-104,104,.44

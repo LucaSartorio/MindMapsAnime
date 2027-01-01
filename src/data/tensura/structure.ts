@@ -70,13 +70,13 @@ export const tsrStructure: Record<string, FactionExtras> = {
     structure: [
       g(L('Comandante', 'Commander'), [m('gobta')]),
       g(L('Addestratore', 'Trainer'), [m('hakuro')]),
-      g(L('Cavalieri', 'Riders'), [x(L('Gobzo'))]),
+      g(L('Cavalieri', 'Riders'), [m('gobzo')]),
     ],
   },
   'faction-tsr-team-reborn': {
     structure: [
       g(L('Comandante', 'Commander'), [m('shion')]),
-      g(L('Membri', 'Members'), [x(L('Gobzo'))]),
+      g(L('Membri', 'Members'), [m('gobzo')]),
     ],
   },
   'faction-tsr-souei-spy-corps': {
@@ -86,7 +86,7 @@ export const tsrStructure: Record<string, FactionExtras> = {
         m('souka'),
         x(L('Touka')),
         x(L('Saika')),
-        x(L('Glenda Attley'), L('passata al suo servizio dopo la cattura', 'enters his service after her capture')),
+        m('glenda-attley', L('passata al suo servizio dopo la cattura', 'enters his service after her capture')),
       ]),
     ],
   },
@@ -98,13 +98,13 @@ export const tsrStructure: Record<string, FactionExtras> = {
         m('ultima', L('Viola', 'Violet')),
         m('carrera', L('Giallo', 'Yellow')),
       ]),
-      g(L('Seguaci di Diablo', "Diablo's followers"), [x(L('Venom'))]),
-      g(L('Seguaci di Testarossa', "Testarossa's followers"), [x(L('Moss')), x(L('Cien'))]),
+      g(L('Seguaci di Diablo', "Diablo's followers"), [m('venom')]),
+      g(L('Seguaci di Testarossa', "Testarossa's followers"), [m('moss'), x(L('Cien'))]),
       g(L('Seguaci di Ultima', "Ultima's followers"), [
-        x(L('Veyron'), L('maggiordomo', 'butler')),
+        m('veyron', L('maggiordomo', 'butler')),
         x(L('Zonda'), L('luogotenente', 'lieutenant')),
       ]),
-      g(L('Seguaci di Carrera', "Carrera's followers"), [x(L('Esprit')), x(L('Agera'))]),
+      g(L('Seguaci di Carrera', "Carrera's followers"), [m('esprit'), m('agera')]),
     ],
   },
   'faction-tsr-tempest-army-corps': {
@@ -130,8 +130,8 @@ export const tsrStructure: Record<string, FactionExtras> = {
         m('adalman'),
         m('kumara'),
         m('gadora'),
-        x(L('Albert')),
-        x(L('Apito')),
+        m('albert'),
+        m('apito'),
         m('zegion'),
       ]),
     ],
@@ -186,7 +186,7 @@ export const tsrStructure: Record<string, FactionExtras> = {
     structure: [
       g(L('Signora', 'Mistress'), [m('ramiris')]),
       g(L('Guardiano', 'Guardian'), [m('beretta')]),
-      g(L('Driadi', 'Dryads'), [m('treyni'), x(L('Trya')), x(L('Doris'))]),
+      g(L('Driadi', 'Dryads'), [m('treyni'), m('trya'), x(L('Doris'))]),
     ],
   },
   'faction-tsr-ten-great-demon-lords': {
@@ -307,10 +307,10 @@ export const tsrStructure: Record<string, FactionExtras> = {
       ]),
       g(L('Capisquadra', 'Unit captains'), [
         m('arnaud-bauman', L('Spazio', 'Space')),
-        x(L('Bacchus'), L('Terra', 'Earth')),
-        x(L('Litus'), L('Acqua', 'Water')),
+        m('bacchus', L('Terra', 'Earth')),
+        m('litus', L('Acqua', 'Water')),
         x(L('Garde'), L('Fuoco', 'Fire')),
-        x(L('Fritz'), L('Vento', 'Wind')),
+        m('fritz', L('Vento', 'Wind')),
       ]),
     ],
   },
@@ -320,15 +320,15 @@ export const tsrStructure: Record<string, FactionExtras> = {
       g(L('Ufficiali dei paladini', 'Crusader officers'), [
         m('leonard-jester'),
         m('arnaud-bauman'),
-        x(L('Bacchus')),
-        x(L('Litus')),
+        m('bacchus'),
+        m('litus'),
         x(L('Garde')),
-        x(L('Fritz')),
+        m('fritz'),
       ]),
       g(L('Tre saggi guerrieri', 'Three Battlesages'), [
-        x(L('Saare')),
-        x(L('Grigori')),
-        x(L('Glenda Attley'), L('mercenaria Otherworlder', 'Otherworlder mercenary')),
+        m('saare'),
+        m('grigori'),
+        m('glenda-attley', L('mercenaria Otherworlder', 'Otherworlder mercenary')),
       ]),
     ],
   },
@@ -352,7 +352,7 @@ export const tsrStructure: Record<string, FactionExtras> = {
         m('louis-valentine', L('Sacro Imperatore', 'Holy Emperor')),
         m('roy-valentine', L('re demone di facciata', 'figurehead Demon Lord')),
       ]),
-      g(L('Servitù', 'Household'), [x(L('Gunther Strauss'), L('maggiordomo', 'butler'))]),
+      g(L('Servitù', 'Household'), [m('gunther-strauss', L('maggiordomo', 'butler'))]),
     ],
   },
   'faction-tsr-free-guild': {
@@ -377,9 +377,9 @@ export const tsrStructure: Record<string, FactionExtras> = {
     structure: [
       g(L('Capo', 'Leader'), [m('masayuki-honjo')]),
       g(L('Compagni', 'Companions'), [
-        x(L('Jinrai'), L('avanguardia', 'vanguard')),
-        x(L('Jiwu'), L('guardia del corpo', 'bodyguard')),
-        x(L('Bernie'), L('Otherworlder')),
+        m('jinrai', L('avanguardia', 'vanguard')),
+        m('jiwu', L('guardia del corpo', 'bodyguard')),
+        m('bernie', L('Otherworlder')),
       ]),
     ],
   },
@@ -408,20 +408,25 @@ export const tsrStructure: Record<string, FactionExtras> = {
   },
   'faction-tsr-five-elders': {
     structure: [
-      g(L('Guida', 'Leaders'), [m('granville-rozzo'), m('mariabel-rozzo')]),
-      g(L('Altri anziani', 'Other elders'), [x(L('Johann Rostia')), x(L('Gaban'), L('conte', 'count'))]),
+      g(L('Guida', 'Leader'), [m('granville-rozzo')]),
+      g(L('Altri anziani', 'Other elders'), [
+        m('johann-rostia', L('duca di Rostia', 'duke of Rostia')),
+        m('gaban', L('conte di Ingrassia', 'count of Ingrassia')),
+        x(L('Il margravio del nord di Ingrassia', 'The northern margrave of Ingrassia')),
+        x(L('Il re di Doran', 'The king of Doran')),
+      ]),
     ],
   },
   'faction-tsr-rozzo-family': {
     structure: [
       g(L('Famiglia', 'Family'), [
         m('granville-rozzo', L('capofamiglia', 'head of the family')),
-        x(L('Maria Rozzo'), L('moglie di Granville', "Granville's wife")),
+        m('maria-rozzo', L('moglie di Granville', "Granville's wife")),
         m('mariabel-rozzo', L('nipote di Granville', "Granville's granddaughter")),
       ]),
       g(L('Al loro servizio', 'In their service'), [
-        x(L('Razul'), L('generale insettoide', 'insectoid general')),
-        x(L('Glenda Attley'), L('vincolata da una maledizione', 'bound by a curse')),
+        m('razul', L('generale insettoide', 'insectoid general')),
+        m('glenda-attley', L('vincolata da una maledizione', 'bound by a curse')),
         x(L('Muese'), L('duca', 'duke')),
       ]),
     ],
@@ -430,7 +435,7 @@ export const tsrStructure: Record<string, FactionExtras> = {
     structure: [
       g(L('Corona', 'Crown'), [
         m('edmaris', L('re, poi deposto', 'king, later deposed')),
-        x(L('Edward'), L('fratello e successore', 'brother and successor')),
+        m('edward-falmuth', L('fratello e successore', 'brother and successor')),
         x(L('Edgar'), L('figlio di Edmaris', "Edmaris's son")),
       ]),
       g(L('Consiglieri', 'Advisers'), [
@@ -465,8 +470,11 @@ export const tsrStructure: Record<string, FactionExtras> = {
   },
   'faction-tsr-cerberus': {
     structure: [
-      g(L('Capi', 'Heads'), [m('damrada', L('uno dei tre', 'one of the three'))]),
-      g(L('Membri', 'Members'), [x(L('Misha'))]),
+      g(L('I tre capi', 'The three heads'), [
+        m('damrada', L('Oro', 'Gold')),
+        m('misha', L('Donne', 'Women')),
+        m('vega', L('Forza', 'Strength')),
+      ]),
     ],
   },
   'faction-tsr-eastern-imperial-army': {
@@ -478,8 +486,18 @@ export const tsrStructure: Record<string, FactionExtras> = {
       ]),
       g(L('Comandanti di corpo', 'Corps commanders'), [
         m('caligulio', L('corpo corazzato', 'armoured corps')),
+        m('gradim', L('corpo delle bestie magiche', 'magical beast corps')),
         m('yuuki-kagurazaka', L('corpo misto', 'mixed corps')),
       ]),
+      g(L('Ufficiali', 'Officers'), [
+        m('minitz', L('corpo corazzato', 'armoured corps')),
+        m('nazim', L('corpo delle bestie magiche', 'magical beast corps')),
+      ]),
+      g(L('Infiltrati accanto a Masayuki', 'Undercover beside Masayuki'), [
+        m('bernie', L('numero sette della guardia', 'number seven of the guard')),
+        m('jiwu', L('numero nove della guardia', 'number nine of the guard')),
+      ]),
+      g(L('Consigliere', 'Adviser'), [m('gadora', L('mago, poi passato a Tempest', 'mage, later on the side of Tempest'))]),
     ],
   },
   'faction-tsr-primal-demons': {

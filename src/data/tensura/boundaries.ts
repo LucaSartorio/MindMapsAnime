@@ -4,21 +4,16 @@ import { TSR_AREA_GEOMETRY, type TsrAreaKey } from './boundaryGeometry';
 /**
  * Aree cliccabili dei tre livelli di mappa (batch 4). `svgPathD` e `labelPosition` sono GENERATI da
  * `scripts/mapgen/tensura.py` in `boundaryGeometry.ts` (stessi poligoni degli SVG), mai copiati a mano.
- * Le aree senza una direzione nota (Fulbrosia, Jistav, Drago Dimenticato) sono `needs_verification`.
+ * I contorni restano indicativi: le fonti danno i confini fra i paesi, non la loro forma.
  */
 const OUTLINE = {
   it: "Il contorno di quest'area è indicativo e disegnato a mano: la storia ne descrive la posizione rispetto alle terre vicine, non la forma né l'estensione esatta.",
   en: 'The outline of this area is indicative and hand-drawn: the story describes where it lies relative to the neighbouring lands, not its exact shape or extent.',
 };
-const UNPLACED = {
-  it: "La storia non dice in quale direzione si trovi questo territorio: posizione, forma ed estensione sulla mappa sono solo indicative.",
-  en: 'The story does not say in which direction this territory lies: its position, shape and extent on the map are only indicative.',
-};
 const CITY = {
   it: 'La pianta della città è schematica: la divisione in quartieri segue la storia, edifici e proporzioni sono indicativi.',
   en: 'The city plan is schematic: the division into districts follows the story, while buildings and proportions are indicative.',
 };
-const UNPLACED_KEYS: TsrAreaKey[] = ['fulbrosia', 'jistav', 'forgotten-dragon'];
 
 const area = (
   key: TsrAreaKey,
@@ -32,11 +27,10 @@ const area = (
     mapLevelId: g.levelId,
     slug: key,
     canonStatus: 'canon',
-    // Dhamargania: direzione nota, grafia latina del nome da verificare.
-    referenceStatus: UNPLACED_KEYS.includes(key) || key === 'dhamargania' ? 'needs_verification' : 'verified',
+    referenceStatus: 'verified',
     svgPathD: g.svgPathD,
     labelPosition: g.labelPosition,
-    descriptionLong: g.levelId === 'tsr-map-rimuru' ? CITY : UNPLACED_KEYS.includes(key) ? UNPLACED : OUTLINE,
+    descriptionLong: g.levelId === 'tsr-map-rimuru' ? CITY : OUTLINE,
     relatedLocationIds: [`loc-tsr-${key}`],
     ...b,
   };
@@ -53,12 +47,13 @@ export const tsrBoundaries: MapBoundary[] = [
   area('lubelius', { name: 'Lubelius', localizedName: { it: 'Lubelius', en: 'Lubelius' }, type: 'great_nation', color: '#c9b458', nationId: 'nation-tsr-lubelius', descriptionShort: { it: 'La teocrazia della Chiesa Sacra Occidentale.', en: 'The theocracy of the Western Holy Church.' } }),
   area('dhamargania', { name: 'Dhamargania', localizedName: { it: 'Dhamargania', en: 'Dhamargania' }, type: 'special_area', color: '#c8a46a', nationId: 'nation-tsr-dhamargania', descriptionShort: { it: 'Il deserto dei giganti di Dagruel.', en: 'The desert of the giants ruled by Dagruel.' } }),
   area('thalion', { name: 'Thalion', localizedName: { it: 'Thalion', en: 'Thalion' }, type: 'great_nation', color: '#4fa08a', nationId: 'nation-tsr-thalion', descriptionShort: { it: "L'impero degli elfi a sud-ovest, oltre i monti Kusha.", en: 'The empire of the elves to the south-west, beyond the Kusha Mountains.' } }),
+  area('ulgracia', { name: 'Ulgracia', localizedName: { it: 'Ulgracia', en: 'Ulgracia' }, type: 'minor_nation', color: '#3f8a8f', nationId: 'nation-tsr-ulgracia', relatedLocationIds: ['loc-tsr-dwelling-of-the-spirits'], descriptionShort: { it: "La punta meridionale del continente, con l'ingresso della Dimora degli Spiriti.", en: 'The southern tip of the continent, with the entrance to the Dwelling of the Spirits.' } }),
   area('eurazania', { name: 'Eurazania', localizedName: { it: 'Eurazania', en: 'Eurazania' }, type: 'great_nation', color: '#d08a3c', nationId: 'nation-tsr-eurazania', descriptionShort: { it: 'Il regno dei Lycanthrope a sud della foresta.', en: 'The kingdom of the lycanthropes south of the forest.' } }),
-  area('fulbrosia', { name: 'Fulbrosia', localizedName: { it: 'Fulbrosia', en: 'Fulbrosia' }, type: 'minor_nation', color: '#8fb3d9', nationId: 'nation-tsr-fulbrosia', descriptionShort: { it: 'Le montagne delle arpie di Frey.', en: "The mountains of Frey's harpies." } }),
-  area('jistav', { name: 'Jistav', localizedName: { it: 'Jistav', en: 'Jistav' }, type: 'minor_nation', color: '#7a5f8f', nationId: 'nation-tsr-jistav', relatedLocationIds: ['loc-tsr-jistav', 'loc-tsr-amrita'], descriptionShort: { it: 'Il dominio di Clayman, sopra le rovine di Amrita.', en: "Clayman's domain, above the ruins of Amrita." } }),
-  area('forgotten-dragon', { name: 'City of the Forgotten Dragon', localizedName: { it: 'Città del Drago Dimenticato', en: 'City of the Forgotten Dragon' }, type: 'special_area', color: '#e07aa8', nationId: 'nation-tsr-forgotten-dragon', descriptionShort: { it: 'La terra dei Fedeli del Drago, dominio di Milim.', en: 'The land of the Dragon Faithful, domain of Milim.' } }),
+  area('fulbrosia', { name: 'Fulbrosia', localizedName: { it: 'Fulbrosia', en: 'Fulbrosia' }, type: 'minor_nation', color: '#8fb3d9', nationId: 'nation-tsr-fulbrosia', descriptionShort: { it: 'Le montagne delle arpie di Frey, fra i monti Kusha e il mare.', en: "The mountains of Frey's harpies, between the Kusha range and the sea." } }),
+  area('jistav', { name: 'Jistav', localizedName: { it: 'Jistav', en: 'Jistav' }, type: 'minor_nation', color: '#7a5f8f', nationId: 'nation-tsr-jistav', relatedLocationIds: ['loc-tsr-jistav', 'loc-tsr-amrita'], descriptionShort: { it: "Il dominio di Clayman, sopra le rovine di Amrita, al confine con l'Impero.", en: "Clayman's domain, above the ruins of Amrita, on the border with the Empire." } }),
+  area('forgotten-dragon', { name: 'City of the Forgotten Dragon', localizedName: { it: 'Città del Drago Dimenticato', en: 'City of the Forgotten Dragon' }, type: 'special_area', color: '#e07aa8', nationId: 'nation-tsr-forgotten-dragon', descriptionShort: { it: 'La terra dei Fedeli del Drago, dominio di Milim, fra Eurazania e Jistav.', en: 'The land of the Dragon Faithful, domain of Milim, between Eurazania and Jistav.' } }),
   area('ice-continent', { name: 'Ice Continent', localizedName: { it: 'Continente di ghiaccio', en: 'Ice Continent' }, type: 'special_area', color: '#bcd9e8', nationId: 'nation-tsr-ice-continent', descriptionShort: { it: 'La terra gelata di Guy Crimson.', en: 'The frozen land of Guy Crimson.' } }),
-  area('el-dorado', { name: 'El Dorado', localizedName: { it: 'El Dorado', en: 'El Dorado' }, type: 'island', color: '#d9b23c', nationId: 'nation-tsr-el-dorado', descriptionShort: { it: 'Il continente minore di Leon Cromwell, oltre il mare.', en: "Leon Cromwell's minor continent, across the sea." } }),
+  area('el-dorado', { name: 'El Dorado', localizedName: { it: 'El Dorado', en: 'El Dorado' }, type: 'island', color: '#d9b23c', nationId: 'nation-tsr-el-dorado', descriptionShort: { it: 'Il continente di Leon Cromwell, a sud-ovest oltre il mare.', en: "Leon Cromwell's continent, to the south-west across the sea." } }),
   area('rimuru-city', { name: 'City of Rimuru', localizedName: { it: 'Città di Rimuru', en: 'City of Rimuru' }, type: 'special_area', color: '#3aa7d6', nationId: 'nation-tsr-tempest', descriptionShort: { it: 'La capitale di Tempest.', en: 'The capital of Tempest.' } }),
   area('sealed-cave', { name: 'Sealed Cave', localizedName: { it: 'Grotta del sigillo', en: 'Sealed Cave' }, type: 'special_area', color: '#5a7fd0', nationId: 'nation-tsr-tempest', descriptionShort: { it: 'La zona della caverna in cui era imprigionato Veldora.', en: 'The area of the cave where Veldora was imprisoned.' } }),
   area('lizardmen-domain', { name: "Lizardmen's Domain", localizedName: { it: 'Dominio dei Lizardmen', en: "Lizardmen's Domain" }, type: 'region', color: '#4fa08a', nationId: 'nation-tsr-tempest', descriptionShort: { it: 'Lago, paludi e grotte della tribù dei Lizardmen.', en: 'The lake, marshes and caverns of the lizardman tribe.' } }),

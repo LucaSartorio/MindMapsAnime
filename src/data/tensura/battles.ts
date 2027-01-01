@@ -150,7 +150,18 @@ export const tsrBattles: Record<string, BattleOutcome> = {
     L('Il duello finisce in parità; negli altri scontri prevalgono i mostri di Tempest.', "The duel ends in a draw; in the other fights Tempest's monsters prevail."),
   ),
 
+  'evt-tsr-diablo-defeats-edward-forces': win(
+    ['diablo', 'hakuro', 'ranga', 'gabiru'],
+    ['edward-falmuth', 'saare', 'glenda-attley', 'grigori'],
+    L("L'esercito reale si disperde, Glenda fugge e Saare resta solo contro Diablo.", 'The royal army scatters, Glenda flees and Saare is left alone against Diablo.'),
+  ),
+
   /* ---------- Tempest e le nazioni ---------- */
+  'evt-tsr-tempest-joins-council': win(
+    ['hinata-sakaguchi', 'shuna'],
+    ['reiner'],
+    L('Hinata atterra Reiner e Shuna ferma Gaiye, l’altro campione del principe.', "Hinata floors Reiner and Shuna stops Gaiye, the prince's other champion."),
+  ),
   'evt-tsr-fighting-tournament': win(
     ['gobta', 'ranga'],
     ['masayuki-honjo'],
@@ -173,9 +184,95 @@ export const tsrBattles: Record<string, BattleOutcome> = {
     ['hinata-sakaguchi'],
     L('Hinata è colpita a morte facendo scudo a Chloe.', 'Hinata is mortally wounded while shielding Chloe.'),
   ),
+  'evt-tsr-shion-defeats-razul': win(
+    ['shion', 'ranga'],
+    ['razul'],
+    L('Shion supera se stessa e spezza la corazza che nessuno era riuscito a scalfire.', 'Shion surpasses herself and breaks the armour no one had been able to scratch.'),
+  ),
+  'evt-tsr-testarossa-saves-council': win(
+    ['testarossa', 'moss'],
+    ['johann-rostia'],
+    L('Misery si ritira senza combattere e Johann viene arrestato.', 'Misery withdraws without a fight and Johann is arrested.'),
+  ),
   'evt-tsr-granville-death': win(
     ['luminous-valentine'],
     ['granville-rozzo'],
     L('Granville si dissolve dopo avere affidato a Luminous qualcosa per Chloe.', 'Granville fades away after entrusting Luminous with something for Chloe.'),
   ),
+
+  /* ---------- La guerra con l'Impero ---------- */
+  'evt-tsr-massacre-in-the-labyrinth': win(
+    ['zegion', 'kumara'],
+    ['minitz'],
+    L('Nessuno della squadra scelta supera l’ottantesimo piano; Apito, Adalman e Albert erano già caduti nei loro duelli.', 'No one in the hand-picked squad gets beyond the eightieth floor; Apito, Adalman and Albert had already fallen in their own duels.'),
+  ),
+  'evt-tsr-attempt-on-rimuru': win(
+    ['benimaru', 'chloe-aubert', 'rimuru-tempest'],
+    ['bernie', 'jiwu'],
+    L('Benimaru batte Bernie, Chloe batte Jiwu.', 'Benimaru beats Bernie, Chloe beats Jiwu.'),
+  ),
+  'evt-tsr-diablo-defeats-caligulio': win(
+    ['diablo'],
+    ['caligulio'],
+    L('Nemmeno il risveglio da santo basta a Caligulio, che sarà poi riportato in vita.', 'Not even awakening as a saint is enough for Caligulio, who will later be brought back to life.'),
+  ),
+  'evt-tsr-coup-crushed': win(
+    ['kondo', 'ludora', 'velgrynd'],
+    ['yuuki-kagurazaka', 'kagali', 'footman', 'tear'],
+    L('Yuuki e Kagali finiscono sotto il controllo imperiale; Laplace riesce a fuggire.', 'Yuuki and Kagali end up under imperial control; Laplace manages to escape.'),
+  ),
+  'evt-tsr-veldora-is-taken': win(
+    ['velgrynd', 'kondo', 'ludora'],
+    ['veldora-tempest'],
+    L('Il colpo di Kondo apre la strada al dominio di Ludora.', "Kondo's shot opens the way for Ludora's domination."),
+  ),
+  'evt-tsr-battle-of-dwargon': win(
+    ['gazel-dwargo', 'gabiru', 'carrion', 'frey'],
+    ['gradim', 'nazim'],
+    L('Carrion uccide Gradim e Frey uccide Nazim; entrambi si risvegliano come veri re demoni.', 'Carrion kills Gradim and Frey kills Nazim; both awaken as true demon lords.'),
+  ),
+  'evt-tsr-ultima-defeats-damrada': win(['ultima'], ['damrada']),
+  'evt-tsr-carrera-defeats-kondo': win(['carrera', 'agera'], ['kondo']),
+  'evt-tsr-rimuru-frees-veldora': win(
+    ['rimuru-tempest'],
+    ['velgrynd'],
+    L('Veldora torna libero e Rimuru sale al livello dei Veri Draghi.', 'Veldora is free again and Rimuru rises to the level of the True Dragons.'),
+  ),
+  'evt-tsr-angels-raid-the-labyrinth': win(
+    ['zegion', 'kumara', 'beretta', 'geld'],
+    ['zarario', 'dino', 'pico', 'garasha'],
+    L('Gli assalitori si ritirano senza Masayuki né Ramiris.', 'The attackers withdraw without Masayuki or Ramiris.'),
+  ),
+
+  /* ---------- La guerra degli angeli ---------- */
+  'evt-tsr-leon-is-taken': win(['feldway', 'jahil'], ['leon-cromwell', 'sylvia']),
+  'evt-tsr-relief-of-el-dorado': win(
+    ['rimuru-tempest', 'benimaru', 'ranga', 'kumara', 'souei'],
+    ['feldway', 'jahil', 'vega'],
+    L('Feldway ordina la ritirata, ma Leon resta in mano sua.', 'Feldway orders a retreat, but Leon stays in his hands.'),
+  ),
+  'evt-tsr-attack-on-masayuki': win(
+    ['masayuki-honjo', 'hinata-sakaguchi', 'testarossa', 'velgrynd', 'venom'],
+    ['feldway', 'vega', 'reiner'],
+    L('Hinata cancella Reiner; Feldway e Vega si ritirano.', 'Hinata wipes out Reiner; Feldway and Vega withdraw.'),
+  ),
+  'evt-tsr-dagruel-sides-with-fenn': win(
+    ['fenn'],
+    ['dagruel'],
+    L('Sconfitto, Dagruel si schiera con il fratello.', 'Defeated, Dagruel sides with his brother.'),
+  ),
+  'evt-tsr-rimuru-defeats-michael': win(['rimuru-tempest'], ['michael']),
+  'evt-tsr-milim-against-the-insectors': win(
+    ['milim-nava', 'carrera', 'frey', 'gabiru'],
+    ['zeranus'],
+    L('Morta Piriod, Zeranus richiama i suoi e Milim lo lascia andare.', 'With Piriod dead, Zeranus calls back his troops and Milim lets him go.'),
+  ),
+  'evt-tsr-defence-of-thalion': win(
+    ['benimaru', 'sylvia', 'elmesia-el-ru-thalion', 'kagali', 'tear'],
+    ['jahil'],
+    L('Jahil si ritira; Zarario firma la pace con Elmesia.', 'Jahil withdraws; Zarario signs a peace with Elmesia.'),
+  ),
+  'evt-tsr-veldora-stops-dagruel': win(['veldora-tempest'], ['dagruel']),
+  'evt-tsr-yuuki-destroys-jahil': win(['yuuki-kagurazaka'], ['jahil']),
+  'evt-tsr-final-battle-against-ivalage': win(['rimuru-tempest'], ['ivalage']),
 };

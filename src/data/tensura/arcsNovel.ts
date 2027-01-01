@@ -3,15 +3,15 @@ import type { StoryArc } from '@/types';
 /**
  * That Time I Got Reincarnated as a Slime · archi della parte finale (light novel, voll. 12-23; il
  * vol. 17 è una raccolta di racconti). I nomi seguono le saghe dell'AUTORE nella web novel (帝国侵攻編,
- * 竜魔激突編, 天魔大戦編): della web novel si usano solo i titoli, non la trama. I confini tra i volumi
- * sono una convenzione editoriale, quindi ogni arco è `needs_verification`.
+ * 竜魔激突編, 天魔大戦編): della web novel si usano solo i titoli, non la trama. I confini coincidono con volumi
+ * interi, di cui S13, S17 e S23 danno titolo e contenuto.
  * Gli `eventIds` sono derivati dagli eventi in `index.ts`.
  */
 const arc = (a: Omit<StoryArc, 'worldId' | 'canon' | 'canonStatus' | 'referenceStatus' | 'eventIds'>): Omit<StoryArc, 'eventIds'> => ({
   worldId: 'world-tensura',
   canon: 'novel',
   canonStatus: 'novel',
-  referenceStatus: 'needs_verification',
+  referenceStatus: 'verified',
   ...a,
 });
 

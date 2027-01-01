@@ -3,10 +3,9 @@ import { TSR_AREA_GEOMETRY, type TsrAreaKey } from './boundaryGeometry';
 
 /**
  * Nazioni di That Time I Got Reincarnated as a Slime (`docs/world-pipeline/tensura.md`: S2 = Wikipedia en,
- * elenco dei personaggi e dei luoghi; S7 = Wikipedia zh, sezione «國家», con posizione e popolazione).
- * Le posizioni scritte nei testi sono solo quelle dichiarate dalle fonti. Fulbrosia, la Città del Drago
- * Dimenticato e Jistav non hanno una direzione nota: `needs_verification`. I nomi delle capitali sono
- * omessi quando se ne conosce solo la trascrizione cinese.
+ * elenco dei personaggi e dei luoghi; S7 = Wikipedia zh, sezione «國家»; S23 = Wikipedia ja, che riassume la guida
+ * ufficiale 8.5 con confini e popolazione). Le posizioni scritte nei testi sono solo quelle dichiarate dalle fonti.
+ * I nomi delle capitali sono omessi quando se ne conosce solo la trascrizione cinese.
  * `boundaryId` e `labelPosition` vengono dall'area omonima della mappa generata (Tempest = foresta di Jura);
  * `relatedLocationIds` è derivato dai luoghi in `index.ts`.
  */
@@ -168,6 +167,23 @@ export const tsrNations: Nation[] = [
     tags: ['elfi', 'magia'],
   }),
   nation({
+    id: 'nation-tsr-ulgracia',
+    name: 'Ulgracia',
+    localizedName: { it: 'Repubblica di Ulgracia', en: 'Republic of Ulgracia' },
+    japaneseName: 'ウルグレイシア共和国',
+    type: 'minor_nation',
+    description: {
+      it: "Piccola repubblica democratica e pacifica sulla punta meridionale del continente, sotto Thalion, con cui commercia. Nel suo estremo nord si trova l'ingresso della Dimora degli Spiriti.",
+      en: 'A small, democratic and peaceful republic at the southern tip of the continent, below Thalion, with which it trades. The entrance to the Dwelling of the Spirits lies in its far north.',
+    },
+    descriptionLong: {
+      it: "Conta meno di dieci milioni di abitanti. Non aderisce al Concilio dell'Ovest e sfugge all'influenza della Chiesa Sacra Occidentale, perciò ha pochi rapporti diretti con le altre nazioni occidentali. Sul suo territorio vive un gran numero di spiriti: è qui che Rimuru accompagna i cinque bambini di Ingrassia per salvarli.",
+      en: 'It has fewer than ten million inhabitants. It does not belong to the Council of the West and lies outside the influence of the Western Holy Church, so it has few direct ties with the other Western Nations. A great number of spirits dwell on its land: this is where Rimuru brings the five children of Ingrassia to save them.',
+    },
+    color: '#3f8a8f',
+    tags: ['spiriti', 'ramiris'],
+  }),
+  nation({
     id: 'nation-tsr-eurazania',
     name: 'Eurazania',
     localizedName: { it: 'Regno delle bestie di Eurazania', en: 'Beast Kingdom of Eurazania' },
@@ -191,14 +207,13 @@ export const tsrNations: Nation[] = [
     nameLocal: { it: 'Il paese alato', en: 'The Winged Nation' },
     japaneseName: '天翼国フルブロジア',
     type: 'minor_nation',
-    referenceStatus: 'needs_verification',
     description: {
       it: "Il regno delle arpie di Frey, costruito a strati dentro alte montagne fredde e vietato a chi non ha ali. Ricava la sua ricchezza da metalli rari e pietre preziose.",
       en: "Frey's kingdom of harpies, built in layers inside tall, cold mountains and closed to anyone without wings. Its wealth comes from rare metals and precious stones.",
     },
     descriptionLong: {
-      it: "Conta circa un milione di abitanti, tutti addestrati a combattere. Dopo Walpurgis Frey lascia il titolo di re demone e si mette al servizio di Milim insieme al suo popolo. La sua posizione rispetto alle altre terre è solo indicativa.",
-      en: 'It has about a million inhabitants, all trained to fight. After Walpurgis Frey gives up the title of demon lord and enters the service of Milim together with her people. Its position relative to the other lands is only indicative.',
+      it: "Conta meno di un milione di abitanti, tutti addestrati a combattere. Il paese occupa una catena a ovest di Eurazania, affacciata sul mare, e la capitale è scavata nella montagna. Dopo Walpurgis Frey lascia il titolo di re demone e si mette al servizio di Milim insieme al suo popolo.",
+      en: 'It has fewer than a million inhabitants, all trained to fight. The country covers a range west of Eurazania that overlooks the sea, and its capital is hollowed out of the mountain. After Walpurgis Frey gives up the title of demon lord and enters the service of Milim together with her people.',
     },
     capitalLocationId: 'loc-tsr-fulbrosia',
     color: '#8fb3d9',
@@ -210,14 +225,13 @@ export const tsrNations: Nation[] = [
     localizedName: { it: 'Città del Drago Dimenticato', en: 'City of the Forgotten Dragon' },
     japaneseName: '忘れられた竜の都',
     type: 'neutral_land',
-    referenceStatus: 'needs_verification',
     description: {
       it: "Il dominio di Milim Nava, abitato dai Fedeli del Drago che la venerano come principessa. Vivono attorno al tempio e mettono in comune i raccolti, senza un vero esercito.",
       en: 'The domain of Milim Nava, inhabited by the Dragon Faithful who revere her as their princess. They live around the temple and share their harvests, without a real army.',
     },
     descriptionLong: {
-      it: "Sono meno di centomila e mangiano cibi senza condimento, abitudine che Milim non sopporta. Discendono da draghi e umani, e ognuno di loro sa battersi. Con la sottomissione di Carrion e Frey la città diventa il centro di un dominio molto più vasto.",
-      en: 'They number fewer than a hundred thousand and eat unseasoned food, a habit Milim cannot stand. They descend from dragons and humans, and every one of them can fight. Once Carrion and Frey submit to Milim, the city becomes the centre of a far larger domain.',
+      it: "Vivono a sud di Eurazania, sono meno di centomila e mangiano cibi senza condimento, abitudine che Milim non sopporta. Discendono da draghi e umani, e ognuno di loro sa battersi. Con la sottomissione di Carrion e Frey la città diventa il centro di un dominio molto più vasto.",
+      en: 'They live south of Eurazania, number fewer than a hundred thousand and eat unseasoned food, a habit Milim cannot stand. They descend from dragons and humans, and every one of them can fight. Once Carrion and Frey submit to Milim, the city becomes the centre of a far larger domain.',
     },
     capitalLocationId: 'loc-tsr-forgotten-dragon',
     color: '#e07aa8',
@@ -229,7 +243,6 @@ export const tsrNations: Nation[] = [
     nameLocal: { it: 'La nazione dei burattini', en: 'The Puppet Nation' },
     japaneseName: '傀儡国ジスターヴ',
     type: 'minor_nation',
-    referenceStatus: 'needs_verification',
     description: {
       it: "Il regno di Clayman, costruito sul lavoro degli schiavi e sulle rovine elfiche di Amrita.",
       en: "Clayman's kingdom, built on the labour of slaves and above the elven ruins of Amrita.",
@@ -266,7 +279,6 @@ export const tsrNations: Nation[] = [
     nameLocal: { it: 'La rovina sacra', en: 'The Holy Ruin' },
     japaneseName: '聖虚ダマルガニア',
     type: 'neutral_land',
-    referenceStatus: 'needs_verification',
     description: {
       it: "Il deserto dei giganti a ovest del continente, dominio del re demone Dagruel e rivale di Lubelius. Gli edifici sono in gran parte sepolti dalla sabbia che avanza.",
       en: "The desert of the giants in the west of the continent, domain of the demon lord Dagruel and rival of Lubelius. Its buildings are largely buried by the advancing sand.",
@@ -286,8 +298,8 @@ export const tsrNations: Nation[] = [
     japaneseName: '黄金郷エルドラド',
     type: 'great_nation',
     description: {
-      it: 'Il continente oltre il mare su cui regna il re demone Leon Cromwell, ricco di miniere attorno a un vulcano. La capitale forma essa stessa un enorme cerchio magico.',
-      en: 'The continent across the sea ruled by the demon lord Leon Cromwell, rich in mines around a volcano. The capital itself forms one enormous magic circle.',
+      it: 'Il continente a sud-ovest, oltre il mare, su cui regna il re demone Leon Cromwell, ricco di miniere attorno a un vulcano. La capitale forma essa stessa un enorme cerchio magico.',
+      en: 'The continent to the south-west, across the sea, ruled by the demon lord Leon Cromwell, rich in mines around a volcano. The capital itself forms one enormous magic circle.',
     },
     descriptionLong: {
       it: "I metalli estratti vicino al vulcano centrale vengono venduti anche agli umani, mentre una parte del territorio confina con il mondo dei demoni ed è stata a lungo bersaglio delle loro incursioni.",
@@ -302,14 +314,13 @@ export const tsrNations: Nation[] = [
     name: 'Ice Continent',
     localizedName: { it: 'Continente di ghiaccio', en: 'Ice Continent' },
     type: 'neutral_land',
-    referenceStatus: 'needs_verification',
     description: {
       it: 'La terra gelata a nord, dove il re demone Guy Crimson abita il palazzo di ghiaccio bianco insieme alla sua corte di demoni. Un mare popolato di mostri lo rende quasi irraggiungibile.',
       en: 'The frozen land to the north, where the demon lord Guy Crimson lives in the white ice palace with his court of demons. A sea teeming with monsters makes it almost impossible to reach.',
     },
     descriptionLong: {
-      it: "Vi abita anche Velzard, il Drago di Ghiaccio e sorella maggiore di Veldora, la compagna più fidata di Guy.",
-      en: "Velzard, the Ice Dragon and elder sister of Veldora, also lives there as Guy's closest confidant.",
+      it: "Vi abita anche Velzard, il Drago di Ghiaccio e sorella maggiore di Veldora, la compagna più fidata di Guy. Decine di migliaia di anni fa qui sorgeva un impero magico, che evocò Guy per vincere una guerra e ne fu distrutto; il gelo perenne nacque poi dai tre giorni di battaglia fra Guy e Velzard.",
+      en: "Velzard, the Ice Dragon and elder sister of Veldora, also lives there as Guy's closest confidant. Tens of thousands of years ago a magical empire stood here: it summoned Guy to win a war and was destroyed by him. The endless cold came later, from the three days of battle between Guy and Velzard.",
     },
     capitalLocationId: 'loc-tsr-ice-continent',
     color: '#bcd9e8',

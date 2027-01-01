@@ -77,6 +77,18 @@ ludora?|#f0d070 side+nape|cape #7a1a2a/gold|male narrow thin neutral|amber fair|
 raine?|#4a8ad0 bangs+bob|dress #7a1a2a/white|female narrow thin smile|blue fair|maid_band
 misery?|#4aa86a bangs+long|dress #7a1a2a/white|female narrow thin neutral|green fair|maid_band
 zegion?|#1e1e26|none -|beast:insect|gold #1e1e26|horn_single:#c8303a
+kondo?|black short|military #2a3040/#c8a03a|male narrow thin neutral|black light|military_cap:#2a3040
+michael?|#f0d070 side+nape|cape white/gold|male closed thin neutral|gold fair|halo_gold
+sylvia?|#c8e0d8 parted_wavy|suit #3a5a9a/white|female narrow thin smile|green fair|pointy_ears
+fenn?|#3a3a44 wild|vest_open #4a4a56|square sharp thick grin|crimson pale|chain
+feldway?|- none|cloak #e8e8f0/#4a4a6a|male none none none|black #4a4a5a|hood:#e8e8f0 wings:#f0f0f8
+garasha?|#8a5a3a short|breastplate #b8b0a0/#8a6a3a|square narrow thick smile|amber tan|black_wings sword_back
+pico?|#4a4a5e bangs+bob|jacket #3a3a4a/white|round big thin grin|gold fair|black_wings spear
+moss?|silver bangs|suit #26242e/white|round big thin neutral|blue fair|child
+agera?|white slick+ponytail_low|kimono #26242e/#c8a03a|long narrow thick neutral|#8a6a3a light|wrinkles goatee
+saare?|#c8d8a8 messy|armor white/#3a6ab0|round narrow thin neutral|blue fair|pointy_ears child
+apito?|#1e1e26|none -|beast:insect|gold #1e1e26|insect_wings
+gradim?|#c89a48 wild|armor #3a3a44/#8a2a2a|square sharp thick tusks|amber tan|animal_ears:#c89a48
 zeranus?|#3a4a3a|none -|beast:insect|red #3a4a3a|
 ivalage?|#4a3a5a|none -|beast:dragon|red #4a3a5a|
 veldanava?|#d8dce8|none -|beast:dragon|gold #d8dce8|
