@@ -5,9 +5,9 @@ import type { StoryArc } from '@/types';
  * dell'AUTORE nella web novel (indice di Shōsetsuka ni Narō: 地位向上編, 森の騒乱編, 王都生活編, 魔王誕生編,
  * 聖魔対立編, 魔都開国編); «Il re demone Milim», «Walpurgis», «Il Concilio dell'Ovest» e «Tumulti a ovest»
  * sono nomi descrittivi (gli ultimi due dai titoli dei capitoli 121-124 e 138-140).
- * Gli intervalli di capitoli ed episodi sono l'allineamento tra i titoli dei capitoli (Wikipedia en/it)
- * e le trame degli episodi (Wikipedia en): i confini sono una convenzione editoriale, per questo ogni
- * arco è `needs_verification`. Il capitolo 140 è l'ultimo del volume 32: l'ultimo arco è ancora aperto
+ * Ogni arco coincide con un volume intero della light novel (due per il festival), ciascuno con il proprio
+ * nome nelle guide ufficiali 8.5 e 13.5 (S23). Gli intervalli di capitoli ed episodi sono l'allineamento tra i
+ * titoli dei capitoli (Wikipedia en/it) e le trame degli episodi (Wikipedia en). Il capitolo 140 è l'ultimo del volume 32: l'ultimo arco è ancora aperto
  * nel manga, mentre l'anime lo copre fino all'episodio 96.
  * Gli `eventIds` sono derivati dagli eventi in `index.ts`.
  */
@@ -15,7 +15,7 @@ const arc = (a: Omit<StoryArc, 'worldId' | 'canon' | 'canonStatus' | 'referenceS
   worldId: 'world-tensura',
   canon: 'canon',
   canonStatus: 'canon',
-  referenceStatus: 'needs_verification',
+  referenceStatus: 'verified',
   ...a,
 });
 
@@ -26,7 +26,7 @@ export const tsrArcs: StoryArc[] = [
     id: 'arc-tsr-rise-of-the-slime',
     name: 'Rise of the Slime',
     localizedName: { it: "L'ascesa dello slime", en: 'Rise of the Slime' },
-    period: { it: 'Volumi 1-2 (capp. 1-10)', en: 'Volumes 1-2 (ch. 1-10)' },
+    period: { it: 'Volumi 1-2 (capp. 1-10); light novel, volume 1', en: 'Volumes 1-2 (ch. 1-10); light novel, volume 1' },
     order: 1,
     description: {
       it: "Satoru Mikami muore accoltellato e rinasce slime in una caverna di un altro mondo. Stringe amicizia con il drago Veldora, protegge un villaggio di goblin e incontra Shizu, da cui eredita una forma umana.",
@@ -45,7 +45,7 @@ export const tsrArcs: StoryArc[] = [
     id: 'arc-tsr-great-forest-turmoil',
     name: 'Turmoil in the Great Forest',
     localizedName: { it: 'Tumulti nella grande foresta', en: 'Turmoil in the Great Forest' },
-    period: { it: 'Volumi 2-5 (capp. 11-27)', en: 'Volumes 2-5 (ch. 11-27)' },
+    period: { it: 'Volumi 2-5 (capp. 11-27); light novel, volume 2', en: 'Volumes 2-5 (ch. 11-27); light novel, volume 2' },
     order: 2,
     description: {
       it: "Un'armata di orchi guidata da un Orc Lord invade la Foresta di Jura. Rimuru accoglie sei ogre sopravvissuti, si allea con i Lizardmen e affronta l'Orc Disaster.",
@@ -64,7 +64,7 @@ export const tsrArcs: StoryArc[] = [
     id: 'arc-tsr-demon-lord-milim',
     name: 'Demon Lord Milim',
     localizedName: { it: 'Il re demone Milim', en: 'Demon Lord Milim' },
-    period: { it: 'Volumi 6-8 (capp. 28-39)', en: 'Volumes 6-8 (ch. 28-39)' },
+    period: { it: 'Volumi 6-8 (capp. 28-39); light novel, volume 3', en: 'Volumes 6-8 (ch. 28-39); light novel, volume 3' },
     order: 3,
     description: {
       it: "La crescita della città dei mostri attira re e re demoni. Milim Nava piomba nella foresta e diventa amica di Rimuru, mentre una trama porta al risveglio di Charybdis.",
@@ -83,7 +83,7 @@ export const tsrArcs: StoryArc[] = [
     id: 'arc-tsr-royal-capital-life',
     name: 'Life in the Royal Capital',
     localizedName: { it: 'Vita nella capitale', en: 'Life in the Royal Capital' },
-    period: { it: 'Volumi 9-11 (capp. 40-52)', en: 'Volumes 9-11 (ch. 40-52)' },
+    period: { it: 'Volumi 9-11 (capp. 40-52); light novel, volume 4', en: 'Volumes 9-11 (ch. 40-52); light novel, volume 4' },
     order: 4,
     description: {
       it: "Tempest apre relazioni con Eurazania e Dwargon; Rimuru viaggia fino a Ingrassia per onorare la promessa fatta a Shizu e salvare i suoi cinque allievi.",
@@ -102,7 +102,7 @@ export const tsrArcs: StoryArc[] = [
     id: 'arc-tsr-birth-of-a-demon-lord',
     name: 'Birth of a Demon Lord',
     localizedName: { it: 'La nascita di un re demone', en: 'Birth of a Demon Lord' },
-    period: { it: 'Volumi 12-16 (capp. 53-71)', en: 'Volumes 12-16 (ch. 53-71)' },
+    period: { it: 'Volumi 12-16 (capp. 53-71); light novel, volume 5', en: 'Volumes 12-16 (ch. 53-71); light novel, volume 5' },
     order: 5,
     description: {
       it: "Falmuth attacca Tempest mentre Rimuru è lontano, e Shion è fra le vittime. Per riportare in vita i suoi, Rimuru annienta l'esercito invasore e diventa un vero re demone.",
@@ -121,7 +121,7 @@ export const tsrArcs: StoryArc[] = [
     id: 'arc-tsr-walpurgis',
     name: 'Walpurgis',
     localizedName: { it: 'Walpurgis', en: 'Walpurgis' },
-    period: { it: 'Volumi 16-19 (capp. 72-86)', en: 'Volumes 16-19 (ch. 72-86)' },
+    period: { it: 'Volumi 16-19 (capp. 72-86); light novel, volume 6', en: 'Volumes 16-19 (ch. 72-86); light novel, volume 6' },
     order: 6,
     description: {
       it: "Tempest tiene la prima conferenza con i suoi alleati umani e dichiara guerra a Clayman. Al banchetto dei re demoni Rimuru lo smaschera e nasce l'Octagram.",
@@ -140,7 +140,7 @@ export const tsrArcs: StoryArc[] = [
     id: 'arc-tsr-saint-and-demon',
     name: 'Clash of Saint and Demon',
     localizedName: { it: 'Lo scontro tra sacro e demoniaco', en: 'Clash of Saint and Demon' },
-    period: { it: 'Volumi 19-22 (capp. 87-101)', en: 'Volumes 19-22 (ch. 87-101)' },
+    period: { it: 'Volumi 19-22 (capp. 87-101); light novel, volume 7', en: 'Volumes 19-22 (ch. 87-101); light novel, volume 7' },
     order: 7,
     description: {
       it: "Un messaggio manomesso spinge Hinata e i suoi paladini contro Rimuru. Dietro l'inganno ci sono i Sette Luminari, smascherati da Luminous e Diablo.",
@@ -159,7 +159,7 @@ export const tsrArcs: StoryArc[] = [
     id: 'arc-tsr-founders-festival',
     name: "The Founder's Festival",
     localizedName: { it: "Il festival dell'apertura del paese", en: "The Founder's Festival" },
-    period: { it: 'Volumi 23-27 (capp. 102-118)', en: 'Volumes 23-27 (ch. 102-118)' },
+    period: { it: 'Volumi 23-27 (capp. 102-118); light novel, volumi 8-9', en: 'Volumes 23-27 (ch. 102-118); light novel, volumes 8-9' },
     order: 8,
     description: {
       it: "Rimuru presenta Tempest al mondo con un festival di tre giorni: concerto, torneo nell'arena e apertura del labirinto di Ramiris.",
@@ -178,7 +178,7 @@ export const tsrArcs: StoryArc[] = [
     id: 'arc-tsr-council-of-the-west',
     name: 'The Council of the West',
     localizedName: { it: "Il Concilio dell'Ovest", en: 'The Council of the West' },
-    period: { it: 'Volumi 27-31 (capp. 119-133)', en: 'Volumes 27-31 (ch. 119-133)' },
+    period: { it: 'Volumi 27-31 (capp. 119-133); light novel, volume 10', en: 'Volumes 27-31 (ch. 119-133); light novel, volume 10' },
     order: 9,
     description: {
       it: "Tempest entra nel Concilio dell'Ovest nonostante le trame dei Cinque Anziani. Mariabel Rozzo tende a Rimuru una trappola nell'antica città di Amrita.",
@@ -197,7 +197,7 @@ export const tsrArcs: StoryArc[] = [
     id: 'arc-tsr-turmoil-in-the-west',
     name: 'Turmoil in the West',
     localizedName: { it: 'Tumulti a ovest', en: 'Turmoil in the West' },
-    period: { it: 'Dal volume 31 (capp. 134-140, in corso)', en: 'From volume 31 (ch. 134-140, ongoing)' },
+    period: { it: 'Dal volume 31 (capp. 134-140, in corso); light novel, volume 11', en: 'From volume 31 (ch. 134-140, ongoing); light novel, volume 11' },
     order: 10,
     description: {
       it: "Diablo porta a Tempest tre demoni primordiali. A Lubelius Granville Rozzo muove le sue ultime forze per risvegliare l'eroina che dorme nell'Arca Sacra.",

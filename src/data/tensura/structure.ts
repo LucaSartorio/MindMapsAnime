@@ -408,8 +408,13 @@ export const tsrStructure: Record<string, FactionExtras> = {
   },
   'faction-tsr-five-elders': {
     structure: [
-      g(L('Guida', 'Leaders'), [m('granville-rozzo'), m('mariabel-rozzo')]),
-      g(L('Altri anziani', 'Other elders'), [m('johann-rostia'), m('gaban', L('conte', 'count'))]),
+      g(L('Guida', 'Leader'), [m('granville-rozzo')]),
+      g(L('Altri anziani', 'Other elders'), [
+        m('johann-rostia', L('duca di Rostia', 'duke of Rostia')),
+        m('gaban', L('conte di Ingrassia', 'count of Ingrassia')),
+        x(L('Il margravio del nord di Ingrassia', 'The northern margrave of Ingrassia')),
+        x(L('Il re di Doran', 'The king of Doran')),
+      ]),
     ],
   },
   'faction-tsr-rozzo-family': {

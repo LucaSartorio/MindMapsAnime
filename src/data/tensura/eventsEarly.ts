@@ -85,8 +85,8 @@ export const tsrEventsEarly: TimelineEvent[] = [
     id: 'evt-tsr-leon-defeats-kazalim',
     title: { it: 'Leon abbatte il re demone Kazalim', en: 'Leon brings down the demon lord Kazalim' },
     description: {
-      it: 'Duecento anni prima della storia Leon Cromwell sconfigge il re demone Kazalim, che da allora è creduto morto.',
-      en: 'Two hundred years before the story Leon Cromwell defeats the demon lord Kazalim, who is believed dead from then on.',
+      it: 'Duecento anni prima della storia Leon Cromwell si proclama re demone: Kazalim lo assale, ma viene sconfitto e da allora è creduto morto.',
+      en: 'Two hundred years before the story Leon Cromwell declares himself a demon lord: Kazalim attacks him, but is defeated and believed dead from then on.',
     },
     longDescription: {
       it: 'In realtà Kazalim è sopravvissuto come corpo astrale: ha poi ottenuto un corpo artificiale e agisce sotto il nome di Kagali.',
@@ -94,6 +94,7 @@ export const tsrEventsEarly: TimelineEvent[] = [
     },
     period: P.backstory,
     arcId: 'arc-tsr-walpurgis',
+    referenceStatus: 'verified',
     characterIds: c('leon-cromwell', 'kagali'),
     order: 400,
     tags: ['backstory', 'battaglia'],

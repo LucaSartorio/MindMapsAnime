@@ -218,7 +218,6 @@ export const tsrFactions: Faction[] = [
     characterIds: ['char-tsr-benimaru', 'char-tsr-gobta', 'char-tsr-hakuro', 'char-tsr-geld', 'char-tsr-gabiru'],
     tags: ['tempest', 'esercito'],
     canonStatus: 'novel',
-    referenceStatus: 'needs_verification',
   }),
   fac({
     id: 'faction-tsr-labyrinth-ten',
@@ -232,15 +231,14 @@ export const tsrFactions: Faction[] = [
       en: "The ten strongest guardians of the deep floors of Tempest's labyrinth.",
     },
     longDescription: {
-      it: "Sotto l'arena di Rimuru il labirinto di Ramiris ha guardiani di piano che affrontano gli avventurieri. I più forti, a difesa della parte più profonda, formano un gruppo di dieci, di cui fanno parte Adalman e Kumara insieme a Gadora, Albert, Apito, Zegion e ad altri quattro custodi.",
-      en: "Beneath Rimuru's arena, Ramiris's labyrinth has floor guardians who face the adventurers. The strongest, who defend its deepest part, form a group of ten that includes Adalman and Kumara along with Gadora, Albert, Apito, Zegion and four other keepers.",
+      it: "Sotto l'arena di Rimuru il labirinto di Ramiris ha guardiani di piano che affrontano gli avventurieri. I più forti, a difesa della parte più profonda, formano un gruppo di dieci, di cui fanno parte Adalman e Kumara insieme a Gadora, Albert, Apito, Zegion e ai quattro re draghi che presidiano i piani dal novantaseiesimo al novantanovesimo. Nell'ultimo, il centesimo, attende Veldora.",
+      en: "Beneath Rimuru's arena, Ramiris's labyrinth has floor guardians who face the adventurers. The strongest, who defend its deepest part, form a group of ten that includes Adalman and Kumara along with Gadora, Albert, Apito, Zegion and the four dragon kings who hold the ninety-sixth to ninety-ninth floors. On the last one, the hundredth, Veldora awaits.",
     },
     leaderIds: [],
     characterIds: ['char-tsr-adalman', 'char-tsr-kumara', 'char-tsr-gadora', 'char-tsr-zegion', 'char-tsr-albert', 'char-tsr-apito'],
     locationIds: ['loc-tsr-labyrinth'],
     tags: ['tempest', 'labirinto'],
     canonStatus: 'novel',
-    referenceStatus: 'needs_verification',
   }),
   fac({
     id: 'faction-tsr-twelve-guardian-lords',
@@ -254,8 +252,8 @@ export const tsrFactions: Faction[] = [
       en: "The highest rank among Rimuru's subordinates, reserved for twelve of them.",
     },
     longDescription: {
-      it: 'Rimuru lo istituisce per i seguaci capaci di risvegliarsi a veri re demoni, che non possono proclamarsi tali davanti al mondo. Il gruppo sta al di sopra delle altre cariche di Tempest e non prevede sostituzioni.',
-      en: "Rimuru creates it for the followers capable of awakening as true Demon Lords, who cannot declare themselves as such before the world. The group stands above Tempest's other offices and its members are not replaced.",
+      it: 'Rimuru lo istituisce per i seguaci capaci di risvegliarsi a veri re demoni, che non possono proclamarsi tali davanti al mondo. Ciascuno riceve un titolo proprio, da Flare Lord per Benimaru a Mist Lord per Zegion. Il gruppo sta al di sopra delle altre cariche di Tempest e non prevede sostituzioni.',
+      en: "Rimuru creates it for the followers capable of awakening as true Demon Lords, who cannot declare themselves as such before the world. Each receives a title of their own, from Flare Lord for Benimaru to Mist Lord for Zegion. The group stands above Tempest's other offices and its members are not replaced.",
     },
     leaderIds: [],
     characterIds: [
@@ -272,7 +270,6 @@ export const tsrFactions: Faction[] = [
       'char-tsr-adalman', 'char-tsr-zegion'],
     tags: ['tempest', 'risveglio'],
     canonStatus: 'novel',
-    referenceStatus: 'needs_verification',
   }),
 
   /* ======================= FORESTA DI JURA E ALLEATI ======================= */
@@ -543,15 +540,14 @@ export const tsrFactions: Faction[] = [
       en: "The army that takes shape in Milim's domain after Carrion and Frey enter her service.",
     },
     longDescription: {
-      it: 'Comprende i cavalieri delle bestie volanti di Carrion, con Suphia capitana e Phobio vice, la guardia di Milim agli ordini di Frey con le sue guerriere alate, e un corpo di supporto che fa capo a Middray. Milim istituisce anche quattro re celesti: Carrion gran generale, Frey capo della guardia, Middray gran sacerdote e uno stratega.',
-      en: "It includes Carrion's flying beast knights, with Suphia as captain and Phobio as her second, Milim's guard under Frey with its winged fighters, and a support corps headed by Middray. Milim also creates four heavenly kings of her own: Carrion as grand general, Frey as head of the guard, Middray as high priest and a strategist.",
+      it: 'Comprende i cavalieri delle bestie volanti di Carrion, con Suphia capitana e Phobio vice, la guardia di Milim agli ordini di Frey con le sue guerriere alate, e un corpo di supporto che fa capo a Middray. Milim istituisce anche quattro re celesti: Carrion gran generale, Frey capo della guardia, Middray gran sacerdote, a cui spetta il primo posto, e Obela stratega.',
+      en: "It includes Carrion's flying beast knights, with Suphia as captain and Phobio as her second, Milim's guard under Frey with its winged fighters, and a support corps headed by Middray. Milim also creates four heavenly kings of her own: Carrion as grand general, Frey as head of the guard, Middray as high priest, who ranks first, and Obela as strategist.",
     },
     leaderIds: ['char-tsr-milim-nava'],
-    characterIds: ['char-tsr-carrion', 'char-tsr-frey', 'char-tsr-middray', 'char-tsr-suphia', 'char-tsr-phobio'],
+    characterIds: ['char-tsr-carrion', 'char-tsr-frey', 'char-tsr-middray', 'char-tsr-suphia', 'char-tsr-phobio', 'char-tsr-obela'],
     locationIds: ['loc-tsr-forgotten-dragon'],
     tags: ['milim', 'esercito'],
     canonStatus: 'novel',
-    referenceStatus: 'needs_verification',
   }),
 
   /* =========================== LUBELIUS E LA CHIESA =========================== */
@@ -793,15 +789,14 @@ export const tsrFactions: Faction[] = [
       en: 'The five magnates who, around the Rozzo family, steer the Council of the West.',
     },
     longDescription: {
-      it: 'Ne sono alla guida Granville e la nipote Mariabel. Fra gli altri ci sono Johann Rostia e il conte Gaban. Tentano di screditare Tempest e di assoggettarla con i debiti, poi di sconfiggere Rimuru apertamente: ogni manovra fallisce, e i complici finiscono arrestati.',
-      en: 'Granville and his granddaughter Mariabel lead them. Among the others are Johann Rostia and Count Gaban. They try to discredit Tempest and to bind it through debt, then to defeat Rimuru openly: every move fails, and their accomplices end up arrested.',
+      it: 'Li guida Granville; gli altri sono il conte Gaban, un margravio di Ingrassia a guardia dei confini del nord, il duca Johann Rostia e il re di Doran. La nipote di Granville, Mariabel, se ne serve per i propri piani. Tentano di screditare Tempest e di assoggettarla con i debiti, poi di sconfiggere Rimuru apertamente: ogni manovra fallisce, e i complici finiscono arrestati.',
+      en: "Granville leads them; the others are Count Gaban, a margrave of Ingrassia who guards the northern borders, Duke Johann Rostia and the king of Doran. Granville's granddaughter Mariabel uses them for her own plans. They try to discredit Tempest and to bind it through debt, then to defeat Rimuru openly: every move fails, and their accomplices end up arrested.",
     },
     leaderIds: ['char-tsr-granville-rozzo'],
-    characterIds: ['char-tsr-granville-rozzo', 'char-tsr-mariabel-rozzo', 'char-tsr-johann-rostia', 'char-tsr-gaban'],
+    characterIds: ['char-tsr-granville-rozzo', 'char-tsr-johann-rostia', 'char-tsr-gaban'],
     locationIds: ['loc-tsr-siltrosso'],
     arcIds: ['arc-tsr-founders-festival', 'arc-tsr-council-of-the-west', 'arc-tsr-turmoil-in-the-west'],
     tags: ['rozzo', 'concilio'],
-    referenceStatus: 'needs_verification',
   }),
   fac({
     id: 'faction-tsr-rozzo-family',
@@ -948,7 +943,6 @@ export const tsrFactions: Faction[] = [
     locationIds: ['loc-tsr-eastern-empire'],
     tags: ['esercito'],
     canonStatus: 'novel',
-    referenceStatus: 'needs_verification',
   }),
 
   /* ============================= ESSERI ANTICHI ============================= */

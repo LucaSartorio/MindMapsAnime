@@ -4,8 +4,8 @@ import { ev } from './eventHelpers';
 /**
  * That Time I Got Reincarnated as a Slime · timeline della parte finale (light novel, voll. 12-23).
  * `order` 9000-9990 = ordine cronologico della storia. Il volume di ogni evento sta solo nel commento.
- * `verified` solo quando una sinossi ufficiale (GC Novels o Yen Press) dice il fatto; il resto poggia su
- * riassunti secondari e resta `needs_verification` (vedi `docs/world-pipeline/tensura.md`).
+ * `verified` quando una sinossi ufficiale (GC Novels o Yen Press) dice il fatto, oppure due fonti indipendenti
+ * concordano (S17 con S15 o S23); altrimenti `needs_verification` (vedi `docs/world-pipeline/tensura.md`).
  * Niente `mangaChapters` né `animeEpisodes`: il manga non è arrivato qui.
  */
 const PERIOD: Localizable = {
@@ -41,13 +41,14 @@ export const tsrEventsNovel: TimelineEvent[] = [
     id: 'evt-tsr-gadora-changes-sides',
     title: { it: 'Gadora cambia bandiera', en: 'Gadora changes sides' },
     description: {
-      it: "Il grande mago Gadora arriva a Tempest per conto dell'Impero e, colpito dalla forza di Rimuru, decide di passare con lui. Tornato in patria, scampa per poco a un attentato di Kondo.",
-      en: "The great mage Gadora comes to Tempest on the Empire's behalf and, struck by Rimuru's strength, decides to go over to the slime. Back home, he narrowly survives an attempt on his life by Kondo.",
+      it: "Il grande mago Gadora arriva a Tempest per conto dell'Impero, ritrova dopo mille anni l'amico Adalman e, colpito dalla forza di Rimuru, decide di passare con lui. Tornato in patria, scampa per poco a un attentato di Damrada, manovrato da Kondo.",
+      en: "The great mage Gadora comes to Tempest on the Empire's behalf, finds his friend Adalman again after a thousand years and, struck by Rimuru's strength, decides to go over to the slime. Back home, he narrowly survives an attempt on his life by Damrada, steered by Kondo.",
     },
     arcId: 'arc-tsr-empire-invasion',
+    referenceStatus: 'verified',
     locationId: 'loc-tsr-rimuru-city',
     nationIds: n('tempest', 'eastern-empire'),
-    characterIds: c('gadora', 'rimuru-tempest', 'kondo'),
+    characterIds: c('gadora', 'rimuru-tempest', 'adalman', 'damrada', 'kondo'),
     order: 9030,
     tags: ['eastern-empire', 'alleanza'],
   }),
@@ -60,6 +61,7 @@ export const tsrEventsNovel: TimelineEvent[] = [
       en: "Emperor Ludora gives the army corps leave to move, determined to unify the world and win the game against Guy. Meanwhile Yuuki, having climbed the imperial ranks, prepares a coup.",
     },
     arcId: 'arc-tsr-empire-invasion',
+    referenceStatus: 'verified',
     locationId: 'loc-tsr-eastern-empire',
     nationIds: n('eastern-empire'),
     characterIds: c('ludora', 'velgrynd', 'caligulio', 'yuuki-kagurazaka', 'gradim'),
@@ -127,6 +129,7 @@ export const tsrEventsNovel: TimelineEvent[] = [
       en: "Driven into a corner, Caligulio awakens the power of a saint and challenges Diablo, but is defeated and killed. Rimuru later brings most of the fallen back to life, and they come under the slime's authority.",
     },
     arcId: 'arc-tsr-empire-invasion',
+    referenceStatus: 'verified',
     locationId: 'loc-tsr-jura-forest',
     nationIds: n('tempest', 'eastern-empire'),
     characterIds: c('diablo', 'caligulio', 'rimuru-tempest'),
@@ -164,6 +167,7 @@ export const tsrEventsNovel: TimelineEvent[] = [
       en: "It is the gravest reversal of the war. The two True Dragons clash while Tempest's other forces give way before the imperial elite. Seizing the moment, Kondo steps in and lets Ludora subjugate Veldora. For Rimuru, losing a friend changes the meaning of the conflict.",
     },
     arcId: 'arc-tsr-clash-of-dragons-and-demons',
+    referenceStatus: 'verified',
     locationId: 'loc-tsr-jura-forest',
     nationIds: n('tempest', 'eastern-empire'),
     characterIds: c('veldora-tempest', 'velgrynd', 'kondo', 'ludora', 'rimuru-tempest'),
@@ -199,6 +203,7 @@ export const tsrEventsNovel: TimelineEvent[] = [
       en: "Agera is the first to challenge the officer, but Carrera takes over, wielding her comrade turned into a sword. With his pistol and a veteran's experience Kondo cancels every spell and cuts off one of her arms. The skill born at that moment turns the duel around, and the Primordial agrees to grant the last wish of the defeated man.",
     },
     arcId: 'arc-tsr-clash-of-dragons-and-demons',
+    referenceStatus: 'verified',
     locationId: 'loc-tsr-dwargon',
     nationIds: n('tempest', 'eastern-empire', 'dwargon'),
     characterIds: c('carrera', 'kondo', 'agera'),
@@ -218,6 +223,7 @@ export const tsrEventsNovel: TimelineEvent[] = [
       en: 'To save a friend, Rimuru has to go beyond all previous limits. The skill that has been there since the cave receives a name and becomes a full consciousness, Ciel. With that help the slime overpowers Velgrynd and recovers Veldora. The evolution that follows puts Rimuru on a level with the True Dragons.',
     },
     arcId: 'arc-tsr-clash-of-dragons-and-demons',
+    referenceStatus: 'verified',
     locationId: 'loc-tsr-dwargon',
     nationIds: n('tempest', 'eastern-empire', 'dwargon'),
     characterIds: c('rimuru-tempest', 'veldora-tempest', 'velgrynd', 'great-sage'),
@@ -233,6 +239,7 @@ export const tsrEventsNovel: TimelineEvent[] = [
       en: 'While Rimuru is caught up in the decisive fight, Zarario, Dino, Pico and Garasha raid the labyrinth to kill Masayuki and seize Ramiris. The defenders, Zegion above all, force them to withdraw.',
     },
     arcId: 'arc-tsr-clash-of-dragons-and-demons',
+    referenceStatus: 'verified',
     locationId: 'loc-tsr-labyrinth',
     nationIds: n('tempest'),
     characterIds: c('zarario', 'dino', 'pico', 'garasha', 'masayuki-honjo', 'zegion', 'kumara', 'beretta', 'ramiris', 'geld', 'charys', 'treyni'),
@@ -248,6 +255,7 @@ export const tsrEventsNovel: TimelineEvent[] = [
       en: "The emperor strikes Velgrynd: it is now Michael, his own ultimate skill, that moves his body. Rimuru frees Velgrynd from its domination, and Michael withdraws together with Feldway.",
     },
     arcId: 'arc-tsr-clash-of-dragons-and-demons',
+    referenceStatus: 'verified',
     locationId: 'loc-tsr-dwargon',
     nationIds: n('tempest', 'eastern-empire', 'dwargon'),
     characterIds: c('michael', 'ludora', 'velgrynd', 'feldway', 'rimuru-tempest'),
@@ -263,6 +271,7 @@ export const tsrEventsNovel: TimelineEvent[] = [
       en: "Velgrynd finds Ludora's soul again in Masayuki and accepts him as successor. Masayuki becomes the new emperor, backed by Tempest, and an alliance is born between Tempest, the Empire and Dwargon.",
     },
     arcId: 'arc-tsr-clash-of-dragons-and-demons',
+    referenceStatus: 'verified',
     locationId: 'loc-tsr-rimuru-city',
     nationIds: n('tempest', 'eastern-empire', 'dwargon'),
     characterIds: c('velgrynd', 'masayuki-honjo', 'rimuru-tempest', 'gazel-dwargo', 'testarossa'),
@@ -320,6 +329,7 @@ export const tsrEventsNovel: TimelineEvent[] = [
       en: "Reiner, possessed by a mystic, kills the king of Ingrassia with the help of Vega and puts the blame on Hinata, with Prince Elric as an accomplice. Ranga and Venom face the invaders in the streets of the capital. Vega turns Reiner into a monstrous beast, but Hinata awakens as a Hero and wipes him out; Masayuki's support clears her name before the crowd.",
     },
     arcId: 'arc-tsr-tenma-war',
+    referenceStatus: 'verified',
     locationId: 'loc-tsr-ingrassia',
     nationIds: n('ingrassia'),
     characterIds: c('masayuki-honjo', 'hinata-sakaguchi', 'testarossa', 'velgrynd', 'feldway', 'ludora', 'vega', 'reiner', 'elric-von-ingrassia', 'venom', 'ranga', 'moss', 'nikolaus-spertus'),
@@ -359,6 +369,7 @@ export const tsrEventsNovel: TimelineEvent[] = [
       en: 'Esprit enters the body of Phobio to stand up to Piriod, who multiplies with every wound, while Frey and Gabiru win their duels. Revealed as the mother of all the insects, Piriod overwhelms Carrion, Frey, Gobta and Ranga until Carrera annihilates her with the power inherited from Kondo. Zeranus then withdraws, and Milim lets him go.',
     },
     arcId: 'arc-tsr-tenma-war',
+    referenceStatus: 'verified',
     locationId: 'loc-tsr-eurazania',
     nationIds: n('eurazania'),
     characterIds: c('milim-nava', 'zeranus', 'carrera', 'carrion', 'frey', 'gabiru', 'phobio', 'esprit', 'obela', 'gobta', 'ranga', 'middray'),
@@ -410,6 +421,7 @@ export const tsrEventsNovel: TimelineEvent[] = [
       en: 'The fighting breaks out along the great wall that separates the barren lands from the countries of the West. Adalman and Gadora unleash their most powerful spells, the sons of Dagruel choose to fight against their father, and Albert crosses swords with Grasword. Nothing is enough to stop the giants, and Luminous herself is about to fall when the dragon steps in.',
     },
     arcId: 'arc-tsr-tenma-war',
+    referenceStatus: 'verified',
     locationId: 'loc-tsr-dhamargania',
     locationIds: ['loc-tsr-lubelius', 'loc-tsr-dhamargania'],
     nationIds: n('lubelius', 'dhamargania'),
@@ -426,6 +438,7 @@ export const tsrEventsNovel: TimelineEvent[] = [
       en: "Convinced that Rimuru is alive, their companions defend the labyrinth against Dino's angels and Vega, and Zegion defeats the insect king Zeranus. Dino breaks free from Feldway's domination.",
     },
     arcId: 'arc-tsr-tenma-war',
+    referenceStatus: 'verified',
     locationId: 'loc-tsr-labyrinth',
     nationIds: n('tempest'),
     characterIds: c('benimaru', 'zegion', 'diablo', 'shuna', 'ramiris', 'beretta', 'dino', 'pico', 'garasha', 'vega', 'zeranus'),
@@ -457,6 +470,7 @@ export const tsrEventsNovel: TimelineEvent[] = [
       en: 'Rimuru reappears before the still rampaging Milim and brings her back to her senses. The return changes the course of the war.',
     },
     arcId: 'arc-tsr-tenma-war',
+    referenceStatus: 'verified',
     locationId: 'loc-tsr-thalion',
     nationIds: n('thalion'),
     characterIds: c('rimuru-tempest', 'milim-nava'),

@@ -6,12 +6,15 @@ import { ch } from './characterHelpers';
  * voll. 12-23): l'Impero d'Oriente, gli angeli e i mystic di Feldway, gli insector e le ultime minacce.
  *
  * `canonStatus: 'novel'` per chi entra in scena in quella parte; `canon` (override) per chi è già nella
- * storia coperta dal manga e qui riceve il suo seguito. Tutte le voci sono `needs_verification`: molti
- * dettagli poggiano su riassunti secondari. Grafie inglesi dell'edizione Yen Press dove attestata
+ * storia coperta dal manga e qui riceve il suo seguito. Le voci sono `verified` quando i riassunti dei volumi
+ * (S17) e Wikipedia ja (S23) concordano; resta `needs_verification` chi ha un finale attestato da una fonte
+ * sola o contestato (vol. 21-23). Grafie inglesi dell'edizione Yen Press dove attestata
  * (vedi `docs/world-pipeline/tensura.md`).
  */
-const ln = (c: Omit<Character, 'worldId' | 'canonStatus' | 'referenceStatus'> & Partial<Pick<Character, 'canonStatus'>>): Character =>
-  ch({ canonStatus: 'novel', referenceStatus: 'needs_verification', ...c });
+const ln = (
+  c: Omit<Character, 'worldId' | 'canonStatus' | 'referenceStatus'> & Partial<Pick<Character, 'canonStatus' | 'referenceStatus'>>,
+): Character =>
+  ch({ canonStatus: 'novel', ...c });
 
 const id = (name: string) => `char-tsr-${name}`;
 const c = (...ids: string[]) => ids.map(id);
@@ -45,8 +48,8 @@ export const tsrCharactersNovel: Character[] = [
       en: "The True Dragon of fire and Veldora's sister, who guards the Eastern Empire out of love for Emperor Ludora.",
     },
     longDescription: {
-      it: "Velgrynd sta al fianco di Ludora, è il vertice delle forze imperiali e scende in campo quando l'invasione di Tempest si risolve in un disastro. La sua battaglia contro Veldora si chiude con la cattura del fratello. Sconfitta poi da Rimuru, scopre che l'uomo che serve non è più quello di un tempo e viene liberata dal dominio di Michael. Scaraventata fra altri mondi, cerca le tracce dell'amato e torna da Masayuki, che ne custodisce l'anima.",
-      en: "Velgrynd stands at Ludora's side, tops the imperial forces and takes the field when the invasion of Tempest ends in disaster. Her battle with Veldora ends with her brother taken captive. Later beaten by Rimuru, she learns that the man she serves is no longer who he was and is freed from Michael's domination. Hurled across other worlds, she follows the trail of her beloved and returns to Masayuki, who carries his soul.",
+      it: "Sorella minore di Velzard e maggiore di Veldora, Velgrynd è venerata nell'Impero come drago protettore e ne guida le armate con il rango di maresciallo; pochi sanno che si tratta della stessa persona. Capace di dividersi in più corpi, stronca la rivolta di Yuuki e affronta Veldora, che finisce catturato. Sconfitta da Rimuru, scopre che l'uomo che serve non è più quello di un tempo e viene liberata dal dominio di Michael. Scaraventata fra altri mondi, raccoglie i frammenti dell'anima di Ludora e li riporta a Masayuki, che da allora protegge.",
+      en: "Younger sister of Velzard and elder sister of Veldora, Velgrynd is worshipped in the Empire as its guardian dragon and leads its armies with the rank of marshal; few know that the two are the same person. Able to split into several bodies, she crushes Yuuki's revolt and faces Veldora, who ends up captured. Beaten by Rimuru, she learns that the man she serves is no longer who he was and is freed from Michael's domination. Hurled across other worlds, she gathers the fragments of Ludora's soul and brings them to Masayuki, whom she protects from then on.",
     },
     tags: ['true-dragon', 'eastern-empire'],
   }),
@@ -74,8 +77,8 @@ export const tsrCharactersNovel: Character[] = [
       en: 'The legendary Hero who became emperor of the East, worn down by countless reincarnations.',
     },
     longDescription: {
-      it: "Fondatore e sovrano dell'Impero d'Oriente, Ludora vuole unificare il mondo per vincere la partita che lo oppone a Guy Crimson. Le reincarnazioni hanno consumato la sua anima e l'abilità suprema Michael, dotata di una volontà propria, finisce per impadronirsi del suo corpo. L'anima dell'imperatore si ritrova in Masayuki, l'Otherworlder che gli somiglia come una goccia d'acqua.",
-      en: "Founder and ruler of the Eastern Empire, Ludora wants to unify the world in order to win the game that sets him against Guy Crimson. Reincarnations have worn out his soul, and the ultimate skill Michael, which has a will of its own, ends up taking possession of his body. The emperor's soul turns up in Masayuki, the Otherworlder who looks exactly like him.",
+      it: "Ludora è il primo degli Eroi, allievo di Veldanava e fratello di Lucia, quindi zio di Milim. Sogna un solo paese in cui gli esseri umani vivano felici e per oltre duemila anni sfida Guy Crimson in una partita combattuta dai rispettivi seguaci. Per non morire passa di figlio in figlio, ma ogni rinascita gli consuma l'anima, finché l'abilità suprema Michael, dotata di una volontà propria, si impadronisce del suo corpo. L'anima dell'imperatore si ritrova in Masayuki, l'Otherworlder che gli somiglia come una goccia d'acqua.",
+      en: "Ludora is the first of the Heroes, pupil of Veldanava and brother of Lucia, which makes him Milim's uncle. He dreams of a single country where humans live happily, and for over two thousand years he challenges Guy Crimson in a game fought by their respective followers. To avoid death he passes from child to child, but each rebirth wears down his soul, until the ultimate skill Michael, which has a will of its own, takes possession of his body. The emperor's soul turns up in Masayuki, the Otherworlder who looks exactly like him.",
     },
     tags: ['eastern-empire'],
   }),
@@ -102,8 +105,8 @@ export const tsrCharactersNovel: Character[] = [
       en: "An ultimate skill that has become self-aware, takes over Ludora's body and leads the angels against the demon lords.",
     },
     longDescription: {
-      it: "Michael agisce per far rinascere Veldanava. Con Ultimate Dominion può piegare chi possiede abilità di natura angelica, al punto da sottomettere perfino Velzard. Alleato con Feldway, muove l'esercito dei serafini contro i re demoni e punta a Masayuki, che porta l'anima del suo antico possessore. Rimuru lo affronta in duello, lo distrugge e ne eredita il potere.",
-      en: "Michael works to have Veldanava reborn. Through Ultimate Dominion it can subjugate those who hold abilities of an angelic nature, to the point of subduing even Velzard. Allied with Feldway, it sends the army of seraphim against the demon lords and goes after Masayuki, who carries the soul of its former holder. Rimuru faces it in a duel, destroys it and inherits its power.",
+      it: "Michael è l'abilità suprema che Veldanava cedette a Ludora. Presa coscienza, riceve il nome da Feldway e si propone di far tornare in vita il suo primo padrone. Può piegare chi possiede abilità di natura angelica e si fa scudo con la fedeltà dei propri sudditi. Usurpato il corpo di Ludora, muove l'esercito dei serafini contro i re demoni, sottomette perfino Velzard e dà la caccia a Masayuki, che porta l'anima dell'imperatore. Usa Leon per attirare Rimuru in trappola, ma nel duello viene divorato e il suo potere passa allo slime.",
+      en: "Michael is the ultimate skill that Veldanava handed over to Ludora. Having become conscious, it receives its name from Feldway and sets out to bring its first master back to life. It can bend those who hold skills of an angelic nature and shields itself with the loyalty of its subjects. Having usurped Ludora's body, it sends the army of seraphim against the demon lords, subdues even Velzard and hunts Masayuki, who carries the emperor's soul. It uses Leon to lure Rimuru into a trap, but in the duel it is devoured and its power passes to the slime.",
     },
     tags: ['tenma-war'],
   }),
@@ -130,8 +133,8 @@ export const tsrCharactersNovel: Character[] = [
       en: 'A former seraph turned mystic lord, who wages war on the world in the name of the lost creator.',
     },
     longDescription: {
-      it: "A capo dei primi serafini creati da Veldanava, Feldway vive da tempo immemorabile nell'altro mondo, dove lui e i suoi si sono trasformati in mystic. Deciso a far tornare il creatore, stringe un patto con Michael e trama dietro le quinte della guerra imperiale. Strappa Leon ai suoi alleati, sfrutta la furia di Milim ed esilia Rimuru oltre i confini dello spazio e del tempo. Alla fine resta solo e deve fare i conti con un creatore che non vuole ciò che lui immaginava.",
-      en: "Leader of the first seraphim created by Veldanava, Feldway has long lived in the otherworld, where he and his followers turned into mystics. Determined to bring the creator back, he makes a pact with Michael and schemes behind the scenes of the imperial war. He takes Leon away from his allies, exploits Milim's rampage and exiles Rimuru beyond space and time. In the end he is left alone and must face a creator whose wishes are not what he had imagined.",
+      it: "A capo dei primi sette serafini creati da Veldanava, Feldway riceve il compito di sorvegliare Ivalage in un altro mondo, e lì, con Zarario, Obela e gli altri, si trasforma a poco a poco in un mystic. Quando il creatore muore e non ritorna, si convince di essere stato abbandonato e prende in odio l'umanità. Stringe un patto con Michael e trama dietro le quinte della guerra imperiale. Strappa Leon ai suoi alleati, sfrutta la furia di Milim ed esilia Rimuru oltre i confini dello spazio e del tempo. Alla fine resta solo e deve fare i conti con un creatore che non vuole ciò che lui immaginava.",
+      en: "Head of the first seven seraphim created by Veldanava, Feldway is charged with watching over Ivalage in another world, and there, with Zarario, Obela and the others, he slowly turns into a mystic. When the creator dies and does not return, he becomes convinced he has been forsaken and comes to hate humankind. He makes a pact with Michael and schemes behind the scenes of the imperial war. He takes Leon away from his allies, exploits Milim's rampage and exiles Rimuru beyond space and time. In the end he is left alone and must face a creator whose wishes are not what he had imagined.",
     },
     tags: ['tenma-war', 'mystics'],
   }),
@@ -141,6 +144,7 @@ export const tsrCharactersNovel: Character[] = [
     japaneseName: 'イヴァラージェ',
     aliases: [{ it: 'Drago Distruttore di Mondi', en: 'World-Destroyer Dragon' }],
     importance: 'major',
+    referenceStatus: 'needs_verification',
     role: ['antagonist'],
     race: 'cryptid',
     rank: { it: 'Drago Distruttore di Mondi', en: 'World-Destroyer Dragon' },
@@ -167,6 +171,7 @@ export const tsrCharactersNovel: Character[] = [
     name: 'Veldanava',
     japaneseName: 'ヴェルダナーヴァ',
     importance: 'major',
+    referenceStatus: 'needs_verification',
     role: ['antagonist', 'neutral'],
     race: 'true_dragon',
     rank: { it: 'Vero Drago creatore del mondo', en: 'True Dragon and creator of the world' },
@@ -208,8 +213,8 @@ export const tsrCharactersNovel: Character[] = [
       en: 'The general who leads the invasion of the Forest of Jura and who, after the rout, devotes himself to rebuilding the Empire.',
     },
     longDescription: {
-      it: "Ambizioso e sicuro delle nuove armi, Caligulio conduce contro Tempest un esercito sterminato, che nel labirinto va incontro a un massacro. Alle strette risveglia un potere da santo, ma Diablo lo supera senza fatica. Riportato in vita da Rimuru, ripensa ai propri errori e si impegna a rimettere in piedi il suo paese.",
-      en: 'Ambitious and confident in new weapons, Caligulio leads a vast army against Tempest, which meets a massacre in the labyrinth. Driven into a corner, he awakens the power of a saint, but Diablo overcomes him with ease. Brought back to life by Rimuru, he faces his past mistakes and sets about getting his country back on its feet.',
+      it: 'Nato nella piccola nobiltà, Caligulio perde un occhio e la casa per una trama di cui incolpa la moglie, e sale di grado spinto dal rancore. Ambizioso e sicuro delle nuove armi, conduce contro Tempest settecentomila soldati, che nel labirinto vanno incontro a un massacro. Alle strette risveglia un potere da santo, ma Diablo lo supera senza fatica. Riportato in vita da Rimuru insieme ai suoi, chiede scusa ai sottoposti, protegge Masayuki a rischio della vita e, come ministro della guerra, si impegna a rimettere in piedi il paese.',
+      en: 'Born into the lesser nobility, Caligulio loses an eye and his home to a plot for which he blames his wife, and rises through the ranks driven by resentment. Ambitious and confident in the new weapons, he leads seven hundred thousand soldiers against Tempest, and they meet a massacre in the labyrinth. Driven into a corner, he awakens the power of a saint, but Diablo overcomes him with ease. Brought back to life by Rimuru along with his men, he apologises to his subordinates, protects Masayuki at the risk of his life and, as minister of war, sets about getting the country back on its feet.',
     },
     tags: ['eastern-empire'],
   }),
@@ -228,7 +233,7 @@ export const tsrCharactersNovel: Character[] = [
     enemies: c('carrera'),
     relationships: [
       { targetCharacterId: id('ludora'), label: { it: 'Imperatore a cui è assolutamente fedele', en: 'Emperor to whom he is absolutely loyal' } },
-      { targetCharacterId: id('gadora'), label: { it: 'Tenta di eliminarlo come traditore', en: 'Tries to eliminate him as a traitor' } },
+      { targetCharacterId: id('gadora'), label: { it: 'Lo fa colpire da Damrada come traditore', en: 'Has Damrada strike him down as a traitor' } },
       { targetCharacterId: id('veldora-tempest'), label: { it: 'Il suo intervento permette di sottometterlo', en: 'His intervention makes it possible to subjugate Veldora' } },
       { targetCharacterId: id('carrera'), label: { it: 'Avversaria a cui affida le ultime volontà', en: 'Opponent to whom he entrusts his last wish' } },
     ],
@@ -237,8 +242,8 @@ export const tsrCharactersNovel: Character[] = [
       en: "A cold, methodical Otherworlder who leads the Imperial Guardians and the Empire's intelligence service.",
     },
     longDescription: {
-      it: "Kondo sorveglia ogni trama che minacci il trono e colpisce chi considera un traditore. Con i suoi proiettili speciali aiuta a sottomettere Veldora. Sconfitto da Carrera, la prega di fermare l'imperatore e scompare, lasciandole qualcosa di sé.",
-      en: 'Kondo watches every plot that threatens the throne and strikes those he considers traitors. His special bullets help subjugate Veldora. Defeated by Carrera, he begs her to stop the emperor and vanishes, leaving her something of himself.',
+      it: "Kondo era un militare nel suo mondo d'origine: morto in un attacco suicida contro una flotta nemica, rinasce settant'anni prima della storia, giura fedeltà a Ludora, che lo considera un amico e gli chiede di ucciderlo se mai tradirà i propri ideali. Sorveglia ogni trama che minacci il trono, manovra Damrada contro Gadora e Yuuki e assoggetta Kagali. Maestro della stessa scuola di spada di Hakuro, combatte con sciabola e pistola: con un proiettile speciale aiuta a sottomettere Veldora. Sconfitto da Carrera, ricorda la promessa e la affida a lei insieme alla propria arma.",
+      en: 'Kondo was a soldier in his original world: killed in a suicide attack on an enemy fleet, he is reborn seventy years before the story and swears loyalty to Ludora, who regards him as a friend and asks to be killed should he ever betray his ideals. Kondo watches every plot that threatens the throne, steers Damrada against Gadora and Yuuki and brings Kagali under his control. A master of the same sword school as Hakuro, he fights with sabre and pistol: a special bullet of his helps subjugate Veldora. Defeated by Carrera, he remembers the promise and entrusts it to her along with his weapon.',
     },
     tags: ['eastern-empire', 'imperial-guardians'],
   }),
@@ -255,15 +260,15 @@ export const tsrCharactersNovel: Character[] = [
     allies: c('rimuru-tempest'),
     relationships: [
       { targetCharacterId: id('rimuru-tempest'), label: { it: 'Signore a cui giura fedeltà lasciando l’Impero', en: 'Lord to whom he swears loyalty after leaving the Empire' } },
-      { targetCharacterId: id('kondo'), label: { it: 'Ufficiale imperiale che tenta di ucciderlo', en: 'Imperial officer who tries to kill him' } },
+      { targetCharacterId: id('kondo'), label: { it: 'Ufficiale imperiale che lo fa colpire come traditore', en: 'Imperial officer who has him struck down as a traitor' } },
     ],
     shortDescription: {
       it: "Anziano maestro di magia che ha servito a lungo l'Impero e passa dalla parte di Tempest.",
       en: 'A veteran master of magic who long served the Empire and goes over to Tempest.',
     },
     longDescription: {
-      it: "Arrivato a Tempest in veste di informatore imperiale, Gadora resta colpito dalla forza di Rimuru e vorrebbe evitare la guerra. Scampa a un attentato in patria e diventa un guardiano del labirinto. Durante l'invasione si spinge fino a un attacco suicida e rinasce come demone dal corpo metallico.",
-      en: "Arriving in Tempest as an imperial informant, Gadora is struck by Rimuru's strength and hopes to prevent the war. He survives an attempt on his life back home and becomes a guardian of the labyrinth. During the invasion he goes as far as a self-destructive attack and is reborn as a demon with a body of metal.",
+      it: "Gadora è entrato nell'Impero mille anni fa per vendicare l'amico Adalman, fatto morire dai Sette Luminari, ed è arrivato a comandarne i maghi. Ha istruito fra gli altri Razen. Giunto a Tempest in cerca di informazioni, ritrova Adalman, viene a sapere che i nemici di un tempo sono morti e vorrebbe evitare la guerra. In patria cade vittima di un attentato di Damrada, manovrato da Kondo, ma un incantesimo lo riporta nel labirinto, di cui diventa guardiano. Durante l'invasione si spinge fino a un attacco suicida e rinasce come demone dal corpo metallico.",
+      en: 'Gadora joined the Empire a thousand years ago to avenge his friend Adalman, sent to his death by the Seven Luminaries, and rose to command its mages. Razen is among those he taught. Arriving in Tempest in search of information, he finds Adalman again, learns that the enemies of old are dead and hopes to prevent the war. Back home he falls victim to an attack by Damrada, steered by Kondo, but a spell carries him back to the labyrinth, of which he becomes a guardian. During the invasion he goes as far as a self-destructive attack and is reborn as a demon with a body of metal.',
     },
     tags: ['eastern-empire', 'labyrinth'],
   }),
@@ -272,6 +277,7 @@ export const tsrCharactersNovel: Character[] = [
     name: 'Vega',
     japaneseName: 'ヴェガ',
     importance: 'supporting',
+    referenceStatus: 'needs_verification',
     role: ['antagonist'],
     gender: 'male',
     status: 'unknown',
@@ -285,8 +291,8 @@ export const tsrCharactersNovel: Character[] = [
       en: 'A voracious fighter who grows by devouring what he meets and ends up serving Feldway.',
     },
     longDescription: {
-      it: "Un tempo usato come cavia, Vega si rafforza nutrendosi dei caduti. Nella guerra degli angeli assale il labirinto, che cerca di corrodere dall'interno. La sua avidità lo porta in un vuoto fuori dallo spazio e dal tempo; richiamato alla lotta, viene infine purificato.",
-      en: 'Once used as a test subject, Vega gains strength by feeding on the fallen. In the war of the angels he assaults the labyrinth and tries to corrode it from within. His greed lands him in a void outside space and time; called back into the fight, he is finally purified.',
+      it: "Nato nella capitale di Ingrassia e cresciuto come cavia, Vega divora di tutto e per questo viene braccato, finché Yuuki lo cattura e lo manda nell'Impero, dove Damrada lo istruisce: di Cerberus è la Forza. Si rafforza nutrendosi dei caduti, da Gradim in poi, e seguendo solo l'istinto passa a Feldway. Nella guerra degli angeli attacca El Dorado, Ingrassia e il labirinto, che cerca di corrodere dall'interno. La sua avidità lo porta in un vuoto fuori dallo spazio e dal tempo; richiamato alla lotta, viene infine purificato.",
+      en: 'Born in the capital of Ingrassia and raised as a test subject, Vega devours anything and is hunted for it, until Yuuki captures him and sends him to the Empire, where Damrada trains him: he is the Strength of Cerberus. He grows stronger by feeding on the fallen, from Gradim onwards, and, following nothing but instinct, goes over to Feldway. In the war of the angels he attacks El Dorado, Ingrassia and the labyrinth, which he tries to corrode from within. His greed lands him in a void outside space and time; called back into the fight, he is finally purified.',
     },
     tags: ['tenma-war'],
   }),
@@ -315,8 +321,8 @@ export const tsrCharactersNovel: Character[] = [
       en: "A silent, loyal insector, the most formidable of the guardians of Tempest's labyrinth.",
     },
     longDescription: {
-      it: "Cresciuto nel labirinto sotto la guida di Veldora, Zegion annienta i soldati scelti dell'Impero che vi si avventurano. In seguito respinge gli angeli e, quando il re degli insetti Zeranus penetra nelle profondità, lo sconfigge.",
-      en: 'Raised in the labyrinth under Veldora’s guidance, Zegion wipes out the elite imperial soldiers who venture into it. Later he helps drive back the angels, and when the insect king Zeranus breaks into its depths, Zegion defeats him.',
+      it: "Rimuru lo trova nella foresta quando è ancora un insetto corazzato di mezzo metro, e gli dà un nome. Cresce nel labirinto sotto la guida di Veldora, diventa guardiano dell'ottantesimo piano e assume forma umana, con una corazza nera e un corno rosso. Di poche parole, pensa solo a diventare più forte. Annienta in un istante i soldati scelti dell'Impero, riceve il titolo di Mist Lord fra i Dodici Signori Guardiani e, destatosi dall'evoluzione, sconfigge Dino. Quando il re degli insetti Zeranus penetra nel labirinto, abbatte anche lui.",
+      en: "Rimuru finds him in the forest when he is still an armoured insect half a metre long, and gives him a name. He grows up in the labyrinth under Veldora's guidance, becomes guardian of the eightieth floor and takes on a human shape, with a black carapace and a red horn. Sparing with words, he cares only about growing stronger. He wipes out the Empire's elite soldiers in an instant, receives the title of Mist Lord among the Twelve Guardian Lords and, on waking from his evolution, defeats Dino. When the insect king Zeranus breaks into the labyrinth, he brings him down as well.",
     },
     tags: ['labyrinth'],
   }),
@@ -342,8 +348,8 @@ export const tsrCharactersNovel: Character[] = [
       en: 'The ruler of the insect folk, who comes from the otherworld to conquer new lands.',
     },
     longDescription: {
-      it: "Nato da una mutazione e nominato da Veldanava, Zeranus è il capostipite degli insector. Scende a patti con il fronte di Feldway in cambio di territori e muove le sue schiere contro Milim. Dopo la ritirata torna all'attacco dentro il labirinto, dove Zegion lo sconfigge.",
-      en: "Born of a mutation and named by Veldanava, Zeranus is the progenitor of the insectors. He strikes a bargain with Feldway's side in exchange for territory and sends his hosts against Milim. After withdrawing he attacks again inside the labyrinth, where Zegion defeats him.",
+      it: "Nato per mutazione fra le creature generate da Ivalage, Zeranus riceve il nome da Veldanava e dà origine al popolo degli insector, dei cui membri è pronto a nutrirsi. Prudente fino a sembrare pavido, vuole superare il proprio creatore. Un tempo rivale di Feldway, scende a patti con Michael in cambio di metà del mondo e muove le sue schiere contro Milim. Dopo la ritirata torna all'attacco dentro il labirinto, dove Zegion lo sconfigge.",
+      en: 'Born by mutation among the creatures spawned by Ivalage, Zeranus is named by Veldanava and gives rise to the insectors, on whose members he is ready to feed. Cautious to the point of seeming timid, he means to surpass his own creator. Once a rival of Feldway, he strikes a bargain with Michael in exchange for half the world and sends his hosts against Milim. After withdrawing he attacks again inside the labyrinth, where Zegion defeats him.',
     },
     tags: ['tenma-war', 'insectors'],
   }),
@@ -366,8 +372,8 @@ export const tsrCharactersNovel: Character[] = [
       en: 'A former seraph turned mystic general, who ends up standing against his own lord.',
     },
     longDescription: {
-      it: "Fra i sette serafini delle origini, Zarario comanda le forze di Feldway e guida l'incursione nel labirinto. Non condivide però fino in fondo il disegno del suo signore: stringe un accordo con Elmesia e lo affronta apertamente.",
-      en: "One of the seven original seraphim, Zarario commands Feldway's forces and leads the raid on the labyrinth. Yet Zarario never fully shares the lord's design, makes an agreement with Elmesia and faces Feldway openly.",
+      it: "Secondo solo a Feldway fra i sette serafini delle origini, Zarario è un guerriero freddo, che lo considera un pari e non un padrone: il suo unico signore resta Veldanava. Guida l'incursione nel labirinto e, ottenuto un nuovo corpo, torna alla sua piena forza. Il dominio che Feldway gli impone lo convince a prendere le distanze: stringe un accordo con Elmesia e affronta apertamente l'antico compagno.",
+      en: 'Second only to Feldway among the seven original seraphim, Zarario is a cold warrior who regards him as an equal rather than a master: his only lord remains Veldanava. He leads the raid on the labyrinth and, having gained a new body, returns to his full strength. The control Feldway forces on him convinces him to keep his distance: he makes an agreement with Elmesia and openly faces his old companion.',
     },
     tags: ['tenma-war', 'primordial-angels', 'mystics'],
   }),
@@ -394,8 +400,8 @@ export const tsrCharactersNovel: Character[] = [
       en: "One of the original seraphim, a mystic general who goes over to Milim's side.",
     },
     longDescription: {
-      it: "Incaricata di sorvegliare Ivalage, Obela non approva il modo in cui Feldway vuole riportare in vita il creatore. Rinuncia ai poteri angelici che permetterebbero di dominarla, affronta Michael e, ferita, si rifugia da Milim.",
-      en: 'Charged with watching over Ivalage, Obela disapproves of the way Feldway means to revive the creator. Giving up the angelic powers that would allow domination, Obela faces Michael and, wounded, takes refuge with Milim.',
+      it: 'Incaricata di sorvegliare Ivalage, Obela non approva il modo in cui Feldway vuole riportare in vita il creatore: per lei conta la felicità di Milim, sua figlia ed erede. Le passa informazioni di nascosto, poi rinuncia ai poteri angelici che permetterebbero di dominarla e si ribella. Michael stermina i suoi soldati e la ferisce; rifugiatasi da Milim, entra fra i suoi quattro re celesti come stratega.',
+      en: 'Charged with watching over Ivalage, Obela disapproves of the way Feldway means to revive the creator: what matters to her is the happiness of Milim, his daughter and heir. She secretly passes Milim information, then gives up the angelic powers that would allow her to be dominated and rebels. Michael wipes out her soldiers and wounds her; having taken refuge with Milim, she joins her four heavenly kings as their strategist.',
     },
     tags: ['tenma-war', 'primordial-angels', 'mystics'],
   }),
@@ -406,6 +412,7 @@ export const tsrCharactersNovel: Character[] = [
     importance: 'supporting',
     role: ['warrior', 'antagonist', 'neutral'],
     race: 'fallen_angel',
+    gender: 'female',
     status: 'alive',
     allies: c('dino', 'garasha'),
     relationships: [
@@ -417,8 +424,8 @@ export const tsrCharactersNovel: Character[] = [
       en: "A fallen angel, one of the original seraphim, who fights at Dino's side.",
     },
     longDescription: {
-      it: "Con Dino e Garasha, Pico prende parte agli assalti contro il labirinto. Una volta fuori dal controllo di Feldway, rompe con lui e se ne va.",
-      en: "Alongside Dino and Garasha, Pico takes part in the assaults on the labyrinth. Once free of Feldway's control, Pico breaks with him and walks away.",
+      it: 'Mandata da Veldanava a vegliare sulla terra con Dino e Garasha, Pico è un angelo caduto che di solito vive in incognito fra gli esseri umani. Combatte con una lancia e scaglia fulmini neri. Sotto il controllo di Feldway prende parte agli assalti contro il labirinto; una volta libera, rompe con lui e se ne va.',
+      en: "Sent by Veldanava to watch over the earth with Dino and Garasha, Pico is a fallen angel who usually lives incognito among humans. She fights with a spear and hurls black lightning. Under Feldway's control she takes part in the assaults on the labyrinth; once free, she breaks with him and walks away.",
     },
     tags: ['tenma-war', 'primordial-angels'],
   }),
@@ -429,6 +436,7 @@ export const tsrCharactersNovel: Character[] = [
     importance: 'supporting',
     role: ['warrior', 'antagonist', 'neutral'],
     race: 'fallen_angel',
+    gender: 'female',
     status: 'alive',
     allies: c('dino', 'pico'),
     relationships: [
@@ -441,8 +449,8 @@ export const tsrCharactersNovel: Character[] = [
       en: "A fallen angel, one of the original seraphim, Dino and Pico's companion in arms.",
     },
     longDescription: {
-      it: "Nell'incursione al labirinto Garasha tiene testa a Geld. Segue Dino anche quando questi torna ad assalire il labirinto e, una volta fuori dal controllo di Feldway, abbandona quest’ultimo insieme agli altri.",
-      en: 'In the raid on the labyrinth Garasha holds out against Geld. Garasha follows Dino when he assaults the labyrinth again and, once free of Feldway’s control, deserts him along with the others.',
+      it: "Guerriera alta e muscolosa, armata di spada e scudo rotondo, Garasha supera Dino in forza fisica. Come Pico vive di solito in incognito fra gli esseri umani. Nell'incursione al labirinto tiene testa a Geld, finché la sconfitta di Dino la costringe a ritirarsi. Segue Dino anche quando questi torna all'attacco e, una volta fuori dal controllo di Feldway, abbandona quest'ultimo insieme agli altri.",
+      en: "A tall, muscular warrior armed with sword and round shield, Garasha outmatches Dino in raw strength. Like Pico she usually lives incognito among humans. In the raid on the labyrinth she holds out against Geld, until Dino's defeat forces her to withdraw. She follows Dino when he attacks again and, once free of Feldway's control, deserts Feldway along with the others.",
     },
     tags: ['tenma-war', 'primordial-angels'],
   }),
@@ -470,8 +478,8 @@ export const tsrCharactersNovel: Character[] = [
       en: "The Primordial of Blue, who serves Guy Crimson as a maid, not always without complaint.",
     },
     longDescription: {
-      it: "Raine è uno dei demoni primordiali e da tempo obbedisce a Guy. Con l'aiuto di Rimuru compie un'ulteriore evoluzione e, nella guerra finale, combatte con il suo signore anche contro Velzard.",
-      en: "Raine is one of the primordial demons and has long obeyed Guy. With Rimuru's help she evolves further and, in the final war, fights beside her lord, even against Velzard.",
+      it: "Battuta da Guy in un'epoca remota insieme a Misery, Raine riceve da lui un nome e diventa sua cameriera. Conduce la riunione dei re demoni a Walpurgis e, quando affronta Diablo, ne esce sopraffatta. Davanti al padrone si mostra impeccabile, ma è pigra, ama i quadri astratti e si gode una piccola estate privata fra i ghiacci. Dopo la visita a Tempest, in cui Rimuru la fa evolvere, promette di aiutarlo e, nella guerra finale, combatte accanto a Guy anche contro Velzard.",
+      en: "Beaten by Guy in a remote age together with Misery, Raine receives a name from him and becomes his maid. She runs the demon lords' meeting at Walpurgis and, when she faces Diablo, comes out of it overwhelmed. Before her master she appears impeccable, but she is lazy, loves abstract painting and enjoys a small private summer amid the ice. After her visit to Tempest, where Rimuru makes her evolve, she promises to help the slime and, in the final war, fights beside Guy even against Velzard.",
     },
     tags: ['primordial-demons'],
   }),
@@ -498,8 +506,8 @@ export const tsrCharactersNovel: Character[] = [
       en: 'The Primordial of Green, in the service of Guy Crimson; a band of adventurers worships her as a goddess.',
     },
     longDescription: {
-      it: "Poco interessata a chi la venera, Misery si muove secondo il volere di Guy. Interviene nella trama contro il Concilio dell'Ovest, da cui Testarossa la spinge a ritirarsi. Più avanti evolve grazie a Rimuru e, nella guerra finale, sostiene il fronte con barriere protettive e cure.",
-      en: "Caring little for those who worship her, Misery moves according to Guy's will. She steps into the plot against the Council of the West, from which Testarossa makes her withdraw. Later she evolves thanks to Rimuru and, in the final war, supports the front with protective barriers and healing.",
+      it: "Sfidato Guy con Raine e sconfitta, Misery riceve da lui un nome e da allora lo serve come cameriera, puntuale e instancabile: è lei ad accogliere Rimuru a Walpurgis. Per volere di Guy risponde all'evocazione del gruppo che la venera e irrompe nel Concilio dell'Ovest, ma davanti a Testarossa si ritira subito. Più avanti evolve grazie a Rimuru e, nella guerra finale, sostiene il fronte con barriere protettive e cure.",
+      en: "Having challenged Guy alongside Raine and lost, Misery receives a name from him and has served him ever since as a maid, punctual and tireless: she is the one who welcomes Rimuru to Walpurgis. At Guy's wish she answers the summons of the band that worships her and bursts into the Council of the West, but on meeting Testarossa she withdraws at once. Later she evolves thanks to Rimuru and, in the final war, supports the front with protective barriers and healing.",
     },
     tags: ['primordial-demons'],
   }),
