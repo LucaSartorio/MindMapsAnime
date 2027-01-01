@@ -246,8 +246,13 @@ export const tsrBattles: Record<string, BattleOutcome> = {
 
   /* ---------- La guerra degli angeli ---------- */
   'evt-tsr-leon-is-taken': win(['feldway', 'jahil'], ['leon-cromwell', 'sylvia']),
+  'evt-tsr-relief-of-el-dorado': win(
+    ['rimuru-tempest', 'benimaru', 'ranga', 'kumara', 'souei'],
+    ['feldway', 'jahil', 'vega'],
+    L('Feldway ordina la ritirata, ma Leon resta in mano sua.', 'Feldway orders a retreat, but Leon stays in his hands.'),
+  ),
   'evt-tsr-attack-on-masayuki': win(
-    ['masayuki-honjo', 'hinata-sakaguchi', 'testarossa', 'velgrynd'],
+    ['masayuki-honjo', 'hinata-sakaguchi', 'testarossa', 'velgrynd', 'venom'],
     ['feldway', 'vega', 'reiner'],
     L('Hinata cancella Reiner; Feldway e Vega si ritirano.', 'Hinata wipes out Reiner; Feldway and Vega withdraw.'),
   ),

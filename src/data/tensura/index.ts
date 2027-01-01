@@ -23,7 +23,8 @@ import { tsrStructure } from './structure';
 import { tsrFamily } from './family';
 import { tsrBattles } from './battles';
 import { tsrTournaments } from './tournaments';
-import { tsrAbilities } from './abilities';
+import { tsrAbilities as tsrAbilitiesMain } from './abilities';
+import { tsrAbilitiesNovel } from './abilitiesNovel';
 import { tsrMarkerTags } from './markerTags';
 import { tsrRoutes } from './routes';
 import { withFactionExtras } from '../shared/factionKit';
@@ -31,6 +32,7 @@ import { withFamily } from '../shared/familyKit';
 import { applyBattles } from '../shared/battleKit';
 import { withEventTags } from '../shared/eventTagKit';
 
+const tsrAbilities = [...tsrAbilitiesMain, ...tsrAbilitiesNovel];
 const tensura = animeWorlds.find((w) => w.slug === 'tensura')!;
 
 // Eventi in ordine cronologico della storia (`order`); gli `eventIds` degli archi sono derivati da qui.

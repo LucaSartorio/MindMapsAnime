@@ -1,6 +1,6 @@
 import type { Jutsu, Localizable } from '@/types';
 
-const ab = (
+export const ab = (
   id: string,
   name: string,
   japaneseName: string | undefined,
@@ -230,7 +230,7 @@ export const tsrAbilities: Jutsu[] = [
       en: "It is born in the same evolution that turns Great Sage into Raphael, after the battle against Falmuth. At Walpurgis Rimuru devours Clayman and learns his secrets.",
     },
   }),
-  ab('uriel', 'Uriel', '誓約之王', 'ultimate_skill', ['rimuru-tempest'], {
+  ab('uriel', 'Uriel', '誓約之王', 'ultimate_skill', ['rimuru-tempest', 'ludora'], {
     it: "Nata dall'evoluzione di Infinite Prison: unisce la prigione senza limiti alla manipolazione delle leggi, a una barriera universale e al dominio dello spazio.",
     en: 'Born from the evolution of Infinite Prison: it joins the boundless prison with the manipulation of laws, an all-round barrier and control over space.',
   }, {
@@ -257,24 +257,24 @@ export const tsrAbilities: Jutsu[] = [
       en: "The research begins when Rimuru takes Veldora in: from then on dragon and slime analyse the seal together, one from the inside and the other from the outside.",
     },
   }),
-  ab('sariel', 'Sariel', '希望之王', 'ultimate_skill', ['granville-rozzo'], {
+  ab('sariel', 'Sariel', '希望之王', 'ultimate_skill', ['granville-rozzo', 'chloe-aubert'], {
     it: "Evoluzione dell'abilità unica di Granville, maturata durante lo scontro con Luminous quando le anime dei compagni si uniscono alla sua. Governa la vita e la morte.",
     en: "The evolution of Granville's unique skill, reached during the fight with Luminous as the souls of his companions join his own. It rules over life and death.",
   }, {
     canonStatus: 'novel',
     longDescription: {
-      it: "Non gli basta per vincere: Luminous lo sconfigge e Granville, prima di dissolversi, le affida qualcosa per Chloe.",
-      en: "It is not enough for him to win: Luminous defeats him and Granville, before fading away, entrusts her with something for Chloe.",
+      it: "Non gli basta per vincere: Luminous lo sconfigge e Granville, prima di dissolversi, lascia questo potere in eredità a Chloe.",
+      en: "It is not enough for him to win: Luminous defeats him and Granville, before fading away, leaves this power to Chloe as a legacy.",
     },
   }),
-  ab('yog-sothoth', 'Yog-Sothoth', '時空之王', 'ultimate_skill', ['rimuru-tempest'], {
+  ab('yog-sothoth', 'Yog-Sothoth', '時空之王', 'ultimate_skill', ['rimuru-tempest', 'chloe-aubert'], {
     it: "Raphael fonde le abilità uniche di Chronoa, fra cui Infinite Prison e Usurper, e le fa evolvere con una grande quantità di magicules in questo potere su spazio e tempo.",
     en: "Raphael merges Chronoa's unique skills, Infinite Prison and Usurper among them, and with a vast amount of magicules evolves them into this power over time and space.",
   }, {
     canonStatus: 'novel',
     longDescription: {
-      it: "Nasce dopo la battaglia di Lubelius, in cui Rimuru raggiunge la coscienza di Chronoa per riportare indietro Chloe e Hinata.",
-      en: "It is born after the battle of Lubelius, in which Rimuru reaches into Chronoa's mind to bring Chloe and Hinata back.",
+      it: "Nasce dopo la battaglia di Lubelius, in cui Rimuru raggiunge la coscienza di Chronoa per riportare indietro Chloe e Hinata. Anche Chloe la riceve, e con essa il potere di fermare il tempo.",
+      en: "It is born after the battle of Lubelius, in which Rimuru reaches into Chronoa's mind to bring Chloe and Hinata back. Chloe receives it too, and with it the power to stop time.",
     },
   }),
 

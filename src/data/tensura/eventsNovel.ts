@@ -318,6 +318,26 @@ export const tsrEventsNovel: TimelineEvent[] = [
   }),
   // vol. 19
   novel({
+    id: 'evt-tsr-relief-of-el-dorado',
+    title: { it: "I soccorsi a El Dorado", en: 'Relief reaches El Dorado' },
+    description: {
+      it: "Rimuru arriva a El Dorado con Benimaru, Ranga, Kumara e Souei quando i difensori sono allo stremo. I rinforzi ribaltano gli scontri e Feldway ordina la ritirata, portando Leon con sé.",
+      en: 'Rimuru reaches El Dorado with Benimaru, Ranga, Kumara and Souei when the defenders are at the end of their strength. The reinforcements turn the fights around and Feldway orders a retreat, taking Leon along.',
+    },
+    longDescription: {
+      it: "Rimuru divora la grande sfera di fuoco che sta per travolgere Kagali, poi si misura con Feldway senza che nessuno dei due riesca a prevalere, mentre Benimaru tiene a bada Jahil, molto più forte di lui. Ranga mette in fuga Vega, che stava massacrando i demoni di Guy. Kumara e Souei salvano i cavalieri di Leon battendo ciascuno uno dei guerrieri rinati al servizio di Feldway. Vega, prima di ritirarsi, divora la compagna ferita che Kumara aveva sconfitto e ne ruba i poteri.",
+      en: "Rimuru devours the great ball of fire about to engulf Kagali, then faces Feldway without either of them gaining the upper hand, while Benimaru holds off Jahil, who is far stronger than he is. Ranga drives away Vega, who was slaughtering Guy's demons. Kumara and Souei save Leon's knights, each beating one of the reborn warriors in Feldway's service. Before withdrawing, Vega devours the wounded comrade Kumara had defeated and steals her powers.",
+    },
+    arcId: 'arc-tsr-tenma-war',
+    referenceStatus: 'verified',
+    locationId: 'loc-tsr-el-dorado',
+    nationIds: n('el-dorado'),
+    characterIds: c('rimuru-tempest', 'benimaru', 'ranga', 'kumara', 'souei', 'kagali', 'feldway', 'jahil', 'vega', 'leon-cromwell', 'sylvia', 'tear'),
+    order: 9550,
+    tags: ['battaglia', 'tenma-war'],
+  }),
+  // vol. 19
+  novel({
     id: 'evt-tsr-attack-on-masayuki',
     title: { it: "L'assalto a Masayuki", en: 'The assault on Masayuki' },
     description: {
@@ -325,14 +345,14 @@ export const tsrEventsNovel: TimelineEvent[] = [
       en: "Michael goes after Masayuki, who carries Ludora's soul. Hinata, Testarossa and Velgrynd shield him in Ingrassia, and Masayuki, drawing on the old emperor's strength, forces Feldway to withdraw.",
     },
     longDescription: {
-      it: "Reiner, posseduto da un mystic, uccide il re di Ingrassia con l'aiuto di Vega e fa ricadere la colpa su Hinata, con la complicità del principe Elric. Ranga e Venom affrontano gli invasori nelle strade della capitale. Vega trasforma Reiner in una bestia mostruosa, ma Hinata si risveglia come Eroe e lo cancella; l'appoggio di Masayuki la scagiona davanti alla folla.",
-      en: "Reiner, possessed by a mystic, kills the king of Ingrassia with the help of Vega and puts the blame on Hinata, with Prince Elric as an accomplice. Ranga and Venom face the invaders in the streets of the capital. Vega turns Reiner into a monstrous beast, but Hinata awakens as a Hero and wipes him out; Masayuki's support clears her name before the crowd.",
+      it: "Reiner, posseduto da un mystic, uccide il re di Ingrassia con l'aiuto di Vega e fa ricadere la colpa su Hinata, con la complicità del principe Elric. Venom, Minitz, Bernie e Jiwu fanno da scorta a Masayuki e tengono a bada gli invasori. Vega trasforma Reiner e i suoi uomini in bestie mostruose, ma Masayuki richiama per qualche istante Granville, che affida a Hinata la sua spada: lei si risveglia come Eroe e cancella Reiner, e l'appoggio di Masayuki la scagiona davanti alla folla.",
+      en: "Reiner, possessed by a mystic, kills the king of Ingrassia with the help of Vega and puts the blame on Hinata, with Prince Elric as an accomplice. Venom, Minitz, Bernie and Jiwu escort Masayuki and hold the invaders off. Vega turns Reiner and his men into monstrous beasts, but Masayuki calls Granville back for a few moments, and he entrusts his sword to Hinata: she awakens as a Hero and wipes Reiner out, and Masayuki's support clears her name before the crowd.",
     },
     arcId: 'arc-tsr-tenma-war',
     referenceStatus: 'verified',
     locationId: 'loc-tsr-ingrassia',
     nationIds: n('ingrassia'),
-    characterIds: c('masayuki-honjo', 'hinata-sakaguchi', 'testarossa', 'velgrynd', 'feldway', 'ludora', 'vega', 'reiner', 'elric-von-ingrassia', 'venom', 'ranga', 'moss', 'nikolaus-spertus'),
+    characterIds: c('masayuki-honjo', 'hinata-sakaguchi', 'testarossa', 'velgrynd', 'feldway', 'ludora', 'vega', 'reiner', 'elric-von-ingrassia', 'venom', 'minitz', 'bernie', 'jiwu', 'moss', 'nikolaus-spertus', 'granville-rozzo'),
     order: 9580,
     tags: ['battaglia', 'tenma-war'],
   }),

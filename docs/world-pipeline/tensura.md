@@ -82,6 +82,7 @@ Levels: (1) Central World; (2) Great Forest of Jura; (3) city of Rimuru.
 | E1 | enrichment: map and placement | done | nations 16 → 17, events without a place 32 → 13 (the rest happen in no mapped place), places without events 7 → 3 | S23, S4 | south of the world map redrawn on attested borders; journeys' steps rechecked |
 | E2 | enrichment: missing characters and battle outcomes | done | characters 103 → 141, events 122 → 133, battles with an outcome 31 → 54 | S2, S4, S17, S23 | `charactersWest.ts`, `charactersRetinues.ts`, `eventsExtra.ts`; memberships in the factions, 3 new family links |
 | E3 | enrichment: verification | done | entries to verify 71/353 → 14/402 | S23, S17, S15 | 16 characters, 22 events, 13 arcs, 6 factions confirmed by two sources; 45 character pages extended with their light-novel story; every arc now names the matching light-novel volume |
+| E4 | enrichment: power system, portraits | done | abilities 45 → 81 (`abilitiesNovel.ts`), 12 portraits, 36 ability drawings, 1 event | S23 (name, reading, holder, volume), S17 (use in the story) | 81/81 abilities above the threshold; main characters without a portrait 2 → 0. Looks marked `?` are symbolic: only traits the sources state are drawn on purpose (Michael has Ludora's body, Sylvia looks like Elmesia, Feldway has no described face) |
 
 ## Sources
 
@@ -172,6 +173,9 @@ Not reachable: Fandom (search summaries only), Wikipedia (ja) answered HTTP 429 
 | char-tsr-footman | fate after Jahil takes his body | S23 | unknown | status unknown |
 | (7 events of ch. 43-131) | exact manga chapter | chapter titles vs S4 | needs_verification | the events are certain, the chapter is inferred from titles that do not name the scene: 43-48, 76, 82, 87, 98, 107, 130-131. No chapter synopsis could be read (K MANGA and Kodansha refuse automated readers) |
 | (arcs) | boundaries | S23 | verified | each arc equals whole light-novel volumes with their own official name (guidebooks 8.5 and 13.5) |
+| evt-tsr-attack-on-masayuki | Ranga fights in Ingrassia | S17, S23: Ranga is in El Dorado, then with Gobta | corrected | Masayuki's escort is Venom, Minitz, Bernie and Jiwu |
+| tec-tsr-belphegor | when Sloth evolves: against Beretta and Apito, or against Zegion | S17 vs S23 (same battle) | S17 followed | |
+| tec-tsr-hero-king | 英雄之王 read シンナルエイユウ | S23 | rendered as "True Hero" | no attested English name |
 
 ## Open issues
 
