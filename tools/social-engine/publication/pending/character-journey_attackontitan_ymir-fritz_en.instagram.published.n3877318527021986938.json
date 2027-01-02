@@ -1,0 +1,16 @@
+{
+  "receiptVersion": 1,
+  "renderId": "character-journey:attackontitan:ymir-fritz@en",
+  "platform": "instagram",
+  "provider": "metricool",
+  "status": "published",
+  "recordedAt": "2027-01-02T08:13:47.816Z",
+  "publishedAt": "2026-12-31T08:04:12Z",
+  "scheduledFor": "2026-12-31T09:00:00+01:00",
+  "providerPostId": "495645741",
+  "providerPostUuid": "-3877318527021986938",
+  "plannerUrl": "https://app.metricool.com/planner/calendar?blogId=6468337&openWithPostUuid=-3877318527021986938",
+  "publicUrl": "https://www.instagram.com/reel/DhmwQ3ShcyB/",
+  "recordedBy": "chatgpt-work-recovery-agent",
+  "notes": "Confirmed with matching Metricool planner UUID, public URL and analytics timestamp (UTC)."
+}
