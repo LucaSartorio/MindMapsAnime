@@ -402,7 +402,7 @@ export const bleachArcs: StoryArc[] = [
     factionIds: ['faction-bl-wandenreich', 'faction-bl-schutzstaffel', 'faction-bl-karakura-group'],
     eventIds: ['evt-bl-soul-king-absorbed', 'evt-bl-ukitake-mimihagi', 'evt-bl-askin-vs-urahara', 'evt-bl-bazz-b-vs-haschwalth', 'evt-bl-uryu-vs-haschwalth', 'evt-bl-yhwach-defeated', 'evt-bl-epilogue'],
     mangaChapters: ['~614-686'],
-    animeEpisodes: ['TYBW parte 4 (2026)'],
+    animeEpisodes: ['TYBW Part 4 (2026)'],
     canon: 'canon',
     referenceStatus: 'needs_verification',
     tags: ['guerra-dei-mille-anni', 'wahrwelt', 'finale'],

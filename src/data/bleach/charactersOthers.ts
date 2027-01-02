@@ -487,7 +487,7 @@ export const bleachCharactersOthers: Character[] = [
     },
     transformations: [
       stage('ginjo-fullbring', 1, 'Cross of Scaffold', 'state', { it: 'Il ciondolo a croce che diventa uno spadone, capace di assorbire ed emettere energia.', en: 'The cross pendant that becomes a greatsword, able to absorb and release energy.' }, 'arc-bl-lost-substitute'),
-      stage('ginjo-bankai', 2, 'Fullbring rubato (forma di Bankai)', 'transformation', { it: "Con il Fullbring di Ichigo assorbito ottiene una forma simile a un Bankai Hollow.", en: "With Ichigo's absorbed Fullbring he gains a form resembling a Hollow Bankai." }, 'arc-bl-lost-substitute'),
+      stage('ginjo-bankai', 2, { it: 'Fullbring rubato (forma di Bankai)', en: 'Stolen Fullbring (Bankai form)' }, 'transformation', { it: "Con il Fullbring di Ichigo assorbito ottiene una forma simile a un Bankai Hollow.", en: "With Ichigo's absorbed Fullbring he gains a form resembling a Hollow Bankai." }, 'arc-bl-lost-substitute'),
     ],
     status: 'deceased',
     tags: ['xcution', 'fullbring', 'primo-sostituto'],

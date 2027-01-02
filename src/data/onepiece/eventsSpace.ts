@@ -22,7 +22,7 @@ export const onepieceEventsSpace: TimelineEvent[] = [
     arcId: 'arc-op-skypiea',
     locationId: 'loc-op-space-luna',
     characterIds: ['char-op-enel'],
-    mangaChapters: ['copertine 366-489'],
+    mangaChapters: ['covers 366-489'],
     order: 17.5,
     canon: 'canon',
     canonStatus: 'canon',

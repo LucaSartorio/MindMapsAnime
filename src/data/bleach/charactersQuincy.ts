@@ -44,7 +44,7 @@ export const bleachCharactersQuincy: Character[] = [
     },
     transformations: [
       stage('yhwach-almighty', 1, 'The Almighty', 'power_up', { it: "Vedere tutti i futuri possibili e, una volta assorbito il Re, riscriverli a proprio piacimento.", en: 'Seeing every possible future and, once the King is absorbed, rewriting them at will.' }, 'arc-bl-tybw-blood-warfare'),
-      stage('yhwach-soul-king', 2, 'Assorbimento del Re delle Anime', 'transformation', { it: "Fuso con il Re, il suo corpo diventa un'ombra coperta di occhi.", en: 'Fused with the King, his body becomes a shadow covered in eyes.' }, 'arc-bl-tybw-calamity'),
+      stage('yhwach-soul-king', 2, { it: 'Assorbimento del Re delle Anime', en: 'Absorption of the Soul King' }, 'transformation', { it: "Fuso con il Re, il suo corpo diventa un'ombra coperta di occhi.", en: 'Fused with the King, his body becomes a shadow covered in eyes.' }, 'arc-bl-tybw-calamity'),
     ],
     status: 'deceased',
     tags: ['quincy', 'antagonista', 'imperatore'],

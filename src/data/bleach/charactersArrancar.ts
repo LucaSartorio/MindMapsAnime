@@ -429,7 +429,7 @@ export const bleachCharactersArrancar: Character[] = [
       en: "She hated fighting without reason and did not kill defeated opponents: that is why Nnoitra, with Szayelaporro's help, cracked her mask and abandoned her in the desert. She returns to adulthood for a few minutes to protect Ichigo; in the war against the Wandenreich she calls Ichigo to save Hueco Mundo and follows him all the way to Wahrwelt.",
     },
     transformations: [
-      stage('nel-adult', 1, 'Forma adulta', 'state', { it: 'La sua vera forma di ex Espada, con la maschera intera.', en: 'Her true form as a former Espada, with her full mask.' }, 'arc-bl-hueco-mundo'),
+      stage('nel-adult', 1, { it: 'Forma adulta', en: 'Adult form' }, 'state', { it: 'La sua vera forma di ex Espada, con la maschera intera.', en: 'Her true form as a former Espada, with her full mask.' }, 'arc-bl-hueco-mundo'),
       stage('nel-resurreccion', 2, 'Gamuza (Resurrección)', 'transformation', { it: "«Utae, Gamuza» — «Canta»: un corpo da centauro e una lancia a doppia punta, la Lanzador Verde.", en: '"Utae, Gamuza" — "Declare": a centaur\'s body and a double-pointed lance, the Lanzador Verde.' }, 'arc-bl-hueco-mundo'),
     ],
     status: 'alive',

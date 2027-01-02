@@ -374,7 +374,7 @@ export const bleachCharactersGotei: Character[] = [
     },
     transformations: [
       stage('aizen-shikai', 1, 'Kyōka Suigetsu (Shikai)', 'state', { it: "«Kudakero, Kyōka Suigetsu» — «Frantumati»: ipnosi completa dei cinque sensi per chiunque abbia visto il rilascio.", en: '"Kudakero, Kyōka Suigetsu" — "Shatter": complete hypnosis of all five senses for anyone who has seen the release.' }, 'arc-bl-ss-rescue'),
-      stage('aizen-hogyoku', 2, 'Fusione con lo Hōgyoku', 'transformation', { it: "Lo Hōgyoku fuso nel petto lo fa evolvere oltre Shinigami e Hollow, fino a una forma alata e trascendente.", en: 'The Hōgyoku fused into his chest makes him evolve beyond Soul Reaper and Hollow, into a winged, transcendent form.' }, 'arc-bl-fake-karakura'),
+      stage('aizen-hogyoku', 2, { it: 'Fusione con lo Hōgyoku', en: 'Fusion with the Hōgyoku' }, 'transformation', { it: "Lo Hōgyoku fuso nel petto lo fa evolvere oltre Shinigami e Hollow, fino a una forma alata e trascendente.", en: 'The Hōgyoku fused into his chest makes him evolve beyond Soul Reaper and Hollow, into a winged, transcendent form.' }, 'arc-bl-fake-karakura'),
     ],
     status: 'alive',
     tags: ['antagonista', 'hogyoku', 'quinta-divisione'],
@@ -759,7 +759,7 @@ export const bleachCharactersGotei: Character[] = [
     transformations: [
       stage('hitsugaya-shikai', 1, 'Hyōrinmaru (Shikai)', 'state', { it: "«Sōten ni zase, Hyōrinmaru» — «Siedi sui cieli gelati»: un drago di ghiaccio che sgorga dalla lama.", en: '"Sōten ni zase, Hyōrinmaru" — "Sit upon the frozen heavens": an ice dragon pouring from the blade.' }, 'arc-bl-ss-rescue'),
       stage('hitsugaya-bankai', 2, 'Daiguren Hyōrinmaru (Bankai)', 'state', { it: 'Ali e coda di ghiaccio e tre fiori di ghiaccio alle spalle che scandiscono il tempo rimasto.', en: 'Wings and a tail of ice, and three ice flowers behind him counting down the time left.' }, 'arc-bl-ss-rescue'),
-      stage('hitsugaya-adult', 3, 'Daiguren Hyōrinmaru (completo)', 'state', { it: "Il Bankai completato, che lo fa apparire adulto: la sua vera forma una volta raggiunta la maturità.", en: 'The completed Bankai, which makes him appear adult: his true form once he reaches maturity.' }, 'arc-bl-tybw-conflict'),
+      stage('hitsugaya-adult', 3, { it: 'Daiguren Hyōrinmaru (completo)', en: 'Daiguren Hyōrinmaru (completed)' }, 'state', { it: "Il Bankai completato, che lo fa apparire adulto: la sua vera forma una volta raggiunta la maturità.", en: 'The completed Bankai, which makes him appear adult: his true form once he reaches maturity.' }, 'arc-bl-tybw-conflict'),
     ],
     status: 'alive',
     tags: ['decima-divisione', 'ghiaccio', 'prodigio'],
@@ -836,8 +836,8 @@ export const bleachCharactersGotei: Character[] = [
       en: 'He knows neither Kidō nor the name of his own sword, and fights with brute strength alone. He unconsciously sealed his own power after his first clash with Unohana, so as never again to lose the one opponent who had entertained him. In the Quincy war Unohana frees him from that seal by killing and healing him in Muken: for the first time Kenpachi hears Nozarashi\'s voice.',
     },
     transformations: [
-      stage('kenpachi-eyepatch', 1, 'Senza benda', 'power_up', { it: "Togliere la benda creata dal Dipartimento di Ricerca libera tutta la sua energia spirituale.", en: 'Removing the eyepatch made by the Research Department unleashes all his spiritual pressure.' }, 'arc-bl-ss-entry'),
-      stage('kenpachi-kendo', 2, 'Kendō a due mani', 'power_up', { it: "La spada impugnata con due mani, come nel kendō, mostrata la prima volta contro Nnoitra.", en: 'His sword gripped with both hands, as in kendō, first shown against Nnoitra.' }, 'arc-bl-hueco-mundo'),
+      stage('kenpachi-eyepatch', 1, { it: 'Senza benda', en: 'Without the eyepatch' }, 'power_up', { it: "Togliere la benda creata dal Dipartimento di Ricerca libera tutta la sua energia spirituale.", en: 'Removing the eyepatch made by the Research Department unleashes all his spiritual pressure.' }, 'arc-bl-ss-entry'),
+      stage('kenpachi-kendo', 2, { it: 'Kendō a due mani', en: 'Two-handed kendō' }, 'power_up', { it: "La spada impugnata con due mani, come nel kendō, mostrata la prima volta contro Nnoitra.", en: 'His sword gripped with both hands, as in kendō, first shown against Nnoitra.' }, 'arc-bl-hueco-mundo'),
       stage('kenpachi-shikai', 3, 'Nozarashi (Shikai)', 'state', { it: "«Nomikome, Nozarashi» — «Divora»: un'ascia gigantesca capace di tagliare ogni cosa.", en: '"Nomikome, Nozarashi" — "Drink": a gigantic axe able to cut through anything.' }, 'arc-bl-tybw-conflict'),
       stage('kenpachi-bankai', 4, 'Bankai', 'state', { it: "Un Bankai senza nome che lo trasforma in un demone dalla pelle rossa: ferisce perfino il proprio corpo.", en: 'A nameless Bankai that turns him into a red-skinned demon: it even damages his own body.' }, 'arc-bl-tybw-calamity'),
     ],

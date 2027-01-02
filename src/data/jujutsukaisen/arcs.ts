@@ -36,7 +36,6 @@ export const jjkArcs: StoryArc[] = [
     locationIds: ['loc-jjk-tombs-of-the-star', 'loc-jjk-kyoto'],
     characterIds: ['char-jjk-sukuna', 'char-jjk-uraume', 'char-jjk-kenjaku', 'char-jjk-tengen', 'char-jjk-choso', 'char-jjk-yorozu', 'char-jjk-uro'],
     factionIds: ['faction-jjk-sukuna-retinue', 'faction-jjk-kamo-clan', 'faction-jjk-death-paintings'],
-    mangaChapters: ['racconto lungo tutta la serie'],
     canon: 'canon',
     tags: ['origini', 'heian'],
   }),

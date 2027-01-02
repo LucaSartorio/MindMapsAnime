@@ -11,14 +11,22 @@ export const ch = (c: Omit<Character, 'worldId'>): Character => ({
 /**
  * Stadio di rilascio di una spada (o forma di potere), mostrato nella sezione
  * «Trasformazioni & Power-up» della scheda personaggio. `name` è il nome
- * originale (Senbonzakura Kageyoshi…), sempre identico fra le lingue.
+ * originale (Senbonzakura Kageyoshi…), identico fra le lingue, oppure `{ it, en }` se è una descrizione.
  */
 export const stage = (
   id: string,
   order: number,
-  name: string,
+  name: string | { it: string; en: string },
   kind: CharacterTransformation['kind'],
   description: Localizable,
   arcId?: string,
   canonStatus?: CharacterTransformation['canonStatus'],
-): CharacterTransformation => ({ id, order, name, kind, description, arcId, canonStatus });
+): CharacterTransformation => ({
+  id,
+  order,
+  ...(typeof name === 'string' ? { name } : { name: name.en, localizedName: name }),
+  kind,
+  description,
+  arcId,
+  canonStatus,
+});
