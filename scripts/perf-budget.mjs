@@ -17,7 +17,7 @@
  *  - font preloads: at most 2 (only the above-the-fold faces);
  *  - images on the homepage: no single eager-loadable `<img>` asset above IMG_MAX (world logos were 3840×2160
  *    PNGs shown at 151×85; /en and /it). In addition, on every localized home page (`/` + hreflang alternates:
- *    en, it, es, fr), every image reference of the HTML — `<img src|srcset>`, `<picture><source srcset>`, image
+ *    every language), every image reference of the HTML — `<img src|srcset>`, `<picture><source srcset>`, image
  *    preloads — is validated (srcset grammar) and each local file must exist inside dist/ and stay within IMG_MAX
  *    (`scripts/perf-budget-images.mjs`, tests `scripts/perf-budget-images.test.mjs`). CSS images, runtime-only
  *    images and other origins are not covered;

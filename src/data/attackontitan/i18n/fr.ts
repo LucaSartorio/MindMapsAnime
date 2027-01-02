@@ -6,6 +6,7 @@ import type { TranslationOverlay } from '@/data/shared/translations';
  * il merge successivo riscrive il file ordinato senza perderle.
  */
 const fr: TranslationOverlay = {
+  "world.config.sourceLabels[The Final Chapters].label": "Les derniers chapitres",
   "world.config.ability.categories[nine_titans].label": "Les Neuf Titans",
   "world.config.ability.categories[titan_power].label": "Pouvoirs des Titans",
   "world.config.ability.categories[royal_blood].label": "Sang royal et Titan Originel",
@@ -179,7 +180,7 @@ const fr: TranslationOverlay = {
   "locations[loc-aot-shiganshina].shortDescription": "Le district le plus au sud du Mur Maria, ville natale d’Eren, de Mikasa et d’Armin : c’est ici que tombe le premier mur en 845 et ici que l’humanité revient en 850 pour le reprendre. Double-cliquez pour entrer.",
   "locations[loc-aot-shiganshina].longDescription": "Justement parce que les Titans sont attirés par les grandes concentrations de personnes, les districts font saillie vers l’extérieur des Murs comme appâts, afin de concentrer les défenses en quelques points. Shiganshina est la première cible du Titan Colossal. Cinq ans plus tard, dans la cave de la maison des Jäger, le Bataillon d’exploration découvre la vérité sur le monde ; en 854, la ville redevient un champ de bataille, quand Mahr attaque et que Zeke pousse son cri.",
   "locations[loc-aot-quinta].localizedName": "District de Quinta",
-  "locations[loc-aot-quinta].nameLocal": "クインタ区",
+  "locations[loc-aot-quinta].nameLocal": "クィンタ区",
   "locations[loc-aot-quinta].shortDescription": "Le district ouest du Mur Maria, raconté dans les light novels « The Harsh Mistress of the City » : évacué après la chute de Shiganshina, il est envahi par les Titans avant que la moitié de sa population ne puisse s’enfuir.",
   "locations[loc-aot-trost].localizedName": "District de Trost",
   "locations[loc-aot-trost].nameLocal": "トロスト区",
@@ -193,7 +194,7 @@ const fr: TranslationOverlay = {
   "locations[loc-aot-krolva].shortDescription": "Le district ouest du Mur Rose, l’une des quatre villes fortifiées qui font saillie hors du mur pour attirer et repousser les Titans.",
   "locations[loc-aot-krolva].longDescription": "Le district occidental du Mur Rose est l'une des quatre villes qui marquent les points cardinaux du mur intermédiaire, avec Trost au sud, Karanes à l'est et Utopia au nord. Sur la même ligne ouest se trouvent Quinta, dans le Mur Maria, et Yarckel, dans le Mur Sina. Après la chute du Mur Maria, en 845, il devient l'une des frontières extérieures de l'humanité ; en 854, le Grand Terrassement fait s'effondrer ses murs, comme tout le Mur Rose.",
   "locations[loc-aot-utopia].localizedName": "District d'Utopia",
-  "locations[loc-aot-utopia].nameLocal": "ウトピア区",
+  "locations[loc-aot-utopia].nameLocal": "ユトピア区",
   "locations[loc-aot-utopia].shortDescription": "Le district nord du Mur Rose, la plus septentrionale des quatre villes frontalières du mur du milieu.",
   "locations[loc-aot-utopia].longDescription": "Le district le plus au nord du Mur Rose, face à Trost, est une ville minière : le guide illustré des villes fortifiées en rappelle les mines et une auberge célèbre. Sur le même axe nord, au-delà du mur intérieur, se trouve Orvud, le district septentrional du Mur Sina. Après 845, Utopia se retrouve elle aussi sur la nouvelle ligne de front de l'humanité ; en 854, le Grand Terrassement abat ses murs.",
   "locations[loc-aot-stohess].localizedName": "District de Stohess",
@@ -362,7 +363,9 @@ const fr: TranslationOverlay = {
   "characters[char-aot-eren].transformations[eren-attack].description": "Le Titan de 15 mètres aux longs cheveux et aux dents découvertes avec lequel il combat à Trost : agile, instinctif, capable de voir les souvenirs des futurs détenteurs.",
   "characters[char-aot-eren].transformations[eren-attack].localizedName": "Titan Assaillant",
   "characters[char-aot-eren].transformations[eren-hardening].description": "Après avoir bu le sérum « Cuirasse » dans la chapelle des Reiss, Eren apprend le durcissement : il scelle Shiganshina et recouvre ses poings et son corps de cristal.",
+  "characters[char-aot-eren].transformations[eren-hardening].localizedName": "Titan Assaillant durci",
   "characters[char-aot-eren].transformations[eren-war-hammer].description": "En dévorant Lara Tybur à Liberio, il hérite du Titan Marteau d’armes : il crée à partir du sol des lances, des piques et des armes durcies.",
+  "characters[char-aot-eren].transformations[eren-war-hammer].localizedName": "Titan Assaillant + Marteau d’armes",
   "characters[char-aot-eren].transformations[eren-founder].description": "Le colossal Titan squelettique, haut de plusieurs kilomètres, avec lequel il mène des millions de Titans Colossaux lors du Grand Terrassement.",
   "characters[char-aot-eren].transformations[eren-founder].localizedName": "Titan Originel (forme du Grand Terrassement)",
   "characters[char-aot-mikasa].relationships[0].label": "Celui qui l’a sauvée et qu’elle aime",

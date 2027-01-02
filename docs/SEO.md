@@ -79,7 +79,7 @@ scripts/prerender.ts · scripts/seo-check.ts · scripts/test-seo.ts · scripts/s
 ## 3. URL strategy
 
 ```
-/{lang}                                   home                    (lang ∈ it | en | es | fr)
+/{lang}                                   home                    (lang ∈ it | en | es | fr | de | ja)
 /{lang}/about · /support · /privacy · /cookie-policy
 /{lang}/{world}                           landing del mondo (hub)
 /{lang}/{world}/map                       mappa interattiva
@@ -90,28 +90,29 @@ scripts/prerender.ts · scripts/seo-check.ts · scripts/test-seo.ts · scripts/s
 ```
 
 - **Minuscolo, senza slash finale, senza query**. Gli URL sono permanenti.
-- **Segmenti in inglese per entrambe le lingue** (`/it/naruto/characters/…`):
-  le versioni IT/EN differiscono solo per il prefisso → hreflang sempre
+- **Segmenti in inglese per tutte le lingue** (`/it/naruto/characters/…`):
+  le versioni linguistiche differiscono solo per il prefisso → hreflang sempre
   bidirezionale, nessuna tabella di traduzione degli slug da mantenere.
 - Segmento del mondo = `AnimeWorld.urlSlug` (es. `hunter-x-hunter`, `one-piece`),
   separato dallo `slug` interno (`hunterxhunter`) usato da dati/asset/store.
-- `/` → **307** verso `/it` (Accept-Language italiano) o `/en` (vercel.json).
+- `/` → **307** verso la lingua di Accept-Language (`/it`, `/es`, `/fr`, `/de`, `/ja`) o `/en` (vercel.json).
+- **Giapponese = `/ja`**: il segmento dell'URL è il codice lingua ISO 639-1, lo stesso di hreflang e `<html lang>`.
+  `/jp/*` (codice del paese) è un redirect permanente a `/ja/*`, mai una pagina.
 - Gli stati della SPA restano query (`/en/naruto/map?character=char-itachi`
   apre la scheda sulla mappa): la canonical è sempre l'URL pulito e robots.txt
   esclude gli URL con query dal crawling.
 
 ### Lingue
 
-`SEO_LOCALES = ['it', 'en', 'es', 'fr']`. Italiano e inglese sono le lingue in cui i
+`SEO_LOCALES = ['it', 'en', 'es', 'fr', 'de', 'ja']`. Italiano e inglese sono le lingue in cui i
 dataset sono **scritti** (`SOURCE_LOCALES`): ogni mondo esiste in entrambe.
-**Spagnolo e francese** hanno home e pagine informative proprie (l'interfaccia è
-tradotta), ma un **mondo** esiste in `/es` o `/fr` solo se il suo dataset è
+**Spagnolo, francese, tedesco e giapponese** hanno home e pagine informative proprie (l'interfaccia è
+tradotta), ma un **mondo** esiste in `/es`, `/fr`, `/de` o `/ja` solo se il suo dataset è
 tradotto (`AnimeWorld.translatedLocales` + overlay `src/data/<slug>/i18n/<lingua>.ts`,
 vedi docs/I18N.md); per gli altri mondi i link ricadono su `/en`
 (`worldPath` → `seoLocaleFor`) e `/es/<mondo>` / `/fr/<mondo>` è un 404. Una
-pagina entità `/es` o `/fr` è indicizzabile solo se OGNI suo testo è tradotto.
-Giapponese e tedesco restano lingue solo-UI applicate sugli URL `/en`: dare loro
-URL propri senza contenuti tradotti creerebbe quasi-duplicati. Il selettore lingua porta
+pagina entità in queste lingue è indicizzabile solo se OGNI suo testo è tradotto.
+Tutti i mondi disponibili sono pubblicati in tutte e sei le lingue. Il selettore lingua porta
 alla stessa pagina nella lingua URL corretta per quella pagina.
 
 ---

@@ -111,11 +111,11 @@ const SCENARIOS = [
       await p.keyboard.press('Tab');
       return p.evaluate(() => document.activeElement?.getAttribute('href') === '#main-content');
     } },
-  ...['it', 'en', 'es', 'fr'].map((lang) => ({
+  ...['it', 'en', 'es', 'fr', 'de', 'ja'].map((lang) => ({
     name: `landing Naruto /${lang}`, viewports: lang === 'en' ? ALL : PHONE_DESKTOP,
     run: async (p) => { await p.goto(`${BASE}/${lang}/naruto`, { waitUntil: 'networkidle' }); return visible(p, 'main h1'); },
   })),
-  ...['it', 'en', 'es', 'fr'].map((lang) => ({
+  ...['it', 'en', 'es', 'fr', 'de', 'ja'].map((lang) => ({
     name: `personaggio Itachi /${lang}`, viewports: lang === 'en' ? ALL : PHONE_DESKTOP,
     run: async (p) => { await p.goto(`${BASE}/${lang}/naruto/characters/itachi-uchiha`, { waitUntil: 'networkidle' }); return visible(p, 'main h1'); },
   })),

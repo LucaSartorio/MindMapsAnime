@@ -1,4 +1,5 @@
 import type { Faction } from '@/types';
+import { KANJI_NUMERALS } from './characterHelpers';
 
 const fac = (f: Omit<Faction, 'worldId'>): Faction => ({
   worldId: 'world-bleach',
@@ -29,8 +30,8 @@ const division = (
     id: `faction-bl-division-${n}`,
     type: 'division',
     name: `${ord} Division`,
-    localizedName: { it: `${ita} Divisione`, en: `${ord} Division`, ja: `${n}番隊` },
-    japaneseName: `${n}番隊`,
+    localizedName: { it: `${ita} Divisione`, en: `${ord} Division`, ja: `${KANJI_NUMERALS[n]}番隊` },
+    japaneseName: `${KANJI_NUMERALS[n]}番隊`,
     nationId: 'nation-bl-soul-society',
     villageLocationId: `loc-bl-division-${n}`,
     ...rest,

@@ -126,19 +126,28 @@ const CHECKS: Check[] = [
   { path: '/es', anyOf: ['AniMapVerse'], selector: 'a[href^="/es/naruto"]', minCount: 1, hydrated: true },
   { path: '/es/naruto/characters/itachi-uchiha', anyOf: ['Genio Uchiha'], selector: 'nav[aria-label] ol li', minCount: 3, hydrated: true },
   { path: '/es/naruto/map', anyOf: ['Naruto'], selector: '.react-flow__node', minCount: 10 },
+  // Tedesco e giapponese.
+  { path: '/de', anyOf: ['AniMapVerse'], selector: 'a[href^="/de/naruto"]', minCount: 1, hydrated: true },
+  { path: '/de/one-piece/characters/monkey-d-luffy', anyOf: ['Ruffy'], selector: 'nav[aria-label] ol li', minCount: 3, hydrated: true },
+  { path: '/de/one-piece/map', anyOf: ['One Piece'], selector: '.react-flow__node', minCount: 10 },
+  { path: '/ja', anyOf: ['AniMapVerse'], selector: 'a[href^="/ja/naruto"]', minCount: 1, hydrated: true },
+  { path: '/ja/naruto/characters/itachi-uchiha', anyOf: ['うちはイタチ'], selector: 'nav[aria-label] ol li', minCount: 3, hydrated: true },
+  { path: '/ja/naruto/map', anyOf: ['NARUTO', 'ナルト'], selector: '.react-flow__node', minCount: 10 },
 ];
 
 /**
  * Pagine su cui la head SEO dopo l'idratazione deve coincidere con l'HTML
- * statico: personaggi di Naruto e One Piece nelle 4 lingue URL + due landing.
+ * statico: personaggi di Naruto e One Piece nelle 6 lingue URL + due landing.
  */
 const HEAD_PARITY_PAGES = [
-  ...['it', 'en', 'es', 'fr'].flatMap((l) => [
+  ...['it', 'en', 'es', 'fr', 'de', 'ja'].flatMap((l) => [
     `/${l}/naruto/characters/itachi-uchiha`,
     `/${l}/one-piece/characters/monkey-d-luffy`,
   ]),
   '/it/naruto',
   '/fr/one-piece',
+  '/de/one-piece',
+  '/ja/naruto',
 ];
 
 /** Navigazioni SPA (click su un link delle relazioni) dopo cui la head deve essere quella della pagina di arrivo. */
@@ -147,12 +156,14 @@ const SPA_NAVIGATIONS: [from: string, to: string][] = [
   ['/it/one-piece/characters/monkey-d-luffy', '/it/one-piece/characters/monkey-d-garp'],
   ['/fr/naruto/characters/itachi-uchiha', '/fr/naruto/characters/sasuke-uchiha'],
   ['/es/one-piece/characters/monkey-d-luffy', '/es/one-piece/characters/roronoa-zoro'],
+  ['/de/naruto/characters/itachi-uchiha', '/de/naruto/characters/sasuke-uchiha'],
+  ['/ja/one-piece/characters/monkey-d-luffy', '/ja/one-piece/characters/roronoa-zoro'],
 ];
 
 /** Mondi pubblicati con mappa (SEO-05): le CTA della home e le liste "altri mondi" ne dipendono. */
 const SEO05_PUBLISHED_MAPS = worldsWithMap().length;
 /** Landing e mappe in tutte le lingue URL su cui controllare il blocco "altri mondi". */
-const SEO05_PAGES = ['/en/naruto', '/it/one-piece', '/es/naruto/map', '/fr/one-piece/map', '/en/naruto/map', '/it/one-piece/map'];
+const SEO05_PAGES = ['/en/naruto', '/it/one-piece', '/es/naruto/map', '/fr/one-piece/map', '/en/naruto/map', '/it/one-piece/map', '/de/naruto', '/ja/one-piece/map'];
 
 interface SeoHead {
   canonical: string | null;
@@ -344,7 +355,7 @@ async function main() {
       const otherWorldsSection = (html: string) => html.match(/<section aria-labelledby="other-worlds-[^"]+"[\s\S]*?<\/section>/)?.[0] ?? '';
       const status = async (path: string) => (await fetch(`${BASE}${path}`, { redirect: 'manual' })).status;
       // Home: una CTA "mappa" per ogni mondo pubblicato.
-      for (const lang of ['en', 'it', 'es', 'fr']) {
+      for (const lang of ['en', 'it', 'es', 'fr', 'de', 'ja']) {
         const html = await (await fetch(`${BASE}/${lang}`)).text();
         const links = [...new Set(mapLinks(html, lang))];
         const statuses = await Promise.all(links.map(status));
@@ -1060,8 +1071,7 @@ async function main() {
       await page.evaluate(() => localStorage.setItem('animeInteractiveMaps.locale', 'en'));
     }
 
-    // Cambio lingua al primo colpo anche verso le lingue solo-UI: it → ja passa a /en con l'interfaccia in
-    // giapponese (prima la pagina /en riallineava l'interfaccia all'URL e restava l'inglese), poi ritorno.
+    // Cambio lingua al primo colpo verso ogni lingua, poi ritorno.
     // Ogni passo: URL della stessa pagina nel prefisso giusto, `<html lang>`, etichetta del selettore, preferenza.
     {
       const lctx = await browser.newContext({ viewport: { width: 1280, height: 800 } });
@@ -1069,7 +1079,6 @@ async function main() {
         `try{localStorage.setItem('animeInteractiveMaps.cookieConsent',JSON.stringify({necessary:true,analytics:false,timestamp:new Date().toISOString(),version:2}));localStorage.setItem('animeInteractiveMaps.onboarding.v1','1')}catch(e){}`,
       );
       const lp = await lctx.newPage();
-      const SEO_OF: Record<string, string> = { it: 'it', en: 'en', es: 'es', fr: 'fr', ja: 'en', de: 'en' };
       const ORDER = ['it', 'en', 'ja', 'fr', 'de', 'es'];
       const path = '/one-piece/characters/monkey-d-luffy';
       await lp.goto(`${BASE}/it${path}`, { waitUntil: 'networkidle', timeout: 30_000 });
@@ -1083,7 +1092,7 @@ async function main() {
           await lp.waitForTimeout(200);
         }
         await box.locator('[role=option]').nth(ORDER.indexOf(target)).click({ timeout: 5_000 });
-        const want = `/${SEO_OF[target]}${path}`;
+        const want = `/${target}${path}`;
         const settled = await lp
           .waitForFunction(
             ([w, t]) =>
@@ -1103,8 +1112,29 @@ async function main() {
         steps.push(`${target}${ok ? '' : `✗(${new URL(lp.url()).pathname}, ${await lp.evaluate(() => document.documentElement.lang)})`}`);
       }
       if (!okSwitch) failures += 1;
-      console.log(`${okSwitch ? '✓' : '✗'} cambio lingua al primo colpo (anche solo-UI ja/de): it → ${steps.join(' → ')}`);
+      console.log(`${okSwitch ? '✓' : '✗'} cambio lingua al primo colpo (6 lingue): it → ${steps.join(' → ')}`);
       await lctx.close();
+    }
+
+    // Browser giapponese: l'ordinamento dei nomi deve seguire la lingua della PAGINA, non quella del browser, o server e
+    // client producono liste diverse (errori di idratazione React, invisibili con un browser inglese).
+    {
+      const jctx = await browser.newContext({ viewport: { width: 1280, height: 800 }, locale: 'ja-JP' });
+      const bad: string[] = [];
+      for (const path of ['/ja/naruto/map', '/ja/naruto/characters', '/ja/naruto/locations', '/ja/naruto/abilities', '/it/naruto/map']) {
+        const jp = await jctx.newPage();
+        const errors: string[] = [];
+        jp.on('pageerror', (e) => errors.push(e.message));
+        jp.on('console', (m) => {
+          if (m.type() === 'error' && /hydrat|Minified React error #(418|422|423|425)/i.test(m.text())) errors.push(m.text());
+        });
+        await jp.goto(`${BASE}${path}`, { waitUntil: 'networkidle', timeout: 30_000 });
+        if (errors.length) bad.push(`${path}: ${errors[0].slice(0, 120)}`);
+        await jp.close();
+      }
+      if (bad.length) failures += 1;
+      console.log(`${bad.length ? '✗' : '✓'} browser ja-JP: nessun errore di idratazione sulle liste ordinate ${bad.join(' · ')}`);
+      await jctx.close();
     }
 
     // «Home» nella barra in basso (mobile) dalla home già aperta, anche da `#multiverse-heading` o dopo aver scorso:
@@ -1118,7 +1148,7 @@ async function main() {
       const top = () => hp.evaluate(() => Math.round(document.getElementById('app-scroll')?.scrollTop ?? -1));
       const results: string[] = [];
       let okHome = true;
-      for (const l of ['it', 'en', 'es', 'fr']) {
+      for (const l of ['it', 'en', 'es', 'fr', 'de', 'ja']) {
         await hp.goto(`${BASE}/${l}#multiverse-heading`, { waitUntil: 'networkidle', timeout: 30_000 });
         await hp.waitForTimeout(400);
         const homeLink = hp.locator(`nav.fixed a[href="/${l}"]`).first();
@@ -1811,12 +1841,12 @@ async function main() {
       }
 
       // E2. Titolo SEO: al primo caricamento il title dell'HTML non viene mai riscritto (Google legge anche quello dopo il
-      //     JS); il titolo breve arriva solo navigando nell'app, o subito se la lingua UI non è quella dell'URL (ja).
+      //     JS); il titolo breve arriva solo navigando nell'app, o subito se la lingua UI non è quella dell'URL (ja su un mondo non tradotto).
       {
         const ctx = await browser.newContext({ serviceWorkers: 'block' });
         await ctx.addInitScript({ content: consent });
         const p = await ctx.newPage();
-        const paths = ['/it', '/en', '/es/about', '/fr/one-piece', '/fr/one-piece/map', '/it/naruto/characters', '/es/bleach/timeline', '/en/naruto/arcs', '/it/naruto/characters/itachi-uchiha'];
+        const paths = ['/it', '/en', '/es/about', '/fr/one-piece', '/fr/one-piece/map', '/it/naruto/characters', '/es/bleach/timeline', '/en/naruto/arcs', '/it/naruto/characters/itachi-uchiha', '/de/one-piece', '/ja/naruto/characters'];
         const wrong: string[] = [];
         const open = async (page: import('playwright').Page, path: string) => {
           const runtime = page.waitForResponse((r) => /\/assets\/runtime-[\w-]+\.js$/.test(r.url()), { timeout: 15_000 });
@@ -1845,9 +1875,9 @@ async function main() {
         await ctx.close();
         const jaCtx = await browser.newContext({ serviceWorkers: 'block' });
         await jaCtx.addInitScript({ content: `${consent};try{localStorage.setItem('animeInteractiveMaps.locale','ja')}catch(e){}` });
-        const ja = await open(await jaCtx.newPage(), '/en');
+        const ja = await open(await jaCtx.newPage(), '/en/frieren');
         await jaCtx.close();
-        const jaOk = ja.now === 'インタラクティブマップ';
+        const jaOk = ja.now.endsWith(` — ${JA_UI.nav.overview}`);
         report(wrong.length === 0 && shortAfterNav && shortOnReturn && jaOk, `titolo SEO al primo caricamento: riscritti ${wrong.join(' · ') || 'nessuno'} su ${paths.length}; breve dopo la navigazione ${shortAfterNav}, tornando ${shortOnReturn}, interfaccia ja ${jaOk}`);
       }
 

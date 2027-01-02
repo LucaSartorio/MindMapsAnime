@@ -9,6 +9,7 @@ import { entityPath } from '@/seo/paths';
 import { useSeoLang } from '@/seo/useSeoLang';
 import { useLocaleStore } from '@/store/useLocaleStore';
 import { getLocalizedText } from '@/utils/localization';
+import { formatMediaRefs } from '@/lib/mediaRefs';
 import { useTranslation } from 'react-i18next';
 
 interface StoryArcCardProps {
@@ -34,8 +35,8 @@ function StoryArcCardComponent({
   const saga = getLocalizedText(arc.saga, locale);
   // Capitoli/episodi dai dati (gli stessi della pagina dell'arco): utili a chi cerca "archi in ordine".
   const media = [
-    arc.mangaChapters?.length && `${t('modals.manga')}: ${arc.mangaChapters.join(', ')}`,
-    arc.animeEpisodes?.length && `${t('modals.anime')}: ${arc.animeEpisodes.join(', ')}`,
+    arc.mangaChapters?.length && `${t('modals.manga')}: ${formatMediaRefs(arc.mangaChapters, dataset.world, locale)}`,
+    arc.animeEpisodes?.length && `${t('modals.anime')}: ${formatMediaRefs(arc.animeEpisodes, dataset.world, locale)}`,
   ].filter((x): x is string => !!x);
 
   return (

@@ -681,7 +681,7 @@ export const bleachLocations: Location[] = [
     id: 'loc-bl-replica-karakura',
     mapLevelId: 'bl-map-karakura',
     name: 'Replica Karakura (Tenteikūra)',
-    localizedName: { it: 'Karakura replica (Tenteikūra)', en: 'Replica Karakura (Tenteikūra)', ja: '転界結柱' },
+    localizedName: { it: 'Karakura replica (Tenteikūra)', en: 'Replica Karakura (Tenteikūra)', ja: '偽の空座町（転界結柱）' },
     type: 'battlefield',
     x: 640,
     y: 215,

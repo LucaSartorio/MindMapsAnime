@@ -52,7 +52,7 @@ delega → frontmatter → `CLAUDE_CODE_SUBAGENT_MODEL` → modello della sessio
 | `/analyze-data-coverage [mondo]` | report di completezza (fork economico su Haiku) | auto + manuale |
 | `/optimize-map <mondo\|all> [livello\|problema]` | collisioni, cluster, zoom, sotto-mappe, generatori, performance mappa | auto + manuale |
 | `/seo-opportunities [mondo] [quick] [export.csv]` | problemi verificati / opportunità / ipotesi SEO | auto + manuale |
-| `/sync-translations <mondo\|ui> [es\|fr]` | overlay es/fr, indice traduzioni, chiavi UI | auto + manuale |
+| `/sync-translations <mondo\|ui> [es\|fr\|de\|ja]` | overlay es/fr/de/ja, indice traduzioni, chiavi UI | auto + manuale |
 | `/optimize-performance [target]` | baseline → modifica → misura (vieta lo script distruttivo `optimize:images`) | auto + manuale |
 | `/create-3d-location <mondo> <luogo> [exterior\|explorable\|fidelity\|optimize\|resume]` | scena 3D procedurale di un luogo esistente in milestone riprendibili (ledger `docs/explorer3d/<id>.md`), guidata da riferimenti visivi, iterazioni con screenshot (`capture:3d`), budget, gate | auto + manuale |
 | `/audit-animapverse [area\|release]` | audit con risultati verificati; `release` = gate completo GO/NO-GO | auto + manuale |

@@ -57,7 +57,7 @@ import {
 } from '../src/data/registry';
 import { SEO_CATEGORIES, categoryEntities } from '../src/seo/categories';
 import { getSlugIndex, slugify, RESERVED_SLUGS } from '../src/seo/slug';
-import { INFO_HUB_PAGES, STATIC_PAGES, absoluteUrl, langFromPath, mapPath, parseSeoPath, staticPagePath, swapLangInPath, worldPath } from '../src/seo/paths';
+import { INFO_HUB_PAGES, STATIC_PAGES, absoluteUrl, homePath, langFromPath, mapPath, parseSeoPath, staticPagePath, swapLangInPath, worldPath } from '../src/seo/paths';
 import { UPDATES } from '../src/data/updates';
 import { UPDATE_TEXTS } from '../src/pages/updatesTexts';
 import { SUPPORTED_LOCALES } from '../src/types/i18n';
@@ -66,10 +66,12 @@ import { organizationLd } from '../src/seo/schema';
 import { buildPageMeta, canonicalTargetPath, getSeoEntity, resolveSeoPath, isIndexable } from '../src/seo/metadata';
 import {
   DESCRIPTION_SOFT_MAX,
+  DESCRIPTION_SOFT_MAX_CJK,
   clipAtBoundary,
   composeDescription,
   endSentence,
   splitSentences,
+  isCjk,
 } from '../src/seo/description';
 import { getLocalizedText } from '../src/utils/localization';
 import { enumeratePages } from '../src/seo/routes';
@@ -109,8 +111,8 @@ const headFields = (m: ReturnType<typeof buildPageMeta>) =>
  * PLACE sugli stessi oggetti del registry (i nomi tradotti dipendono da
  * WeakSet di modulo: un `structuredClone` non sarebbe fedele), quindi i
  * metadati si fotografano in sequenza: /it e /en senza overlay, /es con il
- * solo overlay es, /fr con es+fr (unica approssimazione: l'overlay es non
- * influisce sui testi e sui nomi francesi).
+ * solo overlay es, /fr con es+fr, e così via (unica approssimazione: un overlay
+ * non influisce sui testi e sui nomi delle altre lingue).
  */
 async function captureClientHeads(): Promise<Map<string, string>> {
   const raw = new Map<string, WorldDataset>();
@@ -127,7 +129,7 @@ async function captureClientHeads(): Promise<Map<string, string>> {
     }
   };
   snap(['it', 'en']);
-  for (const lang of ['es', 'fr'] as const) {
+  for (const lang of ['es', 'fr', 'de', 'ja'] as const) {
     for (const slug of raw.keys()) await ensureWorldTranslation(slug, lang);
     snap([lang]);
   }
@@ -159,30 +161,37 @@ async function main() {
     assert.ok(!RESERVED_SLUGS.has(slugify('Naruto')));
   });
 
-  test('lingua URL per lingua UI (ja/de → en; es/fr → se stesse solo sui mondi tradotti)', () => {
+  test('lingua URL per lingua UI (se stessa; es/fr/de/ja → en sui mondi non tradotti), giapponese = /ja', () => {
     assert.equal(seoLocaleFor('it'), 'it');
     assert.equal(seoLocaleFor('en'), 'en');
     assert.equal(seoLocaleFor('es'), 'es');
     assert.equal(seoLocaleFor('fr'), 'fr');
-    for (const l of ['ja', 'de'] as const) assert.equal(seoLocaleFor(l), 'en');
+    assert.equal(seoLocaleFor('de'), 'de');
+    assert.equal(seoLocaleFor('ja'), 'ja');
+    // Giapponese: /ja. /jp (codice del paese) non è una pagina, solo un redirect di vercel.json.
+    assert.equal(homePath('ja'), '/ja');
+    assert.equal(langFromPath('/ja/naruto/map'), 'ja');
+    assert.equal(langFromPath('/jp/naruto/map'), undefined);
+    assert.equal(swapLangInPath('/ja/naruto/map', 'de'), '/de/naruto/map');
+    assert.equal(swapLangInPath('/de/naruto/map', 'ja'), '/ja/naruto/map');
     assert.equal(swapLangInPath('/it/naruto/map', 'en'), '/en/naruto/map');
     assert.equal(swapLangInPath('/es/naruto/map', 'it'), '/it/naruto/map');
     assert.equal(swapLangInPath('/fr/naruto/map', 'es'), '/es/naruto/map');
     assert.equal(swapLangInPath('/en', 'it'), '/it');
     for (const w of animeWorlds) {
-      for (const lang of ['es', 'fr'] as const) {
+      for (const lang of ['es', 'fr', 'de', 'ja'] as const) {
         const has = worldHasSeoLocale(w, lang);
         assert.equal(seoLocaleFor(lang, w), has ? lang : 'en', `${w.slug} ${lang}`);
-        // I link costruiti da una pagina /es o /fr non puntano mai a un mondo non tradotto in quella lingua.
-        assert.ok(worldPath(lang, w).startsWith(has ? `/${lang}/` : '/en/'), `${w.slug}: ${worldPath(lang, w)}`);
-        if (!has) assert.equal(resolveSeoPath(`/${lang}/${w.urlSlug ?? w.slug}`, (s) => datasets.get(s)), null, `${w.slug}: /${lang} senza traduzione`);
+        // I link costruiti da una pagina tradotta non puntano mai a un mondo non tradotto in quella lingua.
+        assert.ok(worldPath(lang, w).startsWith(has ? `${homePath(lang)}/` : '/en/'), `${w.slug}: ${worldPath(lang, w)}`);
+        if (!has) assert.equal(resolveSeoPath(`${homePath(lang)}/${w.urlSlug ?? w.slug}`, (s) => datasets.get(s)), null, `${w.slug}: /${lang} senza traduzione`);
       }
     }
   });
 
   test('parser: forme non canoniche e route sconosciute', () => {
     assert.equal(parseSeoPath('/').kind, 'unknown');
-    assert.equal(parseSeoPath('/de/naruto').kind, 'unknown');
+    assert.equal(parseSeoPath('/jp/naruto').kind, 'unknown');
     assert.equal(parseSeoPath('/en/naruto/unknown-section').kind, 'unknown');
     assert.equal(parseSeoPath('/en/naruto/locations/page/1').kind, 'unknown');
     assert.equal(parseSeoPath('/en/naruto/locations/page/abc').kind, 'unknown');
@@ -225,7 +234,7 @@ async function main() {
   test('slug indipendenti dalla lingua: la stessa entità ha lo stesso slug in ogni lingua URL', () => {
     for (const r of enumeratePages(datasets)) {
       if (r.page.kind !== 'entity' || r.lang !== 'it') continue;
-      for (const lang of ['en', 'es', 'fr'] as const) {
+      for (const lang of ['en', 'es', 'fr', 'de', 'ja'] as const) {
         if (!worldHasSeoLocale(r.page.dataset.world, lang)) continue;
         const other = resolveSeoPath(swapLangInPath(r.path, lang), (s) => datasets.get(s));
         assert.ok(other && other.page.kind === 'entity' && other.page.id === r.page.id, `${r.path}: controparte /${lang} diversa`);
@@ -269,7 +278,7 @@ async function main() {
     const seen = new Set<string>();
     for (const r of pages) {
       assert.ok(!seen.has(r.path), `path duplicato ${r.path}`);
-      assert.ok(r.path === `/${r.lang}` || r.path.startsWith(`/${r.lang}/`), `lingua del path ≠ ${r.lang}: ${r.path}`);
+      assert.ok(r.path === homePath(r.lang) || r.path.startsWith(`${homePath(r.lang)}/`), `lingua del path ≠ ${r.lang}: ${r.path}`);
       seen.add(r.path);
       assert.equal(r.path, r.path.toLowerCase(), `path non minuscolo ${r.path}`);
       assert.ok(!/\/$/.test(r.path) && !/[?#]/.test(r.path), `path non canonico ${r.path}`);
@@ -366,7 +375,7 @@ async function main() {
     }
   });
 
-  test('indice delle traduzioni (es/fr) allineato ai dati con tutti gli overlay', () => {
+  test('indice delle traduzioni (es/fr/de/ja) allineato ai dati con tutti gli overlay', () => {
     // Da questo indice dipendono hreflang e noindex `not_translated` in prerender
     // E nel browser: se non corrisponde ai dati, una pagina /es con testi in
     // inglese verrebbe dichiarata indicizzabile (o viceversa).
@@ -466,6 +475,19 @@ async function main() {
     assert.deepEqual(splitSentences('Tecniche rare (es. Izanagi). Altro testo.'), ['Tecniche rare (es. Izanagi).', 'Altro testo.']);
     assert.deepEqual(splitSentences("Il tesoro della gente. In seguito parte."), ['Il tesoro della gente.', 'In seguito parte.']);
     assert.equal(endSentence('Elenco:'), 'Elenco.');
+    // Tedesco: ordinali e virgolette „…“.
+    assert.deepEqual(splitSentences('Hauptmann der 4. Division und Heilerin. Sie stirbt.'), ['Hauptmann der 4. Division und Heilerin.', 'Sie stirbt.']);
+    assert.deepEqual(splitSentences('Die erste Mission von Team 7. Dort wird Zabuza besiegt.'), ['Die erste Mission von Team 7.', 'Dort wird Zabuza besiegt.']);
+    assert.deepEqual(splitSentences('Die 4. Division heilt. Sie ist schnell.'), ['Die 4. Division heilt.', 'Sie ist schnell.']);
+    // Una parola giapponese citata non rende "giapponese" un testo latino.
+    assert.equal(isCjk("The vial labelled 'Armor Braun' (ヨロイ・ブラウン) in Rod Reiss's bag"), false);
+    assert.equal(composeDescription('The vial (ヨロイ) of Rod. It hardens the skin.', { long: 'See the map.', short: 'Map.' }), 'The vial (ヨロイ) of Rod. It hardens the skin. See the map.');
+    assert.deepEqual(splitSentences('Er sagt: „Lauf. Sofort.“ Dann fällt er.'), ['Er sagt: „Lauf. Sofort.“', 'Dann fällt er.']);
+    // Giapponese: 。 chiude senza spazio, mai dentro 「…」; limite di lunghezza ridotto.
+    assert.deepEqual(splitSentences('海賊王を目指す少年。「行くぞ。今だ」と叫ぶ。'), ['海賊王を目指す少年。', '「行くぞ。今だ」と叫ぶ。']);
+    assert.equal(endSentence('海賊王を目指す少年'), '海賊王を目指す少年。');
+    assert.equal(composeDescription('海賊王を目指す少年', { long: '地図で紹介。', short: '地図。' }), '海賊王を目指す少年。地図で紹介。');
+    assert.ok(composeDescription('仲間と海を渡り敵を倒す。'.repeat(40), { long: '地図で紹介。', short: '地図。' }).length <= DESCRIPTION_SOFT_MAX_CJK);
     assert.deepEqual(splitSentences('una frase. minuscola dopo il punto'), ['una frase. minuscola dopo il punto']);
     // Ultima risorsa: confine di proposizione o di parola, mai a metà parola, sempre entro il limite.
     const long = 'Una frase lunghissima senza alcun punto che continua, con molte proposizioni e dettagli, e ancora dettagli che non finiscono mai davvero';
@@ -518,7 +540,8 @@ async function main() {
       if (/([.!?,;:])\s*\1|[.,;:]\s*…|…\s*[.,;:]|…["'»”’)\]]*…|\s,/.test(d)) problems.push(`punteggiatura ${r.path}: ${d}`);
       if (!summary) continue;
       // Bilanciamento: un taglio non lascia mai aperte parentesi o virgolette.
-      for (const [o, c] of [['(', ')'], ['«', '»'], ['“', '”']]) {
+      // In tedesco „…“: lo stesso “ che altrove apre, lì chiude.
+      for (const [o, c] of [['(', ')'], ['«', '»'], r.lang === 'de' ? ['„', '“'] : ['“', '”'], ['「', '」'], ['『', '』']]) {
         const balance = (x: string) => x.split(o).length - x.split(c).length;
         if (balance(d) !== balance(summary) && balance(d) !== 0) problems.push(`${o}${c} sbilanciate ${r.path}: ${d}`);
       }
@@ -527,14 +550,19 @@ async function main() {
       // coda; altrimenti è un taglio di ultima risorsa, ammesso solo se la PRIMA
       // frase da sola supera il limite. Così anche un taglio a metà frase SENZA
       // ellissi viene rilevato.
+      // Giapponese: frasi unite senza spazio e limite più basso (un carattere vale circa due lettere).
+      const cjk = isCjk(summary);
+      const space = cjk ? '' : ' ';
+      const max = cjk ? DESCRIPTION_SOFT_MAX_CJK : DESCRIPTION_SOFT_MAX;
+      if (d.length > max) problems.push(`troppo lunga (${d.length}) ${r.path}`);
       const sentences = splitSentences(summary);
-      const allowed = [endSentence(summary), ...sentences.slice(0, -1).map((_, i) => endSentence(sentences.slice(0, i + 1).join(' ')))];
-      const whole = allowed.some((p) => d === p || d.startsWith(`${p} `));
+      const allowed = [endSentence(summary), ...sentences.slice(0, -1).map((_, i) => endSentence(sentences.slice(0, i + 1).join(space)))];
+      const whole = allowed.some((p) => d === p || d.startsWith(`${p}${space}`));
       if (!whole) {
         lastResort++;
         const first = sentences[0] ?? summary;
         const body = d.replace(/…["'»”’)\]]*$/, '');
-        if (first.length <= DESCRIPTION_SOFT_MAX) problems.push(`tagliata a metà frase pur avendo una frase intera che ci sta ${r.path}: ${d}`);
+        if (first.length <= max) problems.push(`tagliata a metà frase pur avendo una frase intera che ci sta ${r.path}: ${d}`);
         else if (!d.endsWith('…') && !/…["'»”’)\]]*$/.test(d)) problems.push(`taglio di ultima risorsa senza ellissi ${r.path}: ${d}`);
         else if (!first.startsWith(body.replace(/…$/, ''))) problems.push(`taglio che non è un prefisso della prima frase ${r.path}: ${d}`);
       }
@@ -576,7 +604,7 @@ async function main() {
       }
     }
     assert.equal(resolveSeoPath('/en/whats-new/extra', (s) => datasets.get(s)), null, 'sotto-percorso: 404 reale');
-    assert.equal(resolveSeoPath('/de/roadmap', (s) => datasets.get(s)), null, 'de non ha URL');
+    assert.equal(resolveSeoPath('/jp/roadmap', (s) => datasets.get(s)), null, 'il giapponese vive sotto /ja');
   });
 
   test('Novità: id unici, date valide dalla più recente, mondi esistenti e disponibili, testi (updatesTexts) nelle 6 lingue', () => {
@@ -699,7 +727,7 @@ async function main() {
     // Regressione M8: gli hub Novità/Roadmap (e ogni pagina statica) sono `static`, mai una landing di mondo.
     assert.equal(groupOf('/en/roadmap'), 'en|-|static');
     assert.equal(groupOf('/it/whats-new'), 'it|-|static');
-    for (const page of STATIC_PAGES) for (const lang of SEO_LOCALES) assert.equal(groupOf(`/${lang}/${page}`), `${lang}|-|static`, page);
+    for (const page of STATIC_PAGES) for (const lang of SEO_LOCALES) assert.equal(groupOf(staticPagePath(lang, page)), `${lang}|-|static`, page);
     assert.equal(groupOf('/en/naruto'), 'en|naruto|landing');
     assert.equal(groupOf('/en/naruto/map'), 'en|naruto|map');
     assert.equal(groupOf('/en/naruto/timeline/page/2'), 'en|naruto|timeline');

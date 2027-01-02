@@ -19,7 +19,8 @@ import {
   findNation,
 } from '@/lib/entities';
 import { useLocaleStore } from '@/store/useLocaleStore';
-import { getLocalizedText, getLocationTypeLabel, getEntityDisplayName } from '@/utils/localization';
+import { getLocalName, getLocalizedText, getLocationTypeLabel, getEntityDisplayName } from '@/utils/localization';
+import { formatMediaRefs } from '@/lib/mediaRefs';
 import { buildRelationGroups, relationGroupsCount } from '@/lib/relationGroups';
 import { RelationsPanel } from '@/components/common/RelationsPanel';
 import { useOpenEntityRef } from '@/lib/useOpenEntityRef';
@@ -142,8 +143,8 @@ export function LocationDetailsModal({
 
   const overviewTab = (
     <>
-      {location.nameLocal && (
-        <p className="-mt-1 text-xs italic text-fg">{getLocalizedText(location.nameLocal, locale)}</p>
+      {getLocalName(location, locale) && (
+        <p className="-mt-1 text-xs italic text-fg">{getLocalName(location, locale)}</p>
       )}
       <p className="leading-relaxed">
         {getLocalizedText(location.shortDescription, locale)}
@@ -217,12 +218,12 @@ export function LocationDetailsModal({
         <Section title={t('modals.references')}>
           {location.mangaChapters?.length ? (
             <p className="text-fg">
-              <strong>Manga:</strong> {location.mangaChapters.join(', ')}
+              <strong>{t('modals.manga')}:</strong> {formatMediaRefs(location.mangaChapters, dataset.world, locale)}
             </p>
           ) : null}
           {location.animeEpisodes?.length ? (
             <p className="text-fg">
-              <strong>Anime:</strong> {location.animeEpisodes.join(', ')}
+              <strong>{t('modals.anime')}:</strong> {formatMediaRefs(location.animeEpisodes, dataset.world, locale)}
             </p>
           ) : null}
         </Section>

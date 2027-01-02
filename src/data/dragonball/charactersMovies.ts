@@ -18,7 +18,7 @@ export const dragonballCharactersMovies: Character[] = [
     clanIds: ['faction-dbz-race-frost-demon'],
     transformations: [
       { id: 'tr-cooler-final', name: 'Fourth Transformation', localizedName: { it: 'Quarta Trasformazione', en: 'Fourth Transformation' }, order: 1, kind: 'transformation', description: { it: "La forma finale esclusiva di Cooler, un grado oltre la forma finale di Freezer, con maschera e corno.", en: "Cooler's exclusive final form, one step beyond Frieza's final form, with a mask and horns." }, arcId: 'arc-dbz-movie-coolers-revenge', canonStatus: 'movie' },
-      { id: 'tr-cooler-metal', name: 'Metal Cooler', order: 2, kind: 'state', description: { it: "Corpo bio-meccanico ricostruito dai Big Gete Star: capace di replicarsi all'infinito.", en: "A bio-mechanical body rebuilt by the Big Gete Star, able to replicate itself endlessly." }, arcId: 'arc-dbz-movie-return-of-cooler', canonStatus: 'movie' },
+      { id: 'tr-cooler-metal', name: 'Metal Cooler', localizedName: { it: 'Metal Cooler', en: 'Metal Cooler' }, order: 2, kind: 'state', description: { it: "Corpo bio-meccanico ricostruito dai Big Gete Star: capace di replicarsi all'infinito.", en: "A bio-mechanical body rebuilt by the Big Gete Star, able to replicate itself endlessly." }, arcId: 'arc-dbz-movie-return-of-cooler', canonStatus: 'movie' },
     ],
     family: ['char-dbz-frieza', 'char-dbz-king-cold'],
     enemies: ['char-dbz-goku'],
@@ -134,7 +134,7 @@ export const dragonballCharactersMovies: Character[] = [
     role: ['antagonist', 'villain'],
     race: 'demon',
     transformations: [
-      { id: 'tr-janemba-super', name: 'Super Janemba', order: 1, kind: 'transformation', description: { it: "Forma finale più piccola e agile, capace di distorcere la realtà e teletrasportarsi.", en: 'A smaller, more agile final form able to warp reality and teleport.' }, arcId: 'arc-dbz-movie-fusion-reborn', canonStatus: 'movie' },
+      { id: 'tr-janemba-super', name: 'Super Janemba', localizedName: { it: 'Super Janemba', en: 'Super Janemba' }, order: 1, kind: 'transformation', description: { it: "Forma finale più piccola e agile, capace di distorcere la realtà e teletrasportarsi.", en: 'A smaller, more agile final form able to warp reality and teleport.' }, arcId: 'arc-dbz-movie-fusion-reborn', canonStatus: 'movie' },
     ],
     enemies: ['char-dbz-goku', 'char-dbz-vegeta', 'char-dbz-gogeta'],
     arcIds: ['arc-dbz-movie-fusion-reborn'],

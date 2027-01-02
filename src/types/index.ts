@@ -399,7 +399,7 @@ export interface AnimeWorld {
   /**
    * Lingue AGGIUNTIVE (oltre alle sorgenti it/en) in cui il dataset del mondo
    * è tradotto con un overlay `src/data/<slug>/i18n/<lingua>.ts`. Solo per
-   * queste lingue il mondo ha URL propri (`/es/naruto/...`): altrove i link
+   * queste lingue il mondo ha URL propri (`/es/naruto/...`, `/ja/naruto/...`): altrove i link
    * ricadono su `/en`. Vedi `src/data/shared/translations.ts` e docs/SEO.md.
    */
   translatedLocales?: readonly SupportedLocale[];
@@ -1056,6 +1056,11 @@ export interface WorldConfig {
    * un'altra opera (es. `human` = "Terrestre"). Assente = mappa globale.
    */
   characterRaces?: LabeledOption[];
+  /**
+   * Nomi delle opere citate nei riferimenti a capitoli/episodi (es. id
+   * `Shippuden` in "Shippuden ep. 1-32"), mostrati da `lib/mediaRefs.ts`.
+   */
+  sourceLabels?: LabeledOption[];
   /** Etichetta del facet "nazione" (es. "Nazione", "Continente", "Mare"). */
   nationTerm?: Localizable;
   /**

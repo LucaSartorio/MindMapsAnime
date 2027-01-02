@@ -45,8 +45,8 @@ export const animeWorlds: AnimeWorld[] = [
     id: 'world-naruto',
     slug: 'naruto',
     urlSlug: 'naruto',
-    // Dataset tradotto in spagnolo (overlay src/data/naruto/i18n/es.ts) → URL /es/naruto/...
-    translatedLocales: ['es', 'fr'],
+    // Dataset tradotto (overlay src/data/naruto/i18n/<lingua>.ts) → URL /es, /fr, /de, /ja.
+    translatedLocales: ['es', 'fr', 'de', 'ja'],
     title: {
       it: 'Naruto',
       en: 'Naruto',
@@ -79,8 +79,16 @@ export const animeWorlds: AnimeWorld[] = [
       yearEnd: 2014,
     },
     config: {
+      // Opere citate nei riferimenti a capitoli/episodi (`lib/mediaRefs.ts`).
+      sourceLabels: [
+        { id: 'Shippuden', label: { it: 'Shippuden', en: 'Shippuden' } },
+        { id: 'Boruto', label: { it: 'Boruto', en: 'Boruto' } },
+        { id: 'Boruto: NNG', label: { it: 'Boruto: NNG', en: 'Boruto: NNG' } },
+        { id: 'Two Blue Vortex', label: { it: 'Two Blue Vortex', en: 'Two Blue Vortex' } },
+        { id: 'TBV', label: { it: 'TBV', en: 'TBV' } },
+      ],
       ability: {
-        term: 'Jutsu',
+        term: { it: 'Jutsu', en: 'Jutsu', ja: '術', fr: 'Jutsu', de: 'Jutsu', es: 'Jutsu' },
         // Categorie e nature usano le mappe globali (id noti di Naruto).
         attribute: { term: { it: 'Natura del chakra', en: 'Chakra nature', ja: 'チャクラ性質', fr: 'Nature du chakra', de: 'Chakra-Natur', es: 'Naturaleza del chakra' } },
         showHandSeals: true,
@@ -89,9 +97,9 @@ export const animeWorlds: AnimeWorld[] = [
       characterRank: { term: { it: 'Grado ninja', en: 'Ninja rank', ja: '忍の階級', fr: 'Rang ninja', de: 'Ninja-Rang', es: 'Rango ninja' } },
       // Ruoli specifici di Naruto (quelli universali sono già localizzati).
       characterRoles: [
-        { id: 'kage', label: 'Kage' },
-        { id: 'jinchuriki', label: 'Jinchūriki' },
-        { id: 'akatsuki', label: 'Akatsuki' },
+        { id: 'kage', label: { it: 'Kage', en: 'Kage' } },
+        { id: 'jinchuriki', label: { it: 'Jinchūriki', en: 'Jinchūriki' } },
+        { id: 'akatsuki', label: { it: 'Akatsuki', en: 'Akatsuki' } },
       ],
       series: NARUTO_SERIES,
       mapMarkers: [
@@ -138,7 +146,7 @@ export const animeWorlds: AnimeWorld[] = [
     id: 'world-hunterxhunter',
     slug: 'hunterxhunter',
     urlSlug: 'hunter-x-hunter',
-    translatedLocales: ['es', 'fr'],
+    translatedLocales: ['es', 'fr', 'de', 'ja'],
     title: {
       it: 'Hunter x Hunter',
       en: 'Hunter x Hunter',
@@ -220,7 +228,7 @@ export const animeWorlds: AnimeWorld[] = [
     id: 'world-onepiece',
     slug: 'onepiece',
     urlSlug: 'one-piece',
-    translatedLocales: ['es', 'fr'],
+    translatedLocales: ['es', 'fr', 'de', 'ja'],
     title: {
       it: 'One Piece',
       en: 'One Piece',
@@ -284,7 +292,7 @@ export const animeWorlds: AnimeWorld[] = [
           { id: 'paramecia', label: { it: 'Paramisha', en: 'Paramecia' } },
           { id: 'zoan', label: { it: 'Zoo Zoo', en: 'Zoan' } },
           { id: 'logia', label: { it: 'Rogia', en: 'Logia' } },
-          { id: 'haki', label: 'Ambizione (Haki)' },
+          { id: 'haki', label: { it: 'Ambizione (Haki)', en: 'Haki' } },
         ],
       },
       nationTerm: { it: 'Mare / Isola', en: 'Sea / Island', ja: '海 / 島', fr: 'Mer / Île', de: 'Meer / Insel', es: 'Mar / Isla' },
@@ -322,7 +330,7 @@ export const animeWorlds: AnimeWorld[] = [
     id: 'world-dragonball',
     slug: 'dragonball',
     urlSlug: 'dragon-ball',
-    translatedLocales: ['es', 'fr'],
+    translatedLocales: ['es', 'fr', 'de', 'ja'],
     title: {
       it: 'Dragon Ball',
       en: 'Dragon Ball',
@@ -352,6 +360,14 @@ export const animeWorlds: AnimeWorld[] = [
       yearEnd: 1995,
     },
     config: {
+      // Opere citate nei riferimenti a capitoli/episodi (`lib/mediaRefs.ts`).
+      sourceLabels: [
+        { id: 'DB', label: { it: 'DB', en: 'DB' } },
+        { id: 'DBZ', label: { it: 'DBZ', en: 'DBZ' } },
+        { id: 'DBS', label: { it: 'DBS', en: 'DBS' } },
+        { id: 'DBGT', label: { it: 'DBGT', en: 'DBGT' } },
+        { id: 'DAIMA', label: { it: 'DAIMA', en: 'DAIMA' } },
+      ],
       ability: {
         term: { it: 'Tecniche', en: 'Techniques', ja: '技', fr: 'Techniques', de: 'Techniken', es: 'Técnicas' },
         categoryTerm: { it: 'Tipo', en: 'Type', ja: 'タイプ', fr: 'Type', de: 'Typ', es: 'Tipo' },
@@ -433,7 +449,7 @@ export const animeWorlds: AnimeWorld[] = [
     id: 'world-attackontitan',
     slug: 'attackontitan',
     urlSlug: 'attack-on-titan',
-    translatedLocales: ['es', 'fr'],
+    translatedLocales: ['es', 'fr', 'de', 'ja'],
     title: {
       it: 'L’Attacco dei Giganti',
       en: 'Attack on Titan',
@@ -472,6 +488,10 @@ export const animeWorlds: AnimeWorld[] = [
       yearEnd: 2021,
     },
     config: {
+      // Opere citate nei riferimenti a capitoli/episodi (`lib/mediaRefs.ts`).
+      sourceLabels: [
+        { id: 'The Final Chapters', label: { it: 'The Final Chapters', en: 'The Final Chapters' } },
+      ],
       ability: {
         term: { it: 'Giganti & Poteri', en: 'Titans & Powers', ja: '巨人と力', fr: 'Titans & Pouvoirs', de: 'Titanen & Kräfte', es: 'Titanes y poderes' },
         // La "categoria" raggruppa i Nove Giganti, i poteri dei Giganti, il sangue
@@ -531,7 +551,7 @@ export const animeWorlds: AnimeWorld[] = [
     id: 'world-bleach',
     slug: 'bleach',
     urlSlug: 'bleach',
-    translatedLocales: ['es', 'fr'],
+    translatedLocales: ['es', 'fr', 'de', 'ja'],
     title: {
       it: 'Bleach',
       en: 'Bleach',
@@ -568,6 +588,10 @@ export const animeWorlds: AnimeWorld[] = [
       yearEnd: 2016,
     },
     config: {
+      // Opere citate nei riferimenti a capitoli/episodi (`lib/mediaRefs.ts`).
+      sourceLabels: [
+        { id: 'TYBW', label: { it: 'TYBW', en: 'TYBW' } },
+      ],
       ability: {
         term: { it: 'Zanpakutō & Poteri spirituali', en: 'Zanpakutō & Spiritual powers', ja: '斬魄刀と霊力', fr: 'Zanpakutō & Pouvoirs spirituels', de: 'Zanpakutō & Geistige Kräfte', es: 'Zanpakutō y poderes espirituales' },
         // La "categoria" è la FONTE del potere (Zanpakutō, Kidō, Hollow, Quincy,
@@ -648,7 +672,7 @@ export const animeWorlds: AnimeWorld[] = [
       background: '#0c0d11',
     },
     defaultMapLevelId: 'fma-map-world',
-    translatedLocales: ['es', 'fr'],
+    translatedLocales: ['es', 'fr', 'de', 'ja'],
     availableMapLevelIds: ['fma-map-world'],
     tags: ['shonen', 'alchimia', 'hiromu arakawa', 'square enix'],
     metadata: {
@@ -822,7 +846,7 @@ export const animeWorlds: AnimeWorld[] = [
     id: 'world-jujutsukaisen',
     slug: 'jujutsukaisen',
     urlSlug: 'jujutsu-kaisen',
-    translatedLocales: ['es', 'fr'],
+    translatedLocales: ['es', 'fr', 'de', 'ja'],
     title: {
       it: 'Jujutsu Kaisen',
       en: 'Jujutsu Kaisen',
@@ -975,7 +999,7 @@ export const animeWorlds: AnimeWorld[] = [
     id: 'world-blackclover',
     slug: 'blackclover',
     urlSlug: 'black-clover',
-    translatedLocales: ['es', 'fr'],
+    translatedLocales: ['es', 'fr', 'de', 'ja'],
     title: {
       it: 'Black Clover',
       en: 'Black Clover',
@@ -1094,7 +1118,7 @@ export const animeWorlds: AnimeWorld[] = [
       background: '#0c0d11',
     },
     defaultMapLevelId: 'sl-map-world',
-    translatedLocales: ['es', 'fr'],
+    translatedLocales: ['es', 'fr', 'de', 'ja'],
     availableMapLevelIds: ['sl-map-world', 'sl-map-korea', 'sl-map-dungeons'],
     tags: ['manhwa', 'webtoon', 'chugong', 'd&c media'],
     metadata: {
@@ -1170,7 +1194,7 @@ export const animeWorlds: AnimeWorld[] = [
       en: "The world of That Time I Got Reincarnated as a Slime rebuilt in original maps: the Central World, the Great Forest of Jura and the City of Rimuru, capital of the monster nation of Tempest. Rimuru, the office worker reincarnated as a slime, the dragon Veldora, Milim and the other Demon Lords, the Western Holy Church, the Council of the West and the Eastern Empire: 13 arcs of the manga and the light novel, from the cave of the sealed dragon to the war of angels and demons.",
     },
     status: 'available',
-    translatedLocales: ['es', 'fr'],
+    translatedLocales: ['es', 'fr', 'de', 'ja'],
     theme: {
       primary: '#3aa7d6',
       accent: '#f2c14e',

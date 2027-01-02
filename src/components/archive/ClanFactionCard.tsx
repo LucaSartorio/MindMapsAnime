@@ -7,7 +7,7 @@ import { CardLink } from '@/components/seo/CardLink';
 import { entityPath } from '@/seo/paths';
 import { useSeoLang } from '@/seo/useSeoLang';
 import { useLocaleStore } from '@/store/useLocaleStore';
-import { getFactionTypeLabel, getLocalizedArray, getLocalizedText } from '@/utils/localization';
+import { getLocalName, getFactionTypeLabel, getLocalizedArray, getLocalizedText } from '@/utils/localization';
 import { humanizeId } from '@/lib/worldConfig';
 
 interface ClanFactionCardProps {
@@ -47,8 +47,8 @@ function ClanFactionCardComponent({
         </div>
         <div className="min-w-0 flex-1">
           <h3 className="font-sans text-base font-bold leading-tight text-fg-strong line-clamp-2">{name}</h3>
-          {faction.nameLocal && (
-            <p className="mt-0.5 truncate text-xs italic text-fg">{getLocalizedText(faction.nameLocal, locale)}</p>
+          {getLocalName(faction, locale) && (
+            <p className="mt-0.5 truncate text-xs italic text-fg">{getLocalName(faction, locale)}</p>
           )}
         </div>
       </div>

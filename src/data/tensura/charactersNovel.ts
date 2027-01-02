@@ -486,7 +486,7 @@ export const tsrCharactersNovel: Character[] = [
   ln({
     id: 'char-tsr-misery',
     name: 'Misery',
-    japaneseName: 'ミザリ',
+    japaneseName: 'ミザリー',
     aliases: ['Mizeri', 'Mizari', 'Vert'],
     importance: 'supporting',
     role: ['bodyguard', 'neutral'],

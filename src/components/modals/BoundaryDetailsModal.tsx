@@ -8,7 +8,7 @@ import { Button } from '@/components/common/Button';
 import { CanonPill, ReferencePill } from '@/components/common/StatusPill';
 import { useMapStore, useUiStore } from '@/store';
 import { useLocaleStore } from '@/store/useLocaleStore';
-import { getLocalizedText, getEntityDisplayName } from '@/utils/localization';
+import { getOriginalName, getLocalizedText, getEntityDisplayName } from '@/utils/localization';
 import { findCharacter, findNation } from '@/lib/entities';
 import { getTagLabel } from '@/lib/tagLabels';
 import { mapPath } from '@/seo/paths';
@@ -111,9 +111,9 @@ export function BoundaryDetailsModal({
         </>
       }
     >
-      {boundary.japaneseName && (
+      {getOriginalName(boundary, locale) && (
         <p className="text-xs text-ink-300 italic -mt-2">
-          {boundary.japaneseName}
+          {getOriginalName(boundary, locale)}
         </p>
       )}
       <p className="leading-relaxed">

@@ -33,7 +33,7 @@ export function isFavKey(category: FavCategory, v: unknown): v is string {
 }
 
 /** Percorso relativo del sito: `/lang/world[/category/slug]`, solo caratteri kebab (nessun query, hash, schema, `//`). */
-const PATH = /^\/(?:it|en|es|fr)(?:\/[a-z0-9]+(?:-[a-z0-9]+)*){1,3}$/;
+const PATH = /^\/(?:it|en|es|fr|de|ja)(?:\/[a-z0-9]+(?:-[a-z0-9]+)*){1,3}$/;
 export const isRelativePath = (v: unknown): v is string => typeof v === 'string' && v.length <= 240 && PATH.test(v);
 
 const own = (o: object, k: string) => Object.prototype.hasOwnProperty.call(o, k);

@@ -96,46 +96,68 @@ const worldTranslationLoaders: Record<string, Partial<Record<SupportedLocale, ()
   naruto: {
     es: () => import('@/data/naruto/i18n/es').then((m) => m.default),
     fr: () => import('@/data/naruto/i18n/fr').then((m) => m.default),
+    de: () => import('@/data/naruto/i18n/de').then((m) => m.default),
+    ja: () => import('@/data/naruto/i18n/ja').then((m) => m.default),
   },
   hunterxhunter: {
     es: () => import('@/data/hunterxhunter/i18n/es').then((m) => m.default),
     fr: () => import('@/data/hunterxhunter/i18n/fr').then((m) => m.default),
+    de: () => import('@/data/hunterxhunter/i18n/de').then((m) => m.default),
+    ja: () => import('@/data/hunterxhunter/i18n/ja').then((m) => m.default),
   },
   onepiece: {
     es: () => import('@/data/onepiece/i18n/es').then((m) => m.default),
     fr: () => import('@/data/onepiece/i18n/fr').then((m) => m.default),
+    de: () => import('@/data/onepiece/i18n/de').then((m) => m.default),
+    ja: () => import('@/data/onepiece/i18n/ja').then((m) => m.default),
   },
   dragonball: {
     es: () => import('@/data/dragonball/i18n/es').then((m) => m.default),
     fr: () => import('@/data/dragonball/i18n/fr').then((m) => m.default),
+    de: () => import('@/data/dragonball/i18n/de').then((m) => m.default),
+    ja: () => import('@/data/dragonball/i18n/ja').then((m) => m.default),
   },
   blackclover: {
     es: () => import('@/data/blackclover/i18n/es').then((m) => m.default),
     fr: () => import('@/data/blackclover/i18n/fr').then((m) => m.default),
+    de: () => import('@/data/blackclover/i18n/de').then((m) => m.default),
+    ja: () => import('@/data/blackclover/i18n/ja').then((m) => m.default),
   },
   bleach: {
     es: () => import('@/data/bleach/i18n/es').then((m) => m.default),
     fr: () => import('@/data/bleach/i18n/fr').then((m) => m.default),
+    de: () => import('@/data/bleach/i18n/de').then((m) => m.default),
+    ja: () => import('@/data/bleach/i18n/ja').then((m) => m.default),
   },
   attackontitan: {
     es: () => import('@/data/attackontitan/i18n/es').then((m) => m.default),
     fr: () => import('@/data/attackontitan/i18n/fr').then((m) => m.default),
+    de: () => import('@/data/attackontitan/i18n/de').then((m) => m.default),
+    ja: () => import('@/data/attackontitan/i18n/ja').then((m) => m.default),
   },
   jujutsukaisen: {
     es: () => import('@/data/jujutsukaisen/i18n/es').then((m) => m.default),
     fr: () => import('@/data/jujutsukaisen/i18n/fr').then((m) => m.default),
+    de: () => import('@/data/jujutsukaisen/i18n/de').then((m) => m.default),
+    ja: () => import('@/data/jujutsukaisen/i18n/ja').then((m) => m.default),
   },
   fullmetalalchemist: {
     es: () => import('@/data/fullmetalalchemist/i18n/es').then((m) => m.default),
     fr: () => import('@/data/fullmetalalchemist/i18n/fr').then((m) => m.default),
+    de: () => import('@/data/fullmetalalchemist/i18n/de').then((m) => m.default),
+    ja: () => import('@/data/fullmetalalchemist/i18n/ja').then((m) => m.default),
   },
   sololeveling: {
     es: () => import('@/data/sololeveling/i18n/es').then((m) => m.default),
     fr: () => import('@/data/sololeveling/i18n/fr').then((m) => m.default),
+    de: () => import('@/data/sololeveling/i18n/de').then((m) => m.default),
+    ja: () => import('@/data/sololeveling/i18n/ja').then((m) => m.default),
   },
   tensura: {
     es: () => import('@/data/tensura/i18n/es').then((m) => m.default),
     fr: () => import('@/data/tensura/i18n/fr').then((m) => m.default),
+    de: () => import('@/data/tensura/i18n/de').then((m) => m.default),
+    ja: () => import('@/data/tensura/i18n/ja').then((m) => m.default),
   },
 };
 

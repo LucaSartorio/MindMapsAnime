@@ -8,6 +8,7 @@ import {
   getCharacterStatusLabel,
   getLocalizedAliases,
   getLocalizedArray,
+  getLocalName,
   getLocalizedText,
   getTransformationKindLabel,
   getEntityDisplayName,
@@ -215,9 +216,9 @@ export function CharacterDetailsModal({
         </>
       }
     >
-      {character.nameLocal && (
+      {getLocalName(character, locale) && (
         <p className="text-xs text-ink-300 italic -mt-2">
-          {getLocalizedText(character.nameLocal, locale)}
+          {getLocalName(character, locale)}
         </p>
       )}
       {getLocalizedAliases(character, locale).length > 0 && (

@@ -20,7 +20,7 @@ import { InfoHub, WorldRoute } from './lazyPages';
  * Albero delle rotte (condiviso da client e pre-rendering: il router lo
  * fornisce il chiamante — `BrowserRouter` qui, `StaticRouter` al build).
  *
- * Convenzione URL in docs/SEO.md: tutto vive sotto `/{lang}` (it | en | es | fr). Le
+ * Convenzione URL in docs/SEO.md: tutto vive sotto `/{lang}` (it | en | es | fr | de | ja). Le
  * vecchie rotte (`/worlds/...`, `/about`, `/supporta`…) sono rediretti 308
  * da vercel.json; i `<Navigate>` qui sotto coprono dev server e link interni.
  */
@@ -105,8 +105,8 @@ function LazyBoundary({ children }: { children: ReactNode }) {
 
 /**
  * Rotte sotto `/{lang}`. Allinea la lingua dell'interfaccia a quella dell'URL
- * (senza toccare la preferenza salvata); le lingue UI senza URL propri
- * (ja/de, ed es/fr sui mondi non ancora tradotti) restano attive sugli URL `/en`.
+ * (senza toccare la preferenza salvata); su un mondo non ancora tradotto la
+ * lingua UI resta attiva sugli URL `/en`.
  */
 function LangRoutes() {
   const { lang } = useParams();

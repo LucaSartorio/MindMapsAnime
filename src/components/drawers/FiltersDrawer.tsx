@@ -149,6 +149,7 @@ export function FiltersDrawer({ dataset }: FiltersDrawerProps) {
         .sort((a, b) =>
           (getEntityDisplayName(a, locale) || a.name).localeCompare(
             getEntityDisplayName(b, locale) || b.name,
+            locale,
           ),
         ),
     [dataset.factions, locale],

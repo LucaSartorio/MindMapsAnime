@@ -3,6 +3,7 @@ import { useTranslation } from 'react-i18next';
 import type { Tournament, TournamentMatch, TournamentSide, WorldDataset } from '@/types';
 import { useLocaleStore } from '@/store/useLocaleStore';
 import { getEntityDisplayName, getLocalizedText } from '@/utils/localization';
+import { formatMediaRefs } from '@/lib/mediaRefs';
 
 /**
  * Un torneo con il suo tabellone.
@@ -76,9 +77,9 @@ export function TournamentView({
       )}
       {(tournament.mangaChapters?.length || tournament.animeEpisodes?.length) && (
         <p className="text-xs text-fg">
-          {tournament.mangaChapters?.length ? <>Manga: {tournament.mangaChapters.join(', ')}</> : null}
+          {tournament.mangaChapters?.length ? <>{t('modals.manga')}: {formatMediaRefs(tournament.mangaChapters, dataset.world, locale)}</> : null}
           {tournament.mangaChapters?.length && tournament.animeEpisodes?.length ? ' · ' : null}
-          {tournament.animeEpisodes?.length ? <>Anime: {tournament.animeEpisodes.join(', ')}</> : null}
+          {tournament.animeEpisodes?.length ? <>{t('modals.anime')}: {formatMediaRefs(tournament.animeEpisodes, dataset.world, locale)}</> : null}
         </p>
       )}
 

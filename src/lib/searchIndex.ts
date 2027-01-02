@@ -141,9 +141,17 @@ export function editDistance(a: string, b: string, max: number): number {
 /** Errori ammessi: nessuno sotto 4 caratteri, 1 da 4, 2 da 8. */
 const maxTypos = (len: number) => (len >= 8 ? 2 : len >= 4 ? 1 : 0);
 
+const CJK = /[\u3040-\u30ff\u3400-\u9fff]/;
+
 function tokenScore(q: string, t: string): number {
   if (q === t) return 1;
   if (t.startsWith(q)) return 0.85;
+  // Giapponese: nome e cognome sono una parola sola senza spazi (孫悟空) e il nome proprio ne è la parte finale,
+  // spesso di 2 caratteri: conta quasi come un prefisso.
+  if (q.length >= 2 && CJK.test(q)) {
+    if (t.endsWith(q)) return 0.8;
+    if (t.includes(q)) return 0.45;
+  }
   if (q.length >= 3 && t.includes(q)) return 0.45;
   const max = maxTypos(q.length);
   if (max === 0) return 0;
@@ -173,7 +181,7 @@ function prepKey(raw: string, weight: number): PreparedKey | null {
 }
 
 /** Difesa in profondità: href solo interni (`/lingua/mondo…`, kebab-case), mai schema, `//`, query o hash. */
-const SAFE_BASE = /^\/(?:it|en|es|fr)\/[a-z0-9]+(?:-[a-z0-9]+)*$/;
+const SAFE_BASE = /^\/(?:it|en|es|fr|de|ja)\/[a-z0-9]+(?:-[a-z0-9]+)*$/;
 const SAFE_SLUG = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 
 /** Normalizza l'indice scaricato una volta sola (nomi e alias già piegati per il confronto). */

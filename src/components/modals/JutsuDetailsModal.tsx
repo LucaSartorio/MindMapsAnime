@@ -1,7 +1,7 @@
 import { useTranslation } from 'react-i18next';
 import type { WorldDataset } from '@/types';
 import { useLocaleStore } from '@/store/useLocaleStore';
-import { getAbilityClassificationLabel, getEntityDisplayName, getHandSealLabel, getLocalizedText } from '@/utils/localization';
+import { getOriginalName, getAbilityClassificationLabel, getEntityDisplayName, getHandSealLabel, getLocalizedText } from '@/utils/localization';
 import {
   getAbilityAttribute,
   getAbilityCategoryLabel,
@@ -86,8 +86,8 @@ export function JutsuDetailsModal({ dataset, jutsuId }: JutsuDetailsModalProps) 
         </Button>
       }
     >
-      {jutsu.japaneseName && (
-        <p className="text-xs text-ink-300 italic -mt-2">{jutsu.japaneseName}</p>
+      {getOriginalName(jutsu, locale) && (
+        <p className="text-xs text-ink-300 italic -mt-2">{getOriginalName(jutsu, locale)}</p>
       )}
       <p className="leading-relaxed">
         {getLocalizedText(jutsu.shortDescription, locale)}

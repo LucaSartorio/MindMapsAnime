@@ -2106,8 +2106,8 @@ export const bleachEvents: TimelineEvent[] = [
     id: 'evt-bl-askin-vs-urahara',
     title: { it: 'Urahara, Yoruichi e Grimmjow contro Askin', en: 'Urahara, Yoruichi and Grimmjow vs Askin' },
     description: {
-      it: "A Wahrwelt Askin intrappola il gruppo con la sua Vollständig. Urahara rivela finalmente il Bankai, Kannonbiraki Benihime Aratame, Yoruichi la forma Shunkō Raijin Senki, e con Grimmjow abbattono lo Sternritter.",
-      en: "At Wahrwelt Askin traps the group with his Vollständig. Urahara finally reveals his Bankai, Kannonbiraki Benihime Aratame, Yoruichi her Shunkō Raijin Senki form, and with Grimmjow they bring the Sternritter down.",
+      it: "A Wahrwelt Askin intrappola il gruppo con la sua Vollständig. Urahara rivela finalmente il Bankai, Kannonbiraki Benihime Aratame, Yoruichi la forma Shunkō Raijin Senkei, e con Grimmjow abbattono lo Sternritter.",
+      en: "At Wahrwelt Askin traps the group with his Vollständig. Urahara finally reveals his Bankai, Kannonbiraki Benihime Aratame, Yoruichi her Shunkō Raijin Senkei form, and with Grimmjow they bring the Sternritter down.",
     },
     period: P.bloodWar,
     arcId: 'arc-bl-tybw-calamity',

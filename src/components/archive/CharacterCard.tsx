@@ -5,7 +5,7 @@ import { EntityImage } from '@/components/common/EntityImage';
 import { ReferencePill } from '@/components/common/StatusPill';
 import { cn } from '@/lib/cn';
 import { useLocaleStore } from '@/store/useLocaleStore';
-import { getCharacterStatusLabel, getChakraNatureLabel, getLocalizedText, getEntityDisplayName } from '@/utils/localization';
+import { getLocalName, getCharacterStatusLabel, getChakraNatureLabel, getLocalizedText, getEntityDisplayName } from '@/utils/localization';
 import { getAbilityCategoryLabel, getCharacterRaceLabel, getCharacterRankSystem } from '@/lib/worldConfig';
 import { getCharacterChakraNatures } from '@/lib/characterChakra';
 import { CHAKRA_COLORS } from '@/utils/entityImage';
@@ -63,8 +63,8 @@ function CharacterCardComponent({
       <h3 className="font-sans text-base font-bold leading-tight text-fg-strong line-clamp-2">
         {getEntityDisplayName(character, locale)}
       </h3>
-      {character.nameLocal && (
-        <p className="truncate text-xs italic text-fg">{getLocalizedText(character.nameLocal, locale)}</p>
+      {getLocalName(character, locale) && (
+        <p className="truncate text-xs italic text-fg">{getLocalName(character, locale)}</p>
       )}
       {natures.length > 0 && (
         <div

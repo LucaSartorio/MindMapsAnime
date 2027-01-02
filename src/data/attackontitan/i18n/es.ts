@@ -6,6 +6,7 @@ import type { TranslationOverlay } from '@/data/shared/translations';
  * il merge successivo riscrive il file ordinato senza perderle.
  */
 const es: TranslationOverlay = {
+  "world.config.sourceLabels[The Final Chapters].label": "The Final Chapters",
   "world.config.ability.categories[nine_titans].label": "Los Nueve Titanes",
   "world.config.ability.categories[titan_power].label": "Poderes de los titanes",
   "world.config.ability.categories[royal_blood].label": "Sangre real y Fundador",
@@ -194,7 +195,7 @@ const es: TranslationOverlay = {
   "locations[loc-aot-shiganshina].shortDescription": "El distrito más meridional de la Muralla María, ciudad natal de Eren, Mikasa y Armin: aquí cae la primera muralla en el 845 y aquí vuelve la humanidad en el 850 para recuperarla. Haz doble clic para entrar.",
   "locations[loc-aot-shiganshina].longDescription": "Precisamente porque los titanes se sienten atraídos por las grandes concentraciones de personas, los distritos sobresalen de las Murallas como cebo, para concentrar las defensas en unos pocos puntos. Shiganshina es el primer objetivo del Titán Colosal. Cinco años después, en el sótano de la casa de los Jaeger, el Cuerpo de Exploración descubre la verdad sobre el mundo; en el 854 la ciudad vuelve a ser un campo de batalla, cuando Marley ataca y Zeke grita.",
   "locations[loc-aot-quinta].localizedName": "Distrito de Quinta",
-  "locations[loc-aot-quinta].nameLocal": "クインタ区",
+  "locations[loc-aot-quinta].nameLocal": "クィンタ区",
   "locations[loc-aot-quinta].shortDescription": "El distrito occidental de la Muralla María, narrado en las novelas ligeras \"The Harsh Mistress of the City\": evacuado tras la caída de Shiganshina, es invadido por los titanes antes de que la mitad de su población pueda huir.",
   "locations[loc-aot-trost].localizedName": "Distrito de Trost",
   "locations[loc-aot-trost].nameLocal": "トロスト区",
@@ -208,7 +209,7 @@ const es: TranslationOverlay = {
   "locations[loc-aot-krolva].shortDescription": "El distrito occidental de la Muralla Rose, una de las cuatro ciudades fortificadas que sobresalen de la muralla para atraer y repeler a los titanes.",
   "locations[loc-aot-krolva].longDescription": "El distrito occidental de la Muralla Rose es uno de los cuatro núcleos que marcan los puntos cardinales de la muralla intermedia, junto con Trost al sur, Karanes al este y Utopia al norte. En la misma línea oeste se encuentran Quinta, en la Muralla Maria, y Yarckel, en la Muralla Sina. Tras la caída de la Muralla Maria, en el 845, se convierte en una de las fronteras exteriores de la humanidad; en el 854 el Retumbar desmorona sus muros junto con toda la Muralla Rose.",
   "locations[loc-aot-utopia].localizedName": "Distrito de Utopia",
-  "locations[loc-aot-utopia].nameLocal": "ウトピア区",
+  "locations[loc-aot-utopia].nameLocal": "ユトピア区",
   "locations[loc-aot-utopia].shortDescription": "El distrito norte de la Muralla Rose, el más septentrional de las cuatro ciudades fronterizas de la muralla intermedia.",
   "locations[loc-aot-utopia].longDescription": "El distrito más septentrional de la Muralla Rose, frente a Trost, es una ciudad minera: la guía ilustrada de las ciudades amuralladas recuerda sus minas y una posada famosa. En el mismo eje norte, más allá de la muralla interior, se encuentra Orvud, el distrito septentrional de la Muralla Sina. Tras el 845 Utopia también se encuentra en la nueva línea del frente de la humanidad; en el 854 el Retumbar derriba sus muros.",
   "locations[loc-aot-stohess].localizedName": "Distrito de Stohess",
@@ -377,7 +378,9 @@ const es: TranslationOverlay = {
   "characters[char-aot-eren].transformations[eren-attack].description": "El titán de 15 metros, de pelo largo y dientes al descubierto, con el que lucha en Trost: ágil, instintivo, capaz de ver los recuerdos de futuros portadores.",
   "characters[char-aot-eren].transformations[eren-attack].localizedName": "Titán de Ataque",
   "characters[char-aot-eren].transformations[eren-hardening].description": "Tras beber el suero \"Armadura\" en la capilla de los Reiss, Eren aprende el endurecimiento: sella Shiganshina y recubre de cristal sus puños y su cuerpo.",
+  "characters[char-aot-eren].transformations[eren-hardening].localizedName": "Titán de Ataque endurecido",
   "characters[char-aot-eren].transformations[eren-war-hammer].description": "Al devorar a Lara Tybur en Liberio hereda el Martillo de Guerra: crea del suelo lanzas, picas y armas endurecidas.",
+  "characters[char-aot-eren].transformations[eren-war-hammer].localizedName": "Titán de Ataque + Martillo de Guerra",
   "characters[char-aot-eren].transformations[eren-founder].description": "El colosal titán esquelético, de kilómetros de altura, con el que guía a millones de titanes colosales en el Retumbar.",
   "characters[char-aot-eren].transformations[eren-founder].localizedName": "Titán Fundador (forma del Retumbar)",
   "characters[char-aot-mikasa].relationships[0].label": "El que la salvó y a quien ama",

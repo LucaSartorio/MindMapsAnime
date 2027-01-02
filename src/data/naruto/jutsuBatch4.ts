@@ -62,7 +62,7 @@ export const narutoJutsuBatch4: Jutsu[] = [
       it: 'Disordine dei Percorsi Corporei',
       en: 'Body Pathway Derangement',
     },
-    japaneseName: '体内経絡攪乱',
+    japaneseName: '乱身衝',
     type: 'ninjutsu',
     classification: ['supplementary', 'medical'],
     chakraNature: ['lightning'],

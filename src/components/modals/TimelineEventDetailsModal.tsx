@@ -11,6 +11,7 @@ import { CanonPill, ReferencePill } from '@/components/common/StatusPill';
 import { useMapStore, useUiStore } from '@/store';
 import { useLocaleStore } from '@/store/useLocaleStore';
 import { getLocalizedText, getEntityDisplayName } from '@/utils/localization';
+import { formatMediaRefs } from '@/lib/mediaRefs';
 import {
   findArc,
   findCharacter,
@@ -167,12 +168,12 @@ export function TimelineEventDetailsModal({
           </h3>
           {event.mangaChapters?.length ? (
             <p className="text-ink-300">
-              <strong>Manga:</strong> {event.mangaChapters.join(', ')}
+              <strong>{t('modals.manga')}:</strong> {formatMediaRefs(event.mangaChapters, dataset.world, locale)}
             </p>
           ) : null}
           {event.animeEpisodes?.length ? (
             <p className="text-ink-300">
-              <strong>Anime:</strong> {event.animeEpisodes.join(', ')}
+              <strong>{t('modals.anime')}:</strong> {formatMediaRefs(event.animeEpisodes, dataset.world, locale)}
             </p>
           ) : null}
         </section>

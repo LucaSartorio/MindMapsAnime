@@ -315,7 +315,7 @@ export const hxhNen: Jutsu[] = [
     worldId: 'world-hunterxhunter',
     name: 'Bungee Gum',
     localizedName: { it: 'Bungee Gum', en: 'Bungee Gum' },
-    japaneseName: 'バンジーガム',
+    japaneseName: '伸縮自在の愛（バンジーガム）',
     type: 'transmutation',
     classification: ['offensive', 'defensive'],
     characterIds: ['char-hxh-hisoka'],

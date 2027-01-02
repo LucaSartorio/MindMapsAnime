@@ -111,8 +111,8 @@ restano allineati: `python3 scripts/mapgen/naruto.py` (idem `hxh`, `onepiece`,
 
 **Lingue UI:** italiano (default), inglese, spagnolo, francese, tedesco e
 giapponese. I contenuti narrativi sono scritti in italiano e inglese; tutti
-gli otto mondi disponibili hanno anche l'overlay spagnolo e URL `/es`.
-Francese, tedesco e giapponese usano il fallback dei contenuti sugli URL `/en`.
+i mondi disponibili hanno gli overlay spagnolo, francese, tedesco e giapponese,
+con URL `/es`, `/fr`, `/de` e `/ja`.
 Il flusso di traduzione è descritto in [`docs/I18N.md`](docs/I18N.md).
 
 ---
@@ -249,7 +249,7 @@ sono **pre-renderizzate** in HTML statico (architettura SEO in
 
 | Path                                   | Descrizione                                             |
 | -------------------------------------- | ------------------------------------------------------- |
-| `/`                                    | Redirect per lingua: `/it`, `/es` o fallback `/en`      |
+| `/`                                    | Redirect per lingua del browser, fallback `/en`         |
 | `/{lang}`                              | Homepage con la griglia dei mondi                       |
 | `/{lang}/about` · `/{lang}/support`     | Informazioni · Supporta il progetto                     |
 | `/{lang}/privacy` · `/{lang}/cookie-policy` | Informative privacy e cookie                        |
@@ -271,9 +271,9 @@ riflette la scheda aperta ed è condivisibile. I mondi con
 `status: 'coming_soon'` aprono automaticamente una pagina segnaposto
 (`ComingSoonWorldPage`) senza routing manuale.
 
-Un mondo ha URL `/es` solo se la lingua è dichiarata in
-`AnimeWorld.translatedLocales` e il relativo overlay è registrato. Le altre
-lingue UI usano URL `/en`. Gli slug delle entità sono stabili e indipendenti
+Oltre a `/it` e `/en`, un mondo ha URL `/es`, `/fr`, `/de` o `/ja` solo se la
+lingua è dichiarata in `AnimeWorld.translatedLocales` e il relativo overlay è
+registrato; altrimenti i link ricadono su `/en`. Gli slug delle entità sono stabili e indipendenti
 dalla lingua; le versioni indicizzabili sono collegate tramite `hreflang`.
 
 ---
@@ -335,8 +335,8 @@ src/
 ```
 
 Ogni cartella mondo assembla il dataset in `index.ts`: entità, asset, livelli
-mappa, configurazioni e lock SEO in `slugs.ts`; `i18n/es.ts` e
-`i18n/es.meta.json` contengono l'overlay spagnolo e le impronte dei sorgenti.
+mappa, configurazioni e lock SEO in `slugs.ts`; `i18n/<lingua>.ts` e
+`i18n/<lingua>.meta.json` contengono gli overlay (es, fr, de, ja) e le impronte dei sorgenti.
 Alcuni campi, come confini o tornei, esistono solo nei mondi che li utilizzano.
 
 Fuori da `src/`: `public/` ospita gli asset statici, `scripts/` i validatori e
@@ -447,9 +447,9 @@ lingue sorgente sono raccolti nei file per-mondo `names.ts`. Vedi
    Gli slug pubblicati restano riservati; una rinomina genera un redirect.
 
 5. **Valida:** `npm run validate:data`, `npm run validate:i18n` e
-   `npm run build` devono passare prima del merge. Per pubblicare anche lo
-   spagnolo, completa l'overlay, registra il loader in
-   `worldTranslationLoaders`, aggiungi `es` a `translatedLocales` e verifica
+   `npm run build` devono passare prima del merge. Per pubblicare anche
+   spagnolo, francese, tedesco o giapponese, completa l'overlay, registra il loader in
+   `worldTranslationLoaders`, aggiungi la lingua a `translatedLocales` e verifica
    anche `npm run smoke` (procedura in [`docs/I18N.md`](docs/I18N.md)).
 
 Mappa, filtri, legenda, timeline, archivi, ricerca globale, knowledge graph e

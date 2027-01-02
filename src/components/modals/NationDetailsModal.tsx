@@ -8,7 +8,7 @@ import { Button } from '@/components/common/Button';
 import { CanonPill, ReferencePill } from '@/components/common/StatusPill';
 import { useMapStore, useUiStore } from '@/store';
 import { useLocaleStore } from '@/store/useLocaleStore';
-import { getLocalizedText } from '@/utils/localization';
+import { getLocalName, getOriginalName, getLocalizedText } from '@/utils/localization';
 import { findLocation, findNation } from '@/lib/entities';
 import { getTagLabel } from '@/lib/tagLabels';
 import { mapPath } from '@/seo/paths';
@@ -77,8 +77,8 @@ export function NationDetailsModal({
           {nation.referenceStatus && (
             <ReferencePill status={nation.referenceStatus} />
           )}
-          {nation.japaneseName && (
-            <Badge className="font-mono">{nation.japaneseName}</Badge>
+          {getOriginalName(nation, locale) && (
+            <Badge className="font-mono">{getOriginalName(nation, locale)}</Badge>
           )}
         </>
       }
@@ -110,8 +110,8 @@ export function NationDetailsModal({
         </>
       }
     >
-      {nation.nameLocal && (
-        <p className="text-xs text-ink-300 italic -mt-2">{getLocalizedText(nation.nameLocal, locale)}</p>
+      {getLocalName(nation, locale) && (
+        <p className="text-xs text-ink-300 italic -mt-2">{getLocalName(nation, locale)}</p>
       )}
       <p className="leading-relaxed">
         {getLocalizedText(nation.description, locale)}

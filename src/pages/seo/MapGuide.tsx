@@ -83,7 +83,7 @@ export function MapGuide({ resolved, dataset }: { resolved: ResolvedPage; datase
             .sort(
               (a, b) =>
                 importanceRank(a.importance) - importanceRank(b.importance) ||
-                getEntityDisplayName(a, locale).localeCompare(getEntityDisplayName(b, locale)),
+                getEntityDisplayName(a, locale).localeCompare(getEntityDisplayName(b, locale), locale),
             )
             .slice(0, PLACES_PER_LEVEL);
           const description = getLocalizedText(level.description, locale);

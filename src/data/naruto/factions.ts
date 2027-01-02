@@ -108,7 +108,7 @@ export const narutoFactions: Faction[] = [
     worldId: 'world-naruto',
     type: 'group',
     name: 'Konoha Military Police Force',
-    japaneseName: 'うちは警務部隊',
+    japaneseName: '木ノ葉警務部隊',
     description: {
       it: 'Polizia militare di Konoha, creata dal Secondo Hokage e affidata al clan Uchiha. Sciolta dopo il massacro.',
       en: "Konoha's military police, created by the Second Hokage and entrusted to the Uchiha clan. Disbanded after the massacre.",

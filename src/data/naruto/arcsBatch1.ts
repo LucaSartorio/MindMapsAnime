@@ -36,7 +36,7 @@ export const narutoArcsBatch1: StoryArc[] = [
       'char-kinshiki',
     ],
     mangaChapters: ['Boruto 1-10'],
-    animeEpisodes: ['Film: Boruto - Naruto the Movie'],
+    animeEpisodes: ['Film (2015)'],
     canon: 'canon',
     canonStatus: 'canon',
     referenceStatus: 'verified',

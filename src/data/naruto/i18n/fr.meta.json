@@ -1,4 +1,12 @@
 {
+ "world.config.sourceLabels[Shippuden].label": "1nl8jmf",
+ "world.config.sourceLabels[Boruto].label": "l6y1ri",
+ "world.config.sourceLabels[Boruto: NNG].label": "1s53k4l",
+ "world.config.sourceLabels[Two Blue Vortex].label": "1aidwx",
+ "world.config.sourceLabels[TBV].label": "1span1b",
+ "world.config.characterRoles[kage].label": "126kzid",
+ "world.config.characterRoles[jinchuriki].label": "u8hys3",
+ "world.config.characterRoles[akatsuki].label": "1r8mw1g",
  "mapLevels[naruto-map-world].localizedName": "17wt5ey",
  "mapLevels[naruto-map-world].description": "3s16x0",
  "mapLevels[naruto-map-konoha].localizedName": "k81jdf",

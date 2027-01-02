@@ -7,6 +7,10 @@ import type { SupportedLocale } from '@/types/i18n';
 
 export const UPDATE_TEXTS: Record<SupportedLocale, Record<string, { title: string; body: string }>> = {
   it: {
+    'lang-de-ja': {
+      title: 'AniMapVerse in tedesco e giapponese',
+      body: 'Tutti gli 11 mondi pubblicati sono ora disponibili anche in tedesco e in giapponese.',
+    },
     'world-tensura': {
       title: 'Nuovo mondo: Vita da slime',
       body: 'Tre mappe interattive, personaggi, nazioni, fazioni, archi e abilità, anche in spagnolo e francese.',
@@ -45,6 +49,10 @@ export const UPDATE_TEXTS: Record<SupportedLocale, Record<string, { title: strin
     },
   },
   en: {
+    'lang-de-ja': {
+      title: 'AniMapVerse in German and Japanese',
+      body: 'All 11 published worlds are now also available in German and Japanese.',
+    },
     'world-tensura': {
       title: 'New world: That Time I Got Reincarnated as a Slime',
       body: 'Three interactive maps, characters, nations, factions, story arcs and skills, also in Spanish and French.',
@@ -83,6 +91,10 @@ export const UPDATE_TEXTS: Record<SupportedLocale, Record<string, { title: strin
     },
   },
   es: {
+    'lang-de-ja': {
+      title: 'AniMapVerse en alemán y japonés',
+      body: 'Los 11 mundos publicados ya están disponibles también en alemán y japonés.',
+    },
     'world-tensura': {
       title: 'Nuevo mundo: Aquella vez que me convertí en slime',
       body: 'Tres mapas interactivos, personajes, naciones, facciones, arcos argumentales y habilidades, también en español y francés.',
@@ -121,6 +133,10 @@ export const UPDATE_TEXTS: Record<SupportedLocale, Record<string, { title: strin
     },
   },
   fr: {
+    'lang-de-ja': {
+      title: 'AniMapVerse en allemand et en japonais',
+      body: 'Les 11 mondes publiés sont désormais disponibles aussi en allemand et en japonais.',
+    },
     'world-tensura': {
       title: 'Nouveau monde : Moi, quand je me réincarne en Slime',
       body: 'Trois cartes interactives, personnages, nations, factions, arcs narratifs et compétences, aussi en espagnol et en français.',
@@ -159,6 +175,10 @@ export const UPDATE_TEXTS: Record<SupportedLocale, Record<string, { title: strin
     },
   },
   de: {
+    'lang-de-ja': {
+      title: 'AniMapVerse auf Deutsch und Japanisch',
+      body: 'Alle 11 veröffentlichten Welten gibt es jetzt auch auf Deutsch und Japanisch.',
+    },
     'world-tensura': {
       title: 'Neue Welt: Meine Wiedergeburt als Schleim in einer anderen Welt',
       body: 'Drei interaktive Karten, Charaktere, Nationen, Fraktionen, Handlungsbögen und Fertigkeiten, auch auf Spanisch und Französisch.',
@@ -197,6 +217,10 @@ export const UPDATE_TEXTS: Record<SupportedLocale, Record<string, { title: strin
     },
   },
   ja: {
+    'lang-de-ja': {
+      title: 'AniMapVerse がドイツ語と日本語に対応',
+      body: '公開中の 11 の世界すべてがドイツ語と日本語でも利用できるようになりました。',
+    },
     'world-tensura': {
       title: '新しい世界: 転生したらスライムだった件',
       body: '3つのインタラクティブマップ、キャラクター、国、勢力、ストーリーアーク、スキル。スペイン語・フランス語にも対応。',

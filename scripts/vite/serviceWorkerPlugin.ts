@@ -73,7 +73,7 @@ self.addEventListener('activate', (event) => {
 });
 
 function offlinePage(url) {
-  const lang = /^\\/(it|en|es|fr)(?:\\/|$)/.exec(url.pathname);
+  const lang = /^\\/(it|en|es|fr|de|ja)(?:\\/|$)/.exec(url.pathname);
   // Una sola barra iniziale: un percorso "//host" diventerebbe un link a un altro sito (protocol-relative).
   const href = ('/' + url.pathname.replace(/^\\/+/, '') + url.search).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
   // Sostituzione con funzione: "$&", "$'" ecc. nell'URL restano testo, non pattern di replace.

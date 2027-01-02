@@ -52,17 +52,17 @@ the world stays unpublished (`status: 'coming_soon'`) until the publication gate
 | 8 | Battles, tournaments, map markers (`markerTags.ts`) | anime-data-curator | validate:data |
 | 9 | Power system (abilities) | anime-data-curator | validate:data |
 | 10 | Routes/journeys, secondary characters, enrichment, `looks.ts` portraits + `art.ts` drawings | curator + frontend for art checks | data:coverage gaps reviewed |
-| 11 | Translations: `{ it, en }` everywhere + es/fr overlays (`/sync-translations`) | curator | validate:i18n, es/fr `i18n:extract` → 0 texts |
+| 11 | Translations: `{ it, en }` everywhere + es/fr/de/ja overlays (`/sync-translations`) | curator | validate:i18n, es/fr/de/ja `i18n:extract` → 0 texts |
 | 12 | Publication gate (below), **only with owner approval** | orchestrator + qa-performance-engineer | build + smoke green |
 
 Batch rules (`data-integrity.md`): ids with the world prefix (`char-<abbr>-…`), never renamed; narrative text
 `{ it, en }`; uncertain → `referenceStatus: 'needs_verification'`; filler/anime-only/movie → `canonStatus`.
 
 **Publication gate, in order:**
-1. es/fr overlays complete (batch 11 check) + `translatedLocales`: `npm run smoke` expects every published world on
-   /es and /fr (publishing without them needs an owner decision and a smoke change).
+1. es/fr/de/ja overlays complete (batch 11 check) + `translatedLocales`: `npm run smoke` expects every published
+   world on /es, /fr, /de and /ja (publishing without them needs an owner decision and a smoke change).
 2. Flip `status: 'available'` → `npm run seo:slugs` + import `slugs.ts` → `npm run i18n:index` (both skip other
-   statuses) → `npm run i18n:status -- --world <slug> --locale es`, then `fr`: 0 missing/stale.
+   statuses) → `npm run i18n:status -- --world <slug> --locale es`, then `fr`, `de`, `ja`: 0 missing/stale.
 3. Remove it from `src/data/comingSoonArt.ts` (`heroes` and `covers`); replace its coming-soon `description`
    (`worlds.ts`, `src/data/worldTexts/`); add its news entry (`src/data/updates.ts` + `src/pages/updatesTexts.ts`);
    label its nation tags in `src/lib/tagLabels.ts`.

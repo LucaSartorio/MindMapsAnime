@@ -15,6 +15,7 @@ export interface UpdateEntry {
 }
 
 export const UPDATES: readonly UpdateEntry[] = [
+  { id: 'lang-de-ja', date: '2027-01-01', kind: 'language' },
   { id: 'world-tensura', date: '2027-01-01', kind: 'world', worldIds: ['world-tensura'] },
   { id: 'roadmap-19-worlds', date: '2026-12-11', kind: 'roadmap' },
   { id: 'world-solo-leveling', date: '2026-12-05', kind: 'world', worldIds: ['world-sololeveling'] },

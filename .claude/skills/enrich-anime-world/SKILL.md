@@ -27,7 +27,7 @@ scripts reject titles, `coverage:chapters` silently ignores a `urlSlug`); the re
    missing) → commit.
    **Editorial check before each commit**: the "Editorial hygiene" rule in `data-integrity.md` (who kills or dies,
    origin chapters) and pronoun ambiguity in long sentences ("until she is sealed").
-4. World published in es/fr (`translatedLocales` in `worlds.ts`): new or edited narrative text makes the overlays
+4. World published in es/fr/de/ja (`translatedLocales` in `worlds.ts`): new or edited narrative text makes the overlays
    stale (those pages are noindex until 100 % translated). After the last text edit, run `/sync-translations` for
    each language in the same PR.
 5. **Finish:** bring the branch up to date with `main` (`git fetch origin main`; branch already pushed →

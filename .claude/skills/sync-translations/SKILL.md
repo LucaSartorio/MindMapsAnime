@@ -1,16 +1,16 @@
 ---
 name: sync-translations
-description: Update es/fr dataset overlays and the translation index for a world, or fix UI i18n key drift across the six locales. Use for "aggiorna le traduzioni spagnole di <anime>", "i18n:audit fails".
-argument-hint: <world|ui> [locale: es|fr]
+description: Update es/fr/de/ja dataset overlays and the translation index for a world, or fix UI i18n key drift across the six locales. Use for "aggiorna le traduzioni spagnole di <anime>", "i18n:audit fails".
+argument-hint: <world|ui> [locale: es|fr|de|ja]
 ---
 
 # Sync translations: $ARGUMENTS
 
 Read `.claude/rules/i18n.md` and `docs/I18N.md` (workflow + glossaries) first. Never edit dataset files to add
-`es`/`fr`; never translate ids, slugs or tag values; never mark a language complete when it is not.
+`es`/`fr`/`de`/`ja`; never translate ids, slugs or tag values; never mark a language complete when it is not.
 
-## Dataset overlays (`<world> es|fr`)
-`<slug>` = `slug` in `src/data/worlds.ts` (from slug, `urlSlug` or title); `<locale>` = `es`|`fr`. Finish the
+## Dataset overlays (`<world> es|fr|de|ja`)
+`<slug>` = `slug` in `src/data/worlds.ts` (from slug, `urlSlug` or title); `<locale>` = `es`|`fr`|`de`|`ja`. Finish the
 `it`/`en` edits first: a later one makes the extraction stale.
 
 1. `npm run i18n:status -- --world <slug> --locale <locale>` → missing / stale / orphan counts (without `--locale`

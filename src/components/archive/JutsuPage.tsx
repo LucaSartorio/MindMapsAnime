@@ -99,6 +99,7 @@ export function JutsuPage({ dataset, resolved }: JutsuPageProps) {
       .sort((a, b) =>
         (getLocalizedText(a.localizedName, locale) || a.name).localeCompare(
           getLocalizedText(b.localizedName, locale) || b.name,
+          locale,
         ),
       );
   }, [allJutsu, deferredQuery, filterType, filterNature, locale]);
