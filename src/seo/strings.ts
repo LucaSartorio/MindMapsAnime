@@ -583,7 +583,7 @@ export const SEO_STRINGS: Record<SeoLocale, SeoStrings> = {
     page: (n) => `Seite ${n}`,
     world: (w) => `Interaktive Karte von ${w}: Orte, Charaktere und Reisen`,
     worldDesc: (w, f) =>
-      `Erkunde die interaktive Karte von ${w}${f.regions.length ? ` — ${f.regions.join(', ')}${f.moreRegions ? ' und mehr' : ''}` : ''}: ${joinList(
+      `Interaktive Karte von ${w}${f.regions.length ? ` — ${f.regions.join(', ')}${f.moreRegions ? ' und mehr' : ''}` : ''}: ${joinList(
         parts(`${f.places} Orte`, `${f.characters} Charaktere`, f.arcs > 0 && `${f.arcs} Handlungsbögen`, f.journeys > 0 && `${f.journeys} Reisen`),
         'und',
       )}.`,
@@ -633,7 +633,9 @@ export const SEO_STRINGS: Record<SeoLocale, SeoStrings> = {
     abilityTail: (name, w) => `Wer ${name} einsetzt und mit welchen Charakteren und Fraktionen aus ${w} eine Verbindung besteht.`,
     region: (name, w) => `${name} — Region in ${w}: Orte und Karte`,
     regionTail: (name, w) => `${name}: Orte, Fraktionen und Handlungsbögen auf der interaktiven Karte von ${w}.`,
-    entityCompact: (name, w) => `${name} — Karte von ${w}`,
+    // Titolo del mondo molto lungo (in tedesco anche oltre 50 caratteri): si rinuncia a «Karte» per lasciare spazio al
+    // tipo, che distingue pagine omonime (es. regione e fazione).
+    entityCompact: (name, w) => (w.length > 40 ? `${name} — ${w}` : `${name} — Karte: ${w}`),
     shortTail: (w) => `Auf der interaktiven Karte von ${w}.`,
   },
   // Giapponese: nessuno spazio fra le parole, punteggiatura 、。（）, stile 体言止め / である.
@@ -709,7 +711,7 @@ export const SEO_STRINGS: Record<SeoLocale, SeoStrings> = {
     journeysDesc: (w, n) =>
       `『${w}』の旅路${n}本を一歩ずつ紹介。主要キャラクターの移動をインタラクティブマップ上で追える。`,
     abilities: (w, t) => `『${w}』の${t}：一覧と使い手`,
-    abilitiesDesc: (w, t, n) => `『${w}』の${t}${n}件。説明、分類、使い手のキャラクターを紹介。`,
+    abilitiesDesc: (w, t, n) => `『${w}』の${t}全${n}件を一覧で紹介。それぞれの説明と分類、使い手のキャラクター、インタラクティブマップへのリンクを掲載。`,
     regions: (w) => `『${w}』の地域と領土`,
     regionsDesc: (w, n) =>
       `『${w}』の世界にある${n}の地域と領土。そこに含まれる場所とインタラクティブマップ上の位置を紹介。`,

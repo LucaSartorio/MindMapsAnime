@@ -59,7 +59,7 @@ const CLOSERS = /["'»”“’‘)\]」』）]/;
  * nello snippet circa il doppio di una lettera latina, quindi i limiti di lunghezza scendono a `DESCRIPTION_SOFT_MAX_CJK`.
  */
 const CJK = /[\u3040-\u30ff\u3400-\u9fff]/;
-const isCjk = (text: string) => CJK.test(text);
+export const isCjk = (text: string) => CJK.test(text);
 /** Lunghezza massima accettata per un testo giapponese. */
 export const DESCRIPTION_SOFT_MAX_CJK = 120;
 
@@ -164,7 +164,9 @@ export function clipAtBoundary(text: string, max: number): string {
   let body = cut.slice(0, at);
   // Mai lasciare aperta una parentesi o una citazione: se il taglio cade dentro,
   // si arretra a prima dell'apertura (se resta abbastanza testo).
-  for (const [o, c] of [['(', ')'], ['«', '»'], ['“', '”'], ['[', ']'], ['（', '）'], ['「', '」'], ['『', '』'], ['„', '“']]) {
+  // „…“ (tedesco): lì “ CHIUDE, quindi la coppia “…” non vale.
+  const quotes = s.includes('„') ? ['„', '“'] : ['“', '”'];
+  for (const [o, c] of [['(', ')'], ['«', '»'], quotes, ['[', ']'], ['（', '）'], ['「', '」'], ['『', '』']]) {
     if (body.split(o).length > body.split(c).length) {
       const open = body.lastIndexOf(o);
       if (open > max * 0.4) body = body.slice(0, open);

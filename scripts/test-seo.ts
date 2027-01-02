@@ -71,6 +71,7 @@ import {
   composeDescription,
   endSentence,
   splitSentences,
+  isCjk,
 } from '../src/seo/description';
 import { getLocalizedText } from '../src/utils/localization';
 import { enumeratePages } from '../src/seo/routes';
@@ -534,7 +535,8 @@ async function main() {
       if (/([.!?,;:])\s*\1|[.,;:]\s*…|…\s*[.,;:]|…["'»”’)\]]*…|\s,/.test(d)) problems.push(`punteggiatura ${r.path}: ${d}`);
       if (!summary) continue;
       // Bilanciamento: un taglio non lascia mai aperte parentesi o virgolette.
-      for (const [o, c] of [['(', ')'], ['«', '»'], ['“', '”']]) {
+      // In tedesco „…“: lo stesso “ che altrove apre, lì chiude.
+      for (const [o, c] of [['(', ')'], ['«', '»'], r.lang === 'de' ? ['„', '“'] : ['“', '”'], ['「', '」'], ['『', '』']]) {
         const balance = (x: string) => x.split(o).length - x.split(c).length;
         if (balance(d) !== balance(summary) && balance(d) !== 0) problems.push(`${o}${c} sbilanciate ${r.path}: ${d}`);
       }
@@ -543,14 +545,19 @@ async function main() {
       // coda; altrimenti è un taglio di ultima risorsa, ammesso solo se la PRIMA
       // frase da sola supera il limite. Così anche un taglio a metà frase SENZA
       // ellissi viene rilevato.
+      // Giapponese: frasi unite senza spazio e limite più basso (un carattere vale circa due lettere).
+      const cjk = isCjk(summary);
+      const space = cjk ? '' : ' ';
+      const max = cjk ? DESCRIPTION_SOFT_MAX_CJK : DESCRIPTION_SOFT_MAX;
+      if (d.length > max) problems.push(`troppo lunga (${d.length}) ${r.path}`);
       const sentences = splitSentences(summary);
-      const allowed = [endSentence(summary), ...sentences.slice(0, -1).map((_, i) => endSentence(sentences.slice(0, i + 1).join(' ')))];
-      const whole = allowed.some((p) => d === p || d.startsWith(`${p} `));
+      const allowed = [endSentence(summary), ...sentences.slice(0, -1).map((_, i) => endSentence(sentences.slice(0, i + 1).join(space)))];
+      const whole = allowed.some((p) => d === p || d.startsWith(`${p}${space}`));
       if (!whole) {
         lastResort++;
         const first = sentences[0] ?? summary;
         const body = d.replace(/…["'»”’)\]]*$/, '');
-        if (first.length <= DESCRIPTION_SOFT_MAX) problems.push(`tagliata a metà frase pur avendo una frase intera che ci sta ${r.path}: ${d}`);
+        if (first.length <= max) problems.push(`tagliata a metà frase pur avendo una frase intera che ci sta ${r.path}: ${d}`);
         else if (!d.endsWith('…') && !/…["'»”’)\]]*$/.test(d)) problems.push(`taglio di ultima risorsa senza ellissi ${r.path}: ${d}`);
         else if (!first.startsWith(body.replace(/…$/, ''))) problems.push(`taglio che non è un prefisso della prima frase ${r.path}: ${d}`);
       }
