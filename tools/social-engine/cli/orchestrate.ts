@@ -5,7 +5,7 @@ import { status } from '../cloud/deploy';
 import { cloudFromEnv, GoogleCloud } from '../cloud/google';
 import { lastRuns } from '../cloud/monitor/github';
 import { Monitor, watchMarkdown, type Watch } from '../cloud/monitor/monitor';
-import { annotation, awaitingHistory, noticeText, type Notice } from '../cloud/monitor/notices';
+import { annotation, awaitingRepositoryState, noticeText, type Notice } from '../cloud/monitor/notices';
 import { Batches } from '../cloud/batch';
 import { follow } from '../cloud/follow';
 import { Orchestrator, OtherImageError, REPOSITORY, RUN_MODES, type RunMode, type TickReport } from '../cloud/orchestrate';
@@ -150,13 +150,13 @@ async function main(): Promise<void> {
     }
     if (!watched) return report;
     // Keep every real, one-time finding, but let the state workflow finish before
-    // notifying a missing history entry. The final look (or timeout) reports a genuine block.
+    // notifying a missing history entry or a just-queued stale selection. The final look (or timeout) reports a genuine block.
     await monitor(Boolean(batch && mode !== 'dry-run' && report?.busy.includes(REPOSITORY)));
     return report;
   };
   if (batch && mode !== 'dry-run') {
     const result = await follow({ look, refresh, log: say });
-    if (watched && result === 'time' && watch?.found.some(awaitingHistory)) await monitor(false);
+    if (watched && result === 'time' && watch?.found.some(awaitingRepositoryState)) await monitor(false);
   } else await look(0);
   if (report) {
     console.log(JSON.stringify(report, null, 2));

@@ -11,12 +11,14 @@ const HOUR = 3_600_000;
 const RANK: Record<Severity, number> = { notice: 0, warning: 1, critical: 2 };
 export const keyOf = (f: Pick<Finding, 'code' | 'subject'>): string => `${f.code}:${f.subject}`;
 
-/** A pending repository write can temporarily leave a rendered video absent from history.
- * Only defer this exact transitional condition, never a conflicting post, a provider refusal,
- * a missed slot or an unrelated blocker. At the end of the follow window it must be reported.
+/** A pending repository write can temporarily leave a rendered video absent from history or
+ * a stale catalog selection pointing to a queue entry that was just accepted.
+ * Only defer these exact transitional findings, never conflicting posts, provider refusals,
+ * missed slots or unrelated blockers. At the end of the follow window they must be reported.
  */
-export const awaitingHistory = (f: Finding): boolean =>
-  f.code === 'not-scheduled' && /^blocked: (?:the video is not in history\.json: its receipts could not be applied \(was it queued\?\)|history\.json says queued, not rendered)(?:; the video is not in Drive yet)?$/.test(f.cause);
+export const awaitingRepositoryState = (f: Finding): boolean =>
+  (f.code === 'not-scheduled' && /^blocked: (?:the video is not in history\.json: its receipts could not be applied \(was it queued\?\)|history\.json says queued, not rendered)(?:; the video is not in Drive yet)?$/.test(f.cause)) ||
+  (f.code === 'orchestrator-alert' && /^\d{4}-\d{2}-\d{2}-(?:morning|evening): the selected content is refused: duplicate: [^;\n]+ is already queued \([^;\n)]+\)$/.test(f.cause));
 
 export function advance(before: Record<string, Entry>, found: readonly Finding[], now: Date, defer: (finding: Finding) => boolean = () => false): { entries: Record<string, Entry>; due: Notice[]; resolved: Entry[] } {
   const at = now.toISOString();

@@ -14,7 +14,7 @@ import { ABSENT, objectName, PreconditionError, type ObjectStore } from '../stor
 import { readReports } from '../summary';
 import { findings, MONITOR, type Facts, type Finding, type SlotFacts, type Usage } from './checks';
 import type { WorkflowRun } from './github';
-import { advance, awaitingHistory, keyOf, table, type Entry, type Notice } from './notices';
+import { advance, awaitingRepositoryState, keyOf, table, type Entry, type Notice } from './notices';
 
 /**
  * Looks at everything after each run of the orchestrator, in the same job: no other machine, no other schedule, no agent.
@@ -69,7 +69,7 @@ export class Monitor {
     // Nothing is remembered in a dry run, so nothing is repeated either: it is shown, and only a broken tick is told.
     if (mode === 'dry-run') return { found, due: advance({}, found.filter((x) => x.code === 'orchestrator-failed'), now).due, resolved: [], daily: null };
 
-    const { entries, due, resolved } = advance(before?.entries ?? {}, found, now, repositoryPending ? awaitingHistory : undefined);
+    const { entries, due, resolved } = advance(before?.entries ?? {}, found, now, repositoryPending ? awaitingRepositoryState : undefined);
     const day = time >= DAY_ENDS ? date : new Date(Date.parse(`${date}T12:00:00Z`) - 86_400_000).toISOString().slice(0, 10);
     const resolvedToday = [...(before?.resolvedToday ?? []), ...resolved.filter((r) => !r.once).map(keyOf)].slice(-50);
     const sumUp = (before?.summedUp ?? (time >= DAY_ENDS ? '' : day)) < day;
