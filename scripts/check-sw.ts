@@ -147,7 +147,7 @@ async function main() {
   check('SW-4 solo asset tecnici con hash', entries.length > 0 && bad.length === 0,
     `${entries.length} voci, fuori regola ${bad.length}${bad[0] ? ` es. ${bad[0].url} (${bad[0].type})` : ''}; tipi=${[...new Set(entries.map((e) => e.type.split(';')[0]))].join(',')}`);
   const ls = await p.evaluate(() => Object.keys(localStorage));
-  const leaks = entries.filter((e) => /web3forms|\/(it|en|es|fr)(\/|$)|\.json|\.html|\?/.test(new URL(e.url).pathname + new URL(e.url).search) || ls.some((k) => e.url.includes(k)));
+  const leaks = entries.filter((e) => /web3forms|\/(it|en|es|fr|de|jp)(\/|$)|\.json|\.html|\?/.test(new URL(e.url).pathname + new URL(e.url).search) || ls.some((k) => e.url.includes(k)));
   check('SW-4b niente pagine, API o dati personali', leaks.length === 0, `pagine/API/query/chiavi di localStorage nelle voci: ${leaks.length}`);
   const caught = canaries.filter((c) => entries.some((e) => { const u = new URL(e.url); return u.pathname + u.search === c; }));
   check('SW-4c canarini non in cache', canaries.length >= 2 && caught.length === 0, `richiesti ${canaries.length} (asset con query, immagine con hash) + sitemap · finiti in cache ${caught.length}`);

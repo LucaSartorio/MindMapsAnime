@@ -46,19 +46,19 @@ export const SITE = {
 } as const;
 
 /**
- * Lingue con URL propri (`/it/...`, `/en/...`, `/es/...`).
+ * Lingue con URL propri (`/it/...`, `/en/...`, `/es/...`, `/fr/...`, `/de/...`, `/jp/...`).
  *
  * - `it`/`en` sono le lingue SORGENTE dei dataset (`SOURCE_LOCALES`): ogni
  *   mondo esiste in entrambe.
- * - Le lingue aggiuntive (oggi `es`) hanno home e pagine informative proprie
+ * - Le lingue aggiuntive (`es`, `fr`, `de`, `ja`) hanno home e pagine informative proprie
  *   (l'interfaccia è tradotta), ma un MONDO esiste in quella lingua solo se il
  *   suo dataset è tradotto (`AnimeWorld.translatedLocales` + overlay
  *   `src/data/<slug>/i18n/<lingua>.ts`). Per gli altri mondi i link ricadono
  *   sulla lingua sorgente della catena di fallback (`/en`): niente pagine
  *   quasi-duplicate con contenuti solo inglesi sotto `/es`.
- * - ja/fr/de restano lingue solo-UI applicate sugli URL `/en`.
+ * - Il PRIMO SEGMENTO dell'URL non è sempre il codice lingua: vedi `SEO_URL_SEGMENT`.
  */
-export const SEO_LOCALES = ['it', 'en', 'es', 'fr'] as const satisfies readonly SupportedLocale[];
+export const SEO_LOCALES = ['it', 'en', 'es', 'fr', 'de', 'ja'] as const satisfies readonly SupportedLocale[];
 export type SeoLocale = (typeof SEO_LOCALES)[number];
 
 /** Lingua `x-default` (fallback internazionale). */
@@ -69,7 +69,25 @@ export const SEO_LOCALE_META: Record<SeoLocale, { hreflang: string; ogLocale: st
   en: { hreflang: 'en', ogLocale: 'en_US', htmlLang: 'en' },
   es: { hreflang: 'es', ogLocale: 'es_ES', htmlLang: 'es' },
   fr: { hreflang: 'fr', ogLocale: 'fr_FR', htmlLang: 'fr' },
+  de: { hreflang: 'de', ogLocale: 'de_DE', htmlLang: 'de' },
+  ja: { hreflang: 'ja', ogLocale: 'ja_JP', htmlLang: 'ja' },
 };
+
+/**
+ * Segmento URL di ogni lingua. Coincide con il codice, tranne il giapponese: URL `/jp/...`, mentre `hreflang`,
+ * `<html lang>` e `inLanguage` restano `ja` (il codice ISO 639-1: `jp` non è una lingua valida per i motori).
+ * `/ja/...` è rediretto a `/jp/...` da vercel.json. Mai scrivere `/${lang}` a mano: `homePath(lang)` e gli altri
+ * helper di `paths.ts`.
+ */
+export const SEO_URL_SEGMENT: Record<SeoLocale, string> = { it: 'it', en: 'en', es: 'es', fr: 'fr', de: 'de', ja: 'jp' };
+
+/** Alternativa regex dei segmenti di lingua validi (`it|en|es|fr|de|jp`). */
+export const SEO_SEGMENT_PATTERN = SEO_LOCALES.map((l) => SEO_URL_SEGMENT[l]).join('|');
+
+/** Lingua corrispondente al primo segmento di un URL (`jp` → `ja`), se valido. */
+export function seoLocaleOfSegment(segment: string | undefined | null): SeoLocale | undefined {
+  return SEO_LOCALES.find((l) => SEO_URL_SEGMENT[l] === segment);
+}
 
 export function isSeoLocale(value: string | undefined | null): value is SeoLocale {
   return !!value && (SEO_LOCALES as readonly string[]).includes(value);
@@ -83,13 +101,14 @@ export function worldHasSeoLocale(world: Pick<AnimeWorld, 'translatedLocales'>, 
 /**
  * Lingua URL corrispondente a una lingua UI: la lingua stessa se ha URL
  * propri (e, se è indicato un mondo, se quel mondo è tradotto), altrimenti la
- * prima della sua catena di fallback che li ha (ja/fr/de → en; es su un
- * mondo non tradotto → en).
+ * prima della sua catena di fallback che li ha (es/fr/de/ja su un mondo non
+ * tradotto → en).
  */
 export function seoLocaleFor(ui: SupportedLocale, world?: Pick<AnimeWorld, 'translatedLocales'>): SeoLocale {
   const ok = (l: SupportedLocale): l is SeoLocale => isSeoLocale(l) && (!world || worldHasSeoLocale(world, l));
+  const fallbacks: readonly SupportedLocale[] = LOCALE_FALLBACKS[ui];
   if (ok(ui)) return ui;
-  for (const l of LOCALE_FALLBACKS[ui]) if (ok(l)) return l;
+  for (const l of fallbacks) if (ok(l)) return l;
   return X_DEFAULT_LOCALE;
 }
 

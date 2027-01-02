@@ -4,7 +4,7 @@
  *   tsx --tsconfig scripts/tsconfig.json scripts/search-index.ts [--stats]
  *
  * Scrive un JSON per lingua SEO in `node_modules/.cache/animapverse/search-index/` (mai committato) e stampa su
- * stdout, come ultima riga, `{ it: "asset:<path>", en: ..., es: ..., fr: ... }`. Con `--stats` stampa invece su stderr
+ * stdout, come ultima riga, `{ it: "asset:<path>", en: ..., es: ..., ... }`. Con `--stats` stampa invece su stderr
  * le dimensioni e i conteggi per tipo.
  *
  * Contenuto: nomi, alias (tutte le lingue + nome giapponese) e tipo; NESSUNA descrizione. Solo mondi `available`.
@@ -61,13 +61,12 @@ type NameFields = { name?: Localizable; localizedName?: Localizable; title?: Loc
 
 /**
  * Alias dell'indice `lang`: nome nella lingua dell'indice, inglese, nome originale (`name` stringa), `nameLocal`,
- * giapponese e alias dichiarati. L'indice `en` (usato anche da de/ja) aggiunge i nomi de/ja se diversi. Si scartano i
+ * giapponese e alias dichiarati. Si scartano i
  * doppioni dopo il folding e gli alias che sono prefisso di un altro nome/alias (il prefisso li trova comunque).
  */
 function aliasesOf(e: NameFields, primary: string, lang: SeoLocale): string[] {
-  const keep = lang === 'en' ? ['en', 'de', 'ja'] : [lang, 'en', 'ja'];
+  const keep = [lang, 'en', 'ja'];
   const sources: unknown[] = [getEntityDisplayName(e, lang), getEntityDisplayName(e, 'en'), typeof e.name === 'string' ? e.name : undefined, pick(e.nameLocal, keep), e.japaneseName, pick(e.aliases, keep)];
-  if (lang === 'en') sources.push(getEntityDisplayName(e, 'de'), getEntityDisplayName(e, 'ja'));
   const main = foldText(primary);
   const seen = new Set([main]);
   const cand: { raw: string; f: string }[] = [];
@@ -116,7 +115,7 @@ async function main() {
     worlds.forEach((w, wi) => {
       const d = datasets.get(w.id)!;
       const base = worldPath(lang, w);
-      if (!/^\/(?:it|en|es|fr)\/[a-z0-9]+(?:-[a-z0-9]+)*$/.test(base)) throw new Error(`search-index: unexpected world url ${base}`);
+      if (!/^\/(?:it|en|es|fr|de|jp)\/[a-z0-9]+(?:-[a-z0-9]+)*$/.test(base)) throw new Error(`search-index: unexpected world url ${base}`);
       file.worlds.push({ id: w.id, title: getLocalizedText(w.title, lang), term: getAbilityTerm(w, lang), base });
       if (exists(base, d)) {
         const k = INDEX_KINDS.indexOf('world');

@@ -273,7 +273,7 @@ async function main() {
   );
   for (const [lang, s] of summary) {
     const ex = [...s.excluded].map(([k, n]) => `${k} ${n}`).join(', ') || 'nessuno';
-    console.log(`[prerender]   /${lang}: ${s.indexable} indicizzabili · fuori sitemap: ${ex}`);
+    console.log(`[prerender]   ${lang}: ${s.indexable} indicizzabili · fuori sitemap: ${ex}`);
   }
 }
 

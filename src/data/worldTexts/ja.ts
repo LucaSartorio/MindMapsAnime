@@ -14,7 +14,7 @@ export const worldTextsJa: WorldTexts = {
   hunterxhunter: {
     title: 'HUNTER×HUNTER',
     subtitle: 'ハンターたちの世界',
-    description: 'ゴン、キルア、そしてハンターたちの世界。キャラクター、念能力、勢力、物語の章、そして「知られている世界」の地図——大陸、国、ミョビウス湖、そして暗黒大陸。',
+    description: 'ゴン、キルア、そしてハンターたちの世界。キャラクター、念能力、勢力、物語の章、そして「知られている世界」の地図——大陸、国、メビウス湖、そして暗黒大陸。',
   },
   onepiece: {
     title: 'ONE PIECE',

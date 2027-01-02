@@ -11,8 +11,8 @@ import { NotFoundPage } from '@/pages/NotFoundPage';
 import { ErrorBoundary } from '@/components/common/ErrorBoundary';
 import { useLocaleStore } from '@/store/useLocaleStore';
 import { findWorldBySlug } from '@/data/worlds';
-import { isSeoLocale, seoLocaleFor } from '@/seo/config';
-import { worldOfPath, worldPath } from '@/seo/paths';
+import { seoLocaleFor, seoLocaleOfSegment } from '@/seo/config';
+import { homePath, worldOfPath, worldPath } from '@/seo/paths';
 import { useIsomorphicLayoutEffect } from '@/lib/useHydrated';
 import { InfoHub, WorldRoute } from './lazyPages';
 
@@ -20,7 +20,7 @@ import { InfoHub, WorldRoute } from './lazyPages';
  * Albero delle rotte (condiviso da client e pre-rendering: il router lo
  * fornisce il chiamante — `BrowserRouter` qui, `StaticRouter` al build).
  *
- * Convenzione URL in docs/SEO.md: tutto vive sotto `/{lang}` (it | en | es | fr). Le
+ * Convenzione URL in docs/SEO.md: tutto vive sotto `/{lang}` (it | en | es | fr | de | jp). Le
  * vecchie rotte (`/worlds/...`, `/about`, `/supporta`…) sono rediretti 308
  * da vercel.json; i `<Navigate>` qui sotto coprono dev server e link interni.
  */
@@ -59,7 +59,7 @@ export function AppRouter() {
 function RootRedirect() {
   const ui = useLocaleStore((s) => s.locale);
   const { search, hash } = useLocation();
-  return <Navigate to={`/${seoLocaleFor(ui)}${search}${hash}`} replace />;
+  return <Navigate to={`${homePath(seoLocaleFor(ui))}${search}${hash}`} replace />;
 }
 
 /** Le vecchie pagine erano in italiano: il redirect conserva quella lingua. */
@@ -105,22 +105,22 @@ function LazyBoundary({ children }: { children: ReactNode }) {
 
 /**
  * Rotte sotto `/{lang}`. Allinea la lingua dell'interfaccia a quella dell'URL
- * (senza toccare la preferenza salvata); le lingue UI senza URL propri
- * (ja/de, ed es/fr sui mondi non ancora tradotti) restano attive sugli URL `/en`.
+ * (senza toccare la preferenza salvata); su un mondo non ancora tradotto la
+ * lingua UI resta attiva sugli URL `/en`. Il segmento può differire dal codice (`jp` → `ja`).
  */
 function LangRoutes() {
-  const { lang } = useParams();
+  const { lang: segment } = useParams();
   const { pathname } = useLocation();
   const syncLocale = useLocaleStore((s) => s.syncLocale);
-  const valid = isSeoLocale(lang);
+  const lang = seoLocaleOfSegment(segment);
 
   // Solo quando cambia l'URL, non la lingua: una scelta dal selettore arriva insieme alla navigazione (transizione)
   // verso il prefisso giusto, e la pagina che sta per essere sostituita non deve riportarla alla propria lingua.
   useIsomorphicLayoutEffect(() => {
-    if (valid && seoLocaleFor(useLocaleStore.getState().locale, worldOfPath(pathname)) !== lang) syncLocale(lang);
-  }, [valid, lang, pathname, syncLocale]);
+    if (lang && seoLocaleFor(useLocaleStore.getState().locale, worldOfPath(pathname)) !== lang) syncLocale(lang);
+  }, [lang, pathname, syncLocale]);
 
-  if (!valid) return <NotFoundPage />;
+  if (!lang) return <NotFoundPage />;
   return (
     <Routes>
       <Route index element={<HomePage />} />

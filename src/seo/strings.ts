@@ -2,7 +2,7 @@ import type { SeoLocale } from './config';
 
 /**
  * Testi dei METADATI SEO (title, description, breadcrumb JSON-LD) nelle lingue
- * con URL indicizzabili (`SEO_LOCALES`: it, en, es, fr). Sono una mappa locale `LocalizedText` (consentita da
+ * con URL indicizzabili (`SEO_LOCALES`: it, en, es, fr, de, ja). Sono una mappa locale `LocalizedText` (consentita da
  * CLAUDE.md): i metadati seguono la lingua dell'URL, non quella dell'interfaccia,
  * così `<title>`, canonical e hreflang dicono sempre la stessa cosa.
  *
@@ -530,5 +530,210 @@ export const SEO_STRINGS: Record<SeoLocale, SeoStrings> = {
     regionTail: (name, w) => `Lieux, factions et arcs de ${name} sur la carte interactive de ${w}.`,
     entityCompact: (name, w) => `${name} — carte de ${w}`,
     shortTail: (w) => `Sur la carte interactive de ${w}.`,
+  },
+  de: {
+    home: {
+      title: 'AniMapVerse — Interaktive Karten der Anime- und Manga-Welten',
+      description:
+        'AniMapVerse ist ein interaktiver Atlas der Anime- und Manga-Welten: Karten, Orte, Charaktere, Handlungsbögen, Fraktionen und Reisen aus Naruto, One Piece, Hunter x Hunter und mehr.',
+    },
+    about: {
+      title: 'Was ist AniMapVerse?',
+      description:
+        'Inoffizielles Fanprojekt, das Anime- und Manga-Welten in interaktive Karten verwandelt: wie die Daten entstehen und wie du einen Fehler meldest.',
+    },
+    support: {
+      title: 'AniMapVerse unterstützen',
+      description:
+        'AniMapVerse ist kostenlos und werbefrei. Erfahre, wie du das Projekt unterstützt und hilfst, neue Welten, Karten und Funktionen hinzuzufügen.',
+    },
+    whatsNew: {
+      title: 'Neuigkeiten von AniMapVerse',
+      description:
+        'Die neuesten Updates von AniMapVerse: neue Welten, 3D-Erkundungen und neue Sprachen in chronologischer Reihenfolge.',
+    },
+    roadmap: {
+      title: 'Roadmap von AniMapVerse',
+      description:
+        'Die Anime- und Manga-Welten, die auf AniMapVerse bereits verfügbar sind, und die, die gerade entstehen.',
+    },
+    privacy: {
+      title: 'Datenschutzerklärung',
+      description: 'Datenschutzerklärung von AniMapVerse gemäß DSGVO (Verordnung (EU) 2016/679).',
+    },
+    cookies: {
+      title: 'Cookie-Richtlinie',
+      description: 'Cookie-Richtlinie von AniMapVerse: technische Cookies und Analyse-Cookies, Verwaltung der Einwilligung.',
+    },
+    notFound: {
+      title: 'Seite nicht gefunden',
+      description: 'Die gesuchte Seite existiert nicht oder wurde verschoben.',
+    },
+    crumbHome: 'Startseite',
+    cat: {
+      characters: 'Charaktere',
+      locations: 'Orte',
+      factions: 'Fraktionen',
+      arcs: 'Handlungsbögen',
+      journeys: 'Reisen',
+      regions: 'Regionen',
+      timeline: 'Zeitleiste',
+      map: 'Interaktive Karte',
+    },
+    page: (n) => `Seite ${n}`,
+    world: (w) => `Interaktive Karte von ${w}: Orte, Charaktere und Reisen`,
+    worldDesc: (w, f) =>
+      `Erkunde die interaktive Karte von ${w}${f.regions.length ? ` — ${f.regions.join(', ')}${f.moreRegions ? ' und mehr' : ''}` : ''}: ${joinList(
+        parts(`${f.places} Orte`, `${f.characters} Charaktere`, f.arcs > 0 && `${f.arcs} Handlungsbögen`, f.journeys > 0 && `${f.journeys} Reisen`),
+        'und',
+      )}.`,
+    worldSoon: (w) => `${w} — interaktive Karte demnächst`,
+    worldSoonDesc: (w) => `Die interaktive Karte von ${w} ist auf AniMapVerse in Vorbereitung.`,
+    map: (w, p) => `Karte von ${w}: interaktive Weltkarte mit ${p} Orten`,
+    mapDesc: (w, f) =>
+      `Interaktive Weltkarte von ${w}${f.subMaps.length ? ` mit ${f.subMaps.length === 1 ? '1 Unterkarte' : `${f.subMaps.length} Unterkarten`}${subMapList(f.subMaps)}` : ''}: ${f.places} Orte und ${f.journeys} Reisen der Charaktere zum Verfolgen.`,
+    characters: (w) => `Charaktere aus ${w}: Profile, Orte und Handlungsbögen`,
+    charactersDesc: (w, n) =>
+      `Alle ${n} Charaktere aus ${w} auf AniMapVerse: Rollen, Zugehörigkeiten, verbundene Orte, Handlungsbögen und Reisen auf der interaktiven Karte.`,
+    locations: (w) => `Orte aus ${w} auf der interaktiven Karte`,
+    locationsDesc: (w, n) =>
+      `Alle ${n} Orte aus ${w} — Dörfer, Städte, Regionen und Schauplätze — mit ihrer Geschichte und ihrer Position auf der interaktiven Karte.`,
+    // Niente toLowerCase: in tedesco i sostantivi restano maiuscoli.
+    factions: (w, t) => `${t} in ${w}: Mitglieder, Orte und Handlungsbögen`,
+    factionsDesc: (w, t, n) =>
+      `${t} in ${w}, ${n} Einträge: Anführer, Mitglieder, Gebiete und die Handlungsbögen, in denen sie vorkommen, verknüpft mit der interaktiven Karte.`,
+    arcs: (w, n) => `${w}-Arcs in der richtigen Reihenfolge: alle ${n} Handlungsbögen`,
+    arcsDesc: (w, n, m) =>
+      `Alle ${n} Handlungsbögen von ${w} in chronologischer Reihenfolge${m.chapters || m.episodes ? `, mit ${joinList(parts(m.chapters && 'Manga-Kapiteln', m.episodes && 'Anime-Folgen'), 'und')}` : ''}: Ereignisse, Charaktere und Orte jedes Handlungsbogens.`,
+    journeys: (w) => `Reisen der Charaktere aus ${w} auf der Karte`,
+    journeysDesc: (w, n) =>
+      `${n} Reisen aus ${w} Station für Station: Folge den Wegen der Hauptfiguren durch ihre Welt auf der interaktiven Karte.`,
+    abilities: (w, t) => `${t} in ${w}: Liste und Anwender`,
+    abilitiesDesc: (w, t, n) => `${t} in ${w}, ${n} Einträge: Beschreibungen, Kategorien und die Charaktere, die sie einsetzen.`,
+    regions: (w) => `Regionen und Gebiete in ${w}`,
+    regionsDesc: (w, n) =>
+      `Die ${n} Regionen und Gebiete der Welt von ${w}, mit den Orten, die dort liegen, und ihrer Position auf der interaktiven Karte.`,
+    timeline: (w) => `Zeitleiste von ${w}: alle Ereignisse der Reihe nach`,
+    timelineDesc: (w, n) =>
+      `Die Zeitleiste von ${w} in ${n} Ereignissen: wo und wann sie stattfinden, mit den zugehörigen Handlungsbögen und Orten auf der interaktiven Karte.`,
+    character: (name, w, j) =>
+      j ? `${name}: Reise und Orte — Karte von ${w}` : `${name} — Charakter aus ${w}, Orte und Handlungsbögen`,
+    characterTail: (name, w) =>
+      `Entdecke Orte, Handlungsbögen und Verbindungen von ${name} auf der interaktiven Karte von ${w}.`,
+    location: (name, type, w) => `${name} (${type}) — interaktive Karte von ${w}`,
+    locationTail: (name, w) =>
+      `Charaktere, Ereignisse und Handlungsbögen rund um ${name} und die Position auf der interaktiven Karte von ${w}.`,
+    faction: (name, type, w) => `${name} (${type}) — ${w}: Mitglieder und Orte`,
+    factionTail: (name, w) => `${name}: Mitglieder, Orte und Handlungsbögen in der Welt von ${w}.`,
+    arc: (name, w) => `${name} — Handlungsbogen aus ${w}: Ereignisse und Orte`,
+    arcTail: (name, w) => `Ereignisse, Charaktere und Orte des Handlungsbogens „${name}“ auf der interaktiven Karte von ${w}.`,
+    journey: (name, w) => `${name} — Reise auf der Karte von ${w}`,
+    journeyTail: (steps, w) => `Folge der Reise Station für Station (${steps} Stationen) auf der interaktiven Karte von ${w}.`,
+    ability: (name, term, w) => `${name} — ${term} aus ${w}`,
+    abilityTail: (name, w) => `Wer ${name} einsetzt und mit welchen Charakteren und Fraktionen aus ${w} eine Verbindung besteht.`,
+    region: (name, w) => `${name} — Region in ${w}: Orte und Karte`,
+    regionTail: (name, w) => `${name}: Orte, Fraktionen und Handlungsbögen auf der interaktiven Karte von ${w}.`,
+    entityCompact: (name, w) => `${name} — Karte von ${w}`,
+    shortTail: (w) => `Auf der interaktiven Karte von ${w}.`,
+  },
+  // Giapponese: nessuno spazio fra le parole, punteggiatura 、。（）, stile 体言止め / である.
+  ja: {
+    home: {
+      title: 'AniMapVerse — アニメ・マンガの世界をめぐるインタラクティブマップ',
+      description:
+        'AniMapVerseは、アニメとマンガの世界を探索できるインタラクティブな地図帳。『NARUTO -ナルト-』『ONE PIECE』『HUNTER×HUNTER』などの地図、場所、キャラクター、ストーリー編、勢力、旅路を収録。',
+    },
+    about: {
+      title: 'AniMapVerseとは',
+      description:
+        'AniMapVerseは、アニメとマンガの世界をインタラクティブマップにする非公式ファンプロジェクト。データの作り方と、間違いの報告方法を紹介。',
+    },
+    support: {
+      title: 'AniMapVerseを支援する',
+      description:
+        'AniMapVerseは無料・広告なし。プロジェクトを支援し、新しい世界や地図、機能の追加を後押しする方法を紹介。',
+    },
+    whatsNew: {
+      title: 'AniMapVerseの新着情報',
+      description: 'AniMapVerseの最新アップデート。新しい世界、3D探索、対応言語の追加を時系列で紹介。',
+    },
+    roadmap: {
+      title: 'AniMapVerseのロードマップ',
+      description: 'AniMapVerseで公開中のアニメ・マンガの世界と、現在準備中の世界の一覧。',
+    },
+    privacy: {
+      title: 'プライバシーポリシー',
+      description: 'GDPR（EU規則2016/679）に基づくAniMapVerseのプライバシーポリシー。',
+    },
+    cookies: {
+      title: 'Cookieポリシー',
+      description: 'AniMapVerseのCookieポリシー。技術的Cookieと分析Cookie、同意の管理について。',
+    },
+    notFound: {
+      title: 'ページが見つかりません',
+      description: 'お探しのページは存在しないか、移動した可能性があります。',
+    },
+    crumbHome: 'ホーム',
+    cat: {
+      characters: 'キャラクター',
+      locations: '場所',
+      factions: '勢力',
+      arcs: 'ストーリー編',
+      journeys: '旅路',
+      regions: '地域',
+      timeline: '年表',
+      map: 'インタラクティブマップ',
+    },
+    page: (n) => `${n}ページ目`,
+    world: (w) => `『${w}』インタラクティブマップ：場所・キャラクター・旅路`,
+    worldDesc: (w, f) =>
+      `『${w}』の世界をインタラクティブマップで探索。${f.regions.length ? `${f.regions.join('、')}${f.moreRegions ? 'など' : ''}、` : ''}${parts(`場所${f.places}か所`, `キャラクター${f.characters}人`, f.arcs > 0 && `ストーリー${f.arcs}編`, f.journeys > 0 && `旅路${f.journeys}本`).join('、')}を収録。`,
+    worldSoon: (w) => `『${w}』インタラクティブマップ近日公開`,
+    worldSoonDesc: (w) => `『${w}』のインタラクティブマップをAniMapVerseで準備中。`,
+    map: (w, p) => `『${w}』の世界地図：${p}か所を収録したインタラクティブマップ`,
+    mapDesc: (w, f) =>
+      `『${w}』のインタラクティブ世界地図。${f.subMaps.length ? `${f.subMaps.slice(0, 2).join('、')}${f.subMaps.length > 2 ? 'など' : ''}のサブマップ${f.subMaps.length}枚、` : ''}場所${f.places}か所、たどれるキャラクターの旅路${f.journeys}本を収録。`,
+    characters: (w) => `『${w}』キャラクター一覧：プロフィール・場所・登場編`,
+    charactersDesc: (w, n) =>
+      `AniMapVerseに収録した『${w}』のキャラクター全${n}人。役割、所属、ゆかりの場所、登場するストーリー編、インタラクティブマップ上の旅路を紹介。`,
+    locations: (w) => `『${w}』の場所一覧とインタラクティブマップ`,
+    locationsDesc: (w, n) =>
+      `『${w}』に登場する全${n}か所の里・街・地域・名所。それぞれの物語とインタラクティブマップ上の位置を紹介。`,
+    factions: (w, t) => `『${w}』の${t}：メンバー・拠点・登場編`,
+    factionsDesc: (w, t, n) =>
+      `『${w}』の${t}${n}件。リーダー、メンバー、領域、登場するストーリー編をインタラクティブマップとあわせて紹介。`,
+    arcs: (w, n) => `『${w}』ストーリー編の順番：全${n}編`,
+    arcsDesc: (w, n, m) =>
+      `『${w}』のストーリー全${n}編を時系列順に紹介。${m.chapters || m.episodes ? `${parts(m.chapters && '原作の話数', m.episodes && 'アニメの話数').join('と')}、` : ''}各編の出来事、キャラクター、場所がわかる。`,
+    journeys: (w) => `『${w}』キャラクターの旅路を地図でたどる`,
+    journeysDesc: (w, n) =>
+      `『${w}』の旅路${n}本を一歩ずつ紹介。主要キャラクターの移動をインタラクティブマップ上で追える。`,
+    abilities: (w, t) => `『${w}』の${t}：一覧と使い手`,
+    abilitiesDesc: (w, t, n) => `『${w}』の${t}${n}件。説明、分類、使い手のキャラクターを紹介。`,
+    regions: (w) => `『${w}』の地域と領土`,
+    regionsDesc: (w, n) =>
+      `『${w}』の世界にある${n}の地域と領土。そこに含まれる場所とインタラクティブマップ上の位置を紹介。`,
+    timeline: (w) => `『${w}』年表：出来事を時系列で紹介`,
+    timelineDesc: (w, n) =>
+      `『${w}』の出来事${n}件をまとめた年表。いつ、どこで起きたかを、関連するストーリー編とインタラクティブマップ上の場所とともに紹介。`,
+    character: (name, w, j) =>
+      j ? `${name}：旅路とゆかりの場所 — 『${w}』マップ` : `${name} — 『${w}』のキャラクター・場所・登場編`,
+    characterTail: (name, w) =>
+      `${name}のゆかりの場所、登場するストーリー編、人物関係を『${w}』のインタラクティブマップで紹介。`,
+    location: (name, type, w) => `${name}（${type}）— 『${w}』インタラクティブマップ`,
+    locationTail: (name, w) =>
+      `${name}に関わるキャラクター、出来事、ストーリー編と、『${w}』のインタラクティブマップ上の位置を紹介。`,
+    faction: (name, type, w) => `${name}（${type}）— 『${w}』：メンバーと拠点`,
+    factionTail: (name, w) => `『${w}』の世界における${name}のメンバー、場所、登場するストーリー編を紹介。`,
+    arc: (name, w) => `${name} — 『${w}』のストーリー編：出来事と舞台`,
+    arcTail: (name, w) => `${name}の出来事、キャラクター、舞台を『${w}』のインタラクティブマップで紹介。`,
+    journey: (name, w) => `${name} — 『${w}』の地図でたどる旅路`,
+    journeyTail: (steps, w) => `全${steps}か所の道のりを『${w}』のインタラクティブマップで一歩ずつたどれる。`,
+    ability: (name, term, w) => `${name} — 『${w}』の${term}`,
+    abilityTail: (name, w) => `${name}の使い手と、関わりのある『${w}』のキャラクターや勢力を紹介。`,
+    region: (name, w) => `${name} — 『${w}』の地域：場所と地図`,
+    regionTail: (name, w) => `${name}の場所、勢力、ストーリー編を『${w}』のインタラクティブマップで紹介。`,
+    entityCompact: (name, w) => `${name} — 『${w}』マップ`,
+    shortTail: (w) => `『${w}』のインタラクティブマップに収録。`,
   },
 };

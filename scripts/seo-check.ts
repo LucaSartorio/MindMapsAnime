@@ -11,7 +11,7 @@
  *  - duplicati: nessun title duplicato fra pagine indicizzabili, nessuna
  *    description duplicata nella stessa lingua;
  *  - lingua: nessuna pagina /en indicizzabile con description italiana, nessuna
- *    pagina /es con description inglese;
+ *    pagina /es, /fr o /de con description inglese, /jp sempre in giapponese;
  *  - canonical verso altra pagina: destinazione esistente, indicizzabile e
  *    auto-canonica; la pagina non ha hreflang e non è in sitemap;
  *  - lastmod: mai una data unica condivisa da un'intera sitemap;
@@ -39,6 +39,10 @@ import { buildBaseline, compareBaseline, type PageSample, type SeoBaseline } fro
 // cita un titolo inglese (es. il film "The Last").
 const ES_WORDS = /(?<!\p{L})(el|la|los|las|de|del|en|con|que|una|por|para|como|sus)(?!\p{L})/iu;
 const FR_WORDS = /(?<!\p{L})(le|la|les|des|du|de|et|est|un|une|dans|pour|sur|avec|qui|que|au|aux|son|sa|ses)(?!\p{L})/iu;
+const DE_WORDS = /(?<!\p{L})(der|die|das|den|dem|des|und|ist|ein|eine|im|in|von|mit|auf|für|zu|als|sein|ihr|wird)(?!\p{L})/iu;
+const JA_CHARS = /[\u3040-\u30ff\u4e00-\u9fff]/;
+/** Ideogrammi e kana portano circa il doppio del contenuto di una lettera latina: nel conteggio del testo valgono 2. */
+const textWeight = (s: string) => s.length + (s.match(/[\u3040-\u30ff\u3400-\u9fff]/g)?.length ?? 0);
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const DIST = join(ROOT, 'dist');
@@ -98,7 +102,7 @@ interface PageInfo {
   canonicalized: boolean;
   redirectPage: boolean;
   links: string[];
-  /** Caratteri di testo in `<main>` senza nav/footer/script/svg (il contenuto, non la cornice). */
+  /** Testo (pesato, vedi `textWeight`) in `<main>` senza nav/footer/script/svg (il contenuto, non la cornice). */
   mainText: number;
   /** Link interni in `<main>` senza nav/footer (collegamenti contestuali). */
   mainLinks: number;
@@ -173,9 +177,9 @@ function parsePage(file: string): PageInfo {
     /<(script|style|svg|nav|footer)[\s>][\s\S]*?<\/\1>/g,
     ' ',
   );
-  const mainText = decode(main.replace(/<[^>]+>/g, ' ')).replace(/\s+/g, ' ').trim().length;
+  const mainText = decode(main.replace(/<[^>]+>/g, ' ')).replace(/\s+/g, ' ').trim();
   const mainLinks = (main.match(/<a\s[^>]*href="\//g) ?? []).length;
-  return { url, lang, title, description, robots, canonical, alternates, indexable, canonicalized, redirectPage, links: hrefs, mainText, mainLinks };
+  return { url, lang, title, description, robots, canonical, alternates, indexable, canonicalized, redirectPage, links: hrefs, mainText: textWeight(mainText), mainLinks };
 }
 
 const breadcrumbs: { url: string; items: unknown }[] = [];
@@ -238,6 +242,12 @@ for (const p of pages.values()) {
     }
     if (p.lang === 'fr' && looksEnglish(p.description) && !FR_WORDS.test(p.description)) {
       err(`${p.url}: description /fr in inglese: "${p.description}"`);
+    }
+    if (p.lang === 'de' && looksEnglish(p.description) && !DE_WORDS.test(p.description)) {
+      err(`${p.url}: description /de in inglese: "${p.description}"`);
+    }
+    if (p.lang === 'ja' && !JA_CHARS.test(p.description)) {
+      err(`${p.url}: description /jp non in giapponese: "${p.description}"`);
     }
     const dk = `${p.lang}|${p.description}`;
     const d = descSeen.get(dk);

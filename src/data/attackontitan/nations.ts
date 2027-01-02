@@ -18,7 +18,7 @@ export const aotNations: Nation[] = [
   nat({
     id: 'nation-aot-wall-maria',
     name: 'Wall Maria territory',
-    localizedName: { it: 'Territorio di Wall Maria', en: 'Wall Maria territory', ja: 'ウォール・マリア', fr: 'Territoire du Mur Maria', de: 'Gebiet von Wall Maria', es: 'Territorio del Muro María' },
+    localizedName: { it: 'Territorio di Wall Maria', en: 'Wall Maria territory', ja: 'ウォール・マリア', fr: 'Territoire du Mur Maria', de: 'Gebiet von Mauer Maria', es: 'Territorio del Muro María' },
     japaneseName: 'ウォール・マリア',
     type: 'great_nation',
     description: {
@@ -36,7 +36,7 @@ export const aotNations: Nation[] = [
   nat({
     id: 'nation-aot-wall-rose',
     name: 'Wall Rose territory',
-    localizedName: { it: 'Territorio di Wall Rose', en: 'Wall Rose territory', ja: 'ウォール・ローゼ', fr: 'Territoire du Mur Rose', de: 'Gebiet von Wall Rose', es: 'Territorio del Muro Rose' },
+    localizedName: { it: 'Territorio di Wall Rose', en: 'Wall Rose territory', ja: 'ウォール・ローゼ', fr: 'Territoire du Mur Rose', de: 'Gebiet von Mauer Rose', es: 'Territorio del Muro Rose' },
     japaneseName: 'ウォール・ローゼ',
     type: 'great_nation',
     description: {
@@ -50,7 +50,7 @@ export const aotNations: Nation[] = [
   nat({
     id: 'nation-aot-wall-sina',
     name: 'Wall Sina territory',
-    localizedName: { it: 'Territorio di Wall Sina', en: 'Wall Sina territory', ja: 'ウォール・シーナ', fr: 'Territoire du Mur Sina', de: 'Gebiet von Wall Sina', es: 'Territorio del Muro Sina' },
+    localizedName: { it: 'Territorio di Wall Sina', en: 'Wall Sina territory', ja: 'ウォール・シーナ', fr: 'Territoire du Mur Sina', de: 'Gebiet von Mauer Sina', es: 'Territorio del Muro Sina' },
     japaneseName: 'ウォール・シーナ',
     type: 'great_nation',
     description: {

@@ -184,7 +184,7 @@ export const aotArcs: StoryArc[] = [
   arc({
     id: 'arc-aot-clash-of-titans',
     name: 'Clash of the Titans',
-    localizedName: { it: 'Lo scontro dei Giganti', en: 'Clash of the Titans', ja: '巨人大戦' },
+    localizedName: { it: 'Lo scontro dei Giganti', en: 'Clash of the Titans', ja: '巨人の激突' },
     saga: SAGA.walls,
     period: { it: 'Anno 850', en: 'Year 850' },
     order: 8,

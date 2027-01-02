@@ -13,6 +13,6 @@ declare module 'virtual:home-discovery' {
 
 // Generato da `scripts/vite/searchIndexPlugin.ts`: URL (asset con hash) dell'indice di ricerca per lingua SEO.
 declare module 'virtual:search-index' {
-  const urls: Record<'it' | 'en' | 'es' | 'fr', string>;
+  const urls: Record<'it' | 'en' | 'es' | 'fr' | 'de' | 'ja', string>;
   export default urls;
 }

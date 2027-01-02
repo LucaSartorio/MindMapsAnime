@@ -43,13 +43,28 @@ const ABBREVIATIONS = new Set([
   'sra', 'srta', 'pág', 'aprox', 'núm', 'cía', 'ej', 'av',
   // fr ("par ex.")
   'mme', 'mlle', 'm', 'env', 'chap', 'cf', 'p', 'ex',
+  // de
+  'nr', 'bzw', 'kap', 'bd', 'bde', 'vgl', 'hl', 'jh', 'inkl', 'sog', 'geb', 'gest', 'ehem', 'evtl', 'usw',
 ]);
 
 const SENTENCE_PUNCT = /[.!?…。！？]/;
-const OPENERS = ['(', '[', '«', '“'];
-const BRACKET_CLOSERS = [')', ']', '»', '”'];
+// „…“ (tedesco): `“` chiude, ma `track` lo conta come apertura → gestito in `splitSentences`.
+const OPENERS = ['(', '[', '«', '“', '「', '『', '（'];
+const BRACKET_CLOSERS = [')', ']', '»', '”', '」', '』', '）'];
 /** Chiusure ammesse subito dopo la punteggiatura finale (virgolette, parentesi). */
-const CLOSERS = /["'»”’)\]]/;
+const CLOSERS = /["'»”“’‘)\]」』）]/;
+
+/**
+ * Testo giapponese: le frasi si chiudono con 。！？ SENZA spazio e si uniscono senza spazio; ogni carattere occupa
+ * nello snippet circa il doppio di una lettera latina, quindi i limiti di lunghezza scendono a `DESCRIPTION_SOFT_MAX_CJK`.
+ */
+const CJK = /[\u3040-\u30ff\u3400-\u9fff]/;
+const isCjk = (text: string) => CJK.test(text);
+/** Lunghezza massima accettata per un testo giapponese. */
+export const DESCRIPTION_SOFT_MAX_CJK = 120;
+
+/** Testo tedesco: gli ordinali hanno il punto ("der 4. Division"), che non chiude la frase. */
+const GERMAN = /(?<!\p{L})(?:und|der|dem|das|zum|zur|ein|eine|einer|wird|ist)(?!\p{L})/u;
 
 const clean = (text: string) => text.replace(/\s+/g, ' ').trim();
 
@@ -61,6 +76,7 @@ function isSentenceDot(text: string, i: number): boolean {
   // testo (non "people's." né "11e.").
   if (/(^|\s)\p{L}$/u.test(before)) return false;
   if (ABBREVIATIONS.has(word.toLowerCase())) return false;
+  if (/(?<![\p{L}\p{N}])\d{1,3}$/u.test(before) && GERMAN.test(text)) return false;
   if (/\p{L}\.\p{L}$/u.test(word)) return false; // "e.g", "U.S"
   return true;
 }
@@ -80,8 +96,11 @@ export function splitSentences(text: string): string[] {
   // parentesi non si spezza mai (un prefisso lascerebbe « o ( aperti).
   let depth = 0;
   let inStraight = false;
+  let german = false;
   const track = (c: string) => {
     if (c === '"') inStraight = !inStraight;
+    else if (c === '„') german = true;
+    else if (c === '“' && german) german = false;
     else if (OPENERS.includes(c)) depth++;
     else if (BRACKET_CLOSERS.includes(c)) depth = Math.max(0, depth - 1);
   };
@@ -97,7 +116,14 @@ export function splitSentences(text: string): string[] {
     const k = j;
     i = j - 1;
     if (k >= s.length) break;
-    if (depth > 0 || inStraight) continue;
+    if (depth > 0 || inStraight || german) continue;
+    // Giapponese: 。！？ chiudono la frase anche senza spazio dopo (ma "！？」と" dentro una citazione resta unita: depth).
+    if (/[。！？]/.test(s[punct]) && s[k] !== ' ') {
+      if (!/[\p{L}\p{N}『「（]/u.test(s[k])) continue;
+      out.push(s.slice(start, k).trim());
+      start = k;
+      continue;
+    }
     if (s[k] !== ' ') continue;
     const next = s[k + 1] ?? '';
     if (!/[\p{Lu}\p{N}«"“(¿¡'‘]/u.test(next)) continue;
@@ -113,8 +139,8 @@ export function splitSentences(text: string): string[] {
 
 /** Chiude il testo con un punto se non termina già con una punteggiatura di fine frase. */
 export function endSentence(text: string): string {
-  const t = text.trim().replace(/\s*[,;:–—-]+$/u, '');
-  return /[.!?…。！？]["'»”’)\]]*$/.test(t) ? t : `${t}.`;
+  const t = text.trim().replace(/\s*[,;:–—、-]+$/u, '');
+  return /[.!?…。！？]["'»”“’‘)\]」』）]*$/.test(t) ? t : `${t}${isCjk(t) ? '。' : '.'}`;
 }
 
 /**
@@ -128,9 +154,9 @@ export function clipAtBoundary(text: string, max: number): string {
   if (s.length <= max) return s;
   const cut = s.slice(0, max - 1);
   const clause = Math.max(
-    ...[';', ':', ',', ' —', ' –', ')'].map((m) => {
+    ...[';', ':', ',', ' —', ' –', ')', '、', '。', '）', '」'].map((m) => {
       const at = cut.lastIndexOf(m);
-      return at >= max * 0.5 ? at + (m === ')' ? 1 : 0) : -1;
+      return at >= max * 0.5 ? at + (/[)）」]/.test(m) ? 1 : 0) : -1;
     }),
   );
   const word = cut.lastIndexOf(' ');
@@ -138,13 +164,13 @@ export function clipAtBoundary(text: string, max: number): string {
   let body = cut.slice(0, at);
   // Mai lasciare aperta una parentesi o una citazione: se il taglio cade dentro,
   // si arretra a prima dell'apertura (se resta abbastanza testo).
-  for (const [o, c] of [['(', ')'], ['«', '»'], ['“', '”'], ['[', ']']]) {
+  for (const [o, c] of [['(', ')'], ['«', '»'], ['“', '”'], ['[', ']'], ['（', '）'], ['「', '」'], ['『', '』'], ['„', '“']]) {
     if (body.split(o).length > body.split(c).length) {
       const open = body.lastIndexOf(o);
       if (open > max * 0.4) body = body.slice(0, open);
     }
   }
-  body = body.replace(/[\s,;:.–—-]+$/u, '');
+  body = body.replace(/[\s,;:.–—、。-]+$/u, '');
   // Il taglio cade già su un'ellissi del testo ("Puercoespín…)"): non aggiungerne un'altra.
   return /…["'»”’)\]]*$/.test(body) ? body : `${body}…`;
 }
@@ -163,9 +189,11 @@ export interface DescriptionTails {
  */
 export function composeDescription(summary: string, tails: DescriptionTails, max = DESCRIPTION_SOFT_MAX): string {
   const s = clean(summary);
+  const cjk = isCjk(s);
+  if (cjk) max = Math.min(max, DESCRIPTION_SOFT_MAX_CJK);
   if (!s) return tails.long;
   const fits = (x: string) => x.length <= max;
-  const join = (a: string, b?: string) => (b ? `${a} ${b}` : a);
+  const join = (a: string, b?: string) => (b ? `${a}${cjk ? '' : ' '}${b}` : a);
 
   const full = endSentence(s);
   for (const tail of [tails.long, tails.short]) {
@@ -175,7 +203,7 @@ export function composeDescription(summary: string, tails: DescriptionTails, max
   const sentences = splitSentences(s);
   const withTail = (minShare: number) => {
     for (let n = sentences.length - 1; n >= 1; n--) {
-      const prefix = endSentence(sentences.slice(0, n).join(' '));
+      const prefix = endSentence(sentences.slice(0, n).join(cjk ? '' : ' '));
       if (prefix.length < full.length * minShare) return undefined;
       if (fits(join(prefix, tails.long))) return join(prefix, tails.long);
       if (fits(join(prefix, tails.short))) return join(prefix, tails.short);
@@ -188,8 +216,8 @@ export function composeDescription(summary: string, tails: DescriptionTails, max
   const anyPrefix = withTail(0);
   if (anyPrefix) return anyPrefix;
   for (let n = sentences.length - 1; n >= 1; n--) {
-    const prefix = endSentence(sentences.slice(0, n).join(' '));
+    const prefix = endSentence(sentences.slice(0, n).join(cjk ? '' : ' '));
     if (fits(prefix)) return prefix;
   }
-  return clipAtBoundary(sentences[0] ?? s, DESCRIPTION_TARGET);
+  return clipAtBoundary(sentences[0] ?? s, max - 1);
 }

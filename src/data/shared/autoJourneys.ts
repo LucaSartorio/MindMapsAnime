@@ -55,6 +55,16 @@ const JOURNEY_TEXT: Partial<Record<SupportedLocale, JourneyText>> = {
     group: 'Parcours des personnages',
     description: (w, n, a, b) => `Les lieux de l'histoire de ${w} dans l'ordre chronologique : ${n} étapes, de ${a} à ${b}.`,
   },
+  de: {
+    name: (w) => `Der Weg von ${w}`,
+    group: 'Wege der Charaktere',
+    description: (w, n, a, b) => `Die Schauplätze der Geschichte von ${w} in chronologischer Reihenfolge: ${n} Stationen, von ${a} bis ${b}.`,
+  },
+  ja: {
+    name: (w) => `${w}の足跡`,
+    group: 'キャラクターの足跡',
+    description: (w, n, a, b) => `${w}の物語の舞台を時系列でたどる。${a}から${b}まで、全${n}か所。`,
+  },
 };
 
 /** Riempie in `locale` i testi di un cammino derivato (in place). */

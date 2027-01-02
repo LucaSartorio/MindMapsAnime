@@ -52,8 +52,42 @@
     },
     {
       "source": "/",
+      "has": [
+        {
+          "type": "header",
+          "key": "accept-language",
+          "value": "^de.*"
+        }
+      ],
+      "destination": "/de",
+      "permanent": false
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "header",
+          "key": "accept-language",
+          "value": "^ja.*"
+        }
+      ],
+      "destination": "/jp",
+      "permanent": false
+    },
+    {
+      "source": "/",
       "destination": "/en",
       "permanent": false
+    },
+    {
+      "source": "/ja",
+      "destination": "/jp",
+      "permanent": true
+    },
+    {
+      "source": "/ja/:path*",
+      "destination": "/jp/:path*",
+      "permanent": true
     },
     {
       "source": "/about",
