@@ -1,0 +1,33 @@
+{
+  "receiptId": "dragonball_piccolo_character-journey_part-01_en.youtube.published.3ffe87b43129",
+  "outcome": "applied",
+  "transition": {
+    "from": "scheduled",
+    "to": "published"
+  },
+  "note": null,
+  "appliedAt": "2027-01-02T08:18:29.074Z",
+  "sourceFile": "character-journey_dragonball_piccolo_part-01_en.youtube.published.n2546100350152062082.json",
+  "run": {
+    "runId": "53271228621",
+    "runAttempt": "1",
+    "runUrl": "https://github.com/LucaSartorio/MindMapsAnime/actions/runs/53271228621",
+    "workflow": "Social publication state"
+  },
+  "receipt": {
+    "receiptVersion": 1,
+    "renderId": "character-journey:dragonball:piccolo:part-01@en",
+    "platform": "youtube",
+    "provider": "metricool",
+    "status": "published",
+    "recordedAt": "2027-01-02T08:13:47.816Z",
+    "publishedAt": "2027-01-01T09:00:00+01:00",
+    "scheduledFor": "2027-01-01T09:00:00+01:00",
+    "providerPostId": "497362505",
+    "providerPostUuid": "-2546100350152062082",
+    "plannerUrl": "https://app.metricool.com/planner/calendar?blogId=6468337&openWithPostUuid=-2546100350152062082",
+    "publicUrl": "https://www.youtube.com/shorts/t37yP9Afb3w",
+    "recordedBy": "chatgpt-work-recovery-agent",
+    "notes": "Confirmed live by Metricool provider status and public URL. PublishedAt uses the provider's displayed publicationDate (Europe/Rome); actual execution seconds were not available. Published with a warning only: custom YouTube thumbnail upload failed. Do not retry publication."
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "receiptId": "bleach_uryu-ishida_character-journey_part-02_en.tiktok.published.38e411f06eb9",
+  "outcome": "applied",
+  "transition": {
+    "from": "scheduled",
+    "to": "published"
+  },
+  "note": null,
+  "appliedAt": "2027-01-02T08:18:29.074Z",
+  "sourceFile": "character-journey_bleach_uryu-ishida_part-02_en.tiktok.published.1832253291053795150.json",
+  "run": {
+    "runId": "53271228621",
+    "runAttempt": "1",
+    "runUrl": "https://github.com/LucaSartorio/MindMapsAnime/actions/runs/53271228621",
+    "workflow": "Social publication state"
+  },
+  "receipt": {
+    "receiptVersion": 1,
+    "renderId": "character-journey:bleach:uryu-ishida:part-02@en",
+    "platform": "tiktok",
+    "provider": "metricool",
+    "status": "published",
+    "recordedAt": "2027-01-02T08:13:47.816Z",
+    "publishedAt": "2027-01-02T09:00:00+01:00",
+    "scheduledFor": "2027-01-02T09:00:00+01:00",
+    "providerPostId": "499000349",
+    "providerPostUuid": "1832253291053795150",
+    "plannerUrl": "https://app.metricool.com/planner/calendar?blogId=6468337&openWithPostUuid=1832253291053795150",
+    "publicUrl": "https://www.tiktok.com/@interactiveanimeworlds/video/7726118019021163798",
+    "recordedBy": "chatgpt-work-recovery-agent",
+    "notes": "Confirmed live by Metricool provider status and public URL. PublishedAt uses the provider's displayed publicationDate (Europe/Rome); actual execution seconds were not available."
+  }
+}

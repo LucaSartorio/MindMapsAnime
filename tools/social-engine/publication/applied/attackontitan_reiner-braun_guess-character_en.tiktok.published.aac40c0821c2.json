@@ -1,0 +1,33 @@
+{
+  "receiptId": "attackontitan_reiner-braun_guess-character_en.tiktok.published.aac40c0821c2",
+  "outcome": "applied",
+  "transition": {
+    "from": "scheduled",
+    "to": "published"
+  },
+  "note": null,
+  "appliedAt": "2027-01-02T08:18:29.074Z",
+  "sourceFile": "guess-character_attackontitan_reiner-braun_en.tiktok.published.n753213062618856918.json",
+  "run": {
+    "runId": "53271228621",
+    "runAttempt": "1",
+    "runUrl": "https://github.com/LucaSartorio/MindMapsAnime/actions/runs/53271228621",
+    "workflow": "Social publication state"
+  },
+  "receipt": {
+    "receiptVersion": 1,
+    "renderId": "guess-character:attackontitan:reiner-braun@en",
+    "platform": "tiktok",
+    "provider": "metricool",
+    "status": "published",
+    "recordedAt": "2027-01-02T08:13:47.816Z",
+    "publishedAt": "2027-01-01T19:03:39Z",
+    "scheduledFor": "2027-01-01T20:00:00+01:00",
+    "providerPostId": "497361910",
+    "providerPostUuid": "-753213062618856918",
+    "plannerUrl": "https://app.metricool.com/planner/calendar?blogId=6468337&openWithPostUuid=-753213062618856918",
+    "publicUrl": "https://www.tiktok.com/@interactiveanimeworlds/video/7725917000966343959",
+    "recordedBy": "chatgpt-work-recovery-agent",
+    "notes": "Confirmed with matching Metricool planner UUID, public URL and analytics timestamp (UTC)."
+  }
+}

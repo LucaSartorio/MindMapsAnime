@@ -1,0 +1,33 @@
+{
+  "receiptId": "attackontitan_ymir-fritz_character-journey_en.instagram.published.88f145560cfb",
+  "outcome": "applied",
+  "transition": {
+    "from": "scheduled",
+    "to": "published"
+  },
+  "note": null,
+  "appliedAt": "2027-01-02T08:18:29.074Z",
+  "sourceFile": "character-journey_attackontitan_ymir-fritz_en.instagram.published.n3877318527021986938.json",
+  "run": {
+    "runId": "53271228621",
+    "runAttempt": "1",
+    "runUrl": "https://github.com/LucaSartorio/MindMapsAnime/actions/runs/53271228621",
+    "workflow": "Social publication state"
+  },
+  "receipt": {
+    "receiptVersion": 1,
+    "renderId": "character-journey:attackontitan:ymir-fritz@en",
+    "platform": "instagram",
+    "provider": "metricool",
+    "status": "published",
+    "recordedAt": "2027-01-02T08:13:47.816Z",
+    "publishedAt": "2026-12-31T08:04:12Z",
+    "scheduledFor": "2026-12-31T09:00:00+01:00",
+    "providerPostId": "495645741",
+    "providerPostUuid": "-3877318527021986938",
+    "plannerUrl": "https://app.metricool.com/planner/calendar?blogId=6468337&openWithPostUuid=-3877318527021986938",
+    "publicUrl": "https://www.instagram.com/reel/DhmwQ3ShcyB/",
+    "recordedBy": "chatgpt-work-recovery-agent",
+    "notes": "Confirmed with matching Metricool planner UUID, public URL and analytics timestamp (UTC)."
+  }
+}

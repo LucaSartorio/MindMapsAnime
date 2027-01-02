@@ -1,0 +1,33 @@
+{
+  "receiptId": "dragonball_piccolo_character-journey_part-01_en.instagram.published.aa8131c64713",
+  "outcome": "applied",
+  "transition": {
+    "from": "scheduled",
+    "to": "published"
+  },
+  "note": null,
+  "appliedAt": "2027-01-02T08:18:29.074Z",
+  "sourceFile": "character-journey_dragonball_piccolo_part-01_en.instagram.published.n4533648442844820097.json",
+  "run": {
+    "runId": "53271228621",
+    "runAttempt": "1",
+    "runUrl": "https://github.com/LucaSartorio/MindMapsAnime/actions/runs/53271228621",
+    "workflow": "Social publication state"
+  },
+  "receipt": {
+    "receiptVersion": 1,
+    "renderId": "character-journey:dragonball:piccolo:part-01@en",
+    "platform": "instagram",
+    "provider": "metricool",
+    "status": "published",
+    "recordedAt": "2027-01-02T08:13:47.816Z",
+    "publishedAt": "2027-01-01T08:06:46Z",
+    "scheduledFor": "2027-01-01T09:00:00+01:00",
+    "providerPostId": "497362437",
+    "providerPostUuid": "-4533648442844820097",
+    "plannerUrl": "https://app.metricool.com/planner/calendar?blogId=6468337&openWithPostUuid=-4533648442844820097",
+    "publicUrl": "https://www.instagram.com/reel/DhpVWrohakN/",
+    "recordedBy": "chatgpt-work-recovery-agent",
+    "notes": "Confirmed with matching Metricool planner UUID, public URL and analytics timestamp (UTC)."
+  }
+}

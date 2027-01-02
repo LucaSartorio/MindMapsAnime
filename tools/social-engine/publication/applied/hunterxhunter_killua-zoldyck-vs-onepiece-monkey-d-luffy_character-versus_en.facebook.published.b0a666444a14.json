@@ -1,0 +1,33 @@
+{
+  "receiptId": "hunterxhunter_killua-zoldyck-vs-onepiece-monkey-d-luffy_character-versus_en.facebook.published.b0a666444a14",
+  "outcome": "applied",
+  "transition": {
+    "from": "scheduled",
+    "to": "published"
+  },
+  "note": null,
+  "appliedAt": "2027-01-02T08:18:29.074Z",
+  "sourceFile": "character-versus_hunterxhunter_killua-zoldyck-vs-onepiece-monkey-d-luffy_en.facebook.published.n445984646815200674.json",
+  "run": {
+    "runId": "53271228621",
+    "runAttempt": "1",
+    "runUrl": "https://github.com/LucaSartorio/MindMapsAnime/actions/runs/53271228621",
+    "workflow": "Social publication state"
+  },
+  "receipt": {
+    "receiptVersion": 1,
+    "renderId": "character-versus:hunterxhunter:killua-zoldyck-vs-onepiece-monkey-d-luffy@en",
+    "platform": "facebook",
+    "provider": "metricool",
+    "status": "published",
+    "recordedAt": "2027-01-02T08:13:47.816Z",
+    "publishedAt": "2026-12-30T08:03:32Z",
+    "scheduledFor": "2026-12-30T09:00:00+01:00",
+    "providerPostId": "493551375",
+    "providerPostUuid": "-445984646815200674",
+    "plannerUrl": "https://app.metricool.com/planner/calendar?blogId=6468337&openWithPostUuid=-445984646815200674",
+    "publicUrl": "https://facebook.com/reel/1170478082462650",
+    "recordedBy": "chatgpt-work-recovery-agent",
+    "notes": "Confirmed with matching Metricool planner UUID, public URL and analytics timestamp (UTC)."
+  }
+}

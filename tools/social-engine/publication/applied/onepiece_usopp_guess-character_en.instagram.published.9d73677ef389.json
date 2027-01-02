@@ -1,0 +1,33 @@
+{
+  "receiptId": "onepiece_usopp_guess-character_en.instagram.published.9d73677ef389",
+  "outcome": "applied",
+  "transition": {
+    "from": "scheduled",
+    "to": "published"
+  },
+  "note": null,
+  "appliedAt": "2027-01-02T08:18:29.074Z",
+  "sourceFile": "guess-character_onepiece_usopp_en.instagram.published.n7776372445905465887.json",
+  "run": {
+    "runId": "53271228621",
+    "runAttempt": "1",
+    "runUrl": "https://github.com/LucaSartorio/MindMapsAnime/actions/runs/53271228621",
+    "workflow": "Social publication state"
+  },
+  "receipt": {
+    "receiptVersion": 1,
+    "renderId": "guess-character:onepiece:usopp@en",
+    "platform": "instagram",
+    "provider": "metricool",
+    "status": "published",
+    "recordedAt": "2027-01-02T08:13:47.816Z",
+    "publishedAt": "2026-12-31T19:05:10Z",
+    "scheduledFor": "2026-12-31T20:00:00+01:00",
+    "providerPostId": "495724709",
+    "providerPostUuid": "-7776372445905465887",
+    "plannerUrl": "https://app.metricool.com/planner/calendar?blogId=6468337&openWithPostUuid=-7776372445905465887",
+    "publicUrl": "https://www.instagram.com/reel/Dhn76wZvA4b/",
+    "recordedBy": "chatgpt-work-recovery-agent",
+    "notes": "Confirmed with matching Metricool planner UUID, public URL and analytics timestamp (UTC)."
+  }
+}

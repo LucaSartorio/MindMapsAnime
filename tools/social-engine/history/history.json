@@ -324,7 +324,7 @@
       "segment": null,
       "segmentFingerprint": null,
       "createdAt": "2026-12-30T12:23:40.521Z",
-      "updatedAt": "2026-12-31T07:12:22.009Z",
+      "updatedAt": "2027-01-02T08:18:29.074Z",
       "renderStatus": "rendered",
       "renderedAt": "2026-12-30T12:25:08.023Z",
       "outputFile": "tools/social-engine/output/attackontitan_ymir-fritz_character-journey_en.mp4",
@@ -388,84 +388,88 @@
           "madeForKids": false
         }
       },
-      "publicationStatus": "scheduled",
-      "publishedAt": null,
+      "publicationStatus": "published",
+      "publishedAt": "2026-12-31T09:00:00+01:00",
       "platforms": [
         {
           "platform": "instagram",
           "provider": "metricool",
-          "status": "scheduled",
+          "status": "published",
           "scheduledFor": "2026-12-31T09:00:00+01:00",
           "scheduledAt": "2026-12-31T07:01:03.577Z",
-          "publishedAt": null,
+          "publishedAt": "2026-12-31T08:04:12Z",
           "failedAt": null,
           "providerPostId": "495645741",
           "providerPostUuid": "-3877318527021986938",
           "plannerUrl": "https://app.metricool.com/planner/calendar?blogId=6468337&openWithPostUuid=-3877318527021986938",
-          "publicUrl": null,
+          "publicUrl": "https://www.instagram.com/reel/DhmwQ3ShcyB/",
           "lastError": null,
           "attempts": 1,
           "receipts": [
-            "attackontitan_ymir-fritz_character-journey_en.instagram.scheduled.741150e6c3c3"
+            "attackontitan_ymir-fritz_character-journey_en.instagram.scheduled.741150e6c3c3",
+            "attackontitan_ymir-fritz_character-journey_en.instagram.published.88f145560cfb"
           ],
-          "updatedAt": "2026-12-31T07:12:22.009Z"
+          "updatedAt": "2027-01-02T08:18:29.074Z"
         },
         {
           "platform": "facebook",
           "provider": "metricool",
-          "status": "scheduled",
+          "status": "published",
           "scheduledFor": "2026-12-31T09:00:00+01:00",
           "scheduledAt": "2026-12-31T07:01:05.027Z",
-          "publishedAt": null,
+          "publishedAt": "2026-12-31T08:04:49Z",
           "failedAt": null,
           "providerPostId": "495645946",
           "providerPostUuid": "-2517332939603425930",
           "plannerUrl": "https://app.metricool.com/planner/calendar?blogId=6468337&openWithPostUuid=-2517332939603425930",
-          "publicUrl": null,
+          "publicUrl": "https://facebook.com/reel/1053945191088509",
           "lastError": null,
           "attempts": 1,
           "receipts": [
-            "attackontitan_ymir-fritz_character-journey_en.facebook.scheduled.434b2bb196dc"
+            "attackontitan_ymir-fritz_character-journey_en.facebook.scheduled.434b2bb196dc",
+            "attackontitan_ymir-fritz_character-journey_en.facebook.published.93f3ed378bcb"
           ],
-          "updatedAt": "2026-12-31T07:12:22.009Z"
+          "updatedAt": "2027-01-02T08:18:29.074Z"
         },
         {
           "platform": "tiktok",
           "provider": "metricool",
-          "status": "scheduled",
+          "status": "published",
           "scheduledFor": "2026-12-31T09:00:00+01:00",
           "scheduledAt": "2026-12-31T07:01:09.823Z",
-          "publishedAt": null,
+          "publishedAt": "2026-12-31T08:05:16Z",
           "failedAt": null,
           "providerPostId": "495645871",
           "providerPostUuid": "-6803413822014470658",
           "plannerUrl": "https://app.metricool.com/planner/calendar?blogId=6468337&openWithPostUuid=-6803413822014470658",
-          "publicUrl": null,
+          "publicUrl": "https://www.tiktok.com/@interactiveanimeworlds/video/7725376203082698006",
           "lastError": null,
           "attempts": 1,
           "receipts": [
-            "attackontitan_ymir-fritz_character-journey_en.tiktok.scheduled.b136728239a6"
+            "attackontitan_ymir-fritz_character-journey_en.tiktok.scheduled.b136728239a6",
+            "attackontitan_ymir-fritz_character-journey_en.tiktok.published.e822352b2031"
           ],
-          "updatedAt": "2026-12-31T07:12:22.009Z"
+          "updatedAt": "2027-01-02T08:18:29.074Z"
         },
         {
           "platform": "youtube",
           "provider": "metricool",
-          "status": "scheduled",
+          "status": "published",
           "scheduledFor": "2026-12-31T09:00:00+01:00",
           "scheduledAt": "2026-12-31T07:01:07.128Z",
-          "publishedAt": null,
+          "publishedAt": "2026-12-31T09:00:00+01:00",
           "failedAt": null,
           "providerPostId": "495645901",
           "providerPostUuid": "2120199460192928882",
           "plannerUrl": "https://app.metricool.com/planner/calendar?blogId=6468337&openWithPostUuid=2120199460192928882",
-          "publicUrl": null,
+          "publicUrl": "https://www.youtube.com/shorts/wdGGYkMZJjo",
           "lastError": null,
           "attempts": 1,
           "receipts": [
-            "attackontitan_ymir-fritz_character-journey_en.youtube.scheduled.8b837b76991c"
+            "attackontitan_ymir-fritz_character-journey_en.youtube.scheduled.8b837b76991c",
+            "attackontitan_ymir-fritz_character-journey_en.youtube.published.73bb89c717c6"
           ],
-          "updatedAt": "2026-12-31T07:12:22.009Z"
+          "updatedAt": "2027-01-02T08:18:29.074Z"
         }
       ]
     },
@@ -1410,7 +1414,7 @@
       "segment": "part-02",
       "segmentFingerprint": "1bd4115b",
       "createdAt": "2027-01-02T06:57:47.340Z",
-      "updatedAt": "2027-01-02T07:54:38.452Z",
+      "updatedAt": "2027-01-02T08:18:29.074Z",
       "renderStatus": "rendered",
       "renderedAt": "2027-01-02T06:58:56.532Z",
       "outputFile": "tools/social-engine/output/bleach_uryu-ishida_character-journey_part-02_en.mp4",
@@ -1473,84 +1477,88 @@
           "madeForKids": false
         }
       },
-      "publicationStatus": "scheduled",
-      "publishedAt": null,
+      "publicationStatus": "published",
+      "publishedAt": "2027-01-02T09:00:00+01:00",
       "platforms": [
         {
           "platform": "instagram",
           "provider": "metricool",
-          "status": "scheduled",
+          "status": "published",
           "scheduledFor": "2027-01-02T09:00:00+01:00",
           "scheduledAt": "2027-01-02T07:07:57.157Z",
-          "publishedAt": null,
+          "publishedAt": "2027-01-02T09:00:00+01:00",
           "failedAt": null,
           "providerPostId": "498999779",
           "providerPostUuid": "-3244988617787422232",
           "plannerUrl": "https://app.metricool.com/planner/calendar?blogId=6468337&openWithPostUuid=-3244988617787422232",
-          "publicUrl": null,
+          "publicUrl": "https://www.instagram.com/reel/Dhr5xIWJ7_b/",
           "lastError": null,
           "attempts": 1,
           "receipts": [
-            "bleach_uryu-ishida_character-journey_part-02_en.instagram.scheduled.e2c18a051d38"
+            "bleach_uryu-ishida_character-journey_part-02_en.instagram.scheduled.e2c18a051d38",
+            "bleach_uryu-ishida_character-journey_part-02_en.instagram.published.f98604d43b62"
           ],
-          "updatedAt": "2027-01-02T07:54:38.452Z"
+          "updatedAt": "2027-01-02T08:18:29.074Z"
         },
         {
           "platform": "facebook",
           "provider": "metricool",
-          "status": "scheduled",
+          "status": "published",
           "scheduledFor": "2027-01-02T09:00:00+01:00",
           "scheduledAt": "2027-01-02T07:07:57.157Z",
-          "publishedAt": null,
+          "publishedAt": "2027-01-02T09:00:00+01:00",
           "failedAt": null,
           "providerPostId": "498999805",
           "providerPostUuid": "9092195312695791203",
           "plannerUrl": "https://app.metricool.com/planner/calendar?blogId=6468337&openWithPostUuid=9092195312695791203",
-          "publicUrl": null,
+          "publicUrl": "https://facebook.com/reel/1689764272880613",
           "lastError": null,
           "attempts": 1,
           "receipts": [
-            "bleach_uryu-ishida_character-journey_part-02_en.facebook.scheduled.19ff810e1daf"
+            "bleach_uryu-ishida_character-journey_part-02_en.facebook.scheduled.19ff810e1daf",
+            "bleach_uryu-ishida_character-journey_part-02_en.facebook.published.b7e44f3a3cec"
           ],
-          "updatedAt": "2027-01-02T07:54:38.452Z"
+          "updatedAt": "2027-01-02T08:18:29.074Z"
         },
         {
           "platform": "tiktok",
           "provider": "metricool",
-          "status": "scheduled",
+          "status": "published",
           "scheduledFor": "2027-01-02T09:00:00+01:00",
           "scheduledAt": "2027-01-02T07:07:57.157Z",
-          "publishedAt": null,
+          "publishedAt": "2027-01-02T09:00:00+01:00",
           "failedAt": null,
           "providerPostId": "499000349",
           "providerPostUuid": "1832253291053795150",
           "plannerUrl": "https://app.metricool.com/planner/calendar?blogId=6468337&openWithPostUuid=1832253291053795150",
-          "publicUrl": null,
+          "publicUrl": "https://www.tiktok.com/@interactiveanimeworlds/video/7726118019021163798",
           "lastError": null,
           "attempts": 1,
           "receipts": [
-            "bleach_uryu-ishida_character-journey_part-02_en.tiktok.scheduled.e0a3bd71e851"
+            "bleach_uryu-ishida_character-journey_part-02_en.tiktok.scheduled.e0a3bd71e851",
+            "bleach_uryu-ishida_character-journey_part-02_en.tiktok.published.38e411f06eb9"
           ],
-          "updatedAt": "2027-01-02T07:54:38.452Z"
+          "updatedAt": "2027-01-02T08:18:29.074Z"
         },
         {
           "platform": "youtube",
           "provider": "metricool",
-          "status": "scheduled",
+          "status": "published",
           "scheduledFor": "2027-01-02T09:00:00+01:00",
           "scheduledAt": "2027-01-02T07:07:57.157Z",
-          "publishedAt": null,
+          "publishedAt": "2027-01-02T09:00:00+01:00",
           "failedAt": null,
           "providerPostId": "499000304",
           "providerPostUuid": "4879007223083847642",
           "plannerUrl": "https://app.metricool.com/planner/calendar?blogId=6468337&openWithPostUuid=4879007223083847642",
-          "publicUrl": null,
+          "publicUrl": "https://www.youtube.com/shorts/IU3RX-h86x0",
           "lastError": null,
           "attempts": 1,
           "receipts": [
-            "bleach_uryu-ishida_character-journey_part-02_en.youtube.scheduled.0653e63999c9"
+            "bleach_uryu-ishida_character-journey_part-02_en.youtube.scheduled.0653e63999c9",
+            "bleach_uryu-ishida_character-journey_part-02_en.youtube.published.e2783724ce0a"
           ],
-          "updatedAt": "2027-01-02T07:54:38.452Z"
+          "updatedAt": "2027-01-02T08:18:29.074Z"
         }
       ]
     },
@@ -2928,7 +2936,7 @@
       "segment": "part-01",
       "segmentFingerprint": "eb3e08ee",
       "createdAt": "2027-01-01T07:14:03.989Z",
-      "updatedAt": "2027-01-01T07:27:02.652Z",
+      "updatedAt": "2027-01-02T08:18:29.074Z",
       "renderStatus": "rendered",
       "renderedAt": "2027-01-01T07:15:11.956Z",
       "outputFile": "tools/social-engine/output/dragonball_piccolo_character-journey_part-01_en.mp4",
@@ -2992,84 +3000,88 @@
           "madeForKids": false
         }
       },
-      "publicationStatus": "scheduled",
-      "publishedAt": null,
+      "publicationStatus": "published",
+      "publishedAt": "2027-01-01T09:00:00+01:00",
       "platforms": [
         {
           "platform": "instagram",
           "provider": "metricool",
-          "status": "scheduled",
+          "status": "published",
           "scheduledFor": "2027-01-01T09:00:00+01:00",
           "scheduledAt": "2027-01-01T07:21:07Z",
-          "publishedAt": null,
+          "publishedAt": "2027-01-01T08:06:46Z",
           "failedAt": null,
           "providerPostId": "497362437",
           "providerPostUuid": "-4533648442844820097",
           "plannerUrl": "https://app.metricool.com/planner/calendar?blogId=6468337&openWithPostUuid=-4533648442844820097",
-          "publicUrl": null,
+          "publicUrl": "https://www.instagram.com/reel/DhpVWrohakN/",
           "lastError": null,
           "attempts": 1,
           "receipts": [
-            "dragonball_piccolo_character-journey_part-01_en.instagram.scheduled.4f773fcf8623"
+            "dragonball_piccolo_character-journey_part-01_en.instagram.scheduled.4f773fcf8623",
+            "dragonball_piccolo_character-journey_part-01_en.instagram.published.aa8131c64713"
           ],
-          "updatedAt": "2027-01-01T07:27:02.652Z"
+          "updatedAt": "2027-01-02T08:18:29.074Z"
         },
         {
           "platform": "facebook",
           "provider": "metricool",
-          "status": "scheduled",
+          "status": "published",
           "scheduledFor": "2027-01-01T09:00:00+01:00",
           "scheduledAt": "2027-01-01T07:21:07Z",
-          "publishedAt": null,
+          "publishedAt": "2027-01-01T08:03:41Z",
           "failedAt": null,
           "providerPostId": "497362477",
           "providerPostUuid": "5226733315615113756",
           "plannerUrl": "https://app.metricool.com/planner/calendar?blogId=6468337&openWithPostUuid=5226733315615113756",
-          "publicUrl": null,
+          "publicUrl": "https://facebook.com/reel/1492005053044966",
           "lastError": null,
           "attempts": 1,
           "receipts": [
-            "dragonball_piccolo_character-journey_part-01_en.facebook.scheduled.eafdfef66a69"
+            "dragonball_piccolo_character-journey_part-01_en.facebook.scheduled.eafdfef66a69",
+            "dragonball_piccolo_character-journey_part-01_en.facebook.published.fc36d16f107e"
           ],
-          "updatedAt": "2027-01-01T07:27:02.652Z"
+          "updatedAt": "2027-01-02T08:18:29.074Z"
         },
         {
           "platform": "tiktok",
           "provider": "metricool",
-          "status": "scheduled",
+          "status": "published",
           "scheduledFor": "2027-01-01T09:00:00+01:00",
           "scheduledAt": "2027-01-01T07:21:07Z",
-          "publishedAt": null,
+          "publishedAt": "2027-01-01T08:04:14Z",
           "failedAt": null,
           "providerPostId": "497362457",
           "providerPostUuid": "-384285005105314390",
           "plannerUrl": "https://app.metricool.com/planner/calendar?blogId=6468337&openWithPostUuid=-384285005105314390",
-          "publicUrl": null,
+          "publicUrl": "https://www.tiktok.com/@interactiveanimeworlds/video/7725746923600203030",
           "lastError": null,
           "attempts": 1,
           "receipts": [
-            "dragonball_piccolo_character-journey_part-01_en.tiktok.scheduled.3de2ad83e7ab"
+            "dragonball_piccolo_character-journey_part-01_en.tiktok.scheduled.3de2ad83e7ab",
+            "dragonball_piccolo_character-journey_part-01_en.tiktok.published.4f60ba332816"
           ],
-          "updatedAt": "2027-01-01T07:27:02.652Z"
+          "updatedAt": "2027-01-02T08:18:29.074Z"
         },
         {
           "platform": "youtube",
           "provider": "metricool",
-          "status": "scheduled",
+          "status": "published",
           "scheduledFor": "2027-01-01T09:00:00+01:00",
           "scheduledAt": "2027-01-01T07:21:07Z",
-          "publishedAt": null,
+          "publishedAt": "2027-01-01T09:00:00+01:00",
           "failedAt": null,
           "providerPostId": "497362505",
           "providerPostUuid": "-2546100350152062082",
           "plannerUrl": "https://app.metricool.com/planner/calendar?blogId=6468337&openWithPostUuid=-2546100350152062082",
-          "publicUrl": null,
+          "publicUrl": "https://www.youtube.com/shorts/t37yP9Afb3w",
           "lastError": null,
           "attempts": 1,
           "receipts": [
-            "dragonball_piccolo_character-journey_part-01_en.youtube.scheduled.71e6deb37955"
+            "dragonball_piccolo_character-journey_part-01_en.youtube.scheduled.71e6deb37955",
+            "dragonball_piccolo_character-journey_part-01_en.youtube.published.3ffe87b43129"
           ],
-          "updatedAt": "2027-01-01T07:27:02.652Z"
+          "updatedAt": "2027-01-02T08:18:29.074Z"
         }
       ]
     },
@@ -10370,7 +10382,7 @@
       "segment": null,
       "segmentFingerprint": null,
       "createdAt": "2026-12-30T05:08:13.421Z",
-      "updatedAt": "2026-12-30T06:26:44.379Z",
+      "updatedAt": "2027-01-02T08:18:29.074Z",
       "renderStatus": "rendered",
       "renderedAt": "2026-12-30T05:08:56.472Z",
       "outputFile": "tools/social-engine/output/hunterxhunter_killua-zoldyck-vs-onepiece-monkey-d-luffy_character-versus_en.mp4",
@@ -10439,84 +10451,88 @@
           "madeForKids": false
         }
       },
-      "publicationStatus": "scheduled",
-      "publishedAt": null,
+      "publicationStatus": "published",
+      "publishedAt": "2026-12-30T08:03:32Z",
       "platforms": [
         {
           "platform": "instagram",
           "provider": "metricool",
-          "status": "scheduled",
+          "status": "published",
           "scheduledFor": "2026-12-30T09:00:00+01:00",
           "scheduledAt": "2026-12-30T07:17:16+01:00",
-          "publishedAt": null,
+          "publishedAt": "2026-12-30T08:04:08Z",
           "failedAt": null,
           "providerPostId": "493551351",
           "providerPostUuid": "-2796106238516641054",
           "plannerUrl": "https://app.metricool.com/planner/calendar?blogId=6468337&openWithPostUuid=-2796106238516641054",
-          "publicUrl": null,
+          "publicUrl": "https://www.instagram.com/reel/DhkLeE0Occp/",
           "lastError": null,
           "attempts": 1,
           "receipts": [
-            "hunterxhunter_killua-zoldyck-vs-onepiece-monkey-d-luffy_character-versus_en.instagram.scheduled.5149bbd7af3b"
+            "hunterxhunter_killua-zoldyck-vs-onepiece-monkey-d-luffy_character-versus_en.instagram.scheduled.5149bbd7af3b",
+            "hunterxhunter_killua-zoldyck-vs-onepiece-monkey-d-luffy_character-versus_en.instagram.published.f09ac079b3a0"
           ],
-          "updatedAt": "2026-12-30T06:26:44.379Z"
+          "updatedAt": "2027-01-02T08:18:29.074Z"
         },
         {
           "platform": "facebook",
           "provider": "metricool",
-          "status": "scheduled",
+          "status": "published",
           "scheduledFor": "2026-12-30T09:00:00+01:00",
           "scheduledAt": "2026-12-30T07:17:16+01:00",
-          "publishedAt": null,
+          "publishedAt": "2026-12-30T08:03:32Z",
           "failedAt": null,
           "providerPostId": "493551375",
           "providerPostUuid": "-445984646815200674",
           "plannerUrl": "https://app.metricool.com/planner/calendar?blogId=6468337&openWithPostUuid=-445984646815200674",
-          "publicUrl": null,
+          "publicUrl": "https://facebook.com/reel/1170478082462650",
           "lastError": null,
           "attempts": 1,
           "receipts": [
-            "hunterxhunter_killua-zoldyck-vs-onepiece-monkey-d-luffy_character-versus_en.facebook.scheduled.edab9d75931c"
+            "hunterxhunter_killua-zoldyck-vs-onepiece-monkey-d-luffy_character-versus_en.facebook.scheduled.edab9d75931c",
+            "hunterxhunter_killua-zoldyck-vs-onepiece-monkey-d-luffy_character-versus_en.facebook.published.b0a666444a14"
           ],
-          "updatedAt": "2026-12-30T06:26:44.379Z"
+          "updatedAt": "2027-01-02T08:18:29.074Z"
         },
         {
           "platform": "tiktok",
           "provider": "metricool",
-          "status": "scheduled",
+          "status": "published",
           "scheduledFor": "2026-12-30T09:00:00+01:00",
           "scheduledAt": "2026-12-30T07:17:16+01:00",
-          "publishedAt": null,
+          "publishedAt": "2026-12-30T08:05:03Z",
           "failedAt": null,
           "providerPostId": "493551423",
           "providerPostUuid": "-5733197770693261620",
           "plannerUrl": "https://app.metricool.com/planner/calendar?blogId=6468337&openWithPostUuid=-5733197770693261620",
-          "publicUrl": null,
+          "publicUrl": "https://www.tiktok.com/@interactiveanimeworlds/video/7725005074317069590",
           "lastError": null,
           "attempts": 1,
           "receipts": [
-            "hunterxhunter_killua-zoldyck-vs-onepiece-monkey-d-luffy_character-versus_en.tiktok.scheduled.e2f28a81465c"
+            "hunterxhunter_killua-zoldyck-vs-onepiece-monkey-d-luffy_character-versus_en.tiktok.scheduled.e2f28a81465c",
+            "hunterxhunter_killua-zoldyck-vs-onepiece-monkey-d-luffy_character-versus_en.tiktok.published.8b24114298b1"
           ],
-          "updatedAt": "2026-12-30T06:26:44.379Z"
+          "updatedAt": "2027-01-02T08:18:29.074Z"
         },
         {
           "platform": "youtube",
           "provider": "metricool",
-          "status": "scheduled",
+          "status": "published",
           "scheduledFor": "2026-12-30T09:00:00+01:00",
           "scheduledAt": "2026-12-30T07:17:16+01:00",
-          "publishedAt": null,
+          "publishedAt": "2026-12-30T08:05:12Z",
           "failedAt": null,
           "providerPostId": "493551400",
           "providerPostUuid": "-8540681607432224739",
           "plannerUrl": "https://app.metricool.com/planner/calendar?blogId=6468337&openWithPostUuid=-8540681607432224739",
-          "publicUrl": null,
+          "publicUrl": "https://www.youtube.com/shorts/IGSlteKz0Qw",
           "lastError": null,
           "attempts": 1,
           "receipts": [
-            "hunterxhunter_killua-zoldyck-vs-onepiece-monkey-d-luffy_character-versus_en.youtube.scheduled.b910b91c4739"
+            "hunterxhunter_killua-zoldyck-vs-onepiece-monkey-d-luffy_character-versus_en.youtube.scheduled.b910b91c4739",
+            "hunterxhunter_killua-zoldyck-vs-onepiece-monkey-d-luffy_character-versus_en.youtube.published.993daa16ebee"
           ],
-          "updatedAt": "2026-12-30T06:26:44.379Z"
+          "updatedAt": "2027-01-02T08:18:29.074Z"
         }
       ]
     },
@@ -14211,7 +14227,7 @@
       "segment": null,
       "segmentFingerprint": null,
       "createdAt": "2027-01-01T07:14:03.990Z",
-      "updatedAt": "2027-01-01T07:27:02.652Z",
+      "updatedAt": "2027-01-02T08:18:29.074Z",
       "renderStatus": "rendered",
       "renderedAt": "2027-01-01T07:16:00.962Z",
       "outputFile": "tools/social-engine/output/attackontitan_reiner-braun_guess-character_en.mp4",
@@ -14274,84 +14290,88 @@
           "madeForKids": false
         }
       },
-      "publicationStatus": "scheduled",
-      "publishedAt": null,
+      "publicationStatus": "published",
+      "publishedAt": "2027-01-01T20:00:00+01:00",
       "platforms": [
         {
           "platform": "instagram",
           "provider": "metricool",
-          "status": "scheduled",
+          "status": "published",
           "scheduledFor": "2027-01-01T20:00:00+01:00",
           "scheduledAt": "2027-01-01T07:21:07Z",
-          "publishedAt": null,
+          "publishedAt": "2027-01-01T19:06:57Z",
           "failedAt": null,
           "providerPostId": "497361942",
           "providerPostUuid": "8327871314069048454",
           "plannerUrl": "https://app.metricool.com/planner/calendar?blogId=6468337&openWithPostUuid=8327871314069048454",
-          "publicUrl": null,
+          "publicUrl": "https://www.instagram.com/reel/Dhqg6vhBnSW/",
           "lastError": null,
           "attempts": 1,
           "receipts": [
-            "attackontitan_reiner-braun_guess-character_en.instagram.scheduled.df7bd7852145"
+            "attackontitan_reiner-braun_guess-character_en.instagram.scheduled.df7bd7852145",
+            "attackontitan_reiner-braun_guess-character_en.instagram.published.4a86120bf2d7"
           ],
-          "updatedAt": "2027-01-01T07:27:02.652Z"
+          "updatedAt": "2027-01-02T08:18:29.074Z"
         },
         {
           "platform": "facebook",
           "provider": "metricool",
-          "status": "scheduled",
+          "status": "published",
           "scheduledFor": "2027-01-01T20:00:00+01:00",
           "scheduledAt": "2027-01-01T07:21:07Z",
-          "publishedAt": null,
+          "publishedAt": "2027-01-01T19:03:39Z",
           "failedAt": null,
           "providerPostId": "497361957",
           "providerPostUuid": "4467378822352619605",
           "plannerUrl": "https://app.metricool.com/planner/calendar?blogId=6468337&openWithPostUuid=4467378822352619605",
-          "publicUrl": null,
+          "publicUrl": "https://facebook.com/reel/1855616776132740",
           "lastError": null,
           "attempts": 1,
           "receipts": [
-            "attackontitan_reiner-braun_guess-character_en.facebook.scheduled.2983c340c9af"
+            "attackontitan_reiner-braun_guess-character_en.facebook.scheduled.2983c340c9af",
+            "attackontitan_reiner-braun_guess-character_en.facebook.published.7dd9d2783662"
           ],
-          "updatedAt": "2027-01-01T07:27:02.652Z"
+          "updatedAt": "2027-01-02T08:18:29.074Z"
         },
         {
           "platform": "tiktok",
           "provider": "metricool",
-          "status": "scheduled",
+          "status": "published",
           "scheduledFor": "2027-01-01T20:00:00+01:00",
           "scheduledAt": "2027-01-01T07:21:07Z",
-          "publishedAt": null,
+          "publishedAt": "2027-01-01T19:03:39Z",
           "failedAt": null,
           "providerPostId": "497361910",
           "providerPostUuid": "-753213062618856918",
           "plannerUrl": "https://app.metricool.com/planner/calendar?blogId=6468337&openWithPostUuid=-753213062618856918",
-          "publicUrl": null,
+          "publicUrl": "https://www.tiktok.com/@interactiveanimeworlds/video/7725917000966343959",
           "lastError": null,
           "attempts": 1,
           "receipts": [
-            "attackontitan_reiner-braun_guess-character_en.tiktok.scheduled.33d5588cbe7b"
+            "attackontitan_reiner-braun_guess-character_en.tiktok.scheduled.33d5588cbe7b",
+            "attackontitan_reiner-braun_guess-character_en.tiktok.published.aac40c0821c2"
           ],
-          "updatedAt": "2027-01-01T07:27:02.652Z"
+          "updatedAt": "2027-01-02T08:18:29.074Z"
         },
         {
           "platform": "youtube",
           "provider": "metricool",
-          "status": "scheduled",
+          "status": "published",
           "scheduledFor": "2027-01-01T20:00:00+01:00",
           "scheduledAt": "2027-01-01T07:21:07Z",
-          "publishedAt": null,
+          "publishedAt": "2027-01-01T20:00:00+01:00",
           "failedAt": null,
           "providerPostId": "497361980",
           "providerPostUuid": "-5468265723665692472",
           "plannerUrl": "https://app.metricool.com/planner/calendar?blogId=6468337&openWithPostUuid=-5468265723665692472",
-          "publicUrl": null,
+          "publicUrl": "https://www.youtube.com/shorts/Dbky0JZ-V4g",
           "lastError": null,
           "attempts": 1,
           "receipts": [
-            "attackontitan_reiner-braun_guess-character_en.youtube.scheduled.49358d8f3080"
+            "attackontitan_reiner-braun_guess-character_en.youtube.scheduled.49358d8f3080",
+            "attackontitan_reiner-braun_guess-character_en.youtube.published.d12c417ebaff"
           ],
-          "updatedAt": "2027-01-01T07:27:02.652Z"
+          "updatedAt": "2027-01-02T08:18:29.074Z"
         }
       ]
     },
@@ -17921,7 +17941,7 @@
       "segment": null,
       "segmentFingerprint": null,
       "createdAt": "2026-12-31T07:24:10.211Z",
-      "updatedAt": "2026-12-31T07:34:48.045Z",
+      "updatedAt": "2027-01-02T08:18:29.074Z",
       "renderStatus": "rendered",
       "renderedAt": "2026-12-31T07:25:17.917Z",
       "outputFile": "tools/social-engine/output/onepiece_usopp_guess-character_en.mp4",
@@ -17983,84 +18003,88 @@
           "madeForKids": false
         }
       },
-      "publicationStatus": "scheduled",
-      "publishedAt": null,
+      "publicationStatus": "published",
+      "publishedAt": "2026-12-31T20:00:00+01:00",
       "platforms": [
         {
           "platform": "instagram",
           "provider": "metricool",
-          "status": "scheduled",
+          "status": "published",
           "scheduledFor": "2026-12-31T20:00:00+01:00",
           "scheduledAt": "2026-12-31T07:27:54.855Z",
-          "publishedAt": null,
+          "publishedAt": "2026-12-31T19:05:10Z",
           "failedAt": null,
-          "providerPostId": "495673286",
+          "providerPostId": "495724709",
           "providerPostUuid": "-7776372445905465887",
           "plannerUrl": "https://app.metricool.com/planner/calendar?blogId=6468337&openWithPostUuid=-7776372445905465887",
-          "publicUrl": null,
+          "publicUrl": "https://www.instagram.com/reel/Dhn76wZvA4b/",
           "lastError": null,
           "attempts": 1,
           "receipts": [
-            "onepiece_usopp_guess-character_en.instagram.scheduled.8351bcc58dc0"
+            "onepiece_usopp_guess-character_en.instagram.scheduled.8351bcc58dc0",
+            "onepiece_usopp_guess-character_en.instagram.published.9d73677ef389"
           ],
-          "updatedAt": "2026-12-31T07:34:48.045Z"
+          "updatedAt": "2027-01-02T08:18:29.074Z"
         },
         {
           "platform": "facebook",
           "provider": "metricool",
-          "status": "scheduled",
+          "status": "published",
           "scheduledFor": "2026-12-31T20:00:00+01:00",
           "scheduledAt": "2026-12-31T07:27:56.105Z",
-          "publishedAt": null,
+          "publishedAt": "2026-12-31T19:06:39Z",
           "failedAt": null,
-          "providerPostId": "495673248",
+          "providerPostId": "495724839",
           "providerPostUuid": "-7677547122318162456",
           "plannerUrl": "https://app.metricool.com/planner/calendar?blogId=6468337&openWithPostUuid=-7677547122318162456",
-          "publicUrl": null,
+          "publicUrl": "https://facebook.com/reel/2329439644573195",
           "lastError": null,
           "attempts": 1,
           "receipts": [
-            "onepiece_usopp_guess-character_en.facebook.scheduled.982f4f623690"
+            "onepiece_usopp_guess-character_en.facebook.scheduled.982f4f623690",
+            "onepiece_usopp_guess-character_en.facebook.published.5b76cafb79cf"
           ],
-          "updatedAt": "2026-12-31T07:34:48.045Z"
+          "updatedAt": "2027-01-02T08:18:29.074Z"
         },
         {
           "platform": "tiktok",
           "provider": "metricool",
-          "status": "scheduled",
+          "status": "published",
           "scheduledFor": "2026-12-31T20:00:00+01:00",
           "scheduledAt": "2026-12-31T07:27:58.887Z",
-          "publishedAt": null,
+          "publishedAt": "2026-12-31T19:04:44Z",
           "failedAt": null,
-          "providerPostId": "495673318",
+          "providerPostId": "495724911",
           "providerPostUuid": "-324898007440339591",
           "plannerUrl": "https://app.metricool.com/planner/calendar?blogId=6468337&openWithPostUuid=-324898007440339591",
-          "publicUrl": null,
+          "publicUrl": "https://www.tiktok.com/@interactiveanimeworlds/video/7725546197917732118",
           "lastError": null,
           "attempts": 1,
           "receipts": [
-            "onepiece_usopp_guess-character_en.tiktok.scheduled.29e5e57927b8"
+            "onepiece_usopp_guess-character_en.tiktok.scheduled.29e5e57927b8",
+            "onepiece_usopp_guess-character_en.tiktok.published.20a7c75d5f9f"
           ],
-          "updatedAt": "2026-12-31T07:34:48.045Z"
+          "updatedAt": "2027-01-02T08:18:29.074Z"
         },
         {
           "platform": "youtube",
           "provider": "metricool",
-          "status": "scheduled",
+          "status": "published",
           "scheduledFor": "2026-12-31T20:00:00+01:00",
           "scheduledAt": "2026-12-31T07:27:57.492Z",
-          "publishedAt": null,
+          "publishedAt": "2026-12-31T20:00:00+01:00",
           "failedAt": null,
-          "providerPostId": "495673212",
+          "providerPostId": "495724877",
           "providerPostUuid": "-7153044676282333185",
           "plannerUrl": "https://app.metricool.com/planner/calendar?blogId=6468337&openWithPostUuid=-7153044676282333185",
-          "publicUrl": null,
+          "publicUrl": "https://www.youtube.com/shorts/zVcWpo1cPHw",
           "lastError": null,
           "attempts": 1,
           "receipts": [
-            "onepiece_usopp_guess-character_en.youtube.scheduled.8b5a4da1aa7a"
+            "onepiece_usopp_guess-character_en.youtube.scheduled.8b5a4da1aa7a",
+            "onepiece_usopp_guess-character_en.youtube.published.3414219d743b"
           ],
-          "updatedAt": "2026-12-31T07:34:48.045Z"
+          "updatedAt": "2027-01-02T08:18:29.074Z"
         }
       ]
     },

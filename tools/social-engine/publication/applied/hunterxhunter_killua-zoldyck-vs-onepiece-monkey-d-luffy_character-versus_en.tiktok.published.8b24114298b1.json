@@ -1,0 +1,33 @@
+{
+  "receiptId": "hunterxhunter_killua-zoldyck-vs-onepiece-monkey-d-luffy_character-versus_en.tiktok.published.8b24114298b1",
+  "outcome": "applied",
+  "transition": {
+    "from": "scheduled",
+    "to": "published"
+  },
+  "note": null,
+  "appliedAt": "2027-01-02T08:18:29.074Z",
+  "sourceFile": "character-versus_hunterxhunter_killua-zoldyck-vs-onepiece-monkey-d-luffy_en.tiktok.published.n5733197770693261620.json",
+  "run": {
+    "runId": "53271228621",
+    "runAttempt": "1",
+    "runUrl": "https://github.com/LucaSartorio/MindMapsAnime/actions/runs/53271228621",
+    "workflow": "Social publication state"
+  },
+  "receipt": {
+    "receiptVersion": 1,
+    "renderId": "character-versus:hunterxhunter:killua-zoldyck-vs-onepiece-monkey-d-luffy@en",
+    "platform": "tiktok",
+    "provider": "metricool",
+    "status": "published",
+    "recordedAt": "2027-01-02T08:13:47.816Z",
+    "publishedAt": "2026-12-30T08:05:03Z",
+    "scheduledFor": "2026-12-30T09:00:00+01:00",
+    "providerPostId": "493551423",
+    "providerPostUuid": "-5733197770693261620",
+    "plannerUrl": "https://app.metricool.com/planner/calendar?blogId=6468337&openWithPostUuid=-5733197770693261620",
+    "publicUrl": "https://www.tiktok.com/@interactiveanimeworlds/video/7725005074317069590",
+    "recordedBy": "chatgpt-work-recovery-agent",
+    "notes": "Confirmed with matching Metricool planner UUID, public URL and analytics timestamp (UTC)."
+  }
+}

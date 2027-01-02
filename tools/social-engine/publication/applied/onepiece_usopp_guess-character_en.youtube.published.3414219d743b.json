@@ -1,0 +1,33 @@
+{
+  "receiptId": "onepiece_usopp_guess-character_en.youtube.published.3414219d743b",
+  "outcome": "applied",
+  "transition": {
+    "from": "scheduled",
+    "to": "published"
+  },
+  "note": null,
+  "appliedAt": "2027-01-02T08:18:29.074Z",
+  "sourceFile": "guess-character_onepiece_usopp_en.youtube.published.n7153044676282333185.json",
+  "run": {
+    "runId": "53271228621",
+    "runAttempt": "1",
+    "runUrl": "https://github.com/LucaSartorio/MindMapsAnime/actions/runs/53271228621",
+    "workflow": "Social publication state"
+  },
+  "receipt": {
+    "receiptVersion": 1,
+    "renderId": "guess-character:onepiece:usopp@en",
+    "platform": "youtube",
+    "provider": "metricool",
+    "status": "published",
+    "recordedAt": "2027-01-02T08:13:47.816Z",
+    "publishedAt": "2026-12-31T20:00:00+01:00",
+    "scheduledFor": "2026-12-31T20:00:00+01:00",
+    "providerPostId": "495724877",
+    "providerPostUuid": "-7153044676282333185",
+    "plannerUrl": "https://app.metricool.com/planner/calendar?blogId=6468337&openWithPostUuid=-7153044676282333185",
+    "publicUrl": "https://www.youtube.com/shorts/zVcWpo1cPHw",
+    "recordedBy": "chatgpt-work-recovery-agent",
+    "notes": "Confirmed live by Metricool provider status and public URL. PublishedAt uses the provider's displayed publicationDate (Europe/Rome); actual execution seconds were not available. Published with a warning only: custom YouTube thumbnail upload failed. Do not retry publication."
+  }
+}

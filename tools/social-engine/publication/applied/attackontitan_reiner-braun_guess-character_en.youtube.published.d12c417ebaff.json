@@ -1,0 +1,33 @@
+{
+  "receiptId": "attackontitan_reiner-braun_guess-character_en.youtube.published.d12c417ebaff",
+  "outcome": "applied",
+  "transition": {
+    "from": "scheduled",
+    "to": "published"
+  },
+  "note": null,
+  "appliedAt": "2027-01-02T08:18:29.074Z",
+  "sourceFile": "guess-character_attackontitan_reiner-braun_en.youtube.published.n5468265723665692472.json",
+  "run": {
+    "runId": "53271228621",
+    "runAttempt": "1",
+    "runUrl": "https://github.com/LucaSartorio/MindMapsAnime/actions/runs/53271228621",
+    "workflow": "Social publication state"
+  },
+  "receipt": {
+    "receiptVersion": 1,
+    "renderId": "guess-character:attackontitan:reiner-braun@en",
+    "platform": "youtube",
+    "provider": "metricool",
+    "status": "published",
+    "recordedAt": "2027-01-02T08:13:47.816Z",
+    "publishedAt": "2027-01-01T20:00:00+01:00",
+    "scheduledFor": "2027-01-01T20:00:00+01:00",
+    "providerPostId": "497361980",
+    "providerPostUuid": "-5468265723665692472",
+    "plannerUrl": "https://app.metricool.com/planner/calendar?blogId=6468337&openWithPostUuid=-5468265723665692472",
+    "publicUrl": "https://www.youtube.com/shorts/Dbky0JZ-V4g",
+    "recordedBy": "chatgpt-work-recovery-agent",
+    "notes": "Confirmed live by Metricool provider status and public URL. PublishedAt uses the provider's displayed publicationDate (Europe/Rome); actual execution seconds were not available. Published with a warning only: custom YouTube thumbnail upload failed. Do not retry publication."
+  }
+}
