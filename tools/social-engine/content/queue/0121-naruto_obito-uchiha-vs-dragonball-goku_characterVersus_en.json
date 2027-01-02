@@ -1,0 +1,21 @@
+{
+  "template": "characterVersus",
+  "anime": "naruto",
+  "subject": "obito-uchiha",
+  "opponent": {
+    "anime": "dragonball",
+    "subject": "goku"
+  },
+  "locale": "en",
+  "hook": "Who travelled more: Obito Uchiha or Goku?",
+  "hookType": "versus",
+  "hookId": "cv-versus-1",
+  "cta": "Who should compete next?",
+  "ctaType": "comment-next-matchup",
+  "selection": {
+    "mode": "coldstart",
+    "score": 91.88,
+    "seed": "feed115:character-journey:bleach:uryu-ishida:part-02@en:samples0"
+  },
+  "notes": "growth selector (coldstart): coldstart: novelty +24.0, jitter +5.9; +12 main character"
+}
