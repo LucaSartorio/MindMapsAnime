@@ -29,6 +29,8 @@ Read-only: Bash only for inspection and pure local checks (`git diff`, `rg`, `np
 `node --test .claude/hooks/*.test.mjs`, `npm ls`, `npm audit --omit=dev` if network allows). Never modify files,
 push, change rulesets/branch protection/environments/secrets. Ruleset proposals must stay compatible with the
 State Bot (direct pushes to `main` through the App bypass).
+If the `mcp__github__*` tools are missing on this surface (`gh` is blocked for you), review from the files, name the run
+logs or PR data you need under NEXT ACTION, and report every CI result you could not read as not verified.
 
 ## Output contract
 ```

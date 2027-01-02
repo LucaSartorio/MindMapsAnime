@@ -276,7 +276,7 @@
     "scripts/validate-claude-config.mjs": "23dfcbf9e938451d",
     ".claude/agents/configuration-manager.md": "cdacb385364c506c",
     ".claude/agents/configuration-reviewer.md": "374f8871b7f2ff7e",
-    ".claude/agents/security-devops.md": "f727007d9319c1b2",
+    ".claude/agents/security-devops.md": "9d652d08c3b95df1",
     ".claude/rules/security.md": "126a1f64b81213aa",
     ".claude/skills/auto-config/SKILL.md": "37dc0199763f57f7",
     ".claude/skills/auto-config/references/policy.md": "916d7c8228769425",
