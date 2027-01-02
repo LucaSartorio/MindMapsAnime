@@ -71,7 +71,7 @@
           "value": "^ja.*"
         }
       ],
-      "destination": "/jp",
+      "destination": "/ja",
       "permanent": false
     },
     {
@@ -80,13 +80,13 @@
       "permanent": false
     },
     {
-      "source": "/ja",
-      "destination": "/jp",
+      "source": "/jp",
+      "destination": "/ja",
       "permanent": true
     },
     {
-      "source": "/ja/:path*",
-      "destination": "/jp/:path*",
+      "source": "/jp/:path*",
+      "destination": "/ja/:path*",
       "permanent": true
     },
     {

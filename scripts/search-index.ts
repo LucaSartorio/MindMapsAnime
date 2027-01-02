@@ -115,7 +115,7 @@ async function main() {
     worlds.forEach((w, wi) => {
       const d = datasets.get(w.id)!;
       const base = worldPath(lang, w);
-      if (!/^\/(?:it|en|es|fr|de|jp)\/[a-z0-9]+(?:-[a-z0-9]+)*$/.test(base)) throw new Error(`search-index: unexpected world url ${base}`);
+      if (!/^\/(?:it|en|es|fr|de|ja)\/[a-z0-9]+(?:-[a-z0-9]+)*$/.test(base)) throw new Error(`search-index: unexpected world url ${base}`);
       file.worlds.push({ id: w.id, title: getLocalizedText(w.title, lang), term: getAbilityTerm(w, lang), base });
       if (exists(base, d)) {
         const k = INDEX_KINDS.indexOf('world');

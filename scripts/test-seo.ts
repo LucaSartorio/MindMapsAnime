@@ -76,7 +76,7 @@ import {
 import { getLocalizedText } from '../src/utils/localization';
 import { enumeratePages } from '../src/seo/routes';
 import { buildSitemaps } from '../src/seo/sitemap';
-import { SEO_LOCALES, SEO_URL_SEGMENT, SITE, isTechnicalPath, seoLocaleFor, worldHasSeoLocale, type SeoLocale } from '../src/seo/config';
+import { SEO_LOCALES, SITE, isTechnicalPath, seoLocaleFor, worldHasSeoLocale, type SeoLocale } from '../src/seo/config';
 import { auditLocalizable } from '../src/utils/localizableFields';
 import { getFactionTypeLabel } from '../src/utils/localization';
 import { TRANSLATION_GAPS } from '../src/data/translationIndex';
@@ -161,19 +161,19 @@ async function main() {
     assert.ok(!RESERVED_SLUGS.has(slugify('Naruto')));
   });
 
-  test('lingua URL per lingua UI (se stessa; es/fr/de/ja → en sui mondi non tradotti) e segmento /jp del giapponese', () => {
+  test('lingua URL per lingua UI (se stessa; es/fr/de/ja → en sui mondi non tradotti), giapponese = /ja', () => {
     assert.equal(seoLocaleFor('it'), 'it');
     assert.equal(seoLocaleFor('en'), 'en');
     assert.equal(seoLocaleFor('es'), 'es');
     assert.equal(seoLocaleFor('fr'), 'fr');
     assert.equal(seoLocaleFor('de'), 'de');
     assert.equal(seoLocaleFor('ja'), 'ja');
-    // Giapponese: URL /jp, lingua ja. /ja non è una pagina (redirect di vercel.json).
-    assert.equal(homePath('ja'), '/jp');
-    assert.equal(langFromPath('/jp/naruto/map'), 'ja');
-    assert.equal(langFromPath('/ja/naruto/map'), undefined);
-    assert.equal(swapLangInPath('/jp/naruto/map', 'de'), '/de/naruto/map');
-    assert.equal(swapLangInPath('/de/naruto/map', 'ja'), '/jp/naruto/map');
+    // Giapponese: /ja. /jp (codice del paese) non è una pagina, solo un redirect di vercel.json.
+    assert.equal(homePath('ja'), '/ja');
+    assert.equal(langFromPath('/ja/naruto/map'), 'ja');
+    assert.equal(langFromPath('/jp/naruto/map'), undefined);
+    assert.equal(swapLangInPath('/ja/naruto/map', 'de'), '/de/naruto/map');
+    assert.equal(swapLangInPath('/de/naruto/map', 'ja'), '/ja/naruto/map');
     assert.equal(swapLangInPath('/it/naruto/map', 'en'), '/en/naruto/map');
     assert.equal(swapLangInPath('/es/naruto/map', 'it'), '/it/naruto/map');
     assert.equal(swapLangInPath('/fr/naruto/map', 'es'), '/es/naruto/map');
@@ -191,7 +191,7 @@ async function main() {
 
   test('parser: forme non canoniche e route sconosciute', () => {
     assert.equal(parseSeoPath('/').kind, 'unknown');
-    assert.equal(parseSeoPath('/ja/naruto').kind, 'unknown');
+    assert.equal(parseSeoPath('/jp/naruto').kind, 'unknown');
     assert.equal(parseSeoPath('/en/naruto/unknown-section').kind, 'unknown');
     assert.equal(parseSeoPath('/en/naruto/locations/page/1').kind, 'unknown');
     assert.equal(parseSeoPath('/en/naruto/locations/page/abc').kind, 'unknown');
@@ -587,7 +587,7 @@ async function main() {
     for (const lang of SEO_LOCALES) {
       for (const page of INFO_HUB_PAGES) {
         const path = staticPagePath(lang, page);
-        assert.equal(path, `/${SEO_URL_SEGMENT[lang]}/${page}`);
+        assert.equal(path, `/${lang}/${page}`);
         const parsed = parseSeoPath(path);
         assert.ok(parsed.kind === 'static' && parsed.page === page && parsed.lang === lang, `parse ${path}`);
         const resolved = resolveSeoPath(path, (s) => datasets.get(s));
@@ -604,7 +604,7 @@ async function main() {
       }
     }
     assert.equal(resolveSeoPath('/en/whats-new/extra', (s) => datasets.get(s)), null, 'sotto-percorso: 404 reale');
-    assert.equal(resolveSeoPath('/ja/roadmap', (s) => datasets.get(s)), null, 'il giapponese vive sotto /jp');
+    assert.equal(resolveSeoPath('/jp/roadmap', (s) => datasets.get(s)), null, 'il giapponese vive sotto /ja');
   });
 
   test('Novità: id unici, date valide dalla più recente, mondi esistenti e disponibili, testi (updatesTexts) nelle 6 lingue', () => {
@@ -727,7 +727,7 @@ async function main() {
     // Regressione M8: gli hub Novità/Roadmap (e ogni pagina statica) sono `static`, mai una landing di mondo.
     assert.equal(groupOf('/en/roadmap'), 'en|-|static');
     assert.equal(groupOf('/it/whats-new'), 'it|-|static');
-    for (const page of STATIC_PAGES) for (const lang of SEO_LOCALES) assert.equal(groupOf(staticPagePath(lang, page)), `${SEO_URL_SEGMENT[lang]}|-|static`, page);
+    for (const page of STATIC_PAGES) for (const lang of SEO_LOCALES) assert.equal(groupOf(staticPagePath(lang, page)), `${lang}|-|static`, page);
     assert.equal(groupOf('/en/naruto'), 'en|naruto|landing');
     assert.equal(groupOf('/en/naruto/map'), 'en|naruto|map');
     assert.equal(groupOf('/en/naruto/timeline/page/2'), 'en|naruto|timeline');

@@ -1,6 +1,6 @@
 ---
 name: seo-opportunities
-description: Find and rank SEO issues and opportunities (thin/noindex, orphans, internal links, /es /fr /de /jp translation gaps, titles, sitemap/hreflang/canonical) without inventing traffic data. Use for "controlla il SEO".
+description: Find and rank SEO issues and opportunities (thin/noindex, orphans, internal links, /es /fr /de /ja translation gaps, titles, sitemap/hreflang/canonical) without inventing traffic data. Use for "controlla il SEO".
 argument-hint: [world] [quick] [path-to-search-console-export(.csv|dir)] [--split YYYY-MM-DD]
 ---
 
@@ -20,7 +20,7 @@ sitemap, duplicate titles, broken links, the prerender per-language summary) is 
    `<urlSlug>` come from `src/data/worlds.ts`, titles are rejected):
    - `npm run data:coverage -- <slug>` → thin pages per category, orphans;
    - `npm run i18n:status` (es; others: `-- --locale fr|de|ja`) + `translatedLocales` in `worlds.ts` → pages
-     blocked from /es /fr /de /jp indexing;
+     blocked from /es /fr /de /ja indexing;
    - `npm run test:seo`; then `npm run build` → `seo:check` output (canonical, hreflang, duplicate titles, broken
      links), prerender per-language indexable summary;
    - sample `dist/<lang>/<urlSlug>/...` HTML (grep `<title>`, `rel="canonical"`, `hreflang`) only for suspicious pages;

@@ -95,7 +95,7 @@ for (const g of searchIndex(idx, 'a', { perGroup: 99, limit: 99 })) for (const h
 const jaIdx = prepareIndex({
   v: 1,
   lang: 'ja',
-  worlds: [{ id: 'dbz', title: 'ドラゴンボール', term: '技', base: '/jp/dragon-ball' }],
+  worlds: [{ id: 'dbz', title: 'ドラゴンボール', term: '技', base: '/ja/dragon-ball' }],
   e: [
     [K('character'), 0, '孫悟空', 'son-goku'],
     [K('character'), 0, '松本乱菊', 'rangiku'],
@@ -104,9 +104,9 @@ const jaIdx = prepareIndex({
   ],
 });
 const jaHits = (q: string) => searchIndex(jaIdx, q).flatMap((g) => g.hits.map((h) => h.href));
-assert.ok(jaHits('悟空').includes('/jp/dragon-ball/characters/son-goku'), 'nome proprio di 2 kanji');
-assert.deepEqual(jaHits('乱菊'), ['/jp/dragon-ball/characters/rangiku']);
-assert.ok(jaHits('武道会').includes('/jp/dragon-ball/locations/arena'), 'parte interna');
+assert.ok(jaHits('悟空').includes('/ja/dragon-ball/characters/son-goku'), 'nome proprio di 2 kanji');
+assert.deepEqual(jaHits('乱菊'), ['/ja/dragon-ball/characters/rangiku']);
+assert.ok(jaHits('武道会').includes('/ja/dragon-ball/locations/arena'), 'parte interna');
 
 // Difesa in profondità: un indice manomesso non produce mai href esterni o con schema/query.
 const hostile: SearchIndexFile = {

@@ -91,7 +91,7 @@ async function main() {
   assert.equal((await nav404.fire({ url: U('/en/nope'), mode: 'navigate' })).status, 404);
   assert.equal(nav404.stores.size, 0, 'no HTML cached');
   const off = makeSw('v1', undefined, async () => { throw new TypeError('offline'); });
-  for (const [path, lang, text] of [['/it/roadmap', 'it', 'Sei offline'], ['/fr/x?a=1&b=2', 'fr', 'Vous êtes hors ligne'], ['/es', 'es', 'Sin conexión'], ['/de/x', 'de', 'Du bist offline'], ['/jp/naruto', 'ja', 'オフラインです'], ['/ja/x', 'en', "You're offline"], ['/', 'en', "You're offline"]] as const) {
+  for (const [path, lang, text] of [['/it/roadmap', 'it', 'Sei offline'], ['/fr/x?a=1&b=2', 'fr', 'Vous êtes hors ligne'], ['/es', 'es', 'Sin conexión'], ['/de/x', 'de', 'Du bist offline'], ['/ja/naruto', 'ja', 'オフラインです'], ['/jp/x', 'en', "You're offline"], ['/', 'en', "You're offline"]] as const) {
     const r = await off.fire({ url: U(path), mode: 'navigate' });
     const html = await r.text();
     assert.equal(r.status, 503);

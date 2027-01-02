@@ -46,7 +46,7 @@ export const SITE = {
 } as const;
 
 /**
- * Lingue con URL propri (`/it/...`, `/en/...`, `/es/...`, `/fr/...`, `/de/...`, `/jp/...`).
+ * Lingue con URL propri (`/it/...`, `/en/...`, `/es/...`, `/fr/...`, `/de/...`, `/ja/...`).
  *
  * - `it`/`en` sono le lingue SORGENTE dei dataset (`SOURCE_LOCALES`): ogni
  *   mondo esiste in entrambe.
@@ -56,7 +56,8 @@ export const SITE = {
  *   `src/data/<slug>/i18n/<lingua>.ts`). Per gli altri mondi i link ricadono
  *   sulla lingua sorgente della catena di fallback (`/en`): niente pagine
  *   quasi-duplicate con contenuti solo inglesi sotto `/es`.
- * - Il PRIMO SEGMENTO dell'URL non è sempre il codice lingua: vedi `SEO_URL_SEGMENT`.
+ * - Il primo segmento dell'URL è sempre il codice lingua ISO 639-1, lo stesso di `hreflang` e `<html lang>`
+ *   (giapponese: `ja`; `/jp` è il codice del PAESE, rediretto a `/ja` da vercel.json).
  */
 export const SEO_LOCALES = ['it', 'en', 'es', 'fr', 'de', 'ja'] as const satisfies readonly SupportedLocale[];
 export type SeoLocale = (typeof SEO_LOCALES)[number];
@@ -72,22 +73,6 @@ export const SEO_LOCALE_META: Record<SeoLocale, { hreflang: string; ogLocale: st
   de: { hreflang: 'de', ogLocale: 'de_DE', htmlLang: 'de' },
   ja: { hreflang: 'ja', ogLocale: 'ja_JP', htmlLang: 'ja' },
 };
-
-/**
- * Segmento URL di ogni lingua. Coincide con il codice, tranne il giapponese: URL `/jp/...`, mentre `hreflang`,
- * `<html lang>` e `inLanguage` restano `ja` (il codice ISO 639-1: `jp` non è una lingua valida per i motori).
- * `/ja/...` è rediretto a `/jp/...` da vercel.json. Mai scrivere `/${lang}` a mano: `homePath(lang)` e gli altri
- * helper di `paths.ts`.
- */
-export const SEO_URL_SEGMENT: Record<SeoLocale, string> = { it: 'it', en: 'en', es: 'es', fr: 'fr', de: 'de', ja: 'jp' };
-
-/** Alternativa regex dei segmenti di lingua validi (`it|en|es|fr|de|jp`). */
-export const SEO_SEGMENT_PATTERN = SEO_LOCALES.map((l) => SEO_URL_SEGMENT[l]).join('|');
-
-/** Lingua corrispondente al primo segmento di un URL (`jp` → `ja`), se valido. */
-export function seoLocaleOfSegment(segment: string | undefined | null): SeoLocale | undefined {
-  return SEO_LOCALES.find((l) => SEO_URL_SEGMENT[l] === segment);
-}
 
 export function isSeoLocale(value: string | undefined | null): value is SeoLocale {
   return !!value && (SEO_LOCALES as readonly string[]).includes(value);

@@ -11,7 +11,7 @@
  *  - duplicati: nessun title duplicato fra pagine indicizzabili, nessuna
  *    description duplicata nella stessa lingua;
  *  - lingua: nessuna pagina /en indicizzabile con description italiana, nessuna
- *    pagina /es, /fr o /de con description inglese, /jp sempre in giapponese;
+ *    pagina /es, /fr o /de con description inglese, /ja sempre in giapponese;
  *  - canonical verso altra pagina: destinazione esistente, indicizzabile e
  *    auto-canonica; la pagina non ha hreflang e non è in sitemap;
  *  - lastmod: mai una data unica condivisa da un'intera sitemap;
@@ -247,7 +247,7 @@ for (const p of pages.values()) {
       err(`${p.url}: description /de in inglese: "${p.description}"`);
     }
     if (p.lang === 'ja' && !JA_CHARS.test(p.description)) {
-      err(`${p.url}: description /jp non in giapponese: "${p.description}"`);
+      err(`${p.url}: description /ja non in giapponese: "${p.description}"`);
     }
     const dk = `${p.lang}|${p.description}`;
     const d = descSeen.get(dk);

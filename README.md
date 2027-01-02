@@ -112,7 +112,7 @@ restano allineati: `python3 scripts/mapgen/naruto.py` (idem `hxh`, `onepiece`,
 **Lingue UI:** italiano (default), inglese, spagnolo, francese, tedesco e
 giapponese. I contenuti narrativi sono scritti in italiano e inglese; tutti
 i mondi disponibili hanno gli overlay spagnolo, francese, tedesco e giapponese,
-con URL `/es`, `/fr`, `/de` e `/jp`.
+con URL `/es`, `/fr`, `/de` e `/ja`.
 Il flusso di traduzione è descritto in [`docs/I18N.md`](docs/I18N.md).
 
 ---
@@ -271,7 +271,7 @@ riflette la scheda aperta ed è condivisibile. I mondi con
 `status: 'coming_soon'` aprono automaticamente una pagina segnaposto
 (`ComingSoonWorldPage`) senza routing manuale.
 
-Oltre a `/it` e `/en`, un mondo ha URL `/es`, `/fr`, `/de` o `/jp` solo se la
+Oltre a `/it` e `/en`, un mondo ha URL `/es`, `/fr`, `/de` o `/ja` solo se la
 lingua è dichiarata in `AnimeWorld.translatedLocales` e il relativo overlay è
 registrato; altrimenti i link ricadono su `/en`. Gli slug delle entità sono stabili e indipendenti
 dalla lingua; le versioni indicizzabili sono collegate tramite `hreflang`.

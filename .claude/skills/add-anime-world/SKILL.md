@@ -60,7 +60,7 @@ Batch rules (`data-integrity.md`): ids with the world prefix (`char-<abbr>-…`)
 
 **Publication gate, in order:**
 1. es/fr/de/ja overlays complete (batch 11 check) + `translatedLocales`: `npm run smoke` expects every published
-   world on /es, /fr, /de and /jp (publishing without them needs an owner decision and a smoke change).
+   world on /es, /fr, /de and /ja (publishing without them needs an owner decision and a smoke change).
 2. Flip `status: 'available'` → `npm run seo:slugs` + import `slugs.ts` → `npm run i18n:index` (both skip other
    statuses) → `npm run i18n:status -- --world <slug> --locale es`, then `fr`, `de`, `ja`: 0 missing/stale.
 3. Remove it from `src/data/comingSoonArt.ts` (`heroes` and `covers`); replace its coming-soon `description`

@@ -1,7 +1,7 @@
 /**
  * Testi della pagina offline del service worker (M8-B). Importato SOLO dal plugin di build
  * (`scripts/vite/serviceWorkerPlugin.ts`): non entra nei bundle del sito e non sta in `src/i18n/resources/*`.
- * Lingua scelta dal prefisso dell'URL (/it, /en, /es, /fr, /de, /jp: la chiave è il SEGMENTO, non il codice lingua); qualunque altro percorso usa l'inglese.
+ * Lingua scelta dal prefisso dell'URL (/it, /en, /es, /fr, /de, /ja); qualunque altro percorso usa l'inglese.
  */
 export interface OfflineText {
   lang: string;
@@ -11,7 +11,7 @@ export interface OfflineText {
   home: string;
 }
 
-export const OFFLINE_TEXTS: Record<'it' | 'en' | 'es' | 'fr' | 'de' | 'jp', OfflineText> = {
+export const OFFLINE_TEXTS: Record<'it' | 'en' | 'es' | 'fr' | 'de' | 'ja', OfflineText> = {
   it: {
     lang: 'it',
     title: 'Sei offline',
@@ -47,7 +47,7 @@ export const OFFLINE_TEXTS: Record<'it' | 'en' | 'es' | 'fr' | 'de' | 'jp', Offl
     retry: 'Erneut versuchen',
     home: 'Zur Startseite',
   },
-  jp: {
+  ja: {
     lang: 'ja',
     title: 'オフラインです',
     body: 'AniMapVerseに接続できません。通信環境を確認して、もう一度お試しください。',

@@ -181,7 +181,7 @@ function prepKey(raw: string, weight: number): PreparedKey | null {
 }
 
 /** Difesa in profondità: href solo interni (`/lingua/mondo…`, kebab-case), mai schema, `//`, query o hash. */
-const SAFE_BASE = /^\/(?:it|en|es|fr|de|jp)\/[a-z0-9]+(?:-[a-z0-9]+)*$/;
+const SAFE_BASE = /^\/(?:it|en|es|fr|de|ja)\/[a-z0-9]+(?:-[a-z0-9]+)*$/;
 const SAFE_SLUG = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 
 /** Normalizza l'indice scaricato una volta sola (nomi e alias già piegati per il confronto). */

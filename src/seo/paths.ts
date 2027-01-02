@@ -1,6 +1,6 @@
 import type { AnimeWorld, WorldDataset } from '@/types';
 import { findWorldByUrlSlug, getWorldUrlSlug } from '@/data/worlds';
-import { SEO_SEGMENT_PATTERN, SEO_URL_SEGMENT, SITE, seoLocaleFor, seoLocaleOfSegment, type SeoLocale } from './config';
+import { SEO_LOCALES, SITE, isSeoLocale, seoLocaleFor, type SeoLocale } from './config';
 import { isSeoCategory, type SeoCategory } from './categories';
 import { entitySlug } from './slug';
 
@@ -16,7 +16,6 @@ import { entitySlug } from './slug';
  *   /{lang}/{world}/{category}/{slug}         pagina entità
  *   /{lang}/{world}/timeline[/page/{n}]       cronologia
  *
- * `{lang}` è il segmento di `SEO_URL_SEGMENT` (il codice lingua; giapponese: `jp`).
  * Minuscolo, senza slash finale, senza query. Gli URL sono PERMANENTI.
  */
 
@@ -30,7 +29,7 @@ export const isInfoHubPage = (page: string): page is InfoHubPage => (INFO_HUB_PA
 type WorldLike = AnimeWorld | WorldDataset;
 const worldOf = (w: WorldLike): AnimeWorld => ('world' in w ? w.world : w);
 
-export const homePath = (lang: SeoLocale) => `/${SEO_URL_SEGMENT[lang]}`;
+export const homePath = (lang: SeoLocale) => `/${lang}`;
 /** Ancora della sezione mondi nella home (stessa pagina, nessun URL nuovo): footer e bottom bar mobile. */
 export const HOME_WORLDS_ID = 'worlds-heading';
 export const homeWorldsPath = (lang: SeoLocale) => `${homePath(lang)}#${HOME_WORLDS_ID}`;
@@ -41,7 +40,7 @@ export const homeMultiversePath = (lang: SeoLocale) => `${homePath(lang)}#${HOME
 /** Ancora della sezione Discover della home (link "Discover" dell'header). Frammento: nessun URL nuovo. */
 export const HOME_DISCOVER_ID = 'discover-heading';
 export const homeDiscoverPath = (lang: SeoLocale) => `${homePath(lang)}#${HOME_DISCOVER_ID}`;
-export const staticPagePath = (lang: SeoLocale, page: StaticPage) => `${homePath(lang)}/${page}`;
+export const staticPagePath = (lang: SeoLocale, page: StaticPage) => `/${lang}/${page}`;
 /** Ancora della sezione "come segnalare un errore" nella pagina About (stessa pagina, nessun URL nuovo). */
 export const ABOUT_CORRECTIONS_ID = 'corrections';
 export const aboutCorrectionsPath = (lang: SeoLocale) => `${staticPagePath(lang, 'about')}#${ABOUT_CORRECTIONS_ID}`;
@@ -52,7 +51,7 @@ export const aboutCorrectionsPath = (lang: SeoLocale) => `${staticPagePath(lang,
  * spagnola verso un mondo non tradotto non punta mai a una pagina inesistente.
  */
 export const worldLang = (lang: SeoLocale, w: WorldLike): SeoLocale => seoLocaleFor(lang, worldOf(w));
-export const worldPath = (lang: SeoLocale, w: WorldLike) => `${homePath(worldLang(lang, w))}/${getWorldUrlSlug(worldOf(w))}`;
+export const worldPath = (lang: SeoLocale, w: WorldLike) => `/${worldLang(lang, w)}/${getWorldUrlSlug(worldOf(w))}`;
 export const mapPath = (lang: SeoLocale, w: WorldLike) => `${worldPath(lang, w)}/map`;
 export const timelinePath = (lang: SeoLocale, w: WorldLike, page = 1) =>
   `${worldPath(lang, w)}/timeline${page > 1 ? `/page/${page}` : ''}`;
@@ -91,17 +90,18 @@ export function absoluteUrl(path: string): string {
   return `${SITE.origin}${clean}`;
 }
 
-const LANG_PREFIX = new RegExp(`^/(${SEO_SEGMENT_PATTERN})(?=/|$)`);
+const LANG_PREFIX = new RegExp(`^/(${SEO_LOCALES.join('|')})(?=/|$)`);
 
 /** Sostituisce il prefisso di lingua di un path (per il selettore lingua / hreflang). */
 export function swapLangInPath(path: string, lang: SeoLocale): string {
   const m = LANG_PREFIX.exec(path);
-  return m ? `${homePath(lang)}${path.slice(m[0].length)}` : homePath(lang);
+  return m ? `/${lang}${path.slice(m[0].length)}` : `/${lang}`;
 }
 
 /** Lingua dell'URL, se il path inizia con un prefisso di lingua valido. */
 export function langFromPath(path: string): SeoLocale | undefined {
-  return seoLocaleOfSegment(path.split('/')[1]);
+  const seg = path.split('/')[1];
+  return isSeoLocale(seg) ? seg : undefined;
 }
 
 /** Mondo dell'URL (qualunque sottopagina), se il path ne indica uno. */
@@ -133,7 +133,7 @@ function parsePage(seg: string | undefined): number | undefined {
  */
 export function parseSeoPath(pathname: string): ParsedPath {
   const segs = pathname.split('/').filter(Boolean);
-  const lang = seoLocaleOfSegment(segs[0]);
+  const lang = isSeoLocale(segs[0]) ? segs[0] : undefined;
   if (!lang) return { kind: 'unknown' };
   if (segs.length === 1) return { kind: 'home', lang };
   const [, a, b, c, d] = segs;

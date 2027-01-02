@@ -79,7 +79,7 @@ scripts/prerender.ts · scripts/seo-check.ts · scripts/test-seo.ts · scripts/s
 ## 3. URL strategy
 
 ```
-/{lang}                                   home                    (lang ∈ it | en | es | fr | de | jp)
+/{lang}                                   home                    (lang ∈ it | en | es | fr | de | ja)
 /{lang}/about · /support · /privacy · /cookie-policy
 /{lang}/{world}                           landing del mondo (hub)
 /{lang}/{world}/map                       mappa interattiva
@@ -95,10 +95,9 @@ scripts/prerender.ts · scripts/seo-check.ts · scripts/test-seo.ts · scripts/s
   bidirezionale, nessuna tabella di traduzione degli slug da mantenere.
 - Segmento del mondo = `AnimeWorld.urlSlug` (es. `hunter-x-hunter`, `one-piece`),
   separato dallo `slug` interno (`hunterxhunter`) usato da dati/asset/store.
-- `/` → **307** verso la lingua di Accept-Language (`/it`, `/es`, `/fr`, `/de`, `/jp`) o `/en` (vercel.json).
-- **Giapponese = `/jp`**: il codice lingua resta `ja` (hreflang, `<html lang>`, overlay, store), cambia solo il
-  segmento dell'URL (`SEO_URL_SEGMENT` in `src/seo/config.ts`). `/ja/*` è un redirect permanente a `/jp/*`. Mai
-  comporre un URL con il codice lingua: solo helper di `paths.ts` e `seoLocaleOfSegment`.
+- `/` → **307** verso la lingua di Accept-Language (`/it`, `/es`, `/fr`, `/de`, `/ja`) o `/en` (vercel.json).
+- **Giapponese = `/ja`**: il segmento dell'URL è il codice lingua ISO 639-1, lo stesso di hreflang e `<html lang>`.
+  `/jp/*` (codice del paese) è un redirect permanente a `/ja/*`, mai una pagina.
 - Gli stati della SPA restano query (`/en/naruto/map?character=char-itachi`
   apre la scheda sulla mappa): la canonical è sempre l'URL pulito e robots.txt
   esclude gli URL con query dal crawling.
@@ -108,7 +107,7 @@ scripts/prerender.ts · scripts/seo-check.ts · scripts/test-seo.ts · scripts/s
 `SEO_LOCALES = ['it', 'en', 'es', 'fr', 'de', 'ja']`. Italiano e inglese sono le lingue in cui i
 dataset sono **scritti** (`SOURCE_LOCALES`): ogni mondo esiste in entrambe.
 **Spagnolo, francese, tedesco e giapponese** hanno home e pagine informative proprie (l'interfaccia è
-tradotta), ma un **mondo** esiste in `/es`, `/fr`, `/de` o `/jp` solo se il suo dataset è
+tradotta), ma un **mondo** esiste in `/es`, `/fr`, `/de` o `/ja` solo se il suo dataset è
 tradotto (`AnimeWorld.translatedLocales` + overlay `src/data/<slug>/i18n/<lingua>.ts`,
 vedi docs/I18N.md); per gli altri mondi i link ricadono su `/en`
 (`worldPath` → `seoLocaleFor`) e `/es/<mondo>` / `/fr/<mondo>` è un 404. Una

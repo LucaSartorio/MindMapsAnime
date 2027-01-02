@@ -45,7 +45,7 @@ export const animeWorlds: AnimeWorld[] = [
     id: 'world-naruto',
     slug: 'naruto',
     urlSlug: 'naruto',
-    // Dataset tradotto (overlay src/data/naruto/i18n/<lingua>.ts) → URL /es, /fr, /de, /jp.
+    // Dataset tradotto (overlay src/data/naruto/i18n/<lingua>.ts) → URL /es, /fr, /de, /ja.
     translatedLocales: ['es', 'fr', 'de', 'ja'],
     title: {
       it: 'Naruto',
