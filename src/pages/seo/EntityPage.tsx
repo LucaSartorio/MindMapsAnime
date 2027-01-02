@@ -26,6 +26,7 @@ import {
   getLocationTypeLabel,
   getTransformationKindLabel,
 } from '@/utils/localization';
+import { formatMediaRefs } from '@/lib/mediaRefs';
 import {
   getAbilityAttribute,
   getAbilityCategoryLabel,
@@ -370,8 +371,8 @@ export function EntityPage({
         { label: t('seoPages.fact.map'), value: level ? text(level.localizedName) || level.name : undefined },
         { label: t('seoPages.fact.submap'), value: sub ? text(sub.localizedName) || sub.name : undefined },
         { label: t('seoPages.fact.canon'), value: l.canonStatus ? getCanonStatusLabel(l.canonStatus, locale) : undefined },
-        { label: t('modals.manga'), value: l.mangaChapters?.join(', ') },
-        { label: t('modals.anime'), value: l.animeEpisodes?.join(', ') },
+        { label: t('modals.manga'), value: formatMediaRefs(l.mangaChapters, dataset.world, locale) },
+        { label: t('modals.anime'), value: formatMediaRefs(l.animeEpisodes, dataset.world, locale) },
       );
       const hosted = tournamentsAt(dataset, l);
       if (hosted.length > 0) {
@@ -460,8 +461,8 @@ export function EntityPage({
         { label: t('seoPages.fact.saga'), value: text(a.saga) },
         { label: t('seoPages.fact.period'), value: text(a.period) },
         { label: t('seoPages.fact.canon'), value: getCanonStatusLabel(a.canonStatus ?? a.canon, locale) },
-        { label: t('modals.manga'), value: a.mangaChapters?.join(', ') },
-        { label: t('modals.anime'), value: a.animeEpisodes?.join(', ') },
+        { label: t('modals.manga'), value: formatMediaRefs(a.mangaChapters, dataset.world, locale) },
+        { label: t('modals.anime'), value: formatMediaRefs(a.animeEpisodes, dataset.world, locale) },
       );
       eventsSection('events', t('modals.arcEvents'), [...new Set([...(a.eventIds ?? []), ...ctx.events.map((r) => r.id)])]);
       addRefs('places', t('modals.relatedLocations'), ctx.places);

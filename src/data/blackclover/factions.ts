@@ -70,7 +70,7 @@ export const blackcloverFactions: Faction[] = [
     type: 'squad',
     name: 'Silver Eagle',
     localizedName: { it: "Aquila d'Argento", en: 'Silver Eagle' },
-    japaneseName: '白銀の鷲',
+    japaneseName: '銀翼の大鷲',
     nationId: 'nation-bc-clover',
     description: {
       it: "La compagnia della nobiltà più altezzosa, guidata dal capofamiglia Silva: quasi tutti reali o nobili di alto rango.",
@@ -109,7 +109,7 @@ export const blackcloverFactions: Faction[] = [
     type: 'squad',
     name: 'Blue Rose',
     localizedName: { it: 'Rosa Blu', en: 'Blue Rose' },
-    japaneseName: '青の野薔薇',
+    japaneseName: '碧の野薔薇',
     nationId: 'nation-bc-clover',
     description: {
       it: "La compagnia di sole donne, guidata da Charlotte Roselei: disciplinatissima, e famosa per il pessimo rapporto con i colleghi maschi.",
@@ -147,7 +147,7 @@ export const blackcloverFactions: Faction[] = [
     type: 'squad',
     name: 'Green Mantis',
     localizedName: { it: 'Mantide Verde', en: 'Green Mantis' },
-    japaneseName: '緑の蟷螂',
+    japaneseName: '翠緑の蟷螂',
     nationId: 'nation-bc-clover',
     description: {
       it: 'La compagnia di Jack the Ripper: aggressiva quanto il suo capitano, e con un occhio più attento alla resa che alle buone maniere.',
@@ -166,7 +166,7 @@ export const blackcloverFactions: Faction[] = [
     type: 'squad',
     name: 'Aqua Deer',
     localizedName: { it: 'Cervo Acquatico', en: 'Aqua Deer' },
-    japaneseName: '碧の野薔薇',
+    japaneseName: '水色の幻鹿',
     nationId: 'nation-bc-clover',
     description: {
       it: 'La compagnia del capitano più giovane del regno, Rill Boismortier: creativa, caotica e sorprendentemente efficace.',
@@ -185,7 +185,7 @@ export const blackcloverFactions: Faction[] = [
     type: 'squad',
     name: 'Purple Orca',
     localizedName: { it: 'Orca Viola', en: 'Purple Orca' },
-    japaneseName: '紫の逆鯨',
+    japaneseName: '紫苑の鯱',
     nationId: 'nation-bc-clover',
     description: {
       it: "La compagnia che il capitano corrotto Gueldre Poizot aveva ridotto a un giro d'affari privato, e che Kaiser Granvorka rimette in piedi.",
@@ -293,7 +293,7 @@ export const blackcloverFactions: Faction[] = [
     type: 'group',
     name: 'Third Eye',
     localizedName: { it: 'Il Terzo Occhio', en: 'The Third Eye' },
-    japaneseName: '三つ目',
+    japaneseName: '三魔眼（サードアイ）',
     description: {
       it: "I tre elfi più forti dell'Occhio Magico della Notte Bianca: Rhya lo Sleale, Vetto della Disperazione e Fana la Rancorosa.",
       en: 'The three strongest elves of the Eye of the Midnight Sun: Rhya the Disloyal, Vetto the Despair and Fana the Hateful.',
@@ -310,7 +310,7 @@ export const blackcloverFactions: Faction[] = [
     type: 'group',
     name: 'Dark Triad',
     localizedName: { it: 'Triade Oscura', en: 'Dark Triad' },
-    japaneseName: '三魔眼',
+    japaneseName: '漆黒の三極性',
     nationId: 'nation-bc-spade',
     description: {
       it: 'I tre fratelli Zogratis che hanno rovesciato il Regno di Spade, ciascuno legato per patto a uno dei diavoli di rango più alto.',
@@ -411,7 +411,7 @@ export const blackcloverFactions: Faction[] = [
     type: 'group',
     name: 'Ryuzen Seven',
     localizedName: { it: 'I Sette Ryūzen', en: 'The Ryuzen Seven' },
-    japaneseName: '竜膳七',
+    japaneseName: '龍禅七人衆',
     nationId: 'nation-bc-hino',
     description: {
       it: 'I sette guerrieri più forti del Paese del Sole, al servizio dello shōgun Ryūya Ryūdō: nessun grimorio, solo ki e spada.',

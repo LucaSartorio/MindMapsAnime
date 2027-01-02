@@ -16,7 +16,9 @@
  *  2. TESTI E NOMI dei dataset nelle lingue non sorgente: ogni voce traducibile
  *     (testi, nomi, alias, gradi, kekkei genkai, etichette) è nell'overlay.
  *     Per it/en ci pensa `validate:i18n`.
- *  3. (con `--names`) NOMI identici in tutte le lingue: informativo, per la
+ *  3. CAPITOLI/EPISODI: ogni riferimento segue la notazione di
+ *     `src/lib/mediaRefs.ts` e cita opere con un'etichetta.
+ *  4. (con `--names`) NOMI identici in tutte le lingue: informativo, per la
  *     revisione dei doppiaggi (un nome proprio identico è spesso corretto).
  */
 import { animeWorlds } from '../src/data/worlds';
@@ -38,6 +40,8 @@ import {
   TRANSFORMATION_KIND_LABELS,
 } from '../src/utils/localization';
 import { TAG_LABELS } from '../src/lib/tagLabels';
+import { isKnownMediaRef } from '../src/lib/mediaRefs';
+import './media-refs-test';
 
 const argv = process.argv.slice(2);
 const onlyLocale = argv.includes('--locale') ? (argv[argv.indexOf('--locale') + 1] as SupportedLocale) : undefined;
@@ -125,6 +129,16 @@ for (const world of worlds) {
   const orphanNames = sourceNameProblems(ds);
   if (orphanNames.length) lines.push(`![names.ts] chiavi senza campo (${orphanNames.length}): ${orphanNames.slice(0, 10).join(', ')}`);
 
+  // 0b. Riferimenti a capitoli/episodi fuori notazione o con un'opera senza etichetta (`src/lib/mediaRefs.ts`).
+  const badRefs = new Set<string>();
+  for (const list of Object.values(ds)) {
+    if (!Array.isArray(list)) continue;
+    for (const e of list as { mangaChapters?: string[]; animeEpisodes?: string[] }[]) {
+      for (const ref of [...(e?.mangaChapters ?? []), ...(e?.animeEpisodes ?? [])]) if (!isKnownMediaRef(ref, ds.world)) badRefs.add(ref);
+    }
+  }
+  if (badRefs.size) lines.push(`![capitoli/episodi] riferimenti non traducibili (${badRefs.size}): ${[...badRefs].slice(0, 10).join(' · ')}`);
+
   // 1. Etichette.
   for (const locale of LOCALES) {
     const missing = new Map<LabelKind, string[]>();
@@ -143,7 +157,7 @@ for (const world of worlds) {
     }
   }
 
-  // 3. Nomi identici in tutte le lingue (informativo).
+  // 4. Nomi identici in tutte le lingue (informativo).
   if (listNames) {
     const same: string[] = [];
     for (const e of datasetTranslatables(ds)) {

@@ -44,7 +44,7 @@ export const bleachCharactersArrancar: Character[] = [
       en: "His spiritual pressure killed weaker Hollows just by being near him: that is why he split into two, himself and Lilynette, and followed Aizen, who promised him companions strong enough to survive him. At the replica Karakura he faces Kyōraku, Ukitake and the Visored with the wolves of his Los Lobos, and dies in Katen Kyōkotsu's shadow game.",
     },
     transformations: [
-      stage('starrk-resurreccion', 1, 'Los Lobos (Resurrección)', 'transformation', { it: "«Kechirase, Los Lobos» — «Disperdili a calci»: Lilynette diventa due pistole e un branco di lupi esplosivi.", en: '"Kechirase, Los Lobos" — "Kick about": Lilynette becomes two pistols and a pack of exploding wolves.' }, 'arc-bl-fake-karakura'),
+      stage('starrk-resurreccion', 1, { it: 'Los Lobos (Resurrección)', en: 'Los Lobos (Resurrección)' }, 'transformation', { it: "«Kechirase, Los Lobos» — «Disperdili a calci»: Lilynette diventa due pistole e un branco di lupi esplosivi.", en: '"Kechirase, Los Lobos" — "Kick about": Lilynette becomes two pistols and a pack of exploding wolves.' }, 'arc-bl-fake-karakura'),
     ],
     status: 'deceased',
     tags: ['espada', 'solitudine'],
@@ -108,7 +108,7 @@ export const bleachCharactersArrancar: Character[] = [
       en: "Serving Aizen is a humiliation he never swallowed. At the replica Karakura he fights Soi Fon, Ōmaeda and Hachigen; wounded, his own Respira, sealed and turned against him by Hachigen, consumes him. He dies cursing Aizen.",
     },
     transformations: [
-      stage('barragan-resurreccion', 1, 'Arrogante (Resurrección)', 'transformation', { it: "«Kuchiro, Arrogante» — «Marcisci»: uno scheletro coronato con un mantello nero e un'ascia, avvolto nel Respira.", en: '"Kuchiro, Arrogante" — "Rot": a crowned skeleton with a black cloak and an axe, wrapped in Respira.' }, 'arc-bl-fake-karakura'),
+      stage('barragan-resurreccion', 1, { it: 'Arrogante (Resurrección)', en: 'Arrogante (Resurrección)' }, 'transformation', { it: "«Kuchiro, Arrogante» — «Marcisci»: uno scheletro coronato con un mantello nero e un'ascia, avvolto nel Respira.", en: '"Kuchiro, Arrogante" — "Rot": a crowned skeleton with a black cloak and an axe, wrapped in Respira.' }, 'arc-bl-fake-karakura'),
     ],
     status: 'deceased',
     tags: ['espada', 'vecchiaia', 're'],
@@ -142,7 +142,7 @@ export const bleachCharactersArrancar: Character[] = [
       en: "She followed Aizen because he promised her a world where nobody had to sacrifice themselves to survive. At the replica Karakura she holds her own against Hitsugaya until Aizen cuts her down, judging her useless. In the war against the Wandenreich she is captured by Quilge Opie in Las Noches.",
     },
     transformations: [
-      stage('harribel-resurreccion', 1, 'Tiburón (Resurrección)', 'transformation', { it: "«Ute, Tiburón» — «Distruggi»: una lama-squalo e il controllo dell'acqua, con la Cascada che inonda il campo.", en: '"Ute, Tiburón" — "Destroy": a shark-blade and command over water, with Cascada flooding the field.' }, 'arc-bl-fake-karakura'),
+      stage('harribel-resurreccion', 1, { it: 'Tiburón (Resurrección)', en: 'Tiburón (Resurrección)' }, 'transformation', { it: "«Ute, Tiburón» — «Distruggi»: una lama-squalo e il controllo dell'acqua, con la Cascada che inonda il campo.", en: '"Ute, Tiburón" — "Destroy": a shark-blade and command over water, with Cascada flooding the field.' }, 'arc-bl-fake-karakura'),
     ],
     status: 'alive',
     tags: ['espada', 'sacrificio', 'regina'],
@@ -180,8 +180,8 @@ export const bleachCharactersArrancar: Character[] = [
       en: "He is the most loyal of Aizen's Espada: he abducts Orihime in the Dangai, guards her in Las Noches and questions her every day about the 'heart'. The only Espada capable of a second Resurrección, the Segunda Etapa, he kills Ichigo above the dome, but watches him rise again as a Hollow and is torn apart. As he crumbles he reaches out to Orihime: 'Is this the heart?'",
     },
     transformations: [
-      stage('ulquiorra-resurreccion', 1, 'Murciélago (Resurrección)', 'transformation', { it: "«Tozase, Murciélago» — «Rinchiudi»: ali nere da pipistrello e la Luz de la Luna, una lancia di energia.", en: '"Tozase, Murciélago" — "Enclose": black bat wings and Luz de la Luna, a lance of energy.' }, 'arc-bl-hueco-mundo'),
-      stage('ulquiorra-segunda', 2, 'Resurrección: Segunda Etapa', 'transformation', { it: "Una forma demoniaca con coda e artigli e la Lanza del Relámpago: nemmeno Aizen la conosceva.", en: 'A demonic form with tail and claws and the Lanza del Relámpago: not even Aizen knew of it.' }, 'arc-bl-hueco-mundo'),
+      stage('ulquiorra-resurreccion', 1, { it: 'Murciélago (Resurrección)', en: 'Murciélago (Resurrección)' }, 'transformation', { it: "«Tozase, Murciélago» — «Rinchiudi»: ali nere da pipistrello e la Luz de la Luna, una lancia di energia.", en: '"Tozase, Murciélago" — "Enclose": black bat wings and Luz de la Luna, a lance of energy.' }, 'arc-bl-hueco-mundo'),
+      stage('ulquiorra-segunda', 2, { it: 'Resurrección: Segunda Etapa', en: 'Resurrección: Segunda Etapa' }, 'transformation', { it: "Una forma demoniaca con coda e artigli e la Lanza del Relámpago: nemmeno Aizen la conosceva.", en: 'A demonic form with tail and claws and the Lanza del Relámpago: not even Aizen knew of it.' }, 'arc-bl-hueco-mundo'),
     ],
     status: 'deceased',
     tags: ['espada', 'nichilismo', 'cuore'],
@@ -215,7 +215,7 @@ export const bleachCharactersArrancar: Character[] = [
       en: "He hated Nelliel, who always beat him without wanting to kill him: he cracked her mask and exiled her to the desert. In Las Noches he strikes Grimmjow down from behind, returns to humiliate Nel and finally finds the opponent he was looking for in Kenpachi, who kills him with a two-handed slash.",
     },
     transformations: [
-      stage('nnoitra-resurreccion', 1, 'Santa Teresa (Resurrección)', 'transformation', { it: "«Inore, Santa Teresa» — «Prega»: sei braccia armate di falci, come una mantide religiosa.", en: '"Inore, Santa Teresa" — "Pray": six arms armed with scythes, like a praying mantis.' }, 'arc-bl-hueco-mundo'),
+      stage('nnoitra-resurreccion', 1, { it: 'Santa Teresa (Resurrección)', en: 'Santa Teresa (Resurrección)' }, 'transformation', { it: "«Inore, Santa Teresa» — «Prega»: sei braccia armate di falci, come una mantide religiosa.", en: '"Inore, Santa Teresa" — "Pray": six arms armed with scythes, like a praying mantis.' }, 'arc-bl-hueco-mundo'),
     ],
     status: 'deceased',
     tags: ['espada', 'disperazione'],
@@ -252,7 +252,7 @@ export const bleachCharactersArrancar: Character[] = [
       en: "He attacks Karakura twice on his own initiative, loses an arm as punishment from Tōsen, has Orihime restore it and immediately kills the Arrancar who had taken his place. In Las Noches he forces Orihime to heal Ichigo so he can beat him at full strength, and loses. Having survived, he reappears in the final battle against the Wandenreich, fighting once more — in his own way — alongside Ichigo.",
     },
     transformations: [
-      stage('grimmjow-resurreccion', 1, 'Pantera (Resurrección)', 'transformation', { it: "«Kishire, Pantera» — «Stridi»: un corpo felino con artigli e la Desgarrón, cinque artigli di energia.", en: '"Kishire, Pantera" — "Grind": a feline body with claws and Desgarrón, five claws of energy.' }, 'arc-bl-hueco-mundo'),
+      stage('grimmjow-resurreccion', 1, { it: 'Pantera (Resurrección)', en: 'Pantera (Resurrección)' }, 'transformation', { it: "«Kishire, Pantera» — «Stridi»: un corpo felino con artigli e la Desgarrón, cinque artigli di energia.", en: '"Kishire, Pantera" — "Grind": a feline body with claws and Desgarrón, five claws of energy.' }, 'arc-bl-hueco-mundo'),
     ],
     status: 'alive',
     tags: ['espada', 'distruzione', 'rivale'],
@@ -286,7 +286,7 @@ export const bleachCharactersArrancar: Character[] = [
       en: "Against Byakuya he uses Brujería's power, dozens of eyes that seize control of any body part they look at. Byakuya outpaces him with Shunpo and Kidō, and Zommari dies without understanding how a god could be served by someone like him.",
     },
     transformations: [
-      stage('zommari-resurreccion', 1, 'Brujería (Resurrección)', 'transformation', { it: "«Shizumare, Brujería» — «Placati»: un corpo-zucca coperto di occhi; l'Amor prende il controllo di ciò che fissa.", en: '"Shizumare, Brujería" — "Suppress": a gourd-like body covered in eyes; Amor seizes control of whatever it stares at.' }, 'arc-bl-hueco-mundo'),
+      stage('zommari-resurreccion', 1, { it: 'Brujería (Resurrección)', en: 'Brujería (Resurrección)' }, 'transformation', { it: "«Shizumare, Brujería» — «Placati»: un corpo-zucca coperto di occhi; l'Amor prende il controllo di ciò che fissa.", en: '"Shizumare, Brujería" — "Suppress": a gourd-like body covered in eyes; Amor seizes control of whatever it stares at.' }, 'arc-bl-hueco-mundo'),
     ],
     status: 'deceased',
     tags: ['espada', 'ebbrezza'],
@@ -320,7 +320,7 @@ export const bleachCharactersArrancar: Character[] = [
       en: "He analyses Renji and Uryū until he neutralises their every attack, reproduces them as dolls and manipulates their organs. He runs up against Mayuri, a worse scientist than he is, who poisons him with a drug that slows the perception of time: 'a hundred years' in an instant.",
     },
     transformations: [
-      stage('szayel-resurreccion', 1, 'Fornicarás (Resurrección)', 'transformation', { it: "«Sasure, Fornicarás» — «Sorseggia»: ali-tentacoli che inghiottono il nemico e ne creano copie e bambole.", en: '"Sasure, Fornicarás" — "Sip": tentacle-wings that swallow the enemy and create copies and dolls of them.' }, 'arc-bl-hueco-mundo'),
+      stage('szayel-resurreccion', 1, { it: 'Fornicarás (Resurrección)', en: 'Fornicarás (Resurrección)' }, 'transformation', { it: "«Sasure, Fornicarás» — «Sorseggia»: ali-tentacoli che inghiottono il nemico e ne creano copie e bambole.", en: '"Sasure, Fornicarás" — "Sip": tentacle-wings that swallow the enemy and create copies and dolls of them.' }, 'arc-bl-hueco-mundo'),
     ],
     status: 'deceased',
     referenceStatus: 'needs_verification',
@@ -354,7 +354,7 @@ export const bleachCharactersArrancar: Character[] = [
       en: "Among his prey is Metastacia, and with it Kaien Shiba's body: that is why he can show himself to Rukia with her lieutenant's face. Rukia kills him with Sode no Shirayuki's third dance.",
     },
     transformations: [
-      stage('aaroniero-resurreccion', 1, 'Glotonería (Resurrección)', 'transformation', { it: "«Kuitsukuse, Glotonería» — «Divora tutto»: una massa gigantesca formata dai trentatremila Hollow che ha divorato.", en: '"Kuitsukuse, Glotonería" — "Devour": a gigantic mass formed by the thirty-three thousand Hollows he has devoured.' }, 'arc-bl-hueco-mundo'),
+      stage('aaroniero-resurreccion', 1, { it: 'Glotonería (Resurrección)', en: 'Glotonería (Resurrección)' }, 'transformation', { it: "«Kuitsukuse, Glotonería» — «Divora tutto»: una massa gigantesca formata dai trentatremila Hollow che ha divorato.", en: '"Kuitsukuse, Glotonería" — "Devour": a gigantic mass formed by the thirty-three thousand Hollows he has devoured.' }, 'arc-bl-hueco-mundo'),
     ],
     status: 'deceased',
     tags: ['espada', 'avidità', 'kaien'],
@@ -388,7 +388,7 @@ export const bleachCharactersArrancar: Character[] = [
       en: "His rage makes him grow without limit: the angrier he gets, the bigger and stronger he becomes. He shatters Chad's arm on the first scouting trip to Karakura and, in Las Noches, in his Ira form he takes on Kenpachi and Byakuya together.",
     },
     transformations: [
-      stage('yammy-resurreccion', 1, 'Ira (Resurrección)', 'transformation', { it: "«Ikare, Ira» — «Infuriati»: una mole colossale che cresce con la sua furia; il numero 10 diventa 0.", en: '"Ikare, Ira" — "Enrage": a colossal bulk that grows with his fury; the number 10 becomes 0.' }, 'arc-bl-hueco-mundo'),
+      stage('yammy-resurreccion', 1, { it: 'Ira (Resurrección)', en: 'Ira (Resurrección)' }, 'transformation', { it: "«Ikare, Ira» — «Infuriati»: una mole colossale che cresce con la sua furia; il numero 10 diventa 0.", en: '"Ikare, Ira" — "Enrage": a colossal bulk that grows with his fury; the number 10 becomes 0.' }, 'arc-bl-hueco-mundo'),
     ],
     status: 'unknown',
     tags: ['espada', 'rabbia'],
@@ -430,7 +430,7 @@ export const bleachCharactersArrancar: Character[] = [
     },
     transformations: [
       stage('nel-adult', 1, { it: 'Forma adulta', en: 'Adult form' }, 'state', { it: 'La sua vera forma di ex Espada, con la maschera intera.', en: 'Her true form as a former Espada, with her full mask.' }, 'arc-bl-hueco-mundo'),
-      stage('nel-resurreccion', 2, 'Gamuza (Resurrección)', 'transformation', { it: "«Utae, Gamuza» — «Canta»: un corpo da centauro e una lancia a doppia punta, la Lanzador Verde.", en: '"Utae, Gamuza" — "Declare": a centaur\'s body and a double-pointed lance, the Lanzador Verde.' }, 'arc-bl-hueco-mundo'),
+      stage('nel-resurreccion', 2, { it: 'Gamuza (Resurrección)', en: 'Gamuza (Resurrección)' }, 'transformation', { it: "«Utae, Gamuza» — «Canta»: un corpo da centauro e una lancia a doppia punta, la Lanzador Verde.", en: '"Utae, Gamuza" — "Declare": a centaur\'s body and a double-pointed lance, the Lanzador Verde.' }, 'arc-bl-hueco-mundo'),
     ],
     status: 'alive',
     tags: ['arrancar', 'alleata', 'ex-espada'],

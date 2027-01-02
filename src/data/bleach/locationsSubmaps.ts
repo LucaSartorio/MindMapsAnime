@@ -1,4 +1,5 @@
 import type { Location } from '@/types';
+import { KANJI_NUMERALS } from './characterHelpers';
 import { loc } from './locations';
 
 /**
@@ -33,7 +34,7 @@ const division = (
     id: `loc-bl-division-${n}`,
     mapLevelId: 'bl-map-seireitei',
     name: `${ord} Division barracks`,
-    localizedName: { it: `Caserma ${n}ª Divisione`, en: `${ord} Division barracks`, ja: `${n}番隊隊舎` },
+    localizedName: { it: `Caserma ${n}ª Divisione`, en: `${ord} Division barracks`, ja: `${KANJI_NUMERALS[n]}番隊隊舎` },
     type: 'landmark',
     x,
     y,
@@ -157,8 +158,8 @@ export const bleachLocationsSubmaps: Location[] = [
       en: 'The Division of Sajin Komamura, the wolf-headed captain who hides his face under a helmet until he takes it off to fight Kenpachi. Lieutenant: Tetsuzaemon Iba.',
     },
     longDescription: {
-      it: "Komamura deve tutto a Yamamoto, che lo accolse quando nessuno voleva guardarlo. Contro Bambietta, nella guerra dei Quincy, perde il Bankai; per vendicare Yamamoto sacrifica il proprio cuore con la tecnica del Jinjō Hengen e diventa umano per poco tempo, ma il prezzo è restare un lupo per sempre.",
-      en: "Komamura owes everything to Yamamoto, who took him in when nobody would look at him. Against Bambietta, in the Quincy war, he loses his Bankai; to avenge Yamamoto he sacrifices his own heart with the Jinjō Hengen technique and becomes human for a short while, but the price is to remain a wolf forever.",
+      it: "Komamura deve tutto a Yamamoto, che lo accolse quando nessuno voleva guardarlo. Contro Bambietta, nella guerra dei Quincy, perde il Bankai; per vendicare Yamamoto sacrifica il proprio cuore con la tecnica del Jinka no Jutsu e diventa umano per poco tempo, ma il prezzo è restare un lupo per sempre.",
+      en: "Komamura owes everything to Yamamoto, who took him in when nobody would look at him. Against Bambietta, in the Quincy war, he loses his Bankai; to avenge Yamamoto he sacrifices his own heart with the Jinka no Jutsu technique and becomes human for a short while, but the price is to remain a wolf forever.",
     },
     characterIds: ['char-bl-komamura', 'char-bl-iba'],
     eventIds: ['evt-bl-komamura-vs-kenpachi'],

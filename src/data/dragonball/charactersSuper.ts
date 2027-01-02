@@ -42,7 +42,7 @@ export const dragonballCharactersSuper: Character[] = [
     clanIds: ['faction-dbz-universe-6-team', 'faction-dbz-race-saiyan'],
     race: 'saiyan',
     transformations: [
-      { id: 'tr-cabba-ssj', name: 'Super Saiyan', order: 1, kind: 'transformation', description: { it: "Sblocca la trasformazione grazie all'incoraggiamento di Vegeta durante il torneo.", en: "He unlocks the transformation thanks to Vegeta's encouragement during the tournament." }, arcId: 'arc-dbz-universe-6', canonStatus: 'canon' },
+      { id: 'tr-cabba-ssj', name: 'Super Saiyan', localizedName: { it: 'Super Saiyan', en: 'Super Saiyan' }, order: 1, kind: 'transformation', description: { it: "Sblocca la trasformazione grazie all'incoraggiamento di Vegeta durante il torneo.", en: "He unlocks the transformation thanks to Vegeta's encouragement during the tournament." }, arcId: 'arc-dbz-universe-6', canonStatus: 'canon' },
     ],
     teachers: ['char-dbz-vegeta'],
     allies: ['char-dbz-caulifla', 'char-dbz-kale'],
@@ -68,8 +68,8 @@ export const dragonballCharactersSuper: Character[] = [
     clanIds: ['faction-dbz-universe-6-team', 'faction-dbz-race-saiyan'],
     race: 'saiyan',
     transformations: [
-      { id: 'tr-caulifla-ssj', name: 'Super Saiyan', order: 1, kind: 'transformation', arcId: 'arc-dbz-tournament-of-power', canonStatus: 'canon' },
-      { id: 'tr-caulifla-ssj2', name: 'Super Saiyan 2', order: 2, kind: 'transformation', description: { it: 'Padroneggia rapidamente le trasformazioni sotto la guida di Goku durante il Torneo del Potere.', en: 'She rapidly masters the transformations under Goku’s guidance during the Tournament of Power.' }, arcId: 'arc-dbz-tournament-of-power', canonStatus: 'canon' },
+      { id: 'tr-caulifla-ssj', name: 'Super Saiyan', localizedName: { it: 'Super Saiyan', en: 'Super Saiyan' }, order: 1, kind: 'transformation', arcId: 'arc-dbz-tournament-of-power', canonStatus: 'canon' },
+      { id: 'tr-caulifla-ssj2', name: 'Super Saiyan 2', localizedName: { it: 'Super Saiyan 2', en: 'Super Saiyan 2' }, order: 2, kind: 'transformation', description: { it: 'Padroneggia rapidamente le trasformazioni sotto la guida di Goku durante il Torneo del Potere.', en: 'She rapidly masters the transformations under Goku’s guidance during the Tournament of Power.' }, arcId: 'arc-dbz-tournament-of-power', canonStatus: 'canon' },
     ],
     teachers: ['char-dbz-goku'],
     allies: ['char-dbz-kale', 'char-dbz-cabba'],
@@ -121,8 +121,8 @@ export const dragonballCharactersSuper: Character[] = [
     clanIds: ['faction-dbz-universe-6-team'],
     race: 'fusion',
     transformations: [
-      { id: 'tr-kefla-ssj', name: 'Super Saiyan', order: 1, kind: 'transformation', arcId: 'arc-dbz-tournament-of-power', canonStatus: 'canon' },
-      { id: 'tr-kefla-ssj2', name: 'Super Saiyan 2', order: 2, kind: 'transformation', description: { it: 'Potenza tale da mettere in seria difficoltà Goku, costringendolo all’Ultra Istinto.', en: 'Power enough to seriously press Goku, forcing him into Ultra Instinct.' }, arcId: 'arc-dbz-tournament-of-power', canonStatus: 'canon' },
+      { id: 'tr-kefla-ssj', name: 'Super Saiyan', localizedName: { it: 'Super Saiyan', en: 'Super Saiyan' }, order: 1, kind: 'transformation', arcId: 'arc-dbz-tournament-of-power', canonStatus: 'canon' },
+      { id: 'tr-kefla-ssj2', name: 'Super Saiyan 2', localizedName: { it: 'Super Saiyan 2', en: 'Super Saiyan 2' }, order: 2, kind: 'transformation', description: { it: 'Potenza tale da mettere in seria difficoltà Goku, costringendolo all’Ultra Istinto.', en: 'Power enough to seriously press Goku, forcing him into Ultra Instinct.' }, arcId: 'arc-dbz-tournament-of-power', canonStatus: 'canon' },
     ],
     family: ['char-dbz-caulifla', 'char-dbz-kale'],
     enemies: ['char-dbz-goku'],

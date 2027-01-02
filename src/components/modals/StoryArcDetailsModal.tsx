@@ -9,6 +9,7 @@ import { CanonPill, ReferencePill } from '@/components/common/StatusPill';
 import { useUiStore } from '@/store';
 import { useLocaleStore } from '@/store/useLocaleStore';
 import { getLocalizedText, getEntityDisplayName } from '@/utils/localization';
+import { formatMediaRefs } from '@/lib/mediaRefs';
 import { findArc, findCharacter, findLocation } from '@/lib/entities';
 import { buildRelationGroups } from '@/lib/relationGroups';
 import { RelationsPanel } from '@/components/common/RelationsPanel';
@@ -110,12 +111,12 @@ export function StoryArcDetailsModal({
           </h3>
           {arc.mangaChapters?.length ? (
             <p className="text-ink-300">
-              <strong>Manga:</strong> {arc.mangaChapters.join(', ')}
+              <strong>{t('modals.manga')}:</strong> {formatMediaRefs(arc.mangaChapters, dataset.world, locale)}
             </p>
           ) : null}
           {arc.animeEpisodes?.length ? (
             <p className="text-ink-300">
-              <strong>Anime:</strong> {arc.animeEpisodes.join(', ')}
+              <strong>{t('modals.anime')}:</strong> {formatMediaRefs(arc.animeEpisodes, dataset.world, locale)}
             </p>
           ) : null}
         </section>

@@ -9,6 +9,7 @@ const de: TranslationOverlay = {
   "world.config.ability.categories[paramecia].label": "Paramecia",
   "world.config.ability.categories[zoan].label": "Zoan",
   "world.config.ability.categories[logia].label": "Logia",
+  "world.config.ability.categories[haki].label": "Haki",
   "mapLevels[op-map-world].localizedName": "Weltkarte",
   "mapLevels[op-map-world].description": "Karte der Welt von One Piece: die vier Meere (North, East, West, South Blue), die Red Line mit Mary Geoise und dem Reverse Mountain, die in Paradise und Neue Welt geteilte Grand Line sowie die beiden Streifen des Calm Belt.",
   "mapLevels[op-map-totland].localizedName": "Totland (Whole Cake Island)",

@@ -12,6 +12,7 @@ import { ReferencePill } from '@/components/common/StatusPill';
 import { useMapStore, useUiStore } from '@/store';
 import { useLocaleStore } from '@/store/useLocaleStore';
 import { getLocalizedText, getEntityDisplayName } from '@/utils/localization';
+import { formatMediaRefs } from '@/lib/mediaRefs';
 import { findArc, findCharacter, findLocation, findRoute } from '@/lib/entities';
 import { mapPath } from '@/seo/paths';
 import { useSeoLang } from '@/seo/useSeoLang';
@@ -114,12 +115,12 @@ export function RouteDetailsModal({
           </h3>
           {route.mangaChapters?.length ? (
             <p className="text-ink-300">
-              <strong>{t('modals.manga')}:</strong> {route.mangaChapters.join(', ')}
+              <strong>{t('modals.manga')}:</strong> {formatMediaRefs(route.mangaChapters, dataset.world, locale)}
             </p>
           ) : null}
           {route.animeEpisodes?.length ? (
             <p className="text-ink-300">
-              <strong>{t('modals.anime')}:</strong> {route.animeEpisodes.join(', ')}
+              <strong>{t('modals.anime')}:</strong> {formatMediaRefs(route.animeEpisodes, dataset.world, locale)}
             </p>
           ) : null}
         </section>

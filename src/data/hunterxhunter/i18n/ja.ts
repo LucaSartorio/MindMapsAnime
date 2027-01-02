@@ -389,7 +389,7 @@ const ja: TranslationOverlay = {
   "characters[char-hxh-duazul].name": "ドゥアズル＝ホイコーロ",
   "characters[char-hxh-tangzhao].name": "トウチョウレイ＝ホイコーロ",
   "characters[char-hxh-katrono].name": "カットローノ＝ホイコーロ",
-  "characters[char-hxh-swinkoswinko].name": "スウィンコスウィンコ＝ホイコーロ",
+  "characters[char-hxh-swinkoswinko].name": "スィンコスィンコ＝ホイコーロ",
   "characters[char-hxh-seiko].name": "セイコ＝ホイコーロ",
   "characters[char-hxh-sevanti].name": "セヴァンチ＝ホイコーロ",
   "characters[char-hxh-kastro].name": "カストロ",

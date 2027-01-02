@@ -245,8 +245,8 @@ export const bleachAbilities: Jutsu[] = [
     en: "The 'flash step': the Soul Reapers' movement technique to cover great distances in an instant. Yoruichi, the 'Flash Goddess', is its greatest master; its equivalents are the Arrancar's Sonído and the Quincy's Hirenkyaku.",
   }, { japaneseName: '瞬歩' }),
   ab('shunko', 'Shunkō', 'hakuda', ['technique'], ['yoruichi', 'soi-fon'], {
-    it: "La fusione segreta di Hakuda e Kidō: l'energia si concentra su schiena e spalle ed esplode nei colpi a mani nude, strappando la divisa. Yoruichi la mostra a Soi Fon sul Sōkyoku; nella sua forma finale diventa Shunkō: Raijin Senki.",
-    en: "The secret fusion of Hakuda and Kidō: energy gathers on the back and shoulders and explodes in bare-handed strikes, tearing the uniform. Yoruichi shows it to Soi Fon on the Sōkyoku; in its final form it becomes Shunkō: Raijin Senki.",
+    it: "La fusione segreta di Hakuda e Kidō: l'energia si concentra su schiena e spalle ed esplode nei colpi a mani nude, strappando la divisa. Yoruichi la mostra a Soi Fon sul Sōkyoku; nella sua forma finale diventa Shunkō: Raijin Senkei.",
+    en: "The secret fusion of Hakuda and Kidō: energy gathers on the back and shoulders and explodes in bare-handed strikes, tearing the uniform. Yoruichi shows it to Soi Fon on the Sōkyoku; in its final form it becomes Shunkō: Raijin Senkei.",
   }, { japaneseName: '瞬閧' }),
 
   /* =========================== HOLLOW / ARRANCAR =========================== */

@@ -430,7 +430,7 @@ export const narutoNations: Nation[] = [
     name: 'Land of Demons',
     localizedName: { it: 'Paese dei Demoni', en: 'Land of Demons' },
     nameLocal: 'Ma no Kuni',
-    japaneseName: '魔の国',
+    japaneseName: '鬼の国',
     type: 'movie_only',
     canonStatus: 'movie',
     referenceStatus: 'needs_verification',

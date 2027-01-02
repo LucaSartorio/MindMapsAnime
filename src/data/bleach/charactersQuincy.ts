@@ -43,7 +43,7 @@ export const bleachCharactersQuincy: Character[] = [
       en: "Born without senses, he gained everything by gifting fragments of his soul to others and taking them back multiplied: he is the origin of all Quincy. Defeated by Yamamoto a thousand years ago, he sleeps for nine hundred years, regains his intellect in ninety and his power in nine; on waking he casts the Auswählen, which kills the impure Quincy, Masaki included. With The Almighty he sees and rewrites the future: he steals Bankai, kills Yamamoto, invades the Reiōkyū and absorbs the King. He is stopped by Uryū's silver arrow, one of Aizen's illusions and Ichigo's final slash.",
     },
     transformations: [
-      stage('yhwach-almighty', 1, 'The Almighty', 'power_up', { it: "Vedere tutti i futuri possibili e, una volta assorbito il Re, riscriverli a proprio piacimento.", en: 'Seeing every possible future and, once the King is absorbed, rewriting them at will.' }, 'arc-bl-tybw-blood-warfare'),
+      stage('yhwach-almighty', 1, { it: 'The Almighty', en: 'The Almighty' }, 'power_up', { it: "Vedere tutti i futuri possibili e, una volta assorbito il Re, riscriverli a proprio piacimento.", en: 'Seeing every possible future and, once the King is absorbed, rewriting them at will.' }, 'arc-bl-tybw-blood-warfare'),
       stage('yhwach-soul-king', 2, { it: 'Assorbimento del Re delle Anime', en: 'Absorption of the Soul King' }, 'transformation', { it: "Fuso con il Re, il suo corpo diventa un'ombra coperta di occhi.", en: 'Fused with the King, his body becomes a shadow covered in eyes.' }, 'arc-bl-tybw-calamity'),
     ],
     status: 'deceased',
@@ -108,8 +108,8 @@ export const bleachCharactersQuincy: Character[] = [
       en: "The leader of the 'Bambies', letter 'E', The Explode: everything her energy strikes explodes. She steals Komamura's Bankai in the first invasion.",
     },
     longDescription: {
-      it: "Crudele e capricciosa, viene sconfitta da Komamura trasformato con il Jinjō Hengen. Ferita, è uccisa da Giselle, che ne fa il suo zombie preferito.",
-      en: 'Cruel and capricious, she is defeated by Komamura transformed by the Jinjō Hengen. Wounded, she is killed by Giselle, who turns her into her favourite zombie.',
+      it: "Crudele e capricciosa, viene sconfitta da Komamura trasformato con il Jinka no Jutsu. Ferita, è uccisa da Giselle, che ne fa il suo zombie preferito.",
+      en: 'Cruel and capricious, she is defeated by Komamura transformed by the Jinka no Jutsu. Wounded, she is killed by Giselle, who turns her into her favourite zombie.',
     },
     status: 'deceased',
     tags: ['sternritter', 'bambies', 'esplosione'],
@@ -327,7 +327,7 @@ export const bleachCharactersQuincy: Character[] = [
   ch({
     id: 'char-bl-mask',
     name: 'Mask De Masculine',
-    japaneseName: 'マスキュリン',
+    japaneseName: 'マスク・ド・マスキュリン',
     aliases: ['Sternritter «S»'],
     importance: 'minor',
     role: ['sternritter', 'quincy', 'antagonist'],

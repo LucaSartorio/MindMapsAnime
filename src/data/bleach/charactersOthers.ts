@@ -39,8 +39,8 @@ export const bleachCharactersOthers: Character[] = [
       en: "He did not trust Aizen and kept him close for that very reason, but not close enough to avoid the Hollowfication trap. Exiled, he gathers the other Visored in Karakura, enrols at Ichigo's high school to recruit him and helps him tame his inner Hollow. After Aizen's defeat he returns as captain of the Fifth Division.",
     },
     transformations: [
-      stage('shinji-shikai', 1, 'Sakanade (Shikai)', 'state', { it: "«Taose, Sakanade» — «Cadi»: un anello sull'elsa che rovescia i sensi del nemico (alto e basso, destra e sinistra, avanti e dietro).", en: '"Taose, Sakanade" — "Collapse": a ring on the hilt that inverts the enemy\'s senses (up and down, left and right, front and back).' }, 'arc-bl-fake-karakura'),
-      stage('shinji-mask', 2, 'Hollowfication', 'power_up', { it: 'La maschera simile a quella di un faraone.', en: "His pharaoh-like mask." }, 'arc-bl-fake-karakura'),
+      stage('shinji-shikai', 1, { it: 'Sakanade (Shikai)', en: 'Sakanade (Shikai)' }, 'state', { it: "«Taose, Sakanade» — «Cadi»: un anello sull'elsa che rovescia i sensi del nemico (alto e basso, destra e sinistra, avanti e dietro).", en: '"Taose, Sakanade" — "Collapse": a ring on the hilt that inverts the enemy\'s senses (up and down, left and right, front and back).' }, 'arc-bl-fake-karakura'),
+      stage('shinji-mask', 2, { it: 'Hollowfication', en: 'Hollowfication' }, 'power_up', { it: 'La maschera simile a quella di un faraone.', en: "His pharaoh-like mask." }, 'arc-bl-fake-karakura'),
     ],
     status: 'alive',
     tags: ['visored', 'quinta-divisione'],
@@ -166,8 +166,8 @@ export const bleachCharactersOthers: Character[] = [
       en: 'His Kinshara is a golden whip played like an instrument; his Bankai, Kinshara Butōdan, stages an opera made of illusions, but the enemy has to hear its music. That is the weakness Mask De Masculine exploits to defeat him.',
     },
     transformations: [
-      stage('rose-shikai', 1, 'Kinshara (Shikai)', 'state', { it: "Una frusta dorata che si suona come uno strumento e colpisce come una lama.", en: 'A golden whip played like an instrument that strikes like a blade.' }, 'arc-bl-fake-karakura'),
-      stage('rose-bankai', 2, 'Kinshara Butōdan (Bankai)', 'state', { it: "Un'orchestra di illusioni: finché il nemico sente la musica, ciò che vede gli fa davvero male.", en: "An orchestra of illusions: as long as the enemy hears the music, what they see truly hurts them." }, 'arc-bl-tybw-separation'),
+      stage('rose-shikai', 1, { it: 'Kinshara (Shikai)', en: 'Kinshara (Shikai)' }, 'state', { it: "Una frusta dorata che si suona come uno strumento e colpisce come una lama.", en: 'A golden whip played like an instrument that strikes like a blade.' }, 'arc-bl-fake-karakura'),
+      stage('rose-bankai', 2, { it: 'Kinshara Butōdan (Bankai)', en: 'Kinshara Butōdan (Bankai)' }, 'state', { it: "Un'orchestra di illusioni: finché il nemico sente la musica, ciò che vede gli fa davvero male.", en: "An orchestra of illusions: as long as the enemy hears the music, what they see truly hurts them." }, 'arc-bl-tybw-separation'),
     ],
     status: 'alive',
     tags: ['visored', 'terza-divisione', 'musica'],
@@ -201,8 +201,8 @@ export const bleachCharactersOthers: Character[] = [
       en: "He was the first to fall into Aizen's trap while investigating the disappearances in the Rukongai. He returns as captain of the Ninth Division after Aizen's war; against Mask De Masculine he unleashes his Bankai, Tekken Tachikaze, but is beaten.",
     },
     transformations: [
-      stage('kensei-shikai', 1, 'Tachikaze (Shikai)', 'state', { it: 'Un pugnale da combattimento che scaglia lame di vento.', en: 'A combat knife that hurls blades of wind.' }, 'arc-bl-turn-back-pendulum'),
-      stage('kensei-bankai', 2, 'Tekken Tachikaze (Bankai)', 'state', { it: "Due tirapugni-lama giganti: ogni pugno esplode con la forza del vento compresso.", en: 'Two giant knuckle-blades: every punch explodes with the force of compressed wind.' }, 'arc-bl-tybw-separation'),
+      stage('kensei-shikai', 1, { it: 'Tachikaze (Shikai)', en: 'Tachikaze (Shikai)' }, 'state', { it: 'Un pugnale da combattimento che scaglia lame di vento.', en: 'A combat knife that hurls blades of wind.' }, 'arc-bl-turn-back-pendulum'),
+      stage('kensei-bankai', 2, { it: 'Tekken Tachikaze (Bankai)', en: 'Tekken Tachikaze (Bankai)' }, 'state', { it: "Due tirapugni-lama giganti: ogni pugno esplode con la forza del vento compresso.", en: 'Two giant knuckle-blades: every punch explodes with the force of compressed wind.' }, 'arc-bl-tybw-separation'),
     ],
     status: 'alive',
     tags: ['visored', 'nona-divisione'],
@@ -325,8 +325,8 @@ export const bleachCharactersOthers: Character[] = [
       en: "Whoever controls a thing's name controls its strength: with Ichimonji he erases an opponent's name, and with his Bankai Shirafude Ichimonji he assigns them a new one, as weak as he wishes. He teaches Renji Zabimaru's true name and faces Yhwach when the Wandenreich invades the Reiōkyū.",
     },
     transformations: [
-      stage('ichibe-shikai', 1, 'Ichimonji (Shikai)', 'state', { it: "Un enorme pennello: l'inchiostro cancella il nome, e con esso il potere, di ciò che tocca.", en: 'A huge brush: its ink erases the name, and with it the power, of whatever it touches.' }, 'arc-bl-tybw-separation'),
-      stage('ichibe-bankai', 2, 'Shirafude Ichimonji (Bankai)', 'state', { it: "Il pennello bianco che dà un nuovo nome a ciò che l'inchiostro aveva cancellato.", en: 'The white brush that gives a new name to whatever the ink had erased.' }, 'arc-bl-tybw-separation'),
+      stage('ichibe-shikai', 1, { it: 'Ichimonji (Shikai)', en: 'Ichimonji (Shikai)' }, 'state', { it: "Un enorme pennello: l'inchiostro cancella il nome, e con esso il potere, di ciò che tocca.", en: 'A huge brush: its ink erases the name, and with it the power, of whatever it touches.' }, 'arc-bl-tybw-separation'),
+      stage('ichibe-bankai', 2, { it: 'Shirafude Ichimonji (Bankai)', en: 'Shirafude Ichimonji (Bankai)' }, 'state', { it: "Il pennello bianco che dà un nuovo nome a ciò che l'inchiostro aveva cancellato.", en: 'The white brush that gives a new name to whatever the ink had erased.' }, 'arc-bl-tybw-separation'),
     ],
     status: 'unknown',
     referenceStatus: 'needs_verification',
@@ -486,7 +486,7 @@ export const bleachCharactersOthers: Character[] = [
       en: "He discovered that the badge given to substitutes also serves to watch them and limit their power: he rebelled, killed Soul Reapers and vanished. He trains Ichigo in Fullbring only to steal it and add it to his own. He dies in his final fight with Ichigo, who asks that he be buried as a Substitute Soul Reaper.",
     },
     transformations: [
-      stage('ginjo-fullbring', 1, 'Cross of Scaffold', 'state', { it: 'Il ciondolo a croce che diventa uno spadone, capace di assorbire ed emettere energia.', en: 'The cross pendant that becomes a greatsword, able to absorb and release energy.' }, 'arc-bl-lost-substitute'),
+      stage('ginjo-fullbring', 1, { it: 'Cross of Scaffold', en: 'Cross of Scaffold' }, 'state', { it: 'Il ciondolo a croce che diventa uno spadone, capace di assorbire ed emettere energia.', en: 'The cross pendant that becomes a greatsword, able to absorb and release energy.' }, 'arc-bl-lost-substitute'),
       stage('ginjo-bankai', 2, { it: 'Fullbring rubato (forma di Bankai)', en: 'Stolen Fullbring (Bankai form)' }, 'transformation', { it: "Con il Fullbring di Ichigo assorbito ottiene una forma simile a un Bankai Hollow.", en: "With Ichigo's absorbed Fullbring he gains a form resembling a Hollow Bankai." }, 'arc-bl-lost-substitute'),
     ],
     status: 'deceased',
@@ -675,7 +675,7 @@ export const bleachCharactersOthers: Character[] = [
   ch({
     id: 'char-bl-kokuto',
     name: 'Kokutō',
-    japaneseName: '獄頤鳴鳴',
+    japaneseName: 'コクトー',
     importance: 'supporting',
     role: ['antagonist'],
     ninjaRank: 'other',

@@ -1056,6 +1056,11 @@ export interface WorldConfig {
    * un'altra opera (es. `human` = "Terrestre"). Assente = mappa globale.
    */
   characterRaces?: LabeledOption[];
+  /**
+   * Nomi delle opere citate nei riferimenti a capitoli/episodi (es. id
+   * `Shippuden` in "Shippuden ep. 1-32"), mostrati da `lib/mediaRefs.ts`.
+   */
+  sourceLabels?: LabeledOption[];
   /** Etichetta del facet "nazione" (es. "Nazione", "Continente", "Mare"). */
   nationTerm?: Localizable;
   /**

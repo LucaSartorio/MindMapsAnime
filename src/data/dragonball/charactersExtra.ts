@@ -781,7 +781,7 @@ export const dragonballCharactersExtra: Character[] = [
     id: 'char-dbz-future-gohan',
     name: 'Future Gohan',
     localizedName: { it: 'Gohan del Futuro', en: 'Future Gohan' },
-    japaneseName: '未来悟飯',
+    japaneseName: '未来の孫悟飯',
     importance: 'minor',
     role: ['ally', 'mentor'],
     race: 'saiyan_hybrid',

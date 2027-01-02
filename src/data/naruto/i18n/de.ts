@@ -6,6 +6,14 @@ import type { TranslationOverlay } from '@/data/shared/translations';
  * il merge successivo riscrive il file ordinato senza perderle.
  */
 const de: TranslationOverlay = {
+  "world.config.sourceLabels[Shippuden].label": "Shippuden",
+  "world.config.sourceLabels[Boruto].label": "Boruto",
+  "world.config.sourceLabels[Boruto: NNG].label": "Boruto: NNG",
+  "world.config.sourceLabels[Two Blue Vortex].label": "Two Blue Vortex",
+  "world.config.sourceLabels[TBV].label": "TBV",
+  "world.config.characterRoles[kage].label": "Kage",
+  "world.config.characterRoles[jinchuriki].label": "Jinchūriki",
+  "world.config.characterRoles[akatsuki].label": "Akatsuki",
   "mapLevels[naruto-map-world].localizedName": "Elementarnationen",
   "mapLevels[naruto-map-world].description": "Karte des Hauptkontinents. Fünf große Nationen, kleinere Nationen und versteckte Dörfer.",
   "mapLevels[naruto-map-konoha].localizedName": "Konohagakure · Dorf versteckt hinter den Blättern",

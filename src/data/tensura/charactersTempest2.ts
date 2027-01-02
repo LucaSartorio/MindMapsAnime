@@ -199,7 +199,7 @@ export const tsrCharactersTempestMembers: Character[] = [
   ch({
     id: 'char-tsr-diablo',
     name: 'Diablo',
-    japaneseName: 'ディアヴロ',
+    japaneseName: 'ディアブロ',
     aliases: ['Noir', 'Kuro'],
     importance: 'major',
     role: ['ally', 'commander'],

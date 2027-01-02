@@ -79,6 +79,14 @@ export const animeWorlds: AnimeWorld[] = [
       yearEnd: 2014,
     },
     config: {
+      // Opere citate nei riferimenti a capitoli/episodi (`lib/mediaRefs.ts`).
+      sourceLabels: [
+        { id: 'Shippuden', label: { it: 'Shippuden', en: 'Shippuden' } },
+        { id: 'Boruto', label: { it: 'Boruto', en: 'Boruto' } },
+        { id: 'Boruto: NNG', label: { it: 'Boruto: NNG', en: 'Boruto: NNG' } },
+        { id: 'Two Blue Vortex', label: { it: 'Two Blue Vortex', en: 'Two Blue Vortex' } },
+        { id: 'TBV', label: { it: 'TBV', en: 'TBV' } },
+      ],
       ability: {
         term: { it: 'Jutsu', en: 'Jutsu', ja: '術', fr: 'Jutsu', de: 'Jutsu', es: 'Jutsu' },
         // Categorie e nature usano le mappe globali (id noti di Naruto).
@@ -89,9 +97,9 @@ export const animeWorlds: AnimeWorld[] = [
       characterRank: { term: { it: 'Grado ninja', en: 'Ninja rank', ja: '忍の階級', fr: 'Rang ninja', de: 'Ninja-Rang', es: 'Rango ninja' } },
       // Ruoli specifici di Naruto (quelli universali sono già localizzati).
       characterRoles: [
-        { id: 'kage', label: 'Kage' },
-        { id: 'jinchuriki', label: 'Jinchūriki' },
-        { id: 'akatsuki', label: 'Akatsuki' },
+        { id: 'kage', label: { it: 'Kage', en: 'Kage' } },
+        { id: 'jinchuriki', label: { it: 'Jinchūriki', en: 'Jinchūriki' } },
+        { id: 'akatsuki', label: { it: 'Akatsuki', en: 'Akatsuki' } },
       ],
       series: NARUTO_SERIES,
       mapMarkers: [
@@ -284,7 +292,7 @@ export const animeWorlds: AnimeWorld[] = [
           { id: 'paramecia', label: { it: 'Paramisha', en: 'Paramecia' } },
           { id: 'zoan', label: { it: 'Zoo Zoo', en: 'Zoan' } },
           { id: 'logia', label: { it: 'Rogia', en: 'Logia' } },
-          { id: 'haki', label: 'Ambizione (Haki)' },
+          { id: 'haki', label: { it: 'Ambizione (Haki)', en: 'Haki' } },
         ],
       },
       nationTerm: { it: 'Mare / Isola', en: 'Sea / Island', ja: '海 / 島', fr: 'Mer / Île', de: 'Meer / Insel', es: 'Mar / Isla' },
@@ -352,6 +360,14 @@ export const animeWorlds: AnimeWorld[] = [
       yearEnd: 1995,
     },
     config: {
+      // Opere citate nei riferimenti a capitoli/episodi (`lib/mediaRefs.ts`).
+      sourceLabels: [
+        { id: 'DB', label: { it: 'DB', en: 'DB' } },
+        { id: 'DBZ', label: { it: 'DBZ', en: 'DBZ' } },
+        { id: 'DBS', label: { it: 'DBS', en: 'DBS' } },
+        { id: 'DBGT', label: { it: 'DBGT', en: 'DBGT' } },
+        { id: 'DAIMA', label: { it: 'DAIMA', en: 'DAIMA' } },
+      ],
       ability: {
         term: { it: 'Tecniche', en: 'Techniques', ja: '技', fr: 'Techniques', de: 'Techniken', es: 'Técnicas' },
         categoryTerm: { it: 'Tipo', en: 'Type', ja: 'タイプ', fr: 'Type', de: 'Typ', es: 'Tipo' },
@@ -472,6 +488,10 @@ export const animeWorlds: AnimeWorld[] = [
       yearEnd: 2021,
     },
     config: {
+      // Opere citate nei riferimenti a capitoli/episodi (`lib/mediaRefs.ts`).
+      sourceLabels: [
+        { id: 'The Final Chapters', label: { it: 'The Final Chapters', en: 'The Final Chapters' } },
+      ],
       ability: {
         term: { it: 'Giganti & Poteri', en: 'Titans & Powers', ja: '巨人と力', fr: 'Titans & Pouvoirs', de: 'Titanen & Kräfte', es: 'Titanes y poderes' },
         // La "categoria" raggruppa i Nove Giganti, i poteri dei Giganti, il sangue
@@ -568,6 +588,10 @@ export const animeWorlds: AnimeWorld[] = [
       yearEnd: 2016,
     },
     config: {
+      // Opere citate nei riferimenti a capitoli/episodi (`lib/mediaRefs.ts`).
+      sourceLabels: [
+        { id: 'TYBW', label: { it: 'TYBW', en: 'TYBW' } },
+      ],
       ability: {
         term: { it: 'Zanpakutō & Poteri spirituali', en: 'Zanpakutō & Spiritual powers', ja: '斬魄刀と霊力', fr: 'Zanpakutō & Pouvoirs spirituels', de: 'Zanpakutō & Geistige Kräfte', es: 'Zanpakutō y poderes espirituales' },
         // La "categoria" è la FONTE del potere (Zanpakutō, Kidō, Hollow, Quincy,

@@ -267,7 +267,7 @@ export const dragonballCharactersFriezaSaga: Character[] = [
     id: 'char-dbz-guru',
     worldId: 'world-dragonball',
     name: 'Grand Elder Guru',
-    japaneseName: '長老グル',
+    japaneseName: '最長老',
     importance: 'supporting',
     role: ['mentor', 'ally'],
     villageLocationId: 'loc-dbz-namek-guru-house',

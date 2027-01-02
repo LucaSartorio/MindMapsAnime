@@ -368,8 +368,8 @@ export const bleachArcs: StoryArc[] = [
       en: "With Yhwach at the Reiōkyū, the Sternritter left in the Seireitei turn the war around: Giselle turns captains into zombies, Gerard Valkyrie grows into a colossus. Kyōraku frees Aizen and faces Lille Barro; Mayuri defeats Pernida.",
     },
     longDescription: {
-      it: "È la fase più disperata per la Soul Society: Komamura usa il Jinjō Hengen contro Bambietta, Hitsugaya si riprende il Bankai, Kyōraku mostra Karamatsu Shinjū e perde un occhio. Nemu muore proteggendo Mayuri contro il braccio del Re. Intanto Ichigo e i compagni si preparano a salire a Wahrwelt.",
-      en: "It is the Soul Society's most desperate phase: Komamura uses the Jinjō Hengen against Bambietta, Hitsugaya takes back his Bankai, Kyōraku displays Karamatsu Shinjū and loses an eye. Nemu dies protecting Mayuri against the King's arm. Meanwhile Ichigo and his companions prepare to climb to Wahrwelt.",
+      it: "È la fase più disperata per la Soul Society: Komamura usa il Jinka no Jutsu contro Bambietta, Hitsugaya si riprende il Bankai, Kyōraku mostra Karamatsu Shinjū e perde un occhio. Nemu muore proteggendo Mayuri contro il braccio del Re. Intanto Ichigo e i compagni si preparano a salire a Wahrwelt.",
+      en: "It is the Soul Society's most desperate phase: Komamura uses the Jinka no Jutsu against Bambietta, Hitsugaya takes back his Bankai, Kyōraku displays Karamatsu Shinjū and loses an eye. Nemu dies protecting Mayuri against the King's arm. Meanwhile Ichigo and his companions prepare to climb to Wahrwelt.",
     },
     locationIds: ['loc-bl-silbern', 'loc-bl-muken', 'loc-bl-division-7'],
     nationIds: ['nation-bl-soul-society', 'nation-bl-wandenreich'],

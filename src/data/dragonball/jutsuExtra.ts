@@ -87,7 +87,7 @@ export const dragonballJutsuExtra: Jutsu[] = [
   t('death-saucer', 'Death Saucer', 'energy_blast', ['frieza'], {
     it: "La versione di Freezer del Kienzan di Crilin: dischi d'energia taglienti che inseguono il bersaglio. Nello scontro finale su Namecc il disco torna indietro e taglia in due Freezer stesso.",
     en: "Frieza's version of Krillin's Destructo Disc: cutting energy discs that home in on the target. In the final fight on Namek the disc comes back and cuts Frieza himself in two.",
-  }, { longDescription: { it: "Il colpo che si ritorce contro il suo creatore è uno dei momenti più celebri dello scontro su Namecc.", en: "The blow that turns against its creator is one of the most famous moments of the fight on Namek." }, localizedName: { it: 'Kienzan di Freezer', en: 'Death Saucer' }, japaneseName: '気円斬', tags: ['namecc'] }),
+  }, { longDescription: { it: "Il colpo che si ritorce contro il suo creatore è uno dei momenti più celebri dello scontro su Namecc.", en: "The blow that turns against its creator is one of the most famous moments of the fight on Namek." }, localizedName: { it: 'Kienzan di Freezer', en: 'Death Saucer' }, japaneseName: 'デスソーサー', tags: ['namecc'] }),
   /* ============================== ARTI MARZIALI ============================== */
   t('wolf-fang-fist', 'Wolf Fang Fist', 'martial_art', ['yamcha'], {
     it: "La raffica di colpi a mani aperte che imita le zanne di un lupo, firma di Yamcha fin da quando era un predone del deserto. Nel tempo ne sviluppa una versione potenziata, il «Neo Wolf Fang Fist», che sfoggia ai Tornei Tenkaichi.",
@@ -177,7 +177,7 @@ export const dragonballJutsuExtra: Jutsu[] = [
   t('super-saiyan-blue', 'Super Saiyan Blue', 'transformation', ['goku', 'vegeta', 'vegito'], {
     it: "Il Super Saiyan God Super Saiyan: un Super Saiyan con l'aura divina, dai capelli azzurri. Goku e Vegeta lo raggiungono allenandosi con Whis e lo mostrano contro Freezer d'oro ne La resurrezione di F; Vegeth lo usa contro Zamasu fuso.",
     en: "Super Saiyan God Super Saiyan: a Super Saiyan with divine ki, with blue hair. Goku and Vegeta reach it training with Whis and show it against Golden Frieza in Resurrection F; Vegito uses it against Fused Zamasu.",
-  }, { localizedName: { it: 'Super Saiyan Blue', en: 'Super Saiyan Blue' }, japaneseName: '超サイヤ人ゴッド超サイヤ人', tags: ['saiyan', 'trasformazione', 'super'] }),
+  }, { localizedName: { it: 'Super Saiyan Blue', en: 'Super Saiyan Blue' }, japaneseName: '超サイヤ人ブルー', tags: ['saiyan', 'trasformazione', 'super'] }),
   t('super-saiyan-4', 'Super Saiyan 4', 'transformation', ['goku', 'vegeta', 'gogeta'], {
     it: "La forma con pelliccia rossa e coda che unisce il potere dello scimmione al Super Saiyan. In Dragon Ball GT Goku la raggiunge contro Baby, Vegeta grazie al generatore di onde Blutz di Bulma; in DAIMA Goku la sblocca contro Gomah grazie allo stregone Neva.",
     en: "The red-furred form with a tail that merges the Great Ape's power with Super Saiyan. In Dragon Ball GT Goku reaches it against Baby, Vegeta thanks to Bulma's Blutz Wave generator; in DAIMA Goku unlocks it against Gomah thanks to the sorcerer Neva.",

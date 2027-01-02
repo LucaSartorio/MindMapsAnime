@@ -107,7 +107,7 @@ export const dragonballEncyclopediaJutsu: Jutsu[] = [
   j('super-saiyan-blue-evolved', 'Super Saiyan Blue Evolution', 'transformation', ['vegeta'], L(
     "L'evoluzione del Super Saiyan Blue raggiunta da Vegeta nel Torneo del Potere, superando i propri limiti: la sua aura si fa più intensa e scura. È la forma con cui affronta Toppo trasformato in Dio della Distruzione.",
     "The evolution of Super Saiyan Blue Vegeta reaches during the Tournament of Power by breaking his own limits: his aura grows deeper and darker. It is the form he uses against Toppo in his God of Destruction state.",
-  ), { localizedName: L('Super Saiyan Blue Evolution', 'Super Saiyan Blue Evolution'), japaneseName: '超サイヤ人ブルー進化', canonStatus: 'anime_only', tags: ['saiyan', 'torneo-del-potere'] }),
+  ), { localizedName: L('Super Saiyan Blue Evolution', 'Super Saiyan Blue Evolution'), japaneseName: '超サイヤ人ブルー（進化）', canonStatus: 'anime_only', tags: ['saiyan', 'torneo-del-potere'] }),
   j('frieza-forms', "Frieza's Transformations", 'transformation', ['frieza', 'king-cold', 'cooler'], L(
     "La razza di Freezer trattiene il proprio potere in forme compatte. Su Namecc Freezer passa per la seconda forma, cornuta e gigantesca, per la terza, dal cranio allungato, e per la forma finale, liscia e minuta, che può spingere fino al cento per cento. Golden Freezer e Black Freezer arriveranno in Super.",
     "Frieza's race restrains its power in compact forms. On Namek Frieza goes through his second form, horned and huge, his third, with an elongated skull, and his smooth, small final form, which he can push to one hundred percent. Golden Frieza and Black Frieza will come in Super.",

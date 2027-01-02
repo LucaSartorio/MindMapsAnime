@@ -197,7 +197,7 @@ export const hxhCharactersBatch1: Character[] = [
     id: 'char-hxh-uvogin',
     worldId: 'world-hunterxhunter',
     name: 'Uvogin',
-    japaneseName: 'ウヴォーギン',
+    japaneseName: 'ウボォーギン',
     jutsuIds: ['jutsu-hxh-big-bang-impact'],
     importance: 'supporting',
     role: ['antagonist'],

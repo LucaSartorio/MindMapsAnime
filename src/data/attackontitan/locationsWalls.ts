@@ -172,7 +172,7 @@ export const aotLocationsWalls: Location[] = [
     importance: 'main',
     tags: ['wall-maria', 'sud'],
   }),
-  district({ id: 'loc-aot-quinta', name: 'Quinta', it: 'Quinta', ja: 'クインタ区', x: 220, y: 620, nation: 'nation-aot-wall-maria', dir: { it: 'ovest', en: 'west' } }, {
+  district({ id: 'loc-aot-quinta', name: 'Quinta', it: 'Quinta', ja: 'クィンタ区', x: 220, y: 620, nation: 'nation-aot-wall-maria', dir: { it: 'ovest', en: 'west' } }, {
     shortDescription: {
       it: "Il distretto occidentale di Wall Maria, raccontato nei romanzi «La signora crudele della città»: evacuato dopo la caduta di Shiganshina, viene travolto dai Giganti prima che metà della popolazione riesca a fuggire.",
       en: "Wall Maria's western district, told in the light novels 'The Harsh Mistress of the City': evacuated after Shiganshina's fall, it is overrun by Titans before half its population can escape.",
@@ -216,7 +216,7 @@ export const aotLocationsWalls: Location[] = [
     importance: 'minor',
     tags: ['wall-rose', 'ovest'],
   }),
-  district({ id: 'loc-aot-utopia', name: 'Utopia', it: 'Utopia', ja: 'ウトピア区', x: 800, y: 156, nation: 'nation-aot-wall-rose', dir: { it: 'nord', en: 'north' } }, {
+  district({ id: 'loc-aot-utopia', name: 'Utopia', it: 'Utopia', ja: 'ユトピア区', x: 800, y: 156, nation: 'nation-aot-wall-rose', dir: { it: 'nord', en: 'north' } }, {
     shortDescription: {
       it: 'Il distretto settentrionale di Wall Rose, il più a nord dei quattro borghi di confine del muro di mezzo.',
       en: "Wall Rose's northern district, the northernmost of the middle wall's four border towns.",

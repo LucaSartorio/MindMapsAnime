@@ -326,7 +326,7 @@ export const narutoFactionsExtra: Faction[] = [
     worldId: 'world-naruto',
     type: 'group',
     name: 'Ino-Shika-Chō',
-    japaneseName: 'いのシカ蝶',
+    japaneseName: '猪鹿蝶',
     description: {
       it: 'Formazione tri-clan tramandata di generazione in generazione tra i clan Yamanaka, Nara e Akimichi di Konoha. Combinano illusione mentale, cattura d\'ombra ed espansione corporea in una tattica di squadra letale.',
       en: 'Tri-clan formation passed down through generations among the Yamanaka, Nara and Akimichi clans of Konoha. They combine mental illusion, shadow capture and body expansion into a lethal team tactic.',
@@ -374,7 +374,7 @@ export const narutoFactionsExtra: Faction[] = [
     worldId: 'world-naruto',
     type: 'group',
     name: "Pain's Six Paths",
-    japaneseName: '六道の Pain',
+    japaneseName: 'ペイン六道',
     description: {
       it: 'I sei corpi animati da Nagato attraverso il Rinnegan: Deva Path, Asura Path, Human Path, Animal Path, Hungry Ghost Path e Hell Path. Ogni corpo controllava uno dei sei poteri del Rinnegan.',
       en: "The six bodies animated by Nagato through the Rinnegan: Deva Path, Asura Path, Human Path, Animal Path, Hungry Ghost Path and Hell Path. Each body controlled one of the six powers of the Rinnegan.",
@@ -429,7 +429,7 @@ export const narutoFactionsExtra: Faction[] = [
     worldId: 'world-naruto',
     type: 'army',
     name: 'Edo Tensei Army',
-    japaneseName: '穢土転生の軍隊',
+    japaneseName: '穢土転生の軍勢',
     description: {
       it: 'Esercito di shinobi rianimati da Kabuto Yakushi con la tecnica Impure World Reincarnation (Edo Tensei) durante la Quarta Guerra Ninja. Include alcuni dei ninja più potenti della storia.',
       en: "Army of shinobi reanimated by Kabuto Yakushi using the Impure World Reincarnation technique (Edo Tensei) during the Fourth Ninja War. Includes some of the most powerful ninja in history.",

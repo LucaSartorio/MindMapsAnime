@@ -345,7 +345,7 @@ export const aotArcs: StoryArc[] = [
     characterIds: ['char-aot-eren', 'char-aot-mikasa', 'char-aot-armin', 'char-aot-levi', 'char-aot-hange', 'char-aot-jean', 'char-aot-connie', 'char-aot-annie', 'char-aot-reiner', 'char-aot-pieck', 'char-aot-magath', 'char-aot-gabi', 'char-aot-falco', 'char-aot-zeke', 'char-aot-floch', 'char-aot-kiyomi', 'char-aot-onyankopon', 'char-aot-yelena', 'char-aot-shadis', 'char-aot-ymir-fritz', 'char-aot-historia', 'char-aot-ksaver'],
     factionIds: ['faction-aot-alliance', 'faction-aot-yeagerists', 'faction-aot-azumabito'],
     mangaChapters: ['123-139'],
-    animeEpisodes: ['~ep. 82-87', 'The Final Chapters 1-2'],
+    animeEpisodes: ['~ep. 82-87', 'The Final Chapters Part 1-2'],
     canon: 'canon',
     tags: ['boato', 'alleanza', 'finale'],
   }),

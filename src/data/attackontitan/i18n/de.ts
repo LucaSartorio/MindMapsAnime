@@ -6,6 +6,7 @@ import type { TranslationOverlay } from '@/data/shared/translations';
  * il merge successivo riscrive il file ordinato senza perderle.
  */
 const de: TranslationOverlay = {
+  "world.config.sourceLabels[The Final Chapters].label": "The Final Chapters",
   "world.config.ability.categories[nine_titans].label": "Die Neun Titanen",
   "world.config.ability.categories[titan_power].label": "Titanenkräfte",
   "world.config.ability.categories[royal_blood].label": "Königliches Blut & Gründertitan",
@@ -179,7 +180,7 @@ const de: TranslationOverlay = {
   "locations[loc-aot-shiganshina].shortDescription": "Der südlichste Bezirk von Mauer Maria, Heimatstadt von Eren, Mikasa und Armin: Hier fällt 845 die erste Mauer, und hierher kehrt die Menschheit 850 zurück, um sie zurückzuerobern. Doppelklick, um einzutreten.",
   "locations[loc-aot-shiganshina].longDescription": "Gerade weil Titanen von großen Menschenansammlungen angezogen werden, ragen die Bezirke wie Köder aus den Mauern hervor, damit sich die Verteidigung auf wenige Punkte konzentrieren lässt. Shiganshina ist das erste Ziel des Kolossalen Titanen. Fünf Jahre später entdeckt der Aufklärungstrupp im Keller des Hauses der Familie Jäger die Wahrheit über die Welt; 854 ist die Stadt erneut ein Schlachtfeld, als Marley angreift und Zeke schreit.",
   "locations[loc-aot-quinta].localizedName": "Bezirk Quinta",
-  "locations[loc-aot-quinta].nameLocal": "クインタ区",
+  "locations[loc-aot-quinta].nameLocal": "クィンタ区",
   "locations[loc-aot-quinta].shortDescription": "Der westliche Bezirk von Mauer Maria, von dem die Light Novels „The Harsh Mistress of the City“ erzählen: Nach dem Fall von Shiganshina evakuiert, wird er von Titanen überrannt, bevor die Hälfte der Bevölkerung entkommen kann.",
   "locations[loc-aot-trost].localizedName": "Bezirk Trost",
   "locations[loc-aot-trost].nameLocal": "トロスト区",
@@ -193,7 +194,7 @@ const de: TranslationOverlay = {
   "locations[loc-aot-krolva].shortDescription": "Der westliche Bezirk von Mauer Rose, eine der vier befestigten Städte, die aus der Mauer hervorragen, um die Titanen anzulocken und abzuwehren.",
   "locations[loc-aot-krolva].longDescription": "Der westliche Bezirk von Mauer Rose ist eine der vier Städte, die die Himmelsrichtungen der mittleren Mauer markieren, zusammen mit Trost im Süden, Karanes im Osten und Utopia im Norden. Auf derselben westlichen Linie liegen Quinta in Mauer Maria und Yarckel in Mauer Sina. Nach dem Fall von Mauer Maria 845 wird er zu einer der äußeren Grenzen der Menschheit; 854 lässt das Grollen der Erde seine Mauern zusammen mit ganz Mauer Rose zerbröckeln.",
   "locations[loc-aot-utopia].localizedName": "Bezirk Utopia",
-  "locations[loc-aot-utopia].nameLocal": "ウトピア区",
+  "locations[loc-aot-utopia].nameLocal": "ユトピア区",
   "locations[loc-aot-utopia].shortDescription": "Der nördliche Bezirk von Mauer Rose, die nördlichste der vier Grenzstädte der mittleren Mauer.",
   "locations[loc-aot-utopia].longDescription": "Der nördlichste Bezirk von Mauer Rose, gegenüber von Trost, ist eine Bergbaustadt: Der illustrierte Führer zu den Mauerstädten erwähnt ihre Minen und ein berühmtes Gasthaus. Auf derselben Nordachse, jenseits der inneren Mauer, liegt Orvud, der nördliche Bezirk von Mauer Sina. Nach 845 findet sich auch Utopia an der neuen Front der Menschheit wieder; 854 bringt das Grollen der Erde seine Mauern zum Einsturz.",
   "locations[loc-aot-stohess].localizedName": "Bezirk Stohess",
@@ -362,7 +363,9 @@ const de: TranslationOverlay = {
   "characters[char-aot-eren].transformations[eren-attack].description": "Der 15 Meter große Titan mit langen Haaren und gefletschten Zähnen, mit dem er in Trost kämpft: wendig, instinktgetrieben und fähig, die Erinnerungen künftiger Träger zu sehen.",
   "characters[char-aot-eren].transformations[eren-attack].localizedName": "Angriffstitan",
   "characters[char-aot-eren].transformations[eren-hardening].description": "Nachdem er in der Reiss-Kapelle das „Rüstung“-Serum getrunken hat, erlernt Eren die Verhärtung: Er versiegelt Shiganshina und überzieht Fäuste und Körper mit Kristall.",
+  "characters[char-aot-eren].transformations[eren-hardening].localizedName": "Gehärteter Angriffstitan",
   "characters[char-aot-eren].transformations[eren-war-hammer].description": "Indem er in Liberio Lara Tybur verschlingt, erbt er den Kriegshammer: Er erschafft aus dem Boden Speere, Spieße und Waffen aus verhärtetem Material.",
+  "characters[char-aot-eren].transformations[eren-war-hammer].localizedName": "Angriffs- und Kriegshammertitan",
   "characters[char-aot-eren].transformations[eren-founder].description": "Der riesige, kilometerhohe skelettartige Titan, mit dem er beim Grollen der Erde Millionen Kolossaler Titanen anführt.",
   "characters[char-aot-eren].transformations[eren-founder].localizedName": "Gründertitan (Form beim Grollen der Erde)",
   "characters[char-aot-mikasa].relationships[0].label": "Der, der sie gerettet hat und den sie liebt",

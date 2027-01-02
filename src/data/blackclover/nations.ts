@@ -135,7 +135,7 @@ export const blackcloverNations: Nation[] = [
     worldId: 'world-blackclover',
     name: 'Elysia',
     localizedName: { it: 'Elysia', en: 'Elysia' },
-    japaneseName: 'エリシア',
+    japaneseName: 'エリュシア',
     type: 'neutral_land',
     description: {
       it: "Il villaggio nascosto dove vivono gli elfi tornati in vita dopo la Reincarnazione: un rifugio neutrale, fuori dai confini dei quattro regni.",
