@@ -52,17 +52,26 @@ await test('silence is noticed; a slow file has no other limit; without a new by
 await test('stopped and started again: only the missing bytes are asked for', async () => {
   let n = 0;
   control.body = () => (++n === 1 ? { after: 2_000_000, how: 'cut' } : { after: 0, how: 'cut' });
-  await rejects(() => store.download('r/video.mp4', file, digest), /the same command goes on from there/, StoreError);
-  assert.equal(readFileSync(partial).length, 2_000_000);
-  calm();
+  // Il socket può perdere parte dei byte ancora nel buffer quando viene chiuso.
+  // Verifichiamo il prefisso realmente persistito e la ripresa da quel byte,
+  // non quanti byte il server ha tentato di scrivere prima del taglio.
+  try {
+    await rejects(() => store.download('r/video.mp4', file, digest), /the same command goes on from there/, StoreError);
+  } finally {
+    calm();
+  }
+  const persisted = readFileSync(partial);
+  assert.ok(persisted.length > 0 && persisted.length <= 2_000_000, 'a nonempty partial prefix was saved');
+  assert.deepEqual(persisted, video.subarray(0, persisted.length), 'the persisted bytes are the actual prefix');
   const heard: number[] = [];
   await store.download('r/video.mp4', file, digest, (b) => heard.push(b));
-  assert.equal(heard[0], 2_000_000);
+  assert.equal(heard[0], persisted.length);
   assert.equal(sha256(readFileSync(file)), digest);
   assert.equal(seen.length, 1);
 });
 await test('a damaged part starts again once; a store that holds another file is refused', async () => {
-  rmSync(file);
+  calm();
+  rmSync(file, { force: true });
   writeFileSync(partial, 'something else');
   await store.download('r/video.mp4', file, digest);
   assert.equal(sha256(readFileSync(file)), digest);
