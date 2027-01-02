@@ -477,6 +477,11 @@ async function main() {
     assert.equal(endSentence('Elenco:'), 'Elenco.');
     // Tedesco: ordinali e virgolette „…“.
     assert.deepEqual(splitSentences('Hauptmann der 4. Division und Heilerin. Sie stirbt.'), ['Hauptmann der 4. Division und Heilerin.', 'Sie stirbt.']);
+    assert.deepEqual(splitSentences('Die erste Mission von Team 7. Dort wird Zabuza besiegt.'), ['Die erste Mission von Team 7.', 'Dort wird Zabuza besiegt.']);
+    assert.deepEqual(splitSentences('Die 4. Division heilt. Sie ist schnell.'), ['Die 4. Division heilt.', 'Sie ist schnell.']);
+    // Una parola giapponese citata non rende "giapponese" un testo latino.
+    assert.equal(isCjk("The vial labelled 'Armor Braun' (ヨロイ・ブラウン) in Rod Reiss's bag"), false);
+    assert.equal(composeDescription('The vial (ヨロイ) of Rod. It hardens the skin.', { long: 'See the map.', short: 'Map.' }), 'The vial (ヨロイ) of Rod. It hardens the skin. See the map.');
     assert.deepEqual(splitSentences('Er sagt: „Lauf. Sofort.“ Dann fällt er.'), ['Er sagt: „Lauf. Sofort.“', 'Dann fällt er.']);
     // Giapponese: 。 chiude senza spazio, mai dentro 「…」; limite di lunghezza ridotto.
     assert.deepEqual(splitSentences('海賊王を目指す少年。「行くぞ。今だ」と叫ぶ。'), ['海賊王を目指す少年。', '「行くぞ。今だ」と叫ぶ。']);

@@ -49,7 +49,7 @@ export function DirectoryPage({
     const sorted = [...seoLocations(dataset)].sort(
       (a, b) =>
         (nationOrder.get(a.nationId ?? '') ?? 1e6) - (nationOrder.get(b.nationId ?? '') ?? 1e6) ||
-        getEntityDisplayName(a, locale).localeCompare(getEntityDisplayName(b, locale)),
+        getEntityDisplayName(a, locale).localeCompare(getEntityDisplayName(b, locale), locale),
     );
     const slice = sorted.slice((page - 1) * DIRECTORY_PAGE_SIZE, page * DIRECTORY_PAGE_SIZE);
     const groups = new Map<string, typeof slice>();

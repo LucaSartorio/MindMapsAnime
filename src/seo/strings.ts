@@ -113,6 +113,12 @@ function subMapList(names: string[]): string {
 /** Elementi non vuoti (i conteggi a zero spariscono dalla frase). */
 const parts = (...xs: (string | false | 0)[]) => xs.filter((x): x is string => !!x);
 
+/**
+ * Titolo di mondo molto lungo (es. "Meine Wiedergeburt als Schleim in einer anderen Welt", 53 caratteri): i template
+ * usano una variante breve, altrimenti il title supererebbe `SITE.titleMaxLength`.
+ */
+const isLong = (w: string) => w.length > 40;
+
 export const SEO_STRINGS: Record<SeoLocale, SeoStrings> = {
   it: {
     home: {
@@ -581,7 +587,7 @@ export const SEO_STRINGS: Record<SeoLocale, SeoStrings> = {
       map: 'Interaktive Karte',
     },
     page: (n) => `Seite ${n}`,
-    world: (w) => `Interaktive Karte von ${w}: Orte, Charaktere und Reisen`,
+    world: (w) => (isLong(w) ? `${w}: interaktive Karte` : `Interaktive Karte von ${w}: Orte, Charaktere und Reisen`),
     worldDesc: (w, f) =>
       `Interaktive Karte von ${w}${f.regions.length ? ` — ${f.regions.join(', ')}${f.moreRegions ? ' und mehr' : ''}` : ''}: ${joinList(
         parts(`${f.places} Orte`, `${f.characters} Charaktere`, f.arcs > 0 && `${f.arcs} Handlungsbögen`, f.journeys > 0 && `${f.journeys} Reisen`),
@@ -589,22 +595,23 @@ export const SEO_STRINGS: Record<SeoLocale, SeoStrings> = {
       )}.`,
     worldSoon: (w) => `${w} — interaktive Karte demnächst`,
     worldSoonDesc: (w) => `Die interaktive Karte von ${w} ist auf AniMapVerse in Vorbereitung.`,
-    map: (w, p) => `Karte von ${w}: interaktive Weltkarte mit ${p} Orten`,
+    map: (w, p) => (isLong(w) ? `${w}: Weltkarte mit ${p} Orten` : `Karte von ${w}: interaktive Weltkarte mit ${p} Orten`),
     mapDesc: (w, f) =>
       `Interaktive Weltkarte von ${w}${f.subMaps.length ? ` mit ${f.subMaps.length === 1 ? '1 Unterkarte' : `${f.subMaps.length} Unterkarten`}${subMapList(f.subMaps)}` : ''}: ${f.places} Orte und ${f.journeys} Reisen der Charaktere zum Verfolgen.`,
-    characters: (w) => `Charaktere aus ${w}: Profile, Orte und Handlungsbögen`,
+    characters: (w) => (isLong(w) ? `Charaktere aus ${w}: alle Profile` : `Charaktere aus ${w}: Profile, Orte und Handlungsbögen`),
     charactersDesc: (w, n) =>
       `Alle ${n} Charaktere aus ${w} auf AniMapVerse: Rollen, Zugehörigkeiten, verbundene Orte, Handlungsbögen und Reisen auf der interaktiven Karte.`,
     locations: (w) => `Orte aus ${w} auf der interaktiven Karte`,
     locationsDesc: (w, n) =>
       `Alle ${n} Orte aus ${w} — Dörfer, Städte, Regionen und Schauplätze — mit ihrer Geschichte und ihrer Position auf der interaktiven Karte.`,
     // Niente toLowerCase: in tedesco i sostantivi restano maiuscoli.
-    factions: (w, t) => `${t} in ${w}: Mitglieder, Orte und Handlungsbögen`,
+    factions: (w, t) => (isLong(w) ? `${t} in ${w}` : `${t} in ${w}: Mitglieder, Orte und Handlungsbögen`),
     factionsDesc: (w, t, n) =>
-      `${t} in ${w}, ${n} Einträge: Anführer, Mitglieder, Gebiete und die Handlungsbögen, in denen sie vorkommen, verknüpft mit der interaktiven Karte.`,
-    arcs: (w, n) => `${w}-Arcs in der richtigen Reihenfolge: alle ${n} Handlungsbögen`,
+      `${t} in ${w}, ${n} Einträge: Anführer, Mitglieder, Gebiete und ${isLong(w) ? 'Handlungsbögen' : 'die Handlungsbögen, in denen sie vorkommen'}, verknüpft mit der interaktiven Karte.`,
+    arcs: (w, n) =>
+      isLong(w) ? `${w}: alle ${n} Handlungsbögen` : `${w}-Arcs in der richtigen Reihenfolge: alle ${n} Handlungsbögen`,
     arcsDesc: (w, n, m) =>
-      `Alle ${n} Handlungsbögen von ${w} in chronologischer Reihenfolge${m.chapters || m.episodes ? `, mit ${joinList(parts(m.chapters && 'Manga-Kapiteln', m.episodes && 'Anime-Folgen'), 'und')}` : ''}: Ereignisse, Charaktere und Orte jedes Handlungsbogens.`,
+      `Alle ${n} Handlungsbögen von ${w} in chronologischer Reihenfolge${m.chapters || m.episodes ? `, mit ${joinList(parts(m.chapters && 'Manga-Kapiteln', m.episodes && 'Anime-Folgen'), 'und')}` : ''}: ${isLong(w) ? 'Ereignisse und Orte' : 'Ereignisse, Charaktere und Orte jedes Handlungsbogens'}.`,
     journeys: (w) => `Reisen der Charaktere aus ${w} auf der Karte`,
     journeysDesc: (w, n) =>
       `${n} Reisen aus ${w} Station für Station: Folge den Wegen der Hauptfiguren durch ihre Welt auf der interaktiven Karte.`,
@@ -613,7 +620,7 @@ export const SEO_STRINGS: Record<SeoLocale, SeoStrings> = {
     regions: (w) => `Regionen und Gebiete in ${w}`,
     regionsDesc: (w, n) =>
       `Die ${n} Regionen und Gebiete der Welt von ${w}, mit den Orten, die dort liegen, und ihrer Position auf der interaktiven Karte.`,
-    timeline: (w) => `Zeitleiste von ${w}: alle Ereignisse der Reihe nach`,
+    timeline: (w) => (isLong(w) ? `${w}: Zeitleiste der Ereignisse` : `Zeitleiste von ${w}: alle Ereignisse der Reihe nach`),
     timelineDesc: (w, n) =>
       `Die Zeitleiste von ${w} in ${n} Ereignissen: wo und wann sie stattfinden, mit den zugehörigen Handlungsbögen und Orten auf der interaktiven Karte.`,
     character: (name, w, j) =>
@@ -633,9 +640,8 @@ export const SEO_STRINGS: Record<SeoLocale, SeoStrings> = {
     abilityTail: (name, w) => `Wer ${name} einsetzt und mit welchen Charakteren und Fraktionen aus ${w} eine Verbindung besteht.`,
     region: (name, w) => `${name} — Region in ${w}: Orte und Karte`,
     regionTail: (name, w) => `${name}: Orte, Fraktionen und Handlungsbögen auf der interaktiven Karte von ${w}.`,
-    // Titolo del mondo molto lungo (in tedesco anche oltre 50 caratteri): si rinuncia a «Karte» per lasciare spazio al
-    // tipo, che distingue pagine omonime (es. regione e fazione).
-    entityCompact: (name, w) => (w.length > 40 ? `${name} — ${w}` : `${name} — Karte: ${w}`),
+    // Titolo del mondo molto lungo: si rinuncia a «Karte» per lasciare spazio al tipo, che distingue pagine omonime (es. regione e fazione).
+    entityCompact: (name, w) => (isLong(w) ? `${name} — ${w}` : `${name} — Karte: ${w}`),
     shortTail: (w) => `Auf der interaktiven Karte von ${w}.`,
   },
   // Giapponese: nessuno spazio fra le parole, punteggiatura 、。（）, stile 体言止め / である.

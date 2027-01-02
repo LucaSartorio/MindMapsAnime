@@ -2448,7 +2448,7 @@ const ja: TranslationOverlay = {
   "characters[char-op-surume].shortDescription": "深海に住む巨大なクラーケン。ルフィの覇気で手懐けられ、魚人島へ下る船を引く役目を担った。",
   "characters[char-op-wadatsumi].shortDescription": "巨大なフグの魚人。ホーディ・ジョーンズやバンダー・デッケンの海賊に仕えていたが、根は優しい。",
   "characters[char-op-pierre].relationships[0].label": "忠実な乗り物",
-  "characters[char-op-pierre].shortDescription": "ガン・フォールの相棒の鳥。ウマウマの実（モデル：天馬）を食べたため、翼を持つ馬に変身できる……ただし滑稽な姿になる。",
+  "characters[char-op-pierre].shortDescription": "ガン・フォールの相棒の鳥。ウマウマの実（モデル：天馬）を食べたため、翼を持つ馬に変身できるが、その姿は滑稽である。",
   "characters[char-op-nola].shortDescription": "400歳になるアッパーヤードの大蛇。シャンディアの戦士カルガラの友で、シャンドラの黄金の鐘の伝説と結びついている。",
   "characters[char-op-yokozuna].shortDescription": "海列車の線路に住む、相撲好きの巨大なカエル。麦わらの一味がエニエス・ロビーへ向かうのを助けた。",
   "characters[char-op-shyarly].relationships[0].label": "妹",

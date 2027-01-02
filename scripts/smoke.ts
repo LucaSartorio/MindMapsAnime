@@ -1117,6 +1117,27 @@ async function main() {
       await lctx.close();
     }
 
+    // Browser giapponese: l'ordinamento dei nomi deve seguire la lingua della PAGINA, non quella del browser, o server e
+    // client producono liste diverse (errori di idratazione React, invisibili con un browser inglese).
+    {
+      const jctx = await browser.newContext({ viewport: { width: 1280, height: 800 }, locale: 'ja-JP' });
+      const bad: string[] = [];
+      for (const path of ['/jp/naruto/map', '/jp/naruto/characters', '/jp/naruto/locations', '/jp/naruto/abilities', '/it/naruto/map']) {
+        const jp = await jctx.newPage();
+        const errors: string[] = [];
+        jp.on('pageerror', (e) => errors.push(e.message));
+        jp.on('console', (m) => {
+          if (m.type() === 'error' && /hydrat|Minified React error #(418|422|423|425)/i.test(m.text())) errors.push(m.text());
+        });
+        await jp.goto(`${BASE}${path}`, { waitUntil: 'networkidle', timeout: 30_000 });
+        if (errors.length) bad.push(`${path}: ${errors[0].slice(0, 120)}`);
+        await jp.close();
+      }
+      if (bad.length) failures += 1;
+      console.log(`${bad.length ? '✗' : '✓'} browser ja-JP: nessun errore di idratazione sulle liste ordinate ${bad.join(' · ')}`);
+      await jctx.close();
+    }
+
     // «Home» nella barra in basso (mobile) dalla home già aperta, anche da `#multiverse-heading` o dopo aver scorso:
     // torna in cima, in tutte le lingue con URL. L'apertura di una scheda non sposta la pagina (scenario 320 px).
     {

@@ -58,13 +58,21 @@ const CLOSERS = /["'»”“’‘)\]」』）]/;
  * Testo giapponese: le frasi si chiudono con 。！？ SENZA spazio e si uniscono senza spazio; ogni carattere occupa
  * nello snippet circa il doppio di una lettera latina, quindi i limiti di lunghezza scendono a `DESCRIPTION_SOFT_MAX_CJK`.
  */
-const CJK = /[\u3040-\u30ff\u3400-\u9fff]/;
-export const isCjk = (text: string) => CJK.test(text);
+const CJK_CHARS = /[\u3040-\u30ff\u3400-\u9fff]/g;
+const LATIN_CHARS = /\p{Script=Latin}/gu;
+/** Vero solo se il testo è in prevalenza giapponese: una parola citata in un testo latino ("ヨロイ") non lo rende tale. */
+export const isCjk = (text: string) =>
+  (text.match(CJK_CHARS)?.length ?? 0) > (text.match(LATIN_CHARS)?.length ?? 0);
 /** Lunghezza massima accettata per un testo giapponese. */
 export const DESCRIPTION_SOFT_MAX_CJK = 120;
 
-/** Testo tedesco: gli ordinali hanno il punto ("der 4. Division"), che non chiude la frase. */
+/**
+ * Testo tedesco: gli ordinali hanno il punto ("der 4. Division"), che non chiude la frase. Dopo un sostantivo
+ * (sempre maiuscolo: "Team 7.", "Universum 10.") il numero è invece un cardinale e il punto chiude.
+ */
 const GERMAN = /(?<!\p{L})(?:und|der|dem|das|zum|zur|ein|eine|einer|wird|ist)(?!\p{L})/u;
+
+const GERMAN_NOUN_NUMBER = /(?<!\p{L})(?!(?:Der|Die|Das|Dem|Den|Des|Am|Im|Zum|Zur|Beim|Vom|Ein|Eine|Seit|Ab)\s)\p{Lu}[\p{L}-]*\s\d{1,3}$/u;
 
 const clean = (text: string) => text.replace(/\s+/g, ' ').trim();
 
@@ -76,7 +84,7 @@ function isSentenceDot(text: string, i: number): boolean {
   // testo (non "people's." né "11e.").
   if (/(^|\s)\p{L}$/u.test(before)) return false;
   if (ABBREVIATIONS.has(word.toLowerCase())) return false;
-  if (/(?<![\p{L}\p{N}])\d{1,3}$/u.test(before) && GERMAN.test(text)) return false;
+  if (/(?<![\p{L}\p{N}])\d{1,3}$/u.test(before) && GERMAN.test(text) && !GERMAN_NOUN_NUMBER.test(before)) return false;
   if (/\p{L}\.\p{L}$/u.test(word)) return false; // "e.g", "U.S"
   return true;
 }

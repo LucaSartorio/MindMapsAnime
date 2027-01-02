@@ -75,6 +75,7 @@ export function CharactersPage({ dataset, resolved }: CharactersPageProps) {
     return Array.from(present).sort((a, b) =>
       getCharacterRaceLabel(dataset.world, a, locale).localeCompare(
         getCharacterRaceLabel(dataset.world, b, locale),
+        locale,
       ),
     );
   }, [dataset.characters, dataset.world, locale]);
@@ -99,7 +100,7 @@ export function CharactersPage({ dataset, resolved }: CharactersPageProps) {
           return false;
         return true;
       })
-      .sort((a, b) => getEntityDisplayName(a, locale).localeCompare(getEntityDisplayName(b, locale)));
+      .sort((a, b) => getEntityDisplayName(a, locale).localeCompare(getEntityDisplayName(b, locale), locale));
   }, [dataset, filters, deferredQuery, filterVillage, filterRank, filterRace, locale]);
 
   /** Vetrina iniziale: i sei "main" più rappresentativi (filtrati per serie,
