@@ -9,7 +9,7 @@ import { costBook, monthlyReport, NOT_KNOWN, PRICES } from '../cloud/costs';
 import { findings, MONITOR, type Facts, type Finding, type SlotFacts } from '../cloud/monitor/checks';
 import { lastRuns, WATCHED } from '../cloud/monitor/github';
 import { Monitor, monitorName, watchMarkdown, type Daily, type MonitorState } from '../cloud/monitor/monitor';
-import { advance, annotation, keyOf, NOTICES, noticeText, type Entry } from '../cloud/monitor/notices';
+import { advance, annotation, awaitingRepositoryState, keyOf, NOTICES, noticeText, type Entry } from '../cloud/monitor/notices';
 import type { SlotRecord, TickReport } from '../cloud/orchestrate';
 import type { PublishingState } from '../cloud/publish/publisher';
 import { slotOf } from '../cloud/schedule';
@@ -112,6 +112,42 @@ const walk = (list: [hours: number, found: Finding[]][]) => {
     return r.due.map((d) => `${d.reason} ${d.level}`).join() + r.resolved.map((x) => `resolved ${x.code}`).join();
   });
 };
+await test('a pending repository history entry is not notified until the follow window ends', () => {
+  const blocked = findings(facts({ now: at('07:45'), slots: [slot({ status: 'ready' }, { status: 'blocked', detail: 'the video is not in history.json: its receipts could not be applied (was it queued?)' })] }));
+  assert.equal(blocked.length, 1);
+  assert.equal(awaitingRepositoryState(blocked[0]), true);
+  const first = advance({}, blocked, at('07:45'), awaitingRepositoryState);
+  assert.equal(first.due.length, 0);
+  assert.equal(first.entries[keyOf(blocked[0])].notifiedAt, null);
+  const recovered = advance(first.entries, [], at('07:50'));
+  assert.equal(recovered.due.length, 0);
+  assert.equal(recovered.resolved.length, 1);
+  const timeout = advance(first.entries, blocked, at('08:00'));
+  assert.equal(timeout.due.length, 1);
+  assert.equal(timeout.due[0].level, 'critical');
+  for (const detail of ['the slot is already used by another video; the video is not in history.json: its receipts could not be applied (was it queued?)', 'history.json says failed, not rendered', 'provider refused']) {
+    const [hard] = findings(facts({ now: at('07:45'), slots: [slot({ status: 'ready' }, { status: 'blocked', detail })] }));
+    assert.equal(awaitingRepositoryState(hard), false, detail);
+    assert.equal(advance({}, [hard], at('07:45'), awaitingRepositoryState).due.length, 1);
+  }
+  const missed = findings(facts({ now: at('08:45'), slots: [slot({ status: 'ready' }, { status: 'missed' })] }));
+  assert.equal(advance({}, missed, at('08:45'), awaitingRepositoryState).due.length, 1);
+});
+await test('a stale selection already queued during repository persistence is deferred, not a real duplicate post', () => {
+  const alert = `${DAY}-evening: the selected content is refused: duplicate: ${RENDER} is already queued (0121-video.json)`;
+  const found = findings(facts({ tick: { alerts: [alert], publishing: null } }));
+  assert.equal(found.length, 1);
+  assert.equal(awaitingRepositoryState(found[0]), true);
+  const first = advance({}, found, at('07:00'), awaitingRepositoryState);
+  assert.equal(first.due.length, 0);
+  assert.equal(advance(first.entries, [], at('07:05')).due.length, 0);
+  assert.equal(advance(first.entries, found, at('07:15')).due.length, 1);
+  const actual = findings(facts({ slots: [slot({ status: 'ready' }, { status: 'scheduled', alerted: ['two-tiktok'] })] }));
+  assert.equal(awaitingRepositoryState(actual[0]), false);
+  assert.equal(advance({}, actual, at('07:00'), awaitingRepositoryState).due.length, 1);
+  const unrelated = findings(facts({ tick: { alerts: [`${alert}; invalid data`], publishing: null } }));
+  assert.equal(awaitingRepositoryState(unrelated[0]), false);
+});
 await test('once, then worse after a day, then once a day, then every three days', () => {
   assert.deepEqual(walk([[0, [F]], [1, [F]], [23, [F]], [24, [F]], [30, [F]], [48, [F]], [73, [F]], [96, [F]], [121, [F]]]), ['new warning', '', '', 'worse critical', '', 'still open critical', '', '', 'still open critical']);
 });
