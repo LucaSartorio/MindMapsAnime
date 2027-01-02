@@ -48,8 +48,8 @@ file and explain the delta in the PR. A growth warning needs a quality check of 
 6. Classify every candidate cause as confirmed / highly probable / possible / refuted / not verifiable, with
    evidence. Ranking loss with stable indexing and no site change points to quality signals, not to a bug: fix by
    improving or consolidating content, never by lowering thresholds or rewriting templates for length.
-Delegate: lab/field performance → `qa-performance-engineer`; data enrichment → `anime-data-curator`
-(`/enrich-anime-world`); CI or Vercel settings → `security-devops` (read-only review).
+Hand back to the orchestrator (you cannot spawn agents): lab/field performance → `qa-performance-engineer`; data
+enrichment → `anime-data-curator` (`/enrich-anime-world`); CI or Vercel settings → `security-devops` (read-only).
 
 ## Output contract
 ```

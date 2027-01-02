@@ -2,8 +2,8 @@
 
 Owner: `qa-performance-engineer` (no dedicated agent). The main session runs it and hands over paths and findings.
 
-- **Matrix**: widths 320, 390, 430, 768, 1440, 3440 + mobile landscape; themes: dark now, light + system once M2
-  adds them, every comparison in each; a sample of the 6 locales (it, en, plus de for long strings and ja for CJK).
+- **Matrix**: widths 320, 390, 430, 768, 1440, 3440 + mobile landscape; themes: light and dark (plus the
+  `system` setting), every comparison in both; a sample of the 6 locales (it, en, plus de for long strings and ja for CJK).
 - **Coverage today**: `scripts/smoke.ts` covers 320/390/412/768/1366; 1440 only for header and WorldSwitcher. Full
   page 1440, 430, 3440, landscape and the light theme: use the helpers in `docs/redesign-v15/baseline/helpers/` (README:
   procedure, env; `shots-scroll.cjs` for long pages); outputs stay in the scratchpad. A new npm script is a proposal,
