@@ -9,7 +9,7 @@ import { costBook, monthlyReport, NOT_KNOWN, PRICES } from '../cloud/costs';
 import { findings, MONITOR, type Facts, type Finding, type SlotFacts } from '../cloud/monitor/checks';
 import { lastRuns, WATCHED } from '../cloud/monitor/github';
 import { Monitor, monitorName, watchMarkdown, type Daily, type MonitorState } from '../cloud/monitor/monitor';
-import { advance, annotation, keyOf, NOTICES, noticeText, type Entry } from '../cloud/monitor/notices';
+import { advance, annotation, awaitingHistory, keyOf, NOTICES, noticeText, type Entry } from '../cloud/monitor/notices';
 import type { SlotRecord, TickReport } from '../cloud/orchestrate';
 import type { PublishingState } from '../cloud/publish/publisher';
 import { slotOf } from '../cloud/schedule';
@@ -112,6 +112,27 @@ const walk = (list: [hours: number, found: Finding[]][]) => {
     return r.due.map((d) => `${d.reason} ${d.level}`).join() + r.resolved.map((x) => `resolved ${x.code}`).join();
   });
 };
+await test('a pending repository history entry is not notified until the follow window ends', () => {
+  const blocked = findings(facts({ now: at('07:45'), slots: [slot({ status: 'ready' }, { status: 'blocked', detail: 'the video is not in history.json: its receipts could not be applied (was it queued?)' })] }));
+  assert.equal(blocked.length, 1);
+  assert.equal(awaitingHistory(blocked[0]), true);
+  const first = advance({}, blocked, at('07:45'), awaitingHistory);
+  assert.equal(first.due.length, 0);
+  assert.equal(first.entries[keyOf(blocked[0])].notifiedAt, null);
+  const recovered = advance(first.entries, [], at('07:50'));
+  assert.equal(recovered.due.length, 0);
+  assert.equal(recovered.resolved.length, 1);
+  const timeout = advance(first.entries, blocked, at('08:00'));
+  assert.equal(timeout.due.length, 1);
+  assert.equal(timeout.due[0].level, 'critical');
+  for (const detail of ['the slot is already used by another video; the video is not in history.json: its receipts could not be applied (was it queued?)', 'history.json says failed, not rendered', 'provider refused']) {
+    const [hard] = findings(facts({ now: at('07:45'), slots: [slot({ status: 'ready' }, { status: 'blocked', detail })] }));
+    assert.equal(awaitingHistory(hard), false, detail);
+    assert.equal(advance({}, [hard], at('07:45'), awaitingHistory).due.length, 1);
+  }
+  const missed = findings(facts({ now: at('08:45'), slots: [slot({ status: 'ready' }, { status: 'missed' })] }));
+  assert.equal(advance({}, missed, at('08:45'), awaitingHistory).due.length, 1);
+});
 await test('once, then worse after a day, then once a day, then every three days', () => {
   assert.deepEqual(walk([[0, [F]], [1, [F]], [23, [F]], [24, [F]], [30, [F]], [48, [F]], [73, [F]], [96, [F]], [121, [F]]]), ['new warning', '', '', 'worse critical', '', 'still open critical', '', '', 'still open critical']);
 });

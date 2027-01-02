@@ -5,10 +5,10 @@ import { status } from '../cloud/deploy';
 import { cloudFromEnv, GoogleCloud } from '../cloud/google';
 import { lastRuns } from '../cloud/monitor/github';
 import { Monitor, watchMarkdown, type Watch } from '../cloud/monitor/monitor';
-import { annotation, noticeText, type Notice } from '../cloud/monitor/notices';
+import { annotation, awaitingHistory, noticeText, type Notice } from '../cloud/monitor/notices';
 import { Batches } from '../cloud/batch';
 import { follow } from '../cloud/follow';
-import { Orchestrator, OtherImageError, RUN_MODES, type RunMode, type TickReport } from '../cloud/orchestrate';
+import { Orchestrator, OtherImageError, REPOSITORY, RUN_MODES, type RunMode, type TickReport } from '../cloud/orchestrate';
 import { Briefs } from '../cloud/publish/briefs';
 import { MetricoolApi } from '../cloud/publish/metricool';
 import { exportReceipts, Publisher, PUBLISHERS, type PublisherName } from '../cloud/publish/publisher';
@@ -128,6 +128,14 @@ async function main(): Promise<void> {
     const fresh = spawnSync('bash', [path.join(ENGINE_DIR, 'cloud/infra/refresh-state.sh')], { encoding: 'utf8', timeout: 120_000 });
     say(fresh.status === 0 ? fresh.stdout.trim() : `the state of the repository could not be read again, the one of before is used: ${(fresh.stderr || String(fresh.error ?? '')).trim().slice(-300)}`);
   };
+  const monitor = async (repositoryPending: boolean): Promise<void> => {
+    watch = await new Monitor({
+      mode, publisher, dirs, store, google, log: say, archive, batch,
+      workflows: repository && token ? () => lastRuns({ repository, token }) : null,
+      limits: { monthlyVcpuSeconds: limit ? Number(limit) : undefined, budgetUsd, bucketGib },
+    }).run(report, broken, repositoryPending).catch((err: unknown) => fail([`the monitor broke: ${err instanceof Error ? err.message : String(err)}`, ...alerts].join('\n  ')));
+    told.push(...watch.due);
+  };
   const look = async (n: number): Promise<TickReport | null> => {
     try {
       report = await tick();
@@ -141,17 +149,15 @@ async function main(): Promise<void> {
       alerts.add(text);
     }
     if (!watched) return report;
-    // At every look: what a tick says only once would be lost at the end.
-    watch = await new Monitor({
-      mode, publisher, dirs, store, google, log: say, archive, batch,
-      workflows: repository && token ? () => lastRuns({ repository, token }) : null,
-      limits: { monthlyVcpuSeconds: limit ? Number(limit) : undefined, budgetUsd, bucketGib },
-    }).run(report, broken).catch((err: unknown) => fail([`the monitor broke: ${err instanceof Error ? err.message : String(err)}`, ...alerts].join('\n  ')));
-    told.push(...watch.due);
+    // Keep every real, one-time finding, but let the state workflow finish before
+    // notifying a missing history entry. The final look (or timeout) reports a genuine block.
+    await monitor(Boolean(batch && mode !== 'dry-run' && report?.busy.includes(REPOSITORY)));
     return report;
   };
-  if (batch && mode !== 'dry-run') await follow({ look, refresh, log: say });
-  else await look(0);
+  if (batch && mode !== 'dry-run') {
+    const result = await follow({ look, refresh, log: say });
+    if (watched && result === 'time' && watch?.found.some(awaitingHistory)) await monitor(false);
+  } else await look(0);
   if (report) {
     console.log(JSON.stringify(report, null, 2));
     summary(report);
