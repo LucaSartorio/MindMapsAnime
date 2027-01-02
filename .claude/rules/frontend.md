@@ -67,5 +67,5 @@ How it works (decisions, measurements): `docs/ARCHITECTURE.md` › Frontend. Vis
 
 Checks: `npx tsc -b` → `npm run smoke` for any visible/interaction change (it includes the full build; header: 5
 routes × 6 viewports, modals, mobile, hydration kept), else `npm run build`; a11y: `npm run preview:static`, then `BASE=http://localhost:4173 npm run
-audit:a11y` and `npm run audit:contrast` (each scenario declares the state it must reach), in both themes once the
-light theme exists.
+audit:a11y` and `npm run audit:contrast` (each scenario declares the state it must reach), in both themes
+(`COLOR_SCHEME=light` and `COLOR_SCHEME=dark`; unset = light only).

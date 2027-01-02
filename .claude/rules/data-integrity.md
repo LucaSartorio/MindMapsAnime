@@ -67,9 +67,9 @@ A data change is finished only when the files derived from it are regenerated an
 `seo:slugs` (`src/data/<slug>/slugs.ts`) and `i18n:index` (`translationIndex.ts`) after adding entities, and
 `npm run social:catalog` (`tools/social-engine/catalog/*.json`) whenever the data of an `available` world changes or a
 world's `status` flips — the catalog only lists `available` worlds, so a `coming_soon` world in progress needs it only
-at publication. Run it once at the end (after the last rebase on `main`), then `npm run social:validate`; on a
-conflict in `catalog/*.json` keep `main`'s version and re-run the generator. *Social validate* runs on `src/**` PRs
-and fails on a stale catalog.
+at publication. Run it once at the end, after the last update from `main` (branch already pushed → merge, else rebase;
+never force-push), then `npm run social:validate`; on a conflict in `catalog/*.json` keep `main`'s version and re-run
+the generator. *Social validate* runs on `src/**` PRs and fails on a stale catalog.
 
 Checks: `validate:data` → `validate:i18n` → `seo:slugs` + `i18n:index` after adding entities → `social:catalog` +
 `social:validate` if an `available` world changed → `build`.
