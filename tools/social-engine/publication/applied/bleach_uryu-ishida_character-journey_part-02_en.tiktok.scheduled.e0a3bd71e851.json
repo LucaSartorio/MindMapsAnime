@@ -1,0 +1,30 @@
+{
+  "receiptId": "bleach_uryu-ishida_character-journey_part-02_en.tiktok.scheduled.e0a3bd71e851",
+  "outcome": "applied",
+  "transition": {
+    "from": "notScheduled",
+    "to": "scheduled"
+  },
+  "note": null,
+  "appliedAt": "2027-01-02T07:54:38.452Z",
+  "sourceFile": "20270102T090000-bleach_uryu-ishida_character-journey_part-02_en-tiktok-scheduled.json",
+  "run": {
+    "runId": "53268837064",
+    "runAttempt": "1",
+    "runUrl": "https://github.com/LucaSartorio/MindMapsAnime/actions/runs/53268837064",
+    "workflow": "Social publication state"
+  },
+  "receipt": {
+    "receiptVersion": 1,
+    "renderId": "character-journey:bleach:uryu-ishida:part-02@en",
+    "platform": "tiktok",
+    "provider": "metricool",
+    "status": "scheduled",
+    "scheduledFor": "2027-01-02T09:00:00+01:00",
+    "recordedBy": "chatgpt-work-publishing-agent",
+    "recordedAt": "2027-01-02T07:07:57.157Z",
+    "providerPostId": "499000349",
+    "providerPostUuid": "1832253291053795150",
+    "plannerUrl": "https://app.metricool.com/planner/calendar?blogId=6468337&openWithPostUuid=1832253291053795150"
+  }
+}

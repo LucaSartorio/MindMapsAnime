@@ -1,0 +1,30 @@
+{
+  "receiptId": "naruto_obito-uchiha-vs-dragonball-goku_character-versus_en.tiktok.scheduled.83036b0f8462",
+  "outcome": "applied",
+  "transition": {
+    "from": "notScheduled",
+    "to": "scheduled"
+  },
+  "note": null,
+  "appliedAt": "2027-01-02T07:54:38.452Z",
+  "sourceFile": "20270102T200000-naruto_obito-uchiha-vs-dragonball-goku_character-versus_en-tiktok-scheduled.json",
+  "run": {
+    "runId": "53268837064",
+    "runAttempt": "1",
+    "runUrl": "https://github.com/LucaSartorio/MindMapsAnime/actions/runs/53268837064",
+    "workflow": "Social publication state"
+  },
+  "receipt": {
+    "receiptVersion": 1,
+    "renderId": "character-versus:naruto:obito-uchiha-vs-dragonball-goku@en",
+    "platform": "tiktok",
+    "provider": "metricool",
+    "status": "scheduled",
+    "scheduledFor": "2027-01-02T20:00:00+01:00",
+    "recordedBy": "chatgpt-work-publishing-agent",
+    "recordedAt": "2027-01-02T07:07:57.157Z",
+    "providerPostId": "499004275",
+    "providerPostUuid": "-7905409469421368970",
+    "plannerUrl": "https://app.metricool.com/planner/calendar?blogId=6468337&openWithPostUuid=-7905409469421368970"
+  }
+}

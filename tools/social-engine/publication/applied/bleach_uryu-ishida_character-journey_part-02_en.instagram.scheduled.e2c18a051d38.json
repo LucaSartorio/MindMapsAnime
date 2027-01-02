@@ -1,0 +1,30 @@
+{
+  "receiptId": "bleach_uryu-ishida_character-journey_part-02_en.instagram.scheduled.e2c18a051d38",
+  "outcome": "applied",
+  "transition": {
+    "from": "notScheduled",
+    "to": "scheduled"
+  },
+  "note": null,
+  "appliedAt": "2027-01-02T07:54:38.452Z",
+  "sourceFile": "20270102T090000-bleach_uryu-ishida_character-journey_part-02_en-instagram-scheduled.json",
+  "run": {
+    "runId": "53268837064",
+    "runAttempt": "1",
+    "runUrl": "https://github.com/LucaSartorio/MindMapsAnime/actions/runs/53268837064",
+    "workflow": "Social publication state"
+  },
+  "receipt": {
+    "receiptVersion": 1,
+    "renderId": "character-journey:bleach:uryu-ishida:part-02@en",
+    "platform": "instagram",
+    "provider": "metricool",
+    "status": "scheduled",
+    "scheduledFor": "2027-01-02T09:00:00+01:00",
+    "recordedBy": "chatgpt-work-publishing-agent",
+    "recordedAt": "2027-01-02T07:07:57.157Z",
+    "providerPostId": "498999779",
+    "providerPostUuid": "-3244988617787422232",
+    "plannerUrl": "https://app.metricool.com/planner/calendar?blogId=6468337&openWithPostUuid=-3244988617787422232"
+  }
+}

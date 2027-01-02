@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2027-01-02T06:59:24.168Z",
+  "generatedAt": "2027-01-02T07:54:38.473Z",
   "locales": [
     "en",
     "it"
@@ -11207,7 +11207,9 @@
           "renderedLocales": [
             "en"
           ],
-          "scheduledLocales": [],
+          "scheduledLocales": [
+            "en"
+          ],
           "publishedLocales": [],
           "queuedLocales": [],
           "renderedBefore": true,
@@ -11217,12 +11219,12 @@
               "renderId": "character-journey:bleach:uryu-ishida:part-02@en",
               "locale": "en",
               "variant": null,
-              "status": "notPublished",
+              "status": "scheduled",
               "platforms": {
-                "instagram": "notScheduled",
-                "facebook": "notScheduled",
-                "tiktok": "notScheduled",
-                "youtube": "notScheduled"
+                "instagram": "scheduled",
+                "facebook": "scheduled",
+                "tiktok": "scheduled",
+                "youtube": "scheduled"
               }
             }
           ]
@@ -26153,7 +26155,9 @@
           "renderedLocales": [
             "en"
           ],
-          "scheduledLocales": [],
+          "scheduledLocales": [
+            "en"
+          ],
           "publishedLocales": [],
           "queuedLocales": [],
           "renderedBefore": true,
@@ -26163,12 +26167,12 @@
               "renderId": "character-versus:naruto:obito-uchiha-vs-dragonball-goku@en",
               "locale": "en",
               "variant": null,
-              "status": "notPublished",
+              "status": "scheduled",
               "platforms": {
-                "instagram": "notScheduled",
-                "facebook": "notScheduled",
-                "tiktok": "notScheduled",
-                "youtube": "notScheduled"
+                "instagram": "scheduled",
+                "facebook": "scheduled",
+                "tiktok": "scheduled",
+                "youtube": "scheduled"
               }
             }
           ],
@@ -38814,122 +38818,13 @@
     "summary": {
       "rendered": 121,
       "unavailable": 5,
-      "notPublished": 7,
-      "scheduled": 108,
+      "notPublished": 5,
+      "scheduled": 110,
       "partiallyPublished": 3,
       "published": 3,
       "failed": 0
     },
-    "ready": [
-      {
-        "renderId": "character-journey:bleach:uryu-ishida:part-02@en",
-        "contentId": "character-journey:bleach:uryu-ishida:part-02",
-        "anime": "bleach",
-        "subject": "uryu-ishida",
-        "subjectName": "Uryū Ishida",
-        "locale": "en",
-        "variant": null,
-        "segment": "part-02",
-        "partNumber": 2,
-        "partCount": 2,
-        "renderedAt": "2027-01-02T06:58:56.532Z",
-        "durationSeconds": 30,
-        "publicationStatus": "notPublished",
-        "platforms": {
-          "instagram": "notScheduled",
-          "facebook": "notScheduled",
-          "tiktok": "notScheduled",
-          "youtube": "notScheduled"
-        },
-        "artifact": {
-          "name": "animapverse-social-render-53263109420-1",
-          "runId": "53263109420",
-          "runAttempt": "1",
-          "runUrl": "https://github.com/LucaSartorio/MindMapsAnime/actions/runs/53263109420",
-          "video": "videos/bleach_uryu-ishida_character-journey_part-02_en.mp4",
-          "manifest": "manifests/bleach_uryu-ishida_character-journey_part-02_en.manifest.json",
-          "sha256": "2e4b1838622ce9115b198853027735dbd7abcbcf18e05b88b3837f719a6c6f52",
-          "cover": "covers/bleach_uryu-ishida_character-journey_part-02_en.cover.png",
-          "expiresAt": "2027-02-01T06:58:56.532Z"
-        },
-        "contentType": "character-journey",
-        "platformMetadata": {
-          "instagramCaption": "Where did Uryū Ishida go next? Part 2 of 2.\n\nUryū Ishida's journey across Bleach — Part 2/2: 11 places on the world map.\n\nWhich journey should we map next? 👇\n\nSave it for your next rewatch.\n\n#bleach #uryuishida #anime #animemap #AniMapVerse",
-          "tiktokCaption": "Where did Uryū Ishida go next? Part 2 of 2. Which journey should we map next? 👇 #bleach #uryuishida #anime #animemap #AniMapVerse",
-          "youtubeTitle": "Every Place Uryū Ishida Visited ⚔️ | Bleach Journey Part 2 of 2",
-          "youtubeDescription": "Where did Uryū Ishida go next? Part 2 of 2.\n\nUryū Ishida's journey across Bleach — Part 2/2: 11 places on the world map.\n\nWhich journey should we map next? 👇\n\nInteractive map: https://animapverse.com/en/bleach/characters/uryu-ishida\n\n#bleach #uryuishida #anime",
-          "facebookCaption": "Where did Uryū Ishida go next? Part 2 of 2.\n\nUryū Ishida's journey across Bleach — Part 2/2: 11 places on the world map.\n\nWhich journey should we map next? 👇\n\nInteractive map: https://animapverse.com/en/bleach/characters/uryu-ishida",
-          "hashtags": [
-            "#bleach",
-            "#uryuishida",
-            "#anime",
-            "#animemap",
-            "#AniMapVerse"
-          ],
-          "youtube": {
-            "madeForKids": false
-          },
-          "madeForKids": false
-        },
-        "waitFor": {}
-      },
-      {
-        "renderId": "character-versus:naruto:obito-uchiha-vs-dragonball-goku@en",
-        "contentId": "character-versus:naruto:obito-uchiha-vs-dragonball-goku",
-        "anime": "naruto",
-        "subject": "obito-uchiha-vs-dragonball-goku",
-        "subjectName": "Obito Uchiha vs Goku",
-        "locale": "en",
-        "variant": null,
-        "segment": null,
-        "partNumber": null,
-        "partCount": null,
-        "renderedAt": "2027-01-02T06:59:23.433Z",
-        "durationSeconds": 22,
-        "publicationStatus": "notPublished",
-        "platforms": {
-          "instagram": "notScheduled",
-          "facebook": "notScheduled",
-          "tiktok": "notScheduled",
-          "youtube": "notScheduled"
-        },
-        "artifact": {
-          "name": "animapverse-social-render-53263109420-1",
-          "runId": "53263109420",
-          "runAttempt": "1",
-          "runUrl": "https://github.com/LucaSartorio/MindMapsAnime/actions/runs/53263109420",
-          "video": "videos/naruto_obito-uchiha-vs-dragonball-goku_character-versus_en.mp4",
-          "manifest": "manifests/naruto_obito-uchiha-vs-dragonball-goku_character-versus_en.manifest.json",
-          "sha256": "c617bda4d0c633b81ee04e66571a1b83a5309bf67148b935acf2e5d21fdb5f19",
-          "cover": "covers/naruto_obito-uchiha-vs-dragonball-goku_character-versus_en.cover.png",
-          "expiresAt": "2027-02-01T06:59:23.433Z"
-        },
-        "contentType": "character-versus",
-        "platformMetadata": {
-          "instagramCaption": "Who travelled more: Obito Uchiha or Goku?\n\nObito Uchiha (Naruto) vs Goku (Dragon Ball): who visited more places on the map?\n\nWho should compete next? Drop a match-up 👇\n\nSave it for your next rewatch.\n\n#naruto #narutoshippuden #dragonball #dbz #obitouchiha #goku #anime #animemap",
-          "tiktokCaption": "Who travelled more: Obito Uchiha or Goku? Who should compete next? Drop a match-up 👇 #naruto #narutoshippuden #dragonball #dbz #obitouchiha",
-          "youtubeTitle": "Obito Uchiha vs Goku: Who Travelled More? 🍥",
-          "youtubeDescription": "Who travelled more: Obito Uchiha or Goku?\n\nObito Uchiha (Naruto) vs Goku (Dragon Ball): who visited more places on the map?\n\nWho should compete next? Drop a match-up 👇\n\nInteractive map: https://animapverse.com\n\n#naruto #narutoshippuden #dragonball",
-          "facebookCaption": "Who travelled more: Obito Uchiha or Goku?\n\nObito Uchiha (Naruto) vs Goku (Dragon Ball): who visited more places on the map?\n\nWho should compete next? Drop a match-up 👇\n\nInteractive map: https://animapverse.com",
-          "hashtags": [
-            "#naruto",
-            "#narutoshippuden",
-            "#dragonball",
-            "#dbz",
-            "#obitouchiha",
-            "#goku",
-            "#anime",
-            "#animemap",
-            "#AniMapVerse"
-          ],
-          "youtube": {
-            "madeForKids": false
-          },
-          "madeForKids": false
-        },
-        "waitFor": {}
-      }
-    ],
+    "ready": [],
     "unavailable": [
       {
         "renderId": "character-journey:naruto:itachi-uchiha@it",

@@ -1410,7 +1410,7 @@
       "segment": "part-02",
       "segmentFingerprint": "1bd4115b",
       "createdAt": "2027-01-02T06:57:47.340Z",
-      "updatedAt": "2027-01-02T06:58:56.532Z",
+      "updatedAt": "2027-01-02T07:54:38.452Z",
       "renderStatus": "rendered",
       "renderedAt": "2027-01-02T06:58:56.532Z",
       "outputFile": "tools/social-engine/output/bleach_uryu-ishida_character-journey_part-02_en.mp4",
@@ -1473,9 +1473,86 @@
           "madeForKids": false
         }
       },
-      "publicationStatus": "notPublished",
+      "publicationStatus": "scheduled",
       "publishedAt": null,
-      "platforms": []
+      "platforms": [
+        {
+          "platform": "instagram",
+          "provider": "metricool",
+          "status": "scheduled",
+          "scheduledFor": "2027-01-02T09:00:00+01:00",
+          "scheduledAt": "2027-01-02T07:07:57.157Z",
+          "publishedAt": null,
+          "failedAt": null,
+          "providerPostId": "498999779",
+          "providerPostUuid": "-3244988617787422232",
+          "plannerUrl": "https://app.metricool.com/planner/calendar?blogId=6468337&openWithPostUuid=-3244988617787422232",
+          "publicUrl": null,
+          "lastError": null,
+          "attempts": 1,
+          "receipts": [
+            "bleach_uryu-ishida_character-journey_part-02_en.instagram.scheduled.e2c18a051d38"
+          ],
+          "updatedAt": "2027-01-02T07:54:38.452Z"
+        },
+        {
+          "platform": "facebook",
+          "provider": "metricool",
+          "status": "scheduled",
+          "scheduledFor": "2027-01-02T09:00:00+01:00",
+          "scheduledAt": "2027-01-02T07:07:57.157Z",
+          "publishedAt": null,
+          "failedAt": null,
+          "providerPostId": "498999805",
+          "providerPostUuid": "9092195312695791203",
+          "plannerUrl": "https://app.metricool.com/planner/calendar?blogId=6468337&openWithPostUuid=9092195312695791203",
+          "publicUrl": null,
+          "lastError": null,
+          "attempts": 1,
+          "receipts": [
+            "bleach_uryu-ishida_character-journey_part-02_en.facebook.scheduled.19ff810e1daf"
+          ],
+          "updatedAt": "2027-01-02T07:54:38.452Z"
+        },
+        {
+          "platform": "tiktok",
+          "provider": "metricool",
+          "status": "scheduled",
+          "scheduledFor": "2027-01-02T09:00:00+01:00",
+          "scheduledAt": "2027-01-02T07:07:57.157Z",
+          "publishedAt": null,
+          "failedAt": null,
+          "providerPostId": "499000349",
+          "providerPostUuid": "1832253291053795150",
+          "plannerUrl": "https://app.metricool.com/planner/calendar?blogId=6468337&openWithPostUuid=1832253291053795150",
+          "publicUrl": null,
+          "lastError": null,
+          "attempts": 1,
+          "receipts": [
+            "bleach_uryu-ishida_character-journey_part-02_en.tiktok.scheduled.e0a3bd71e851"
+          ],
+          "updatedAt": "2027-01-02T07:54:38.452Z"
+        },
+        {
+          "platform": "youtube",
+          "provider": "metricool",
+          "status": "scheduled",
+          "scheduledFor": "2027-01-02T09:00:00+01:00",
+          "scheduledAt": "2027-01-02T07:07:57.157Z",
+          "publishedAt": null,
+          "failedAt": null,
+          "providerPostId": "499000304",
+          "providerPostUuid": "4879007223083847642",
+          "plannerUrl": "https://app.metricool.com/planner/calendar?blogId=6468337&openWithPostUuid=4879007223083847642",
+          "publicUrl": null,
+          "lastError": null,
+          "attempts": 1,
+          "receipts": [
+            "bleach_uryu-ishida_character-journey_part-02_en.youtube.scheduled.0653e63999c9"
+          ],
+          "updatedAt": "2027-01-02T07:54:38.452Z"
+        }
+      ]
     },
     "character-journey:dragonball:beerus@en": {
       "renderId": "character-journey:dragonball:beerus@en",
@@ -11745,7 +11822,7 @@
       "segment": null,
       "segmentFingerprint": null,
       "createdAt": "2027-01-02T06:57:47.341Z",
-      "updatedAt": "2027-01-02T06:59:23.433Z",
+      "updatedAt": "2027-01-02T07:54:38.452Z",
       "renderStatus": "rendered",
       "renderedAt": "2027-01-02T06:59:23.433Z",
       "outputFile": "tools/social-engine/output/naruto_obito-uchiha-vs-dragonball-goku_character-versus_en.mp4",
@@ -11815,9 +11892,86 @@
           "madeForKids": false
         }
       },
-      "publicationStatus": "notPublished",
+      "publicationStatus": "scheduled",
       "publishedAt": null,
-      "platforms": []
+      "platforms": [
+        {
+          "platform": "instagram",
+          "provider": "metricool",
+          "status": "scheduled",
+          "scheduledFor": "2027-01-02T20:00:00+01:00",
+          "scheduledAt": "2027-01-02T07:07:57.157Z",
+          "publishedAt": null,
+          "failedAt": null,
+          "providerPostId": "499004155",
+          "providerPostUuid": "7836145679082144272",
+          "plannerUrl": "https://app.metricool.com/planner/calendar?blogId=6468337&openWithPostUuid=7836145679082144272",
+          "publicUrl": null,
+          "lastError": null,
+          "attempts": 1,
+          "receipts": [
+            "naruto_obito-uchiha-vs-dragonball-goku_character-versus_en.instagram.scheduled.77645a27f5e7"
+          ],
+          "updatedAt": "2027-01-02T07:54:38.452Z"
+        },
+        {
+          "platform": "facebook",
+          "provider": "metricool",
+          "status": "scheduled",
+          "scheduledFor": "2027-01-02T20:00:00+01:00",
+          "scheduledAt": "2027-01-02T07:07:57.157Z",
+          "publishedAt": null,
+          "failedAt": null,
+          "providerPostId": "499004194",
+          "providerPostUuid": "-3981190894466086098",
+          "plannerUrl": "https://app.metricool.com/planner/calendar?blogId=6468337&openWithPostUuid=-3981190894466086098",
+          "publicUrl": null,
+          "lastError": null,
+          "attempts": 1,
+          "receipts": [
+            "naruto_obito-uchiha-vs-dragonball-goku_character-versus_en.facebook.scheduled.25340f2e771d"
+          ],
+          "updatedAt": "2027-01-02T07:54:38.452Z"
+        },
+        {
+          "platform": "tiktok",
+          "provider": "metricool",
+          "status": "scheduled",
+          "scheduledFor": "2027-01-02T20:00:00+01:00",
+          "scheduledAt": "2027-01-02T07:07:57.157Z",
+          "publishedAt": null,
+          "failedAt": null,
+          "providerPostId": "499004275",
+          "providerPostUuid": "-7905409469421368970",
+          "plannerUrl": "https://app.metricool.com/planner/calendar?blogId=6468337&openWithPostUuid=-7905409469421368970",
+          "publicUrl": null,
+          "lastError": null,
+          "attempts": 1,
+          "receipts": [
+            "naruto_obito-uchiha-vs-dragonball-goku_character-versus_en.tiktok.scheduled.83036b0f8462"
+          ],
+          "updatedAt": "2027-01-02T07:54:38.452Z"
+        },
+        {
+          "platform": "youtube",
+          "provider": "metricool",
+          "status": "scheduled",
+          "scheduledFor": "2027-01-02T20:00:00+01:00",
+          "scheduledAt": "2027-01-02T07:07:57.157Z",
+          "publishedAt": null,
+          "failedAt": null,
+          "providerPostId": "499004226",
+          "providerPostUuid": "1668831011027504526",
+          "plannerUrl": "https://app.metricool.com/planner/calendar?blogId=6468337&openWithPostUuid=1668831011027504526",
+          "publicUrl": null,
+          "lastError": null,
+          "attempts": 1,
+          "receipts": [
+            "naruto_obito-uchiha-vs-dragonball-goku_character-versus_en.youtube.scheduled.f5297b2f33c4"
+          ],
+          "updatedAt": "2027-01-02T07:54:38.452Z"
+        }
+      ]
     },
     "character-versus:naruto:obito-uchiha-vs-hunterxhunter-killua-zoldyck@en": {
       "renderId": "character-versus:naruto:obito-uchiha-vs-hunterxhunter-killua-zoldyck@en",

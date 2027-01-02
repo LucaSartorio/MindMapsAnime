@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2027-01-02T06:59:24.168Z",
-  "status": "backlog",
+  "generatedAt": "2027-01-02T07:54:38.473Z",
+  "status": "ready",
   "feedTail": [
     {
       "renderId": "character-journey:attackontitan:ymir-fritz@en",
@@ -90,48 +90,580 @@
     "error": null
   },
   "backlog": {
-    "unpublished": [
+    "unpublished": [],
+    "unfinished": [],
+    "inProgress": []
+  },
+  "mode": "coldstart",
+  "seed": "feed116:character-versus:naruto:obito-uchiha-vs-dragonball-goku@en:samples0",
+  "rejected": {
+    "JOURNEY_PART_ORDER": 35,
+    "MAX_SAME_CHARACTER_STREAK": 45
+  },
+  "considered": 910,
+  "trace": {
+    "traceVersion": 1,
+    "mode": "coldstart",
+    "seed": "feed116:character-versus:naruto:obito-uchiha-vs-dragonball-goku@en:samples0",
+    "analytics": {
+      "coldStart": true,
+      "samples": 0,
+      "contents": 0,
+      "minimumSamples": 8
+    },
+    "recent": [
+      {
+        "renderId": "character-journey:attackontitan:ymir-fritz@en",
+        "contentType": "character-journey",
+        "animes": [
+          "attackontitan"
+        ],
+        "characters": [
+          "attackontitan:ymir-fritz"
+        ]
+      },
+      {
+        "renderId": "guess-character:onepiece:usopp@en",
+        "contentType": "guess-character",
+        "animes": [
+          "onepiece"
+        ],
+        "characters": [
+          "onepiece:usopp"
+        ]
+      },
+      {
+        "renderId": "character-journey:dragonball:piccolo:part-01@en",
+        "contentType": "character-journey",
+        "animes": [
+          "dragonball"
+        ],
+        "characters": [
+          "dragonball:piccolo"
+        ]
+      },
+      {
+        "renderId": "guess-character:attackontitan:reiner-braun@en",
+        "contentType": "guess-character",
+        "animes": [
+          "attackontitan"
+        ],
+        "characters": [
+          "attackontitan:reiner-braun"
+        ]
+      },
       {
         "renderId": "character-journey:bleach:uryu-ishida:part-02@en",
         "contentType": "character-journey",
-        "renderedAt": "2027-01-02T06:58:56.532Z",
-        "missing": [
-          "instagram",
-          "facebook",
-          "tiktok",
-          "youtube"
+        "animes": [
+          "bleach"
+        ],
+        "characters": [
+          "bleach:uryu-ishida"
         ]
       },
       {
         "renderId": "character-versus:naruto:obito-uchiha-vs-dragonball-goku@en",
         "contentType": "character-versus",
-        "renderedAt": "2027-01-02T06:59:23.433Z",
-        "missing": [
-          "instagram",
-          "facebook",
-          "tiktok",
-          "youtube"
+        "animes": [
+          "naruto",
+          "dragonball"
+        ],
+        "characters": [
+          "naruto:obito-uchiha",
+          "dragonball:goku"
         ]
       }
     ],
-    "unfinished": [],
-    "inProgress": []
+    "constraints": {
+      "sameAnimeStreak": {
+        "animes": [
+          "naruto",
+          "dragonball"
+        ],
+        "length": 1
+      },
+      "forcedAnimeRotation": false,
+      "blockedAnimes": [],
+      "blockedCharacters": [
+        "naruto:obito-uchiha",
+        "dragonball:goku"
+      ],
+      "characterCooldown": [
+        "attackontitan:ymir-fritz",
+        "onepiece:usopp",
+        "dragonball:piccolo",
+        "attackontitan:reiner-braun",
+        "bleach:uryu-ishida",
+        "naruto:obito-uchiha",
+        "dragonball:goku"
+      ],
+      "contentTypeStreak": {
+        "contentType": "character-versus",
+        "length": 1
+      }
+    },
+    "hardRulesTriggered": {
+      "JOURNEY_PART_ORDER": 35,
+      "MAX_SAME_CHARACTER_STREAK": 45
+    },
+    "candidates": {
+      "considered": 910,
+      "eligible": 831,
+      "byContentType": {
+        "character-journey": {
+          "considered": 505,
+          "eligible": 469
+        },
+        "guess-character": {
+          "considered": 87,
+          "eligible": 86
+        },
+        "character-versus": {
+          "considered": 318,
+          "eligible": 276
+        }
+      }
+    },
+    "excluded": [
+      {
+        "renderId": "character-journey:naruto:obito-uchiha:part-01@en",
+        "contentType": "character-journey",
+        "animes": [
+          "naruto"
+        ],
+        "characters": [
+          "naruto:obito-uchiha"
+        ],
+        "reasons": [
+          "MAX_SAME_CHARACTER_STREAK"
+        ],
+        "messages": [
+          "character streak: naruto:obito-uchiha is in the last 1 item(s) (max 1)"
+        ],
+        "potentialScore": 62
+      },
+      {
+        "renderId": "character-journey:naruto:obito-uchiha:part-02@en",
+        "contentType": "character-journey",
+        "animes": [
+          "naruto"
+        ],
+        "characters": [
+          "naruto:obito-uchiha"
+        ],
+        "reasons": [
+          "JOURNEY_PART_ORDER",
+          "MAX_SAME_CHARACTER_STREAK"
+        ],
+        "messages": [
+          "sequence: Part 2 before Part 1 (never publish parts out of order)",
+          "character streak: naruto:obito-uchiha is in the last 1 item(s) (max 1)"
+        ],
+        "potentialScore": 62
+      },
+      {
+        "renderId": "character-versus:dragonball:goku-vs-attackontitan-mikasa-ackerman@en",
+        "contentType": "character-versus",
+        "animes": [
+          "dragonball",
+          "attackontitan"
+        ],
+        "characters": [
+          "dragonball:goku",
+          "attackontitan:mikasa-ackerman"
+        ],
+        "reasons": [
+          "MAX_SAME_CHARACTER_STREAK"
+        ],
+        "messages": [
+          "character streak: dragonball:goku is in the last 1 item(s) (max 1)"
+        ],
+        "potentialScore": 62
+      },
+      {
+        "renderId": "character-versus:dragonball:goku-vs-attackontitan-reiner-braun@en",
+        "contentType": "character-versus",
+        "animes": [
+          "dragonball",
+          "attackontitan"
+        ],
+        "characters": [
+          "dragonball:goku",
+          "attackontitan:reiner-braun"
+        ],
+        "reasons": [
+          "MAX_SAME_CHARACTER_STREAK"
+        ],
+        "messages": [
+          "character streak: dragonball:goku is in the last 1 item(s) (max 1)"
+        ],
+        "potentialScore": 62
+      },
+      {
+        "renderId": "character-versus:dragonball:goku-vs-blackclover-asta@en",
+        "contentType": "character-versus",
+        "animes": [
+          "dragonball",
+          "blackclover"
+        ],
+        "characters": [
+          "dragonball:goku",
+          "blackclover:asta"
+        ],
+        "reasons": [
+          "MAX_SAME_CHARACTER_STREAK"
+        ],
+        "messages": [
+          "character streak: dragonball:goku is in the last 1 item(s) (max 1)"
+        ],
+        "potentialScore": 62
+      },
+      {
+        "renderId": "character-versus:dragonball:goku-vs-blackclover-noelle-silva@en",
+        "contentType": "character-versus",
+        "animes": [
+          "dragonball",
+          "blackclover"
+        ],
+        "characters": [
+          "dragonball:goku",
+          "blackclover:noelle-silva"
+        ],
+        "reasons": [
+          "MAX_SAME_CHARACTER_STREAK"
+        ],
+        "messages": [
+          "character streak: dragonball:goku is in the last 1 item(s) (max 1)"
+        ],
+        "potentialScore": 62
+      },
+      {
+        "renderId": "character-versus:dragonball:goku-vs-blackclover-yami-sukehiro@en",
+        "contentType": "character-versus",
+        "animes": [
+          "dragonball",
+          "blackclover"
+        ],
+        "characters": [
+          "dragonball:goku",
+          "blackclover:yami-sukehiro"
+        ],
+        "reasons": [
+          "MAX_SAME_CHARACTER_STREAK"
+        ],
+        "messages": [
+          "character streak: dragonball:goku is in the last 1 item(s) (max 1)"
+        ],
+        "potentialScore": 62
+      },
+      {
+        "renderId": "character-versus:dragonball:goku-vs-bleach-ichigo-kurosaki@en",
+        "contentType": "character-versus",
+        "animes": [
+          "dragonball",
+          "bleach"
+        ],
+        "characters": [
+          "dragonball:goku",
+          "bleach:ichigo-kurosaki"
+        ],
+        "reasons": [
+          "MAX_SAME_CHARACTER_STREAK"
+        ],
+        "messages": [
+          "character streak: dragonball:goku is in the last 1 item(s) (max 1)"
+        ],
+        "potentialScore": 62
+      },
+      {
+        "renderId": "character-versus:dragonball:goku-vs-bleach-rukia-kuchiki@en",
+        "contentType": "character-versus",
+        "animes": [
+          "dragonball",
+          "bleach"
+        ],
+        "characters": [
+          "dragonball:goku",
+          "bleach:rukia-kuchiki"
+        ],
+        "reasons": [
+          "MAX_SAME_CHARACTER_STREAK"
+        ],
+        "messages": [
+          "character streak: dragonball:goku is in the last 1 item(s) (max 1)"
+        ],
+        "potentialScore": 62
+      },
+      {
+        "renderId": "character-versus:dragonball:goku-vs-bleach-yasutora-chad-sado@en",
+        "contentType": "character-versus",
+        "animes": [
+          "dragonball",
+          "bleach"
+        ],
+        "characters": [
+          "dragonball:goku",
+          "bleach:yasutora-chad-sado"
+        ],
+        "reasons": [
+          "MAX_SAME_CHARACTER_STREAK"
+        ],
+        "messages": [
+          "character streak: dragonball:goku is in the last 1 item(s) (max 1)"
+        ],
+        "potentialScore": 62
+      }
+    ],
+    "status": "selected",
+    "selectedId": "character-journey:bleach:ulquiorra-cifer",
+    "renderId": "character-journey:bleach:ulquiorra-cifer@en",
+    "contentType": "character-journey",
+    "animes": [
+      "bleach"
+    ],
+    "characters": [
+      "bleach:ulquiorra-cifer"
+    ],
+    "score": 92.99,
+    "base": 76.99,
+    "reasons": [
+      "coldstart: novelty +21.5, jitter +5.5",
+      "+12 main character",
+      "+4 format below its target share (40% < 50%)"
+    ],
+    "ranked": [
+      {
+        "renderId": "character-journey:bleach:ulquiorra-cifer@en",
+        "contentType": "character-journey",
+        "animes": [
+          "bleach"
+        ],
+        "score": 92.99,
+        "reasons": [
+          "coldstart: novelty +21.5, jitter +5.5",
+          "+12 main character",
+          "+4 format below its target share (40% < 50%)"
+        ]
+      },
+      {
+        "renderId": "character-journey:attackontitan:gabi-braun@en",
+        "contentType": "character-journey",
+        "animes": [
+          "attackontitan"
+        ],
+        "score": 92.68,
+        "reasons": [
+          "coldstart: novelty +21.0, jitter +5.7",
+          "+12 main character",
+          "+4 format below its target share (40% < 50%)"
+        ]
+      },
+      {
+        "renderId": "character-journey:bleach:renji-abarai:part-01@en",
+        "contentType": "character-journey",
+        "animes": [
+          "bleach"
+        ],
+        "score": 92.66,
+        "reasons": [
+          "coldstart: novelty +21.5, jitter +5.2",
+          "+12 main character",
+          "+4 format below its target share (40% < 50%)"
+        ]
+      },
+      {
+        "renderId": "character-journey:hunterxhunter:leorio-paradinight@en",
+        "contentType": "character-journey",
+        "animes": [
+          "hunterxhunter"
+        ],
+        "score": 92.48,
+        "reasons": [
+          "coldstart: novelty +21.0, jitter +5.5",
+          "+12 main character",
+          "+4 format below its target share (40% < 50%)"
+        ]
+      },
+      {
+        "renderId": "character-journey:attackontitan:mikasa-ackerman@en",
+        "contentType": "character-journey",
+        "animes": [
+          "attackontitan"
+        ],
+        "score": 92.28,
+        "reasons": [
+          "coldstart: novelty +21.0, jitter +5.3",
+          "+12 main character",
+          "+4 format below its target share (40% < 50%)"
+        ]
+      },
+      {
+        "renderId": "character-journey:blackclover:yami-sukehiro:part-01@en",
+        "contentType": "character-journey",
+        "animes": [
+          "blackclover"
+        ],
+        "score": 92.21,
+        "reasons": [
+          "coldstart: novelty +21.5, jitter +4.7",
+          "+12 main character",
+          "+4 format below its target share (40% < 50%)"
+        ]
+      }
+    ],
+    "explanation": [
+      "Cold start: 0 scored video(s) < minimumSamples 8 → editorial/variety selection (performance not used yet).",
+      "naruto:obito-uchiha, dragonball:goku excluded in every format (maxSameCharacterStreak 1).",
+      "Selected character-journey:bleach:ulquiorra-cifer@en (character-journey, bleach) — coldstart, score 92.99 among 831 valid candidate(s)."
+    ]
   },
-  "mode": "coldstart",
-  "seed": "",
-  "reason": "publish the existing render first: character-journey:bleach:uryu-ishida:part-02@en, character-versus:naruto:obito-uchiha-vs-dragonball-goku@en (it counts as today's video; no new content)",
-  "alternatives": [],
-  "rejected": {},
-  "considered": 0,
-  "eligible": 0,
-  "trace": null,
+  "pick": {
+    "contentId": "character-journey:bleach:ulquiorra-cifer",
+    "renderId": "character-journey:bleach:ulquiorra-cifer@en",
+    "contentType": "character-journey",
+    "animes": [
+      "bleach"
+    ],
+    "characters": [
+      "bleach:ulquiorra-cifer"
+    ],
+    "part": null,
+    "partCount": null,
+    "score": 92.99,
+    "reasons": [
+      "coldstart: novelty +21.5, jitter +5.5",
+      "+12 main character",
+      "+4 format below its target share (40% < 50%)"
+    ]
+  },
+  "request": {
+    "template": "characterJourney",
+    "anime": "bleach",
+    "subject": "ulquiorra-cifer",
+    "locale": "en",
+    "hook": "Ulquiorra Cifer's journey is bigger than you remember.",
+    "hookType": "curiosity",
+    "hookId": "cj-curiosity-1",
+    "cta": "Which location did we miss?",
+    "ctaType": "comment-missed-location",
+    "selection": {
+      "mode": "coldstart",
+      "score": 92.99,
+      "seed": "feed116:character-versus:naruto:obito-uchiha-vs-dragonball-goku@en:samples0"
+    },
+    "notes": "growth selector (coldstart): coldstart: novelty +21.5, jitter +5.5; +12 main character; +4 format below its target share (40% < 50%)"
+  },
+  "alternatives": [
+    {
+      "renderId": "character-journey:attackontitan:gabi-braun@en",
+      "contentType": "character-journey",
+      "score": 92.68
+    },
+    {
+      "renderId": "character-journey:bleach:renji-abarai:part-01@en",
+      "contentType": "character-journey",
+      "score": 92.66
+    },
+    {
+      "renderId": "character-journey:hunterxhunter:leorio-paradinight@en",
+      "contentType": "character-journey",
+      "score": 92.48
+    },
+    {
+      "renderId": "character-journey:attackontitan:mikasa-ackerman@en",
+      "contentType": "character-journey",
+      "score": 92.28
+    },
+    {
+      "renderId": "character-journey:blackclover:yami-sukehiro:part-01@en",
+      "contentType": "character-journey",
+      "score": 92.21
+    }
+  ],
+  "eligible": 831,
   "batch": {
     "size": 2,
-    "backlog": [
-      "character-journey:bleach:uryu-ishida:part-02@en",
-      "character-versus:naruto:obito-uchiha-vs-dragonball-goku@en"
+    "backlog": [],
+    "selections": [
+      {
+        "contentId": "character-journey:bleach:ulquiorra-cifer",
+        "renderId": "character-journey:bleach:ulquiorra-cifer@en",
+        "contentType": "character-journey",
+        "animes": [
+          "bleach"
+        ],
+        "characters": [
+          "bleach:ulquiorra-cifer"
+        ],
+        "part": null,
+        "partCount": null,
+        "score": 92.99,
+        "reasons": [
+          "coldstart: novelty +21.5, jitter +5.5",
+          "+12 main character",
+          "+4 format below its target share (40% < 50%)"
+        ],
+        "request": {
+          "template": "characterJourney",
+          "anime": "bleach",
+          "subject": "ulquiorra-cifer",
+          "locale": "en",
+          "hook": "Ulquiorra Cifer's journey is bigger than you remember.",
+          "hookType": "curiosity",
+          "hookId": "cj-curiosity-1",
+          "cta": "Which location did we miss?",
+          "ctaType": "comment-missed-location",
+          "selection": {
+            "mode": "coldstart",
+            "score": 92.99,
+            "seed": "feed116:character-versus:naruto:obito-uchiha-vs-dragonball-goku@en:samples0"
+          },
+          "notes": "growth selector (coldstart): coldstart: novelty +21.5, jitter +5.5; +12 main character; +4 format below its target share (40% < 50%)"
+        }
+      },
+      {
+        "contentId": "character-versus:fullmetalalchemist:edward-elric-vs-tensura-rimuru-tempest",
+        "renderId": "character-versus:fullmetalalchemist:edward-elric-vs-tensura-rimuru-tempest@en",
+        "contentType": "character-versus",
+        "animes": [
+          "fullmetalalchemist",
+          "tensura"
+        ],
+        "characters": [
+          "fullmetalalchemist:edward-elric",
+          "tensura:rimuru-tempest"
+        ],
+        "part": null,
+        "partCount": null,
+        "score": 92.37,
+        "reasons": [
+          "coldstart: novelty +24.5, jitter +5.9",
+          "+12 main character"
+        ],
+        "request": {
+          "template": "characterVersus",
+          "anime": "fullmetalalchemist",
+          "subject": "edward-elric",
+          "opponent": {
+            "anime": "tensura",
+            "subject": "rimuru-tempest"
+          },
+          "locale": "en",
+          "hook": "Pick your side before the reveal: Edward Elric or Rimuru Tempest?",
+          "hookType": "challenge",
+          "hookId": "cv-challenge-1",
+          "cta": "Edward Elric or Rimuru Tempest? Tell us.",
+          "ctaType": "comment-pick-side",
+          "selection": {
+            "mode": "coldstart",
+            "score": 92.37,
+            "seed": "feed117:character-journey:bleach:ulquiorra-cifer@en:samples0"
+          },
+          "notes": "growth selector (coldstart): coldstart: novelty +24.5, jitter +5.9; +12 main character"
+        }
+      }
     ],
-    "selections": [],
     "short": null
   }
 }
