@@ -104,8 +104,8 @@ export function LanguageSwitcher() {
         // Lingua applicata e salvata SUBITO (risorse già caricate), prima della navigazione: la pagina di arrivo
         // la trova già compatibile con il suo prefisso e non la riallinea all'URL (it → ja finiva su en).
         chooseLoadedLocale(code);
-        // La lingua dei CONTENUTI è nell'URL (/it · /en · /es · /fr): se la lingua scelta
-        // corrisponde a un altro prefisso PER QUESTA PAGINA (es/fr solo sui
+        // La lingua dei CONTENUTI è nell'URL (/it · /en · /es · /fr · /de · /jp): se la lingua scelta
+        // corrisponde a un altro prefisso PER QUESTA PAGINA (oltre a it/en solo sui
         // mondi tradotti), passa alla stessa pagina in quella lingua (è anche la
         // sua alternativa hreflang). Query e hash conservati.
         const target = seoLocaleFor(code, worldOfPath(pathname));

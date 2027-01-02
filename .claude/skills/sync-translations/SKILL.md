@@ -1,15 +1,15 @@
 ---
 name: sync-translations
-description: Update es/fr dataset overlays and the translation index for a world, or fix UI i18n key drift across the six locales. Use for "aggiorna le traduzioni spagnole di <anime>", "i18n:audit fails".
-argument-hint: <world|ui> [locale: es|fr]
+description: Update es/fr/de/ja dataset overlays and the translation index for a world, or fix UI i18n key drift across the six locales. Use for "aggiorna le traduzioni spagnole di <anime>", "i18n:audit fails".
+argument-hint: <world|ui> [locale: es|fr|de|ja]
 ---
 
 # Sync translations: $ARGUMENTS
 
 Read `.claude/rules/i18n.md` and `docs/I18N.md` (workflow + glossaries) first. Never edit dataset files to add
-`es`/`fr`; never translate ids, slugs or tag values; never mark a language complete when it is not.
+`es`/`fr`/`de`/`ja`; never translate ids, slugs or tag values; never mark a language complete when it is not.
 
-## Dataset overlays (`<world> es|fr`)
+## Dataset overlays (`<world> es|fr|de|ja`)
 1. `npm run i18n:status` → missing / stale / orphan counts for `$0` `$1`.
 2. `npm run i18n:extract -- --world $0 --locale $1 --out tmp/$0-$1.json` (tmp/ is a scratch output; do not commit it).
 3. Translate the JSON values (keep keys, placeholders and proper nouns per the glossary in docs/I18N.md; official

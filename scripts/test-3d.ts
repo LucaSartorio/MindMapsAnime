@@ -765,7 +765,7 @@ async function main() {
     }
 
     console.log('[test:3d] 9. languages');
-    // URL languages (ja/de are UI-only languages without URLs: their keys are covered by validate:i18n).
+    // A sample of the URL languages (the keys of all six are covered by validate:i18n).
     for (const [lang, button, close] of [['fr', /Explorer en 3D/, 'Quitter la 3D'], ['it', /Esplora in 3D/, 'Esci dal 3D'], ['es', /Explorar en 3D/, 'Salir del 3D']] as const) {
       await check(`UI in ${lang}`, async () => {
         const { context: c, page: p } = await newPage(browser);

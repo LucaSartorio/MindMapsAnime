@@ -4,7 +4,7 @@
  *   tsx --tsconfig scripts/tsconfig.json scripts/home-data.ts --day YYYY-MM-DD
  *
  * Stampa su stdout un JSON `{ data: HomeData, pool: DiscoverPool }` (nient'altro). Carica i dataset dei mondi
- * disponibili come `validate-data.ts` (registro + overlay es/fr).
+ * disponibili come `validate-data.ts` (registro + overlay).
  *
  * Immagini: ogni campo immagine contiene `asset:<percorso assoluto>`; il plugin lo trasforma in un import `?url`
  * (file con hash in `dist/assets`, scaricato solo da chi lo mostra). L'unica scrittura su disco sono i disegni SVG
@@ -61,7 +61,7 @@ const asset = (file: string) => `asset:${file}`;
 
 /**
  * La home linka solo pagine indicizzabili: l'entità deve esistere ed essere `isIndexable` in ogni lingua SEO in cui
- * il mondo ha pagine (es/fr solo se tradotto; altrimenti i link ricadono su /en tramite `worldPath`).
+ * il mondo ha pagine (oltre a it/en solo se tradotto; altrimenti i link ricadono su /en tramite `worldPath`).
  */
 function indexableEverywhere(w: AnimeWorld, d: WorldDataset, category: 'characters' | 'locations', id: string): boolean {
   for (const lang of SEO_LOCALES) {

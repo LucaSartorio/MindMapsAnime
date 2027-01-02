@@ -8,7 +8,7 @@ import { CardLink } from '@/components/seo/CardLink';
 import { entityPath } from '@/seo/paths';
 import { useSeoLang } from '@/seo/useSeoLang';
 import { useLocaleStore } from '@/store/useLocaleStore';
-import { getLocalizedText } from '@/utils/localization';
+import { getOriginalName, getLocalizedText } from '@/utils/localization';
 import {
   getAbilityAttribute,
   getAbilityCategoryLabel,
@@ -46,7 +46,7 @@ function JutsuCardComponent({ jutsu, dataset, active, onSelect }: JutsuCardProps
         </div>
         <div className="min-w-0 flex-1">
           <h3 className="font-sans text-base font-bold leading-tight text-fg-strong line-clamp-2">{name}</h3>
-          {jutsu.japaneseName && <p className="mt-0.5 truncate text-xs italic text-fg">{jutsu.japaneseName}</p>}
+          {getOriginalName(jutsu, locale) && <p className="mt-0.5 truncate text-xs italic text-fg">{getOriginalName(jutsu, locale)}</p>}
         </div>
       </div>
 

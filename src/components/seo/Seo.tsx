@@ -76,7 +76,7 @@ function requestSync(request: SyncRequest) {
  *
  * Al primo caricamento il `<title>` resta quello SEO dell'HTML (Google legge anche il title dopo il JS, e apre ogni URL
  * come primo caricamento): il titolo breve della scheda (`buildTabTitle`) vale solo dopo una navigazione interna, o
- * quando la lingua dell'interfaccia non è quella dell'URL (ja/de).
+ * quando la lingua dell'interfaccia non è quella dell'URL (mondo non tradotto, servito su `/en`).
  */
 export function Seo({ resolved, notFound }: SeoProps) {
   const { pathname } = useLocation();

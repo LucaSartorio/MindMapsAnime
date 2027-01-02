@@ -20,7 +20,9 @@ import {
   getEntityDisplayName,
   getFactionTypeLabel,
   getLocalizedAliases,
+  getLocalName,
   getLocalizedText,
+  getOriginalName,
   getLocationTypeLabel,
   getTransformationKindLabel,
 } from '@/utils/localization';
@@ -591,7 +593,7 @@ export function EntityPage({
   }
 
   const imageKind = IMAGE_KIND[category];
-  const subtitle = [e.japaneseName, text(e.nameLocal)].filter(Boolean).join(' · ');
+  const subtitle = [getOriginalName(e, locale), getLocalName(e, locale)].filter(Boolean).join(' · ');
 
   return (
     <PageShell

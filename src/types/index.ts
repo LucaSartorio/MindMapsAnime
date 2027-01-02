@@ -399,7 +399,7 @@ export interface AnimeWorld {
   /**
    * Lingue AGGIUNTIVE (oltre alle sorgenti it/en) in cui il dataset del mondo
    * è tradotto con un overlay `src/data/<slug>/i18n/<lingua>.ts`. Solo per
-   * queste lingue il mondo ha URL propri (`/es/naruto/...`): altrove i link
+   * queste lingue il mondo ha URL propri (`/es/naruto/...`, `/jp/naruto/...`): altrove i link
    * ricadono su `/en`. Vedi `src/data/shared/translations.ts` e docs/SEO.md.
    */
   translatedLocales?: readonly SupportedLocale[];

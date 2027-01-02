@@ -109,6 +109,26 @@ export function getEntityDisplayName(
   return getLocalizedText(entity.title, locale);
 }
 
+/** Confronto fra nomi senza spazi né separatori (「うずまきナルト」 = 「うずまき ナルト」). */
+const bareName = (name: string) => name.replace(/[\s・·＝=]/g, '');
+
+/**
+ * Nome originale da mostrare ACCANTO al titolo. In giapponese il titolo È già il
+ * nome originale: ripeterlo (magari in una grafia diversa) sarebbe un doppione.
+ */
+export function getOriginalName(entity: { japaneseName?: string }, locale: SupportedLocale): string {
+  return locale === 'ja' ? '' : (entity.japaneseName ?? '');
+}
+
+/** `nameLocal` da mostrare accanto al titolo; in giapponese vuoto se coincide con il titolo. */
+export function getLocalName(
+  entity: Parameters<typeof getEntityDisplayName>[0] & { nameLocal?: Localizable },
+  locale: SupportedLocale,
+): string {
+  const local = getLocalizedText(entity.nameLocal, locale);
+  return locale === 'ja' && bareName(local) === bareName(getEntityDisplayName(entity, locale)) ? '' : local;
+}
+
 /** Risolve in batch un array di stringhe localizzabili. */
 export function getLocalizedArray(
   values: Localizable[] | undefined,

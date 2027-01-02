@@ -7,7 +7,7 @@
  *
  * L'indice rende la disponibilità delle traduzioni identica in prerender e nel
  * browser (che carica solo l'overlay della lingua dell'URL): da esso dipendono
- * gli hreflang e il noindex `not_translated` delle pagine `/es` e `/fr`.
+ * gli hreflang e il noindex `not_translated` delle pagine nelle lingue con overlay.
  * Da eseguire dopo `i18n:merge` o dopo aver aggiunto/modificato entità.
  * `-- --check` verifica soltanto (exit 1 se l'indice è obsoleto); `test:seo`
  * esegue lo stesso controllo durante la build.

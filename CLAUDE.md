@@ -89,7 +89,7 @@ check. `scripts/*.ts` run with `tsx --tsconfig scripts/tsconfig.json` (they impo
   data → `referenceStatus: 'needs_verification'`; non-manga content → the matching `canonStatus`.
 - **Text**: every narrative `Localizable` is `{ it, en }`, rendered through `getLocalizedText`/`getEntityDisplayName`,
   never raw in JSX. No hardcoded user-facing string (incl. `aria-label`): keys in all six `src/i18n/resources/*.ts`.
-  Ids, slugs and tag values are never translated; es/fr dataset text only through overlays.
+  Ids, slugs and tag values are never translated; es/fr/de/ja dataset text only through overlays.
 - **SEO**: URLs only from the `src/seo/paths.ts` helpers (never `world.slug` in a URL); slugs are permanent; page
   existence = `resolveSeoPath` (real 404, never a soft redirect); metadata only from `buildPageMeta`; never lower
   quality thresholds to index thin pages; SEO relations are real `<a href>`.

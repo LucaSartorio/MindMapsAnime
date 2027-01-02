@@ -25,9 +25,9 @@ scene (`src/features/explorer3d/launcher/manifests.ts`), keep the ids its hotspo
    **Editorial check before each commit**: the "Editorial hygiene" rule in `data-integrity.md` (cases a content
    review caught: "Frieza kills Nail", Obito's death, the Kamehameha origin chapter); also check pronoun ambiguity
    in long sentences ("until she is sealed").
-4. If the world is published in /es or /fr (`translatedLocales` in `worlds.ts`), changed/added texts make the
-   overlays stale: run `npm run i18n:status` and plan `/sync-translations <world> es|fr` (pages are noindex in that
-   language until 100 % translated). After changing any narrative text of a world published in es/fr, refresh its
+4. If the world is published in /es, /fr, /de or /jp (`translatedLocales` in `worlds.ts`), changed/added texts make the
+   overlays stale: run `npm run i18n:status` and plan `/sync-translations <world> es|fr|de|ja` (pages are noindex in that
+   language until 100 % translated). After changing any narrative text of a world published in es/fr/de/ja, refresh its
    overlay in the same PR (extract → translate → merge → `i18n:index`, as in `i18n.md`).
 5. **Finish:** rebase on `main`, then `npm run social:catalog` (the world is `available`, so its social catalog
    changes with the data) and commit `tools/social-engine/catalog/*.json`, except when

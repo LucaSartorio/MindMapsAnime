@@ -7,7 +7,7 @@ import { EntityImage } from '@/components/common/EntityImage';
 import { ReferencePill } from '@/components/common/StatusPill';
 import { useUiStore } from '@/store';
 import { useLocaleStore } from '@/store/useLocaleStore';
-import { getLocalizedArray, getLocalizedText, getEntityDisplayName, getFactionTypeLabel } from '@/utils/localization';
+import { getLocalName, getLocalizedArray, getLocalizedText, getEntityDisplayName, getFactionTypeLabel } from '@/utils/localization';
 import { getAbilityTerm, humanizeId } from '@/lib/worldConfig';
 import {
   findCharacter,
@@ -112,8 +112,8 @@ export function FactionDetailsModal({
         </Button>
       }
     >
-      {faction.nameLocal && (
-        <p className="text-xs text-ink-300 italic -mt-2">{getLocalizedText(faction.nameLocal, locale)}</p>
+      {getLocalName(faction, locale) && (
+        <p className="text-xs text-ink-300 italic -mt-2">{getLocalName(faction, locale)}</p>
       )}
       <p className="leading-relaxed">
         {getLocalizedText(faction.description, locale)}
