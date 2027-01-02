@@ -80,7 +80,7 @@ export const animeWorlds: AnimeWorld[] = [
     },
     config: {
       ability: {
-        term: 'Jutsu',
+        term: { it: 'Jutsu', en: 'Jutsu', ja: '術', fr: 'Jutsu', de: 'Jutsu', es: 'Jutsu' },
         // Categorie e nature usano le mappe globali (id noti di Naruto).
         attribute: { term: { it: 'Natura del chakra', en: 'Chakra nature', ja: 'チャクラ性質', fr: 'Nature du chakra', de: 'Chakra-Natur', es: 'Naturaleza del chakra' } },
         showHandSeals: true,

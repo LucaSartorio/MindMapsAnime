@@ -4,6 +4,7 @@ import { useTranslation } from 'react-i18next';
 import { useLocaleStore } from '@/store/useLocaleStore';
 import { LOCALE_META } from '@/types/i18n';
 import type { ResolvedPage } from '@/seo/metadata';
+import { langFromPath } from '@/seo/paths';
 import { useSeoLang } from '@/seo/useSeoLang';
 
 interface SeoProps {
@@ -35,7 +36,9 @@ function requestSync(request: SyncRequest) {
   const mine = ++ticket;
   entryPath ??= request.pathname;
   if (request.pathname !== entryPath) entryPath = '';
-  const input: SyncInput = { ...request, keepSeoTitle: entryPath !== '' && request.uiLocale === request.lang };
+  // Lingua del PATH, non `lang` (lingua dei link: su un mondo non tradotto resta quella dell'interfaccia).
+  const urlLang = langFromPath(request.pathname) ?? request.lang;
+  const input: SyncInput = { ...request, keepSeoTitle: entryPath !== '' && request.uiLocale === urlLang };
   if (!listening) {
     listening = true;
     window.addEventListener('online', () => retryLater?.());
