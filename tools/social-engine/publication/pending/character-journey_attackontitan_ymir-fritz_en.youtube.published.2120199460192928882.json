@@ -1,0 +1,16 @@
+{
+  "receiptVersion": 1,
+  "renderId": "character-journey:attackontitan:ymir-fritz@en",
+  "platform": "youtube",
+  "provider": "metricool",
+  "status": "published",
+  "recordedAt": "2027-01-02T08:13:47.816Z",
+  "publishedAt": "2026-12-31T09:00:00+01:00",
+  "scheduledFor": "2026-12-31T09:00:00+01:00",
+  "providerPostId": "495645901",
+  "providerPostUuid": "2120199460192928882",
+  "plannerUrl": "https://app.metricool.com/planner/calendar?blogId=6468337&openWithPostUuid=2120199460192928882",
+  "publicUrl": "https://www.youtube.com/shorts/wdGGYkMZJjo",
+  "recordedBy": "chatgpt-work-recovery-agent",
+  "notes": "Confirmed live by Metricool provider status and public URL. PublishedAt uses the provider's displayed publicationDate (Europe/Rome); actual execution seconds were not available. Published with a warning only: custom YouTube thumbnail upload failed. Do not retry publication."
+}

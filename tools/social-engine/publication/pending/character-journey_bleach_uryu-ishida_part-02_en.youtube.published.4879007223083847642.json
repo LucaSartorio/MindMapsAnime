@@ -1,0 +1,16 @@
+{
+  "receiptVersion": 1,
+  "renderId": "character-journey:bleach:uryu-ishida:part-02@en",
+  "platform": "youtube",
+  "provider": "metricool",
+  "status": "published",
+  "recordedAt": "2027-01-02T08:13:47.816Z",
+  "publishedAt": "2027-01-02T09:00:00+01:00",
+  "scheduledFor": "2027-01-02T09:00:00+01:00",
+  "providerPostId": "499000304",
+  "providerPostUuid": "4879007223083847642",
+  "plannerUrl": "https://app.metricool.com/planner/calendar?blogId=6468337&openWithPostUuid=4879007223083847642",
+  "publicUrl": "https://www.youtube.com/shorts/IU3RX-h86x0",
+  "recordedBy": "chatgpt-work-recovery-agent",
+  "notes": "Confirmed live by Metricool provider status and public URL. PublishedAt uses the provider's displayed publicationDate (Europe/Rome); actual execution seconds were not available. Published with a warning only: custom YouTube thumbnail upload failed. Do not retry publication."
+}

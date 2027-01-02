@@ -1,0 +1,16 @@
+{
+  "receiptVersion": 1,
+  "renderId": "character-journey:dragonball:piccolo:part-01@en",
+  "platform": "facebook",
+  "provider": "metricool",
+  "status": "published",
+  "recordedAt": "2027-01-02T08:13:47.816Z",
+  "publishedAt": "2027-01-01T08:03:41Z",
+  "scheduledFor": "2027-01-01T09:00:00+01:00",
+  "providerPostId": "497362477",
+  "providerPostUuid": "5226733315615113756",
+  "plannerUrl": "https://app.metricool.com/planner/calendar?blogId=6468337&openWithPostUuid=5226733315615113756",
+  "publicUrl": "https://facebook.com/reel/1492005053044966",
+  "recordedBy": "chatgpt-work-recovery-agent",
+  "notes": "Confirmed with matching Metricool planner UUID, public URL and analytics timestamp (UTC)."
+}

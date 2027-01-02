@@ -1,0 +1,16 @@
+{
+  "receiptVersion": 1,
+  "renderId": "character-journey:bleach:uryu-ishida:part-02@en",
+  "platform": "facebook",
+  "provider": "metricool",
+  "status": "published",
+  "recordedAt": "2027-01-02T08:13:47.816Z",
+  "publishedAt": "2027-01-02T09:00:00+01:00",
+  "scheduledFor": "2027-01-02T09:00:00+01:00",
+  "providerPostId": "498999805",
+  "providerPostUuid": "9092195312695791203",
+  "plannerUrl": "https://app.metricool.com/planner/calendar?blogId=6468337&openWithPostUuid=9092195312695791203",
+  "publicUrl": "https://facebook.com/reel/1689764272880613",
+  "recordedBy": "chatgpt-work-recovery-agent",
+  "notes": "Confirmed live by Metricool provider status and public URL. PublishedAt uses the provider's displayed publicationDate (Europe/Rome); actual execution seconds were not available."
+}
